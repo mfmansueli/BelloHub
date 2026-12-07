@@ -364,6 +364,48 @@ function pngSize(base64: unknown): [number, number] {
   return [png.readUInt32BE(16), png.readUInt32BE(20)];
 }
 
+test.describe('the consent a booking asks for after the health form (G7, D200)', () => {
+  test('the health form is sent, then her words are signed and sealed through the booking link, with the booking id @core', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria-consent');
+    const { token, bookingId } = await mock.seed({ slug, startsInMinutes: 50 * 60 });
+    await open(page, `/m/${token}/form`);
+    await expect(page.getByTestId('submit-intake')).toBeVisible();
+    await tap(page, 'answer-pregnant-no');
+    await page.getByTestId('answer-allergies-latex').click();
+    await tap(page, 'answer-medication-no');
+    await tap(page, 'answer-skinCondition-no');
+    await tap(page, 'answer-isotretinoin-no');
+    await page.getByTestId('submit-intake').click();
+
+    await expect(page.getByTestId('cl4-consent-next')).toContainText(words('cl4.consentNext', { name: 'Maria' }));
+    await expect(page.getByTestId('cl11-text')).toContainText('microneedling can leave the skin red');
+    expect(ofKind(await mock.inbox(slug), 'intake')).toHaveLength(1);
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await tap(page, 'cl11-agree');
+    await drawSignature(page);
+    await page.getByTestId('cl11-sign').click();
+
+    await expect(page.getByTestId('sealed-message')).toBeVisible();
+    await expect(page.getByTestId('back-to-appointment')).toBeVisible();
+    const signed = await signature(mock, slug);
+    expect(signed).toMatchObject({ schema: 1, bookingId, consentID: CONSENT.consentID, version: 2, textHash: HASH, signedName: 'Ana Souza' });
+    expect(signed['linkId']).toBeUndefined();
+  });
+
+  test('a booking that asks for no consent ends on the thanks, as before', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 50 * 60 });
+    await open(page, `/m/${token}/form`);
+    await tap(page, 'answer-pregnant-no');
+    await page.getByTestId('answer-allergies-latex').click();
+    await tap(page, 'answer-medication-no');
+    await tap(page, 'answer-skinCondition-no');
+    await tap(page, 'answer-isotretinoin-no');
+    await page.getByTestId('submit-intake').click();
+    await expect(page.getByTestId('sealed-message')).toBeVisible();
+    await expect(page.getByTestId('cl11-text')).toHaveCount(0);
+  });
+});
+
 test.describe('a consent by link', () => {
   test('asks for the name, the agreement and the signature, then seals one signature with the hash of her words @core', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');

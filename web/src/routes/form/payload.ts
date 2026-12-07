@@ -136,8 +136,10 @@ export function consentProblems(state: ConsentState, consent: PublicConsent): Co
   return problems;
 }
 
+/** Where the signature belongs: the consent link it was made for, or (G7, D200) the booking whose page asked for it. */
 export interface ConsentBuildInput {
-  readonly linkId: string;
+  readonly linkId?: string;
+  readonly bookingId?: string;
   readonly localeId: string;
   readonly now: Date;
 }
@@ -152,7 +154,8 @@ export function buildConsentSignaturePayload(state: ConsentState, consent: Publi
   const name = state.signedName.trim();
   return {
     schema: 1,
-    linkId: input.linkId,
+    ...(input.linkId === undefined ? {} : { linkId: input.linkId }),
+    ...(input.bookingId === undefined ? {} : { bookingId: input.bookingId }),
     consentID: consent.consentID,
     version: consent.version,
     textHash: consent.textHash,

@@ -39,6 +39,8 @@ interface Props {
   readonly busy: boolean;
   /** The sending page's own notice when the send failed (try again, the key, the link ended). */
   readonly problem?: ComponentChildren;
+  /** A line above the title on the first step: what came before (G7: "Your health form was sent"). */
+  readonly lead?: ComponentChildren;
   /** She signed: F1's state, complete, ready to be sealed. */
   readonly onSign: (signed: ConsentState) => void;
   /** Tells the page whether leaving would lose something she wrote, drew or took. */
@@ -59,7 +61,7 @@ const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
   selfie: 'cl11.err.selfie',
 };
 
-export function ConsentPage({ professional, consent, originalUrl, visit, step, onStep, busy, problem, onSign, onDraft }: Props): JSX.Element {
+export function ConsentPage({ professional, consent, originalUrl, visit, step, onStep, busy, problem, lead, onSign, onDraft }: Props): JSX.Element {
   const { t } = useI18n();
   const [draft, setDraft] = useState<ConsentDraft>(EMPTY_CONSENT);
   const [tried, setTried] = useState<1 | 2 | null>(null);
@@ -146,6 +148,7 @@ export function ConsentPage({ professional, consent, originalUrl, visit, step, o
         )
       }
     >
+      {lead}
       <div>
         {total === 2 ? <p class="meta" data-testid="cl11-step">{t('common.step', { current: 1, total })}</p> : null}
         <Title>

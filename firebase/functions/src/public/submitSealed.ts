@@ -9,12 +9,13 @@ import * as contract from '../contracts/public.js';
 import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
 import { writeContact } from '../lib/contacts.js';
 import { base64urlByteLength, sha256Hex } from '../lib/crypto.js';
-import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc } from '../lib/docs.js';
+import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc, IntakeFormDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { envelopeKindFor, findFormLinkByToken, formLinkTokenHash, isFormItemKind, itemDecision } from '../lib/formLinks.js';
 import type { FormItemKind, TokenFormLink } from '../lib/formLinks.js';
 import { acceptsKey } from '../lib/keyring.js';
+import { proAllowed } from '../lib/proPlan.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { envelopeExpiresAt } from '../lib/rules.js';
 import type { Reader } from '../lib/store.js';
@@ -45,11 +46,20 @@ interface SealedTarget {
   prepare(reader: Reader, ctHash: string): Promise<(tx: Transaction) => void>;
 }
 
+/** G7 (D200): her booking page asks for a consent after the health form, and she has Pro (`proAllowed`). */
+async function asksConsent(deps: Deps, ownerUid: string, now: number): Promise<boolean> {
+  const r = refs(deps.db);
+  const [intake, account] = await Promise.all([r.intakeForm(ownerUid).get(), r.account(ownerUid).get()]);
+  return dataOf<IntakeFormDoc>(intake)?.signConsent !== undefined && proAllowed(deps, dataOf<AccountDoc>(account), now);
+}
+
 async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now: number): Promise<SealedTarget> {
   const r = refs(deps.db);
   const booking = await findBookingByToken(plainReader, deps.db, token, now);
-  // Her own forms, their photos and files, and consents travel only through their own link (FORMS-B, D188).
-  if (['form', 'formPhoto', 'formFile', 'consentSignature'].includes(envelope.kind)) throw new AppError('KIND_MISMATCH');
+  // Her own forms, their photos and files travel only through their own link (FORMS-B, D188). A consent also does,
+  // except the one her booking page asks for after the health form (G7, D200): only while it is published and Pro.
+  if (['form', 'formPhoto', 'formFile'].includes(envelope.kind)) throw new AppError('KIND_MISMATCH');
+  if (envelope.kind === 'consentSignature' && !(await asksConsent(deps, booking.data.ownerUid, now))) throw new AppError('KIND_MISMATCH');
   // A form for a visit that was cancelled or declined makes no sense; a data request is allowed whatever happened.
   if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.data.status)) {
     throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });

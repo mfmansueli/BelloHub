@@ -5,6 +5,7 @@ import { CONSENT, REQUEST, SIZE } from '../../src/config/limits.js';
 import { EnvelopeSchema, MAILBOX_KINDS } from '../../src/contracts/common.js';
 import { consentTextHash, PublicConsentSchema, PublicFormSchema, requestSlots } from '../../src/contracts/forms.js';
 import { createFormLink, deleteClientServerData } from '../../src/contracts/owner.js';
+import { IntakePublishSchema } from '../../src/contracts/profile.js';
 import { envelopeKindFor, isSameFormLink, itemDecision } from '../../src/lib/formLinks.js';
 import { pushDelivery } from '../../src/lib/notificationPrefs.js';
 import { buildFcmMessage } from '../../src/push/fcmMessage.js';
@@ -196,5 +197,16 @@ describe('pushes for the new kinds (D188, D67)', () => {
     expect(message.data).toEqual({ kind: 'mailbox', id: 'item-1', alerted: '1' });
     expect(PUSH_ALERT_KEYS['mailbox.signed']).toBe('push.mailbox.signed');
     expect(publishedPushKeys()).toContain('push.mailbox.signed');
+  });
+});
+
+describe('the consent a booking asks for (G7, D200)', () => {
+  const template = { questions: [{ key: 'allergies' }] };
+
+  it('publishes her consent with the health form, hash checked, and keeps a form without one as before', () => {
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent() }).success).toBe(true);
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template }).success).toBe(true);
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent('Words', { textHash: consentTextHash('Other') }) }).success).toBe(false);
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: { en: { text: 'An older consent map' } } }).success).toBe(false);
   });
 });

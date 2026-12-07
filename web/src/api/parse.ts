@@ -393,7 +393,15 @@ export function parseWireFormContext(raw: unknown): WireFormContext {
   text(key['keyId']);
   text(key['pub']);
   record(value['template']);
-  return value as unknown as WireFormContext;
+  // G7: a consent the page cannot read is left out; the health form still works without it.
+  const { consent, ...rest } = value;
+  let signed: PublicConsent | undefined;
+  try {
+    signed = consent === undefined ? undefined : parsePublicConsent(consent);
+  } catch {
+    signed = undefined;
+  }
+  return { ...rest, ...(signed === undefined ? {} : { consent: signed }) } as unknown as WireFormContext;
 }
 
 const QUESTION_KINDS: readonly QuestionKind[] = ['yesNo', 'choice', 'multiChoice', 'text'];
@@ -589,5 +597,6 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
       available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
       serviceName: booking.service.name,
     },
+    ...(form?.consent === undefined ? {} : { consent: form.consent }),
   };
 }

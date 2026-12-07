@@ -319,6 +319,7 @@
   "cl4.minor.title": "Este atendimento é para alguém com menos de 18 anos?",
   "cl4.redo": "Enviar de novo",
   "cl4.sealed": "Suas respostas foram seladas e enviadas. Só {name} consegue lê-las. Você não será solicitado de novo por 12 meses.",
+  "cl4.consentNext": "Your health form was sent. One last step: {name}'s consent.",
   "cl4.sealing": "Selando e enviando…",
   "cl4.sub": "Leva cerca de um minuto. Suas respostas são seladas no seu aparelho antes de serem enviadas, então só {name} consegue lê-las.",
   "cl4.submit": "Enviar para {name}",

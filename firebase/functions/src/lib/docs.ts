@@ -223,6 +223,11 @@ export interface IntakeFormDoc {
   slug: string;
   formVersion: number;
   template: Record<string, unknown>;
+  /**
+   * G7 (D200): her consent a client who books online signs after the health form, her words as published. Not named
+   * `consent`: older documents may hold a `consent` map of another shape (before D55), which is never served.
+   */
+  signConsent?: PublicConsentWire;
   updatedAt: Timestamp;
 }
 

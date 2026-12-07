@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parsePublicConsent, parsePublicForm, parseWireFormLink, formLinkView } from '../../src/api/parse';
+import { parsePublicConsent, parsePublicForm, parseWireFormContext, parseWireFormLink, formLinkView } from '../../src/api/parse';
 import type { PublicConsent, PublicForm, WireProfile } from '../../src/api/types';
 import { PAYLOAD_LIMITS, paddingUnit } from '../../src/crypto/envelope';
 import {
@@ -168,5 +168,23 @@ describe('a consent signed by link (D188 G, D191)', () => {
     expect(adult).not.toHaveProperty('guardian');
     expect(adult).not.toHaveProperty('selfieJpeg');
     expect(() => buildConsentSignaturePayload(EMPTY_CONSENT, consent, { linkId: LINK, localeId: 'en', now: NOW })).toThrow();
+  });
+
+  it('a consent her booking asks for (G7, D200) carries the booking id instead of a link id', () => {
+    const state = { agreed: true, agreedAt: NOW, signedName: 'Ana Souza', isForMinor: false, signaturePng: 'iVBO' };
+    const payload = buildConsentSignaturePayload(state, { ...consent, asksSelfie: false }, { bookingId: 'bk-1', localeId: 'en', now: NOW });
+    expect(payload).toMatchObject({ schema: 1, bookingId: 'bk-1', consentID: consent.consentID });
+    expect(payload).not.toHaveProperty('linkId');
+  });
+});
+
+describe('the consent in the health form context (G7, D200)', () => {
+  const wire = { bookingId: 'b1', professional: { displayName: 'Maria' }, formVersion: 2, template: { questions: [] }, inboxKey: { keyId: 'k', alg: 'hpke-v1', pub: 'p' }, intakeCompletedWithinMonths: false };
+
+  it('reads her consent when the server sends it, and leaves out one it cannot read', () => {
+    expect(parseWireFormContext({ ...wire, consent }).consent).toEqual(consent);
+    expect(parseWireFormContext(wire).consent).toBeUndefined();
+    expect(parseWireFormContext({ ...wire, consent: { ...consent, textHash: 'nope' } }).consent).toBeUndefined();
+    expect(parseWireFormContext({ ...wire, consent: { ...consent, textHash: 'nope' } }).bookingId).toBe('b1');
   });
 });

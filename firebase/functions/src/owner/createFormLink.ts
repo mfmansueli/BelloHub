@@ -1,5 +1,4 @@
 import { defineUseCase, ownerUid } from '../app/UseCase.js';
-import type { Deps } from '../app/Deps.js';
 import { RATE } from '../config/limits.js';
 import { iso } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
@@ -8,19 +7,9 @@ import { AppError } from '../lib/errors.js';
 import { requestSlots } from '../contracts/forms.js';
 import { formLinkTimes, formLinkToken, formLinkTokenHash, isSameFormLink } from '../lib/formLinks.js';
 import { consumeRate } from '../lib/rateLimit.js';
-import { isPlanActive } from '../lib/rules.js';
-import { dataOf, ms, msOpt, refs, ts, txReader } from '../lib/store.js';
+import { proAllowed } from '../lib/proPlan.js';
+import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
-
-/**
- * Whether the server's own copy of her plan may refuse her own forms. D59 proves the plan on her iPhone and leaves the
- * App Store verifier unconfigured on purpose (createDeps), so every stored plan reads `none`: refusing on it would
- * lock every professional out of a feature she paid for. Until the verifier is switched on (H14), the app's gate
- * (`FormsAccess.canSend`) is the check, as for every other Pro feature; from then on the stored plan decides.
- */
-function serverKnowsPlan(deps: Deps): boolean {
-  return deps.appStore.configured;
-}
 
 /**
  * FORMS-B (D132): the individual link to one form version for one client (`<web>/f/<token>`). The token is derived
@@ -63,8 +52,7 @@ export const createFormLink = defineUseCase({
         if (!intake) throw new AppError('NOT_FOUND');
         formVersion = intake.formVersion;
       } else {
-        const planActive = isPlanActive({ state: account.plan.state, expiresAt: msOpt(account.plan.expiresAt) }, now);
-        if (serverKnowsPlan(deps) && !planActive) throw new AppError('PRO_REQUIRED');
+        if (!proAllowed(deps, account, now)) throw new AppError('PRO_REQUIRED');
         formVersion = input.consent?.version ?? input.form?.version ?? 1;
       }
       const times = formLinkTimes(now);

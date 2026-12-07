@@ -214,7 +214,9 @@ export interface FormItemPayload {
  */
 export interface ConsentSignaturePayload {
   readonly schema: 1;
-  readonly linkId: string;
+  /** The consent link it was signed on; absent when a booking's page asked for it (G7, D200: then `bookingId`). */
+  readonly linkId?: string;
+  readonly bookingId?: string;
   readonly consentID: string;
   readonly version: number;
   readonly textHash: string;

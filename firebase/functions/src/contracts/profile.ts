@@ -24,6 +24,7 @@ import {
   optionalText,
   text
 } from './common.js';
+import { PublicConsentSchema } from './forms.js';
 
 /** D56: prep and clean-up time of a service or a busy visit, 0 to 60 minutes. */
 const ExtraMinutes = z.number().int().min(0).max(60);
@@ -130,11 +131,13 @@ export const BookingSettingsPublishSchema = z.strictObject({
   maxDaysAhead: z.number().int().min(1).max(365)
 });
 
-// D55: the health form is only the questions. Consent texts are the professional's own business, handled outside the
-// app; the server carries none, so a `consent` field here is refused like any other unknown field.
+// D55: the health form is only the questions; Bello Hub writes no consent text. G7 (D200): when her intake asks for a
+// consent and she has one by link, `consent` carries HER words (the same `PublicConsent` as a consent link, hash
+// checked), and a client who books online signs it right after the health form. Served only while she has Pro.
 export const IntakePublishSchema = z.strictObject({
   formVersion: z.number().int().min(1).max(1000),
-  template: z.record(z.string(), z.unknown())
+  template: z.record(z.string(), z.unknown()),
+  consent: PublicConsentSchema.optional()
 });
 
 /**

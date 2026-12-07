@@ -319,6 +319,7 @@
   "cl4.minor.title": "Is this visit for someone under 18?",
   "cl4.redo": "Send it again",
   "cl4.sealed": "Your answers were sealed and sent. Only {name} can read them. You will not be asked again for 12 months.",
+  "cl4.consentNext": "Your health form was sent. One last step: {name}'s consent.",
   "cl4.sealing": "Sealing and sending…",
   "cl4.sub": "Takes about a minute. Your answers are sealed on your device before they are sent, so only {name} can read them.",
   "cl4.submit": "Submit to {name}",

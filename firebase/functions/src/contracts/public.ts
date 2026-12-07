@@ -367,7 +367,9 @@ export const getFormContext = {
     inboxKey: InboxKeySchema,
     intakeCompletedWithinMonths: z.boolean(),
     /** RECORDS-TREATMENT-03: the check-in page (Cl-5) is open: the visit took place and its links have not lapsed. */
-    checkIn: z.strictObject({ available: z.boolean() })
+    checkIn: z.strictObject({ available: z.boolean() }),
+    /** G7 (D200): her consent to sign after the health form, while she has Pro; absent otherwise. */
+    consent: PublicConsentSchema.optional()
   })
 };
 

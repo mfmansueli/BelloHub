@@ -319,6 +319,7 @@
   "cl4.minor.title": "Cette visite concerne une personne de moins de 18 ans ?",
   "cl4.redo": "Renvoyer",
   "cl4.sealed": "Vos réponses ont été scellées et envoyées. Seul {name} peut les lire. Elles ne vous seront pas redemandées avant 12 mois.",
+  "cl4.consentNext": "Your health form was sent. One last step: {name}'s consent.",
   "cl4.sealing": "Scellement et envoi…",
   "cl4.sub": "Cela prend environ une minute. Vos réponses sont scellées sur votre appareil avant l'envoi : elles ne sont lisibles que par {name}.",
   "cl4.submit": "Envoyer à {name}",

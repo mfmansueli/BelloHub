@@ -319,6 +319,7 @@
   "cl4.minor.title": "¿Esta visita es para alguien menor de 18 años?",
   "cl4.redo": "Enviarlo de nuevo",
   "cl4.sealed": "Tus respuestas se han sellado y enviado. Solo {name} puede leerlas. No te lo volverán a pedir en 12 meses.",
+  "cl4.consentNext": "Your health form was sent. One last step: {name}'s consent.",
   "cl4.sealing": "Sellando y enviando…",
   "cl4.sub": "Lleva un minuto. Tus respuestas se sellan en tu dispositivo antes de enviarse, así que solo {name} puede leerlas.",
   "cl4.submit": "Enviar a {name}",

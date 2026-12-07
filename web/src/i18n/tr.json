@@ -319,6 +319,7 @@
   "cl4.minor.title": "Bu ziyaret 18 yaşın altındaki biri için mi?",
   "cl4.redo": "Yeniden gönder",
   "cl4.sealed": "Yanıtlarınız mühürlenip gönderildi. Yalnızca {name} okuyabilir. 12 ay boyunca tekrar istenmeyecek.",
+  "cl4.consentNext": "Your health form was sent. One last step: {name}'s consent.",
   "cl4.sealing": "Mühürleniyor ve gönderiliyor…",
   "cl4.sub": "Yaklaşık bir dakika sürer. Yanıtlarınız gönderilmeden önce cihazınızda mühürlenir; yalnızca {name} okuyabilir.",
   "cl4.submit": "{name} kişisine gönder",
