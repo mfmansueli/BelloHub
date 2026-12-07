@@ -140762,7 +140762,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا النموذج أطول من أن يُرسل. احذف بعض الأسئلة أو اختصرها."
+            "value" : "هذا النموذج أطول من أن يُرسل. يُرجى حذف بعض الأسئلة أو اختصارها."
           }
         },
         "de" : {
@@ -145028,7 +145028,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "توقفت القراءة. اختاري النموذج مجددًا متى شئتِ."
+            "value" : "توقفت القراءة. يمكن اختيار النموذج مجددًا في أي وقت."
           }
         },
         "de" : {
@@ -149642,7 +149642,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجعيه"
+            "value" : "للمراجعة"
           }
         },
         "de" : {
@@ -149822,13 +149822,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كلمات للعميلة قبل الأسئلة"
+            "value" : "كلمات للعميل قبل الأسئلة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Worte an die Kundin vor den Fragen"
+            "value" : "Worte an die Kundschaft vor den Fragen"
           }
         },
         "en" : {
@@ -149846,25 +149846,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras para la clienta antes de las preguntas"
+            "value" : "Palabras para el cliente antes de las preguntas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras para la clienta antes de las preguntas"
+            "value" : "Palabras para el cliente antes de las preguntas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras para la clienta antes de las preguntas"
+            "value" : "Palabras para el cliente antes de las preguntas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mots pour la cliente avant les questions"
+            "value" : "Mots pour le client avant les questions"
           }
         },
         "hi" : {
@@ -149882,19 +149882,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parole per la cliente prima delle domande"
+            "value" : "Parole per il cliente prima delle domande"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palavras para a cliente antes das perguntas"
+            "value" : "Palavras para o cliente antes das perguntas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palavras para a cliente antes das perguntas"
+            "value" : "Palavras para o cliente antes das perguntas"
           }
         },
         "tr" : {
@@ -150374,7 +150374,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنتِ فقط"
+            "value" : "خاص بك"
           }
         },
         "de" : {
@@ -150446,7 +150446,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só você"
+            "value" : "Só para si"
           }
         },
         "tr" : {
@@ -150554,7 +150554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ربما لدى Bello Hub هذا مسبقًا. إن كان كذلك فاحذفيه."
+            "value" : "ربما لدى Bello Hub هذا مسبقًا. يمكن حذفه في هذه الحالة."
           }
         },
         "de" : {
@@ -150722,7 +150722,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formda tek mi çok mu cevap olduğu yazmıyor. Şimdilik birden fazla."
+            "value" : "Formda tek mi birden fazla mı yanıt olduğu yazmıyor. Şimdilik birden fazla."
           }
         }
       }
@@ -150824,7 +150824,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أطول مما يسمح به الرابط. اختصريه قبل الإرسال."
+            "value" : "أطول مما يسمح به الرابط. يُرجى اختصاره قبل الإرسال."
           }
         },
         "de" : {
@@ -163562,7 +163562,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cevap başına en fazla %lld karakter."
+            "value" : "Yanıt başına en fazla %lld karakter."
           }
         }
       }

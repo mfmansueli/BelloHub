@@ -124,7 +124,7 @@
    "Bu form göndermek için çok uzun. Bazı soruları kaldırın veya kısaltın.",
    "Formulir ini terlalu panjang untuk dikirim. Hapus atau persingkat beberapa pertanyaan.",
    "यह फ़ॉर्म भेजने के लिए बहुत लंबा है। कुछ सवाल हटाएँ या छोटे करें।",
-   "هذا النموذج أطول من أن يُرسل. احذف بعض الأسئلة أو اختصرها."
+   "هذا النموذج أطول من أن يُرسل. يُرجى حذف بعض الأسئلة أو اختصارها."
   ],
   [
    "formQuestion.issue.tooLong",
@@ -153,7 +153,7 @@
    "Fino a %lld caratteri per risposta.",
    "Jusqu'à %lld caractères par réponse.",
    "Bis zu %lld Zeichen pro Antwort.",
-   "Cevap başına en fazla %lld karakter.",
+   "Yanıt başına en fazla %lld karakter.",
    "Maksimal %lld karakter per jawaban.",
    "हर जवाब में ज़्यादा से ज़्यादा %lld अक्षर।",
    "حتى %lld حرف لكل إجابة."
@@ -204,7 +204,7 @@
    "Okuma durduruldu. Formu istediğiniz zaman yeniden seçin.",
    "Pembacaan dihentikan. Pilih formulirnya lagi kapan saja.",
    "पढ़ना रोक दिया गया। जब चाहें फ़ॉर्म दोबारा चुनें।",
-   "توقفت القراءة. اختاري النموذج مجددًا متى شئتِ."
+   "توقفت القراءة. يمكن اختيار النموذج مجددًا في أي وقت."
   ],
   [
    "formImport.leftOut.furniture",
@@ -332,14 +332,14 @@
    "Kontrol edin",
    "Periksa",
    "जाँचें",
-   "راجعيه"
+   "للمراجعة"
   ],
   [
    "formImport.review.professional",
    "Form import review: badge on a block of the form only the professional fills (\"For office use\"); never shown to the client.",
    "Only you",
    "Só você",
-   "Só você",
+   "Só para si",
    "Solo tú",
    "Solo tú",
    "Solo tu",
@@ -348,7 +348,7 @@
    "Yalnızca siz",
    "Hanya kamu",
    "सिर्फ़ आप",
-   "أنتِ فقط"
+   "خاص بك"
   ],
   [
    "formImport.review.added",
@@ -377,7 +377,7 @@
    "Il modulo non dice se una risposta o più. Per ora, più.",
    "Le formulaire ne dit pas si une ou plusieurs réponses. Plusieurs pour l’instant.",
    "Das Formular sagt nicht, ob eine oder mehrere Antworten. Vorerst mehrere.",
-   "Formda tek mi çok mu cevap olduğu yazmıyor. Şimdilik birden fazla.",
+   "Formda tek mi birden fazla mı yanıt olduğu yazmıyor. Şimdilik birden fazla.",
    "Formulir tidak bilang satu atau beberapa jawaban. Untuk sekarang, beberapa.",
    "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।",
    "لا يذكر النموذج إن كانت إجابة واحدة أو عدة إجابات. عدة إجابات حاليًا."
@@ -396,7 +396,7 @@
    "Bello Hub’da bu zaten olabilir. Öyleyse silin.",
    "Mungkin Bello Hub sudah punya ini. Kalau begitu, hapus.",
    "शायद Bello Hub में यह पहले से है। हो तो हटा दें।",
-   "ربما لدى Bello Hub هذا مسبقًا. إن كان كذلك فاحذفيه."
+   "ربما لدى Bello Hub هذا مسبقًا. يمكن حذفه في هذه الحالة."
   ],
   [
    "formImport.review.reason.diagram",
@@ -428,7 +428,7 @@
    "Bağlantının izin verdiğinden uzun. Göndermeden önce kısaltın.",
    "Lebih panjang dari batas link. Persingkat sebelum dikirim.",
    "लिंक की सीमा से लंबा है। भेजने से पहले छोटा करें।",
-   "أطول مما يسمح به الرابط. اختصريه قبل الإرسال."
+   "أطول مما يسمح به الرابط. يُرجى اختصاره قبل الإرسال."
   ],
   [
    "formImport.review.reason.unclear",
@@ -647,17 +647,17 @@
    "formImport.review.detailsPrompt",
    "Form import review: placeholder of the field with the form's opening words to the client.",
    "Words to the client before the questions",
-   "Palavras para a cliente antes das perguntas",
-   "Palavras para a cliente antes das perguntas",
-   "Palabras para la clienta antes de las preguntas",
-   "Palabras para la clienta antes de las preguntas",
-   "Parole per la cliente prima delle domande",
-   "Mots pour la cliente avant les questions",
-   "Worte an die Kundin vor den Fragen",
+   "Palavras para o cliente antes das perguntas",
+   "Palavras para o cliente antes das perguntas",
+   "Palabras para el cliente antes de las preguntas",
+   "Palabras para el cliente antes de las preguntas",
+   "Parole per il cliente prima delle domande",
+   "Mots pour le client avant les questions",
+   "Worte an die Kundschaft vor den Fragen",
    "Sorulardan önce danışana sözler",
    "Kata-kata untuk klien sebelum pertanyaan",
    "सवालों से पहले क्लाइंट के लिए शब्द",
-   "كلمات للعميلة قبل الأسئلة"
+   "كلمات للعميل قبل الأسئلة"
   ]
  ]
 }
