@@ -13,6 +13,9 @@ enum FormLinkError: Error, Equatable, Sendable {
     case noHealthForm
     /// The vault could not be read.
     case vaultUnavailable
+    /// The form breaks a cap of a published form (too many questions, a question too long…): sending again cannot
+    /// help, she changes the form first (`CustomFormRules.saveIssues`; form import fidelity, C9).
+    case needsChanges
     /// The server could not be reached or refused; the words come from `BookingSyncService.text(for:)`.
     case server(BookingRepositoryError)
 

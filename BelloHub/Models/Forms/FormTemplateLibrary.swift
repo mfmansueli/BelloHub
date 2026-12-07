@@ -120,7 +120,7 @@ struct FormTemplateLibrary: Sendable, Equatable {
                 guard let words = text.options?[option.key] else { return nil }
                 return FormOption(text: words, values: option.values)
             }
-        case .text, .number, .photoRequest, .fileRequest:
+        case .text, .number, .photoRequest, .fileRequest, .section, .signature:
             built = []
         }
         return CustomFormQuestion(text: text.text, kind: kind, isRequired: required, options: built)

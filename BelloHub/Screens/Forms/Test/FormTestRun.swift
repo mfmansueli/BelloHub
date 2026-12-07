@@ -172,7 +172,7 @@ struct FormTestRun: Equatable, Sendable {
             let picked = choices[question.id] ?? []
             let known = question.options.map(\.id).filter(picked.contains)
             return known.isEmpty ? nil : .choices(known)
-        case .photoRequest, .fileRequest:
+        case .photoRequest, .fileRequest, .section, .signature:
             return nil
         }
     }

@@ -58,6 +58,10 @@ struct FormQuestionClientPreview: View {
                     }
                 }
             }
+        case .section:
+            EmptyView()
+        case .signature:
+            field("formPreview.signaturePlaceholder")
         case .photoRequest, .fileRequest:
             Text(verbatim: FormsWording.requestSummary(question, locale: locale))
                 .font(Typography.meta)

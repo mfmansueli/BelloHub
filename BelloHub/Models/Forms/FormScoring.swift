@@ -179,7 +179,7 @@ enum FormScoring {
         case .text(let text):
             text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 ? nil : .text(text.trimmingCharacters(in: .whitespacesAndNewlines))
-        case .number, nil: value
+        case .number, .signature, nil: value
         }
     }
 }
