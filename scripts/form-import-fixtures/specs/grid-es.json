@@ -1,0 +1,31 @@
+{
+ "title": "HÁBITOS DE CUIDADO",
+ "items": [
+  {
+   "t": "h",
+   "text": "Rutina"
+  },
+  {
+   "t": "p",
+   "text": "¿Con qué frecuencia hace lo siguiente?"
+  },
+  {
+   "t": "grid",
+   "columns": [
+    "Nunca",
+    "A veces",
+    "Siempre"
+   ],
+   "rows": [
+    "Uso protector solar",
+    "Me desmaquillo antes de dormir",
+    "Bebo dos litros de agua"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "¿Qué producto le gustaría cambiar?",
+   "field": "line"
+  }
+ ]
+}

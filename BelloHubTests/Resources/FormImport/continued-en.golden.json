@@ -1,0 +1,71 @@
+{
+ "file": "continued-en.pdf",
+ "source": "textPDF",
+ "title": "Skin history",
+ "items": [
+  {
+   "kind": "text",
+   "text": "When did your skin concern start?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Has it changed in the last year?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Which treatments have you tried?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Did any treatment cause irritation?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Do you take any supplements?",
+   "input": "long"
+  },
+  {
+   "kind": "single",
+   "text": "Are you pregnant or breastfeeding?",
+   "options": [
+    "Yes",
+    "No",
+    "Not applicable"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "How much time can you spend on your routine each day?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "What results do you expect from the treatment?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Is there anything else you want us to know?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "How did you hear about us?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Describe your current skincare routine, including cleanser, toner, serum, moisturizer and sunscreen, and how often you use each one.",
+   "input": "long"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Do you have any allergies?",
+   "details": true
+  }
+ ]
+}

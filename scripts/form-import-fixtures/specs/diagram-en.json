@@ -1,0 +1,25 @@
+{
+ "title": "BODY TREATMENT INTAKE",
+ "items": [
+  {
+   "t": "q",
+   "text": "1. Which area would you like to treat?",
+   "field": "line"
+  },
+  {
+   "t": "q",
+   "text": "2. Mark on the diagram where you feel tension or pain."
+  },
+  {
+   "t": "diagram"
+  },
+  {
+   "t": "q",
+   "text": "3. Have you had a massage in the last month?",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  }
+ ]
+}

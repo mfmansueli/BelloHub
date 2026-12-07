@@ -1,0 +1,49 @@
+{
+ "title": "FICHA DE AVALIAÇÃO FACIAL",
+ "items": [
+  {
+   "t": "h",
+   "text": "Dados gerais"
+  },
+  {
+   "t": "q",
+   "text": "1) Qual a sua idade?",
+   "field": "line"
+  },
+  {
+   "t": "q",
+   "text": "2- Usa protetor solar? sim / não"
+  },
+  {
+   "t": "h",
+   "text": "Rotina"
+  },
+  {
+   "t": "q",
+   "text": "3. Quais produtos usa: sabonete, tônico, hidratante, sérum"
+  },
+  {
+   "t": "q",
+   "text": "5. Faz algum tratamento? (  ) sim (  ) não  Qual?",
+   "field": "line"
+  },
+  {
+   "t": "q",
+   "text": "a) Tem alergia a algum ativo?",
+   "field": "line"
+  },
+  {
+   "t": "h",
+   "text": "Pele"
+  },
+  {
+   "t": "q",
+   "text": "Tipo de pele: oleosa / mista / seca / normal"
+  },
+  {
+   "t": "q",
+   "text": "Observações",
+   "field": "tall"
+  }
+ ]
+}

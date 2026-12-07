@@ -1,0 +1,34 @@
+{
+ "file": "arabic.pdf",
+ "source": "recognized",
+ "title": "استمارة العميلة",
+ "items": [
+  {
+   "kind": "section",
+   "text": "المعلومات الصحية",
+   "level": 1
+  },
+  {
+   "kind": "yesNo",
+   "text": "هل لديك حساسية من أي منتج؟"
+  },
+  {
+   "kind": "single",
+   "text": "ما نوع بشرتك؟",
+   "options": [
+    "جافة",
+    "دهنية",
+    "مختلطة"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "ما الأدوية التي تتناولينها حالياً؟",
+   "input": "long"
+  },
+  {
+   "kind": "signature",
+   "text": "التوقيع"
+  }
+ ]
+}
