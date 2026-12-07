@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import os
 
 /// One list of her small shared values (D210), kept in the vault key by key (`SharedEntry`) so every device has the
 /// same: a send-queue decision taken on her iPhone is there on her other one. The owning service keeps the values in
@@ -20,6 +21,7 @@ final class SharedValueList<Value: Codable & Sendable> {
     private var writing: Task<Void, Never>?
     private var pending = 0
     private var onChange: (([String: Value]) -> Void)?
+    private static var logger: Logger { Logger(subsystem: "app.bellohub", category: "vault") }
 
     init(namespace: String, vault: VaultService, now: @escaping @Sendable () -> Date) {
         self.namespace = namespace
@@ -27,17 +29,20 @@ final class SharedValueList<Value: Codable & Sendable> {
         self.now = now
     }
 
-    /// Reads the list and watches it. The first time the vault has none of this list, `local` (what this device
-    /// kept before D210) is written into it: the same key always makes the same item, so doing it again, or on two
-    /// devices, adds nothing; nothing local is deleted.
+    /// Reads the list and watches it. Every key of `local` (this device's copy) that the vault does not know yet is
+    /// written into it, dated so it never replaces a value there (a decision taken here while a write did not reach
+    /// the vault, or before D210): the same key always makes the same item, so doing it again, or on two devices,
+    /// adds nothing; nothing local is deleted.
     func start(migrating local: [String: Value], onChange: @escaping ([String: Value]) -> Void) {
         stop()
         self.onChange = onChange
         guard let repository = vault.repository else { return }
         let namespace = namespace
         watch = Task { [weak self] in
-            if let stored = try? await repository.sharedEntries(namespace: namespace), stored.isEmpty, !local.isEmpty {
-                self?.set(local.mapValues(Optional.some), carriedOver: true)
+            if let stored = try? await repository.sharedEntries(namespace: namespace) {
+                let known = Set(stored.map(\.key))
+                let missing = local.filter { !known.contains($0.key) }
+                if !missing.isEmpty { self?.set(missing.mapValues(Optional.some), carriedOver: true) }
             }
             for await entries in repository.sharedEntryChanges(namespace: namespace) {
                 guard let self, !Task.isCancelled else { return }
@@ -71,6 +76,13 @@ final class SharedValueList<Value: Codable & Sendable> {
         enqueue { try await repository.deleteSharedEntries(ids: ids) }
     }
 
+    /// Reads the list again and hands it back (pull to refresh; iCloud's import already does it by itself).
+    func reload() async {
+        guard pending == 0, let repository = vault.repository,
+              let entries = try? await repository.sharedEntries(namespace: namespace) else { return }
+        deliver(entries)
+    }
+
     /// Waits for the writes asked so far (tests, and a screen that must read what it just wrote).
     func settle() async {
         await writing?.value
@@ -81,9 +93,18 @@ final class SharedValueList<Value: Codable & Sendable> {
     private func enqueue(_ write: @escaping @Sendable () async throws -> Void) {
         pending += 1
         let previous = writing
+        let namespace = namespace
         writing = Task { [weak self] in
             await previous?.value
-            try? await write()
+            do {
+                try await write()
+            } catch {
+                // Never silent (2026-12-07: a decision that did not reach the vault was offered again on the other
+                // iPhone). The next start carries this device's copy in again (`start`). No key or value is logged.
+                let kind = String(describing: type(of: error))
+                Self.logger.error("Shared list \(namespace, privacy: .public) not written: \(kind, privacy: .public)")
+                Self.logger.debug("Shared list write error: \(String(describing: error), privacy: .private)")
+            }
             await self?.finishWrite()
         }
     }

@@ -61,6 +61,13 @@ final class SendQueueService {
         optOutList?.start(migrating: optOuts) { [weak self] in self?.adopt(\.optOuts, Set($0.keys)) }
     }
 
+    /// Reads her decisions again from the vault (Alerts' pull to refresh; iCloud's import already does it by itself).
+    func reload() async {
+        await decisionList?.reload()
+        await channelList?.reload()
+        await optOutList?.reload()
+    }
+
     /// Waits until what she did here is in the vault (tests).
     func settle() async {
         await decisionList?.settle()

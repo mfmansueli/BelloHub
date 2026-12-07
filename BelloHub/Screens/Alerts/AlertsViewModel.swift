@@ -223,6 +223,7 @@ final class AlertsViewModel {
     func refreshAsync() async {
         await source.service.refresh()
         await sendQueueSource?.followUps.refresh()
+        await sendQueueSource?.queue.reload()
         await inbox?.syncAsync()
         await mailbox?.syncAsync()
         await permissions.refresh()
