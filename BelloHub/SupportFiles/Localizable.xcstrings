@@ -166532,13 +166532,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "طريقة التصوير"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Wie fotografiert werden soll"
           }
         },
         "en" : {
@@ -166556,61 +166556,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Cómo fotografiar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Cómo fotografiar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Cómo fotografiar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Comment photographier"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "फ़ोटो कैसे लेनी है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Cara memotret"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Come fotografare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Como fotografar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Como fotografar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How to take them"
+            "value" : "Nasıl çekilecek"
           }
         }
       }
@@ -166622,13 +166622,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "اختياري: الإضاءة، المسافة، الزوايا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Optional: Licht, Abstand, Blickwinkel"
           }
         },
         "en" : {
@@ -166646,61 +166646,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opcional: luz, distancia, ángulos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opcional: luz, distancia, ángulos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opcional: luz, distancia, ángulos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Facultatif : lumière, distance, angles"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "वैकल्पिक: रोशनी, दूरी, एंगल"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opsional: cahaya, jarak, sudut"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Facoltativo: luce, distanza, angolazioni"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opcional: luz, distância, ângulos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "Opcional: luz, distância, ângulos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: light, distance, angles"
+            "value" : "İsteğe bağlı: ışık, mesafe, açılar"
           }
         }
       }
@@ -180680,13 +180680,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "عند الإجابة بنعم، طلب التفاصيل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Bei Ja nach näheren Angaben fragen"
           }
         },
         "en" : {
@@ -180704,61 +180704,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Si responde que sí, pedir detalles"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Si responde que sí, pedir detalles"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Si responde que sí, pedir detalles"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Si oui, demander des précisions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "हाँ होने पर विवरण माँगें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Jika ya, minta keterangan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Se risponde sì, chiedi dettagli"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Se sim, pedir detalhes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Se sim, pedir detalhes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If yes, ask for details"
+            "value" : "Evet ise ayrıntı iste"
           }
         }
       }
@@ -180770,13 +180770,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "عند الإجابة بنعم، يظهر للعميل حقل نصي اختياري."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Antwortet die Person mit Ja, erscheint ein optionales Textfeld."
           }
         },
         "en" : {
@@ -180794,61 +180794,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Si el cliente responde que sí, aparece un campo opcional para escribir."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Si el cliente responde que sí, aparece un campo opcional para escribir."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Si el cliente responde que sí, aparece un campo opcional para escribir."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Si le client répond oui, un champ de texte facultatif s’affiche."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "क्लाइंट के हाँ कहने पर लिखने के लिए एक वैकल्पिक बॉक्स खुलता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Jika klien menjawab ya, muncul kolom teks opsional."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Se il cliente risponde sì, compare un campo facoltativo per scrivere."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Se o cliente responder sim, aparece um campo opcional para escrever."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Se o cliente responder sim, surge um campo opcional para escrever."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A yes opens an optional text box for the client."
+            "value" : "Müşteri evet derse isteğe bağlı bir metin kutusu açılır."
           }
         }
       }
@@ -263312,13 +263312,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "يحجز العملاء بأنفسهم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Deine Kundschaft bucht selbst"
           }
         },
         "en" : {
@@ -263336,43 +263336,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Los clientes reservan por su cuenta"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Los clientes agendan por su cuenta"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Los clientes agendan por su cuenta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Les clients réservent eux-mêmes"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "क्लाइंट ख़ुद बुक करते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Klien memesan sendiri"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "I clienti prenotano da soli"
           }
         },
         "pt-BR" : {
@@ -263384,13 +263384,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Os clientes marcam sozinhos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients book on their own"
+            "value" : "Müşteriler kendileri randevu alır"
           }
         }
       }
@@ -263402,13 +263402,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "تم التوقيع والحفظ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Unterschrieben und abgelegt"
           }
         },
         "en" : {
@@ -263426,43 +263426,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Firmado y archivado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Firmado y archivado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Firmado y archivado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Signé et classé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "हस्ताक्षर हुए, रिकॉर्ड में दर्ज"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Ditandatangani dan tersimpan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Firmato e archiviato"
           }
         },
         "pt-BR" : {
@@ -263474,13 +263474,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "Assinado e arquivado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed and filed"
+            "value" : "İmzalandı, dosyalandı"
           }
         }
       }
@@ -263492,13 +263492,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "يعود العملاء"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Deine Kundschaft kommt wieder"
           }
         },
         "en" : {
@@ -263516,43 +263516,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Los clientes vuelven"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Los clientes vuelven"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Los clientes vuelven"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Les clients reviennent"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "क्लाइंट वापस आते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Klien datang kembali"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "I clienti tornano"
           }
         },
         "pt-BR" : {
@@ -263564,13 +263564,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Os clientes regressam"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients come back"
+            "value" : "Müşteriler geri gelir"
           }
         }
       }
@@ -263582,13 +263582,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "يمتلئ سجل العميل تلقائيًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "Die Akte füllt sich von allein"
           }
         },
         "en" : {
@@ -263606,43 +263606,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "La ficha se rellena sola"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "La ficha se llena sola"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "La ficha se llena sola"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "Le dossier se remplit tout seul"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "क्लाइंट का रिकॉर्ड अपने-आप भरता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "Berkas klien terisi otomatis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "La scheda si compila da sola"
           }
         },
         "pt-BR" : {
@@ -263654,13 +263654,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "A ficha preenche-se sozinha"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The record fills itself in"
+            "value" : "Müşteri dosyası kendiliğinden dolar"
           }
         }
       }
@@ -263672,13 +263672,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "قبل وبعد، في ثوانٍ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Vorher und nachher, in Sekunden"
           }
         },
         "en" : {
@@ -263696,43 +263696,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Antes y después, en segundos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Antes y después, en segundos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Antes y después, en segundos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Avant et après, en quelques secondes"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "पहले और बाद, कुछ ही सेकंड में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Sebelum dan sesudah, dalam hitungan detik"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Prima e dopo, in pochi secondi"
           }
         },
         "pt-BR" : {
@@ -263744,13 +263744,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Antes e depois, em segundos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after, in seconds"
+            "value" : "Öncesi ve sonrası, saniyeler içinde"
           }
         }
       }
@@ -263762,13 +263762,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "كل شيء في سجل واحد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Alles in einer Akte"
           }
         },
         "en" : {
@@ -263786,43 +263786,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Todo en una sola ficha"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Todo en una sola ficha"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Todo en una sola ficha"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Tout dans un seul dossier"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "सब कुछ एक ही रिकॉर्ड में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Semua dalam satu berkas"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Tutto in un’unica scheda"
           }
         },
         "pt-BR" : {
@@ -263834,13 +263834,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Tudo numa só ficha"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All in one record"
+            "value" : "Her şey tek bir dosyada"
           }
         }
       }
@@ -263852,13 +263852,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "إيقاف الرسوم المتحركة مؤقتًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Animation anhalten"
           }
         },
         "en" : {
@@ -263876,43 +263876,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Pausar la animación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Pausar la animación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Pausar la animación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Mettre l’animation en pause"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "एनिमेशन रोकें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Jeda animasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Metti in pausa l’animazione"
           }
         },
         "pt-BR" : {
@@ -263924,13 +263924,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Pausar a animação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause the animation"
+            "value" : "Animasyonu duraklat"
           }
         }
       }
@@ -263942,13 +263942,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "تشغيل الرسوم المتحركة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Animation abspielen"
           }
         },
         "en" : {
@@ -263966,43 +263966,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Reanudar la animación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Reanudar la animación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Reanudar la animación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Reprendre l’animation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "एनिमेशन चलाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Putar animasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Riprendi l’animazione"
           }
         },
         "pt-BR" : {
@@ -264014,13 +264014,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Continuar a animação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Play the animation"
+            "value" : "Animasyonu oynat"
           }
         }
       }
@@ -264032,13 +264032,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "بعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Nachher"
           }
         },
         "en" : {
@@ -264056,43 +264056,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Después"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Después"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Después"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Après"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "बाद"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Sesudah"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Dopo"
           }
         },
         "pt-BR" : {
@@ -264104,13 +264104,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Depois"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "After"
+            "value" : "Sonrası"
           }
         }
       }
@@ -264122,13 +264122,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "قرأتُ وأوافق"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "Ich habe gelesen und bin einverstanden"
           }
         },
         "en" : {
@@ -264146,43 +264146,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "He leído y acepto"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "He leído y acepto"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "He leído y acepto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "J’ai lu et j’accepte"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "मैंने पढ़ लिया है और मैं सहमत हूँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "Saya sudah membaca dan setuju"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "Ho letto e accetto"
           }
         },
         "pt-BR" : {
@@ -264194,13 +264194,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "Li e concordo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have read and agree"
+            "value" : "Okudum ve kabul ediyorum"
           }
         }
       }
@@ -264212,13 +264212,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "حساسية من اللاتكس"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Latexallergie"
           }
         },
         "en" : {
@@ -264236,43 +264236,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Alergia al látex"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Alergia al látex"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Alergia al látex"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Allergie au latex"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "लेटेक्स से एलर्जी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Alergi lateks"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Allergia al lattice"
           }
         },
         "pt-BR" : {
@@ -264284,13 +264284,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Alergia ao látex"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex allergy"
+            "value" : "Lateks alerjisi"
           }
         }
       }
@@ -264302,13 +264302,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "قبل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Vorher"
           }
         },
         "en" : {
@@ -264326,43 +264326,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Avant"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "पहले"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Sebelum"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Prima"
           }
         },
         "pt-BR" : {
@@ -264374,13 +264374,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Antes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Öncesi"
           }
         }
       }
@@ -264482,13 +264482,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "اختيار الساعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Uhrzeit wählen"
           }
         },
         "en" : {
@@ -264506,43 +264506,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Elige la hora"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Elige la hora"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Elige la hora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Choisissez l'heure"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "समय चुनें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Pilih jam"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Scegli l'orario"
           }
         },
         "pt-BR" : {
@@ -264554,13 +264554,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Escolha a hora"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose a time"
+            "value" : "Saati seçin"
           }
         }
       }
@@ -264572,13 +264572,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "سارة أحمد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Anna Weber"
           }
         },
         "en" : {
@@ -264596,43 +264596,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Lucía García"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Mariana López"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Mariana López"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Camille Martin"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "प्रिया शर्मा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Dewi Rahayu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Giulia Rossi"
           }
         },
         "pt-BR" : {
@@ -264644,13 +264644,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Inês Silva"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Emma Reed"
+            "value" : "Elif Yılmaz"
           }
         }
       }
@@ -264662,13 +264662,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "نور حسن"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Lea Schulz"
           }
         },
         "en" : {
@@ -264686,43 +264686,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Marta Ruiz"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Valeria Soto"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Valeria Soto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Léa Bernard"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "नेहा वर्मा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Putri Amalia"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Chiara Conti"
           }
         },
         "pt-BR" : {
@@ -264734,13 +264734,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Marta Costa"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mia Lopez"
+            "value" : "Zeynep Kaya"
           }
         }
       }
@@ -264752,13 +264752,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "ريم خالد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Marie Braun"
           }
         },
         "en" : {
@@ -264776,43 +264776,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Paula Sanz"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Daniela Cruz"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Daniela Cruz"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Manon Petit"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "अंजलि गुप्ता"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Rina Kusuma"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Sara Greco"
           }
         },
         "pt-BR" : {
@@ -264824,13 +264824,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Rita Lopes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chloe Park"
+            "value" : "Ayşe Demir"
           }
         }
       }
@@ -264842,13 +264842,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "أعجبني تنظيف البشرة كثيرًا، شكرًا!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "Die Gesichtsbehandlung war super, danke!"
           }
         },
         "en" : {
@@ -264866,43 +264866,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "¡Me ha encantado la limpieza facial, gracias!"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "¡Me encantó el facial, gracias!"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "¡Me encantó el facial, gracias!"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "J’ai adoré mon soin du visage, merci !"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "फ़ेशियल बहुत अच्छा लगा, शुक्रिया!"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "Suka banget sama facialnya, makasih!"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "Pulizia viso fantastica, grazie!"
           }
         },
         "pt-BR" : {
@@ -264914,13 +264914,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "Adorei a limpeza de pele, obrigada!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loved my facial, thank you!"
+            "value" : "Cilt bakımına bayıldım, teşekkürler!"
           }
         }
       }
@@ -264932,13 +264932,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "إقرار وموافقة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Einverständniserklärung"
           }
         },
         "en" : {
@@ -264956,43 +264956,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Hoja de consentimiento"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Carta de consentimiento"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Carta de consentimiento"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Consentement aux soins"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "सहमति पत्र"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Persetujuan perawatan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Consenso al trattamento"
           }
         },
         "pt-BR" : {
@@ -265004,13 +265004,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Declaração de consentimento"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Treatment consent"
+            "value" : "Uygulama onam formu"
           }
         }
       }
@@ -265022,13 +265022,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "متابعة بعد 4 أسابيع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Folgetermin in 4 Wochen"
           }
         },
         "en" : {
@@ -265046,43 +265046,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Seguimiento en 4 semanas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Seguimiento en 4 semanas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Seguimiento en 4 semanas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Suivi dans 4 semaines"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "4 हफ़्ते में फ़ॉलो-अप"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Tindak lanjut 4 minggu lagi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Richiamo tra 4 settimane"
           }
         },
         "pt-BR" : {
@@ -265094,13 +265094,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "Seguimento em 4 semanas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Follow-up in 4 weeks"
+            "value" : "4 hafta sonra takip"
           }
         }
       }
@@ -265112,13 +265112,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one؟"
+            "value" : "مرحبًا %@! مرّت 4 أسابيع على تنظيف البشرة. هل نحجز الموعد التالي؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Hallo %@! Ihre Gesichtsbehandlung ist schon 4 Wochen her. Möchten Sie den nächsten Termin buchen?"
           }
         },
         "en" : {
@@ -265136,43 +265136,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "¡Hola, %@! Ya han pasado 4 semanas desde tu limpieza facial. ¿Quieres reservar la próxima?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "¡Hola, %@! Ya pasaron 4 semanas desde tu facial. ¿Quieres agendar el siguiente?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "¡Hola, %@! Ya pasaron 4 semanas desde tu facial. ¿Quieres agendar el siguiente?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Bonjour %@ ! Déjà 4 semaines depuis votre soin du visage. Envie de réserver le prochain ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "नमस्ते %@! आपके फ़ेशियल को 4 हफ़्ते हो गए हैं। अगला अपॉइंटमेंट बुक कर दूँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Halo %@! Sudah 4 minggu sejak facial terakhir Anda. Mau buat janji lagi?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Ciao %@! Sono già passate 4 settimane dalla tua pulizia viso. Vuoi prenotare la prossima?"
           }
         },
         "pt-BR" : {
@@ -265184,13 +265184,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Olá, %@! Já passaram 4 semanas desde a sua limpeza de pele. Quer marcar a próxima?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! It’s been 4 weeks since your facial. Want to book your next one?"
+            "value" : "Merhaba %@! Cilt bakımınızın üzerinden 4 hafta geçti. Bir sonraki randevunuzu ayarlayalım mı?"
           }
         }
       }
@@ -265202,13 +265202,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "متاح"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Frei"
           }
         },
         "en" : {
@@ -265226,43 +265226,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Libre"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Libre"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Libre"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Libre"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "खाली"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Kosong"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Libero"
           }
         },
         "pt-BR" : {
@@ -265274,13 +265274,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Livre"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free"
+            "value" : "Boş"
           }
         }
       }
@@ -265292,13 +265292,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "الاسم الكامل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Vollständiger Name"
           }
         },
         "en" : {
@@ -265316,43 +265316,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nombre completo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nombre completo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nombre completo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nom et prénom"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "पूरा नाम"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nama lengkap"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nome e cognome"
           }
         },
         "pt-BR" : {
@@ -265364,13 +265364,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Nome completo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name"
+            "value" : "Ad soyad"
           }
         }
       }
@@ -265382,7 +265382,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "صورة توضيحية"
           }
         },
         "de" : {
@@ -265406,19 +265406,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Imagen ilustrativa"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Imagen ilustrativa"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Imagen ilustrativa"
           }
         },
         "fr" : {
@@ -265430,19 +265430,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "प्रतीकात्मक चित्र"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Ilustrasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Immagine illustrativa"
           }
         },
         "pt-BR" : {
@@ -265454,13 +265454,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Ilustração"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Illustration"
+            "value" : "Temsili görsel"
           }
         }
       }
@@ -265472,13 +265472,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "متطابقة مع صورة «قبل»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Am Vorher-Foto ausgerichtet"
           }
         },
         "en" : {
@@ -265496,43 +265496,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Alineada con la foto de antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Alineada con la foto de antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Alineada con la foto de antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Alignée sur la photo avant"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "पहले वाली फ़ोटो की सीध में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Sejajar dengan foto sebelum"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Allineata alla foto del prima"
           }
         },
         "pt-BR" : {
@@ -265544,13 +265544,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Alinhada com a fotografia de antes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lined up with the before photo"
+            "value" : "Öncesi fotoğrafıyla hizalandı"
           }
         }
       }
@@ -265562,13 +265562,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "رسالة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Nachricht"
           }
         },
         "en" : {
@@ -265586,19 +265586,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Mensaje"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Mensaje"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Mensaje"
           }
         },
         "fr" : {
@@ -265610,19 +265610,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "संदेश"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Ketik pesan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Messaggio"
           }
         },
         "pt-BR" : {
@@ -265634,13 +265634,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Mensagem"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message"
+            "value" : "Mesaj"
           }
         }
       }
@@ -265652,13 +265652,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "الرسالة جاهزة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Nachricht bereit"
           }
         },
         "en" : {
@@ -265676,43 +265676,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Mensaje listo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Mensaje listo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Mensaje listo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Message prêt"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "संदेश तैयार"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Pesan siap"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Messaggio pronto"
           }
         },
         "pt-BR" : {
@@ -265724,13 +265724,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Mensagem pronta"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message ready"
+            "value" : "Mesaj hazır"
           }
         }
       }
@@ -265742,13 +265742,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "أُرسلت الرسالة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Nachricht gesendet"
           }
         },
         "en" : {
@@ -265766,43 +265766,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Mensaje enviado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Mensaje enviado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Mensaje enviado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Message envoyé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "संदेश भेजा गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Pesan terkirim"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Messaggio inviato"
           }
         },
         "pt-BR" : {
@@ -265814,13 +265814,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Mensagem enviada"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Message sent"
+            "value" : "Mesaj gönderildi"
           }
         }
       }
@@ -265832,13 +265832,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "العطور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Duftstoffe"
           }
         },
         "en" : {
@@ -265856,43 +265856,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Fragancias"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Fragancias"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Fragancias"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Parfums"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "ख़ुशबू"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Pewangi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Profumi"
           }
         },
         "pt-BR" : {
@@ -265904,13 +265904,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Fragrâncias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragrance"
+            "value" : "Parfüm"
           }
         }
       }
@@ -265922,7 +265922,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "اللاتكس"
           }
         },
         "de" : {
@@ -265946,19 +265946,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Látex"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Látex"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Látex"
           }
         },
         "fr" : {
@@ -265970,19 +265970,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "लेटेक्स"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Lateks"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Lattice"
           }
         },
         "pt-BR" : {
@@ -265994,13 +265994,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Látex"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Latex"
+            "value" : "Lateks"
           }
         }
       }
@@ -266012,13 +266012,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "لا شيء"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Keine"
           }
         },
         "en" : {
@@ -266036,43 +266036,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Ninguna"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Ninguna"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Ninguna"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Aucune"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "कोई नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Tidak ada"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Nessuna"
           }
         },
         "pt-BR" : {
@@ -266084,13 +266084,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Nenhuma"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "None"
+            "value" : "Yok"
           }
         }
       }
@@ -266102,13 +266102,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies؟"
+            "value" : "هل لديكم أي حساسية؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Haben Sie Allergien?"
           }
         },
         "en" : {
@@ -266126,43 +266126,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "¿Tienes alguna alergia?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "¿Tienes alguna alergia?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "¿Tienes alguna alergia?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Avez-vous des allergies ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "कोई एलर्जी है?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Ada alergi?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Hai qualche allergia?"
           }
         },
         "pt-BR" : {
@@ -266174,13 +266174,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Tem alguma alergia?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Any allergies?"
+            "value" : "Alerjiniz var mı?"
           }
         }
       }
@@ -266192,13 +266192,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "السؤال 1 من 3"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Frage 1 von 3"
           }
         },
         "en" : {
@@ -266216,43 +266216,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Pregunta 1 de 3"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Pregunta 1 de 3"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Pregunta 1 de 3"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Question 1 sur 3"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "सवाल 1/3"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Pertanyaan 1 dari 3"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Domanda 1 di 3"
           }
         },
         "pt-BR" : {
@@ -266264,13 +266264,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Pergunta 1 de 3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question 1 of 3"
+            "value" : "Soru 1/3"
           }
         }
       }
@@ -266282,13 +266282,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "للتذكّر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Dran denken"
           }
         },
         "en" : {
@@ -266306,43 +266306,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Para recordar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Para recordar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Para recordar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "À retenir"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "याद रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Perlu diingat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Da ricordare"
           }
         },
         "pt-BR" : {
@@ -266354,13 +266354,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Para lembrar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remember"
+            "value" : "Unutmayın"
           }
         }
       }
@@ -266372,13 +266372,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "مُرسلة منك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Von dir gesendet"
           }
         },
         "en" : {
@@ -266396,43 +266396,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Enviado por ti"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Enviado por ti"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Enviado por ti"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Envoyé par vous"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "आपने भेजा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Dikirim olehmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Inviato da te"
           }
         },
         "pt-BR" : {
@@ -266444,13 +266444,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Enviada por si"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent by you"
+            "value" : "Siz gönderdiniz"
           }
         }
       }
@@ -266462,13 +266462,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "تنظيف البشرة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Gesichtsbehandlung"
           }
         },
         "en" : {
@@ -266486,7 +266486,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Limpieza facial"
           }
         },
         "es-419" : {
@@ -266504,13 +266504,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Soin du visage"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "फ़ेशियल"
           }
         },
         "id" : {
@@ -266522,7 +266522,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Pulizia viso"
           }
         },
         "pt-BR" : {
@@ -266534,13 +266534,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Limpeza de pele"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facial"
+            "value" : "Cilt bakımı"
           }
         }
       }
@@ -266552,13 +266552,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "مانيكير"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "Maniküre"
           }
         },
         "en" : {
@@ -266576,7 +266576,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "Manicura"
           }
         },
         "es-419" : {
@@ -266594,19 +266594,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "Manucure"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "मैनीक्योर"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "Manikur"
           }
         },
         "it" : {
@@ -266630,7 +266630,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manicure"
+            "value" : "Manikür"
           }
         }
       }
@@ -266642,13 +266642,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "تشكيل الحواجب"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Augenbrauen formen"
           }
         },
         "en" : {
@@ -266666,43 +266666,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Diseño de cejas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Diseño de cejas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Diseño de cejas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Restructuration des sourcils"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "आइब्रो शेपिंग"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Desain Alis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Modellatura sopracciglia"
           }
         },
         "pt-BR" : {
@@ -266714,13 +266714,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Design de sobrancelhas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brow Shaping"
+            "value" : "Kaş Tasarımı"
           }
         }
       }
@@ -266732,13 +266732,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "التوقيع بالإصبع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Mit dem Finger unterschreiben"
           }
         },
         "en" : {
@@ -266756,43 +266756,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Firma con el dedo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Firma con el dedo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Firma con el dedo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Signez avec le doigt"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "उँगली से हस्ताक्षर करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Tanda tangani dengan jari"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Firma con il dito"
           }
         },
         "pt-BR" : {
@@ -266804,13 +266804,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Assine com o dedo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign with your finger"
+            "value" : "Parmağınızla imzalayın"
           }
         }
       }
@@ -266822,13 +266822,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "موقَّعة · اليوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Unterschrieben · heute"
           }
         },
         "en" : {
@@ -266846,43 +266846,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Firmado · hoy"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Firmado · hoy"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Firmado · hoy"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Signé · aujourd’hui"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "हस्ताक्षरित · आज"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Ditandatangani · hari ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Firmato · oggi"
           }
         },
         "pt-BR" : {
@@ -266894,13 +266894,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "Assinado · hoje"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed · today"
+            "value" : "İmzalandı · bugün"
           }
         }
       }
@@ -266912,13 +266912,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "اليوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Heute"
           }
         },
         "en" : {
@@ -266936,43 +266936,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Hoy"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Hoy"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Hoy"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Aujourd’hui"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "आज"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Hari ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Oggi"
           }
         },
         "pt-BR" : {
@@ -266984,13 +266984,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Hoje"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Today"
+            "value" : "Bugün"
           }
         }
       }
@@ -267002,13 +267002,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "عبر رابطك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "über deinen Link"
           }
         },
         "en" : {
@@ -267026,43 +267026,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "desde tu enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "desde tu enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "desde tu enlace"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "via votre lien"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "आपके लिंक से"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "lewat tautanmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "dal tuo link"
           }
         },
         "pt-BR" : {
@@ -267074,13 +267074,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "pelo seu link"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "via your link"
+            "value" : "bağlantınızdan"
           }
         }
       }
@@ -267092,13 +267092,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar؛ their health form and signed consent are filed in their record؛ before and after photos line up؛ and a follow-up message goes out on WhatsApp."
+            "value" : "رسوم متحركة قصيرة: يحجز عميل عبر رابطك فيظهر الموعد في تقويمك؛ وتُحفظ استمارته الصحية وموافقته الموقّعة في سجله؛ وتتطابق صور قبل وبعد؛ وتُرسل رسالة متابعة عبر واتساب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Kurze Animation: Jemand bucht über deinen Link, und der Termin erscheint in deinem Kalender; Anamnesebogen und unterschriebene Einwilligung landen in der Akte; Vorher- und Nachher-Fotos werden genau ausgerichtet; und eine Nachricht zum Folgetermin geht per WhatsApp raus."
           }
         },
         "en" : {
@@ -267116,61 +267116,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Animación breve: un cliente reserva desde tu enlace y la cita aparece en tu agenda; el cuestionario de salud y el consentimiento firmado quedan en la ficha del cliente; las fotos de antes y después se alinean; y sale un mensaje de seguimiento por WhatsApp."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Animación breve: un cliente agenda desde tu enlace y la cita aparece en tu agenda; el cuestionario de salud y el consentimiento firmado quedan en la ficha del cliente; las fotos de antes y después se alinean; y sale un mensaje de seguimiento por WhatsApp."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Animación breve: un cliente agenda desde tu enlace y la cita aparece en tu agenda; el cuestionario de salud y el consentimiento firmado quedan en la ficha del cliente; las fotos de antes y después se alinean; y sale un mensaje de seguimiento por WhatsApp."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Courte animation : un client réserve via votre lien et le rendez-vous apparaît dans votre agenda ; son questionnaire santé et son consentement signé sont classés dans son dossier ; les photos avant et après s’alignent ; et un message de suivi part sur WhatsApp."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "छोटा एनिमेशन: एक क्लाइंट आपके लिंक से बुक करते हैं और अपॉइंटमेंट आपके कैलेंडर में आ जाता है; उनका स्वास्थ्य फ़ॉर्म और हस्ताक्षर वाली सहमति उनके रिकॉर्ड में दर्ज हो जाते हैं; पहले और बाद की फ़ोटो एक सीध में आ जाती हैं; और WhatsApp पर फ़ॉलो-अप संदेश चला जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Animasi singkat: klien memesan lewat tautanmu dan janji temunya muncul di kalendermu; formulir kesehatan dan persetujuan yang sudah ditandatangani tersimpan di berkas klien; foto sebelum dan sesudah disejajarkan; lalu pesan tindak lanjut terkirim lewat WhatsApp."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Breve animazione: un cliente prenota dal tuo link e l’appuntamento compare nella tua agenda; il questionario salute e il consenso firmato finiscono nella scheda del cliente; le foto prima e dopo si allineano; e parte un messaggio di richiamo su WhatsApp."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Animação de 15 segundos: o cliente agenda pelo seu link e o horário entra na sua agenda; o formulário de saúde e o termo assinado entram na ficha do cliente; as fotos de antes e depois se alinham; e a mensagem de retorno sai pelo WhatsApp."
+            "value" : "Animação curta: o cliente agenda pelo seu link e o horário entra na sua agenda; o formulário de saúde e o termo assinado entram na ficha do cliente; as fotos de antes e depois se alinham; e a mensagem de retorno sai pelo WhatsApp."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Animação curta: um cliente marca pelo seu link e a marcação aparece na sua agenda; o questionário de saúde e o consentimento assinado ficam na ficha do cliente; as fotografias de antes e depois alinham-se; e sai uma mensagem de seguimento pelo WhatsApp."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A short animation: a client books through your link and the visit appears in your calendar; their health form and signed consent are filed in their record; before and after photos line up; and a follow-up message goes out on WhatsApp."
+            "value" : "Kısa animasyon: bir müşteri bağlantınızdan randevu alır ve ziyaret takviminizde görünür; sağlık formu ve imzalı onam müşteri dosyasına kaydedilir; öncesi ve sonrası fotoğrafları hizalanır; WhatsApp üzerinden bir takip mesajı gider."
           }
         }
       }
