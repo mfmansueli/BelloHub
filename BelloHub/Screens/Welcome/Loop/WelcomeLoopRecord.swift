@@ -12,26 +12,35 @@ struct WelcomeLoopRecord: View {
     let time: Double
     let sample: WelcomeLoopSample
     let scale: WelcomeLoopScale
+    /// The open conversation over the record, when it is at rest: the rows wholly under it draw nothing and are left
+    /// out, as every piece that does not show is.
+    var coveredBy: CGRect?
 
     private typealias Places = WelcomeLoopGeometry
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            let header = WelcomeLoopTracks.frame(.recordHeader, at: time)
-            if header.isShown { self.header.loopPiece(Places.recordHeaderRect, header, scale: scale) }
-            let label = WelcomeLoopTracks.frame(.rememberLabel, at: time)
-            if label.isShown { remember.loopPiece(Places.rememberRect, label, scale: scale) }
+            row(.recordHeader, at: Places.recordHeaderRect) { header }
+            row(.rememberLabel, at: Places.rememberRect) { remember }
             allergy
-            let document = WelcomeLoopTracks.frame(.documentRow, at: time)
-            if document.isShown { documentRow.loopPiece(Places.documentRect, document, scale: scale) }
-            let photo = WelcomeLoopTracks.frame(.photoRow, at: time)
-            if photo.isShown {
+            row(.documentRow, at: Places.documentRect) { documentRow }
+            row(.photoRow, at: Places.photoRect, anchor: .topLeading) {
                 WelcomeLoopCompare(position: 0.5, sample: sample, scale: scale)
                     .clipShape(RoundedRectangle(cornerRadius: scale(Radius.control), style: .continuous))
-                    .loopPiece(Places.photoRect, photo, anchor: .topLeading, scale: scale)
             }
-            let followUp = WelcomeLoopTracks.frame(.followUpRow, at: time)
-            if followUp.isShown { followUpRow.loopPiece(Places.followUpRect, followUp, scale: scale) }
+            row(.followUpRow, at: Places.followUpRect) { followUpRow }
+        }
+    }
+
+    /// A row at its place, moved by its track: left out while it does not show, and while the open conversation
+    /// covers it whole.
+    @ViewBuilder
+    private func row(
+        _ part: WelcomeLoopPart, at rect: CGRect, anchor: UnitPoint = .center, @ViewBuilder _ content: () -> some View
+    ) -> some View {
+        let frame = WelcomeLoopTracks.frame(part, at: time)
+        if frame.isShown, !(coveredBy?.contains(rect) ?? false) {
+            content().loopPiece(rect, frame, anchor: anchor, scale: scale)
         }
     }
 
@@ -141,10 +150,12 @@ struct WelcomeLoopRecord: View {
                 ZStack(alignment: .leading) {
                     let ready = WelcomeLoopTracks.frame(.followUpReady, at: time)
                     let sent = WelcomeLoopTracks.frame(.followUpSent, at: time)
-                    Text(sample.messageReady)
-                        .font(WelcomeLoopTypography.sans(scale(13)))
-                        .foregroundStyle(Palette.ink2)
-                        .opacity(ready.opacity)
+                    if ready.isShown {
+                        Text(sample.messageReady)
+                            .font(WelcomeLoopTypography.sans(scale(13)))
+                            .foregroundStyle(Palette.ink2)
+                            .opacity(ready.opacity)
+                    }
                     if sent.isShown { done(sample.messageSent).opacity(sent.opacity) }
                 }
             }

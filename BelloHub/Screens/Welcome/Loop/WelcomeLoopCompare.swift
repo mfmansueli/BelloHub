@@ -24,7 +24,7 @@ struct WelcomeLoopCompare: View {
                 pictures(width: proxy.size.width)
                     .environment(\.layoutDirection, .leftToRight)
                     .scaleEffect(x: scale.isRightToLeft ? -1 : 1)
-                labels
+                if labelsOpacity > 0.001 { labels }
             }
         }
         .accessibilityHidden(true)

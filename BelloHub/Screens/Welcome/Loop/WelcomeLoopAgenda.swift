@@ -19,10 +19,10 @@ struct WelcomeLoopAgenda: View {
     var body: some View {
         let rest = WelcomeLoopTracks.frame(.agendaRest, at: time)
         VStack(spacing: 0) {
-            header.loopMoved(rest, scale: scale)
-            row(index: 0).loopMoved(rest, scale: scale)
+            stepsBack(rest, height: Places.agendaHeader) { header }
+            stepsBack(rest, height: Places.agendaRow) { row(index: 0) }
             bookedRow(rest: rest)
-            row(index: 1).loopMoved(rest, scale: scale)
+            stepsBack(rest, height: Places.agendaRow) { row(index: 1) }
         }
         .padding(.top, scale(Places.agendaTopInset))
         .padding(.horizontal, scale(Places.cardInset))
@@ -57,7 +57,7 @@ struct WelcomeLoopAgenda: View {
     /// 10:00: free, then hers.
     private func bookedRow(rest: WelcomeLoopFrame) -> some View {
         HStack(spacing: scale(Places.columnGap)) {
-            timeLabel(sample.agendaTimes[1]).loopMoved(rest, scale: scale)
+            stepsBack(rest, width: Places.timeColumn) { timeLabel(sample.agendaTimes[1]) }
             ZStack(alignment: .leading) {
                 let free = WelcomeLoopTracks.frame(.freeBox, at: time)
                 if free.isShown { freeBox.opacity(free.opacity) }
@@ -74,7 +74,22 @@ struct WelcomeLoopAgenda: View {
             }
         }
         .frame(height: scale(Places.agendaRow))
-        .overlay(alignment: .top) { separator.loopMoved(rest, scale: scale) }
+        .overlay(alignment: .top) { if rest.isShown { separator.loopMoved(rest, scale: scale) } }
+    }
+
+    /// A part of the agenda that steps back while the booking becomes the record. Once gone it leaves only its place,
+    /// so the booked row stays where the pieces land, and no hidden copy of its words lies under the record (the
+    /// snapshot sweep cannot tell a hidden word under a shown one from an overlap, and the stage draws only what
+    /// shows).
+    @ViewBuilder
+    private func stepsBack(
+        _ rest: WelcomeLoopFrame, width: CGFloat? = nil, height: CGFloat? = nil, @ViewBuilder _ part: () -> some View
+    ) -> some View {
+        if rest.isShown {
+            part().loopMoved(rest, scale: scale)
+        } else {
+            Color.clear.frame(width: width.map { scale($0) }, height: height.map { scale($0) })
+        }
     }
 
     private var freeBox: some View {

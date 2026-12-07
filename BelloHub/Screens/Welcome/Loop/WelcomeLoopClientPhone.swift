@@ -17,10 +17,10 @@ struct WelcomeLoopClientPhone: View {
     var body: some View {
         let screen = RoundedRectangle(cornerRadius: scale(31), style: .continuous)
         ZStack(alignment: .top) {
-            page(.bookingPage, under: .questionPage) {
+            page(.bookingPage, under: [.questionPage, .consentPage]) {
                 WelcomeLoopBookingPage(time: time, sample: sample, scale: scale)
             }
-            page(.questionPage, under: .consentPage) {
+            page(.questionPage, under: [.consentPage]) {
                 WelcomeLoopQuestionPage(time: time, sample: sample, scale: scale)
             }
             page(.consentPage) { WelcomeLoopConsentPage(time: time, sample: sample, scale: scale) }
@@ -37,14 +37,15 @@ struct WelcomeLoopClientPhone: View {
         .shadow(color: WelcomeLoopPalette.phoneShadow, radius: scale(20), y: scale(20))
     }
 
-    /// A page while some of it shows: not while it is off the screen, nor once the page that slides over it (`next`)
-    /// covers it whole.
+    /// A page while some of it shows: not while it is off the screen, nor once a page that slides over it (`later`)
+    /// covers it whole. Any later page, not only the next: the booking page still waits under the form while the
+    /// consent covers both.
     @ViewBuilder
     private func page(
-        _ part: WelcomeLoopPart, under next: WelcomeLoopPart? = nil, @ViewBuilder content: () -> some View
+        _ part: WelcomeLoopPart, under later: [WelcomeLoopPart] = [], @ViewBuilder content: () -> some View
     ) -> some View {
         let frame = WelcomeLoopTracks.frame(part, at: time)
-        let covered = next.map { abs(WelcomeLoopTracks.frame($0, at: time).dx) < 0.5 } ?? false
+        let covered = later.contains { abs(WelcomeLoopTracks.frame($0, at: time).dx) < 0.5 }
         if frame.isShown, !covered, abs(frame.dx) < Double(Places.phoneScreen.width) {
             content()
                 .padding(.top, scale(Places.pageTop))

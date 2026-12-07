@@ -24,7 +24,7 @@ struct WelcomeLoopScene: View {
                 .loopPiece(
                     CGRect(x: 0, y: Places.cardTop, width: Places.width, height: Places.agendaHeight), scale: scale
                 )
-            WelcomeLoopRecord(time: time, sample: sample, scale: scale)
+            WelcomeLoopRecord(time: time, sample: sample, scale: scale, coveredBy: chatCover)
             seal
             piece(.clientPhone, Places.clientPhone, anchor: .topLeading) {
                 WelcomeLoopClientPhone(time: time, sample: sample, scale: scale)
@@ -40,6 +40,15 @@ struct WelcomeLoopScene: View {
         .frame(width: scale(Places.width), height: scale(Places.height), alignment: .topLeading)
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
+    }
+
+    /// Where the conversation hides what is under it: while it is open at rest (in place, full size, opaque), the
+    /// record's rows below it are left out, so the stage draws only what shows.
+    private var chatCover: CGRect? {
+        let chat = WelcomeLoopTracks.frame(.chat, at: time)
+        let isAtRest = chat.opacity > 0.999 && abs(chat.dx) < 0.001 && abs(chat.dy) < 0.001
+            && abs(chat.scaleX - 1) < 0.001 && abs(chat.scaleY - 1) < 0.001
+        return isAtRest ? Places.chat : nil
     }
 
     /// The card the agenda and the record share: it grows with the record and its light crosses it once complete.
