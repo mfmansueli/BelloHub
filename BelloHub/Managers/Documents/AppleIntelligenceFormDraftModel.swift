@@ -7,38 +7,33 @@ import Foundation
 import FoundationModels
 
 /// The on-device Foundation Models layer (D189). Asks `SystemLanguageModel.default` at the moment of use whether it
-/// is available, and for the form's language. The prompt holds only the lines of her form; nothing else of the app,
-/// and nothing of any client, ever goes in. The model runs on the iPhone: nothing leaves it.
+/// is available, and for the form's language. Each prompt holds only a few flagged items of her form, in its words
+/// (form import fidelity, C8); nothing else of the app, and nothing of any client, ever goes in. The model runs on the
+/// iPhone: nothing leaves it.
 @MainActor
 struct AppleIntelligenceFormDraftModel: FormDraftModel {
-    /// The answers the model may give for a question's kind.
+    /// The verdicts the model may give.
     @Generable
-    enum DraftKind {
-        case yesNo
-        case singleChoice
-        case multipleChoice
-        case text
-        case number
+    enum Verdict {
+        case one
+        case several
+        case question
+        case heading
+        case instruction
     }
 
     @Generable
-    struct DraftQuestion {
-        @Guide(description: "The question exactly as written on the form, in the form's language.")
-        var text: String
-        @Guide(description: "How it is answered on the form.")
-        var kind: DraftKind
-        @Guide(description: "The choices written on the form for this question, exactly as written. Empty if none.")
-        var options: [String]
+    struct Decision {
+        @Guide(description: "The item's number, as given.")
+        var number: Int
+        var verdict: Verdict
     }
 
     @Generable
-    struct DraftForm {
-        @Guide(description: "Every question of the form, in the order it asks them.")
-        var questions: [DraftQuestion]
+    struct Decisions {
+        @Guide(description: "One decision for each item, in the order given.")
+        var decisions: [Decision]
     }
-
-    /// The lines given to the model at most: a form, not a book, and the context window is small.
-    static let maximumLines = 120
 
     func availability(for locale: Locale) -> FormDraftModelAvailability {
         let model = SystemLanguageModel.default
@@ -56,34 +51,42 @@ struct AppleIntelligenceFormDraftModel: FormDraftModel {
         }
     }
 
-    func questions(from lines: [String], locale: Locale) async throws -> [CustomFormQuestion] {
+    func decide(_ checks: [FormDraftCheck], locale: Locale) async throws -> [FormDraftVerdict] {
+        // A new session per chunk: each request starts with an empty context.
         let session = LanguageModelSession(instructions: """
-            You copy the questions of a paper form into a list. Copy each question's words exactly as written, in \
-            the form's language. Never add, rename, translate, explain, judge or conclude anything. Skip name, date, \
-            signature, phone, e-mail and address lines, headings and declarations.
+            You read items of a client form, exactly as written. For an item marked [choice], answer one if the \
+            client picks a single answer, or several if she may pick more than one. For an item marked [line], \
+            answer question if the client answers it, heading if it names a group of questions, or instruction if \
+            it only tells her something. Never write words of your own.
             """)
-        let form = lines.prefix(Self.maximumLines).joined(separator: "\n")
-        let response = try await session.respond(to: form, generating: DraftForm.self)
-        return response.content.questions.map(Self.question)
+        let prompt = checks.map(Self.line).joined(separator: "\n")
+        let response = try await session.respond(to: prompt, generating: Decisions.self)
+        let asked = Dictionary(uniqueKeysWithValues: checks.map { ($0.index, $0.question) })
+        return response.content.decisions.compactMap { decision in
+            guard let question = asked[decision.number] else { return nil }
+            let choice = Self.choice(decision.verdict)
+            let fits = question == .oneOrSeveral ? choice == .one || choice == .several : choice != .one
+                && choice != .several
+            return fits ? FormDraftVerdict(index: decision.number, choice: choice) : nil
+        }
     }
 
-    private static func question(_ draft: DraftQuestion) -> CustomFormQuestion {
-        let options = draft.options.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        switch draft.kind {
-        case .yesNo:
-            return CustomFormQuestion(text: draft.text, kind: .yesNo, options: [.yes, .no])
-        case .singleChoice where options.count >= 2:
-            return CustomFormQuestion(
-                text: draft.text, kind: .singleChoice, options: options.map { FormOption(text: $0) }
-            )
-        case .multipleChoice where options.count >= 2:
-            return CustomFormQuestion(
-                text: draft.text, kind: .multipleChoice, options: options.map { FormOption(text: $0) }
-            )
-        case .number:
-            return CustomFormQuestion(text: draft.text, kind: .number)
-        case .singleChoice, .multipleChoice, .text:
-            return CustomFormQuestion(text: draft.text, kind: .text)
+    private static func line(_ check: FormDraftCheck) -> String {
+        switch check.question {
+        case .oneOrSeveral:
+            "#\(check.index) [choice] \(check.text) — " + check.options.joined(separator: " / ")
+        case .whatIsIt:
+            "#\(check.index) [line] \(check.text)"
+        }
+    }
+
+    private static func choice(_ verdict: Verdict) -> FormDraftVerdict.Choice {
+        switch verdict {
+        case .one: .one
+        case .several: .several
+        case .question: .question
+        case .heading: .heading
+        case .instruction: .instruction
         }
     }
 
