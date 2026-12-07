@@ -53,7 +53,7 @@ final class RootViewModel {
             await appLock.prepareForLaunch()
             if !appLock.isLocked { await profile.load() }
         } else {
-            await prepareKeysForResumedSetup()
+            await prepareKeysForSetup()
         }
     }
 
@@ -77,10 +77,11 @@ final class RootViewModel {
             await appLock.openAfterSignIn()
             await profile.load()
         } else {
-            // A phone that has never had a key creates one now. A phone that lost its key must restore it instead
-            // (S10): `createIfMissing` is only safe because no record can exist yet on a first sign-in.
-            prepareKeys(createIfMissing: true)
-            session.claimWorkspace()
+            // A phone that has never had a key creates one now, but only while the vault holds nothing sealed. On her
+            // second iPhone (same Apple Account) her records arrive from iCloud (D102) before her key arrives from
+            // iCloud Keychain: a key made here then opened none of them and could take the place of hers in iCloud
+            // Keychain (owner's iPhone 15 Pro, 2026-12-07). Then Locked waits for her key, or takes the 12 words.
+            await prepareKeysForSetup()
         }
     }
 
@@ -99,7 +100,11 @@ final class RootViewModel {
 
     // MARK: - Setup and lock
 
-    func didFinishSetup() {
+    /// The setup ended: her own, or "Open my workspace" with the records that arrived from iCloud (D102). Those may be
+    /// sealed with her other iPhone's key, so the key here is checked before the app opens (D201): a key that opens
+    /// none of them leaves memory and Locked asks for hers instead of an app that cannot read her clients.
+    func didFinishSetup() async {
+        await appLock.verifyKeyOpensVault()
         session.completeSetup()
     }
 
@@ -139,11 +144,11 @@ final class RootViewModel {
 
     // MARK: - Vault keys
 
-    /// The app was killed (or reinstalled) during the onboarding: only `didSignIn` used to install the keys, so the
-    /// resumed setup ran with an empty key holder and every sealed write failed (ENTRY-ACCOUNT-02). A key that is
-    /// gone is created again only while the vault holds nothing it could have sealed; otherwise the 12 words must
-    /// bring the old one back, or her imported clients would become unreadable.
-    private func prepareKeysForResumedSetup() async {
+    /// The keys of a setup, at the sign-in and when the app was killed (or reinstalled) during the onboarding (only
+    /// `didSignIn` used to install them, so a resumed setup ran with an empty key holder and every sealed write
+    /// failed, ENTRY-ACCOUNT-02). A key is created only while the vault holds nothing it could have sealed; otherwise
+    /// her own key must come back (iCloud Keychain, or the 12 words), or her clients would stay unreadable.
+    private func prepareKeysForSetup() async {
         defer { session.claimWorkspace() }
         prepareKeys(createIfMissing: false)
         guard keyManager.status == .needsRestore else { return }

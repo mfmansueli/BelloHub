@@ -29,14 +29,16 @@ struct RootViewModelTests {
     /// A phone whose saved session is `userID`. The key store is **not** read before `start()`: nothing is installed
     /// in memory, as after a cold launch.
     private func makeRig(
-        userID: String? = "pro-a", seed: Data? = Self.seed,
+        userID: String? = "pro-a", seed: Data? = Self.seed, keyCheck: FakeVaultKeyCheck? = nil,
         farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil }
     ) -> Rig {
         let suite = "test.root.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let store = InMemoryKeyStore(seed: seed)
         let keys = KeyManager(store: store)
-        let lock = AppLockService(keyManager: keys, biometrics: FakeBiometrics([.success]), defaults: defaults)
+        let lock = AppLockService(
+            keyManager: keys, keyCheck: keyCheck, biometrics: FakeBiometrics([.success]), defaults: defaults
+        )
         let provider = FakeAuthProvider(user: userID.map { AuthUser(id: $0, method: .apple) })
         let session = SessionService(provider: provider, defaults: defaults)
         let repository = InMemoryClientRecordRepository()
@@ -90,6 +92,49 @@ struct RootViewModelTests {
         #expect(try rig.store.loadSeed() == nil)
     }
 
+    // MARK: - Her second iPhone (D201, owner's iPhone 15 Pro, 2026-12-07)
+
+    @Test("A first sign-in on her second iPhone, with her records already here from iCloud, waits for her key")
+    func secondIPhoneWaitsForHerKey() async throws {
+        let rig = makeRig(seed: nil)
+        defer { rig.cleanUp() }
+        _ = try await rig.repository.save(makeClient())
+        await rig.session.restore()
+
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .locked)
+        #expect(rig.lock.failure == .keyMissing)
+        #expect(try rig.store.loadSeed() == nil, "no key of its own, which would open none of her records")
+    }
+
+    @Test("A first sign-in on a new iPhone with nothing in the vault still makes her key")
+    func firstIPhoneMakesTheKey() async throws {
+        let rig = makeRig(seed: nil)
+        defer { rig.cleanUp() }
+        await rig.session.restore()
+
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        #expect(try rig.store.loadSeed() != nil)
+    }
+
+    @Test("Opening the records that arrived from iCloud with a key that opens none of them goes to Locked, not in")
+    func openWorkspaceWithAnotherKey() async {
+        let rig = makeRig(keyCheck: FakeVaultKeyCheck(opens: false))
+        defer { rig.cleanUp() }
+        await rig.model.start()
+        #expect(rig.model.stage == .setup)
+
+        await rig.model.didFinishSetup()
+
+        #expect(rig.model.stage == .locked)
+        #expect(rig.lock.failure == .keyMismatch)
+        #expect(rig.keys.status == .locked)
+    }
+
     // MARK: - Lock during the setup
 
     @Test("Leaving the app during the setup never locks it: no client exists yet and its keys stay")
@@ -114,7 +159,7 @@ struct RootViewModelTests {
         defer { rig.cleanUp() }
         rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
         await rig.model.start()
-        rig.model.didFinishSetup()
+        await rig.model.didFinishSetup()
         #expect(rig.model.stage == .app)
 
         rig.model.sceneDidLeave()

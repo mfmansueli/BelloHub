@@ -104,6 +104,15 @@ final class AppLockService {
         }
     }
 
+    /// The keys were installed outside the Locked screen (a setup's own, `KeyManager.prepare`): the check an unlock
+    /// makes, before the app opens. A key that opens none of her records leaves memory and Locked shows why (D201).
+    func verifyKeyOpensVault() async {
+        guard let keyCheck, keyManager.status == .unlocked, await !keyCheck.keyOpensVault() else { return }
+        keyManager.lock()
+        failure = .keyMismatch
+        isLocked = true
+    }
+
     func lockNow() {
         keyManager.lock()
         failure = nil

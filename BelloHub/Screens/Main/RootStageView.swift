@@ -85,7 +85,8 @@ struct RootStageView: View {
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
                     slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
                     toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
-                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
+                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved,
+                    onFinished: { Task { await model.didFinishSetup() } },
                     onExit: { model.signOut() }
                 )
             case .locked:
