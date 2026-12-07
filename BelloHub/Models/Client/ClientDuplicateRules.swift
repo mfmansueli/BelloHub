@@ -43,6 +43,14 @@ enum ClientDuplicateRules {
         return (fresh, duplicates)
     }
 
+    /// The others with `client`'s phone first, each group in the order given: in "Merge with a duplicate", the same
+    /// person filed twice (on two devices, D208) is the first one offered.
+    static func samePhoneFirst(_ others: [Client], as client: Client?) -> [Client] {
+        guard let phone = normalized(client?.phoneE164) else { return others }
+        let same = others.filter { normalized($0.phoneE164) == phone }
+        return same + others.filter { normalized($0.phoneE164) != phone }
+    }
+
     private static func normalized(_ phone: String?) -> String? {
         guard let phone = phone?.trimmingCharacters(in: .whitespaces), !phone.isEmpty else { return nil }
         return phone

@@ -125,6 +125,26 @@ struct VaultTwoCopiesTests {
         #expect(try await first.repository.recordTemplate()?.fields == mine.fields)
     }
 
+    @Test("A booking filed on both iPhones before either had the other's is one client and one visit (D208)")
+    func bookingFiledTwice() async throws {
+        let first = try makeIPhone()
+        let second = try makeIPhone()
+        defer { remove(first, second) }
+        let booking = makeIncomingBooking(id: "9sRLPoW3HNk9C0TPF0Gr", status: .confirmed)
+        for phone in [first, second] {
+            let plan = BookingImporter.plan(bookings: [booking], appointments: [], clients: [], services: [],
+                                            now: clock.now)
+            for client in plan.newClients { try await phone.repository.save(client) }
+            for visit in plan.appointments { try await phone.repository.save(visit) }
+            clock.advance(by: 5)
+        }
+        try first.arrive(from: second)
+
+        #expect(try first.copies(.client) == 2)
+        #expect(try await first.repository.allClients().count == 1)
+        #expect(try await first.repository.linkedAppointments().count == 1)
+    }
+
     @Test("Deleting a record deletes every copy of it, so an older one never comes back")
     func deleteEveryCopy() async throws {
         let first = try makeIPhone()

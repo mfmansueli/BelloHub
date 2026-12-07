@@ -81,7 +81,8 @@ final class ClientMergeViewModel {
         do {
             let all = try await repository.allClients()
             kept = all.first { $0.id == keptID }
-            candidates = ClientSort.sorted(all.filter { $0.id != keptID })
+            let others = ClientSort.sorted(all.filter { $0.id != keptID })
+            candidates = ClientDuplicateRules.samePhoneFirst(others, as: kept)
             isLoading = false
             errorMessage = nil
         } catch {

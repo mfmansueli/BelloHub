@@ -129,6 +129,7 @@ enum BookingImporter {
     ) -> UUID {
         if let phone = normalized(booking.client.phone), let known = byPhone[phone] { return known }
         let client = Client(
+            id: clientID(forBooking: booking.id),
             name: booking.client.name, phoneE164: normalized(booking.client.phone),
             email: booking.client.email, source: .bookingLink, createdAt: booking.createdAt
         )
@@ -137,8 +138,19 @@ enum BookingImporter {
         return client.id
     }
 
+    /// D208: the client and the visit a booking makes have the same ids on every device, so two iPhones that file the
+    /// same booking before either has the other's make one client and one visit (the owner's two "iago Botton").
+    static func clientID(forBooking bookingID: String) -> UUID {
+        StableUUID.make("bellohub.bookingClient.\(bookingID)")
+    }
+
+    static func visitID(forBooking bookingID: String) -> UUID {
+        StableUUID.make("bellohub.bookingVisit.\(bookingID)")
+    }
+
     private static func newVisit(for booking: IncomingBooking, clientID: UUID, serviceIDs: Set<UUID>) -> Appointment {
         Appointment(
+            id: visitID(forBooking: booking.id),
             clientID: clientID,
             serviceID: booking.serviceUUID.flatMap { serviceIDs.contains($0) ? $0 : nil },
             serviceName: booking.serviceName,

@@ -13,6 +13,16 @@ struct ClientDuplicateRulesTests {
         Client(id: id, name: name, phoneE164: phone, createdAt: TestClock.now)
     }
 
+    @Test("In the merge picker the same person filed twice comes first; the rest keep their order")
+    func samePhoneFirst() {
+        let kept = makePerson("iago Botton", phone: "+393331234567")
+        let ana = makePerson("Ana", phone: "+5511900000001")
+        let twin = makePerson("iago Botton", phone: "+393331234567")
+        let bia = makePerson("Bia")
+        #expect(ClientDuplicateRules.samePhoneFirst([ana, twin, bia], as: kept).map(\.id) == [twin.id, ana.id, bia.id])
+        #expect(ClientDuplicateRules.samePhoneFirst([ana, bia], as: makePerson()).map(\.id) == [ana.id, bia.id])
+    }
+
     // MARK: - One candidate
 
     @Test("The same id is the same client")

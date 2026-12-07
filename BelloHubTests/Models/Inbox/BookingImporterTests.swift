@@ -35,6 +35,25 @@ struct BookingImporterTests {
                                                    processingStartMinutes: 20, processingMinutes: 15))
     }
 
+    @Test("Two iPhones that file the same booking make the same client and visit ids (D208)")
+    func sameIDsOnEveryDevice() throws {
+        let booking = makeIncomingBooking(id: "9sRLPoW3HNk9C0TPF0Gr", status: .confirmed)
+        let first = BookingImporter.plan(bookings: [booking], appointments: [], clients: [], services: [],
+                                         now: TestClock.now)
+        let second = BookingImporter.plan(bookings: [booking], appointments: [], clients: [], services: [],
+                                          now: TestClock.now.addingTimeInterval(60))
+        #expect(first.newClients.map(\.id) == second.newClients.map(\.id))
+        #expect(first.appointments.map(\.id) == second.appointments.map(\.id))
+        let visit = try #require(first.appointments.first)
+        #expect(visit.clientID == first.newClients.first?.id)
+
+        let other = BookingImporter.plan(bookings: [makeIncomingBooking(id: "bk-2", status: .confirmed)],
+                                         appointments: [], clients: [], services: [], now: TestClock.now)
+        #expect(other.newClients.first?.id != first.newClients.first?.id)
+        #expect(other.appointments.first?.id != visit.id)
+        #expect(MailboxItemUUID.make(itemID: "a") != BookingImporter.clientID(forBooking: "a"))
+    }
+
     @Test("A plain web booking remains plain after a catalog timing change")
     func plainBookingKeepsNoExtraTime() throws {
         let booking = makeIncomingBooking(status: .confirmed, minutes: 60)

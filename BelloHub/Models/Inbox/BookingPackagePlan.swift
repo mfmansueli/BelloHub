@@ -3,7 +3,6 @@
 //  BelloHub
 //
 
-import CryptoKit
 import Foundation
 
 /// D184: a client who books a package on the page gets a treatment plan in her record: that many sessions of the
@@ -28,14 +27,7 @@ enum BookingPackagePlan {
 
     /// The same id for the same booking, on every sync and every iPhone (a name-based UUID, version 5 layout).
     static func id(forBooking bookingID: String) -> UUID {
-        let digest = Array(SHA256.hash(data: Data("bellohub.sessionPlan.\(bookingID)".utf8)))
-        var bytes = Array(digest.prefix(16))
-        bytes[6] = (bytes[6] & 0x0F) | 0x50
-        bytes[8] = (bytes[8] & 0x3F) | 0x80
-        return UUID(uuid: (
-            bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
-            bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
-        ))
+        StableUUID.make("bellohub.sessionPlan.\(bookingID)")
     }
 
     /// The server checks the sizes too; this keeps an odd value from an older server out of the plan form.
