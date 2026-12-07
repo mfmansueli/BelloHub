@@ -16,7 +16,7 @@ import Foundation
 /// has a plan and imports them again (duplicates are skipped then, so nobody is registered twice).
 ///
 /// When the existing clients could not be read (`existing == nil`) the plan counts every chosen row as new: an upper
-/// bound, flagged with `checkedDuplicates == false` so the screen can say so.
+/// bound. Nothing is imported on it: Import reads the list again first and stops when it still cannot.
 struct ImportPlan: Equatable, Sendable {
     enum Kind: Equatable, Sendable {
         /// Nothing is chosen.
@@ -48,8 +48,6 @@ struct ImportPlan: Equatable, Sendable {
     /// Free registrations left after this import.
     let freeLeftAfter: Int
     let isUnlimited: Bool
-    /// False when her list could not be read, so duplicates were not checked and `newClients` is an upper bound.
-    let checkedDuplicates: Bool
 
     init(chosen clients: [Client], existing: [Client]?, usage: RegistrationUsage) {
         let fresh: [Client]
@@ -67,7 +65,6 @@ struct ImportPlan: Equatable, Sendable {
         registeredNow = usage.isUnlimited ? fresh.count : min(fresh.count, usage.remainingFree)
         waiting = fresh.count - registeredNow
         freeLeftAfter = usage.isUnlimited ? usage.remainingFree : usage.remainingFree - registeredNow
-        checkedDuplicates = existing != nil
     }
 
     var kind: Kind {

@@ -12,8 +12,12 @@ final class FakeClientRegistrar: ClientRegistering {
     var usage = RegistrationUsage.unknown
     var outcome = RegistrationOutcome.registered
     var importResult = ClientImportResult()
-    /// The clients the fake says are already in her list; nil makes `knownClients()` throw.
+    /// The clients the fake says are already in her list; nil makes `knownClients()` throw `knownError`.
     var known: [Client]? = []
+    var knownError: any Error = VaultRepositoryError.unavailable
+    /// When set, `importClients` throws it instead of answering.
+    var importError: (any Error)?
+    private(set) var knownReads = 0
     private(set) var registered: [Client] = []
     private(set) var imported: [[Client]] = []
     private(set) var refreshCount = 0
@@ -33,12 +37,14 @@ final class FakeClientRegistrar: ClientRegistering {
     }
 
     func knownClients() async throws -> [Client] {
-        guard let known else { throw VaultRepositoryError.unavailable }
+        knownReads += 1
+        guard let known else { throw knownError }
         return known
     }
 
     func importClients(_ clients: [Client]) async throws -> ClientImportResult {
         imported.append(clients)
+        if let importError { throw importError }
         return importResult
     }
 }

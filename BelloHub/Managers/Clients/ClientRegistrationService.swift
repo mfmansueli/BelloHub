@@ -5,6 +5,7 @@
 
 import Foundation
 import Observation
+import os
 
 /// The registration gate (D42, D59): the only way a client is created in the app. The free allowance is counted on
 /// this iPhone, with no server call: the count is the larger of the vault ledger (every client id ever registered,
@@ -34,6 +35,7 @@ final class ClientRegistrationService: ClientRegistering {
     @ObservationIgnored private let subscription: any SubscriptionStatusProviding
     @ObservationIgnored private let allowance: any RegistrationAllowanceStoring
     @ObservationIgnored private let nudges: any RegistrationNudgeStoring
+    @ObservationIgnored private let logger = Logger(subsystem: "app.bellohub", category: "registration")
     /// Where her "Stop online booking" switch goes when a save changes it (`BookingSyncService`, wired by
     /// `AppDependencies`); nil without a booking server.
     @ObservationIgnored weak var onlineBooking: (any OnlineBookingSwitching)?
@@ -120,6 +122,18 @@ final class ClientRegistrationService: ClientRegistering {
     }
 
     func importClients(_ clients: [Client]) async throws -> ClientImportResult {
+        do {
+            return try await registerBatch(clients)
+        } catch {
+            // The kind of failure only (never a client): the import screen's message is chosen from the same error.
+            let kind = String(reflecting: type(of: error))
+            let code = (error as NSError).code
+            logger.error("import failed: \(kind, privacy: .public) \(code, privacy: .public)")
+            throw error
+        }
+    }
+
+    private func registerBatch(_ clients: [Client]) async throws -> ClientImportResult {
         let repository = try openRepository()
         let (fresh, duplicates) = ClientDuplicateRules.partition(clients, existing: try await repository.allClients())
         var result = ClientImportResult(duplicates: duplicates.count)

@@ -50,7 +50,7 @@ final class RootViewModel {
         await session.restore()
         guard session.user != nil, !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
-            appLock.prepareForLaunch()
+            await appLock.prepareForLaunch()
             if !appLock.isLocked { await profile.load() }
         } else {
             await prepareKeysForResumedSetup()
@@ -74,7 +74,7 @@ final class RootViewModel {
         // Another professional's workspace: no key is read and nothing loads until it is erased or she leaves (D-B).
         guard !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
-            appLock.openAfterSignIn()
+            await appLock.openAfterSignIn()
             await profile.load()
         } else {
             // A phone that has never had a key creates one now. A phone that lost its key must restore it instead

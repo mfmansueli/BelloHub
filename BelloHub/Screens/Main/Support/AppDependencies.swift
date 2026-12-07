@@ -99,7 +99,9 @@ struct AppDependencies {
         return AppDependencies(
             session: session,
             keyManager: keyManager,
-            appLock: AppLockService(keyManager: keyManager, defaults: defaults),
+            appLock: AppLockService(
+                keyManager: keyManager, keyCheck: VaultKeyCheckService(vault: vault), defaults: defaults
+            ),
             permissions: permissions,
             vault: vault, sync: .live(vault: vault), profile: profile,
             registration: .init(
@@ -240,7 +242,10 @@ struct AppDependencies {
         return AppDependencies(
             session: session,
             keyManager: keyManager,
-            appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
+            appLock: AppLockService(
+                keyManager: keyManager, keyCheck: VaultKeyCheckService(vault: vault), biometrics: biometrics,
+                defaults: defaults
+            ),
             permissions: permissions,
             vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
             registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),

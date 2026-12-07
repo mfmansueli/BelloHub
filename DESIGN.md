@@ -813,7 +813,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
 | 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.error.keyMismatch` (2026-12-07: the key on this iPhone opens none of her records, e.g. one made here before her other iPhone's arrived; same 12-word option and Unlock re-reads the key), `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
 | Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
 | 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
@@ -1751,8 +1751,12 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   list say so under the name (`footnoteStrong`, `ink2`) and start unticked. Header: a native `Menu` "Try a small
   group" ("First 3 / 5 / 10 new", plus the free count when smaller) beside Select all. The amber partial-import box
   of S4 and its accessibility-size footer are gone; the bottom bar is the count and the button. Identifiers
-  `importClients.plan.{new,duplicates,freeLeft,now,waiting,outcome,unchecked}`, `importClients.trialMenu`,
-  `importClients.trial.<n>`.
+  `importClients.plan.{new,duplicates,freeLeft,now,waiting,outcome}`, `importClients.trialMenu`,
+  `importClients.trial.<n>`. (2026-12-07: the "Duplicates couldn't be checked yet" line and its `unchecked` id are
+  gone: Import reads her list again before saving and, when it still cannot, stops with the reason in the bottom
+  bar's `importClients.problem` notice instead. The notices name the real cause: `listUnreadable` (this iPhone's
+  key does not open her list; reopening the app brings the Locked screen's key options), `storageFull` (only a real
+  out-of-space error), `saveFailed` (try again), `unavailable` (the store is not open).)
 - **4.6 Import, result**: under "n more need a plan" a line says they were not saved and nothing was charged; after
   the paywall closes with a plan, the "See plans" button becomes "Import the rest (n)"
   (`importClients.result.importRestButton`, `.belloSecondary`).

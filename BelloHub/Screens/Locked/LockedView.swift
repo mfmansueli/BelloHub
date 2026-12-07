@@ -66,7 +66,7 @@ struct LockedView: View {
                     .multilineTextAlignment(.center)
             }
             if let failure = lock.failure { failureNotice(failure) }
-            if lock.failure == .keyMissing, recoveryKey != nil {
+            if lock.failure?.needsKey == true, recoveryKey != nil {
                 // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
                 // main action; the 12 words of 7.9 are the secondary way for an iPhone that cannot get it from there.
                 FooterNote(text: "locked.noWords", icon: .lock)
@@ -175,15 +175,22 @@ struct LockedView: View {
         toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
-    /// A missing key blocks the way in (a card); a face not recognized only asks her to try again (a line, D125).
+    /// A missing or wrong key blocks the way in (a card); a face not recognized only asks her to try again (a line,
+    /// D125).
     @ViewBuilder
     private func failureNotice(_ failure: UnlockFailure) -> some View {
-        if failure == .keyMissing {
+        switch failure {
+        case .keyMissing:
             InlineNotice(
                 style: .warning, title: "locked.error.keyMissing.title", message: "locked.error.keyMissing.message"
             )
             .accessibilityIdentifier("locked.error")
-        } else {
+        case .keyMismatch:
+            InlineNotice(
+                style: .warning, title: "locked.error.keyMismatch.title", message: "locked.error.keyMismatch.message"
+            )
+            .accessibilityIdentifier("locked.error.keyMismatch")
+        case .notRecognized:
             StatusLine(
                 title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
                 icon: .info

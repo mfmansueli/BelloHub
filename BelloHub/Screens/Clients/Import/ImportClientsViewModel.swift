@@ -31,7 +31,8 @@ final class ImportClientsViewModel {
     private(set) var skippedEntries: [ImportEntry] = []
     private(set) var selection: Set<String> = []
     /// Her list as it was when the choices were shown, for the preview of who is new. Nil when it could not be read:
-    /// the preview then counts every row as new and says duplicates were not checked.
+    /// the preview then counts every row as new, and Import reads the list again before it saves anyone (the gate
+    /// cannot import without it), so an unchecked import never happens.
     private(set) var existingClients: [Client]?
     /// The rows whose person is already in her list or repeated above, computed once when the choices are shown.
     private(set) var alreadyInListIDs: Set<String> = []
@@ -261,13 +262,16 @@ final class ImportClientsViewModel {
         defer { isWorking = false }
         problem = nil
         do {
+            // The list could not be read when the choices were shown (the app locking for a moment, the store still
+            // opening): read it again first, so the preview catches up and a list that still cannot be read says why.
+            if existingClients == nil { try await readExistingClients() }
             var outcome = try await registrar.importClients(selectedClients)
             // The gate cannot know which rows were unreadable: they never reached it.
             outcome.malformed = skippedEntries.count
             result = outcome
             step = .result
         } catch {
-            problem = .importFailed
+            problem = .saving(error)
         }
     }
 
@@ -311,7 +315,7 @@ final class ImportClientsViewModel {
             result = merged
             restImported = second.registered
         } catch {
-            problem = .importFailed
+            problem = .saving(error)
         }
     }
 
@@ -325,17 +329,32 @@ final class ImportClientsViewModel {
 
     // MARK: - Private
 
+    /// Her list, for the preview of who is new. A list read after the choices were shown also corrects which rows are
+    /// marked as already in it; the selection she made stays hers.
+    private func readExistingClients() async throws {
+        let known = try await registrar.knownClients()
+        existingClients = known
+        let fresh = ImportPlan.trialSelection(size: readyEntries.count, from: readyEntries, existing: known)
+        alreadyInListIDs = Set(readyEntries.map(\.id)).subtracting(fresh)
+    }
+
     private func makeMapper() -> ImportClientMapper {
         ImportClientMapper(region: region, phones: phones, now: now())
     }
 
     private func showChoices(_ entries: [ImportEntry]) async {
-        existingClients = try? await registrar.knownClients()
         readyEntries = entries.filter(\.isReady)
         skippedEntries = entries.filter { !$0.isReady }
+        do {
+            try await readExistingClients()
+        } catch {
+            existingClients = nil
+            alreadyInListIDs = []
+            // Said before she taps Import when importing would hit it too (her list cannot be opened on this iPhone).
+            problem = .reading(error)
+        }
         // Everyone new starts selected; people already in her list are listed but not ticked (they would be skipped).
-        let fresh = ImportPlan.trialSelection(size: readyEntries.count, from: readyEntries, existing: existingClients)
-        alreadyInListIDs = Set(readyEntries.map(\.id)).subtracting(fresh)
+        let fresh = Set(readyEntries.map(\.id)).subtracting(alreadyInListIDs)
         selection = fresh.isEmpty ? Set(readyEntries.map(\.id)) : fresh
         result = nil
         step = .choose

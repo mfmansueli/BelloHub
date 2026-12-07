@@ -215053,96 +215053,6 @@
         }
       }
     },
-    "import.plan.unchecked" : {
-      "comment" : "Import summary: her list could not be read, so the numbers do not subtract duplicates yet.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تعذّر التحقق من الإدخالات المكررة بعد. ستُتخطى عند الاستيراد على أي حال."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Duplikate konnten noch nicht geprüft werden. Beim Import werden sie trotzdem übersprungen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duplicates couldn't be checked yet. They're still skipped when you import."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Duplicates couldn't be checked yet. They're still skipped when you import."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se han podido revisar los repetidos todavía. Aun así, se omiten al importar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se pudieron revisar los repetidos todavía. Igual se omiten al importar."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se pudieron revisar los repetidos todavía. Igual se omiten al importar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impossible de vérifier les doublons pour le moment. Ils sont quand même ignorés lors de l’importation."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी डुप्लिकेट जाँचे नहीं जा सके। इम्पोर्ट करते समय ये फिर भी छोड़ दिए जाएँगे।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Data ganda belum bisa diperiksa. Tetap dilewati saat impor."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impossibile controllare i doppioni per ora. Vengono comunque saltati durante l’importazione."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não foi possível conferir os repetidos agora. Mesmo assim, eles são ignorados na importação."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não foi possível verificar os repetidos agora. Mesmo assim, são ignorados na importação."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yinelenen kayıtlar henüz kontrol edilemedi. İçe aktarırken yine de atlanırlar."
-          }
-        }
-      }
-    },
     "import.plan.waiting" : {
       "comment" : "Import summary: label of how many new people the free registrations do not cover; they are not saved until she has a plan.",
       "extractionState" : "manual",
@@ -215949,6 +215859,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "İçe aktarma kaydedilemedi"
+          }
+        }
+      }
+    },
+    "import.problem.listUnreadable.message" : {
+      "comment" : "Import, warning notice under import.problem.listUnreadable.title: what happened and the way out. Reopening the app shows the Locked screen, which reads the key again and offers the 12-word backup key.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+          }
+        }
+      }
+    },
+    "import.problem.listUnreadable.title" : {
+      "comment" : "Import, choose step, warning notice title (2026-12-07): her client list cannot be opened with the key on this iPhone (her records were sealed with another iPhone's key), so nothing can be imported. Short heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your client list can't be opened"
+          }
+        }
+      }
+    },
+    "import.problem.saveFailed.message" : {
+      "comment" : "Import, warning notice under import.problem.importFailed.title (\"Could not save the import\"): the save failed for a passing reason (not storage). Says to try again and that nobody already saved is lost.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again in a moment. Anyone already saved stays in your list."
           }
         }
       }
@@ -229677,6 +229857,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hafta başlangıcı"
+          }
+        }
+      }
+    },
+    "locked.error.keyMismatch.message" : {
+      "comment" : "Locked screen, under locked.error.keyMismatch.title. Below it come locked.noWords and the button locked.restoreKey (\"Use my 12-word backup key\"); Unlock reads the key again. Sibling of locked.error.keyMissing.message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+          }
+        }
+      }
+    },
+    "locked.error.keyMismatch.title" : {
+      "comment" : "Locked screen, warning card title (2026-12-07): this iPhone has a key, but not the one her records were protected with (it opens none of her clients). Sibling of locked.error.keyMissing.title (\"No key on this iPhone\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has another key"
           }
         }
       }

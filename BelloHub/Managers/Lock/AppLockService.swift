@@ -17,6 +17,9 @@ final class AppLockService {
     private(set) var failure: UnlockFailure?
 
     private let keyManager: KeyManager
+    /// Asked before the app opens: a key that opens none of her records keeps the Locked screen, with the key options.
+    /// Nil in previews and tests that do not exercise it (every key then counts as the right one).
+    private let keyCheck: (any VaultKeyChecking)?
     private let biometrics: any BiometricAuthenticating
     private let defaults: UserDefaults
     private let now: @Sendable () -> Date
@@ -24,11 +27,13 @@ final class AppLockService {
 
     init(
         keyManager: KeyManager,
+        keyCheck: (any VaultKeyChecking)? = nil,
         biometrics: any BiometricAuthenticating = LocalAuthenticationBiometrics(),
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.keyManager = keyManager
+        self.keyCheck = keyCheck
         self.biometrics = biometrics
         self.defaults = defaults
         self.now = now
@@ -61,27 +66,22 @@ final class AppLockService {
     // MARK: - Lifecycle
 
     /// A cold launch of a workspace that is already set up: locked, whatever the grace period says. With the lock
-    /// off the vault opens straight away.
-    func prepareForLaunch() {
+    /// off the vault opens straight away, once its key is known to open her records (locked until then, so the app
+    /// never shows for a moment with a key that cannot read it).
+    func prepareForLaunch() async {
         failure = nil
-        if isEnabled {
+        isLocked = true
+        guard !isEnabled else {
             keyManager.lock()
-            isLocked = true
-        } else {
-            do {
-                try keyManager.unlock()
-                isLocked = false
-            } catch {
-                failure = .keyMissing
-                isLocked = true
-            }
+            return
         }
+        await open()
     }
 
     /// She just proved who she is with an SMS code, so the vault opens without asking for her face as well.
-    func openAfterSignIn() {
+    func openAfterSignIn() async {
         failure = nil
-        open()
+        await open()
     }
 
     /// The app left the foreground.
@@ -139,7 +139,7 @@ final class AppLockService {
         let result = await biometrics.authenticate(reason: reason)
         switch result {
         case .success, .unavailable:
-            open()
+            await open()
         case .cancelled:
             break
         case .failed:
@@ -147,14 +147,24 @@ final class AppLockService {
         }
     }
 
-    private func open() {
+    /// Reads the key and opens, unless it opens none of her records: then the key leaves memory again and the Locked
+    /// screen offers the 12 words (and Unlock, which reads the Keychain again when the right key arrives from iCloud).
+    /// Nothing is sealed with a key that is not hers, so her other iPhone can still read everything.
+    private func open() async {
         do {
             try keyManager.unlock()
-            failure = nil
-            leftAt = nil
-            isLocked = false
         } catch {
             failure = .keyMissing
+            return
         }
+        if let keyCheck, await !keyCheck.keyOpensVault() {
+            keyManager.lock()
+            failure = .keyMismatch
+            isLocked = true
+            return
+        }
+        failure = nil
+        leftAt = nil
+        isLocked = false
     }
 }
