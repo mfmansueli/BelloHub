@@ -6,7 +6,7 @@
 import Foundation
 
 /// The made-up day the welcome loop shows, in the reader's language (D194): the professional's agenda with three
-/// clients, the one who books (Ana Costa in the English and Portuguese drafts; each localization may pick a name its
+/// clients, the one who books (Emma Reed in English, Ana Costa in pt-BR; each localization may pick a name its
 /// market knows), her page, the health form, the consent, the follow-up and the WhatsApp message. Dates and times
 /// come from `Formatters` in the reader's locale; the names and words from the catalog. Built once per language.
 struct WelcomeLoopSample: Equatable {
