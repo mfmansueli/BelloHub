@@ -26,8 +26,9 @@ final class WelcomeUITests: XCTestCase {
         XCTAssertTrue(loop.exists && pause.exists, "no loop summary or pause button")
         XCTAssertLessThanOrEqual(loop.frame.maxY, headline.frame.minY + 1, "the caption is not above the headline")
         XCTAssertLessThanOrEqual(headline.frame.maxY, apple.frame.minY, "the headline is not above Sign in with Apple")
-        XCTAssertGreaterThanOrEqual(pause.frame.width, 44)
-        XCTAssertGreaterThanOrEqual(pause.frame.height, 44)
+        // Rounded: the frame comes back as 43.99999… for a 44-point button.
+        XCTAssertGreaterThanOrEqual(pause.frame.width.rounded(), 44)
+        XCTAssertGreaterThanOrEqual(pause.frame.height.rounded(), 44)
         XCTAssertTrue(appleCanBeTapped(app) && phone.isHittable)
         XCTAssertEqual(apple.frame.height, phone.frame.height, accuracy: 1, "the Apple capsule is not button height")
         let sample = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa"))
