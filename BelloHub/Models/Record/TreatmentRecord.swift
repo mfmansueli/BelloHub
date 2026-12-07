@@ -60,6 +60,8 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
     /// Her answers to the template's own fields (everything but the ones that have a place above), by field key.
     /// Nil on a record saved before the treatment flow existed.
     var fieldEntries: [RecordFieldEntry]?
+    /// Which save this is (D209): stamped by the repository, carried back by whatever edits the record.
+    var saveStamp = RecordSaveStamp()
 
     init(
         id: UUID = UUID(),
@@ -123,7 +125,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         case id, clientID, appointmentID, serviceID, serviceName, createdAt, performedAt, status, finalizedAt
         case lockedAt, source, result, aiAssisted, returnWeeks, sessionPlanID, addOns
         case notes, technique, productsUsed, resultDetail, reaction, aftercare, nextSessionSuggestion
-        case nextVisitReminder, fieldEntries
+        case nextVisitReminder, fieldEntries, saveStamp
     }
 
     /// Reads today's shape and every older one. A record from before drafts has no `status`: it was final when it
@@ -156,6 +158,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         nextSessionSuggestion = try container.decodeIfPresent(String.self, forKey: .nextSessionSuggestion)
         nextVisitReminder = try container.decodeIfPresent(String.self, forKey: .nextVisitReminder)
         fieldEntries = try container.decodeIfPresent([RecordFieldEntry].self, forKey: .fieldEntries)
+        saveStamp = try container.decodeIfPresent(RecordSaveStamp.self, forKey: .saveStamp) ?? RecordSaveStamp()
     }
 
     var isDraft: Bool { status == .draft }

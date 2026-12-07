@@ -21,6 +21,8 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
     let changes = VaultChangeBroadcaster()
     /// Whether a kind whose every item fails to open fails the read (the default) or leaves them out (D201).
     nonisolated let readPolicy: VaultReadPolicy
+    /// This install, on every version of a record it saves (D209).
+    let device: String
     /// Reloads the vault's lists when her other iPhone's changes arrive through CloudKit (nil when sync is off).
     private let importRelay: Task<Void, Never>?
     let logger = Logger(subsystem: "app.bellohub", category: "vault")
@@ -30,9 +32,11 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         codec: VaultFieldCodec,
         clock: @escaping @Sendable () -> Date = { Date() },
         zoneEraser: any SyncedZoneErasing = CloudKitZoneEraser(),
-        readPolicy: VaultReadPolicy = VaultReadPolicy()
+        readPolicy: VaultReadPolicy = VaultReadPolicy(),
+        device: String = VaultDevice.id()
     ) {
         self.modelContainer = modelContainer
+        self.device = device
         self.readPolicy = readPolicy
         self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
         self.codec = codec

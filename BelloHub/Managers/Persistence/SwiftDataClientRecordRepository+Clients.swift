@@ -38,6 +38,7 @@ extension SwiftDataClientRecordRepository {
         let records = try items(kind: .treatmentRecord, ownerID: id)
         for record in records {
             try deleteItems(kind: .correction, ownerID: record.id)
+            try deleteItems(kind: .recordConflict, ownerID: record.id)
         }
         let owned: [VaultKind] = [
             .appointment, .treatmentRecord, .incident, .photo, .healthForm, .consent, .patchTest, .sessionPlan,

@@ -51,6 +51,15 @@ extension TreatmentRecord: VaultStorable {
     }
 }
 
+extension RecordConflict: VaultStorable {
+    static var kind: VaultKind { .recordConflict }
+    static var sensitiveKeys: Set<String> { ["other"] }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: recordID, dateA: replacedAt)
+    }
+}
+
 extension RecordCorrection: VaultStorable {
     static var kind: VaultKind { .correction }
     static var sensitiveKeys: Set<String> { ["oldValue", "newValue", "reason"] }

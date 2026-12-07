@@ -67,6 +67,9 @@ enum DefaultsKey {
     /// Light, dark or the iPhone's own setting, as she chose in Appearance (`LightDarkChoice` raw value, D174). A
     /// device setting, like the background. Absent means the iPhone's.
     static let appearanceLightDark = "appearance.lightDark"
+    /// This install's random id (`VaultDevice`), which marks the device that saved a version of a record (D209). A
+    /// device value, so it stays when the account goes.
+    static let vaultDeviceID = "vault.deviceID"
 
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.

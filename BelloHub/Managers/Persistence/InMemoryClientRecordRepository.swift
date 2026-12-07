@@ -21,6 +21,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var credentialsByID: [UUID: Credential] = [:]
     var recordsByID: [UUID: TreatmentRecord] = [:]
     var correctionsByID: [UUID: RecordCorrection] = [:]
+    /// One store is one device, so no save here replaces another device's version; tests and UI-test launches put
+    /// them in with `insert(_:)`.
+    var recordConflictsByID: [UUID: RecordConflict] = [:]
     var incidentsByID: [UUID: Incident] = [:]
     var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
@@ -90,6 +93,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     func deleteClient(id: UUID) {
         let recordIDs = recordsByID.values.filter { $0.clientID == id }.map(\.id)
         correctionsByID = correctionsByID.filter { !recordIDs.contains($0.value.recordID) }
+        recordConflictsByID = recordConflictsByID.filter { !recordIDs.contains($0.value.recordID) }
         recordsByID = recordsByID.filter { $0.value.clientID != id }
         appointmentsByID = appointmentsByID.filter { $0.value.clientID != id }
         incidentsByID = incidentsByID.filter { $0.value.clientID != id }
@@ -221,8 +225,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         #if DEBUG
         try VaultWriteTestHook.beforeSavingRecord()
         #endif
-        recordsByID[record.id] = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id],
-                                                                    now: clock())
+        var stored = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id], now: clock())
+        stored.saveStamp = RecordSaveStamp(revision: UUID(), device: "memory")
+        recordsByID[record.id] = stored
         changes.notify()
     }
 
@@ -236,6 +241,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         guard let record = recordsByID[id] else { return }
         guard record.isDraft else { throw VaultRepositoryError.recordLocked }
         recordsByID[id] = nil
+        recordConflictsByID = recordConflictsByID.filter { $0.value.recordID != id }
         for photo in photosByID.values where photo.recordID == id {
             photosByID[photo.id] = nil
             photoDataByID[photo.id] = nil
@@ -255,6 +261,20 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func corrections(for recordID: UUID) -> [RecordCorrection] {
         correctionsByID.values.filter { $0.recordID == recordID }.sorted { $0.createdAt < $1.createdAt }
+    }
+
+    func recordConflicts(for recordID: UUID) -> [RecordConflict] {
+        recordConflictsByID.values.filter { $0.recordID == recordID }.sorted { $0.replacedAt < $1.replacedAt }
+    }
+
+    func deleteRecordConflict(id: UUID) {
+        recordConflictsByID[id] = nil
+        changes.notify()
+    }
+
+    func insert(_ conflict: RecordConflict) {
+        recordConflictsByID[conflict.id] = conflict
+        changes.notify()
     }
 
     func incidents(for clientID: UUID) -> [Incident] {
