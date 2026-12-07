@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import SwiftUI
 import Testing
 
 /// Which message a failed import shows (2026-12-07: every failure said "check your iPhone's storage", on an iPhone
