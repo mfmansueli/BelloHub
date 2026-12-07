@@ -57,7 +57,7 @@ function requestForm() {
         kind: 'photo',
         isRequired: true,
         options: [],
-        photo: { purpose: 'before', count: 2, showsTips: true }
+        photo: { purpose: 'before', count: 2, showsTips: true, details: 'From the front and from each side, in daylight' }
       },
       { id: 'A0000000-0000-4000-8000-000000000003', text: 'Recent exams', kind: 'file', isRequired: false, options: [], file: { count: 1 } }
     ]

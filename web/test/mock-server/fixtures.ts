@@ -99,7 +99,7 @@ export const REQUEST_FORM: PublicForm = {
   title: 'Before your peel',
   details: 'Photos help prepare your visit.',
   questions: [
-    { id: '8b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e', text: 'Photos of your face', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'before', count: 2, showsTips: true } },
+    { id: '8b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e', text: 'Photos of your face', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'before', count: 2, showsTips: true, details: 'From the front and from each side, in daylight' } },
     { id: '9c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f', text: 'Recent exams', kind: 'file', isRequired: false, options: [], file: { count: 2 } },
     { id: 'ad5e6f7a-8b9c-4d0e-9f2a-3b4c5d6e7f80', text: 'Anything we should know?', kind: 'text', isRequired: false, options: [] },
   ],

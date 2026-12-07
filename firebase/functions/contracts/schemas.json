@@ -746,6 +746,10 @@
                       },
                       "showsTips": {
                         "type": "boolean"
+                      },
+                      "details": {
+                        "type": "string",
+                        "maxLength": 960
                       }
                     },
                     "required": [
@@ -2064,6 +2068,10 @@
                               },
                               "showsTips": {
                                 "type": "boolean"
+                              },
+                              "details": {
+                                "type": "string",
+                                "maxLength": 240
                               }
                             },
                             "required": [

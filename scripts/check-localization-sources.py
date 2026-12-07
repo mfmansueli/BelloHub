@@ -23,7 +23,7 @@ DEVICE_LOCALE_ALLOWED = {
     "Models/Locale/InterfaceLocale.swift": "the starting value until InterfaceLanguageService sets it at launch",
     "DesignSystem/Tokens/Typography.swift": "a default argument; LocaleTypography passes the environment's locale",
     "Screens/Treatment/TreatmentFlowViewModel.swift": "a starting value; the host sets the environment's locale",
-    "Screens/Main/RootView.swift": "the region of the first sign-in screen, not text",
+    "Screens/Main/RootStageView.swift": "the region of the first sign-in screen, not text",
     "Screens/Onboarding/SetupView.swift": "the device region for the business region, not text",
     "Screens/Clients/Import/ImportClientsView.swift": "the device region for phone numbers, not text",
 }

@@ -71,7 +71,7 @@ export function PhotoStep({ request, photos, onChange, showError, sent }: Props)
   return (
     <div class="stack" data-testid={`req-photo-${request.id}`}>
       {request.details.trim() === '' ? null : (
-        <p class="lead">
+        <p class="lead" data-testid="req-photo-details">
           <bdi dir="auto">{request.details}</bdi>
         </p>
       )}

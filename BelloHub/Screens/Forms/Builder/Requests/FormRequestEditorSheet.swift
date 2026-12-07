@@ -62,8 +62,13 @@ struct FormRequestEditorSheet: View {
                     text
                         .listRowBackground(Color.clear)
                         .listRowInsets(Self.clearInsets)
+                    if isPhoto {
+                        photoDetails
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(Self.clearInsets)
+                    }
                 }
-                suggestionsSection
+                FormRequestSuggestionsSection(question: $question, suggestions: suggestions, counts: counts)
                 if isPhoto { purposeSection }
                 Section {
                     countRow
@@ -110,53 +115,13 @@ struct FormRequestEditorSheet: View {
         )
     }
 
-    /// Her profession's suggestions: a tap fills the words (and, for photos, how many). She can always type her own.
-    @ViewBuilder
-    private var suggestionsSection: some View {
-        let chips = chips
-        if !chips.isEmpty {
-            Section {
-                FlowLayout(spacing: Spacing.xs, lineSpacing: Spacing.xs) {
-                    ForEach(chips, id: \.key) { chip in
-                        Button(action: chip.apply) { Text(verbatim: chip.title) }
-                            .buttonStyle(.belloChip(selected: CustomFormRules.trimmed(question.text) == chip.title))
-                            .accessibilityIdentifier("formRequest.suggestion.\(chip.key)")
-                    }
-                }
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
-            } header: {
-                FieldHeader("formRequest.suggestions")
-                    .textCase(nil)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
-            }
-        }
-    }
-
-    private struct Chip {
-        let key: String
-        let title: String
-        let apply: () -> Void
-    }
-
-    private var chips: [Chip] {
-        if isPhoto {
-            return suggestions.photoPresets.map { preset in
-                Chip(key: preset.key, title: preset.title) { apply(preset) }
-            }
-        }
-        return suggestions.fileSuggestions.map { suggestion in
-            Chip(key: suggestion.key, title: suggestion.title) {
-                question = FormRequestLimits.applying(suggestion, to: question)
-            }
-        }
-    }
-
-    private func apply(_ preset: ProfessionPhotoPreset) {
-        var updated = FormRequestLimits.applying(preset, to: question, in: [])
-        // The preset's count, within what this request may ask for in this form.
-        updated.photo?.count = FormRequestRules.clamped(preset.count, to: counts)
-        question = updated
+    /// How to take the photos (D199): the page shows it under the title. A suggestion fills it; she can change it.
+    private var photoDetails: some View {
+        InlineTextField(
+            text: photoDetailsText, label: Text("formRequest.photos.details"),
+            prompt: Text("formRequest.photos.details.prompt"), axis: .vertical, style: .plain,
+            identifier: "formRequest.detailsField"
+        )
     }
 
     /// What the photos are for: they land in the visit with this purpose.
@@ -271,6 +236,10 @@ struct FormRequestEditorSheet: View {
 
     private var purpose: Binding<PhotoKind> {
         Binding { question.photo?.purpose ?? .before } set: { question.photo?.purpose = $0 }
+    }
+
+    private var photoDetailsText: Binding<String> {
+        Binding { question.photo?.details ?? "" } set: { question.photo?.details = $0 }
     }
 
     private var showsTips: Binding<Bool> {

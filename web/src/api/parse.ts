@@ -491,7 +491,8 @@ export function parsePublicForm(raw: unknown): PublicForm {
     if (typed === 'photo') {
       const photo = typeof entry['photo'] === 'object' && entry['photo'] !== null ? (entry['photo'] as Record<string, unknown>) : {};
       const purpose = PHOTO_PURPOSES.find((known) => known === photo['purpose']) ?? 'before';
-      questions.push({ ...base, photo: { purpose, count: requestCount(photo['count'], 4), showsTips: photo['showsTips'] !== false } });
+      const details = typeof photo['details'] === 'string' && photo['details'].trim() !== '' ? photo['details'] : undefined;
+      questions.push({ ...base, photo: { purpose, count: requestCount(photo['count'], 4), showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }) } });
     } else if (typed === 'file') {
       const file = typeof entry['file'] === 'object' && entry['file'] !== null ? (entry['file'] as Record<string, unknown>) : {};
       questions.push({ ...base, file: { count: requestCount(file['count'], 3) } });

@@ -42,13 +42,14 @@ enum FormRequestLimits {
         return FormRequestRules.normalized(CustomFormQuestion(text: "", kind: kind, isRequired: kind == .photoRequest))
     }
 
-    /// A "what to photograph" suggestion tapped: its words become what is asked, and its count the number of photos,
-    /// kept within what the form still allows.
+    /// A "what to photograph" suggestion tapped: its words become what is asked, its details how to take them (D199),
+    /// and its count the number of photos, kept within what the form still allows.
     static func applying(
         _ preset: ProfessionPhotoPreset, to question: CustomFormQuestion, in questions: [CustomFormQuestion]
     ) -> CustomFormQuestion {
         var updated = FormRequestRules.normalized(question)
         updated.text = preset.title
+        updated.photo?.details = FormRequestRules.cleanedDetails(preset.details)
         if let counts = counts(for: .photoRequest, in: questions, editing: question.id) {
             updated.photo?.count = FormRequestRules.clamped(preset.count, to: counts)
         }

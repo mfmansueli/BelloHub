@@ -112,6 +112,7 @@ enum CustomFormRules {
     static func cleaned(_ question: CustomFormQuestion) -> CustomFormQuestion {
         var updated = FormRequestRules.normalized(question)
         updated.text = trimmed(question.text)
+        if let details = updated.photo?.details { updated.photo?.details = FormRequestRules.cleanedDetails(details) }
         if question.kind.hasOwnOptions {
             updated.options = question.options.compactMap { option in
                 var option = option

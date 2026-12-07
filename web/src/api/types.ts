@@ -458,6 +458,8 @@ export interface PhotoRequest {
   readonly count: number;
   /** Show how to take a good photo before the camera. */
   readonly showsTips: boolean;
+  /** D199: how to take them, in her words, under the step's title; absent when she wrote none. */
+  readonly details?: string;
 }
 
 /** Swift `FormFileRequest`: 1 to 3 files, each a PDF or a photo of at most 10 MB. */

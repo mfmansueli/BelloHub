@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// A photo or file request in the test (D188, E), drawn as the client's page asks for it: what for, how many, the tips
-/// when she turned them on, and the places to take or add each one, which do nothing here. Nothing is taken or sent in
-/// a test, and the line under says so.
+/// A photo or file request in the test (D188, E), drawn as the client's page asks for it: what for, how many, how to
+/// take them (D199), the tips when she turned them on, and the places to take or add each one, which do nothing here.
+/// Nothing is taken or sent in a test, and the line under says so.
 struct FormTestRequestCard: View {
     let question: PublicForm.Question
     @Environment(\.locale) private var locale
@@ -22,6 +22,13 @@ struct FormTestRequestCard: View {
             Text(verbatim: summary)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
+            if isPhoto, let details = question.photo?.details {
+                // Her words, as the page shows them under the title (D199).
+                Text(verbatim: details)
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityIdentifier("formTest.request.details")
+            }
             if isPhoto, question.photo?.showsTips ?? true {
                 StatusLine(text: Text("formTest.request.tips"), icon: .info)
             }

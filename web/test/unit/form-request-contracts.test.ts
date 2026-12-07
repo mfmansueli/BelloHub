@@ -61,6 +61,14 @@ describe('photo and file requests (D188, C1-C4)', () => {
     expect(bare.questions[0]?.photo).toEqual({ purpose: 'before', count: 1, showsTips: true });
   });
 
+  it('reads how to take the photos (D199) when she wrote it, and leaves out a blank or a non-text one', () => {
+    const read = (details: unknown) =>
+      parsePublicForm({ ...wireForm, questions: [{ id: 'P', text: 'Face', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'before', count: 1, showsTips: true, details } }] }).questions[0]?.photo;
+    expect(read('From the front and each side, in daylight')?.details).toBe('From the front and each side, in daylight');
+    expect(read('   ')).toEqual({ purpose: 'before', count: 1, showsTips: true });
+    expect(read(7)).toEqual({ purpose: 'before', count: 1, showsTips: true });
+  });
+
   it('never answers a request with words: it blocks only when required and nothing was sent', () => {
     const [, photo, file] = form().questions;
     if (!photo || !file) throw new Error('missing questions');

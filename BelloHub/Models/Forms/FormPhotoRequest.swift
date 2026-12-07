@@ -14,10 +14,15 @@ struct FormPhotoRequest: Hashable, Codable, Sendable {
     var count: Int
     /// "Show photo tips": the page shows how to take a good photo (light, distance) before the camera.
     var showsTips: Bool
+    /// How to take them, under the request's title on the page ("From the front and from each side, in daylight"):
+    /// filled by a suggestion of her profession, and hers to change (D199). Nil when there is none; at most
+    /// `FormRequestRules.maxPhotoDetailsCharacters`. Optional on the wire: a form published before it reads the same.
+    var details: String?
 
-    init(purpose: PhotoKind = .before, count: Int = 1, showsTips: Bool = true) {
+    init(purpose: PhotoKind = .before, count: Int = 1, showsTips: Bool = true, details: String? = nil) {
         self.purpose = purpose
         self.count = count
         self.showsTips = showsTips
+        self.details = details
     }
 }

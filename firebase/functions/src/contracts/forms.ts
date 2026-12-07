@@ -29,7 +29,9 @@ export const PHOTO_PURPOSES = ['before', 'progress', 'after'] as const;
 const PhotoRequestSchema = z.strictObject({
   purpose: z.enum(PHOTO_PURPOSES),
   count: z.number().int().min(1).max(REQUEST.photoCount),
-  showsTips: z.boolean()
+  showsTips: z.boolean(),
+  /** D199: how to take the photos ("From the front and from each side, in daylight"), shown under the title. */
+  details: looseText(REQUEST.photoDetailsChars, true).optional()
 });
 
 /** Swift `FormFileRequest`. */

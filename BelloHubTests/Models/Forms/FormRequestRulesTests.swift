@@ -88,6 +88,24 @@ struct FormRequestRulesTests {
         #expect(!json.contains("null"), "a question without a request has no photo or file key at all")
     }
 
+    @Test("How to take the photos (D199): trimmed, capped in UTF-16 units like the server, published only when written")
+    func photoDetails() throws {
+        #expect(FormRequestRules.cleanedDetails("  In daylight \n") == "In daylight")
+        #expect(FormRequestRules.cleanedDetails(" \n ") == nil && FormRequestRules.cleanedDetails(nil) == nil)
+        let emoji = String(repeating: "🙂", count: 200)
+        let capped = try #require(FormRequestRules.cleanedDetails(emoji))
+        #expect(capped.utf16.count == FormRequestRules.maxPhotoDetailsCharacters && capped.count == 120)
+
+        var question = photo(2, count: 1)
+        question.photo?.details = "  From the front  "
+        #expect(CustomFormRules.cleaned(question).photo?.details == "From the front")
+        let form = CustomForm(title: "Face", questions: [CustomFormRules.cleaned(question)], createdAt: formsNow)
+        let json = try #require(String(bytes: try JSONEncoder().encode(PublicForm(form)), encoding: .utf8))
+        #expect(json.contains(#""details":"From the front""#))
+        let old = #"{"purpose":"before","count":1,"showsTips":true}"#
+        #expect(try JSONDecoder().decode(FormPhotoRequest.self, from: Data(old.utf8)).details == nil)
+    }
+
     @Test("A question stored before D188 reads with no request, and a request round-trips")
     func coding() throws {
         let old = #"{"id":"00000000-0000-4000-8000-000000000001","text":"How is it?","kind":"text","# +

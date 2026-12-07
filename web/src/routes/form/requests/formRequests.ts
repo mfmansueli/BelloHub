@@ -24,8 +24,8 @@ export function photoRequestOf(question: PublicFormQuestion): PhotoRequest {
   return {
     id: question.id,
     text: question.text,
-    // The question's words are the step's title; the published request has no other words.
-    details: '',
+    // The question's words are the step's title; how to take them (D199) goes under it, when she wrote it.
+    details: question.photo?.details ?? '',
     purpose: question.photo?.purpose ?? 'before',
     count: question.photo?.count ?? 1,
     isRequired: question.isRequired,

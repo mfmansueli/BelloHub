@@ -45,6 +45,38 @@
    "A yes opens a text box for the client.",
    "A yes opens a text box for the client.",
    "A yes opens a text box for the client."
+  ],
+  [
+   "formRequest.photos.details",
+   "Label of the optional field under 'What to photograph' in a photo request: how the client should take the photos. A suggestion fills it; the booking page shows it under the request's title (D199).",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them",
+   "How to take them"
+  ],
+  [
+   "formRequest.photos.details.prompt",
+   "Placeholder of formRequest.photos.details while it is empty.",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles",
+   "Optional: light, distance, angles"
   ]
  ]
 }

@@ -51,6 +51,17 @@ describe('photo and file requests in a published form (D188, C1-C2)', () => {
     expect(requestSlots(PublicFormSchema.parse(makeForm([textQuestion])))).toEqual({ photos: 0, files: 0 });
   });
 
+  it('carries how to take the photos (D199), trimmed, up to the length of a question, and only as text', () => {
+    const withDetails = photoQuestion(2, { photo: { purpose: 'before', count: 2, showsTips: true, details: '  From the front and each side, in daylight  ' } });
+    const parsed = PublicFormSchema.parse(makeForm([withDetails]));
+    expect(parsed.questions[0]?.photo?.details).toBe('From the front and each side, in daylight');
+    expect(PublicFormSchema.safeParse(makeForm([photoQuestion(1)])).success).toBe(true);
+    const tooLong = photoQuestion(1, { photo: { purpose: 'before', count: 1, showsTips: true, details: 'x'.repeat(REQUEST.photoDetailsChars + 1) } });
+    expect(PublicFormSchema.safeParse(makeForm([tooLong])).success).toBe(false);
+    const notText = photoQuestion(1, { photo: { purpose: 'before', count: 1, showsTips: true, details: 7 } });
+    expect(PublicFormSchema.safeParse(makeForm([notText])).success).toBe(false);
+  });
+
   it('refuses counts outside 1-4 photos and 1-3 files, an unknown purpose and extra keys', () => {
     for (const bad of [
       photoQuestion(0),

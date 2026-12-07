@@ -160,6 +160,8 @@ test.describe('photo and file requests on a form link', () => {
     await expect(page.getByTestId('cl10-visit')).toContainText('December 10');
 
     await page.getByTestId('cl10-start').click();
+    // D199: how to take them, in her words, under the step's title.
+    await expect(page.getByTestId('req-photo-details')).toHaveText('From the front and from each side, in daylight');
     await expect(page.getByTestId('req-photo-tip')).toBeVisible();
     // Required: one photo at least before "Continue".
     await page.getByTestId('cl10-continue').click();

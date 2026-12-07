@@ -61,6 +61,19 @@ struct FormRequestLimitsTests {
         #expect(file.text == "Recent exams")
     }
 
+    @Test("A preset's details become how to take the photos (D199), replacing what was there; a blank one clears it")
+    func presetDetails() {
+        var request = photos(1, id: 9)
+        request.photo?.details = "Old words"
+        let preset = ProfessionPhotoPreset(
+            key: "face", title: "Your face", details: " From the front, in daylight ", count: 1
+        )
+        let applied = FormRequestLimits.applying(preset, to: request, in: [request])
+        #expect(applied.photo?.details == "From the front, in daylight")
+        let blank = ProfessionPhotoPreset(key: "hands", title: "Your hands", details: "", count: 1)
+        #expect(FormRequestLimits.applying(blank, to: request, in: [request]).photo?.details == nil)
+    }
+
     @Test("Suggestions of several professions show each once, in order; waxing alone has no photo preset")
     func suggestions() {
         let face = ProfessionPhotoPreset(key: "face", title: "Face", details: "", count: 3)

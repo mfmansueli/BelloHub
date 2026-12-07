@@ -15,6 +15,8 @@ enum FormRequestRules {
     static let fileCounts = 1...3
     /// Photos and files one form may ask for in all: each is its own envelope, so this caps what one link can send.
     static let maxItemsPerForm = 10
+    /// How to take the photos (D199): the length of a question, as on the server (`REQUEST.photoDetailsChars`).
+    static let maxPhotoDetailsCharacters = 240
     /// A file the client sends: a PDF or a photo, like a paper she keeps (`ConsentDocument`).
     static let maxFileBytes = ConsentDocument.maximumBytes
     /// The page makes each photo at most this many pixels on its long side, as a JPEG with no location.
@@ -50,6 +52,18 @@ enum FormRequestRules {
             updated.file = nil
         }
         return updated
+    }
+
+    /// How to take the photos as it is kept and published (D199): trimmed, cut to the cap, nil when nothing is left.
+    /// The cap counts UTF-16 units, as the server does, and never splits a character.
+    static func cleanedDetails(_ details: String?) -> String? {
+        let trimmed = (details ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        var kept = ""
+        for character in trimmed {
+            guard kept.utf16.count + character.utf16.count <= maxPhotoDetailsCharacters else { break }
+            kept.append(character)
+        }
+        return kept.isEmpty ? nil : kept
     }
 
     /// How many photos or files a question asks for; zero for a question answered with words or choices.

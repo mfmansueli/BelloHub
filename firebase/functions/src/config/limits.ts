@@ -181,6 +181,8 @@ export const FORM = {
  */
 export const REQUEST = {
   photoCount: 4,
+  /** How to take the photos, under the request's title on the page (D199): the length of a question. */
+  photoDetailsChars: 240,
   fileCount: 3,
   itemsPerForm: 10,
   /** What the page makes of a photo: at most 2048 px, a JPEG well under this. */

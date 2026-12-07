@@ -232,6 +232,9 @@ describe('her form\'s requests on the page', () => {
 
   it('reads a published request as the step\'s request', () => {
     expect(photoRequestOf(photoQuestion)).toEqual({ id: 'p', text: 'Face photos', details: '', purpose: 'progress', count: 3, isRequired: true, showTips: false });
+    // D199: how to take them, in her words, goes under the step's title.
+    const withDetails: PublicFormQuestion = { ...photoQuestion, photo: { purpose: 'before', count: 1, showsTips: true, details: 'From the front, in daylight' } };
+    expect(photoRequestOf(withDetails).details).toBe('From the front, in daylight');
     expect(fileRequestOf(fileQuestion)).toEqual({ id: 'f', text: 'Exams', details: '', count: 2, isRequired: false });
   });
 
