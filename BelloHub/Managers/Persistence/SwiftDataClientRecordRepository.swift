@@ -55,11 +55,26 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
 
     // MARK: - Generic access (used by the protocol extensions)
 
+    /// Two devices can each write the same record (her booking setup, her profile) before either has the other's, and
+    /// iCloud then keeps both copies: the newest one this key opens is the record, on every device (D205).
     func item(kind: VaultKind, id: UUID) throws -> VaultItem? {
         let raw = kind.rawValue
-        var descriptor = FetchDescriptor<VaultItem>(predicate: #Predicate { $0.kindRaw == raw && $0.id == id })
-        descriptor.fetchLimit = 1
-        return try modelContext.fetch(descriptor).first
+        let found = try modelContext.fetch(
+            FetchDescriptor<VaultItem>(predicate: #Predicate { $0.kindRaw == raw && $0.id == id })
+        )
+        guard found.count > 1 else { return found.first }
+        return VaultDuplicates.newestReadable(found) { [codec] item in
+            guard let sealed = item.sealed else { return true }
+            do {
+                _ = try codec.openData(sealed, model: raw, id: item.id, field: "sensitive")
+                return true
+            } catch is VaultError {
+                // Locked: nothing opens, so nothing is left out; the read fails as before.
+                return true
+            } catch {
+                return false
+            }
+        }
     }
 
     func items(kind: VaultKind) throws -> [VaultItem] {
@@ -96,14 +111,24 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
     /// (`readPolicy`, D201): then they are left out like any damaged record.
     func values<Value: VaultStorable>(_ type: Value.Type, from items: [VaultItem]) throws -> [Value] {
         var unreadable = 0
-        let decoded: [Value] = try items.compactMap { item in
+        var kept: [UUID: (at: Date, value: Value)] = [:]
+        var order: [UUID] = []
+        for item in items {
             do {
-                return try value(type, from: item)
+                let decoded = try value(type, from: item)
+                // Of two copies of one record (two devices wrote it before either had the other's, D205), the newest
+                // readable one is the record; the list keeps the store's order.
+                if let current = kept[item.id] {
+                    if item.updatedAt > current.at { kept[item.id] = (item.updatedAt, decoded) }
+                } else {
+                    kept[item.id] = (item.updatedAt, decoded)
+                    order.append(item.id)
+                }
             } catch VaultRepositoryError.unreadable {
                 unreadable += 1
-                return nil
             }
         }
+        let decoded = order.compactMap { kept[$0]?.value }
         if !items.isEmpty && unreadable == items.count && !readPolicy.skipsUnreadable {
             throw VaultRepositoryError.unreadable
         }
