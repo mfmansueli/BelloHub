@@ -7,11 +7,11 @@
 import SwiftUI
 import Testing
 
-/// Welcome fits on one plane at the default text size (WELCOME-1, D114): on a 390 x 844 iPhone the sample record, the
-/// headline and the four rows sit above Sign in with Apple in every localization, with the phone button and without
-/// it; on an iPhone SE the four rows always fit, and the sample record steps aside when there is no room for it, never
-/// the rows. Laid out by SwiftUI with the app's fonts and each language's own fallback fonts (Arabic, Devanagari), in
-/// the same views the screen shows, and decided by `WelcomeFit`, the rule the screen's layout uses.
+/// Welcome fits on one plane at the default text size (WELCOME-1, D114, D194): on a 390 x 844 iPhone the loop's stage,
+/// its caption, the mark and the headline sit above Sign in with Apple in every localization, with the phone button
+/// and without it, the stage nearly at full size; on an iPhone SE the stage gets smaller and nothing scrolls. Laid out
+/// by SwiftUI with the app's fonts and each language's own fallback fonts (Arabic, Devanagari), in the same views the
+/// screen shows, and decided by `WelcomeFit`, the rule the screen's layout uses.
 @MainActor
 @Suite("Welcome fit")
 struct WelcomeFitTests {
@@ -32,33 +32,36 @@ struct WelcomeFitTests {
         )
     }
 
-    @Test("A 390 x 844 iPhone shows the sample record and the four rows", arguments: AppLocalization.allCases)
-    func recordAndRowsFit(localization: AppLocalization) {
+    @Test("A 390 x 844 iPhone shows the loop nearly full size and never scrolls", arguments: AppLocalization.allCases)
+    func loopFitsTheCommonScreen(localization: AppLocalization) {
+        let width = Screen.iPhone390.contentWidth
         for offersPhone in [false, true] {
             let room = room(on: .iPhone390, localization: localization, offersPhone: offersPhone)
-            let card = height(of: WelcomeSampleCard(), width: Screen.iPhone390.contentWidth, localization: localization)
-            let rest = height(of: WelcomeIntro(), width: Screen.iPhone390.contentWidth, localization: localization)
+            let rest = height(of: intro, width: width, localization: localization)
+            let natural = width * WelcomeLoopGeometry.height / WelcomeLoopGeometry.width
+            let stage = WelcomeFit.stageHeight(natural: natural, rest: rest, room: room)
             #expect(
-                WelcomeFit.showsCard(card: card, rest: rest, room: room),
-                "\(localization.rawValue), phone \(offersPhone): \(Int(card)) + \(Int(rest)) pt in \(Int(room)) pt"
+                stage >= 300,
+                "\(localization.rawValue), phone \(offersPhone): a \(Int(stage)) pt stage over \(Int(rest)) pt of text"
             )
-            #expect(WelcomeFit.height(card: card, rest: rest, room: room) == room, "it would scroll")
+            #expect(WelcomeFit.height(natural: natural, rest: rest, room: room) == room, "it would scroll")
         }
     }
 
-    /// Bold Text too: its heavier strokes are wider, and the rows must still never scroll at the default size.
-    @Test("An iPhone SE shows the four rows without scrolling, with Bold Text too", arguments: AppLocalization.allCases)
-    func rowsFitOnTheSmallestScreen(localization: AppLocalization) {
+    /// Bold Text too: its heavier strokes are wider, and the caption may take one more line.
+    @Test("An iPhone SE shows the loop and the headline without scrolling, with Bold Text too",
+          arguments: AppLocalization.allCases)
+    func loopFitsTheSmallestScreen(localization: AppLocalization) {
         let width = Screen.iPhoneSE.contentWidth
+        let natural = width * WelcomeLoopGeometry.height / WelcomeLoopGeometry.width
         for weight in [LegibilityWeight.regular, .bold] {
             for offersPhone in [false, true] {
                 let room = room(on: .iPhoneSE, localization: localization, offersPhone: offersPhone, weight: weight)
-                let card = height(of: WelcomeSampleCard(), width: width, localization: localization, weight: weight)
-                let rest = height(of: WelcomeIntro(), width: width, localization: localization, weight: weight)
+                let rest = height(of: intro, width: width, localization: localization, weight: weight)
                 let bold = weight == .bold ? ", Bold Text" : ""
                 #expect(
-                    WelcomeFit.height(card: card, rest: rest, room: room) == room,
-                    "\(localization.rawValue), phone \(offersPhone)\(bold): \(Int(rest)) pt of rows in \(Int(room)) pt"
+                    WelcomeFit.height(natural: natural, rest: rest, room: room) == room,
+                    "\(localization.rawValue), phone \(offersPhone)\(bold): \(Int(rest)) pt of text in \(Int(room)) pt"
                 )
             }
         }
@@ -74,47 +77,33 @@ struct WelcomeFitTests {
         }
     }
 
-    /// Each row's line is one line on the narrowest screen, Bold Text included (the owner's row 2 names the photos
-    /// the record would show, so it must never wrap away from them): the width a row leaves its words on an iPhone SE.
-    @Test("Each row's line holds one line on an iPhone SE, with Bold Text too", arguments: AppLocalization.allCases)
-    func rowLinesHoldOneLine(localization: AppLocalization) {
-        let width = Screen.iPhoneSE.contentWidth - Spacing.touchTarget - Spacing.row
-        for weight in [LegibilityWeight.regular, .bold] {
-            let oneLine = height(of: Text(verbatim: "Ag").font(Typography.footnote), width: width,
-                                 localization: localization, weight: weight)
-            for feature in WelcomeFeature.allCases {
-                let line = height(of: Text(feature.line).font(Typography.footnote), width: width,
-                                  localization: localization, weight: weight)
-                #expect(
-                    line < oneLine * 1.5,
-                    "\(feature.rawValue) in \(localization.rawValue)\(weight == .bold ? ", Bold Text" : ""): wraps"
-                )
-            }
-        }
-    }
-
     // MARK: - Rule
 
-    @Test("The record shows only when it fits, and the spare height is shared under it and under the rows")
-    func placementWithTheRecord() {
-        let fitting = WelcomeFit.top + 200 + WelcomeFit.afterCard + 400 + WelcomeFit.bottom
-        #expect(WelcomeFit.showsCard(card: 200, rest: 400, room: fitting))
-        #expect(!WelcomeFit.showsCard(card: 200, rest: 400, room: fitting - 1))
-        let placement = WelcomeFit.placement(card: 200, rest: 400, room: fitting + 40)
-        #expect(placement == WelcomeFit.Placement(cardY: WelcomeFit.top, restY: WelcomeFit.top + 200 + 16 + 20))
+    @Test("The stage keeps its natural size when it fits, and the spare height is shared under it and the text")
+    func placementWithRoom() {
+        let fitting = WelcomeFit.top + 400 + WelcomeFit.afterStage + 200 + WelcomeFit.bottom
+        #expect(WelcomeFit.stageHeight(natural: 400, rest: 200, room: fitting + 40) == 400)
+        let placement = WelcomeFit.placement(natural: 400, rest: 200, room: fitting + 40)
+        #expect(placement == WelcomeFit.Placement(stageHeight: 400, restY: WelcomeFit.top + 400 + 16 + 20))
     }
 
-    @Test("Without the record the rows are centered, and past the room the column grows and scrolls")
-    func placementWithoutTheRecord() {
-        let rest: CGFloat = 400
-        let room = WelcomeFit.top + rest + WelcomeFit.bottom + 60
-        let placement = WelcomeFit.placement(card: 300, rest: rest, room: room)
-        #expect(placement == WelcomeFit.Placement(cardY: nil, restY: WelcomeFit.top + 30))
-        #expect(WelcomeFit.height(card: 300, rest: 900, room: room) == WelcomeFit.top + 900 + WelcomeFit.bottom)
-        #expect(!WelcomeFit.showsCard(card: 0, rest: 0, room: 1000), "nothing measured yet: no record")
+    @Test("A short room shrinks the stage down to its minimum; past that the column grows and scrolls")
+    func placementWithoutRoom() {
+        let room = WelcomeFit.top + 300 + WelcomeFit.afterStage + 200 + WelcomeFit.bottom
+        #expect(WelcomeFit.stageHeight(natural: 450, rest: 200, room: room) == 300)
+        #expect(WelcomeFit.height(natural: 450, rest: 200, room: room) == room)
+        #expect(WelcomeFit.stageHeight(natural: 450, rest: 600, room: room) == WelcomeFit.minimumStage)
+        let tall = WelcomeFit.top + WelcomeFit.minimumStage + WelcomeFit.afterStage + 600 + WelcomeFit.bottom
+        #expect(WelcomeFit.height(natural: 450, rest: 600, room: room) == tall)
+        #expect(WelcomeFit.stageHeight(natural: 150, rest: 600, room: room) == 150, "never larger than natural")
     }
 
     // MARK: - Helpers
+
+    /// The words under the stage, still (as Reduce Motion shows them).
+    private var intro: some View {
+        WelcomeIntro(viewModel: WelcomeLoopViewModel(), mode: .stills)
+    }
 
     /// The height left for the content: the screen minus its safe areas and the pinned buttons.
     private func room(

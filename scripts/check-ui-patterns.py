@@ -48,6 +48,7 @@ WASH_ICON_ALLOWED = {
     "Screens/Treatment/Steps/OrganizingStepView.swift": "the seal of a whole screen, not a row's tile",
     "Screens/Treatment/Steps/ListeningStepView.swift": "the microphone of a whole screen, not a row's tile",
     "Screens/Calendar/Day/RememberChip.swift": "a chip that says a state (something to remember)",
+    "Screens/Welcome/Loop/WelcomeLoopPauseButton.swift": "a round media control (pause and play), not a row's tile",
 }
 WASH_ICON = (r"\bImage\(icon:[^\n]*(?:\n[ \t]*(?:\.|//)[^\n]*){0,7}?\n[ \t]*\.background\(\s*(?:\n\s*)?"
              r"Palette\.\w*(?:Wash|Fill|Bg)\b")
@@ -57,8 +58,7 @@ RAW_TINT = (r"\btint:\s*\.(?:rose|sage|peach|neutral|sand|coral)\b|\btone:\s*\.(
 # A row with a person's picture is PersonRow (rule 20). The rest are not lists of people: one person's own card, or a
 # visit with its time at the end.
 PERSON_ROW_ALLOWED = (
-    "Screens/Shared/Avatar/", "Screens/Welcome/WelcomeSampleCard.swift",
-    "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
+    "Screens/Shared/Avatar/", "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
 )
 PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
 # Registering or continuing a visit drawn with the pencil (rule 21): the action's case beside the icon in a table or a

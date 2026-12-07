@@ -801,7 +801,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 |---|---|---|---|
 | Root (state gate) | `Screens/Main/RootView` | `RootViewModel` | none |
 | Main (five-tab shell) | `Screens/Main/MainView` | none | none (the system tab bar does not pass identifiers to its buttons; UI tests find tabs by position) |
-| 1.1 Welcome | `Screens/Welcome/WelcomeView` (`WelcomeContent`, `WelcomeSampleCard`, `WelcomeIntro`, `WelcomeActions`, `Support/WelcomeFeature`, `Support/WelcomeFit`, `Support/WelcomeColumnLayout`) | `AppleSignInViewModel` | `welcome.headline`, `welcome.feature.memory` / `.visits` / `.day` / `.link`, `signIn.appleButton`, `welcome.phoneButton` |
+| 1.1 Welcome | `Screens/Welcome/WelcomeView` (`WelcomeContent`, `WelcomeIntro`, `WelcomeActions`, `Loop/` (the loop's stage, scene, caption row and pause button), `Support/WelcomeLoop*` (beats, tracks, geometry, clock), `Support/WelcomeFit`, `Support/WelcomeColumnLayout`) | `AppleSignInViewModel`, `WelcomeLoopViewModel` | `welcome.headline`, `welcome.loop`, `welcome.loop.pause`, `signIn.appleButton`, `welcome.phoneButton` |
 | 1.2 SignIn | `Screens/SignIn/SignInView` | `SignInViewModel` | `signIn.title`, `signIn.phoneField`, `signIn.countryMenu`, `signIn.sendButton`, `signIn.codeField`, `signIn.verifyButton`, `signIn.resendButton`, `signIn.differentNumberButton`, `signIn.switchModeButton`, `signIn.backButton`, `signIn.error`, `signIn.phoneError` |
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
@@ -1197,7 +1197,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
   there is one, else the gradient initials, same size. People who are not in the vault (a booking request,
-  the waitlist, an import preview, Welcome's sample record) keep the plain `Avatar`.
+  the waitlist, an import preview, the welcome loop's stage) keep the plain `Avatar`.
 - **Sizes:** lists, agenda, Home rows and pickers keep their 36-52 pt; Home's next-visit card is 60 pt;
   the client record shows the photo as its cover, as wide as the screen. Up to 56 pt the circle uses the shared 160 px thumbnail; larger ones
   read the full photo scaled to their pixels.
@@ -2465,32 +2465,48 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
 - **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
   opened, not when the share card appeared.
 
-### Welcome, layout B (WELCOME-1, D114, 2026-11-28, `docs/agent-notes/w5-welcome.md`)
+### Welcome, the loop (D194, owner approved the canvas 2026-12-07, `design/prototype/boas-vindas-v2-2026-12/`)
 
-- **Layout, top to bottom:** a decorative sample record (`WelcomeSampleCard`: the app's row with `Avatar` "Ana Costa",
-  "Today, 11:30 AM · Glow Facial" and a "6th visit" chip in the quiet sunken capsule; the "Remember · noted by you" note
-  as the record's Important card shows it, `roseDeepText` on `roseWash`; "Before and after · 6 private photos" in
-  `footnote` / `ink2`), the real `BrandLockup` (mark and the two-line "Bello / Hub", 40 pt), the headline "Your
-  calendar, with each client's record." (`screenTitle`, `ink`), four `ListRowContent` rows with the Home cards' rose
-  icon tile (44 pt at the default size, `Radius.control`, its area's color, glyph 17 pt): Every client, remembered
-  (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
-  photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
-  (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
-  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are in the floating bar
-  under them (`WelcomeActions` in `FloatingDock`), and the page is on the mist (D166).
-- **Fit (owner's rule):** at the default text size everything is on one plane, in all 14 localizations, with and
-  without the phone button: on a 390 x 844 iPhone and taller the record shows; where it would push the rows off the
-  screen (an iPhone SE, a mini) the record steps aside and the rest is centered, never the rows (`WelcomeFit` decides,
-  `WelcomeColumnLayout` places; a `ViewThatFits` swap rebuilt the rows at each text size and lost VoiceOver's place and
-  the Dynamic Type audit). The spare height goes between the record and the lockup and under the rows. At the larger
-  sizes the content scrolls under the pinned buttons (`scrollBounceBehavior(.basedOnSize)`) and the icon tiles grow
-  with their glyphs up to AX3 (`iconFrame`); nothing is cut or shrunk. `WelcomeFitTests` lays it out in every
-  localization on both screens.
-- **Accessibility:** the record and the lockup are hidden (decorative, made-up data; the record's texts still carry
-  `Text(spoken:)` labels, because UI tests list a hidden view's texts); VoiceOver reads the headline (a header), each
-  row as one element (title, then line), then the buttons. Arrival: `motionArrival` for the record,
-  the header and the rows (off with Reduce Motion). Right to left mirrors the rows and the record; the lockup stays
-  left to right, as the brand.
+Replaces layout B (D114): the sample record and the four rows became one continuous 15 s loop that shows the app in
+use, played at 0.7x (about 21.4 s a round), with its last frame equal to its first.
+
+- **Layout, top to bottom:** the loop's stage (`Loop/WelcomeLoopStage`), its caption row (`WelcomeLoopCaptionRow`:
+  the beat's caption, words rising one by one in `Typography.emphasis` / `ink`, its area's `IconTile` or the
+  `BrandMark` for the last beat, and the round pause button `welcome.loop.pause`, 44 pt, `roundFill` with
+  `roundEdge`), the `BrandLockup` and the headline "Your calendar, with each client's record." (`screenTitle`).
+  Sign in with Apple and "Use phone number instead" stay in the floating bar (`WelcomeActions`), on the mist.
+- **The six beats** (`Support/WelcomeLoopBeat`, captions `onb.welcome.loop.caption.*`): 0 to 2.5 s the client taps
+  10:00 on her booking page and the time flies into the agenda's free box, which becomes the booking with the link's
+  icon; 2.5 to 5 s the agenda row becomes the client's record and the "Latex" ticked on the health form flies in as the
+  coral allergy flag; 5 to 7.5 s the client signs the consent with a finger and the signature shrinks into Documents
+  ("Signed · today"); 7.5 to 10.5 s the client's phone becomes the camera, which lines the after up with the before (a
+  faint before over the live picture), a tap and a soft flash, then the before and after of an illustrated cheek
+  (before soft freckles and light brown sun spots, after smooth and even; no face, nothing red; "Illustration" tag;
+  Before and After on opaque labels) with the divider drawing itself and sweeping; 10.5 to 13 s the follow-up row's
+  send button opens the client's WhatsApp with the message ready, one tap and it is sent; 13 to 15 s the complete
+  record gets the mark and a sheen, and folds back into the agenda. pt-BR captions follow LANG-01 ("O cliente agenda
+  sozinho", "O cliente retorna", the owner's words).
+- **How it is built:** pure SwiftUI drawing, no video. One clock (`WelcomeLoopViewModel` / `WelcomeLoopClock`) for
+  the stage and the caption; one track per piece (`Support/WelcomeLoopTracks`, the canvas's keyframes and curves:
+  `ease`, `soft` only on the flag, the check and the mark), places in `Support/WelcomeLoopGeometry` (a 350 x 452
+  design stage laid out at its real size with a unit, not scaled as a picture), the cheek drawn with `Canvas`
+  (`WelcomeLoopSkin`). Stage colors in `WelcomeLoopPalette`, its fixed-size type in `WelcomeLoopTypography` (a
+  picture: it does not follow Dynamic Type; the caption and the headline do). Sample words are catalog keys
+  `onb.welcome.loop.sample.*`, dates and times from `Formatters`.
+- **Fit:** the stage takes the height left by the caption, mark and headline, up to its natural size, never below
+  200 pt; past that the column scrolls (`WelcomeFit`, `WelcomeColumnLayout`, `WelcomeFitTests` in every
+  localization on a 390 x 844 iPhone and an iPhone SE, Bold Text included). The stage fades into the page at its
+  bottom edge.
+- **Motion and battery:** moving at most 60 frames a second; six stills (each beat's main moment) that change with a
+  0.2 s crossfade with Reduce Motion, Prefer Cross-Fade Transitions or Low Power Mode; the clock stops when the
+  screen is not in front, the app is not active, in pictures and in UI tests (`-uiAnimate` plays it), and keeps its
+  place when paused. No capture flash with Dim Flashing Lights.
+- **Accessibility:** the stage is hidden; the caption row is one element (`welcome.loop`) whose label is the loop's
+  summary (`onb.welcome.loop.summary`), then the pause button ("Pause the animation" / "Play the animation",
+  WCAG 2.2.2), then the headline (a header) and the buttons. Right to left mirrors the stage (every place and move),
+  the caption and the row; the lockup stays left to right. Contrast: the caption and headline are `ink` on the
+  brand mist's worst point (`MistContrastTests`), the stage's pairs and the words on the picture over the lightest
+  skin (`WelcomeLoopContrastTests`); every still with its caption in `WelcomeLoopSnapshotTests`.
 
 ### Calendar tab (CAL-1, D118, owner approved the canvas 2026-11-28, `docs/agent-notes/w5-cal.md`)
 

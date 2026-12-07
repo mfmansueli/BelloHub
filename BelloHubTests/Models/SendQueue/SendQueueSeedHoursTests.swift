@@ -8,9 +8,9 @@ import Foundation
 import Testing
 
 /// The send queue's UI seed (`SendQueueUITestSeeding`) promises "the hour the test runs never matters": three
-/// messages to send one by one (Clara not back, Diana's return, Elisa's no-show). The overnight run of 2026-12-06 found
-/// only two at 05:26 in Europe (01:26 in São Paulo), so the planner is run on the seed's data at every hour of a day, in
-/// São Paulo and in the phone's zone of that run.
+/// messages to send one by one (Clara not back, Diana's return, Elisa's no-show). The overnight run of 2026-12-06
+/// found only two at 05:26 in Europe (01:26 in São Paulo), so the planner is run on the seed's data at every hour of a
+/// day, in São Paulo and in the phone's zone of that run.
 @Suite("SendQueue UI seed at every hour")
 struct SendQueueSeedHoursTests {
     private let clara = Client(name: "Clara Nogueira", phoneE164: "+5511955550201", createdAt: TestClock.now)

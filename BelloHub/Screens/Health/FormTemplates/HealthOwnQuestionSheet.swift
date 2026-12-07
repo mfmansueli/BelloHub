@@ -103,9 +103,10 @@ struct HealthOwnQuestionSheet: View {
     /// "Required" (12.2): the booking page waits for an answer before it sends the form.
     private var requiredSection: some View {
         Section {
-            Toggle(isOn: $question.isRequired) { Text("formTemplates.own.required") }
-                .tint(Palette.sage)
-                .accessibilityIdentifier("formTemplates.own.required")
+            ToggleRow(
+                title: LocalizedStringResource("formTemplates.own.required").resolved(in: locale),
+                isOn: $question.isRequired, identifier: "formTemplates.own.required", insetsContent: false
+            )
         } footer: {
             Text("formTemplates.own.required.hint")
         }
