@@ -268,7 +268,7 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Questions (`:152-164`), under-18 switch + name (`:166-182`) | state | yes | ✅ | First missing answer gets the focus (`:110-114`) ✅ · a yes to her question with "If yes, ask for details" opens an optional "Tell us more" box (`cl4.details`, `answer-<key>-details`), sealed in `details` (D198) ✅ |
-| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
+| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`); when her booking asks for her consent, first her consent page ("Your health form was sent. One last step", `cl4.consentNext`, `consent/BookingConsentStep.tsx`), sealed with the booking id (G7, D200) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
 States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving with answers written asks first (the browser's Back, a link of the page; a refresh or a closed tab shows the browser's warning), nothing is stored (`app/formHistory.ts`) ✅ · the link expired or the visit was cancelled meanwhile: the words of the end, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅.

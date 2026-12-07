@@ -105,7 +105,7 @@ The app, the functions and the site hold these shapes; change them together.
 
 ```json
 { "id": "UUID", "text": "Your face today", "kind": "photo", "isRequired": true, "options": [],
-  "photo": { "purpose": "before|progress|after", "count": 1, "showsTips": true } }
+  "photo": { "purpose": "before|progress|after", "count": 1, "showsTips": true, "details": "optional, <= 240 (D199)" } }
 { "id": "UUID", "text": "Recent exams", "kind": "file", "isRequired": false, "options": [], "file": { "count": 1 } }
 ```
 

@@ -39,6 +39,24 @@ enum ConsentLinkFiling {
         )
     }
 
+    /// G7 (D200): the consent her booking page asked for after the health form. The words the client saw must be this
+    /// version's (`textHash`); the id is the mailbox item's (`MailboxItemUUID`), so filing it again writes the same
+    /// record. Labelled with her consent's title, signed on the day the client agreed.
+    static func record(
+        fromBooking payload: ConsentSignaturePayload, id: UUID, clientID: UUID, form: CustomForm, receivedAt: Date
+    ) throws(Refusal) -> ConsentRecord {
+        guard form.formID == payload.consentID, form.version == payload.version else { throw .otherConsent }
+        guard form.kind == .consent, let consent = form.consent, !consent.isEmpty else { throw .notAConsent }
+        guard consent.hash == payload.textHash else { throw .textChanged }
+        let signer = signer(of: payload)
+        return ConsentRecord(
+            id: id, clientID: clientID, kind: .treatment, isSigned: true,
+            signedAt: payload.agreedAt ?? payload.submittedAt ?? receivedAt, createdAt: receivedAt,
+            label: form.title, source: .link, consentFormID: form.formID, textVersion: form.version,
+            textHash: consent.hash, signedName: signer.name, guardian: signer.guardian, signature: payload.signature
+        )
+    }
+
     /// Who signed (D17, D188 12.3): the client herself, or, for someone under 18, the guardian, whose name is then the
     /// signed name whatever else the page sent. A guardian with no name was refused when the payload was read.
     static func signer(of payload: ConsentSignaturePayload) -> (name: String, guardian: ConsentGuardian?) {

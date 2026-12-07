@@ -11,7 +11,13 @@ import Foundation
 /// for one. Only the shape and the sizes are checked here; whether the hash is the one of a version she has is the
 /// consent package's rule (F6).
 struct ConsentSignaturePayload: Equatable, Sendable {
-    let linkID: UUID
+    /// Where it was signed: her consent link, or (G7, D200) the booking whose page asked for it after the health form.
+    enum Origin: Equatable, Sendable {
+        case link(UUID)
+        case booking(String)
+    }
+
+    let origin: Origin
     let consentID: UUID
     let version: Int
     let textHash: String
@@ -42,7 +48,7 @@ struct ConsentSignaturePayload: Equatable, Sendable {
             throw .notAnObject
         }
         guard let schema = object["schema"] as? Int, schema == 1 else { throw .wrongSchema }
-        guard let linkID = (object["linkId"] as? String).flatMap(UUID.init(uuidString:)),
+        guard let origin = origin(of: object),
               let consentID = (object["consentID"] as? String).flatMap(UUID.init(uuidString:)),
               let version = object["version"] as? Int, version >= 1
         else { throw .badIDs }
@@ -57,7 +63,7 @@ struct ConsentSignaturePayload: Equatable, Sendable {
               (selfie?.count ?? 0) <= ConsentSignature.maxSelfieBytes
         else { throw .tooBig }
         return ConsentSignaturePayload(
-            linkID: linkID, consentID: consentID, version: version, textHash: hash,
+            origin: origin, consentID: consentID, version: version, textHash: hash,
             localeID: object["localeId"] as? String, signedName: name, guardian: guardian, signaturePNG: drawing,
             selfieJPEG: selfie, agreedAt: (object["agreedAt"] as? String).flatMap(PayloadInstant.parse),
             submittedAt: (object["submittedAt"] as? String).flatMap(PayloadInstant.parse)
@@ -67,6 +73,22 @@ struct ConsentSignaturePayload: Equatable, Sendable {
     /// What the consent record keeps of it (sealed): the drawing and the selfie, together.
     var signature: ConsentSignature {
         ConsentSignature(drawing: signaturePNG, selfie: selfieJPEG)
+    }
+
+    /// A link id, or else a booking id; never both read as one, so a booking's signature cannot pose as a link's.
+    private static func origin(of object: [String: Any]) -> Origin? {
+        if let link = object["linkId"], !(link is NSNull) {
+            return (link as? String).flatMap(UUID.init(uuidString:)).map(Origin.link)
+        }
+        guard let booking = (object["bookingId"] as? String)?.trimmingCharacters(in: .whitespaces), !booking.isEmpty
+        else { return nil }
+        return .booking(booking)
+    }
+
+    /// The link it was signed on; nil for a booking's consent.
+    var linkID: UUID? {
+        if case .link(let id) = origin { return id }
+        return nil
     }
 
     private static func trimmedName(_ value: Any?) -> String {

@@ -22,6 +22,8 @@ struct PublishInputs: Equatable, Sendable {
     var inboxKey: InboxPublicKey
     /// Her health form and its wording in the booking languages; nil publishes the page without a form.
     var healthForm: HealthFormPublication?
+    /// G7 (D200): the consent her booking page asks for after the health form (`BookingConsentChoice`).
+    var bookingConsent: PublicConsent?
     /// The phone she signs in with: her clients' WhatsApp until she chooses another number (`ClientWhatsApp`).
     var signInPhoneE164: String?
     /// HER OWN avatar photo as the page's square JPEG (`PagePhotoReader`), read only while "Show my photo on my

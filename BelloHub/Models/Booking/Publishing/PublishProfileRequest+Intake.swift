@@ -11,6 +11,9 @@ extension PublishProfileRequest {
         /// questions that were asked.
         var formVersion: Int
         var template: Template
+        /// G7 (D200): her consent a client who books online signs right after the health form: her words, as a
+        /// consent link carries them. Nil when her intake asks for none, or she has no consent with words.
+        var consent: PublicConsent?
     }
 
     struct Template: Encodable, Equatable, Sendable {
