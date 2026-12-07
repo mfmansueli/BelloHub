@@ -1273,7 +1273,7 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
   come back*, *All in one record*. The client is the plural or *the client* (LANG-01), as in the Calendar's link card
   (*Clients book on their own from your link.*). *Filed* says only that it is kept in her record.
 - **The VoiceOver summary names no duration** (the loop plays at 0.7x and as stills with Reduce Motion): en *A short
-  animation: …*. The owner's pt-BR still says *Animação de 15 segundos*; the other languages follow the English.
+  animation: …*; pt-BR *Animação curta: …* (owner, 2026-12-07: a round lasts about 21 s and Reduce Motion shows stills).
 - **The loop's sample data** looks like the app in that language: the calendar's *Free*, the record's *Remember* (the
   word of `calendar.visit.toRemember`), the booking page's *Choose a time* and *Question 1 of 3*, the consent page's
   *I have read and agree* and *Sign with your finger*. Her consent's title is her own name for the document (en *Treatment
@@ -1289,6 +1289,45 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
   consenting.
 - **How to take them** is the photo request's optional field (*Optional: light, distance, angles*), the *how* of LANG-51's
   one line.
+
+**LANG-51, the welcome loop and the last forms words in each localization (translator, 2026-12-07).** As shipped in
+`welcome-loop.json`, `forms-fixes-2026-12-07.json` and the web's `cl4.details` / `cl4.consentNext`.
+
+- **Captions** follow the English plural (LANG-01) and the Calendar's link card: pt-PT *Os clientes marcam sozinhos*, es-MX
+  *Los clientes agendan por su cuenta*, es *Los clientes reservan por su cuenta*, it *I clienti prenotano da soli*, fr *Les clients réservent
+  eux-mêmes*, de *Deine Kundschaft bucht selbst*, tr *Müşteriler kendileri randevu alır*, id *Klien memesan sendiri*, hi
+  *क्लाइंट ख़ुद बुक करते हैं*, ar *يحجز العملاء بأنفسهم*. *Filed* is the language's filing verb (*arquivado*, *archivado*,
+  *archiviato*, *classé*, *abgelegt*, *dosyalandı*); ar *تم التوقيع والحفظ* has no subject, so no gender. The record is the
+  glossary row (ficha, scheda, dossier, Akte, müşteri dosyası, berkas klien, रिकॉर्ड, سجل).
+- **The facial** is the word a client of that market says, the same in the agenda, the client's message and her
+  follow-up: pt-BR *tratamento facial* (owner), pt-PT *limpeza de pele*, es-MX *facial*, es *limpieza facial*, it *pulizia
+  viso*, fr *soin du visage*, de *Gesichtsbehandlung*, tr *cilt bakımı*, id *facial*, hi *फ़ेशियल*, ar *تنظيف البشرة*.
+- **Sample names** (made up, common, three different initials): pt-PT *Inês Silva, Marta Costa, Rita Lopes*; es-MX (and
+  es-419) *Mariana López, Valeria Soto, Daniela Cruz*; es *Lucía García, Marta Ruiz, Paula Sanz*; it *Giulia Rossi, Chiara
+  Conti, Sara Greco*; fr *Camille Martin, Léa Bernard, Manon Petit*; de *Anna Weber, Lea Schulz, Marie Braun*; tr *Elif
+  Yılmaz, Zeynep Kaya, Ayşe Demir*; id *Dewi Rahayu, Putri Amalia, Rina Kusuma* (never *Lestari* or *Sartika*: famous
+  bearers); hi *प्रिया शर्मा, नेहा वर्मा, अंजलि गुप्ता*; ar *سارة أحمد، نور حسن، ريم خالد*. The business stays *Maria Beauty*.
+- **Her consent's title** is what that trade calls its own paper: pt-PT *Declaração de consentimento*, es-MX *Carta de
+  consentimiento*, es *Hoja de consentimiento*, it *Consenso al trattamento*, fr *Consentement aux soins*, de
+  *Einverständniserklärung*, tr *Uygulama onam formu*, id *Persetujuan perawatan*, hi *सहमति पत्र*, ar *إقرار وموافقة*.
+- **The Illustration tag** is the market's disclaimer for a picture that is not real: es *Imagen ilustrativa*, it
+  *Immagine illustrativa*, tr *Temsili görsel*, hi *प्रतीकात्मक चित्र*, ar *صورة توضيحية*; the others *Ilustração*,
+  *Illustration*, *Ilustrasi*.
+- **The sample texts a client reads** (`sample.chooseTime`, `question`, `signHint`, `followUpMessage`) take the client
+  address and are in `CLIENT_FACING` of scripts/check-strings.py (de *Sie*, id *Anda*, tr *siz*); the booking page's words
+  are copied from web `cl3.time`, `cl10.step`, `cl11.agree` and `cl11.sign.label`, and the options from the health form.
+  Her follow-up never assumes the client's gender: ar *هل نحجز الموعد التالي؟*, hi *अगला अपॉइंटमेंट बुक कर दूँ?*. The client's
+  own message may be feminine (pt *obrigada*): she is the named sample client.
+- **If yes, ask for details** and the client's label say the same noun: pt *detalhes / Detalhes*, es *detalles / Detalles*,
+  it *dettagli / Dettagli*, fr *précisions / Précisions*, de *nähere Angaben / Nähere Angaben*, tr *ayrıntı / Ayrıntılar*, id
+  *keterangan / Keterangan* (the word of Indonesian forms), hi *विवरण*, ar *التفاصيل*.
+- **The consent after the health form** names the professional as the subject of *asks*, never a possessive: pt *{name}
+  pede a sua assinatura*, es *{name} te pide tu firma*, it *ti chiede la firma*, fr *vous demande votre signature*, de
+  *bittet um Ihre Unterschrift*, tr *imzanızı rica ediyor*, id *meminta tanda tangan Anda*; hi *{name} को आपके हस्ताक्षर
+  चाहिए* and ar *التوقيع بطلب من {name}* avoid a verb that would give the professional a gender.
+- **How to take them** mirrors *What to photograph* in each language (*Como fotografar*, *Cómo fotografiar*, *Come
+  fotografare*, *Comment photographier*, *Wie fotografiert werden soll*, *Nasıl çekilecek*, *Cara memotret*, *फ़ोटो कैसे लेनी
+  है*, *طريقة التصوير*).
 
 ## 5. Profession catalog
 
