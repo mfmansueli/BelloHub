@@ -49,7 +49,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
     @ObservationIgnored private let pollInterval: Duration?
-    @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
+    /// Internal for +Freshness.
+    @ObservationIgnored let sleeper: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private(set) var userID: String?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?

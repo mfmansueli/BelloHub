@@ -195,6 +195,26 @@ enum UITestInboxFixtures {
         )
     }
 
+    /// `clientMovesOnTheWeb` (D202): from eight seconds after the app's first read, Bianca's booking is moved.
+    static func movedWhileTheAppIsOpen(
+        _ bookings: [IncomingBooking], firstRead: Date, now: Date
+    ) -> [IncomingBooking] {
+        guard now.timeIntervalSince(firstRead) >= 8 else { return bookings }
+        return bookings.map {
+            $0.id == linkVisitBookingID && $0.rescheduleCount == 0 ? movedOnTheWeb($0, now: now) : $0
+        }
+    }
+
+    /// What the owner saw on 2026-12-07: the client moved her booking on the web (to the next day), still confirmed.
+    static func movedOnTheWeb(_ booking: IncomingBooking, now: Date) -> IncomingBooking {
+        var changed = booking
+        changed.startsAt = booking.startsAt.addingTimeInterval(86_400)
+        changed.endsAt = booking.endsAt.addingTimeInterval(86_400)
+        changed.rescheduleCount += 1
+        changed.updatedAt = now
+        return changed
+    }
+
     /// What the owner saw on 2026-10-12: on her manage page the client first moved the booking to another day, then
     /// cancelled it.
     static func movedThenCancelledOnTheWeb(_ booking: IncomingBooking, now: Date) -> IncomingBooking {

@@ -2531,6 +2531,10 @@ One screen, native skeleton, the brand on top. From top to bottom:
   VoiceOver "More actions": This week, Block time, Blocked time) and + (New appointment). The date row with its pill,
   Today and the arrows is gone.
 - **Day / Week.** The native segmented control (`SegmentedChoiceRow`), unchanged.
+- **Always current (D202).** No control of its own: the tab reads her booking server when it comes on screen (if
+  its copy is 15 s old or more) and every 30 s while it stays in front, and the system pull-to-refresh on a day or a
+  week reads it now. A visit the client moved on the web, or one her other iPhone answered, shows without a
+  notification and without leaving the app.
 - **Week strip** (day mode, `CalendarWeekStrip` + `CalendarStripDay`). A `PagedScroller` of weeks: swipe for the
   week before or after, the same weekday is shown (as the iPhone's Calendar). Under each date up to three 5 pt dots for
   how full the day is (`DayOccupancy`: share of booked against booked plus what still fits, `WeekSummary`'s

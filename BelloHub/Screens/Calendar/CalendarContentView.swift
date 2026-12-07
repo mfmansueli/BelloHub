@@ -23,6 +23,7 @@ struct CalendarContentView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts
@@ -68,6 +69,12 @@ struct CalendarContentView: View {
         // listeners end with the ViewModel (its TaskBag), which goes with the signed-in session; appearing again only
         // restarts what is not running.
         .task { viewModel.startListening() }
+        // D202: what the web or her other iPhone changed shows while the agenda is in front, without a notification.
+        // The task ends when the tab or the app leaves the screen, and starts again (with a read) when it returns.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            await inbox?.keepFresh()
+        }
     }
 
     // MARK: - Screen
@@ -111,6 +118,8 @@ struct CalendarContentView: View {
                 )
             }
         }
+        // Pull down on a day or a week: the server's bookings now, filed into the agenda (D202).
+        .refreshable { await inbox?.syncAsync() }
     }
 
     /// At the accessibility sizes the header and the zone notice open each page, on that page's own day.
