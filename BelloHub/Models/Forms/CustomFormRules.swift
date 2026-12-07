@@ -102,14 +102,17 @@ enum CustomFormRules {
             if !question.kind.hasOwnOptions {
                 updated.options = [FormOption(text: ""), FormOption(text: "")]
             }
+        case .photoRequest, .fileRequest:
+            updated.options = []
         }
-        return updated
+        return FormRequestRules.normalized(updated)
     }
 
     /// The question as it is saved: words trimmed, blank answers dropped.
     static func cleaned(_ question: CustomFormQuestion) -> CustomFormQuestion {
-        var updated = question
+        var updated = FormRequestRules.normalized(question)
         updated.text = trimmed(question.text)
+        if let details = updated.photo?.details { updated.photo?.details = FormRequestRules.cleanedDetails(details) }
         if question.kind.hasOwnOptions {
             updated.options = question.options.compactMap { option in
                 var option = option
@@ -131,7 +134,7 @@ enum CustomFormRules {
             if Set(names).count != names.count { return .repeatedOption }
         case .yesNo:
             if Set(cleaned.options.map(\.id)) != [FormOption.yesID, FormOption.noID] { return .tooFewOptions }
-        case .text, .number:
+        case .text, .number, .photoRequest, .fileRequest:
             break
         }
         return nil
@@ -175,18 +178,31 @@ enum CustomFormRules {
     static func saveIssues(_ form: CustomForm) -> [FormIssue] {
         var issues: [FormIssue] = []
         if trimmed(form.title).isEmpty { issues.append(.noTitle) }
+        // A consent is its words: no questions, no points (D188, G).
+        if form.kind == .consent { return issues + consentIssues(form.consent) }
         if form.questions.isEmpty { issues.append(.noQuestions) }
         if form.questions.count > maxQuestions { issues.append(.tooManyQuestions) }
+        if FormRequestRules.itemCount(of: form.questions) > FormRequestRules.maxItemsPerForm {
+            issues.append(.tooManyItems)
+        }
         for question in form.questions {
             if let problem = issue(of: question) { issues.append(.question(question.id, problem)) }
         }
-        if form.scoresPoints {
-            if form.indicators.isEmpty { issues.append(.noIndicator) }
-            for indicator in form.indicators {
-                let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
-                if let problem = issue(of: indicator, maxPoints: most) {
-                    issues.append(.indicator(indicator.id, problem))
-                }
+        if form.scoresPoints { issues += pointsIssues(form) }
+        return issues
+    }
+
+    private static func consentIssues(_ consent: FormConsentText?) -> [FormIssue] {
+        guard let consent, !consent.isEmpty else { return [.noConsentText] }
+        return consent.text.count > FormConsentText.maxCharacters ? [.consentTooLong] : []
+    }
+
+    private static func pointsIssues(_ form: CustomForm) -> [FormIssue] {
+        var issues: [FormIssue] = form.indicators.isEmpty ? [.noIndicator] : []
+        for indicator in form.indicators {
+            let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
+            if let problem = issue(of: indicator, maxPoints: most) {
+                issues.append(.indicator(indicator.id, problem))
             }
         }
         return issues
@@ -198,6 +214,7 @@ enum CustomFormRules {
         updated.title = trimmed(form.title)
         updated.details = trimmed(form.details)
         updated.questions = form.questions.map(cleaned)
+        updated.consent = form.consent.map { FormConsentText(text: $0.text, asksSelfie: $0.asksSelfie) }
         updated.indicators = form.indicators.map { indicator in
             var indicator = indicator
             indicator.name = trimmed(indicator.name)
@@ -233,6 +250,8 @@ enum CustomFormRules {
             updated.questions = cleanedDraft.questions
             updated.scoresPoints = cleanedDraft.scoresPoints
             updated.indicators = cleanedDraft.indicators
+            updated.kind = cleanedDraft.kind
+            updated.consent = cleanedDraft.consent
             updated.updatedAt = now
             return updated
         }
@@ -241,7 +260,7 @@ enum CustomFormRules {
             details: cleanedDraft.details, questions: cleanedDraft.questions, scoresPoints: cleanedDraft.scoresPoints,
             indicators: cleanedDraft.indicators, templateKey: current.templateKey,
             firstCreatedAt: current.firstCreatedAt, createdAt: now, archivedAt: current.archivedAt,
-            archiveChangedAt: current.archiveChangedAt
+            archiveChangedAt: current.archiveChangedAt, kind: cleanedDraft.kind, consent: cleanedDraft.consent
         )
     }
 

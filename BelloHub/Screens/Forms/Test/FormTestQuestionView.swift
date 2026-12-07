@@ -80,6 +80,8 @@ struct FormTestQuestionView: View {
                 .environment(\.isOnMist, false)
                 .controlSize(.large)
             }
+        case .photoRequest, .fileRequest:
+            FormTestRequestCard(question: question)
         }
     }
 

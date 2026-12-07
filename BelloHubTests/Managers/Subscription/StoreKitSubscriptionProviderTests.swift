@@ -117,10 +117,10 @@ struct StoreKitSubscriptionProviderTests {
         let service = makeService()
         await service.start()
         defer { service.stop() }
-        try await buy(.monthly, in: session)
+        let bought = try await buy(.monthly, in: session)
         #expect(await Wait.untilMain { service.hasActivePlan })
 
-        try session.refundTransaction(identifier: try transaction(for: .monthly, in: session))
+        try session.refundTransaction(identifier: bought)
 
         #expect(await Wait.untilMain { service.state == .revoked })
         #expect(!service.hasActivePlan)
@@ -147,7 +147,7 @@ struct StoreKitSubscriptionProviderTests {
         #expect(!service.hasActivePlan)
         #expect(!service.state.canSubscribe)
 
-        try session.resolveIssueForTransaction(identifier: try transaction(for: .monthly, in: session))
+        try session.resolveIssueForTransaction(identifier: try await transaction(for: .monthly, in: session))
         #expect(await refreshed(service) { $0.hasActivePlan })
     }
 
@@ -197,9 +197,12 @@ struct StoreKitSubscriptionProviderTests {
         )
     }
 
-    /// A purchase the local store completes at once, as if she had confirmed the sheet.
-    private func buy(_ period: PlanPeriod, in session: SKTestSession) async throws {
-        _ = try await session.buyProduct(identifier: products.productID(for: period))
+    /// A purchase the local store completes at once, as if she had confirmed the sheet. Returns the store's id of
+    /// the transaction it made, the one a refund names: `allTransactions()` did not list it yet now and then in a
+    /// busy run (the ship run of 2026-12-07), although the store had sent it to the app.
+    @discardableResult
+    private func buy(_ period: PlanPeriod, in session: SKTestSession) async throws -> UInt {
+        UInt(try await session.buyProduct(identifier: products.productID(for: period)).id)
     }
 
     /// Reads the store again until `condition` holds. A renewal that fails into billing retry or grace, and a fixed
@@ -224,8 +227,12 @@ struct StoreKitSubscriptionProviderTests {
         return try #require(session.allTransactions().last { $0.pendingAskToBuyConfirmation }).identifier
     }
 
-    private func transaction(for period: PlanPeriod, in session: SKTestSession) throws -> UInt {
+    /// The latest transaction of `period` (a renewal's, after one), once the store lists it.
+    private func transaction(for period: PlanPeriod, in session: SKTestSession) async throws -> UInt {
         let id = products.productID(for: period)
+        await Wait.untilMain(timeout: .seconds(20)) {
+            session.allTransactions().contains { $0.productIdentifier == id }
+        }
         return try #require(session.allTransactions().last { $0.productIdentifier == id }).identifier
     }
 }

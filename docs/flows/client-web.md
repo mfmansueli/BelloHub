@@ -267,8 +267,8 @@ Purpose: answer her questions, sealed in the browser.
 Next step shown: "Submit to {name}" (`:146`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Questions (`:152-164`), under-18 switch + name (`:166-182`) | state | yes | ✅ | First missing answer gets the focus (`:110-114`) ✅ |
-| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
+| Questions (`:152-164`), under-18 switch + name (`:166-182`) | state | yes | ✅ | First missing answer gets the focus (`:110-114`) ✅ · a yes to her question with "If yes, ask for details" opens an optional "Details" box (`cl4.details`, `answer-<key>-details`), sealed in `details` (D198) ✅ |
+| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`); when her booking asks for her consent, first her consent page ("Your health form was sent. One last step: {name} asks for your signature.", `cl4.consentNext`, `consent/BookingConsentStep.tsx`), sealed with the booking id (G7, D200) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
 States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving with answers written asks first (the browser's Back, a link of the page; a refresh or a closed tab shows the browser's warning), nothing is stored (`app/formHistory.ts`) ✅ · the link expired or the visit was cancelled meanwhile: the words of the end, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅.
@@ -293,6 +293,7 @@ Next step shown: intro → one question per step ("Necessário" marks the requir
 |---|---|---|---|---|
 | Start | first question | yes | 🔧 FORMS-B | Shows how many questions and about how long |
 | Each answer type (text, one, several, number, yes/no) | next step | yes | 🔧 FORMS-B | Yes/no in the reader's language; numbers checked in place |
+| Photo request step (`requests/PhotoStep.tsx`) | photos sealed one by one | yes | ✅ | Her "how to take them" under the title when she wrote it or took a suggestion (`req-photo-details`, D199), then the tips |
 | Send | sealed `form` envelope (or `intake` with `linkId` for the health form) → done page | yes | 🔧 FORMS-B | Points, indicators and results never reach the page |
 | Browser Back | the step before, answers kept; under the first step it asks before leaving (`LeaveSheet.tsx`) | yes | ✅ | At once without answers; one Back leaves after sending |
 States: expired, cancelled (gone), already answered, seal / key failure, offline ✅ · expired or cancelled while she writes: the same words, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅ · answers the server always refuses: says so, no "try again" ✅.

@@ -93,6 +93,8 @@ enum UITestSeeding {
         await RecordUITestSeeding.seedIfRequested(dependencies)
         await FormReviewUITestSeeding.seedIfRequested(dependencies)
         await HealthFormUITestSeeding.seedIfRequested(dependencies)
+        await DocumentsUITestSeeding.seedIfRequested(dependencies)
+        await ConsentByLinkUITestSeeding.seedIfRequested(dependencies)
         await PerformanceUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)

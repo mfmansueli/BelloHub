@@ -46,8 +46,16 @@ extension View {
         case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
         case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
         case .sendForm(let clientID, let linkID):
-            FormSendSheet(clientID: clientID, linkID: linkID) { name, onSaved in
-                FormSendNewFormView(clientName: name, onSaved: onSaved)
+            FormSendSheet(clientID: clientID, linkID: linkID) { name, start, onSaved in
+                FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
+            }
+        case .consentCopy(let clientID, let consentID):
+            NavigationStack {
+                ConsentCopyScreen(clientID: clientID, consentID: consentID, showsClose: true)
+            }
+        case .askSignature(let clientID):
+            FormSendSheet(clientID: clientID, purpose: .signature) { name, start, onSaved in
+                FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
             }
         }
     }

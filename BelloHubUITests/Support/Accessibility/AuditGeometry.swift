@@ -77,16 +77,19 @@ extension AuditGeometry {
         let gridID = NSPredicate(format: "identifier MATCHES '.*\\\\.grid\\\\.[0-9]+x[0-9]+'")
         // Any element type: the AX5 run did not find the record's grid among the "other" elements.
         let grids = app.descendants(matching: .any).matching(gridID)
+        // One snapshot per bar instead of `exists` then `frame`: a bar that leaves between the two (the treatment
+        // flow's form giving way to "Visit saved", German at AX5, 2026-12-06) made `frame` fail the whole audit.
+        func frame(_ element: XCUIElement) -> CGRect? { (try? element.snapshot())?.frame }
         self.init(
             window: window,
-            visibleBottom: tabBar.exists ? tabBar.frame.minY : window.maxY,
-            navigationBar: navigationBar.exists ? navigationBar.frame : .zero,
-            keyboard: keyboard.exists ? keyboard.frame : .zero,
-            logo: logo.exists ? logo.frame.insetBy(dx: -2, dy: -2) : .zero,
+            visibleBottom: frame(tabBar)?.minY ?? window.maxY,
+            navigationBar: frame(navigationBar) ?? .zero,
+            keyboard: frame(keyboard) ?? .zero,
+            logo: frame(logo)?.insetBy(dx: -2, dy: -2) ?? .zero,
             datePickers: app.datePickers.allElementsBoundByIndex.map(\.frame),
             lists: (app.collectionViews.allElementsBoundByIndex + app.tables.allElementsBoundByIndex).map(\.frame),
             segmentGrids: grids.allElementsBoundByIndex.map(\.frame),
-            pinnedBarTop: pinned.exists ? pinned.frame.minY : nil
+            pinnedBarTop: frame(pinned)?.minY
         )
     }
 }

@@ -18,6 +18,8 @@ enum FormsWording {
         case .multipleChoice: LocalizedStringResource("formQuestion.kind.multiple")
         case .number: LocalizedStringResource("formQuestion.kind.number")
         case .yesNo: LocalizedStringResource("formQuestion.kind.yesNo")
+        case .photoRequest: LocalizedStringResource("formQuestion.kind.photo")
+        case .fileRequest: LocalizedStringResource("formQuestion.kind.file")
         }
     }
 
@@ -30,6 +32,7 @@ enum FormsWording {
     /// "5 questions · 6 responses". The answers only when they were counted and there are some: unknown is never zero.
     static func librarySummary(_ form: CustomForm, responses count: Int?, locale: Locale) -> String {
         let answered = count.flatMap { $0 > 0 ? responses($0) : nil }
+        if form.kind == .consent { return consentSummary(form, locale: locale) }
         return [questions(form.questions.count), answered]
             .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
     }
@@ -37,10 +40,23 @@ enum FormsWording {
     /// "5 questions · adds up points · version 2".
     static func pageSummary(_ form: CustomForm, locale: Locale) -> String {
         let version = form.version
+        if form.kind == .consent {
+            let versionWords = LocalizedStringResource("forms.health.version", defaultValue: "version \(version)")
+            return consentSummary(form, locale: locale) + " · " + versionWords.resolved(in: locale)
+        }
         return [
             questions(form.questions.count),
             form.scoresPoints ? LocalizedStringResource("forms.page.addsPoints") : nil,
             LocalizedStringResource("forms.health.version", defaultValue: "version \(version)")
+        ]
+        .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
+    }
+
+    /// A consent by link (D188 G): "Signed by link · with a selfie".
+    static func consentSummary(_ form: CustomForm, locale: Locale) -> String {
+        [
+            LocalizedStringResource("forms.consent.summary"),
+            form.consent?.asksSelfie == true ? LocalizedStringResource("forms.consent.withSelfie") : nil
         ]
         .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
     }

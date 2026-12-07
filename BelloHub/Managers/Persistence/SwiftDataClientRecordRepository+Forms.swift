@@ -30,4 +30,9 @@ extension SwiftDataClientRecordRepository {
         try upsert(patchTest)
         try commit()
     }
+
+    func waitingPatchTests() throws -> [PatchTest] {
+        try values(PatchTest.self, from: items(kind: .patchTest)).filter(\.isWaiting)
+            .sorted { ($0.checkAt, $0.id.uuidString) < ($1.checkAt, $1.id.uuidString) }
+    }
 }

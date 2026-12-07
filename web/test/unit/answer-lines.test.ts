@@ -56,8 +56,14 @@ describe('intakeLines', () => {
     ]);
   });
 
+  it('keeps the details written under a yes in the copy (12.2, D198)', () => {
+    const asks: FormQuestion[] = [{ key: 'own.k', kind: 'yesNo', label: { en: 'Keloid?' }, asksDetails: true }];
+    const lines = intakeLines(t, 'en', 'en', asks, { ...EMPTY_INTAKE, answers: { 'own.k': true }, details: { 'own.k': ' Twice ' } });
+    expect(lines.map((line) => line.answer)).toEqual(['Yes · Twice']);
+  });
+
   it('lists the young person and leaves out the adult questions', () => {
-    const lines = intakeLines(t, 'en', 'en', questions, { answers: { adult: true }, isForMinor: true, minorName: ' Bia ' });
+    const lines = intakeLines(t, 'en', 'en', questions, { answers: { adult: true }, details: {}, isForMinor: true, minorName: ' Bia ' });
     expect(lines.map((line) => line.answer)).toEqual(['Bia']);
   });
 });

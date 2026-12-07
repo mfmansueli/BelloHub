@@ -108,10 +108,12 @@ interface ScreenProps {
 /**
  * WCAG 2.4.11 (Focus Not Obscured): keeps `--bar-block-size` on the root at the sticky bar's height, so the root's
  * `scroll-padding-block-end` (base.css) scrolls a focused field clear of the bar. Set through the CSSOM, which the
- * page's `style-src 'self'` allows (only style attributes in markup are refused).
+ * page's `style-src 'self'` allows (only style attributes in markup are refused). A layout effect, so the padding is in
+ * place in the same frame as the bar: as a plain effect it came after paint, and a Tab pressed right after the page
+ * showed (focus-obscured.spec.ts, under load) scrolled a health answer under the bar with no padding yet.
  */
 function useBarSize(barRef: RefObject<HTMLDivElement>, present: boolean): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const bar = barRef.current;
     if (!present || bar === null || typeof ResizeObserver === 'undefined') {

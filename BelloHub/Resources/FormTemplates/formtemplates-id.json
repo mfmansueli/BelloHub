@@ -75,6 +75,9 @@
             "unsure": "Tidak yakin"
           }
         },
+        "facePhotos": {
+          "text": "Foto wajah Anda: dari depan dan dari tiap sisi, di cahaya siang, tanpa riasan."
+        },
         "pastProcedure": {
           "text": "Apakah Anda pernah melakukan perawatan estetika di wajah?"
         },
@@ -129,6 +132,9 @@
             "fewDays": "Setiap 2 atau 3 hari",
             "weekly": "Seminggu sekali atau kurang"
           }
+        },
+        "hairToday": {
+          "text": "Foto rambut Anda hari ini: dari depan, belakang, dan tiap sisi, di cahaya siang."
         },
         "wish": {
           "text": "Apa yang Anda inginkan kali ini?"
@@ -185,6 +191,9 @@
             "any": "Bebas"
           }
         },
+        "handsToday": {
+          "text": "Foto tangan dan kuku Anda hari ini, di cahaya siang."
+        },
         "notes": {
           "text": "Ada hal lain yang ingin Anda sampaikan?"
         }
@@ -215,6 +224,12 @@
             "eyes": "Mata tegas",
             "lips": "Bibir tegas"
           }
+        },
+        "lookPhotos": {
+          "text": "Foto atau tangkapan layar look yang Anda suka."
+        },
+        "outfitPhoto": {
+          "text": "Foto pakaian Anda, atau warnanya."
         },
         "people": {
           "text": "Berapa orang lain yang perlu dirias?"
@@ -247,6 +262,9 @@
         "sun": {
           "text": "Apakah area itu terkena matahari, air laut, atau kolam renang?"
         },
+        "healingPhotos": {
+          "text": "Foto kondisinya sekarang, di cahaya siang: satu dari dekat dan satu dari agak jauh."
+        },
         "notes": {
           "text": "Ada hal lain yang ingin Anda sampaikan?"
         }
@@ -272,6 +290,9 @@
             "clean": "Cukur bersih",
             "none": "Tanpa jenggot"
           }
+        },
+        "hairToday": {
+          "text": "Foto rambut Anda hari ini: dari depan, tiap sisi, dan belakang."
         },
         "keep": {
           "text": "Ada yang ingin dipertahankan atau diubah?"
@@ -365,6 +386,277 @@
           }
         },
         "more": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "browDesign": {
+      "title": "Desain alis",
+      "details": "Sebelum janji temu alis Anda, agar saya bisa merencanakan bentuk yang Anda suka.",
+      "questions": {
+        "shape": {
+          "text": "Bentuk alis seperti apa yang Anda inginkan?",
+          "options": {
+            "natural": "Alami, hanya lebih rapi",
+            "defined": "Tegas",
+            "arched": "Melengkung",
+            "straight": "Lurus",
+            "unsure": "Belum tahu, saya ingin saran Anda"
+          }
+        },
+        "routine": {
+          "text": "Bagaimana Anda merapikan alis sehari-hari?",
+          "options": {
+            "nothing": "Saya biarkan apa adanya",
+            "pencil": "Pensil atau bubuk alis",
+            "gel": "Gel alis",
+            "tint": "Cat alis atau henna"
+          }
+        },
+        "pastWork": {
+          "text": "Apakah Anda pernah sulam alis, makeup permanen, atau henna alis?"
+        },
+        "pastDetails": {
+          "text": "Jika ya, apa dan kapan?"
+        },
+        "browsToday": {
+          "text": "Foto alis Anda hari ini, dari depan, di cahaya siang, tanpa riasan alis."
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "beforeSession": {
+      "title": "Sebelum sesi Anda",
+      "details": "Agar saya bisa menyiapkan desain Anda dan merencanakan waktu yang dibutuhkan.",
+      "questions": {
+        "work": {
+          "text": "Apa yang ingin Anda buat?",
+          "options": {
+            "tattoo": "Tato",
+            "brows": "Alis",
+            "lips": "Bibir",
+            "eyeliner": "Eyeliner",
+            "touchUp": "Touch-up hasil sebelumnya"
+          }
+        },
+        "placement": {
+          "text": "Di bagian mana?"
+        },
+        "size": {
+          "text": "Kira-kira seberapa besar?",
+          "options": {
+            "small": "Kecil, seukuran koin",
+            "medium": "Sedang, seukuran telapak tangan",
+            "large": "Besar, lebih besar dari tangan",
+            "unsure": "Belum tahu"
+          }
+        },
+        "design": {
+          "text": "Ceritakan desain atau ide Anda."
+        },
+        "areaPhotos": {
+          "text": "Foto area tersebut, dengan cahaya yang baik: satu dari dekat dan satu dari agak jauh."
+        },
+        "first": {
+          "text": "Apakah ini tato atau makeup permanen pertama Anda?"
+        },
+        "existing": {
+          "text": "Apakah sudah ada tato atau makeup permanen di area itu?"
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "firstWaxing": {
+      "title": "Sebelum waxing pertama Anda",
+      "details": "Beberapa pertanyaan agar waxing pertama Anda senyaman mungkin.",
+      "questions": {
+        "areas": {
+          "text": "Area mana yang ingin di-waxing?",
+          "options": {
+            "face": "Wajah",
+            "underarms": "Ketiak",
+            "arms": "Lengan",
+            "legs": "Kaki",
+            "bikini": "Area bikini",
+            "backChest": "Punggung atau dada",
+            "other": "Area lain"
+          }
+        },
+        "sensitive": {
+          "text": "Apakah kulit Anda sensitif atau mudah iritasi?"
+        },
+        "recentSun": {
+          "text": "Dalam 7 hari terakhir, apakah area itu terbakar matahari, baru digelapkan, atau habis peeling?"
+        },
+        "ingrown": {
+          "text": "Apakah Anda sering mengalami rambut tumbuh ke dalam?",
+          "options": {
+            "never": "Tidak pernah",
+            "sometimes": "Kadang-kadang",
+            "often": "Sering"
+          }
+        },
+        "phototype": {
+          "text": "Untuk hair removal laser: bagaimana kulit Anda saat terkena matahari?",
+          "options": {
+            "alwaysBurns": "Selalu terbakar, tidak pernah menggelap",
+            "burnsEasily": "Mudah terbakar, sedikit menggelap",
+            "sometimesBurns": "Kadang terbakar, menggelap perlahan",
+            "rarelyBurns": "Jarang terbakar, mudah menggelap",
+            "hardlyBurns": "Hampir tidak pernah terbakar, cepat menggelap",
+            "neverBurns": "Tidak pernah terbakar"
+          }
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "yourBraids": {
+      "title": "Kepang Anda",
+      "details": "Agar saya bisa merencanakan waktu dan rambutnya. Jika kepang untuk anak, orang tua atau wali yang menjawab.",
+      "questions": {
+        "style": {
+          "text": "Gaya apa yang Anda inginkan?",
+          "options": {
+            "boxBraids": "Box braids",
+            "knotless": "Knotless braids",
+            "cornrows": "Kepang cornrow",
+            "twists": "Twist",
+            "other": "Lainnya"
+          }
+        },
+        "size": {
+          "text": "Ukuran berapa?",
+          "options": {
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar"
+          }
+        },
+        "length": {
+          "text": "Seberapa panjang?",
+          "options": {
+            "shoulders": "Sebahu",
+            "midBack": "Sampai tengah punggung",
+            "waist": "Sepinggang",
+            "longer": "Lebih panjang"
+          }
+        },
+        "hairUsed": {
+          "text": "Rambut untuk kepang: siapa yang bawa?",
+          "options": {
+            "iBring": "Saya bawa sendiri",
+            "youBring": "Saya mau Anda yang bawa",
+            "none": "Tanpa rambut tambahan"
+          }
+        },
+        "hairToday": {
+          "text": "Foto rambut Anda hari ini: satu dari depan dan satu dari belakang."
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "beforeProcedure": {
+      "title": "Sebelum perawatan Anda",
+      "details": "Agar saya paham keinginan Anda dan bisa merencanakan janji temu Anda.",
+      "questions": {
+        "goal": {
+          "text": "Apa yang ingin Anda ubah atau perbaiki?"
+        },
+        "pastProcedure": {
+          "text": "Apakah Anda pernah menjalani injeksi atau perawatan estetika lain?"
+        },
+        "pastDetails": {
+          "text": "Jika ya, apa saja dan kapan (bulan dan tahun)?"
+        },
+        "event": {
+          "text": "Apakah Anda punya acara, perjalanan, atau sesi foto dalam 3 minggu ke depan?"
+        },
+        "eventDetails": {
+          "text": "Jika ya, apa dan kapan?"
+        },
+        "facePhotos": {
+          "text": "Foto wajah Anda: dari depan, dari tiap sisi, dan satu sambil tersenyum, di cahaya siang, tanpa riasan."
+        },
+        "recentExams": {
+          "text": "Hasil lab terbaru, jika ada."
+        }
+      }
+    },
+    "reviewTwoWeeks": {
+      "title": "Kontrol 2 minggu",
+      "details": "Dua minggu setelah perawatan Anda, agar saya bisa melihat hasilnya setelah stabil.",
+      "questions": {
+        "result": {
+          "text": "Bagaimana perasaan Anda tentang hasilnya?",
+          "options": {
+            "love": "Suka sekali",
+            "adjust": "Saya ingin sedikit penyesuaian",
+            "worried": "Ada yang membuat saya khawatir"
+          }
+        },
+        "area": {
+          "text": "Bagaimana kondisi area itu sekarang?",
+          "options": {
+            "normal": "Sudah normal",
+            "little": "Masih agak bengkak atau memar",
+            "lot": "Masih sangat bengkak atau memar"
+          }
+        },
+        "progressPhotos": {
+          "text": "Foto wajah Anda sekarang, seperti yang pertama: dari depan, dari tiap sisi, dan satu sambil tersenyum, di cahaya siang."
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "yourFeet": {
+      "title": "Kaki Anda",
+      "details": "Sebelum kunjungan Anda, agar saya tahu apa yang perlu dilihat lebih dulu.",
+      "questions": {
+        "footwear": {
+          "text": "Alas kaki apa yang paling sering Anda pakai?",
+          "options": {
+            "sneakers": "Sepatu kets",
+            "flats": "Sepatu datar",
+            "heels": "Sepatu hak tinggi",
+            "boots": "Sepatu kerja atau sepatu safety",
+            "sandals": "Sandal atau sandal jepit"
+          }
+        },
+        "discomfort": {
+          "text": "Di mana Anda merasa tidak nyaman?",
+          "options": {
+            "toes": "Jari kaki",
+            "nails": "Kuku",
+            "heel": "Tumit",
+            "sole": "Telapak kaki",
+            "nowhere": "Tidak ada"
+          }
+        },
+        "visitPlace": {
+          "text": "Di mana Anda ingin dilayani?",
+          "options": {
+            "yourPlace": "Di tempat praktik Anda",
+            "myHome": "Di rumah saya",
+            "either": "Mana saja boleh"
+          }
+        },
+        "feetPhotos": {
+          "text": "Foto kaki Anda: satu dari atas dan satu telapaknya."
+        },
+        "exams": {
+          "text": "Hasil lab terbaru atau laporan dokter, jika ada."
+        },
+        "notes": {
           "text": "Ada hal lain yang ingin Anda sampaikan?"
         }
       }

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// One of her forms in the library: its questions, the answers received when they were counted, and what waits for
-/// her.
+/// One of her forms in the library: its questions, the answers received when they were counted, what waits for her, and
+/// "Consent" on a consent by link (D188, A5). Its Send sits beside it, outside the row (`FormsLibraryList`).
 struct FormLibraryRow: View {
     let form: CustomForm
     /// Nil when unknown: the row then says nothing about answers.
@@ -17,11 +17,12 @@ struct FormLibraryRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: form.title), accessories: [.chevron]) {
+        ListRowContent(title: Text(verbatim: form.title)) {
             IconTile(icon: .document, area: .forms)
         } details: {
             Text(verbatim: FormsWording.librarySummary(form, responses: responses, locale: locale))
         } badges: {
+            if form.kind == .consent { LabelBadge(text: Text("forms.row.consent"), isQuiet: true) }
             if toSee > 0 {
                 StatusChip(text: Text(FormsWording.toSee(toSee)), style: StatusPalette.pending)
             }

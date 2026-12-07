@@ -153,14 +153,16 @@ final class FormLinkService {
     /// Makes the link for `clientID` and `target`, or returns the open one already made for them. Her own forms
     /// need Pro (D121), and their version is locked (`markUsed`, FORMS-A) only once the server has the link: a refusal
     /// leaves the form as it was. The health form is always free. Creating a link sends nothing: it reaches the client
-    /// only when she shares it.
+    /// only when she shares it. `visit` is the appointment it is for (D188, H2.2); an open link keeps the one it has.
     @discardableResult
-    func create(for clientID: UUID, target: FormLinkTarget) async throws(FormLinkError) -> FormLink {
+    func create(
+        for clientID: UUID, target: FormLinkTarget, visit: FormLinkVisit? = nil
+    ) async throws(FormLinkError) -> FormLink {
         if let open = openLink(for: clientID, target: target) { return open }
         guard let repository = vault.repository else { throw .vaultUnavailable }
         let draft = try await prepare(target, repository: repository)
         let attempt: FormLink
-        switch try await startAttempt(draft, clientID: clientID, repository: repository) {
+        switch try await startAttempt(draft, clientID: clientID, visit: visit, repository: repository) {
         case .open(let link):
             replace(link)
             return link
@@ -169,7 +171,7 @@ final class FormLinkService {
         }
         let address: FormLinkAddress
         do {
-            address = try await publish(attempt, form: publishedForm(of: attempt))
+            address = try await publish(attempt, content: publishedContent(of: attempt))
         } catch {
             // No answer, or the server was busy: the link may exist there. The next try asks for this same id.
             if !error.isWorthRetrying { await drop(attempt, repository: repository) }
@@ -192,7 +194,7 @@ final class FormLinkService {
 
     /// The address to share. Asked again each time: it is never stored (the same id always gives the same URL).
     func address(of link: FormLink) async throws(FormLinkError) -> FormLinkAddress {
-        try await publish(link, form: publishedForm(of: link))
+        try await publish(link, content: publishedContent(of: link))
     }
 
     /// She shared the link (WhatsApp, the share sheet, or copied it). Only what she did: Bello Hub never knows

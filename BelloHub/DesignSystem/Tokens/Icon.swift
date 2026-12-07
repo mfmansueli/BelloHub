@@ -17,6 +17,9 @@ enum Icon: String, CaseIterable {
     case plus = "plus"
     case minus = "minus"
     case play = "play"
+    /// The welcome loop's pause and play (WCAG 2.2.2), filled as the system's media controls.
+    case pause = "pause.fill"
+    case resume = "play.fill"
     case power = "power"
     case archive = "archivebox"
     case restore = "arrow.uturn.backward"
@@ -158,6 +161,12 @@ enum Icon: String, CaseIterable {
     case drop = "drop"
     /// Appearance: the page's background and light or dark (D174).
     case appearance = "circle.lefthalf.filled"
+    /// A health form in Documents (D188 H3): the clipboard.
+    case clipboard = "list.clipboard"
+    /// A consent in Documents (D188 H3): the pen that signs.
+    case signature = "signature"
+    /// The before and after's divider knob: it slides both ways.
+    case slideBothWays = "arrow.left.and.right"
 
     var symbolName: String { rawValue }
 }

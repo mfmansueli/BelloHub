@@ -54,8 +54,11 @@ export const RATE = {
   manageLinkOwner: perHour(60),
   /** FORMS-B: her app makes (or asks again for) a form link per client; "share again" calls it once more. */
   formLinkOwner: perHour(120),
-  /** FORMS-B: one answer per form link, so a handful covers the page's retries. */
-  sealedFormLink: perHour(5),
+  /**
+   * FORMS-B: one answer per form link. SEC-09 (D188): a link may also carry up to 10 photos and files, each in its own
+   * envelope and retried on its own, so 30 covers a full form with retries; the link's slots cap what is kept.
+   */
+  sealedFormLink: perHour(30),
   deleteOwnerDay: perDay(20)
 } as const;
 
@@ -132,6 +135,18 @@ export const SIZE = {
    * slack it stays under `inlineBytes`, so an avatar always stays in Firestore (never in Storage).
    */
   avatarBytes: 192 * 1024,
+  /**
+   * D188 (C4): one photo a client sends for a photo request, sealed on its own: a JPEG of at most 2048 px and 3 MiB
+   * (the page shrinks it; `REQUEST.photoBytes`) as base64, in 16 KiB blocks. Above `inlineBytes`, so it goes to Storage.
+   */
+  formPhotoBytes: 4 * 1024 * 1024 + 64 * 1024,
+  /** D188 (C4): one file (a PDF or a photo) of at most 10 MiB (`REQUEST.fileBytes`) as base64, in 16 KiB blocks. */
+  formFileBytes: 14 * 1024 * 1024,
+  /**
+   * D191: a consent signature: name, guardian, the drawing (a PNG of at most 64 KiB) and a selfie (a JPEG of at most
+   * 400 KiB), as base64, in 16 KiB blocks. Usually above `inlineBytes` with a selfie, so it goes to Storage.
+   */
+  consentSignatureBytes: 640 * 1024,
   /** Envelope overhead allowed on top of the plaintext cap: padding, the 16 byte tag. */
   envelopeSlackBytes: 1024,
   /** Above this an envelope goes to Cloud Storage instead of Firestore (docs/11 section 2). */
@@ -158,6 +173,30 @@ export const FORM = {
   questionChars: 240,
   options: 20,
   optionChars: 120
+} as const;
+
+/**
+ * D188: photo and file requests (forms-link-contract.md section 4). The app's `FormRequestRules` and the page hold the
+ * same numbers. A link accepts at most as many photo and file envelopes as its form asks for (SEC-09).
+ */
+export const REQUEST = {
+  photoCount: 4,
+  /** How to take the photos, under the request's title on the page (D199): the length of a question. */
+  photoDetailsChars: 240,
+  fileCount: 3,
+  itemsPerForm: 10,
+  /** What the page makes of a photo: at most 2048 px, a JPEG well under this. */
+  photoBytes: 3 * 1024 * 1024,
+  fileBytes: 10 * 1024 * 1024
+} as const;
+
+/** D188 (G): a consent by link. Her words, copied as they are, up to about ten printed pages (`FormConsentText`). */
+export const CONSENT = {
+  textChars: 20_000,
+  /** D191: what the page sends at most, decoded: the drawn signature and the selfie. */
+  signatureBytes: 64 * 1024,
+  selfieBytes: 400 * 1024,
+  nameChars: 120
 } as const;
 
 /** Rows handled per cleanup pass; the job loops until a pass finds nothing. */

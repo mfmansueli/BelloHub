@@ -9,7 +9,10 @@ Two checks.
    same keys in every language, each named) and at least one record field on. No name or quick answer carries a word
    LANG-49 refuses (docs/07 section 4.18: German slashes, the French bracket order, protected titles, client gender). Quick answers (a field's `tags`, a profession's `reactionTags` and
    `aftercareTags`) come in the same number as in English, each filled, at most 32 characters and once per list (spaces
-   and letter case aside). Structure (defaults, colors) must match the English file.
+   and letter case aside). Structure (defaults, colors) must match the English file. For forms and consents: every
+   profession has D191's `consentSelfie` (required for injectables, suggested for tattoo and PMU, off for the rest), a
+   known `clientTerm` when it has one (12.5), and `photoPresets` (1 to 4 photos) and `fileSuggestions` with keys of
+   its own and each title and line filled; waxing suggests no photo (forms plan section 10 item 4).
 
 2. The suggested services in BelloHub/Resources/Services (docs/07-LOCALIZATION.md section 5.1): 24 countries x 13
    professions, 6 to 12 services each, each a known concept of that profession, once per list, with its minutes;
@@ -36,6 +39,14 @@ PROFESSIONS = ["esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barbe
                "injectables", "footcare", "other"]
 COLORS = {"rose", "sage", "peach", "sand"}
 INTAKE = {"healthHistory", "consentForm", "patchTestLog"}
+# D191: the selfie of a consent by link, one rule per profession (every other profession is "off").
+CONSENT_SELFIE = {"injectables": "required", "tattoo": "suggested"}
+# Forms plan 12.5: the word the setup suggests for the people she sees (ClientTerm raw values).
+CLIENT_TERMS = {"client", "patient", "student", "guest"}
+# Forms plan section 10 item 4: the areas are intimate, so waxing never suggests a photo.
+NO_PHOTO_PRESETS = {"waxing"}
+PRESET_TITLE_LIMIT = 32
+PRESET_DETAILS_LIMIT = 160
 MARKETS = 24
 SERVICES_MIN = 6
 SERVICES_MAX = 12
@@ -108,6 +119,10 @@ def shape(data):
             p["intake"],
             len(p.get("reactionTags", [])),
             len(p.get("aftercareTags", [])),
+            p.get("consentSelfie"),
+            p.get("clientTerm"),
+            [(preset["key"], preset["count"]) for preset in p.get("photoPresets", [])],
+            [item["key"] for item in p.get("fileSuggestions", [])],
         )
         for p in data["professions"]
     ]
@@ -175,7 +190,36 @@ def check_professions(errors):
                     errors.append(f"{code}/{name}: a quick answer repeats")
             if not set(p["intake"]) <= INTAKE:
                 errors.append(f"{code}/{p['id']}: unknown intake item")
+            check_forms_content(code, p, errors)
             check_catalog_words(code, p, errors)
+
+
+def check_forms_content(code, p, errors):
+    """What a profession gives forms and consents: the selfie rule (D191), the suggested word for the people she sees
+    (12.5), and the photo presets and file suggestions (forms plan, "every profession")."""
+    where = f"{code}/{p['id']}"
+    expected = CONSENT_SELFIE.get(p["id"], "off")
+    if p.get("consentSelfie") != expected:
+        errors.append(f"{where}: consentSelfie is {p.get('consentSelfie')}, D191 says {expected}")
+    if "clientTerm" in p and p["clientTerm"] not in CLIENT_TERMS:
+        errors.append(f"{where}: unknown clientTerm {p['clientTerm']}")
+    for kind in ("photoPresets", "fileSuggestions"):
+        if not isinstance(p.get(kind), list):
+            errors.append(f"{where}: {kind} missing")
+            continue
+        keys = [item.get("key", "") for item in p[kind]]
+        if len(set(keys)) != len(keys) or any(not key.startswith(p["id"] + ".") for key in keys):
+            errors.append(f"{where}: {kind} keys must be unique and start with {p['id']}.")
+        for item in p[kind]:
+            title, details = item.get("title", ""), item.get("details", "")
+            if not title.strip() or len(title) > PRESET_TITLE_LIMIT:
+                errors.append(f"{where}/{item.get('key')}: title empty or over {PRESET_TITLE_LIMIT} characters")
+            if not details.strip() or len(details) > PRESET_DETAILS_LIMIT:
+                errors.append(f"{where}/{item.get('key')}: details empty or over {PRESET_DETAILS_LIMIT} characters")
+            if kind == "photoPresets" and item.get("count") not in range(1, 5):
+                errors.append(f"{where}/{item.get('key')}: a photo request asks for 1 to 4 photos")
+    if p["id"] in NO_PHOTO_PRESETS and p.get("photoPresets"):
+        errors.append(f"{where}: never suggest photos for this profession (forms plan section 10 item 4)")
 
 
 def catalog_words(p):
@@ -184,6 +228,8 @@ def catalog_words(p):
     for f in p["fields"]:
         answers += [f["name"], *f.get("tags", [])]
     answers += p.get("reactionTags", []) + p.get("aftercareTags", [])
+    for item in p.get("photoPresets", []) + p.get("fileSuggestions", []):
+        answers += [item.get("title", ""), item.get("details", "")]
     return {"names": [p["name"], p["plural"]], "answers": answers}
 
 

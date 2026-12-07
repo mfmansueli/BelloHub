@@ -1,0 +1,19 @@
+//
+//  FormTextReadError.swift
+//  BelloHub
+//
+
+/// Why her form could not be read. Each has its own words on the screen, and a Word file that cannot be read offers
+/// to scan the page instead (plan section 5, "Word files").
+enum FormTextReadError: Error, Equatable, Sendable {
+    /// The file could not be opened.
+    case unreadable
+    /// The file is not a picture, a PDF or a Word document.
+    case unsupportedType
+    /// The file is larger than `FormTextReader.maximumBytes`.
+    case tooLarge
+    /// It opened, but no text was found on it (a blank page, a photo of something else).
+    case noText
+    /// A Word file WebKit could not show.
+    case wordUnreadable
+}

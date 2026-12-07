@@ -40,11 +40,19 @@ struct PatchTestRow: View {
         case .noReaction: StatusChip(label: "health.patch.result.none", style: StatusPalette.confirmed)
         case .mildReaction: StatusChip(label: "health.patch.result.mild", style: StatusPalette.pending)
         case .reaction: StatusChip(label: "health.patch.result.reaction", style: StatusPalette.attention)
+        case nil: StatusChip(label: "health.patch.result.later", style: StatusPalette.pending)
         }
     }
 
-    /// "Jul 20 · Inner arm, 24 hr": the date, the area when there is one, and how long it was watched.
+    /// "Jul 20 · Inner arm, 24 hr": the date, the area when there is one, and how long it was watched. A test saved
+    /// with "Check later" says when it is ready to check instead.
     private var detail: String {
+        if patchTest.isWaiting {
+            let when = formatters.dateTime(patchTest.checkAt)
+            return String(localized: LocalizedStringResource(
+                "health.patch.detailWaiting", defaultValue: "Ready to check on \(when)"
+            ).localized(in: locale))
+        }
         let date = formatters.shortDate(patchTest.testedAt)
         let hours = formatters.duration(minutes: patchTest.observedHours * 60)
         let resource: LocalizedStringResource

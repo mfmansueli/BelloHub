@@ -1,3 +1,4 @@
+import { FieldPath } from 'firebase-admin/firestore';
 import type { Transaction } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
@@ -8,11 +9,13 @@ import * as contract from '../contracts/public.js';
 import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
 import { writeContact } from '../lib/contacts.js';
 import { base64urlByteLength, sha256Hex } from '../lib/crypto.js';
-import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc } from '../lib/docs.js';
+import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc, IntakeFormDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
-import { envelopeKindFor, findFormLinkByToken, formLinkTokenHash } from '../lib/formLinks.js';
+import { envelopeKindFor, findFormLinkByToken, formLinkTokenHash, isFormItemKind, itemDecision } from '../lib/formLinks.js';
+import type { FormItemKind, TokenFormLink } from '../lib/formLinks.js';
 import { acceptsKey } from '../lib/keyring.js';
+import { proAllowed } from '../lib/proPlan.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { envelopeExpiresAt } from '../lib/rules.js';
 import type { Reader } from '../lib/store.js';
@@ -24,7 +27,10 @@ const PLAINTEXT_CAP = {
   checkin: SIZE.checkinBytes,
   datarequest: SIZE.dataRequestBytes,
   form: SIZE.formBytes,
-  avatar: SIZE.avatarBytes
+  avatar: SIZE.avatarBytes,
+  formPhoto: SIZE.formPhotoBytes,
+  formFile: SIZE.formFileBytes,
+  consentSignature: SIZE.consentSignatureBytes
 } as const;
 
 /**
@@ -40,11 +46,20 @@ interface SealedTarget {
   prepare(reader: Reader, ctHash: string): Promise<(tx: Transaction) => void>;
 }
 
+/** G7 (D200): her booking page asks for a consent after the health form, and she has Pro (`proAllowed`). */
+async function asksConsent(deps: Deps, ownerUid: string, now: number): Promise<boolean> {
+  const r = refs(deps.db);
+  const [intake, account] = await Promise.all([r.intakeForm(ownerUid).get(), r.account(ownerUid).get()]);
+  return dataOf<IntakeFormDoc>(intake)?.signConsent !== undefined && proAllowed(deps, dataOf<AccountDoc>(account), now);
+}
+
 async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now: number): Promise<SealedTarget> {
   const r = refs(deps.db);
   const booking = await findBookingByToken(plainReader, deps.db, token, now);
-  // Her own forms travel only through their own link (FORMS-B).
-  if (envelope.kind === 'form') throw new AppError('KIND_MISMATCH');
+  // Her own forms, their photos and files travel only through their own link (FORMS-B, D188). A consent also does,
+  // except the one her booking page asks for after the health form (G7, D200): only while it is published and Pro.
+  if (['form', 'formPhoto', 'formFile'].includes(envelope.kind)) throw new AppError('KIND_MISMATCH');
+  if (envelope.kind === 'consentSignature' && !(await asksConsent(deps, booking.data.ownerUid, now))) throw new AppError('KIND_MISMATCH');
   // A form for a visit that was cancelled or declined makes no sense; a data request is allowed whatever happened.
   if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.data.status)) {
     throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
@@ -99,6 +114,7 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
  */
 async function formLinkTarget(deps: Deps, token: string, envelope: Envelope, now: number): Promise<SealedTarget> {
   const link = await findFormLinkByToken(plainReader, deps.db, token, now);
+  if (isFormItemKind(envelope.kind)) return formItemTarget(link, envelope.kind, envelope);
   if (envelope.kind !== envelopeKindFor(link.data.kind)) throw new AppError('KIND_MISMATCH');
   const answeredBy = (data: FormLinkDoc, ctHash: string): 'open' | 'same' | 'other' => {
     if (data.answeredAt === undefined) return 'open';
@@ -119,6 +135,45 @@ async function formLinkTarget(deps: Deps, token: string, envelope: Envelope, now
       if (answeredBy(current, ctHash) !== 'open') throw new AppError('ALREADY_ANSWERED');
       return (tx) => {
         tx.update(link.ref, { answeredAt: ts(now), answeredItemId: envelope.itemId, answeredCtHash: ctHash });
+      };
+    }
+  };
+}
+
+/**
+ * D188 (SEC-09): one photo or file of her own form, each in its own envelope, sent before the answer. A link takes
+ * as many of each kind as its form asks for (`photoSlots`, `fileSlots`), never after the answer, and the same envelope
+ * again is a success (also after the app collected it): `itemDecision`. The link records each item id with its
+ * ciphertext hash in the same transaction as the item, so two photos sent at once cannot both take the last slot.
+ */
+function formItemTarget(link: TokenFormLink, kind: FormItemKind, envelope: Envelope): SealedTarget {
+  const refuse = (decision: ReturnType<typeof itemDecision>): AppError | undefined =>
+    decision.outcome === 'refused'
+      ? new AppError(decision.code, decision.maxItems === undefined ? undefined : { maxItems: decision.maxItems })
+      : undefined;
+  const first = itemDecision(link.data, kind, envelope.itemId, '');
+  // Before any hash is known: a kind the form never asks for, or every slot taken, stops here (a retry of a known item
+  // is told apart by its hash in `settled`).
+  const early = first.outcome === 'refused' && first.code !== 'ALREADY_ANSWERED' ? refuse(first) : undefined;
+  if (early) throw early;
+  return {
+    ownerUid: link.data.ownerUid,
+    origin: { formLinkId: link.id },
+    settled(ctHash) {
+      const decision = itemDecision(link.data, kind, envelope.itemId, ctHash);
+      const error = refuse(decision);
+      if (error) return Promise.reject(error);
+      return Promise.resolve(decision.outcome === 'same');
+    },
+    async prepare(reader, ctHash) {
+      const current = dataOf<FormLinkDoc>(await reader.doc(link.ref));
+      if (!current) throw new AppError('NOT_FOUND');
+      const decision = itemDecision(current, kind, envelope.itemId, ctHash);
+      const error = refuse(decision);
+      if (error) throw error;
+      if (decision.outcome === 'same') throw new AppError('ALREADY_ANSWERED');
+      return (tx) => {
+        tx.update(link.ref, new FieldPath('items', envelope.itemId), { kind, ctHash });
       };
     }
   };

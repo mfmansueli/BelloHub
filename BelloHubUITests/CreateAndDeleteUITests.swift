@@ -276,6 +276,9 @@ extension CreateAndDeleteUITests {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         let newAppointment = app.buttons["home.quick.newAppointment"]
         XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
+        // Home lays the quick actions out after they exist: asking whether a button with no frame yet can be tapped
+        // is itself a failure ("Activation point invalid", overnight 2026-12-06), so it waits for the frame first.
+        XCTAssertTrue(XCUIElement.poll(timeout: 10) { !newAppointment.frame.isEmpty }, "New appointment has no frame")
         if !newAppointment.isHittable { app.swipeUp() }
         newAppointment.tap()
         XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 5))

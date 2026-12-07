@@ -27,7 +27,10 @@ test.describe('response headers', () => {
     expect(headers['x-frame-options']).toBe('DENY');
     expect(headers['referrer-policy']).toBe('no-referrer');
     expect(headers['strict-transport-security']).toMatch(/max-age=\d{8,}/);
-    expect(headers['permissions-policy']).toMatch(/camera=\(\)/);
+    // D191: the consent's selfie uses the front camera inside our own pages, and only there: never another origin, never
+    // the microphone.
+    expect(headers['permissions-policy']).toMatch(/(^|, )camera=\(self\)(,|$)/);
+    expect(headers['permissions-policy']).toMatch(/microphone=\(\)/);
     expect(headers['permissions-policy']).toMatch(/geolocation=\(\)/);
     expect(headers['permissions-policy']).toMatch(/browsing-topics=\(\)/);
     expect(headers['cross-origin-opener-policy']).toBe('same-origin');

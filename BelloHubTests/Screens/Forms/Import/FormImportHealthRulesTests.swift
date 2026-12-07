@@ -1,0 +1,103 @@
+//
+//  FormImportHealthRulesTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+/// Importing a paper health form into the health form (canvas 12.1): the lines that ask a question the health form
+/// has switch it on, in five languages; the rest become her own questions; name, date and signature stay out.
+@Suite("FormImportHealthRules")
+struct FormImportHealthRulesTests {
+    private func catalog(_ localization: AppLocalization) throws -> HealthFormCatalog {
+        try BundleHealthFormCatalogProvider().catalog(for: localization)
+    }
+
+    @Test("A line matches the health form question it asks", arguments: [
+        (AppLocalization.ptBR, "Tem alguma alergia?", "allergies"),
+        (AppLocalization.ptBR, "Toma algum remédio?", "medication"),
+        (AppLocalization.ptBR, "Está grávida ou amamentando?", "pregnancy"),
+        (AppLocalization.ptBR, "Tem alguma condição de pele?", "skinConditions"),
+        (AppLocalization.en, "Do you take any medication?", "medication"),
+        (AppLocalization.en, "Have you had a sunburn in the last weeks?", "sunExposure"),
+        (AppLocalization.es, "¿Está embarazada?", "pregnancy"),
+        (AppLocalization.es, "¿Tiene alergias?", "allergies"),
+        (AppLocalization.fr, "Avez-vous des allergies ?", "allergies"),
+        (AppLocalization.fr, "Prenez-vous des médicaments ?", "medication"),
+        (AppLocalization.de, "Nehmen Sie Medikamente?", "medication"),
+        (AppLocalization.de, "Sind Sie schwanger oder stillen Sie?", "pregnancy")
+    ])
+    func matches(localization: AppLocalization, line: String, key: String) throws {
+        #expect(FormImportHealthRules.matchKey(for: line, in: try catalog(localization)) == key)
+    }
+
+    @Test("A line on a topic the health form does not ask stays hers", arguments: [
+        "Usa ácidos na pele?", "Já teve queloide?", "Qual o seu tipo de pele?", "Usa protetor solar todo dia?"
+    ])
+    func noMatch(line: String) throws {
+        #expect(FormImportHealthRules.matchKey(for: line, in: try catalog(.ptBR)) == nil)
+    }
+
+    @Test("The canvas form: three switched on, three of hers, name, date and signature left out")
+    func canvasForm() throws {
+        let draft = FormImportRules.draft(from: [
+            "Nome: __________   Data: __/__/__",
+            "Tem alguma alergia? ( ) Sim ( ) Não",
+            "Toma algum remédio? ( ) Sim ( ) Não",
+            "Usa ácidos na pele? ( ) Sim ( ) Não",
+            "Está grávida ou amamentando? ( ) Sim ( ) Não",
+            "Já teve queloide? ( ) Sim ( ) Não",
+            "Qual o seu tipo de pele? ( ) seca ( ) oleosa ( ) mista",
+            "Tem alergia a algum cosmético?",
+            "Assinatura: ____________"
+        ])
+        let split = FormImportHealthRules.split(draft, catalog: try catalog(.ptBR))
+        #expect(split.matches.map(\.key) == ["allergies", "medication", "pregnancy"])
+        #expect(split.matches.map(\.line) == [2, 3, 5])
+        #expect(split.own.map(\.question.text) == [
+            "Usa ácidos na pele?", "Já teve queloide?", "Qual o seu tipo de pele?"
+        ])
+        #expect(split.leftOut.map(\.reason) == [.personalDetails, .personalDetails])
+    }
+
+    @Test("Her questions become health questions: yes or no, choices, and text for the rest")
+    func ownQuestion() {
+        let yesNo = FormImportHealthRules.ownQuestion(from: CustomFormQuestion(text: "Keloids?", kind: .yesNo))
+        let choices = FormImportHealthRules.ownQuestion(from: CustomFormQuestion(
+            text: "Skin", kind: .singleChoice, options: [FormOption(text: "dry"), FormOption(text: "oily")]
+        ))
+        let number = FormImportHealthRules.ownQuestion(from: CustomFormQuestion(text: "How many?", kind: .number))
+        #expect(yesNo.kind == .yesNo && yesNo.options.isEmpty && HealthOwnQuestion.isOwnKey(yesNo.key))
+        #expect(choices.kind == .choices && choices.options.map(\.name) == ["dry", "oily"])
+        #expect(choices.options.map(\.key) == ["o1", "o2"])
+        #expect(number.kind == .text)
+    }
+
+    @Test("Saving switches the matches on and adds hers as the next version, without doubling a question she has")
+    func template() throws {
+        let catalog = makeHealthCatalog()
+        let existing = HealthOwnQuestion(prompt: "Keloids?", kind: .yesNo)
+        let current = HealthFormTemplate(
+            version: 1, questionKeys: ["allergies"], reviewEveryMonths: 12, createdAt: TestClock.now,
+            ownQuestions: [existing]
+        )
+        let imported = FormHealthImport(
+            matches: [.init(key: "medication", line: 2, source: "Medication?")],
+            own: [
+                FormImportQuestion(question: CustomFormQuestion(text: "keloids?", kind: .yesNo), line: 3,
+                                   source: "keloids?"),
+                FormImportQuestion(question: CustomFormQuestion(text: "Acids?", kind: .yesNo), line: 4,
+                                   source: "Acids?")
+            ],
+            leftOut: []
+        )
+        let next = FormImportHealthRules.template(after: imported, current: current, catalog: catalog,
+                                                  now: TestClock.now)
+        #expect(next.version == 2)
+        #expect(Set(next.questionKeys) == ["allergies", "medication"])
+        #expect(next.ownQuestions.map(\.prompt) == ["Keloids?", "Acids?"])
+        #expect(next.ownQuestions.first?.key == existing.key)
+    }
+}

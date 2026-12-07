@@ -18,11 +18,15 @@ struct FormSendContentView<NewForm: View>: View {
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
 
     private let offersNewForm: Bool
-    private let newForm: (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+    private let newForm: (
+        _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+    ) -> NewForm
 
     init(
         viewModel: FormSendViewModel, offersNewForm: Bool,
-        newForm: @escaping (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+        newForm: @escaping (
+            _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+        ) -> NewForm
     ) {
         _viewModel = State(initialValue: viewModel)
         self.offersNewForm = offersNewForm
@@ -33,11 +37,13 @@ struct FormSendContentView<NewForm: View>: View {
         NavigationStack {
             content
                 .onClientMist(viewModel.clientID)
-                .navigationTitle(Text(viewModel.phase == .choosingClient ? "formSend.client.title" : "formSend.title"))
+                .navigationTitle(Text(title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
                 .navigationDestination(item: $viewModel.answer) { answer in
-                    if answer.isHealth {
+                    if answer.isConsent {
+                        ConsentCopyScreen(clientID: answer.clientID, consentID: answer.answerID)
+                    } else if answer.isHealth {
                         HealthFormAnswerView(clientID: answer.clientID, formID: answer.answerID)
                     } else {
                         FormResponseReviewView(
@@ -56,9 +62,9 @@ struct FormSendContentView<NewForm: View>: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
-        .belloSheet(isPresented: $viewModel.showsCreate) {
-            newForm(viewModel.client?.name) { saved in
-                viewModel.showsCreate = false
+        .belloSheet(item: $viewModel.creating) { start in
+            newForm(viewModel.client?.name, start) { saved in
+                viewModel.creating = nil
                 viewModel.formCreated(saved)
             }
         }
@@ -89,6 +95,11 @@ struct FormSendContentView<NewForm: View>: View {
         if case .link = viewModel.phase, viewModel.linkState?.isOpen == true {
             ToolbarItem(placement: .primaryAction) { FormLinkMenu(viewModel: viewModel) }
         }
+    }
+
+    private var title: LocalizedStringKey {
+        if viewModel.phase == .choosingClient { return "formSend.client.title" }
+        return viewModel.purpose == .signature ? "consentSend.title" : "formSend.title"
     }
 
     // MARK: - States
@@ -130,7 +141,19 @@ struct FormSendContentView<NewForm: View>: View {
             StaggeredStack(spacing: 0) {
                 FormSendTargetCard(viewModel: viewModel)
                     .padding(.top, Spacing.sm)
-                if !viewModel.showsOnlySelected || viewModel.selected == nil { SectionHeader(title: "formSend.form") }
+                if !viewModel.visits.isEmpty {
+                    FormSendVisitRow(viewModel: viewModel)
+                        .padding(.top, Spacing.sm)
+                }
+                if viewModel.purpose == .signature, viewModel.isMinorClient {
+                    // 12.3: for someone under 18 the guardian reads, signs and takes the selfie on the page.
+                    StatusLine(text: Text("consentSend.minor"), icon: .info)
+                        .padding(.top, Spacing.sm)
+                        .accessibilityIdentifier("formSend.minor")
+                }
+                if (!viewModel.showsOnlySelected || viewModel.selected == nil) && viewModel.recentChoices.isEmpty {
+                    SectionHeader(title: viewModel.purpose == .signature ? "consentSend.list" : "formSend.form")
+                }
                 formsNotice
                 FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
                     .disabled(viewModel.isWorking)

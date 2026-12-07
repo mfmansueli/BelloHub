@@ -79,38 +79,6 @@
    "الخطوة %1$lld من %2$lld"
   ],
   [
-   "onb.welcome.sample.service2",
-   "Welcome sample: a service name.",
-   "Glow Facial",
-   "Glow Facial",
-   "Glow Facial",
-   "Facial Glow",
-   "Facial Glow",
-   "Glow Facial",
-   "Soin éclat",
-   "Glow-Facial",
-   "Glow Cilt Bakımı",
-   "Glow Facial",
-   "ग्लो फ़ेशियल",
-   "فيشال التوهج"
-  ],
-  [
-   "onb.welcome.sample.note",
-   "Welcome sample: an important note on a client card.",
-   "Sensitive skin · fragrance-free products",
-   "Pele sensível · produtos sem fragrância",
-   "Pele sensível · produtos sem fragrância",
-   "Piel sensible · productos sin fragancia",
-   "Piel sensible · productos sin fragancia",
-   "Pelle sensibile · prodotti senza profumo",
-   "Peau sensible · produits sans parfum",
-   "Empfindliche Haut · parfümfreie Produkte",
-   "Hassas cilt · kokusuz ürünler",
-   "Kulit sensitif · produk bebas pewangi",
-   "संवेदनशील त्वचा · बिना ख़ुशबू वाले प्रोडक्ट",
-   "بشرة حساسة · منتجات خالية من العطور"
-  ],
-  [
    "onb.welcome.haveAccount",
    "Question before the sign-in link.",
    "Already have an account?",

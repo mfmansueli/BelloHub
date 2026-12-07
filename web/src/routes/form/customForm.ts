@@ -5,7 +5,7 @@
 
 import { NO_OPTION_ID, YES_OPTION_ID } from '../../api/parse';
 import type { PublicForm, PublicFormQuestion } from '../../api/types';
-import type { FormAnswer, FormAnswerValue, FormAnswersPayload } from '../../crypto/envelope';
+import type { FormAnswer, FormAnswerValue, FormAnswersPayload, FormItemPayload, FormItemRef } from '../../crypto/envelope';
 import { toAsciiDigits } from '../../lib/digits';
 
 /** What is on the screen for each question, by question id: the words or number as typed, or the chosen option ids. */
@@ -26,6 +26,11 @@ export function hasDrafts(drafts: Drafts): boolean {
 
 /** Why "Continue" does not move on: a required question left blank, or a number the page cannot read. */
 export type Problem = 'required' | 'number';
+
+/** D188: a photo or file request, answered with items sealed one by one instead of words or choices. */
+export function isRequest(question: PublicFormQuestion): boolean {
+  return question.kind === 'photo' || question.kind === 'file';
+}
 
 export function isChoice(question: PublicFormQuestion): boolean {
   return question.kind === 'single' || question.kind === 'multiple' || question.kind === 'yesNo';
@@ -129,6 +134,8 @@ export function toggleOption(question: PublicFormQuestion, draft: string | reado
 
 /** The value that gets sealed for a question, or null when it is left blank (a blank question has no entry). */
 export function answerOf(question: PublicFormQuestion, draft: string | readonly string[] | undefined, locale: string): FormAnswerValue | null {
+  // A request's photos and files travel in their own envelopes and are listed in `items`, never as an answer.
+  if (isRequest(question)) return null;
   if (isChoice(question)) {
     const ids = chosen(question, draft);
     return ids.length === 0 ? null : { choices: ids };
@@ -144,6 +151,8 @@ export function answerOf(question: PublicFormQuestion, draft: string | readonly 
 
 /** What stops "Continue" on this question, if anything. An optional number still has to be a number when typed. */
 export function problemOf(question: PublicFormQuestion, draft: string | readonly string[] | undefined, locale: string): Problem | null {
+  // A request is checked on the items it has (`requestProblem`), which the screen keeps apart from the drafts.
+  if (isRequest(question)) return null;
   if (question.kind === 'number' && typed(draft).trim() !== '' && readNumber(typed(draft), locale) === null) return 'number';
   return question.isRequired && answerOf(question, draft, locale) === null ? 'required' : null;
 }
@@ -158,6 +167,10 @@ export interface PayloadInput {
   readonly linkId: string;
   readonly localeId: string;
   readonly now: Date;
+  /** D188: the photos and files already sealed and sent for this answer, in the order they were sent. */
+  readonly items?: readonly FormItemRef[];
+  /** D188 (C3): when the client ticked the authorization box (required when `items` is not empty). */
+  readonly authorizedAt?: Date;
 }
 
 export function buildFormPayload(form: PublicForm, drafts: Drafts, input: PayloadInput): FormAnswersPayload {
@@ -166,6 +179,7 @@ export function buildFormPayload(form: PublicForm, drafts: Drafts, input: Payloa
     const value = answerOf(question, drafts[question.id], input.localeId);
     if (value !== null) answers.push({ questionID: question.id, value });
   }
+  const items = input.items ?? [];
   return {
     schema: 1,
     linkId: input.linkId,
@@ -173,8 +187,90 @@ export function buildFormPayload(form: PublicForm, drafts: Drafts, input: Payloa
     version: form.version,
     localeId: input.localeId,
     answers,
+    ...(items.length > 0 ? { items } : {}),
+    ...(input.authorizedAt ? { authorization: { textVersion: AUTHORIZATION_TEXT_VERSION, agreedAt: input.authorizedAt.toISOString() } } : {}),
     submittedAt: input.now.toISOString(),
   };
+}
+
+// MARK: - Photo and file requests (D188, C1-C4)
+
+/** The limits of the app's `FormRequestRules` and the server's `REQUEST`: change them together. */
+export const REQUEST_LIMITS = {
+  photoCount: 4,
+  fileCount: 3,
+  itemsPerForm: 10,
+  /** The long side of a photo after the page shrinks it. */
+  photoSide: 2048,
+  photoBytes: 3 * 1024 * 1024,
+  fileBytes: 10 * 1024 * 1024,
+} as const;
+
+/** What the page takes as a file (C2): a PDF or a photo. */
+export const FILE_TYPES: readonly string[] = ['application/pdf', 'image/jpeg', 'image/png', 'image/heic'];
+
+/**
+ * The version of the authorization box's words (C3). The proof the answer keeps names it, so a change of the words is
+ * a new version here, in the same change as the words.
+ */
+export const AUTHORIZATION_TEXT_VERSION = '2026-12-3';
+
+/** How many photos or files a request asks for (1 when the wire says nothing). */
+export function requestCount(question: PublicFormQuestion): number {
+  if (question.kind === 'photo') return question.photo?.count ?? 1;
+  if (question.kind === 'file') return question.file?.count ?? 1;
+  return 0;
+}
+
+/** Whether the form asks for photos or files, so the authorization box shows before Send. */
+export function asksForItems(form: PublicForm): boolean {
+  return form.questions.some(isRequest);
+}
+
+/** A required request with no item sent stops "Continue"; an optional one never does, and more than asked never goes. */
+export function requestProblem(question: PublicFormQuestion, sent: number): Problem | null {
+  if (!isRequest(question)) return null;
+  return question.isRequired && sent === 0 ? 'required' : null;
+}
+
+/** Whether a file the client picked can be sent: an accepted type, not empty, at most 10 MB. */
+export function acceptsFile(type: string, bytes: number): boolean {
+  return FILE_TYPES.includes(type.toLowerCase()) && bytes > 0 && bytes <= REQUEST_LIMITS.fileBytes;
+}
+
+export interface ItemInput {
+  readonly linkId: string;
+  readonly question: PublicFormQuestion;
+  /** Its place in the request: 0, 1, … up to the request's count. */
+  readonly index: number;
+  readonly contentType: string;
+  /** The bytes as base64 (standard alphabet, no `data:` prefix). */
+  readonly data: string;
+  readonly fileName?: string;
+  readonly now: Date;
+}
+
+/** The plaintext of one `formPhoto` or `formFile` envelope. Throws when the question is not a request. */
+export function buildFormItemPayload(input: ItemInput): FormItemPayload {
+  const { question } = input;
+  if (!isRequest(question)) throw new Error('not a photo or file request');
+  const photo = question.kind === 'photo';
+  return {
+    schema: 1,
+    linkId: input.linkId,
+    questionID: question.id,
+    index: input.index,
+    ...(photo ? { purpose: question.photo?.purpose ?? 'before' } : {}),
+    ...(!photo && input.fileName !== undefined ? { fileName: input.fileName.slice(0, 120) } : {}),
+    contentType: photo ? 'image/jpeg' : input.contentType.toLowerCase(),
+    data: input.data,
+    submittedAt: input.now.toISOString(),
+  };
+}
+
+/** The envelope kind an item of this request is sealed as. */
+export function itemKindOf(question: PublicFormQuestion): 'formPhoto' | 'formFile' {
+  return question.kind === 'photo' ? 'formPhoto' : 'formFile';
 }
 
 // MARK: - Size
@@ -196,7 +292,16 @@ export function textLimit(form: PublicForm): number {
 // MARK: - The intro's promise
 
 /** Seconds a question takes to answer on a phone: writing is slow, a tap is quick. */
-const SECONDS: Readonly<Record<PublicFormQuestion['kind'], number>> = { text: 45, number: 15, single: 10, yesNo: 8, multiple: 15 };
+const SECONDS: Readonly<Record<PublicFormQuestion['kind'], number>> = {
+  text: 45,
+  number: 15,
+  single: 10,
+  yesNo: 8,
+  multiple: 15,
+  // Finding the photo or the file and sending it (the app's `FormPageRules` says the same).
+  photo: 30,
+  file: 30,
+};
 
 /** "About M minutes": whole minutes, rounded up, never less than one. */
 export function minutesFor(form: PublicForm): number {

@@ -19,7 +19,9 @@ import type {
   MovedResponse,
   OfferedHold,
   PortalView,
+  PhotoPurpose,
   ProfessionalLite,
+  PublicConsent,
   PublicForm,
   PublicFormQuestion,
   PublicFormQuestionKind,
@@ -391,7 +393,15 @@ export function parseWireFormContext(raw: unknown): WireFormContext {
   text(key['keyId']);
   text(key['pub']);
   record(value['template']);
-  return value as unknown as WireFormContext;
+  // G7: a consent the page cannot read is left out; the health form still works without it.
+  const { consent, ...rest } = value;
+  let signed: PublicConsent | undefined;
+  try {
+    signed = consent === undefined ? undefined : parsePublicConsent(consent);
+  } catch {
+    signed = undefined;
+  }
+  return { ...rest, ...(signed === undefined ? {} : { consent: signed }) } as unknown as WireFormContext;
 }
 
 const QUESTION_KINDS: readonly QuestionKind[] = ['yesNo', 'choice', 'multiChoice', 'text'];
@@ -433,6 +443,7 @@ export function questionsOf(template: unknown): FormQuestion[] {
       label,
       ...(hint === undefined ? {} : { hint }),
       ...(value['required'] === true ? { required: true } : {}),
+      ...(value['asksDetails'] === true && kind === 'yesNo' ? { asksDetails: true } : {}),
       ...(options === undefined ? {} : { options }),
       ...(value['audience'] === 'adult' || value['audience'] === 'minor' ? { audience: value['audience'] } : {}),
     });
@@ -442,7 +453,13 @@ export function questionsOf(template: unknown): FormQuestion[] {
 
 // MARK: - Form links (FORMS-B, forms-link-contract.md)
 
-const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo'];
+const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo', 'photo', 'file'];
+const PHOTO_PURPOSES: readonly PhotoPurpose[] = ['before', 'progress', 'after'];
+
+/** A count the request allows (1 to `most`), 1 when the wire says nothing usable. */
+function requestCount(raw: unknown, most: number): number {
+  return typeof raw === 'number' && Number.isInteger(raw) ? Math.min(Math.max(raw, 1), most) : 1;
+}
 /** The fixed option ids of a yes/no question (contract section 4); the page says Yes and No in the reader's language. */
 export const YES_OPTION_ID = 'F0F00000-0000-4000-8000-000000000001';
 export const NO_OPTION_ID = 'F0F00000-0000-4000-8000-000000000002';
@@ -478,7 +495,18 @@ export function parsePublicForm(raw: unknown): PublicForm {
           ? given.filter((option) => option.text.trim() !== '')
           : [];
     if ((typed === 'single' || typed === 'multiple') && options.length === 0) continue;
-    questions.push({ id: entry['id'], text: entry['text'], kind: typed, isRequired: entry['isRequired'] === true, options });
+    const base = { id: entry['id'], text: entry['text'], kind: typed, isRequired: entry['isRequired'] === true, options };
+    if (typed === 'photo') {
+      const photo = typeof entry['photo'] === 'object' && entry['photo'] !== null ? (entry['photo'] as Record<string, unknown>) : {};
+      const purpose = PHOTO_PURPOSES.find((known) => known === photo['purpose']) ?? 'before';
+      const details = typeof photo['details'] === 'string' && photo['details'].trim() !== '' ? photo['details'] : undefined;
+      questions.push({ ...base, photo: { purpose, count: requestCount(photo['count'], 4), showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }) } });
+    } else if (typed === 'file') {
+      const file = typeof entry['file'] === 'object' && entry['file'] !== null ? (entry['file'] as Record<string, unknown>) : {};
+      questions.push({ ...base, file: { count: requestCount(file['count'], 3) } });
+    } else {
+      questions.push(base);
+    }
   }
   return {
     formID: text(value['formID']),
@@ -502,8 +530,33 @@ export function parseWireFormLink(raw: unknown): WireFormLinkContext {
   const content = record(value['content']);
   if (content['kind'] === 'custom') record(content['form']);
   else if (content['kind'] === 'health') record(content['template']);
+  else if (content['kind'] === 'consent') parsePublicConsent(content['consent']);
   else bad();
+  if (value['visit'] !== undefined) {
+    const visit = record(value['visit']);
+    text(visit['startsAt']);
+    text(visit['timeZone']);
+  }
   return value as unknown as WireFormLinkContext;
+}
+
+/**
+ * D188 (G): her consent as the link publishes it. Her words are kept exactly as sent (the hash is of those bytes);
+ * a consent without words or a well-formed hash cannot be signed, so it is a server error page.
+ */
+export function parsePublicConsent(raw: unknown): PublicConsent {
+  const value = record(raw);
+  const words = value['text'];
+  const hash = value['textHash'];
+  if (typeof words !== 'string' || words === '' || typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) bad();
+  return {
+    consentID: text(value['consentID']),
+    version: whole(value['version']),
+    title: text(value['title']),
+    text: words,
+    textHash: hash,
+    asksSelfie: value['asksSelfie'] === true,
+  };
 }
 
 /** The link's view: her profile from her page (languages, photo), the link's key, and the form it opens. */
@@ -515,10 +568,13 @@ export function formLinkView(wire: WireFormLinkContext, profile: ProfessionalLit
     inboxKey: wire.inboxKey,
     expiresAt: wire.expiresAt,
     answered: wire.answered,
+    ...(wire.visit ? { visit: wire.visit } : {}),
     content:
       wire.content.kind === 'custom'
         ? { kind: 'custom', form: parsePublicForm(wire.content.form) }
-        : { kind: 'health', formVersion: String(wire.content.formVersion), questions: questionsOf(wire.content.template) },
+        : wire.content.kind === 'consent'
+          ? { kind: 'consent', consent: parsePublicConsent(wire.content.consent) }
+          : { kind: 'health', formVersion: String(wire.content.formVersion), questions: questionsOf(wire.content.template) },
   };
 }
 
@@ -541,5 +597,6 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
       available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
       serviceName: booking.service.name,
     },
+    ...(form?.consent === undefined ? {} : { consent: form.consent }),
   };
 }

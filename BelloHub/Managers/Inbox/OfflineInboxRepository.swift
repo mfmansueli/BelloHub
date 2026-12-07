@@ -48,7 +48,9 @@ struct OfflineInboxRepository: InboxRepository {
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {
         throw BookingRepositoryError.notPublishedYet
     }
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+    ) async throws -> FormLinkAddress {
         throw BookingRepositoryError.notPublishedYet
     }
     func cancelFormLink(linkId: String) async throws { throw BookingRepositoryError.notPublishedYet }
@@ -64,7 +66,7 @@ struct OfflineInboxRepository: InboxRepository {
     func mailboxItems(uid: String) async throws -> [MailboxItem] { [] }
     func mailboxItem(id: String) async throws -> MailboxItem { throw BookingRepositoryError.notPublishedYet }
     func acknowledgeMailboxItem(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws {
         throw BookingRepositoryError.notPublishedYet
     }
     func registerDevice(fcmToken: String, locale: String?) async throws { throw BookingRepositoryError.notPublishedYet }

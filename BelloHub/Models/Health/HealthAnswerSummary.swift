@@ -36,7 +36,8 @@ enum HealthAnswerSummary {
         labels: Labels,
         list: ([String]) -> String
     ) -> [Row] {
-        var keys = template?.questionKeys ?? []
+        let catalog = catalog.including(template?.ownQuestions ?? [])
+        var keys = template?.allQuestionKeys ?? []
         let extra = form.answers.keys.filter { !keys.contains($0) }
         let known = catalog.questions.map(\.key)
         func position(_ key: String) -> Int { known.firstIndex(of: key) ?? Int.max }
@@ -49,6 +50,10 @@ enum HealthAnswerSummary {
             if question?.kind == .text, text(of: answer) == nil { return nil }
             guard let value = value(of: answer, question: question, labels: labels, list: list) else {
                 return Row(key: key, name: question?.name ?? key, value: labels.notAnswered, isAnswered: false)
+            }
+            // A yes with the details the client wrote under it (12.2, D198): "Yes · Twice, on the chin".
+            if answer == .yes, let detail = form.details?[key] {
+                return Row(key: key, name: question?.name ?? key, value: "\(value) · \(detail)", isAnswered: true)
             }
             return Row(key: key, name: question?.name ?? key, value: value, isAnswered: true)
         }

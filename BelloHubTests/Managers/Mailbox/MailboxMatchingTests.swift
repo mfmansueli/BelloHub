@@ -52,7 +52,7 @@ struct MailboxMatchingTests {
 
         rig.mailbox.stopListening()
         rig.mailbox.startListening(userId: InboxRig.userID)
-        await Wait.untilMain(timeout: .seconds(10)) { rig.mailbox.messages.count == 1 && !rig.mailbox.isSyncing }
+        await Wait.untilMain { rig.mailbox.messages.count == 1 && !rig.mailbox.isSyncing }
 
         #expect(rig.notifier.posts.count == 1, "announced once per item")
     }

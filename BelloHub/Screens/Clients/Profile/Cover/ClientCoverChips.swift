@@ -59,7 +59,9 @@ struct ClientCoverChips: View {
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: 28)
         .background(onPhoto ? PhotoOverlayPalette.raised : Palette.roundFill, in: shape)
-        .overlay { shape.strokeBorder(onPhoto ? PhotoOverlayPalette.raisedEdge : Palette.roundEdge, lineWidth: 1) }
+        // On a photo the edge keeps the chip apart from any picture; on the page it shows only with Increase Contrast.
+        .overlay { if onPhoto { shape.strokeBorder(PhotoOverlayPalette.raisedEdge, lineWidth: 1) } }
+        .contrastEdge(shape, isActive: !onPhoto)
         .accessibilityElement(children: .combine)
     }
 

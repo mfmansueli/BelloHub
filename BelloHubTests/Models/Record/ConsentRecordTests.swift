@@ -55,6 +55,50 @@ struct ConsentRecordTests {
         #expect(record.document?.kind == .file && record.document?.data == Data([1, 2, 3]))
     }
 
+    @Test("Every record from before D188 reads as paper, with no link fields")
+    func oldRecordsArePaper() throws {
+        let d55 = #"{"id":"6E1F0000-0000-4000-8000-000000000001","clientID":"6E1F0000-0000-4000-8000-000000000002","# +
+            #""kind":"treatment","isSigned":true,"signedAt":5,"createdAt":5,"label":"Paper"}"#
+        let record = try decode(d55)
+        #expect(record.source == .paper)
+        #expect(record.signedName == nil && record.guardian == nil && record.signature == nil)
+        #expect(record.textVersion == nil && record.textHash == nil && record.consentFormID == nil)
+
+        let beforeD55 = #"{"id":"6E1F0000-0000-4000-8000-000000000001","# +
+            #""clientID":"6E1F0000-0000-4000-8000-000000000002","# +
+            #""kind":"photos","signedAt":1000,"textVersion":"2026-10","typedSignature":"Ana"}"#
+        let older = try decode(beforeD55)
+        #expect(older.source == .paper && older.textVersion == nil, "the old text version was words, not hers")
+        #expect(try decode(#"{"id":"6E1F0000-0000-4000-8000-000000000001","# +
+            #""clientID":"6E1F0000-0000-4000-8000-000000000002","source":"hologram"}"#).source == .paper)
+    }
+
+    @Test("A consent signed by link round-trips with its name, guardian, signature, selfie, version and hash")
+    func linkRoundTrip() throws {
+        let record = ConsentRecord(
+            id: UUID(), clientID: UUID(), kind: .treatment, isSigned: true, signedAt: TestClock.now,
+            createdAt: TestClock.now, label: "Microblading", source: .link, consentFormID: UUID(), textVersion: 2,
+            textHash: ConsentTextHash.hash(of: "I agree."), signedName: "Rita Souza",
+            guardian: ConsentGuardian(name: "Ana Souza", relation: .mother),
+            signature: ConsentSignature(drawing: Data([0x89, 0x50]), selfie: Data([0xFF, 0xD8]))
+        )
+
+        let back = try JSONDecoder().decode(ConsentRecord.self, from: JSONEncoder().encode(record))
+
+        #expect(back == record)
+        #expect(ConsentSource.allCases.map(\.rawValue) == ["paper", "link"])
+        #expect(ConsentGuardianRelation.allCases.map(\.rawValue) == ["mother", "father", "otherGuardian"])
+        #expect(ConsentGuardianRelation(persisted: "aunt") == .otherGuardian)
+        for relation in ConsentGuardianRelation.allCases { #expect(!String(localized: relation.title).isEmpty) }
+        for source in ConsentSource.allCases { #expect(!String(localized: source.title).isEmpty) }
+    }
+
+    @Test("The names and the signature of a consent are sealed in the vault")
+    func sealedKeys() {
+        #expect(ConsentRecord.sensitiveKeys.isSuperset(of: ["signedName", "guardian", "signature", "document"]))
+        #expect(!ConsentRecord.sensitiveKeys.contains("textHash"), "the hash names no one")
+    }
+
     @Test("Lists are ordered by the most recent date, ties by id, so two phones agree")
     func order() {
         let early = makeConsentRecord(daysAgo: 30)

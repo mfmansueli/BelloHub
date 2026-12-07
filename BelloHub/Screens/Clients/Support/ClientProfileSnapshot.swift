@@ -29,6 +29,8 @@ struct ClientProfileSnapshot: Equatable, Sendable {
     var forms: [HealthForm] = []
     /// What the client sent through check-ins and she kept (FT-10), newest first.
     var checkins: [ClientCheckin] = []
+    /// Her files, kept and sent by the client (D188), newest first: History says when the client sent some.
+    var files: [ClientFile] = []
 
     /// The plans shown as cards: running, or with every session done and not yet marked finished.
     var currentPlans: [PlanEntry] { plans.filter { $0.status == .active || $0.status == .allDone } }

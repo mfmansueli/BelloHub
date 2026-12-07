@@ -15,7 +15,11 @@ final class SetupPreviewUITests: XCTestCase {
 
     func testPreviewSetupWalksToReadyAndLeavesHerWorkspaceAsItWas() {
         let app = XCUIApplication.launchedOnHome()
-        let greeting = app.staticTexts["home.greeting"].label
+        // Home has loaded once her name is in the greeting. Before that the workspace's time zone is not read either,
+        // so the time of day can differ too (overnight 2026-12-06: "Good morning," then "Good evening, Maria").
+        let greetingText = app.staticTexts["home.greeting"]
+        XCTAssertTrue(XCUIElement.poll(timeout: 15) { greetingText.label.contains("Maria") }, greetingText.label)
+        let greeting = greetingText.label
         app.tab(4).tap()
         let pageRow = app.buttons["more.bookingPageRow"]
         XCTAssertTrue(pageRow.waitToExist(timeout: 5))
@@ -43,6 +47,8 @@ final class SetupPreviewUITests: XCTestCase {
         XCTAssertTrue(pageRow.waitToExist(timeout: 5))
         XCTAssertTrue(XCUIElement.poll(timeout: 3) { pageRow.label == pageBefore }, "booking page: \(pageRow.label)")
         app.tab(0).tap()
-        XCTAssertEqual(app.staticTexts["home.greeting"].label, greeting, "Home changed")
+        XCTAssertTrue(
+            XCUIElement.poll(timeout: 5) { greetingText.label == greeting }, "Home changed: \(greetingText.label)"
+        )
     }
 }

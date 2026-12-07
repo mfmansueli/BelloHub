@@ -341,7 +341,7 @@ Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swi
 | Ask again every N months (108) | review rule | yes | ✅ | |
 | Version note (123-130) | info | yes | ✅ | |
 | Save (152) | new version | yes | ✅ | |
-| Add my own question | missing | no | 💡 | Only the catalog questions can be switched |
+| "Your questions": Add a question (12.2, F5) | `HealthOwnQuestionSheet` | yes | ✅ | Her own question: answer type, choices, Required, "If yes, ask for details" (yes or no only, D198), preview; also filled by importing her paper health form |
 States: loading (65) ✅ · error + Try again (70-73) ✅ · save error (150) ✅ · done: Saved ✅.
 Copy issues: `formTemplates.placeholder.*` ("Your health form questions will be edited here.") has no caller: unused strings to remove.
 

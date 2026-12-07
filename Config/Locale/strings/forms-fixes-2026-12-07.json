@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formTemplates.own.asksDetails",
+   "Switch on her own yes-or-no health question (canvas 12.2): when the client answers yes, the booking page opens a text box for details.",
+   "If yes, ask for details",
+   "Se sim, pedir detalhes",
+   "Se sim, pedir detalhes",
+   "Si responde que sí, pedir detalles",
+   "Si responde que sí, pedir detalles",
+   "Se risponde sì, chiedi dettagli",
+   "Si oui, demander des précisions",
+   "Bei Ja nach näheren Angaben fragen",
+   "Evet ise ayrıntı iste",
+   "Jika ya, minta keterangan",
+   "हाँ होने पर विवरण माँगें",
+   "عند الإجابة بنعم، طلب التفاصيل"
+  ],
+  [
+   "formTemplates.own.asksDetails.hint",
+   "Line under the switch formTemplates.own.asksDetails: what the client sees, and that writing in the box is up to them (D198).",
+   "A yes opens an optional text box for the client.",
+   "Se o cliente responder sim, aparece um campo opcional para escrever.",
+   "Se o cliente responder sim, surge um campo opcional para escrever.",
+   "Si el cliente responde que sí, aparece un campo opcional para escribir.",
+   "Si el cliente responde que sí, aparece un campo opcional para escribir.",
+   "Se il cliente risponde sì, compare un campo facoltativo per scrivere.",
+   "Si le client répond oui, un champ de texte facultatif s’affiche.",
+   "Antwortet die Person mit Ja, erscheint ein optionales Textfeld.",
+   "Müşteri evet derse isteğe bağlı bir metin kutusu açılır.",
+   "Jika klien menjawab ya, muncul kolom teks opsional.",
+   "क्लाइंट के हाँ कहने पर लिखने के लिए एक वैकल्पिक बॉक्स खुलता है।",
+   "عند الإجابة بنعم، يظهر للعميل حقل نصي اختياري."
+  ],
+  [
+   "formRequest.photos.details",
+   "Label of the optional field under 'What to photograph' in a photo request: how the client should take the photos. A suggestion fills it; the booking page shows it under the request's title (D199).",
+   "How to take them",
+   "Como fotografar",
+   "Como fotografar",
+   "Cómo fotografiar",
+   "Cómo fotografiar",
+   "Come fotografare",
+   "Comment photographier",
+   "Wie fotografiert werden soll",
+   "Nasıl çekilecek",
+   "Cara memotret",
+   "फ़ोटो कैसे लेनी है",
+   "طريقة التصوير"
+  ],
+  [
+   "formRequest.photos.details.prompt",
+   "Placeholder of formRequest.photos.details while it is empty.",
+   "Optional: light, distance, angles",
+   "Opcional: luz, distância, ângulos",
+   "Opcional: luz, distância, ângulos",
+   "Opcional: luz, distancia, ángulos",
+   "Opcional: luz, distancia, ángulos",
+   "Facoltativo: luce, distanza, angolazioni",
+   "Facultatif : lumière, distance, angles",
+   "Optional: Licht, Abstand, Blickwinkel",
+   "İsteğe bağlı: ışık, mesafe, açılar",
+   "Opsional: cahaya, jarak, sudut",
+   "वैकल्पिक: रोशनी, दूरी, एंगल",
+   "اختياري: الإضاءة، المسافة، الزوايا"
+  ]
+ ]
+}

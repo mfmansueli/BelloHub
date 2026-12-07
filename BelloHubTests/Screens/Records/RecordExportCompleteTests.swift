@@ -86,4 +86,30 @@ struct RecordExportCompleteTests {
         #expect(all.contains("Lash glue") && all.contains("Mild reaction") && all.contains("Inner arm"))
         #expect(all.contains("Quiet room") && all.contains("Extra towel"))
     }
+
+    @Test("A patch test with no result yet says so in the PDF, not the app's reminder 'Check later'")
+    func patchTestWithNoResult() {
+        let client = makeClient(name: "Ana Costa")
+        let waiting = PatchTest(
+            id: UUID(), clientID: client.id, testedAt: TestClock.days(-1), observedHours: 48, product: "Brow tint",
+            area: nil, result: nil, notes: nil
+        )
+        let source = RecordExportSource(
+            client: client, records: [], corrections: [], incidents: [], photos: [], consents: [], healthForms: [],
+            patchTests: [waiting]
+        )
+        let builder = RecordExportDocumentBuilder(
+            resolve: { $0.resolved(in: Locale(identifier: "en")) },
+            formatters: Formatters(locale: english, timeZone: TestClock.saoPaulo, currencyCode: "BRL"),
+            professionalName: "Maria Silva", now: TestClock.now, formRows: { _ in [] }
+        )
+        let content = RecordExportSelector.content(
+            from: source, options: ExportOptions(), now: TestClock.now, calendar: calendar
+        )
+        let values = builder.document(for: content, photoData: [:]).sections.flatMap(\.items).compactMap { item in
+            if case .line(let label, let value) = item, label.contains("Brow tint") { value } else { nil }
+        }
+        #expect(values.count == 1)
+        #expect(values.first?.hasPrefix("No result noted") == true, "\(values)")
+    }
 }

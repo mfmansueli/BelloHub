@@ -31,7 +31,8 @@ enum Palette {
     /// The elevated neutral surface: input fill, wells, quiet round buttons.
     static let sunken = Color(light: 0xEDEDEB, dark: 0x262626)
     /// A round action on a cover or a mist (`RoundActionRow`): lighter than the page in both appearances, and its edge.
-    /// The edge is decorative: the icon (3:1) and the word carry the button.
+    /// The edge is decorative: the icon (3:1) and the word carry the button, so it is drawn only with Increase Contrast
+    /// (`contrastEdge`, D196).
     static let roundFill = Color(light: 0xFFFFFF, dark: 0x303030)
     static let roundEdge = Color(light: 0xDCDCD9, dark: 0x4A4A4A, lightIncreased: 0x5A5A57, darkIncreased: 0xB0B0AD)
     /// Card borders and dividers. Decorative, so it may stay below 3:1.

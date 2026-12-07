@@ -18,6 +18,8 @@ struct InlineTitleField: View {
     var showsRule = true
     var errorMessage: Text?
     var identifier: String?
+    /// The keyboard opens in it as soon as it shows.
+    var startsFocused = false
     @State private var isFocused = false
 
     private static let dash = StrokeStyle(lineWidth: 1, dash: [4, 3])
@@ -26,7 +28,7 @@ struct InlineTitleField: View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             InlineTextField(
                 text: $text, label: label, prompt: prompt, style: .plain, font: font, hasError: errorMessage != nil,
-                identifier: identifier, onFocus: { isFocused = $0 }
+                identifier: identifier, onFocus: { isFocused = $0 }, startsFocused: startsFocused
             )
             if showsRule || errorMessage != nil {
                 Rule()

@@ -94,6 +94,14 @@ struct MistContrastTests {
         }
     }
 
+    /// The welcome (D194): its loop's caption and its headline are ink on the brand's mist, over the whole screen.
+    @Test("The welcome's caption and headline read on the brand mist's worst point", arguments: Appearance.all)
+    func welcomeWords(appearance: Appearance) {
+        let background = worst(meetings(), pair: nil, in: appearance)
+        let ratio = ContrastRatio.between(UIColor(Palette.ink).resolvedColor(with: appearance.traits), background)
+        #expect(ratio >= (appearance.isIncreasedContrast ? 7 : 4.5), "\(appearance.testDescription): \(ratio)")
+    }
+
     @Test("The steps done and the edge of a field stay visible", arguments: Appearance.all)
     func shapes(appearance: Appearance) {
         let background = worst(meetings(), pair: nil, in: appearance)

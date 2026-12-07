@@ -63,4 +63,7 @@ enum VaultKind: String, CaseIterable, Sendable {
     case formResponse
     /// A form she is still building and has not saved, one per form: kept on its own so it can never be sent.
     case customFormDraft
+    /// A file she keeps for a client that she did not make (D188): an exam, a report, a prescription, brought in or
+    /// sent through a form link. Sealed like a consent's document (`ClientFile`).
+    case clientFile
 }

@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The end of the test: what the client sees, and what only she sees with these answers.
+/// The end of the test: what the client sees, and what only she sees with these answers: the points, and where the
+/// photos and files would land in the record (D188, E).
 struct FormTestResultView: View {
     let form: CustomForm
     let answers: [FormAnswer]
@@ -44,6 +45,7 @@ struct FormTestResultView: View {
                     )
                     FormCountedList(result: result, title: "formReview.counted.title")
                 }
+                landing
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -64,6 +66,35 @@ struct FormTestResultView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// Where each request's photos or files would go.
+    @ViewBuilder
+    private var landing: some View {
+        let lines = FormTestLanding.lines(for: form)
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                SectionHeader(title: "formTest.landing.title")
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(lines) { line in
+                        ListRowContent(title: Text(verbatim: line.title)) {
+                            IconTile(
+                                icon: line.place == .documents ? FormItemKind.files.icon : FormItemKind.photos.icon,
+                                area: line.place == .documents ? FormItemKind.files.area : FormItemKind.photos.area
+                            )
+                        } details: {
+                            Text(verbatim: FormTestLanding.words(line, locale: locale))
+                        }
+                        .padding(.horizontal, Spacing.md)
+                        .padding(.vertical, Spacing.row)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("formTest.landing.\(line.id.uuidString)")
+                    }
+                }
+                .environment(\.isOnMist, false)
+            }
+            .accessibilityIdentifier("formTest.landing")
         }
     }
 

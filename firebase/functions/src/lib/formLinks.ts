@@ -3,7 +3,7 @@
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 
 import { FORM_LINK_DAYS, FORM_LINK_PURGE_DAYS } from '../config/limits.js';
-import type { PublicFormWire } from '../contracts/forms.js';
+import type { PublicConsentWire, PublicFormWire } from '../contracts/forms.js';
 import { base64url, keyedDigest, sha256Hex } from './crypto.js';
 import type { FormLinkDoc, MailboxKind } from './docs.js';
 import { AppError } from './errors.js';
@@ -38,9 +38,50 @@ export function formLinkTimes(createdAt: number): { expiresAt: number; purgeAt: 
   return { expiresAt, purgeAt: expiresAt + FORM_LINK_PURGE_DAYS * DAY_MS };
 }
 
-/** The sealed kind a link takes: her own form seals `form`, the health form seals `intake` (KIND_MISMATCH otherwise). */
+/**
+ * The sealed kind of a link's one answer: her own form seals `form`, the health form `intake`, a consent
+ * `consentSignature` (D188). KIND_MISMATCH otherwise.
+ */
 export function envelopeKindFor(kind: FormLinkDoc['kind']): MailboxKind {
-  return kind === 'custom' ? 'form' : 'intake';
+  switch (kind) {
+    case 'custom':
+      return 'form';
+    case 'health':
+      return 'intake';
+    case 'consent':
+      return 'consentSignature';
+  }
+}
+
+/** D188: the kinds sent one by one before the answer, for the photo and file requests of her own form. */
+export type FormItemKind = 'formPhoto' | 'formFile';
+
+export function isFormItemKind(kind: MailboxKind): kind is FormItemKind {
+  return kind === 'formPhoto' || kind === 'formFile';
+}
+
+/**
+ * SEC-09 (D188): what a link does with a photo or file envelope, decided on the link as it is now. `same`: this exact
+ * envelope was taken already (a retry; also after the app collected it). `open`: a new item, and a slot of its kind
+ * is free. Anything else is refused: KIND_MISMATCH when the link's form asks for no item of that kind, ALREADY_ANSWERED
+ * once the answer is in (the answer comes last and lists the items), RATE_LIMITED when every slot of that kind is
+ * taken. Pure.
+ */
+export function itemDecision(
+  link: Pick<FormLinkDoc, 'kind' | 'photoSlots' | 'fileSlots' | 'items' | 'answeredAt'>,
+  kind: FormItemKind,
+  itemId: string,
+  ctHash: string
+): { outcome: 'same' | 'open' } | { outcome: 'refused'; code: 'KIND_MISMATCH' | 'ALREADY_ANSWERED' | 'RATE_LIMITED'; maxItems?: number } {
+  const slots = link.kind !== 'custom' ? 0 : kind === 'formPhoto' ? (link.photoSlots ?? 0) : (link.fileSlots ?? 0);
+  if (slots === 0) return { outcome: 'refused', code: 'KIND_MISMATCH' };
+  const taken = link.items ?? {};
+  const known = taken[itemId];
+  if (known) return known.kind === kind && known.ctHash === ctHash ? { outcome: 'same' } : { outcome: 'refused', code: 'ALREADY_ANSWERED' };
+  if (link.answeredAt !== undefined) return { outcome: 'refused', code: 'ALREADY_ANSWERED' };
+  const used = Object.values(taken).filter((item) => item.kind === kind).length;
+  if (used >= slots) return { outcome: 'refused', code: 'RATE_LIMITED', maxItems: slots };
+  return { outcome: 'open' };
 }
 
 /**
@@ -62,8 +103,14 @@ export function canonicalJson(value: unknown): string {
  * Whether a second `createFormLink` under an existing id asks for the same link: same owner, same kind and, for her
  * own form, the same published version word for word. Anything else is CONFLICT (the app never reuses an id).
  */
-export function isSameFormLink(existing: Pick<FormLinkDoc, 'ownerUid' | 'kind' | 'form'>, ownerUid: string, form: PublicFormWire | undefined): boolean {
+export function isSameFormLink(
+  existing: Pick<FormLinkDoc, 'ownerUid' | 'kind' | 'form' | 'consent'>,
+  ownerUid: string,
+  form: PublicFormWire | undefined,
+  consent?: PublicConsentWire
+): boolean {
   if (existing.ownerUid !== ownerUid) return false;
+  if (consent !== undefined) return existing.kind === 'consent' && canonicalJson(existing.consent) === canonicalJson(consent);
   if (form === undefined) return existing.kind === 'health';
   return existing.kind === 'custom' && canonicalJson(existing.form) === canonicalJson(form);
 }

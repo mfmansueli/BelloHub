@@ -293,7 +293,9 @@ All of it in 14 localizations, right-to-left for Arabic.
   - Claude writes every market's text (D40).
 - **Copy:** every new string goes English first through `bellohub-copywriter`, then `bellohub-translator`.
   - One word for "consent": the app says "Consentimento" and the canvas said "Termo". The copywriter picks one.
+    Decided: LANG-51 (docs/07 section 4.20), en *Consent*, pt-BR *Consentimento* (D188).
   - The import button's name: in pt-BR, "ficha" already means the client record in the app.
+    Decided: LANG-51, en *From your own form*; pt-BR never *ficha*, the translator picks the words.
 
 ## 7. Work packages (after the services packages; at most 4 agents, opus at high)
 

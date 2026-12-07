@@ -11,17 +11,18 @@ extension PrototypeShotsUITests {
     func walkFormLibrary() {
         walk(Self.home) { screen in
             screen.settings("more.formsRow")
-            screen.shot("FO-01", "forms.createButton")
-            screen.tap("forms.createButton")
+            screen.shot("FO-01", "forms.new.blank")
+            screen.tap("forms.new.blank")
             screen.shot("FO-03", "paywall.closeButton")
         }
         walk(Self.home + ["-uiPlan", "active"]) { screen in
             screen.settings("more.formsRow")
-            screen.shot("FO-02", "forms.createButton")
-            screen.tap("forms.createButton")
-            screen.shot("FO-04", "formsNew.blank")
-            screen.tap("formsNew.blank")
-            screen.shot("FO-05", "formBuilder.noQuestions")
+            screen.shot("FO-02", "forms.new.blank")
+            screen.tap("forms.new.template")
+            screen.shot("FO-04", "formTemplate.list")
+            screen.tap("formTemplate.close")
+            screen.tap("forms.new.blank")
+            screen.shot("FO-05", "formBuilder.addQuestion")
         }
         walk(Self.more + ["-uiRoute", "formTemplates"]) { screen in
             screen.shot("FO-11", "formTemplates.version", timeout: 20)
@@ -33,6 +34,7 @@ extension PrototypeShotsUITests {
         walk(Self.home + ["-uiPlan", "active"]) { screen in
             screen.settings("more.formsRow")
             screen.tap(prefix: "forms.template.")
+            screen.tap("formTemplate.use")
             screen.shot("FO-06", "formBuilder.titleField")
             screen.tap("formBuilder.question.1")
             screen.shot("FO-07", "formQuestion.textField")

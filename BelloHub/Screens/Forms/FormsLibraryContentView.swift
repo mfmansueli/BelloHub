@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// Mais › Formulários (D163, F2), on the mist: who answered and waits for her, then "Your forms" (the health form,
-/// hers, the ones half-done and the archive) and the templates of her profession. New ones start from the + or a
-/// template.
+/// Mais › Formulários (D163, F2; D188, A), on the mist: "New form" on top with its three doors (Blank, From a template,
+/// her own form), who answered and waits for her, then "Your forms" (the health form, hers with a Send on each row,
+/// the ones half-done and the archive) and the templates of her profession, each showing its first questions. The first
+/// time, the same card is the invitation and the health form stands ready to send.
 struct FormsLibraryContentView: View {
     @State private var viewModel: FormsLibraryViewModel
     @Environment(\.locale) private var locale
@@ -25,18 +26,22 @@ struct FormsLibraryContentView: View {
             StaggeredStack(spacing: Spacing.section) {
                 // No intro line over the list: the empty state says once how forms work, as the canvas has it (FO-02).
                 notices
-                toSee
                 if viewModel.isLoading {
+                    toSee
                     Skeleton(height: 160, cornerRadius: Radius.card)
                 } else if viewModel.isEmpty {
-                    emptyState
-                    templates(title: "forms.section.startTemplates")
+                    newCard(isFirst: true)
+                    toSee
                     healthForm
+                    templates(title: "forms.section.startTemplates")
                 } else if viewModel.hasLoaded {
+                    if viewModel.query.isEmpty { newCard(isFirst: false) }
+                    toSee
                     FormsLibraryList(viewModel: viewModel)
                     if viewModel.query.isEmpty { templates(title: "forms.section.templates") }
                 } else {
                     // Her forms could not be read: the health form still opens.
+                    toSee
                     healthForm
                 }
                 if viewModel.isEmpty, !viewModel.isLoading {
@@ -50,38 +55,11 @@ struct FormsLibraryContentView: View {
         .onClientMist(nil)
         .navigationTitle(Text("more.row.forms"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbar }
         .task { await viewModel.load() }
         .onChange(of: viewModel.revision) { Task { await viewModel.loadWaiting() } }
         .refreshable { await viewModel.load() }
         .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
         .formsHost(viewModel.host)
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .primaryAction) {
-            if viewModel.access.canCreate {
-                Menu {
-                    Button { viewModel.host.create() } label: {
-                        Label { Text("formsNew.blank") } icon: { Image(icon: .plus) }
-                    }
-                    .accessibilityIdentifier("formsNew.blank")
-                    if !viewModel.templates.isEmpty {
-                        FormTemplateMenuItems(templates: viewModel.templates) { viewModel.host.create($0) }
-                    }
-                } label: {
-                    Image(icon: .plus)
-                }
-                .accessibilityLabel(Text("forms.create"))
-                .accessibilityIdentifier("forms.createButton")
-            } else {
-                Button { viewModel.host.create() } label: { Image(icon: .plus) }
-                    .accessibilityLabel(Text("forms.create"))
-                    .accessibilityHint(Text("forms.pro.badge"))
-                    .accessibilityIdentifier("forms.createButton")
-            }
-        }
     }
 
     // MARK: - Notices
@@ -118,20 +96,16 @@ struct FormsLibraryContentView: View {
         }
     }
 
-    private var emptyState: some View {
-        VStack(alignment: .leading, spacing: Spacing.section) {
-            EmptyState(
-                icon: .document, title: "forms.empty.title", message: "forms.empty.message"
-            )
-            Button { viewModel.host.create() } label: {
-                HStack(spacing: Spacing.sm) {
-                    Text("forms.create")
-                    if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true) }
-                }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("forms.empty.create")
-        }
+    /// "New form" (D188, A1): Blank opens the builder, From a template the templates to look at first, her own form
+    /// the import's door. The first time it is the invitation.
+    private func newCard(isFirst: Bool) -> some View {
+        FormsNewCard(
+            isFirst: isFirst, needsPro: !viewModel.access.canCreate,
+            onBlank: { viewModel.host.create() },
+            onTemplate: { viewModel.host.preview(viewModel.templates) },
+            onOwnForm: viewModel.host.importOwnForm,
+            showsIntelligence: AppleIntelligenceFormDraftModel.make().availability(for: locale).showsIntelligence
+        )
     }
 
     @ViewBuilder
@@ -139,12 +113,12 @@ struct FormsLibraryContentView: View {
         let templates = viewModel.templates
         if !templates.isEmpty {
             FormTemplateStrip(title: title, templates: templates, needsPro: !viewModel.access.canCreate) {
-                viewModel.host.create($0)
+                viewModel.host.preview(templates, start: $0)
             }
         }
     }
 
-    /// With no form of hers, the health form stands alone under its own name.
+    /// With no form of hers, the health form stands alone under its own name, with New consent under it.
     private var healthForm: some View {
         SettingsSection(title: "forms.section.health") {
             ListCard {
@@ -152,6 +126,7 @@ struct FormsLibraryContentView: View {
                 if viewModel.archivedCount > 0 {
                     FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }
+                FormsNewConsentRow(action: viewModel.host.createConsent)
             }
             .environment(\.isOnMist, false)
         }

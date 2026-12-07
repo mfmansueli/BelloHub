@@ -40,6 +40,21 @@ enum FormLinkRules {
         }
     }
 
+    /// Whether a version of hers can go out by link: a form of questions needs a question, a consent its words
+    /// (D188 G). An archived form is still published for a link already made, so this is about content only.
+    static func canPublish(_ form: CustomForm) -> Bool {
+        switch form.kind {
+        case .questions: !form.questions.isEmpty
+        case .consent: PublicConsent(form) != nil
+        }
+    }
+
+    /// When each consent link of this client still waits for its signature was made (Before you start, D188 10.7).
+    static func consentLinksWaiting(for clientID: UUID, among links: [FormLink], now: Date) -> [Date] {
+        links.filter { $0.clientID == clientID && $0.isConsent && !$0.isPending && state(of: $0, now: now).isOpen }
+            .map(\.createdAt)
+    }
+
     /// How long a link whose creation was never confirmed is kept to be retried. After that the server is asked to
     /// forget it: nobody ever had its address.
     static let pendingLifetime: TimeInterval = 86_400

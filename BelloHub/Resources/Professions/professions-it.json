@@ -217,6 +217,22 @@
     "Siero idratante",
     "Niente trucco per 24 h",
     "No sauna né palestra per 48 h"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "esthetician.face",
+     "count": 3,
+     "title": "Il tuo viso",
+     "details": "Di fronte e da entrambi i lati, alla luce del giorno, senza trucco."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "esthetician.medicalClearance",
+     "title": "Lettera del medico",
+     "details": "Una lettera del tuo medico, se hai subito un intervento di recente."
+    }
    ]
   },
   {
@@ -456,7 +472,17 @@
     "Termoprotettore",
     "Gloss tra 6 settimane",
     "Risciacquo con acqua fresca"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "hair.hairToday",
+     "count": 4,
+     "title": "I tuoi capelli oggi",
+     "details": "Davanti, dietro e da ogni lato, alla luce del giorno."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "lash",
@@ -677,7 +703,23 @@
     "Niente vapore per 48 h",
     "Dormire a pancia in su",
     "Refill tra 2–3 settimane"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "lash.eyes",
+     "count": 2,
+     "title": "I tuoi occhi",
+     "details": "Di fronte: una con gli occhi aperti e una con gli occhi chiusi."
+    },
+    {
+     "key": "lash.brows",
+     "count": 1,
+     "title": "Le tue sopracciglia",
+     "details": "Di fronte, senza trucco sulle sopracciglia."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "nail",
@@ -873,7 +915,23 @@
     "Refill tra 3 settimane",
     "Non tagliare le cuticole a casa",
     "Solvente senza acetone"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "nail.hands",
+     "count": 1,
+     "title": "Le tue mani",
+     "details": "Entrambe le mani dall’alto, alla luce del giorno."
+    },
+    {
+     "key": "nail.nails",
+     "count": 2,
+     "title": "Le tue unghie da vicino",
+     "details": "Ogni mano da vicino, alla luce del giorno."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "makeup",
@@ -1070,7 +1128,29 @@
     "Ritocchi labbra",
     "Togliere le ciglia con cura",
     "Crema idratante la notte"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "makeup.bareFace",
+     "count": 1,
+     "title": "Il tuo viso senza trucco",
+     "details": "Di fronte, alla luce del giorno, con la pelle pulita."
+    },
+    {
+     "key": "makeup.looks",
+     "count": 3,
+     "title": "Look che ami",
+     "details": "Foto o screenshot di trucchi che ami."
+    },
+    {
+     "key": "makeup.outfit",
+     "count": 1,
+     "title": "Il tuo outfit",
+     "details": "L’outfit o i colori che indosserai."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "tattoo",
@@ -1288,7 +1368,17 @@
     "Second skin 3–5 giorni",
     "Niente trucco sulla zona",
     "Antivirale prima delle labbra"
-   ]
+   ],
+   "consentSelfie": "suggested",
+   "photoPresets": [
+    {
+     "key": "tattoo.area",
+     "count": 2,
+     "title": "La zona",
+     "details": "Una da vicino e una più da lontano, con una buona luce."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "barber",
@@ -1484,7 +1574,17 @@
     "Radersi nel verso del pelo",
     "Rasoio a lama singola",
     "Evitare cappelli stretti"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "barber.hairToday",
+     "count": 4,
+     "title": "I tuoi capelli oggi",
+     "details": "Davanti, da ogni lato e dietro, alla luce del giorno."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "massage",
@@ -1704,6 +1804,15 @@
     "Ghiaccio se c'è dolore",
     "Camminata leggera",
     "Riposo per 2 h"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": [
+    {
+     "key": "massage.medicalClearance",
+     "title": "Lettera del medico",
+     "details": "Una lettera del tuo medico, se hai subito un intervento di recente."
+    }
    ]
   },
   {
@@ -1880,7 +1989,10 @@
     "Esfoliare dopo 48 h",
     "Idratare ogni giorno",
     "Tornare tra 4 settimane"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   },
   {
    "id": "braids",
@@ -2060,7 +2172,17 @@
     "Lavaggio delicato a 2 settimane",
     "Togliere entro 8 settimane",
     "Retwist tra 4–6 settimane"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "braids.hairToday",
+     "count": 2,
+     "title": "I tuoi capelli oggi",
+     "details": "Davanti e dietro, alla luce del giorno."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "injectables",
@@ -2231,6 +2353,23 @@
     "Impacco freddo",
     "Niente alcol per 24 h",
     "Controllo tra 2 settimane"
+   ],
+   "consentSelfie": "required",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "injectables.face",
+     "count": 4,
+     "title": "Il tuo viso",
+     "details": "Di fronte, da entrambi i lati e una sorridente, alla luce del giorno, senza trucco."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "injectables.recentExams",
+     "title": "Analisi recenti",
+     "details": "Le analisi recenti che hai."
+    }
    ]
   },
   {
@@ -2386,6 +2525,28 @@
     "Tagliare le unghie dritte",
     "Calze pulite ogni giorno",
     "Tornare tra 4–6 settimane"
+   ],
+   "consentSelfie": "off",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "footcare.feet",
+     "count": 2,
+     "title": "I tuoi piedi",
+     "details": "Una dall’alto e una delle piante."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "footcare.recentExams",
+     "title": "Analisi recenti",
+     "details": "Le analisi recenti che hai."
+    },
+    {
+     "key": "footcare.medicalReport",
+     "title": "Referto medico",
+     "details": "Un referto del tuo medico sui tuoi piedi, se ce l’hai."
+    }
    ]
   },
   {
@@ -2459,7 +2620,10 @@
     "Riposare",
     "Bere acqua",
     "Seguire le indicazioni date"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   }
  ]
 }

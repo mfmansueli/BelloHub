@@ -39,9 +39,8 @@ extension PrototypeShotsUITests {
             guard openPerson("Marina Costa", screen), screen.tap("clientRecord.menu") else { return }
             screen.tap("clientRecord.menu.sendForm")
             screen.shot("FO-86", "formSend.choose")
-            screen.tap("formSend.createForm")
-            screen.shot("FO-87", "formsNew.blank")
-            screen.tap("formsNew.blank")
+            screen.shot("FO-87", "formSend.create.blank")
+            screen.tap("formSend.create.blank")
             screen.type("Preparo da pele", "formBuilder.titleField")
             screen.app.dismissKeyboard()
             screen.tap("formBuilder.addQuestion")

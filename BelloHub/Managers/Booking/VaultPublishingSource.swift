@@ -61,6 +61,10 @@ struct VaultPublishingSource: PublishingSource {
             blocks: try await repository.loadTimeBlocks(in: range),
             inboxKey: inboxKey,
             healthForm: try await healthForm(profile: profile, repository: repository, now: now),
+            bookingConsent: BookingConsentChoice.consent(
+                template: try await repository.recordTemplate(), professions: profile.professions,
+                forms: try await repository.customForms()
+            ),
             signInPhoneE164: signInPhone(),
             ownPhotoJPEG: setup.page.showsPhoto
                 ? try await pagePhotos.photo(profileID: profile.id, in: repository) : nil,

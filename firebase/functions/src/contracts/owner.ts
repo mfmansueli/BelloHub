@@ -8,6 +8,7 @@ import {
   Email,
   EnvelopeSchema,
   GuestsSchema,
+  MAILBOX_KINDS,
   InboxKeySchema,
   Instant,
   LocalDateSchema,
@@ -22,7 +23,7 @@ import {
   text,
   CountryCode
 } from './common.js';
-import { PublicFormSchema } from './forms.js';
+import { PublicConsentSchema, PublicFormSchema } from './forms.js';
 import { AvailabilityInputSchema, PublicProfileInputSchema } from './profile.js';
 
 const Decision = z.enum(['allowed', 'needsSubscription']);
@@ -208,7 +209,22 @@ export const mintManageLink = {
  * `linkId` and keeps which client it is for; the server never learns it.
  */
 export const createFormLink = {
-  input: z.strictObject({ linkId: Uuid, form: PublicFormSchema.optional() }),
+  input: z
+    .strictObject({
+      linkId: Uuid,
+      form: PublicFormSchema.optional(),
+      /** D188 (G): one of her consents to sign by link (Pro, like her forms: Q5). Never together with `form`. */
+      consent: PublicConsentSchema.optional(),
+      /**
+       * D188 (D, H2.2): the visit the link is sent for, so the page says which appointment it is about. A time and her
+       * time zone only: never the client or the service.
+       */
+      visit: z.strictObject({ startsAt: Instant, timeZone: TimeZoneId }).optional()
+    })
+    .refine((input) => input.form === undefined || input.consent === undefined, {
+      error: 'a link is for a form or for a consent, not both',
+      path: ['consent']
+    }),
   output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
 };
 
@@ -367,7 +383,7 @@ export const getMailboxItem = {
   input: z.strictObject({ itemId: Uuid }),
   output: z.strictObject({
     itemId: Uuid,
-    kind: z.enum(['intake', 'checkin', 'datarequest', 'form', 'avatar']),
+    kind: z.enum(MAILBOX_KINDS),
     /** Absent for an item that came through a form link (`formLinkId`). */
     bookingId: z.string().optional(),
     formLinkId: Uuid.optional(),
@@ -414,7 +430,12 @@ export const deleteClientServerData = {
   input: z.strictObject({
     phone: E164.optional(),
     bookingIds: z.array(DocId).max(200).optional(),
-    portalClientRef: Uuid.optional()
+    portalClientRef: Uuid.optional(),
+    /**
+     * D188: the form and consent links her app made for this client (only the app knows whose they are). Each goes
+     * with its sealed items and their Storage objects, whether answered or not.
+     */
+    formLinkIds: z.array(Uuid).max(200).optional()
   }),
   output: z.strictObject({
     deleted: z.strictObject({
@@ -423,7 +444,8 @@ export const deleteClientServerData = {
       requests: z.number().int(),
       waitlist: z.number().int(),
       portals: z.number().int(),
-      contacts: z.number().int()
+      contacts: z.number().int(),
+      formLinks: z.number().int()
     })
   })
 };

@@ -38,6 +38,9 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// A price she typed went with the old country's currency, and she was not told yet.
     var clearedPrices: Bool?
     var clientTerm: ClientTerm = .client
+    /// She picked the word herself on the profession step, so it no longer follows her professions
+    /// (`ClientTermSuggestion`). Optional, so progress saved before the suggestion still reads.
+    var clientTermChosen: Bool?
     var vocabulary: [VocabularyTerm] = []
     var selectedTagKeys: Set<String> = []
     var customTags: [String] = []

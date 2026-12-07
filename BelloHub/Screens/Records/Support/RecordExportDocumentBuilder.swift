@@ -27,6 +27,7 @@ struct RecordExportDocumentBuilder {
         if !content.patchTests.isEmpty { sections.append(patchTestSection(content.patchTests)) }
         if let knowledge = content.knowledge { sections.append(knowledgeSection(knowledge)) }
         if !content.consents.isEmpty { sections.append(consentSection(content.consents)) }
+        if !content.files.isEmpty { sections.append(fileSection(content.files)) }
         if !content.plans.isEmpty { sections.append(planSection(content.plans)) }
         sections += content.treatments.map(treatmentSection)
         if !content.incidents.isEmpty { sections.append(incidentSection(content.incidents)) }
@@ -92,6 +93,8 @@ struct RecordExportDocumentBuilder {
             case .noReaction: "health.patch.result.none"
             case .mildReaction: "health.patch.result.mild"
             case .reaction: "health.patch.result.reaction"
+            // A printed copy says what is there: no result yet ("Check later" is the app's reminder).
+            case nil: "health.patch.result.notNoted"
             }
             let parts = [resolve(result), test.area, formatters.duration(minutes: test.observedHours * 60), test.notes]
                 .compactMap { $0 }.filter { !$0.isEmpty }
@@ -116,21 +119,52 @@ struct RecordExportDocumentBuilder {
         return Section(heading: resolve("exportRecord.doc.knowledge"), items: items)
     }
 
-    /// Each consent record as her label (or the kind's title) with "Signed <date>" or "Not signed" (D55).
+    /// Each consent record as her label (or the kind's title) with "Signed <date>" or "Not signed" (D55). One signed by
+    /// link adds who signed, the drawn signature and the selfie (D188, D191).
     private func consentSection(_ consents: [ConsentRecord]) -> Section {
-        let items = consents.map { consent -> RecordExportDocument.Item in
-            let value: String
-            if consent.isSigned {
-                let signed = formatters.shortDate(consent.effectiveDate)
-                value = resolve(LocalizedStringResource("exportRecord.doc.signed", defaultValue: "Signed \(signed)"))
-            } else {
-                value = resolve("exportRecord.doc.notSigned")
-            }
-            return .line(
-                label: consent.displayLabel(kindTitle: resolve(consent.kind.title)), value: value
-            )
+        let items = consents.flatMap { consent -> [RecordExportDocument.Item] in
+            [consentLine(consent)] + linkProof(consent)
         }
         return Section(heading: resolve("exportRecord.doc.consent"), items: items)
+    }
+
+    private func linkProof(_ consent: ConsentRecord) -> [RecordExportDocument.Item] {
+        guard consent.source == .link else { return [] }
+        var items: [RecordExportDocument.Item] = []
+        if let name = consent.signedName {
+            items.append(.line(label: resolve("exportRecord.doc.signedBy"), value: name))
+        }
+        if let signature = consent.signature {
+            items.append(.photo(image: signature.drawing, caption: resolve("exportRecord.doc.signature")))
+            if let selfie = signature.selfie {
+                items.append(.photo(image: selfie, caption: resolve("exportRecord.doc.selfie")))
+            }
+        }
+        return items
+    }
+
+    /// Each file as its name and "date · From the client"; a picture is drawn too.
+    private func fileSection(_ files: [ClientFile]) -> Section {
+        let items = files.flatMap { file -> [RecordExportDocument.Item] in
+            let name = ClientFileRules.displayName(file) ?? resolve("clientRecord.documents.file")
+            let parts = [formatters.shortDate(file.createdAt)]
+                + (file.fromClient ? [resolve("clientRecord.documents.fromClient")] : [])
+            var items: [RecordExportDocument.Item] = [.line(label: name, value: parts.joined(separator: " · "))]
+            if file.document.kind == .photo { items.append(.photo(image: file.document.data, caption: name)) }
+            return items
+        }
+        return Section(heading: resolve("exportRecord.doc.files"), items: items)
+    }
+
+    private func consentLine(_ consent: ConsentRecord) -> RecordExportDocument.Item {
+        let value: String
+        if consent.isSigned {
+            let signed = formatters.shortDate(consent.effectiveDate)
+            value = resolve(LocalizedStringResource("exportRecord.doc.signed", defaultValue: "Signed \(signed)"))
+        } else {
+            value = resolve("exportRecord.doc.notSigned")
+        }
+        return .line(label: consent.displayLabel(kindTitle: resolve(consent.kind.title)), value: value)
     }
 
     /// Each plan as its name and service, then "4 of 6 sessions done · every 4 weeks", when it started, how it ended

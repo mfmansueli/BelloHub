@@ -216,7 +216,7 @@ Cross-cutting engineering requirements that follow:
 - **Data-subject requests** reach the professional through `datarequest` envelopes and `Cl-7-MyData`; she fulfills them from `Privacy`/`ExportRecord`/`ExportAll`; deletion cascades (device + server).
 - **Retention** per profession is a setting with a conservative default and a note that legal minimums may apply (do not auto-delete clinical records by default; warn instead).
 - **Breach plan:** a documented one-page procedure in `docs/` for the owners (what to log, who to notify, how to revoke tokens and rotate keys).
-- **Minors:** the form asks whether the visit is for someone under 18 and the young person's name (D17, a status); the guardian's consent is hers to collect in person (D55), no text and no signature on the web.
+- **Minors:** the form asks whether the visit is for someone under 18 and the young person's name (D17, a status). A consent the professional sends by link (D188 G, D191, plan 12.3) is signed by the parent or guardian: the page names who will be seen, asks the guardian's full name and "You are" (mother, father, other guardian), and the guardian draws the signature and, where the consent asks for it, takes the selfie; all of it is sealed in the browser and filed in her vault like any signed consent. The words are always hers (D55: Bello Hub writes no consent or guardian text). A paper consent signed in person stays possible. Privacy policy and terms `2026-12-2` say so (legal/STATUS.md, forms wave).
 
 ## 10. Threat model (summary)
 

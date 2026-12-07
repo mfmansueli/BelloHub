@@ -315,7 +315,7 @@ Nothing at the top while a page is at its top. Once content goes under the navig
 system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`) and the
 bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
 line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
-(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
+(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil; at accessibility text sizes the header scrolls away with the content and the edge effect is hidden, so it never covers the sheet's buttons (D195). No
 screen sets a scroll edge or a bar background by hand.
 
 ## Motion
@@ -435,7 +435,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
-| `FloatingDock` (D163 R5) | The bar that floats over a page on its own rounded surface, buttons where the screen's margins put them: the visit, the forms, and since D166 welcome, sign-in and the setup. Under it `isOnMist` is false |
+| `FloatingDock` (D163 R5) | The bar that floats over a page on its own rounded surface, buttons where the screen's margins put them: the visit, the forms, and since D166 welcome, sign-in and the setup. Under it `isOnMist` is false. No edge line; with Increase Contrast a 1 pt `roundEdge` (`contrastEdge`, D196), as on the round actions, the notice count and the cover chips |
 | `MistBackdrop` (D164) | The page of a client record with no photo and of its empty parts, Home, the visit and the forms, and since D166 More, Plan, welcome, sign-in, the setup and every `.centeredOnScreen()` state: four soft clouds (orange, the client's two colors, teal) over `bg`, on closed paths of 40 to 56 s, resting after 60 s (`AmbientTimeline`). Under it `isOnMist` is true, and orange text uses `roseDeepText` (`MistContrastTests`). With the plain page chosen in Appearance (D174) the root sets `allowsMist` false: every `MistBackdrop` draws only `bg` and `isOnMist` reads false everywhere, so the words take the tokens measured on `bg` (`MistEnvironmentTests`). No screen changes for it. The client's photo cover stays |
 | `BackgroundChoiceTile` (D174) | Appearance's two background choices as small pictures side by side, as iOS Settings shows Light and Dark (a native `Picker` cannot show a picture): the real mist, or the plain page half dark and half light, with three lines of "text"; the name and a line under it; chosen = `surface` with the `selectionInk` outline and the action check, not chosen = `sunken` with an empty ring. One over the other from xxxLarge, where half a screen cuts long German words (`BackgroundChoiceTile.layout(for:)`). Component snapshot `BackgroundChoiceTileSnapshotTests` |
 | `RoundActionRow` (D161 C4) | Up to four round 54 pt actions with a word under each, one of them orange; two of them stay together in the middle; words longer than one go on two or three lines under their circle (`RoundAction.words`); from xxxLarge, and where a whole word is wider than its place, one per line, icon beside word |
@@ -801,11 +801,11 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 |---|---|---|---|
 | Root (state gate) | `Screens/Main/RootView` | `RootViewModel` | none |
 | Main (five-tab shell) | `Screens/Main/MainView` | none | none (the system tab bar does not pass identifiers to its buttons; UI tests find tabs by position) |
-| 1.1 Welcome | `Screens/Welcome/WelcomeView` (`WelcomeContent`, `WelcomeSampleCard`, `WelcomeIntro`, `WelcomeActions`, `Support/WelcomeFeature`, `Support/WelcomeFit`, `Support/WelcomeColumnLayout`) | `AppleSignInViewModel` | `welcome.headline`, `welcome.feature.memory` / `.visits` / `.day` / `.link`, `signIn.appleButton`, `welcome.phoneButton` |
+| 1.1 Welcome | `Screens/Welcome/WelcomeView` (`WelcomeContent`, `WelcomeIntro`, `WelcomeActions`, `Loop/` (the loop's stage, scene, caption row and pause button), `Support/WelcomeLoop*` (beats, tracks, geometry, clock), `Support/WelcomeFit`, `Support/WelcomeColumnLayout`) | `AppleSignInViewModel`, `WelcomeLoopViewModel` | `welcome.headline`, `welcome.loop`, `welcome.loop.pause`, `signIn.appleButton`, `welcome.phoneButton` |
 | 1.2 SignIn | `Screens/SignIn/SignInView` | `SignInViewModel` | `signIn.title`, `signIn.phoneField`, `signIn.countryMenu`, `signIn.sendButton`, `signIn.codeField`, `signIn.verifyButton`, `signIn.resendButton`, `signIn.differentNumberButton`, `signIn.switchModeButton`, `signIn.backButton`, `signIn.error`, `signIn.phoneError` |
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
-| 1.3 Profession | `Steps/ProfessionStepView` | shared | `onboarding.profession.choice.<id>` |
+| 1.3 Profession | `Steps/ProfessionStepView` (under the grid, for injectors and foot care: "What you call your clients", a `ListCard` with the `MenuRow` of `ClientTerm` already on Patients and a footnote that says where it came from and that Language and region changes it later; forms plan 12.5, `ClientTermSuggestion`) | shared | `onboarding.profession.choice.<id>`, `onboarding.profession.clientTermMenu`, `onboarding.profession.clientTermNote` |
 | 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.category.<profession>.<category>` (a category heading, when the profession's suggestions fall in two or more), `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
 | 1.5 CustomService (sheet): add hers, or edit a row | `Onboarding/CustomServiceSheet` | local `@State` | `customService.nameField`, `nameError`, `categoryField`, `priceField`, `durationMenu`, `followUpMenu`, `photosToggle`, `aftercareToggle`, `addButton`, `saveButton`, `restoreButton` (an edited suggestion), `removeButton` (one of hers), `cancelButton` |
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
@@ -845,9 +845,9 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8): + menu (Blank, a template), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, From your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
-| 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
+| 6.14b Health form (FormTemplates, title "Health form", pushed from the library); "Your questions" (12.2) open `HealthOwnQuestionSheet`: the question, how it is answered, its choices, a native Required switch (`formTemplates.own.required`, the booking page waits for an answer), for a yes or no question "If yes, ask for details" (`formTemplates.own.asksDetails`: a yes opens an optional text box on the page; the record shows "Yes · details", D198) and the preview | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the main step pinned in the `FloatingDock` (`AppointmentPrimaryBar`, D127), the other actions round (`AppointmentRoundActions`, D169), the summary (`BeforeVisitCard`), "No photo yet · Take photo" while the client has no photo (`AppointmentPhotoLine`, D177), "Before you start" as a line of dots only with something to say, one card with the history, the client's Documents (D173) and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `SendQueueAlertsSection`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts`, `RecordPending` and `SendQueuePlanner` are pure) | `alerts.*`, `alerts.sendQueue[.seeAll|.more|.calm]`, `alerts.section.notices`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
@@ -1197,7 +1197,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
   there is one, else the gradient initials, same size. People who are not in the vault (a booking request,
-  the waitlist, an import preview, Welcome's sample record) keep the plain `Avatar`.
+  the waitlist, an import preview, the welcome loop's stage) keep the plain `Avatar`.
 - **Sizes:** lists, agenda, Home rows and pickers keep their 36-52 pt; Home's next-visit card is 60 pt;
   the client record shows the photo as its cover, as wide as the screen. Up to 56 pt the circle uses the shared 160 px thumbnail; larger ones
   read the full photo scaled to their pixels.
@@ -1241,9 +1241,23 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 - **Library** (6.14; D163, F2): on the mist. "To see" is a row of faces with the points of each new answer and See all,
   which opens Clients on To see. Then "Your forms": the health form first, her forms with the count of answers to see,
-  her drafts with Continue, and Archived last. The templates of her profession are cards side by side with Use. The +
-  in the bar is the same native menu. A count that could not be read is never a zero: a notice with Try again says so.
-  Without Pro the rows say Read only. A draft is discarded from its long press or a VoiceOver action, and that asks.
+  her drafts with Continue, and Archived last. The templates of her profession are cards side by side, each with its
+  first two questions and "Preview". A count that could not be read is never a zero: a notice with Try again says so.
+  Without Pro the rows say Read only.
+- **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
+  Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
+  "From your own form" full width under them with the sparkle (`forms.new.ownForm`, "Apple Intelligence" in text
+  only where the iPhone has it, D189). It opens "Your own form" (`FormImportView`): Scan, Photo, File ("PDF or Word,
+  from Files", the Add sheet's words), "Read on your iPhone. The photo or file never leaves it."; then "What is it?"
+  (Health form, free; Other questions; Consent; without Pro the last two carry the quiet Pro label under their words,
+  D197), "Check the questions" with "Left out (N)", and for the health form
+  "Already in your health form" (turned on) and "Your new questions". With no form yet the card says what a form is for. Each question form's row has its own Send
+  (`forms.send.<id>`): it asks who, then opens the send sheet with that form chosen. Consent forms show a Consent
+  badge and no Send on the row.
+- **Template preview** (`FormTemplatePreviewSheet`, D188, A3): a sheet with the templates (`formTemplate.row.<key>`)
+  or one template already open: its questions as the client sees them, how long it takes, and "You edit a copy. The
+  template doesn't change." Looking is free; "Use this template" (`formTemplate.use`, dock) closes the sheet and then
+  opens the builder on the copy, or the Pro sheet without Pro. A draft is discarded from its long press or a VoiceOver action, and that asks.
 - **A form's page** (D163, F3): serif name, "5 questions · adds points · version 2", then Send (orange), Test and Edit as
   round actions; under them one line by month (`FormPageLine`, `FormPageItem`): answers with a filled dot, the person
   and a small score ring; links with a hollow dot and their state, dim when over. The filter at the first header shows
@@ -1262,7 +1276,27 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   in the same write (`CustomFormRules.canDelete`). Only the versions and the draft go.
 - **Without Pro** (D121, 12A to 12E): create, edit and send open `FormsProSheet`: the plan screen from its forms door
   ("Your forms are part of Pro", the forms benefit first, D178); its close button comes back to the same place;
-  reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
+  reading, reviewing, notes and testing stay. Looking at templates is free; using one asks. "Your Pro ended" is one
+  notice with See plans.
+- **Builder start and items** (D188, B; canvas formularios-fotos-2026-12): a new blank form opens on its title, with the
+  keyboard up, and no warning. The empty form shows three tiles (`FormBuilderAddTiles`): Question (pink, forms area),
+  Photos (purple, clients area), Files (blue, agenda area). With items, the list header counts them and "Add" is a
+  native menu with the same three (`formBuilder.add`). Each item's row starts with its kind's `IconTile`; a request's
+  detail line reads "Photos · Before · 3 photos · required". "At least one question" (`formBuilder.noQuestions`) shows
+  only after she saves or tests an empty form. Form-level limits are warning notices (`formBuilder.formIssue`): more
+  than 10 photos and files, a consent without its text or too long. Duplicate hides when the copy would pass the limit.
+- **Question editor** adds "How the client sees it" (`formQuestion.preview`) and, while the form has room, "Next
+  question" (`formQuestion.next`): it keeps this question and opens a blank one.
+- **Photo and file request sheet** (`FormRequestEditorSheet`, `formRequest.*`): the words (with her profession's photo
+  presets or file suggestions as chips, which fill the words and the count), for photos "How to take them"
+  (`formRequest.photos.details`, optional, filled by a photo preset's details and hers to change; the page and the test
+  show it under the title, D199), for photos the purpose (Before, Progress,
+  After, `SegmentedChoiceRow`), the count (1 to 4 photos, 1 to 3 files, never past 10 in the form), Required, and for
+  photos "Show tips". The footer says where they land: the visit's photos by purpose, or Documents. Delete asks.
+- **Test** (D188, E): a lilac strip on top ("Test · nothing is sent or saved", `formTest.strip`); the start is the client's page:
+  her message as a bubble with her name and avatar and the sealed line. Photo and file steps show the client's request
+  card (`FormTestRequestCard`: purpose, count, tips, empty photo tiles, a disabled Add file; nothing is taken or sent).
+  The end says where each request would land (`formTest.landing`).
 - **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
   closing never asks and loses nothing. On the mist (D163, F5; canvas FO-06): the title as the big serif heading
@@ -1956,8 +1990,33 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **About:** "Good to remember" with only what is filled in: allergies in coral, lists as chips, the note's dated lines,
   her fields, a field she switched off with its chip, "since … from an answer". Add lists what is empty and "New field".
   Then plans (`SegmentedProgress`), past plans folded, Details with Edit, Habits folded.
-- **Documents:** one list: waiting for an answer, to see, kept. One Add (form, consent, patch test). Health review due is
+- **Documents:** one list: Waiting (links not answered, patch tests seen later), To see (answers, health forms, files the
+  client sent, until opened), Kept. Every row leads with its kind's icon (health form `list.clipboard`, form
+  `doc.text`, consent `signature`, file `paperclip`, patch test `drop`; `ClientDocumentKind`). Kept's title carries
+  the History `FilterMenu` (`clientRecord.documents.filter[.<kind>, .all]`) only above five documents of at least two
+  kinds, with only the kinds she has (`KeptFilterRules`). One Add (D188 H2.1) in two parts with a `SectionHeader`
+  each (`AddChoiceGroup`, `clientRecord.documents.add.part.<phone, here>`): "On the client's phone", Send a form and
+  Ask for a signature (`askSignature`, the send sheet with her consents only; one sent waits under Waiting, F6); "On your iPhone", Signed paper (`addConsent`), File (`addFile`), Patch test. Health review due is
   an amber line at the top; otherwise it follows the list. Export ends it.
+- **Signed paper** (`ConsentRecordSheet`, D188 H2.4): the paper first as three tiles under "The paper or file"
+  (`PaperSourcePicker`: Scan, Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
+  title on the iPhone (Vision, `PaperTitleRules`, no AI) with "Taken from the scan. Check that it's right." under it; then kind,
+  name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
+- **File** (`ClientFileSheet`, `clientFile.*`): the same three tiles, "What it is" chips (Test results, Doctor's
+  report, Prescription, her professions' `fileSuggestions`, Other; the same words show once), name, date. Kept at once; a file the client sent waits in
+  To see until opened.
+- **Patch test** (D188 H2.6): product chips from her catalog and place chips from her professions
+  (`patch.<product, place>.N`), "Check later" first in the result control; a test checked later waits and a generic
+  local reminder rings when the watch ends ("Patch test ready to check"; `patch.reminder` says "Ready to check on"
+  the end of the watch, never the reminder's time, which quiet hours can move).
+- **From the client** (D188 C5): a photo the client sent carries the `PhotoKindBadge` "From the client" at its bottom
+  corner (`<tile>.fromClient`); History has one "Sent by the client" line a day and "Signed by link" under
+  Answers. Before you start reads the consent as signed, waiting ("Waiting for signature", `preVisit.line.consentWaiting`)
+  or none (`ConsentStatus`).
+- **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
+  health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "From your own form"
+  offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
+  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word
@@ -2409,32 +2468,48 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
 - **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
   opened, not when the share card appeared.
 
-### Welcome, layout B (WELCOME-1, D114, 2026-11-28, `docs/agent-notes/w5-welcome.md`)
+### Welcome, the loop (D194, owner approved the canvas 2026-12-07, `design/prototype/boas-vindas-v2-2026-12/`)
 
-- **Layout, top to bottom:** a decorative sample record (`WelcomeSampleCard`: the app's row with `Avatar` "Ana Costa",
-  "Today, 11:30 AM · Glow Facial" and a "6th visit" chip in the quiet sunken capsule; the "Remember · noted by you" note
-  as the record's Important card shows it, `roseDeepText` on `roseWash`; "Before and after · 6 private photos" in
-  `footnote` / `ink2`), the real `BrandLockup` (mark and the two-line "Bello / Hub", 40 pt), the headline "Your
-  calendar, with each client's record." (`screenTitle`, `ink`), four `ListRowContent` rows with the Home cards' rose
-  icon tile (44 pt at the default size, `Radius.control`, its area's color, glyph 17 pt): Every client, remembered
-  (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
-  photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
-  (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
-  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are in the floating bar
-  under them (`WelcomeActions` in `FloatingDock`), and the page is on the mist (D166).
-- **Fit (owner's rule):** at the default text size everything is on one plane, in all 14 localizations, with and
-  without the phone button: on a 390 x 844 iPhone and taller the record shows; where it would push the rows off the
-  screen (an iPhone SE, a mini) the record steps aside and the rest is centered, never the rows (`WelcomeFit` decides,
-  `WelcomeColumnLayout` places; a `ViewThatFits` swap rebuilt the rows at each text size and lost VoiceOver's place and
-  the Dynamic Type audit). The spare height goes between the record and the lockup and under the rows. At the larger
-  sizes the content scrolls under the pinned buttons (`scrollBounceBehavior(.basedOnSize)`) and the icon tiles grow
-  with their glyphs up to AX3 (`iconFrame`); nothing is cut or shrunk. `WelcomeFitTests` lays it out in every
-  localization on both screens.
-- **Accessibility:** the record and the lockup are hidden (decorative, made-up data; the record's texts still carry
-  `Text(spoken:)` labels, because UI tests list a hidden view's texts); VoiceOver reads the headline (a header), each
-  row as one element (title, then line), then the buttons. Arrival: `motionArrival` for the record,
-  the header and the rows (off with Reduce Motion). Right to left mirrors the rows and the record; the lockup stays
-  left to right, as the brand.
+Replaces layout B (D114): the sample record and the four rows became one continuous 15 s loop that shows the app in
+use, played at 0.7x (about 21.4 s a round), with its last frame equal to its first.
+
+- **Layout, top to bottom:** the loop's stage (`Loop/WelcomeLoopStage`), its caption row (`WelcomeLoopCaptionRow`:
+  the beat's caption, words rising one by one in `Typography.emphasis` / `ink`, its area's `IconTile` or the
+  `BrandMark` for the last beat, and the round pause button `welcome.loop.pause`, 44 pt, `roundFill`, its
+  `roundEdge` only with Increase Contrast, D196), the `BrandLockup` and the headline "Your calendar, with each client's record." (`screenTitle`).
+  Sign in with Apple and "Use phone number instead" stay in the floating bar (`WelcomeActions`), on the mist.
+- **The six beats** (`Support/WelcomeLoopBeat`, captions `onb.welcome.loop.caption.*`): 0 to 2.5 s the client taps
+  10:00 on her booking page and the time flies into the agenda's free box, which becomes the booking with the link's
+  icon; 2.5 to 5 s the agenda row becomes the client's record and the "Latex" ticked on the health form flies in as the
+  coral allergy flag; 5 to 7.5 s the client signs the consent with a finger and the signature shrinks into Documents
+  ("Signed · today"); 7.5 to 10.5 s the client's phone becomes the camera, which lines the after up with the before (a
+  faint before over the live picture), a tap and a soft flash, then the before and after of an illustrated cheek
+  (before soft freckles and light brown sun spots, after smooth and even; no face, nothing red; "Illustration" tag;
+  Before and After on opaque labels) with the divider drawing itself and sweeping; 10.5 to 13 s the follow-up row's
+  send button opens the client's WhatsApp with the message ready, one tap and it is sent; 13 to 15 s the complete
+  record gets the mark and a sheen, and folds back into the agenda. Captions follow LANG-01: en "Clients book on their own", "Clients come
+  back" (the plural, as in the Calendar's link card), pt-BR "O cliente agenda sozinho", "O cliente retorna" (the owner's words).
+- **How it is built:** pure SwiftUI drawing, no video. One clock (`WelcomeLoopViewModel` / `WelcomeLoopClock`) for
+  the stage and the caption; one track per piece (`Support/WelcomeLoopTracks`, the canvas's keyframes and curves:
+  `ease`, `soft` only on the flag, the check and the mark), places in `Support/WelcomeLoopGeometry` (a 350 x 452
+  design stage laid out at its real size with a unit, not scaled as a picture), the cheek drawn with `Canvas`
+  (`WelcomeLoopSkin`). Stage colors in `WelcomeLoopPalette`, its fixed-size type in `WelcomeLoopTypography` (a
+  picture: it does not follow Dynamic Type; the caption and the headline do). Sample words are catalog keys
+  `onb.welcome.loop.sample.*`, dates and times from `Formatters`.
+- **Fit:** the stage takes the height left by the caption, mark and headline, up to its natural size, never below
+  200 pt; past that the column scrolls (`WelcomeFit`, `WelcomeColumnLayout`, `WelcomeFitTests` in every
+  localization on a 390 x 844 iPhone and an iPhone SE, Bold Text included). The stage fades into the page at its
+  bottom edge.
+- **Motion and battery:** moving at most 60 frames a second; six stills (each beat's main moment) that change with a
+  0.2 s crossfade with Reduce Motion, Prefer Cross-Fade Transitions or Low Power Mode; the clock stops when the
+  screen is not in front, the app is not active, in pictures and in UI tests (`-uiAnimate` plays it), and keeps its
+  place when paused. No capture flash with Dim Flashing Lights.
+- **Accessibility:** the stage is hidden; the caption row is one element (`welcome.loop`) whose label is the loop's
+  summary (`onb.welcome.loop.summary`), then the pause button ("Pause the animation" / "Play the animation",
+  WCAG 2.2.2), then the headline (a header) and the buttons. Right to left mirrors the stage (every place and move),
+  the caption and the row; the lockup stays left to right. Contrast: the caption and headline are `ink` on the
+  brand mist's worst point (`MistContrastTests`), the stage's pairs and the words on the picture over the lightest
+  skin (`WelcomeLoopContrastTests`); every still with its caption in `WelcomeLoopSnapshotTests`.
 
 ### Calendar tab (CAL-1, D118, owner approved the canvas 2026-11-28, `docs/agent-notes/w5-cal.md`)
 
@@ -2524,7 +2599,9 @@ One screen, native skeleton, the brand on top. From top to bottom:
   link in History (`FormLinkService.status(for:)`, D161).
 - **Choosing** (D163, F4): on the client's mist, one card with "To" and "Form", each with Change
   (`FormSendTargetCard`). From the record the form is a list instead (`FormSendRow`, `ChoiceMark`; a "Pro" pill with a
-  lock; "Create new form" last). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
+  lock). D188 A4: "Recently sent" (`formSend.recent`, up to three, by the last link made for her clients) above "Other forms" (`formSend.all`); the form just made stays first there. Last, "Or create one now" with Blank and From a template
+  (`formSend.create.blank`, `formSend.create.template`): the builder opens over the sheet and the saved form comes back
+  chosen. The send binds no visit yet (the link has no visit in the contract). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
   with no address until there is one), how long the link lasts, and the line that says who can read the answers. The
   send button in the floating bar ("Open in WhatsApp" / "Send by SMS", D179; "Share link" when she has no number)
   makes the link and opens the client's chat with it in one touch; a link that was already open is only

@@ -86,13 +86,16 @@ struct ComponentSnapshot {
     }
 
     /// Draws every state in every cell (`SnapshotSweep.current`: the everyday sweep, or every cell with
-    /// `BELLO_SNAPSHOT_SWEEP=full`) and records one issue per problem found. It lets the main actor go between
-    /// cells, so the tests running beside it are not held up for the whole sweep.
+    /// `BELLO_SNAPSHOT_SWEEP=full`) and records one issue per problem found. One sweep draws at a time
+    /// (`SnapshotTurn`), and it lets the main actor go after every drawing, so the tests running beside it wait at
+    /// most one drawing for each of their steps.
     @discardableResult
     func sweep(
         _ configurations: [SnapshotConfiguration] = SnapshotSweep.current,
         sourceLocation: SourceLocation = #_sourceLocation
     ) async -> Report {
+        await SnapshotTurn.take()
+        defer { SnapshotTurn.give() }
         let clock = ContinuousClock()
         let start = clock.now
         FontRegistry.registerAll()
@@ -120,8 +123,8 @@ struct ComponentSnapshot {
                         : nil
                     findings[key] = Finding(state: state.name, defect: defect, cells: [configuration], image: image)
                 }
+                await Task.yield()
             }
-            await Task.yield()
         }
         let report = Report(
             findings: order.compactMap { findings[$0] }, drawings: drawings, duration: clock.now - start

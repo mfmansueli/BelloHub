@@ -1,0 +1,87 @@
+// F3: the consent page's rules (forms plan G3, canvas 12.3 and 13, D17, D191). What still stops "Sign" and what is
+// sealed are F1's (payload.ts `consentProblems`, `ConsentState`); this file adds what only a page that draws has: the
+// ink a finger signature needs, the steps, and the draft read as F1's state. Nothing here stores or sends anything.
+
+import type { PublicConsent } from '../../../api/types';
+import { consentProblems as signatureProblems, type ConsentState } from '../payload';
+import type { ConsentDraft, Stroke } from './types';
+
+export const EMPTY_CONSENT: ConsentDraft = {
+  forMinor: false,
+  signerName: '',
+  relation: null,
+  agreed: false,
+  agreedAt: null,
+  strokes: [],
+  typedSignature: false,
+  selfie: null,
+};
+
+/** A drawn signature is a line, not a tap: at least this much ink, as a share of the pad's width. */
+export const MIN_INK = 0.25;
+/** F1's `CONSENT_LIMITS.nameChars`. */
+export const MAX_NAME = 120;
+
+/** What stops "Sign", named for the page's fields. */
+export type ConsentProblem = 'relation' | 'signerName' | 'agree' | 'signature' | 'selfie';
+
+/** The length of every line drawn, in the pad's units (the width is 1). */
+export function inkLength(strokes: readonly Stroke[], aspect = 3): number {
+  let total = 0;
+  for (const stroke of strokes) {
+    for (let i = 1; i < stroke.points.length; i += 1) {
+      const a = stroke.points[i - 1];
+      const b = stroke.points[i];
+      if (a === undefined || b === undefined) continue;
+      // y runs over a pad `aspect` times wider than tall: measure in the same units across and down.
+      total += Math.hypot(b.x - a.x, (b.y - a.y) / aspect);
+    }
+  }
+  return total;
+}
+
+export function hasSignature(draft: ConsentDraft): boolean {
+  return draft.typedSignature || inkLength(draft.strokes) >= MIN_INK;
+}
+
+/** The draft as F1's state; `png` is the picture of the signature, made only when she signs. */
+export function consentStateOf(draft: ConsentDraft, png: string | null): ConsentState {
+  return {
+    agreed: draft.agreed,
+    ...(draft.agreedAt === null ? {} : { agreedAt: new Date(draft.agreedAt) }),
+    signedName: draft.signerName,
+    isForMinor: draft.forMinor,
+    ...(draft.forMinor && draft.relation !== null ? { relation: draft.relation } : {}),
+    ...(png === null ? {} : { signaturePng: png }),
+    ...(draft.selfie === null ? {} : { selfieJpeg: draft.selfie }),
+  };
+}
+
+const FROM_F1 = { agree: 'agree', name: 'signerName', relation: 'relation', signature: 'signature', selfie: 'selfie' } as const;
+/** The page's order, so the first one is the first field she meets. */
+const ORDER: readonly ConsentProblem[] = ['signerName', 'relation', 'agree', 'signature', 'selfie'];
+/** While she draws there is no picture yet: the ink rule stands for it (the picture is made at "Sign"). */
+const INKED = 'ink';
+
+/** Everything that stops "Sign" (the selfie only on its own step), in the order of the page. */
+export function consentProblems(draft: ConsentDraft, consent: PublicConsent, withSelfie: boolean): ConsentProblem[] {
+  const found = signatureProblems(consentStateOf(draft, hasSignature(draft) ? INKED : null), consent).map((problem) => FROM_F1[problem]);
+  return ORDER.filter((problem) => found.includes(problem) && (problem !== 'selfie' || withSelfie));
+}
+
+/** The selfie is a second step after the signature (canvas 13, "Step 2 of 2"). */
+export function stepsOf(consent: PublicConsent): 1 | 2 {
+  return consent.asksSelfie ? 2 : 1;
+}
+
+/** What she signed, as F1's state, or null while something is missing or the picture could not be made. */
+export function signedConsent(draft: ConsentDraft, consent: PublicConsent, png: string | null): ConsentState | null {
+  if (png === null || consentProblems(draft, consent, true).length > 0) return null;
+  const state = consentStateOf(consent.asksSelfie ? draft : { ...draft, selfie: null }, png);
+  return signatureProblems(state, consent).length === 0 ? state : null;
+}
+
+/** Something written, drawn or taken that leaving the page would lose. */
+export function hasConsentDraft(draft: ConsentDraft): boolean {
+  return draft.signerName.trim() !== '' || draft.strokes.length > 0 || draft.selfie !== null || draft.agreed;
+}

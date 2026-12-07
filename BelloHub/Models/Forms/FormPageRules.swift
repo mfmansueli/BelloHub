@@ -38,6 +38,8 @@ enum FormPageRules {
         case .number, .multipleChoice: 15
         case .singleChoice: 10
         case .yesNo: 8
+        // Finding the photo or the file and sending it, each one.
+        case .photoRequest, .fileRequest: 30
         }
     }
 }

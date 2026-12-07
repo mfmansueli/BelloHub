@@ -17,7 +17,7 @@ struct FloatingDock<Content: View>: View {
             .padding(Spacing.sm)
             .frame(maxWidth: .infinity)
             .background(Palette.surface, in: shape)
-            .overlay { shape.strokeBorder(Palette.roundEdge, lineWidth: 1) }
+            .contrastEdge(shape)
             .environment(\.isOnMist, false)
             .padding(.horizontal, Spacing.row)
             .padding(.vertical, Spacing.sm)

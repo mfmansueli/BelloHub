@@ -145,7 +145,11 @@ final class ClientProfileViewModel {
             forms: snapshot?.forms ?? [], newFormIDs: Set(own.map(\.formID)),
             formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
             answers: answers, newAnswerIDs: newAnswerIDs, links: links,
-            changes: changes, firstName: snapshot?.client.firstName ?? ""
+            changes: changes, firstName: snapshot?.client.firstName ?? "",
+            clientSent: ClientSentLines.make(
+                photos: timeline.photos, files: snapshot?.files ?? [], calendar: calendar
+            ),
+            signedConsents: (snapshot?.consents ?? []).filter { $0.source == .link && $0.isSigned }
         ))
     }
 
@@ -276,7 +280,9 @@ final class ClientProfileViewModel {
                 marks: records.map(RecordMark.init),
                 forms: try await repository.healthForms(for: clientID),
                 consents: try await repository.consents(for: clientID),
-                checkins: try await repository.checkins(for: clientID)
+                checkins: try await repository.checkins(for: clientID),
+                // Files only add History lines: one that cannot be read never blanks the record.
+                files: (try? await repository.clientFiles(for: clientID)) ?? []
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)

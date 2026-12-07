@@ -43,7 +43,9 @@ struct FormBuilderDraftTests {
         builder.draft.title = "Skin"
         builder.changed()
         #expect(builder.autosave == .saving)
-        #expect(await Wait.untilMain { builder.autosave == .saved(formsNow) })
+        // The autosave itself, not a clock: in a busy run each of its main-actor steps waited seconds.
+        await builder.autosaveTask?.value
+        #expect(builder.autosave == .saved(formsNow))
         #expect(await repository.customFormDrafts().map(\.form.title) == ["Skin"])
         #expect(forms.forms.isEmpty && forms.newFormDrafts.map(\.id) == [makeID(90)])
     }
@@ -154,7 +156,8 @@ struct FormBuilderDraftTests {
         let copy = forms.duplicateDraft(of: makeSkinForm())
         let builder = makeBuilder(copy, forms: forms, isCopy: true)
         builder.resume()
-        #expect(await Wait.untilMain { builder.autosave == .saved(formsNow) })
+        await builder.autosaveTask?.value
+        #expect(builder.autosave == .saved(formsNow))
         #expect(forms.newFormDrafts.map(\.form.title) == ["Skin follow-up 2"])
     }
 
@@ -217,12 +220,12 @@ struct FormBuilderDraftTests {
         #expect(await repository.customFormDrafts() == kept)
     }
 
-    @Test("A form with no question cannot be saved or tested, and a template fills it without losing her title")
+    @Test("A form with no question has no Test, Save says what is missing, and a template keeps her title")
     func readiness() throws {
         let forms = makeService()
         let builder = makeBuilder(blank, forms: forms)
         builder.draft.title = "Mine"
-        #expect(builder.needsFirstQuestion && !builder.canSave && !builder.canTest)
+        #expect(builder.needsFirstQuestion && !builder.showsEmptyWarning && builder.canSave && !builder.canTest)
         let template = try #require(forms.templates(for: [.esthetician], localization: .en).first)
         builder.use(template)
         #expect(builder.draft.title == "Mine" && !builder.draft.questions.isEmpty && builder.canSave)

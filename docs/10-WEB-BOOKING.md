@@ -74,7 +74,7 @@ Shows: service, add-ons, guests, time (business zone), professional, status chip
 
 `Cl-4-Intake` and `Cl-5-CheckIn` and `Cl-7-MyData` follow `06-PRIVACY-SECURITY.md` §3 exactly.
 
-- Load: `getFormContext(token)` returns the form template version (questions, localized labels, required flags, branching for minors), the professional's `inboxKey`, and whether an intake was already completed within 12 months (server flag, no content). No consent text: consents are the professional's own business; the app only records their status (D55).
+- Load: `getFormContext(token)` returns the form template version (questions, localized labels, required flags, branching for minors), the professional's `inboxKey`, and whether an intake was already completed within 12 months (server flag, no content). Bello Hub writes no consent text (D55); when her booking asks for her own consent by link and she has Pro, `consent` carries her words, and the page asks for the signature right after the form is sent, sealed as `consentSignature` with the booking id (G7, D200).
 - Answers live in component state only. **No `localStorage`, `sessionStorage`, cookies, URL, console, analytics or error-reporting payload may contain an answer.** The error boundary logs only an error code.
 - Autofill and spellcheck are **off** on clinical fields (`autocomplete="off"`, `spellcheck="false"`, `autocapitalize="off"`) so browsers do not send text to third parties.
 - No consent, agreement or signature step of any kind (D55): the page shows nothing to read and agree to, collects no typed or drawn signature, and the only legal link on the booking pages is Bello Hub's own privacy policy.

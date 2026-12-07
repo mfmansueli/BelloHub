@@ -75,4 +75,51 @@ struct FormsHostTests {
         host.builderDismissed()
         #expect(host.route == .page(formID: makeID(1)))
     }
+
+    @Test("Looking at templates is free; using one opens the builder once the preview is gone, or Pro without it")
+    func templates() {
+        let template = FormTemplate(key: "skinFollowUp", professions: [], form: makeSkinForm())
+        let host = makeHost(hasPro: false)
+        host.preview([template])
+        #expect(host.templates?.start == nil && host.templates?.templates == [template] && host.proReason == nil)
+        host.preview([template], start: template)
+        #expect(host.templates?.start == template)
+        host.use(template)
+        #expect(host.builder == nil)
+        host.templatesDismissed()
+        #expect(host.proReason == .create && host.builder == nil)
+        let withPro = makeHost()
+        withPro.use(template)
+        withPro.templatesDismissed()
+        #expect(withPro.builder?.draft.templateKey == "skinFollowUp")
+        withPro.builder = nil
+        withPro.templatesDismissed()
+        #expect(withPro.builder == nil)
+    }
+
+    @Test("A consent from the import opens its editor once the import has gone, once; without Pro, the plan")
+    func consentFromImport() {
+        let read = FormReadText(lines: ["I agree."], pageCount: 1, fileName: "Consent.pdf")
+        let host = makeHost()
+        host.makeConsent(from: read)
+        #expect(host.consent == nil)
+        host.importDismissed()
+        #expect(host.consent?.imported == read && host.consent?.isNew == true && host.consent?.form == nil)
+        host.consent = nil
+        host.importDismissed()
+        #expect(host.consent == nil)
+        let withoutPro = makeHost(hasPro: false)
+        withoutPro.makeConsent(from: read)
+        withoutPro.importDismissed()
+        #expect(withoutPro.consent == nil && withoutPro.proReason == .create)
+    }
+
+    @Test("Her own form opens its door on any plan; no templates opens nothing")
+    func ownForm() {
+        let host = makeHost(hasPro: false)
+        host.importOwnForm()
+        #expect(host.importsOwnForm)
+        host.preview([])
+        #expect(host.templates == nil)
+    }
 }

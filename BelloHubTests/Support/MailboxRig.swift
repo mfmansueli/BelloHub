@@ -63,14 +63,15 @@ struct MailboxRig {
         try await vaultRepository().healthForms(for: clientID)
     }
 
-    /// Starts the session and waits until the first mailbox sync is over.
+    /// Starts the session and waits until the first mailbox sync is over, as long as `Wait`'s default: a precondition
+    /// cut at 10 s failed whole suites while other builds shared the Mac (2026-12-06); a passing start returns at once.
     func start() async {
         await inbox.start()
         mailbox.startListening(userId: InboxRig.userID)
-        await Wait.untilMain(timeout: .seconds(10)) { !mailbox.isSyncing }
+        await Wait.untilMain { !mailbox.isSyncing }
         let repository = repository
-        await Wait.until(timeout: .seconds(10)) { await repository.reads.contains("mailboxItems") }
-        await Wait.untilMain(timeout: .seconds(10)) { !mailbox.isSyncing }
+        await Wait.until { await repository.reads.contains("mailboxItems") }
+        await Wait.untilMain { !mailbox.isSyncing }
     }
 
     func cleanUp() {

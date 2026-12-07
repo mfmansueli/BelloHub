@@ -282,6 +282,8 @@ final class OutboundQueue {
             try await repository.deleteClientServerData(phone: phone, bookingIds: bookingIds)
         case .cancelFormLink(let linkId):
             try await repository.cancelFormLink(linkId: linkId)
+        case .deleteClientFormLinks(let linkIds):
+            try await repository.deleteClientServerData(phone: nil, bookingIds: [], formLinkIds: linkIds)
         default:
             break
         }

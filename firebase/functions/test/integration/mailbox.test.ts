@@ -2,10 +2,11 @@ import { randomBytes, randomUUID } from 'node:crypto';
 
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import { consentTextHash } from '../../src/contracts/forms.js';
 import { base64url, sha256Hex } from '../../src/lib/crypto.js';
 import type { InboxItemDoc, PublicProfileDoc } from '../../src/lib/docs.js';
 import type { AppError } from '../../src/lib/errors.js';
-import { refs } from '../../src/lib/store.js';
+import { refs, ts } from '../../src/lib/store.js';
 import { acknowledgeMailboxItem } from '../../src/owner/acknowledgeMailboxItem.js';
 import { getMailboxItem } from '../../src/owner/getMailboxItem.js';
 import { publishProfile } from '../../src/owner/publishProfile.js';
@@ -107,6 +108,53 @@ describe('getFormContext', () => {
 
     await expect(env.call(getFormContext, { token })).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await expect(env.call(getFormContext, { token: 'z'.repeat(22) })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+});
+
+describe('the consent a booking asks for after the health form (G7, D200)', () => {
+  const TEXT = 'Eu autorizo o procedimento.\nFui informada dos riscos.';
+  const signConsent = { consentID: '7B1B2C3D-4E5F-4A6B-8C7D-8E9F0A1B2C3D', version: 3, title: 'Termo', text: TEXT, textHash: consentTextHash(TEXT), asksSelfie: false };
+  const publishWithConsent = (consent: Record<string, unknown> = signConsent) =>
+    env.call(
+      publishProfile,
+      { profile: { ...mariaProfile(pro.inboxKey), intake: { formVersion: 2, template: { questions: [{ key: 'allergies' }] }, consent } } },
+      owner()
+    );
+  const activePlan = () => refs(env.deps.db).account(pro.uid).update({ plan: { state: 'active', expiresAt: ts(env.clock.now() + 30 * 86_400_000), source: 'appStore' } });
+
+  it('serves her words with the questions while she has Pro, and takes the signature through the booking link', async () => {
+    await activePlan();
+    await publishWithConsent();
+    const { token, bookingId } = await bookingToken();
+
+    const context = (await env.call(getFormContext, { token })) as { consent?: Record<string, unknown> };
+    expect(context.consent).toEqual(signConsent);
+    const signed = envelope({ kind: 'consentSignature' }, 300 * 1024);
+    expect(await submit(token, signed)).toEqual({ ok: true });
+    const stored = (await refs(env.deps.db).inboxItem(pro.uid, signed.itemId).get()).data() as InboxItemDoc | undefined;
+    expect(stored).toMatchObject({ kind: 'consentSignature', bookingId });
+  });
+
+  it('serves nothing and refuses a signature without Pro, without a consent, or for a cancelled visit', async () => {
+    await publishWithConsent();
+    const { token, bookingId } = await bookingToken();
+    expect(await env.call(getFormContext, { token })).not.toHaveProperty('consent');
+    await expect(submit(token, envelope({ kind: 'consentSignature' }))).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
+
+    await activePlan();
+    await env.call(publishProfile, { profile: { ...mariaProfile(pro.inboxKey), intake: { formVersion: 2, template: { questions: [] } } } }, owner());
+    expect(await env.call(getFormContext, { token })).not.toHaveProperty('consent');
+    await expect(submit(token, envelope({ kind: 'consentSignature' }))).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
+    // Her own forms and their photos still travel only through their own link.
+    await expect(submit(token, envelope({ kind: 'form' }))).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
+
+    await publishWithConsent();
+    await refs(env.deps.db).booking(bookingId).update({ status: 'cancelledByClient' });
+    await expect(submit(token, envelope({ kind: 'consentSignature' }))).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
+  });
+
+  it('refuses words whose hash is not theirs when she publishes', async () => {
+    await expect(publishWithConsent({ ...signConsent, textHash: consentTextHash('other words') })).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
   });
 });
 

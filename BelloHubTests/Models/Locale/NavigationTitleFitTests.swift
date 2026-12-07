@@ -30,14 +30,18 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
+        "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",
+        "formTemplates.own.title",
         "account.delete.title", "addOns.editor.addTitle", "services.option.addTitle", "services.option.editTitle",
         "services.package.addTitle", "services.package.editTitle", "addOns.showsWith",
         "newAppointment.serviceList.title", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add", "appearance.title", "more.row.sendQueue",
-        "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",
+        "avatarFraming.title", "more.row.forms", "formBuilder.title", "formTemplate.list.title", "formTemplate.title",
+        "forms.health.title", "formReview.title",
         "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",
         "formRemember.title", "formRemember.about", "formReview.points.title", "formReview.compare.sheetTitle",
-        "formSend.client.title", "plan.included.title",
+        "formSend.client.title", "plan.included.title", "consentEditor.title.new", "consentEditor.title.edit",
+        "consentCopy.navTitle",
         "visitForm.service", "visitForm.plan.title", "visitForm.dictate", "visitForm.navTitle",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",

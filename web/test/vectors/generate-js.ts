@@ -76,7 +76,7 @@ const PAGE_INTAKES: readonly { name: string; localeId: string; state: IntakeStat
   {
     name: 'page-intake-schema2-minor',
     localeId: 'ar',
-    state: { answers: { allergies: ['none'], medication: false, pregnancy: true, anythingElse: 'لا شيء 🌿' }, isForMinor: true, minorName: ' لينا الحارثي ' },
+    state: { answers: { allergies: ['none'], medication: false, pregnancy: true, anythingElse: 'لا شيء 🌿' }, details: {}, isForMinor: true, minorName: ' لينا الحارثي ' },
   },
 ];
 

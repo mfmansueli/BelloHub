@@ -39,7 +39,7 @@ struct MailboxAlertTests {
         // Learned for the session and the next one: the server rings for every new item.
         rig.mailbox.stopListening()
         rig.mailbox.startListening(userId: InboxRig.userID)
-        await Wait.untilMain(timeout: .seconds(10)) { !rig.mailbox.messages.isEmpty }
+        await Wait.untilMain { !rig.mailbox.messages.isEmpty }
         #expect(rig.notifier.posts.isEmpty)
     }
 

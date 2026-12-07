@@ -149,6 +149,17 @@ describe('parsers (API.md sections 4 and 5)', () => {
     expect(questionsOf([])).toEqual([]);
   });
 
+  it('reads "ask for details" on a yes or no question only (12.2, D198)', () => {
+    const questions = questionsOf({
+      questions: [
+        { key: 'own.a', kind: 'yesNo', asksDetails: true, label: { en: 'A?' } },
+        { key: 'own.b', kind: 'text', asksDetails: true, label: { en: 'B?' } },
+        { key: 'own.c', kind: 'yesNo', asksDetails: 'yes', label: { en: 'C?' } },
+      ],
+    });
+    expect(questions.map((q) => q.asksDetails)).toEqual([true, undefined, undefined]);
+  });
+
   it('puts the professional profile beside the booking and derives the client first name', () => {
     const wire: WireBooking = {
       bookingId: 'b1',

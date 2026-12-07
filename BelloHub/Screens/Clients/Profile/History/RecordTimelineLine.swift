@@ -52,6 +52,17 @@ struct RecordTimelineLine: View {
                 identifier: "clientRecord.timeline.link.\(link.id)",
                 onOpen: actions.openLink.map { open in { open(link.id) } }
             )
+        case .clientSent(let line):
+            event(
+                date: line.at, title: words("clientRecord.timeline.clientSent"), detail: sentDetail(line),
+                identifier: "clientRecord.timeline.clientSent.\(line.id)", onOpen: nil
+            )
+        case .consentSigned(let consent):
+            event(
+                date: consent.effectiveDate, title: consent.displayLabel(kindTitle: words(consent.kind.title)),
+                detail: words("clientRecord.timeline.consentSigned"),
+                identifier: "clientRecord.timeline.consentSigned.\(consent.id.uuidString)", onOpen: nil
+            )
         case .change(let change, let firstName):
             changeRow(change, firstName: firstName)
         }
@@ -155,6 +166,18 @@ struct RecordTimelineLine: View {
         let who: LocalizedStringResource = form.filledBy == .client
             ? "clientRecord.documents.healthForm.byClient" : "clientRecord.documents.healthForm.byYou"
         return "\(who.resolved(in: locale)) · \(FormLinkWords.version(form.formVersion, locale: locale))"
+    }
+
+    /// "3 photos · 1 file".
+    private func sentDetail(_ line: ClientSentLine) -> String {
+        let photos = LocalizedStringResource(
+            "clientRecord.timeline.clientSent.photos", defaultValue: "\(line.photos) photos"
+        )
+        let files = LocalizedStringResource(
+            "clientRecord.timeline.clientSent.files", defaultValue: "\(line.files) files"
+        )
+        return [line.photos > 0 ? words(photos) : nil, line.files > 0 ? words(files) : nil]
+            .compactMap(\.self).joined(separator: " · ")
     }
 
     private func answerDetail(_ answer: ClientFormAnswerLine) -> String {

@@ -11,6 +11,9 @@ extension PublishProfileRequest {
         /// questions that were asked.
         var formVersion: Int
         var template: Template
+        /// G7 (D200): her consent a client who books online signs right after the health form: her words, as a
+        /// consent link carries them. Nil when her intake asks for none, or she has no consent with words.
+        var consent: PublicConsent?
     }
 
     struct Template: Encodable, Equatable, Sendable {
@@ -24,6 +27,10 @@ extension PublishProfileRequest {
         /// Locale id to the sentence the client reads.
         var label: [String: String]
         var options: [Option]?
+        /// True for her own question with "Required" on (12.2); absent otherwise, as the page reads a missing value.
+        var required: Bool?
+        /// True for her own yes or no question with "If yes, ask for details" on (12.2, D198): a yes opens a text box.
+        var asksDetails: Bool?
     }
 
     struct Option: Encodable, Equatable, Sendable {

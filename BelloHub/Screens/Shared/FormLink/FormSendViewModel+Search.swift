@@ -15,6 +15,17 @@ extension FormSendViewModel {
         return choices.filter { $0.id == selectedID || matches($0) }
     }
 
+    /// "Recently sent" (D188, A4): only on the whole list, not while she searches or sees the one form she came with.
+    var recentChoices: [FormSendChoice] {
+        guard !showsOnlySelected, !isSearching else { return [] }
+        return FormSendChoices.recent(choices)
+    }
+
+    /// The rest under "All", or the whole list when nothing was sent yet.
+    var otherChoices: [FormSendChoice] {
+        recentChoices.isEmpty ? visibleChoices : FormSendChoices.others(choices)
+    }
+
     var showsSearch: Bool {
         phase == .choosing && !(showsOnlySelected && selected != nil)
             && ChoiceSearch.showsSearch(optionCount: choices.count)

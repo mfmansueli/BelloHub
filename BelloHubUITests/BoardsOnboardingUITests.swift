@@ -134,8 +134,10 @@ final class BoardsOnboardingUITests: XCTestCase {
             board(app, "15\(region)\(index + 1)")
             guard index + 1 < Self.professions.count else { return }
             app.tapButton("onboarding.backButton")
-            app.tapButton("onboarding.profession.choice.\(profession)")
+            // The next one first: turning one off shows a toast above Continue, over the grid's last row, where the
+            // injector's card is (overnight 2026-12-06: its tap landed on the toast and nothing was chosen).
             app.tapButton("onboarding.profession.choice.\(Self.professions[index + 1])")
+            app.tapButton("onboarding.profession.choice.\(profession)")
             app.tapButton("onboarding.profession.continueButton")
         }
     }

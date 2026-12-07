@@ -16,18 +16,49 @@ struct HealthFormTemplate: Identifiable, Hashable, Codable, Sendable {
     var questionKeys: [String]
     /// "Ask again every": a client is asked to review her answers this many months after she signed.
     var reviewEveryMonths: Int
+    /// The questions she wrote herself (12.2), asked after the catalog ones. Empty in every version stored before
+    /// them, and then not written at all, so a template without them keeps its stored shape.
+    var ownQuestions: [HealthOwnQuestion]
     let createdAt: Date
     var updatedAt: Date
 
     /// Derived from the version, so two phones that both create version 3 write the same record instead of two.
     var id: UUID { Self.id(forVersion: version) }
 
-    init(version: Int, questionKeys: [String], reviewEveryMonths: Int, createdAt: Date, updatedAt: Date? = nil) {
+    init(
+        version: Int, questionKeys: [String], reviewEveryMonths: Int, createdAt: Date, updatedAt: Date? = nil,
+        ownQuestions: [HealthOwnQuestion] = []
+    ) {
         self.version = version
         self.questionKeys = questionKeys
         self.reviewEveryMonths = reviewEveryMonths
+        self.ownQuestions = ownQuestions
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case version, questionKeys, reviewEveryMonths, createdAt, updatedAt, ownQuestions
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        version = try container.decode(Int.self, forKey: .version)
+        questionKeys = try container.decode([String].self, forKey: .questionKeys)
+        reviewEveryMonths = try container.decode(Int.self, forKey: .reviewEveryMonths)
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+        updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        ownQuestions = try container.decodeIfPresent([HealthOwnQuestion].self, forKey: .ownQuestions) ?? []
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(version, forKey: .version)
+        try container.encode(questionKeys, forKey: .questionKeys)
+        try container.encode(reviewEveryMonths, forKey: .reviewEveryMonths)
+        try container.encode(createdAt, forKey: .createdAt)
+        try container.encode(updatedAt, forKey: .updatedAt)
+        if !ownQuestions.isEmpty { try container.encode(ownQuestions, forKey: .ownQuestions) }
     }
 
     static func id(forVersion version: Int) -> UUID {
@@ -36,6 +67,11 @@ struct HealthFormTemplate: Identifiable, Hashable, Codable, Sendable {
     }
 
     func asks(_ questionKey: String) -> Bool {
-        questionKeys.contains(questionKey)
+        questionKeys.contains(questionKey) || ownQuestions.contains { $0.key == questionKey }
+    }
+
+    /// Every question it asks: the catalog keys, then hers.
+    var allQuestionKeys: [String] {
+        questionKeys + ownQuestions.map(\.key)
     }
 }

@@ -32,6 +32,12 @@ struct Formatters: Sendable {
             .weekday(.wide).day().month(.wide))
     }
 
+    /// "Sat, Jan 9": the day at the top of an agenda.
+    func weekdayShortDate(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone)
+            .weekday(.abbreviated).day().month(.abbreviated))
+    }
+
     /// "Oct 1, 2026".
     func shortDate(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone)

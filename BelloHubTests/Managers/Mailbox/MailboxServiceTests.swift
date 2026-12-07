@@ -206,7 +206,7 @@ struct MailboxServiceTests {
         await rig.start()
         rig.mailbox.stopListening()
         rig.mailbox.startListening(userId: InboxRig.userID)
-        await Wait.untilMain(timeout: .seconds(10)) { !rig.mailbox.messages.isEmpty }
+        await Wait.untilMain { !rig.mailbox.messages.isEmpty }
 
         #expect(rig.mailbox.messages.map(\.id) == ["ck-1"])
         #expect(rig.notifier.posts.count == 1)

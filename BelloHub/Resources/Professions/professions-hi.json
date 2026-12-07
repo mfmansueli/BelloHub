@@ -217,6 +217,22 @@
     "हाइड्रेटिंग सीरम",
     "24 घंटे मेकअप न करें",
     "48 घंटे सॉना/जिम से बचें"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "esthetician.face",
+     "count": 3,
+     "title": "आपका चेहरा",
+     "details": "सामने से और दोनों तरफ़ से, दिन की रोशनी में, बिना मेकअप के।"
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "esthetician.medicalClearance",
+     "title": "डॉक्टर का नोट",
+     "details": "अगर हाल में आपकी कोई सर्जरी हुई है, तो आपके डॉक्टर का नोट।"
+    }
    ]
   },
   {
@@ -456,7 +472,17 @@
     "हीट प्रोटेक्टेंट",
     "6 हफ़्ते में ग्लॉस",
     "ठंडे पानी से धोएँ"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "hair.hairToday",
+     "count": 4,
+     "title": "आज आपके बाल",
+     "details": "सामने, पीछे और दोनों तरफ़ से, दिन की रोशनी में।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "lash",
@@ -677,7 +703,23 @@
     "48 घंटे भाप से बचें",
     "पीठ के बल सोएँ",
     "2–3 हफ़्ते में रिफ़िल"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "lash.eyes",
+     "count": 2,
+     "title": "आपकी आँखें",
+     "details": "सामने से: एक आँखें खोलकर, एक आँखें बंद करके।"
+    },
+    {
+     "key": "lash.brows",
+     "count": 1,
+     "title": "आपकी आईब्रो",
+     "details": "सामने से, आईब्रो पर बिना मेकअप के।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "nail",
@@ -873,7 +915,23 @@
     "3 हफ़्ते में मेंटेनेंस",
     "घर पर क्यूटिकल न काटें",
     "एसीटोन-फ़्री रिमूवर"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "nail.hands",
+     "count": 1,
+     "title": "आपके हाथ",
+     "details": "दोनों हाथ ऊपर से, दिन की रोशनी में।"
+    },
+    {
+     "key": "nail.nails",
+     "count": 2,
+     "title": "आपके नाखून पास से",
+     "details": "हर हाथ पास से, दिन की रोशनी में।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "makeup",
@@ -1070,7 +1128,29 @@
     "लिपस्टिक टच-अप",
     "लैशेज़ धीरे से हटाएँ",
     "रात में मॉइस्चराइज़ करें"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "makeup.bareFace",
+     "count": 1,
+     "title": "बिना मेकअप आपका चेहरा",
+     "details": "सामने से, दिन की रोशनी में, साफ़ त्वचा के साथ।"
+    },
+    {
+     "key": "makeup.looks",
+     "count": 3,
+     "title": "आपके पसंदीदा लुक",
+     "details": "आपको पसंद आने वाले मेकअप लुक की फ़ोटो या स्क्रीनशॉट।"
+    },
+    {
+     "key": "makeup.outfit",
+     "count": 1,
+     "title": "आपकी ड्रेस",
+     "details": "जो ड्रेस या रंग आप पहनेंगे।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "tattoo",
@@ -1288,7 +1368,17 @@
     "3–5 दिन सेकंड स्किन",
     "उस जगह मेकअप न करें",
     "होंठों से पहले एंटीवायरल"
-   ]
+   ],
+   "consentSelfie": "suggested",
+   "photoPresets": [
+    {
+     "key": "tattoo.area",
+     "count": 2,
+     "title": "वह जगह",
+     "details": "एक पास से और एक थोड़ा दूर से, अच्छी रोशनी में।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "barber",
@@ -1484,7 +1574,17 @@
     "बालों की दिशा में शेव करें",
     "सिंगल-ब्लेड रेज़र",
     "टाइट कैप से बचें"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "barber.hairToday",
+     "count": 4,
+     "title": "आज आपके बाल",
+     "details": "सामने, दोनों तरफ़ और पीछे से, दिन की रोशनी में।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "massage",
@@ -1704,6 +1804,15 @@
     "दर्द हो तो बर्फ़ लगाएँ",
     "थोड़ा टहलें",
     "2 घंटे आराम करें"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": [
+    {
+     "key": "massage.medicalClearance",
+     "title": "डॉक्टर का नोट",
+     "details": "अगर हाल में आपकी कोई सर्जरी हुई है, तो आपके डॉक्टर का नोट।"
+    }
    ]
   },
   {
@@ -1880,7 +1989,10 @@
     "48 घंटे बाद स्क्रब करें",
     "रोज़ मॉइस्चराइज़ करें",
     "4 हफ़्ते में फिर बुक करें"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   },
   {
    "id": "braids",
@@ -2060,7 +2172,17 @@
     "2 हफ़्ते बाद हल्के से धोएँ",
     "8 हफ़्ते के अंदर खुलवाएँ",
     "4–6 हफ़्ते में रीट्विस्ट"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "braids.hairToday",
+     "count": 2,
+     "title": "आज आपके बाल",
+     "details": "सामने और पीछे से, दिन की रोशनी में।"
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "injectables",
@@ -2231,6 +2353,23 @@
     "ठंडी सिकाई",
     "24 घंटे शराब नहीं",
     "2 हफ़्ते में फ़ॉलो-अप"
+   ],
+   "consentSelfie": "required",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "injectables.face",
+     "count": 4,
+     "title": "आपका चेहरा",
+     "details": "सामने से, दोनों तरफ़ से और एक मुस्कुराते हुए, दिन की रोशनी में, बिना मेकअप के।"
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "injectables.recentExams",
+     "title": "हाल की टेस्ट रिपोर्ट",
+     "details": "हाल की कोई भी टेस्ट रिपोर्ट जो आपके पास हो।"
+    }
    ]
   },
   {
@@ -2386,6 +2525,28 @@
     "नाखून सीधे काटें",
     "रोज़ मोज़े बदलें",
     "4–6 हफ़्ते में दोबारा आएँ"
+   ],
+   "consentSelfie": "off",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "footcare.feet",
+     "count": 2,
+     "title": "आपके पैर",
+     "details": "एक ऊपर से और एक तलवों की।"
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "footcare.recentExams",
+     "title": "हाल की टेस्ट रिपोर्ट",
+     "details": "हाल की कोई भी टेस्ट रिपोर्ट जो आपके पास हो।"
+    },
+    {
+     "key": "footcare.medicalReport",
+     "title": "डॉक्टर की रिपोर्ट",
+     "details": "अगर हो, तो आपके पैरों के बारे में आपके डॉक्टर की रिपोर्ट।"
+    }
    ]
   },
   {
@@ -2459,7 +2620,10 @@
     "आराम करें",
     "पानी पिएँ",
     "दिए गए निर्देश मानें"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   }
  ]
 }

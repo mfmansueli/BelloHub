@@ -30,6 +30,32 @@ extension XCUIApplication {
         tapButton(choice, file: file, line: line)
     }
 
+    /// In the paper sheet of an existing record: opens "More" (D130, F4), where Delete sits, and brings Delete into
+    /// view. True when Delete is there.
+    @MainActor
+    func openConsentMore(timeout: TimeInterval = 15) -> Bool {
+        let delete = buttons["consent.deleteButton"]
+        let more = element("consent.more")
+        guard more.waitToExist(timeout: timeout) else { return false }
+        if !delete.exists {
+            scrollAboveBottomBar(more)
+            more.tap()
+        }
+        return delete.waitToExist(timeout: 5) || scrollUntilExists(delete)
+    }
+
+    /// Closes the consent sheet after the walk went down it. At AX sizes the sheet's header scrolls away with its
+    /// content (D195), so Close sits above the screen until the sheet is back at its top. The drags start low: near
+    /// the top the tall header covers the upper half, and a drag on it does not move the content.
+    @MainActor
+    func closeConsentFromBelow() {
+        let close = buttons["consent.closeButton"]
+        let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+        for _ in 0..<30 where !(close.exists && close.isHittable) { start.press(forDuration: 0.05, thenDragTo: end) }
+        tapButton("consent.closeButton")
+    }
+
     /// Launches on the form settings (6.14) of the seeded professional.
     @MainActor
     static func launchedOnFormTemplates(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {

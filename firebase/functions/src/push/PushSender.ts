@@ -28,6 +28,11 @@ export interface PushMessage {
    * switch), or a client's photo (`avatar`, D177), which never rings. Set by `notifyOwner`, never by a caller.
    */
   silent?: true;
+  /**
+   * Only for `mailbox` (D188): `signed` says a consent was signed by link, with its own generic words ("A client signed a
+   * consent"): never who or which. Absent is the general "Something new from a client".
+   */
+  mailboxEvent?: 'signed';
 }
 
 export interface PushTarget {
@@ -46,7 +51,7 @@ export interface PushSender {
 }
 
 /** An alert: every kind, with the booking kind split by its event. */
-export type PushAlert = `booking.${BookingPushEvent}` | Exclude<PushKind, 'booking'>;
+export type PushAlert = `booking.${BookingPushEvent}` | Exclude<PushKind, 'booking'> | 'mailbox.signed';
 
 /**
  * The `loc-key` of each alert (API.md section 7). `mailbox` (D67) names the event only, "Something new from a client":
@@ -64,6 +69,8 @@ export const PUSH_ALERT_KEYS: Record<PushAlert, string> = {
   rescheduleRequest: 'push.reschedule.request',
   waitlist: 'push.waitlist.new',
   mailbox: 'push.mailbox.new',
+  // D188: a client signed one of her consents by link. The event only: never who or which consent.
+  'mailbox.signed': 'push.mailbox.signed',
   // JOURNEY-07 (SV-03): a client she paused tried to book. The event only, like every alert (D67): never who.
   bookingAttempt: 'push.booking.attempt'
 };
@@ -72,6 +79,7 @@ export const PUSH_ALERT_KEYS: Record<PushAlert, string> = {
 export function pushAlertOf(message: PushMessage): PushAlert | undefined {
   if (message.silent === true) return undefined;
   if (message.kind === 'booking') return `booking.${message.event ?? 'new'}`;
+  if (message.kind === 'mailbox' && message.mailboxEvent === 'signed') return 'mailbox.signed';
   return message.kind;
 }
 

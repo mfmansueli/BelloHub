@@ -75,6 +75,9 @@
             "unsure": "Emin değilim"
           }
         },
+        "facePhotos": {
+          "text": "Yüzünüzün fotoğrafları: önden ve iki yandan, gün ışığında, makyajsız."
+        },
         "pastProcedure": {
           "text": "Daha önce yüzünüze estetik bir uygulama yaptırdınız mı?"
         },
@@ -129,6 +132,9 @@
             "fewDays": "2-3 günde bir",
             "weekly": "Haftada bir veya daha seyrek"
           }
+        },
+        "hairToday": {
+          "text": "Saçınızın bugünkü fotoğrafları: önden, arkadan ve iki yandan, gün ışığında."
         },
         "wish": {
           "text": "Bu sefer ne istersiniz?"
@@ -185,6 +191,9 @@
             "any": "Fark etmez"
           }
         },
+        "handsToday": {
+          "text": "Ellerinizin ve tırnaklarınızın bugünkü fotoğrafları, gün ışığında."
+        },
         "notes": {
           "text": "Eklemek istediğiniz başka bir şey var mı?"
         }
@@ -215,6 +224,12 @@
             "eyes": "Belirgin gözler",
             "lips": "Belirgin dudaklar"
           }
+        },
+        "lookPhotos": {
+          "text": "Sevdiğiniz görünümlerin fotoğrafları veya ekran görüntüleri."
+        },
+        "outfitPhoto": {
+          "text": "Kıyafetinizin ya da renklerinin bir fotoğrafı."
         },
         "people": {
           "text": "Sizin dışınızda kaç kişiye makyaj yapılacak?"
@@ -247,6 +262,9 @@
         "sun": {
           "text": "Bölge güneş, deniz veya havuzla temas etti mi?"
         },
+        "healingPhotos": {
+          "text": "Şu anki halinin fotoğrafları, gün ışığında: biri yakından, biri biraz uzaktan."
+        },
         "notes": {
           "text": "Eklemek istediğiniz başka bir şey var mı?"
         }
@@ -272,6 +290,9 @@
             "clean": "Sinekkaydı tıraş",
             "none": "Sakal yok"
           }
+        },
+        "hairToday": {
+          "text": "Saçınızın bugünkü fotoğrafları: önden, iki yandan ve arkadan."
         },
         "keep": {
           "text": "Korumak veya değiştirmek istediğiniz bir şey var mı?"
@@ -365,6 +386,277 @@
           }
         },
         "more": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "browDesign": {
+      "title": "Kaş tasarımı",
+      "details": "Kaş randevunuzdan önce, seveceğiniz bir şekli planlayabilmem için.",
+      "questions": {
+        "shape": {
+          "text": "Nasıl bir kaş şekli istersiniz?",
+          "options": {
+            "natural": "Doğal, sadece daha düzenli",
+            "defined": "Belirgin",
+            "arched": "Kavisli",
+            "straight": "Düz",
+            "unsure": "Emin değilim, önerinizi isterim"
+          }
+        },
+        "routine": {
+          "text": "Kaşlarınıza günlük olarak ne yapıyorsunuz?",
+          "options": {
+            "nothing": "Olduğu gibi bırakıyorum",
+            "pencil": "Kalem veya far",
+            "gel": "Kaş jeli",
+            "tint": "Boya veya kına"
+          }
+        },
+        "pastWork": {
+          "text": "Daha önce kaşlarınıza microblading, kalıcı makyaj veya kına yaptırdınız mı?"
+        },
+        "pastDetails": {
+          "text": "Evetse, ne ve ne zaman?"
+        },
+        "browsToday": {
+          "text": "Kaşlarınızın bugünkü bir fotoğrafı: önden, gün ışığında, kaş makyajı olmadan."
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "beforeSession": {
+      "title": "Seansınızdan önce",
+      "details": "Tasarımınızı hazırlayıp ne kadar süreye ihtiyacımız olduğunu planlayabilmem için.",
+      "questions": {
+        "work": {
+          "text": "Ne yaptırmak istersiniz?",
+          "options": {
+            "tattoo": "Dövme",
+            "brows": "Kaş",
+            "lips": "Dudak",
+            "eyeliner": "Eyeliner",
+            "touchUp": "Önceki bir çalışmanın rötuşu"
+          }
+        },
+        "placement": {
+          "text": "Nereye yapılacak?"
+        },
+        "size": {
+          "text": "Yaklaşık ne büyüklükte?",
+          "options": {
+            "small": "Küçük, bozuk para kadar",
+            "medium": "Orta, avuç içi kadar",
+            "large": "Büyük, bir elden büyük",
+            "unsure": "Henüz bilmiyorum"
+          }
+        },
+        "design": {
+          "text": "Bana tasarımdan ya da fikrinizden bahsedin."
+        },
+        "areaPhotos": {
+          "text": "Bölgenin fotoğrafları, iyi ışıkta: biri yakından, biri biraz uzaktan."
+        },
+        "first": {
+          "text": "Bu ilk dövmeniz veya kalıcı makyajınız mı?"
+        },
+        "existing": {
+          "text": "O bölgede zaten bir dövme veya kalıcı makyaj var mı?"
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "firstWaxing": {
+      "title": "İlk ağdanızdan önce",
+      "details": "İlk ağdanız olabildiğince rahat geçsin diye birkaç soru.",
+      "questions": {
+        "areas": {
+          "text": "Hangi bölgelere ağda yapılsın?",
+          "options": {
+            "face": "Yüz",
+            "underarms": "Koltuk altı",
+            "arms": "Kollar",
+            "legs": "Bacaklar",
+            "bikini": "Bikini bölgesi",
+            "backChest": "Sırt veya göğüs",
+            "other": "Başka bir yer"
+          }
+        },
+        "sensitive": {
+          "text": "Cildiniz hassas mı, kolay tahriş olur mu?"
+        },
+        "recentSun": {
+          "text": "Son 7 günde bu bölgelerde güneş yanığı, yeni bronzluk veya peeling oldu mu?"
+        },
+        "ingrown": {
+          "text": "Batık kıllarınız olur mu?",
+          "options": {
+            "never": "Hiç",
+            "sometimes": "Bazen",
+            "often": "Sık sık"
+          }
+        },
+        "phototype": {
+          "text": "Lazer epilasyon için: cildiniz güneşte nasıl tepki verir?",
+          "options": {
+            "alwaysBurns": "Her zaman yanar, hiç bronzlaşmaz",
+            "burnsEasily": "Kolay yanar, biraz bronzlaşır",
+            "sometimesBurns": "Bazen yanar, yavaş bronzlaşır",
+            "rarelyBurns": "Nadiren yanar, kolay bronzlaşır",
+            "hardlyBurns": "Neredeyse hiç yanmaz, koyu bronzlaşır",
+            "neverBurns": "Hiç yanmaz"
+          }
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "yourBraids": {
+      "title": "Örgüleriniz",
+      "details": "Süreyi ve saçı planlayabilmem için. Örgüler bir çocuk içinse ebeveyn veya veli yanıtlar.",
+      "questions": {
+        "style": {
+          "text": "Hangi modeli istersiniz?",
+          "options": {
+            "boxBraids": "Box braid",
+            "knotless": "Knotless örgü",
+            "cornrows": "Cornrow örgü",
+            "twists": "Twist",
+            "other": "Başka bir şey"
+          }
+        },
+        "size": {
+          "text": "Ne kalınlıkta?",
+          "options": {
+            "small": "İnce",
+            "medium": "Orta",
+            "large": "Kalın"
+          }
+        },
+        "length": {
+          "text": "Ne uzunlukta?",
+          "options": {
+            "shoulders": "Omuz hizası",
+            "midBack": "Sırtın ortası",
+            "waist": "Bel hizası",
+            "longer": "Daha uzun"
+          }
+        },
+        "hairUsed": {
+          "text": "Örgü saçı: kim getirecek?",
+          "options": {
+            "iBring": "Ben getiririm",
+            "youBring": "Sizin getirmenizi isterim",
+            "none": "Ek saç olmadan"
+          }
+        },
+        "hairToday": {
+          "text": "Saçınızın bugünkü fotoğrafları: biri önden, biri arkadan."
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "beforeProcedure": {
+      "title": "Uygulamanızdan önce",
+      "details": "Ne istediğinizi anlayıp randevunuzu planlayabilmem için.",
+      "questions": {
+        "goal": {
+          "text": "Neyi değiştirmek veya iyileştirmek istersiniz?"
+        },
+        "pastProcedure": {
+          "text": "Daha önce enjeksiyon veya başka estetik uygulamalar yaptırdınız mı?"
+        },
+        "pastDetails": {
+          "text": "Evetse, hangileri ve ne zaman (ay ve yıl)?"
+        },
+        "event": {
+          "text": "Önümüzdeki 3 hafta içinde bir etkinliğiniz, seyahatiniz veya fotoğraf çekiminiz var mı?"
+        },
+        "eventDetails": {
+          "text": "Evetse, ne ve ne zaman?"
+        },
+        "facePhotos": {
+          "text": "Yüzünüzün fotoğrafları: önden, iki yandan ve biri gülümserken, gün ışığında, makyajsız."
+        },
+        "recentExams": {
+          "text": "Varsa yakın tarihli tahlil sonuçlarınız."
+        }
+      }
+    },
+    "reviewTwoWeeks": {
+      "title": "2 hafta sonra kontrol",
+      "details": "Uygulamanızdan iki hafta sonra, sonucun nasıl oturduğunu görebilmem için.",
+      "questions": {
+        "result": {
+          "text": "Sonuç hakkında ne düşünüyorsunuz?",
+          "options": {
+            "love": "Bayıldım",
+            "adjust": "Küçük bir düzeltme isterim",
+            "worried": "Beni endişelendiren bir şey var"
+          }
+        },
+        "area": {
+          "text": "Bölge şimdi nasıl görünüyor?",
+          "options": {
+            "normal": "Normale döndü",
+            "little": "Hâlâ biraz şiş veya morluklu",
+            "lot": "Hâlâ çok şiş veya morluklu"
+          }
+        },
+        "progressPhotos": {
+          "text": "Yüzünüzün şimdiki fotoğrafları, ilkler gibi: önden, iki yandan ve biri gülümserken, gün ışığında."
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "yourFeet": {
+      "title": "Ayaklarınız",
+      "details": "Randevunuzdan önce, önce neye bakacağımı bilmem için.",
+      "questions": {
+        "footwear": {
+          "text": "Çoğu gün hangi ayakkabıları giyiyorsunuz?",
+          "options": {
+            "sneakers": "Spor ayakkabı",
+            "flats": "Düz ayakkabı",
+            "heels": "Topuklu ayakkabı",
+            "boots": "İş veya iş güvenliği botu",
+            "sandals": "Sandalet veya terlik"
+          }
+        },
+        "discomfort": {
+          "text": "Nerede rahatsızlık hissediyorsunuz?",
+          "options": {
+            "toes": "Parmaklar",
+            "nails": "Tırnaklar",
+            "heel": "Topuk",
+            "sole": "Taban",
+            "nowhere": "Hiçbir yerde"
+          }
+        },
+        "visitPlace": {
+          "text": "Randevunuz nerede olsun?",
+          "options": {
+            "yourPlace": "Sizin çalıştığınız yerde",
+            "myHome": "Evimde",
+            "either": "Fark etmez"
+          }
+        },
+        "feetPhotos": {
+          "text": "Ayaklarınızın fotoğrafları: biri üstten, biri tabanlardan."
+        },
+        "exams": {
+          "text": "Varsa yakın tarihli tahlil sonuçlarınız veya doktor raporunuz."
+        },
+        "notes": {
           "text": "Eklemek istediğiniz başka bir şey var mı?"
         }
       }

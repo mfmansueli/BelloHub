@@ -53,8 +53,8 @@ final class HealthUITests: XCTestCase {
         // No result is chosen for her (CLI-05): the sheet waits for the one she saw.
         XCTAssertTrue(app.element("patch.result.choose").exists)
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs the result she saw")
-        // The result is the shared segmented choice (SEG-1): option 1 is "Mild reaction" in every language.
-        app.chooseSegment("patch.resultPicker", index: 1)
+        // The result is the shared segmented choice (SEG-1): "See later" first (D188), so option 2 is "Mild reaction".
+        app.chooseSegment("patch.resultPicker", index: 2)
         XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled)
         app.tapButton("patch.saveButton")
 
@@ -70,7 +70,7 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         assertResult(app, is: "Mild reaction") // it opens with what she saved
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
-        app.chooseSegment("patch.resultPicker", index: 0) // no reaction
+        app.chooseSegment("patch.resultPicker", index: 1) // no reaction
         app.tapButton("patch.saveButton")
         // The row was already there with the old result: wait for its label, not for the row (QA-04a: the label was
         // read a moment before it changed).
@@ -127,7 +127,8 @@ final class HealthUITests: XCTestCase {
         // The record reopens for editing and can be marked not signed; the date goes away with it.
         row.tap()
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["consent.deleteButton"].exists, "an existing record can be deleted")
+        // Delete sits under "More" (D130, F4), so the sheet opens on what she edits.
+        XCTAssertTrue(app.openConsentMore(), "an existing record can be deleted")
         app.setSwitch("consent.signedToggle", on: false)
         XCTAssertFalse(app.element("consent.datePicker").exists)
         app.tapButton("consent.saveButton")

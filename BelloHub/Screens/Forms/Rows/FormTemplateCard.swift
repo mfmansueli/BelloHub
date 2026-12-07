@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// A template of her profession as a card of the strip (D163, F2): the form's icon, its name, "4 questions · adds up
-/// points" and "Use". The whole card is the button.
+/// A template of her profession as a card of the strip (D163, F2; D188, A3): the form's icon, its name, "4 questions ·
+/// adds up points", its first two questions so she knows what is inside, and "Preview". The whole card is the
+/// button, which opens the template whole before she uses it.
 struct FormTemplateCard: View {
     let template: FormTemplate
     let needsPro: Bool
@@ -24,9 +25,17 @@ struct FormTemplateCard: View {
             Text(verbatim: FormsWording.formSummary(template.form, locale: locale))
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                ForEach(FormsWording.peek(template.form), id: \.self) { question in
+                    Text(verbatim: question)
+                        .font(Typography.meta)
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(2)
+                }
+            }
             Spacer(minLength: 0)
             FlowLayout(spacing: Spacing.xs, lineSpacing: Spacing.xs) {
-                LabelBadge(text: Text("forms.template.use"))
+                LabelBadge(text: Text("forms.template.seeAndUse"))
                 if needsPro { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock) }
             }
         }

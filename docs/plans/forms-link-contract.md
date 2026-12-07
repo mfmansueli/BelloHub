@@ -93,3 +93,79 @@ AAD and suite as docs/06 section 3 (`bellohub/v1|<kind>|<itemId>|<keyId>`). Padd
 - `FormResponse` (Models/Forms): client, formID, version, answers (sealed), link id, item id, submittedAt, receivedAt,
   `reviewedAt?` (FORMS-C). `FormLink` (Models/Forms): id, client, form reference (custom formID+version | health), title,
   createdAt, sharedAt, sharedVia, answeredAt, expiresAt. Both in the vault.
+
+## 7. D188 (F1, 2026-12-06): photo and file requests, consents by link
+
+Plan: `docs/plans/forms-documents-2026-12.md` (C, D, G), build order `forms-documents-2026-12-implementation.md` step 1.
+The app, the functions and the site hold these shapes; change them together.
+
+### 7.1 Questions that ask for photos or files
+
+`PublicFormWire` questions gain two kinds (raw values stored and published, never renamed):
+
+```json
+{ "id": "UUID", "text": "Your face today", "kind": "photo", "isRequired": true, "options": [],
+  "photo": { "purpose": "before|progress|after", "count": 1, "showsTips": true, "details": "optional, <= 240 (D199)" } }
+{ "id": "UUID", "text": "Recent exams", "kind": "file", "isRequired": false, "options": [], "file": { "count": 1 } }
+```
+
+- `photo` rides only on a `photo` question and `file` only on a `file` question; neither has options. Photos 1 to 4,
+  files 1 to 3, **at most 10 photos and files per form** (Swift `FormRequestRules`, server `REQUEST`, page
+  `REQUEST_LIMITS`). A photo is at most 2048 px and 3 MiB after the page shrinks it (JPEG, location removed); a file is
+  a PDF, JPEG, PNG or HEIC of at most 10 MiB.
+- An older page drops a kind it does not know; an older app reads an unknown kind as text.
+
+### 7.2 A consent by link
+
+`createFormLink` takes `consent` instead of `form` (never both; Pro like her forms, Q5):
+
+```json
+{ "consentID": "UUID", "version": 3, "title": "≤80", "text": "her words, ≤20000", "textHash": "64 hex", "asksSelfie": true }
+```
+
+- The words are hers, copied as they are. The app normalizes them once when she saves (line breaks as \n, NFC, edges
+  trimmed); `textHash` is SHA-256 of the exact UTF-8 bytes of `text`, lowercase hex (`ConsentTextHash`). The server
+  refuses a hash that is not the hash of the text it got, and never cleans the text. Changing the words or the selfie
+  choice of a used consent makes a new version.
+- The link doc gets `kind: 'consent'`; `getFormLinkContext` serves `content: { kind: 'consent', consent }`.
+- Optional `visit: { startsAt, timeZone }` on `createFormLink` (any link): the page says which appointment it is for.
+  A time and her zone only, never the client or the service. Served back as `visit`.
+
+### 7.3 Sealed kinds and payloads
+
+| Kind | One per | Plaintext cap (padded) | Padding | Push |
+|---|---|---|---|---|
+| `formPhoto` | photo | 4 MiB + 64 KiB | 16 KiB | wakes the app only |
+| `formFile` | file | 14 MiB | 16 KiB | wakes the app only |
+| `consentSignature` | link (one answer) | 640 KiB | 16 KiB | `push.mailbox.signed` ("A client signed a consent") |
+
+Above 200 KiB an envelope is kept in Cloud Storage (`inbox/{uid}/{itemId}.{hash}.json`), like any large envelope;
+it is deleted when the app acknowledges the item, when the item expires (30 days) and by the bucket's 31-day rule.
+
+- `formPhoto` / `formFile`: `{ schema: 1, linkId, questionID, index, purpose? (photo), fileName? (file, ≤120),
+  contentType ("image/jpeg" for a photo), data (base64), submittedAt }`. Swift `FormItemPayload`.
+- `form` gains `items?: [{ itemId, questionID, kind: "photo"|"file" }]` (the item envelopes sent **before** it) and
+  `authorization?: { textVersion, agreedAt }` (the box the client ticked, C3). Still schema 1: older apps ignore both.
+- `consentSignature`: `{ schema: 1, linkId, consentID, version, textHash, localeId, signedName (≤120),
+  guardian?: { name, relation: "mother"|"father"|"otherGuardian" }, signaturePng (base64, ≤64 KiB decoded),
+  selfieJpeg? (base64, ≤400 KiB decoded, ≤1024 px), agreedAt, submittedAt }`. For a minor the signer is the guardian
+  (`signedName` = `guardian.name`). Swift `ConsentSignaturePayload`; the app files it into a `ConsentRecord` with
+  `source: link` (F6).
+
+### 7.4 Link limits (SEC-09)
+
+- A custom link stores `photoSlots` and `fileSlots` from its form's requests (absent when zero) and accepts at most
+  that many `formPhoto` / `formFile` envelopes (`RATE_LIMITED` with `maxItems` past them). A kind the form does not
+  ask for, and any item on a health or consent link, is `KIND_MISMATCH`.
+- Items come before the answer. Once `answeredAt` is set a new item is `ALREADY_ANSWERED`.
+- The link keeps `items: { itemId: { kind, ctHash } }`, written in the same transaction as the item: the same
+  envelope again is a success, also after the app collected it; two items racing for the last slot cannot both win.
+- One answer per link as before (`form`, `intake` or `consentSignature`). `sealedFormLink` is 30 calls an hour per
+  link (a full form with retries).
+
+### 7.5 Deleting a client
+
+`deleteClientServerData` takes `formLinkIds` (≤200): the links her app made for the client (only the app knows
+whose they are). Each of hers is deleted with every item that came through it and their Storage objects, answered or
+not; ids that are not hers are ignored. The output counts `formLinks`. The app's wiring (send the ids when she deletes
+a client) is F4's. An account deletion already removes every link and object.

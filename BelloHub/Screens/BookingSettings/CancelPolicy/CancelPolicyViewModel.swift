@@ -98,6 +98,6 @@ final class CancelPolicyViewModel {
 
     /// Fire-and-forget for a switch or a chip; the editor shows the change at once.
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
-        Task { await editor.autosave(edit, toasts: toasts) }
+        editor.change(edit, toasts: toasts)
     }
 }

@@ -14,7 +14,11 @@ struct FormSendSheet<NewForm: View>: View {
     let clientID: UUID?
     var linkID: UUID?
     var formID: UUID?
-    let newForm: (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+    /// "Send form" or "Ask for a signature" (D188 G).
+    var purpose = FormSendPurpose.forms
+    let newForm: (
+        _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+    ) -> NewForm
 
     @Environment(FormLinkService.self) private var links
     @Environment(VaultService.self) private var vault
@@ -25,12 +29,15 @@ struct FormSendSheet<NewForm: View>: View {
 
     /// `clientID` nil asks who it is for first; `formID` opens with that form chosen; `linkID` opens on that link.
     init(
-        clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil,
-        @ViewBuilder newForm: @escaping (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+        clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms,
+        @ViewBuilder newForm: @escaping (
+            _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+        ) -> NewForm
     ) {
         self.clientID = clientID
         self.linkID = linkID
         self.formID = formID
+        self.purpose = purpose
         self.newForm = newForm
     }
 
@@ -38,7 +45,7 @@ struct FormSendSheet<NewForm: View>: View {
         FormSendContentView(
             viewModel: FormSendViewModel(
                 clientID: clientID, linkID: linkID, formID: formID, links: links, vault: vault, forms: links.forms,
-                profile: profile?.profile, locale: locale, sender: sender
+                profile: profile?.profile, locale: locale, sender: sender, purpose: purpose
             ),
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
         )
@@ -58,7 +65,7 @@ extension FormSendSheet {
 
 extension FormSendSheet where NewForm == EmptyView {
     /// Without a builder: "Create new form" is not offered.
-    init(clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil) {
-        self.init(clientID: clientID, linkID: linkID, formID: formID) { _, _ in EmptyView() }
+    init(clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms) {
+        self.init(clientID: clientID, linkID: linkID, formID: formID, purpose: purpose) { _, _, _ in EmptyView() }
     }
 }

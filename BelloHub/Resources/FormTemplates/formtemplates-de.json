@@ -75,6 +75,9 @@
             "unsure": "Weiß nicht"
           }
         },
+        "facePhotos": {
+          "text": "Fotos Ihres Gesichts: von vorne und von beiden Seiten, bei Tageslicht, ohne Make-up."
+        },
         "pastProcedure": {
           "text": "Hatten Sie schon einmal eine ästhetische Behandlung im Gesicht?"
         },
@@ -129,6 +132,9 @@
             "fewDays": "Alle 2 bis 3 Tage",
             "weekly": "Einmal pro Woche oder seltener"
           }
+        },
+        "hairToday": {
+          "text": "Fotos Ihrer Haare heute: von vorne, von hinten und von beiden Seiten, bei Tageslicht."
         },
         "wish": {
           "text": "Was wünschen Sie sich diesmal?"
@@ -185,6 +191,9 @@
             "any": "Egal"
           }
         },
+        "handsToday": {
+          "text": "Fotos Ihrer Hände und Nägel heute, bei Tageslicht."
+        },
         "notes": {
           "text": "Möchten Sie mir sonst noch etwas sagen?"
         }
@@ -215,6 +224,12 @@
             "eyes": "Betonte Augen",
             "lips": "Betonte Lippen"
           }
+        },
+        "lookPhotos": {
+          "text": "Fotos oder Screenshots von Looks, die Sie lieben."
+        },
+        "outfitPhoto": {
+          "text": "Ein Foto Ihres Outfits oder seiner Farben."
         },
         "people": {
           "text": "Wie viele weitere Personen brauchen ein Make-up?"
@@ -247,6 +262,9 @@
         "sun": {
           "text": "War die Stelle in der Sonne, im Meer oder im Schwimmbad?"
         },
+        "healingPhotos": {
+          "text": "Fotos, wie es jetzt aussieht, bei Tageslicht: eins aus der Nähe und eins mit mehr Abstand."
+        },
         "notes": {
           "text": "Möchten Sie mir sonst noch etwas sagen?"
         }
@@ -272,6 +290,9 @@
             "clean": "Glatt rasiert",
             "none": "Kein Bart"
           }
+        },
+        "hairToday": {
+          "text": "Fotos Ihrer Haare heute: von vorne, von beiden Seiten und von hinten."
         },
         "keep": {
           "text": "Möchten Sie etwas beibehalten oder ändern?"
@@ -365,6 +386,277 @@
           }
         },
         "more": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "browDesign": {
+      "title": "Augenbrauen-Styling",
+      "details": "Vor Ihrem Augenbrauen-Termin, damit ich eine Form planen kann, die Ihnen gefällt.",
+      "questions": {
+        "shape": {
+          "text": "Welche Brauenform wünschen Sie sich?",
+          "options": {
+            "natural": "Natürlich, nur ordentlicher",
+            "defined": "Definiert",
+            "arched": "Geschwungen",
+            "straight": "Gerade",
+            "unsure": "Weiß nicht, ich hätte gern Ihren Rat"
+          }
+        },
+        "routine": {
+          "text": "Was machen Sie im Alltag mit Ihren Brauen?",
+          "options": {
+            "nothing": "Ich lasse sie, wie sie sind",
+            "pencil": "Stift oder Puder",
+            "gel": "Augenbrauengel",
+            "tint": "Färben oder Henna"
+          }
+        },
+        "pastWork": {
+          "text": "Hatten Sie schon Microblading, Permanent Make-up oder Henna an den Brauen?"
+        },
+        "pastDetails": {
+          "text": "Falls ja: was und wann?"
+        },
+        "browsToday": {
+          "text": "Ein Foto Ihrer Brauen heute, von vorne, bei Tageslicht, ohne Brauen-Make-up."
+        },
+        "notes": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "beforeSession": {
+      "title": "Vor Ihrer Sitzung",
+      "details": "Damit ich Ihr Motiv vorbereiten und die nötige Zeit einplanen kann.",
+      "questions": {
+        "work": {
+          "text": "Was möchten Sie machen lassen?",
+          "options": {
+            "tattoo": "Ein Tattoo",
+            "brows": "Augenbrauen",
+            "lips": "Lippen",
+            "eyeliner": "Lidstrich",
+            "touchUp": "Nachstechen einer früheren Arbeit"
+          }
+        },
+        "placement": {
+          "text": "An welche Stelle soll es?"
+        },
+        "size": {
+          "text": "Ungefähr wie groß?",
+          "options": {
+            "small": "Klein, wie eine Münze",
+            "medium": "Mittel, wie eine Handfläche",
+            "large": "Groß, größer als eine Hand",
+            "unsure": "Weiß ich noch nicht"
+          }
+        },
+        "design": {
+          "text": "Erzählen Sie mir von dem Motiv oder Ihrer Idee."
+        },
+        "areaPhotos": {
+          "text": "Fotos der Stelle bei gutem Licht: eins aus der Nähe und eins mit mehr Abstand."
+        },
+        "first": {
+          "text": "Ist es Ihr erstes Tattoo oder Permanent Make-up?"
+        },
+        "existing": {
+          "text": "Gibt es an dieser Stelle schon ein Tattoo oder Permanent Make-up?"
+        },
+        "notes": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "firstWaxing": {
+      "title": "Vor Ihrem ersten Waxing",
+      "details": "Ein paar Fragen, damit Ihr erstes Waxing so angenehm wie möglich wird.",
+      "questions": {
+        "areas": {
+          "text": "Welche Stellen sollen gewachst werden?",
+          "options": {
+            "face": "Gesicht",
+            "underarms": "Achseln",
+            "arms": "Arme",
+            "legs": "Beine",
+            "bikini": "Bikinizone",
+            "backChest": "Rücken oder Brust",
+            "other": "Woanders"
+          }
+        },
+        "sensitive": {
+          "text": "Ist Ihre Haut empfindlich oder schnell gereizt?"
+        },
+        "recentSun": {
+          "text": "Hatten Sie in den letzten 7 Tagen an diesen Stellen Sonnenbrand, frische Bräune oder ein Peeling?"
+        },
+        "ingrown": {
+          "text": "Haben Sie eingewachsene Haare?",
+          "options": {
+            "never": "Nie",
+            "sometimes": "Manchmal",
+            "often": "Oft"
+          }
+        },
+        "phototype": {
+          "text": "Für die Laser-Haarentfernung: Wie reagiert Ihre Haut auf Sonne?",
+          "options": {
+            "alwaysBurns": "Immer Sonnenbrand, nie braun",
+            "burnsEasily": "Schnell Sonnenbrand, wenig Bräune",
+            "sometimesBurns": "Manchmal Sonnenbrand, langsam braun",
+            "rarelyBurns": "Selten Sonnenbrand, schnell braun",
+            "hardlyBurns": "Fast nie Sonnenbrand, tief braun",
+            "neverBurns": "Nie Sonnenbrand"
+          }
+        },
+        "notes": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "yourBraids": {
+      "title": "Ihre Braids",
+      "details": "Damit ich Zeit und Haar planen kann. Sind die Braids für ein Kind, antwortet ein Elternteil oder eine sorgeberechtigte Person.",
+      "questions": {
+        "style": {
+          "text": "Welchen Stil wünschen Sie sich?",
+          "options": {
+            "boxBraids": "Box Braids",
+            "knotless": "Knotless Braids",
+            "cornrows": "Cornrows",
+            "twists": "Twists",
+            "other": "Etwas anderes"
+          }
+        },
+        "size": {
+          "text": "Welche Größe?",
+          "options": {
+            "small": "Klein",
+            "medium": "Mittel",
+            "large": "Groß"
+          }
+        },
+        "length": {
+          "text": "Wie lang?",
+          "options": {
+            "shoulders": "Schulterlang",
+            "midBack": "Bis Mitte Rücken",
+            "waist": "Bis zur Taille",
+            "longer": "Länger"
+          }
+        },
+        "hairUsed": {
+          "text": "Flechthaar: Wer bringt es mit?",
+          "options": {
+            "iBring": "Ich bringe es mit",
+            "youBring": "Bitte bringen Sie es mit",
+            "none": "Ohne zusätzliches Haar"
+          }
+        },
+        "hairToday": {
+          "text": "Fotos Ihrer Haare heute: eins von vorne und eins von hinten."
+        },
+        "notes": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "beforeProcedure": {
+      "title": "Vor Ihrer Behandlung",
+      "details": "Damit ich verstehe, was Sie sich wünschen, und Ihren Termin planen kann.",
+      "questions": {
+        "goal": {
+          "text": "Was möchten Sie verändern oder verbessern?"
+        },
+        "pastProcedure": {
+          "text": "Hatten Sie schon Injektionen oder andere ästhetische Behandlungen?"
+        },
+        "pastDetails": {
+          "text": "Falls ja: welche und wann (Monat und Jahr)?"
+        },
+        "event": {
+          "text": "Steht in den nächsten 3 Wochen ein Anlass, eine Reise oder ein Fototermin an?"
+        },
+        "eventDetails": {
+          "text": "Falls ja: was und wann?"
+        },
+        "facePhotos": {
+          "text": "Fotos Ihres Gesichts: von vorne, von beiden Seiten und eins lächelnd, bei Tageslicht, ohne Make-up."
+        },
+        "recentExams": {
+          "text": "Aktuelle Befunde, falls Sie welche haben."
+        }
+      }
+    },
+    "reviewTwoWeeks": {
+      "title": "Kontrolle nach 2 Wochen",
+      "details": "Zwei Wochen nach Ihrer Behandlung, damit ich sehe, wie sich alles gesetzt hat.",
+      "questions": {
+        "result": {
+          "text": "Wie gefällt Ihnen das Ergebnis?",
+          "options": {
+            "love": "Ich liebe es",
+            "adjust": "Ich hätte gern eine kleine Korrektur",
+            "worried": "Etwas beunruhigt mich"
+          }
+        },
+        "area": {
+          "text": "Wie sieht die Stelle jetzt aus?",
+          "options": {
+            "normal": "Wieder normal",
+            "little": "Noch etwas geschwollen oder mit blauen Flecken",
+            "lot": "Noch stark geschwollen oder mit blauen Flecken"
+          }
+        },
+        "progressPhotos": {
+          "text": "Fotos Ihres Gesichts jetzt, wie die ersten: von vorne, von beiden Seiten und eins lächelnd, bei Tageslicht."
+        },
+        "notes": {
+          "text": "Möchten Sie mir sonst noch etwas sagen?"
+        }
+      }
+    },
+    "yourFeet": {
+      "title": "Ihre Füße",
+      "details": "Vor Ihrem Termin, damit ich weiß, worauf ich zuerst schauen soll.",
+      "questions": {
+        "footwear": {
+          "text": "Was tragen Sie an den meisten Tagen an den Füßen?",
+          "options": {
+            "sneakers": "Sneaker",
+            "flats": "Flache Schuhe",
+            "heels": "Absatzschuhe",
+            "boots": "Arbeits- oder Sicherheitsschuhe",
+            "sandals": "Sandalen oder Flip-Flops"
+          }
+        },
+        "discomfort": {
+          "text": "Wo haben Sie Beschwerden?",
+          "options": {
+            "toes": "Zehen",
+            "nails": "Nägel",
+            "heel": "Ferse",
+            "sole": "Fußsohle",
+            "nowhere": "Nirgends"
+          }
+        },
+        "visitPlace": {
+          "text": "Wo soll der Termin stattfinden?",
+          "options": {
+            "yourPlace": "In Ihrer Praxis",
+            "myHome": "Bei mir zu Hause",
+            "either": "Beides passt"
+          }
+        },
+        "feetPhotos": {
+          "text": "Fotos Ihrer Füße: eins von oben und eins von den Sohlen."
+        },
+        "exams": {
+          "text": "Aktuelle Befunde oder einen Arztbericht, falls Sie welche haben."
+        },
+        "notes": {
           "text": "Möchten Sie mir sonst noch etwas sagen?"
         }
       }

@@ -259,8 +259,10 @@ type PublicLocation = {
 ```
 
 `intake` (the health-form template: the questions) is published inside `publishProfile` but is **not** part of
-`getPublicPage`; it is returned by `getFormContext`. No consent, agreement or guardian text exists anywhere in the
-contract (D55); documents written before D55 may still hold a `consent` map, which the server ignores.
+`getPublicPage`; it is returned by `getFormContext`. Bello Hub writes no consent text (D55); documents written before
+D55 may still hold a `consent` map, which the server ignores. G7 (D200): `intake.consent` is HER consent by link (the
+`PublicConsent` of 5.x `createFormLink`, hash checked), stored as `signConsent` and served by `getFormContext` while she
+has Pro.
 
 ---
 
@@ -577,6 +579,7 @@ res: {
                                           // ended and its links have not lapsed (purgeAt, the end + 7 days). Bk-9 offers
                                           // the way there only after her close as completed (JOURNEY-04); her own
                                           // check-in link opens it for a past visit she has not closed yet
+  consent?: PublicConsent;                // G7 (D200): her consent to sign after the health form, only while she has Pro
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
@@ -595,8 +598,9 @@ Storage. `keyId` must be the professional's current key or one retired less than
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
 purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kind`, `sizeBytes`, `createdAt`, `expiresAt` = +30 days) and
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
-mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form` never travels
-through a booking link (`KIND_MISMATCH`).
+mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form`, `formPhoto` and
+`formFile` never travel through a booking link (`KIND_MISMATCH`); `consentSignature` does only while her intake form
+publishes a consent and she has Pro (G7, D200; `KIND_MISMATCH` otherwise), for a visit that is not cancelled.
 
 **The client's photo** (`avatar`, D177): sent from the booking confirmation (Bk-8, or Bk-10 for a request) after she
 booked. Accepted only through a booking link whose booking is `confirmed` or `pendingApproval` (`BOOKING_NOT_ACTIVE`
@@ -742,7 +746,7 @@ publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updated
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional
 ```ts
-intake?: { formVersion: number; template: object /* <= 200 KB, opaque */ }   // D55: no consent texts; a `consent` field is INVALID_ARGUMENT
+intake?: { formVersion: number; template: object /* <= 200 KB, opaque */; consent?: PublicConsent /* G7, D200: her words, hash checked */ }
 ```
 plus an optional
 ```ts

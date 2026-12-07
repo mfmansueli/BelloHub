@@ -41,7 +41,7 @@ extension SwiftDataClientRecordRepository {
         }
         let owned: [VaultKind] = [
             .appointment, .treatmentRecord, .incident, .photo, .healthForm, .consent, .patchTest, .sessionPlan,
-            .messageLog, .checkin, .avatarPhoto, .avatarOriginal, .formLink, .formResponse
+            .messageLog, .checkin, .avatarPhoto, .avatarOriginal, .formLink, .formResponse, .clientFile
         ]
         for kind in owned {
             try deleteItems(kind: kind, ownerID: id)

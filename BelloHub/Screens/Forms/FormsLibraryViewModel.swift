@@ -135,7 +135,7 @@ final class FormsLibraryViewModel {
 
     func actions(for form: CustomForm) -> FormActions {
         FormActions(
-            test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
+            test: form.kind == .questions ? { [host] in host.test(form) } : nil, edit: { [host] in host.edit(form) },
             duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archive(form) },
             delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
         )
