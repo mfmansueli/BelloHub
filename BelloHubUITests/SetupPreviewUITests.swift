@@ -47,6 +47,8 @@ final class SetupPreviewUITests: XCTestCase {
         XCTAssertTrue(pageRow.waitToExist(timeout: 5))
         XCTAssertTrue(XCUIElement.poll(timeout: 3) { pageRow.label == pageBefore }, "booking page: \(pageRow.label)")
         app.tab(0).tap()
-        XCTAssertTrue(XCUIElement.poll(timeout: 5) { greetingText.label == greeting }, "Home changed: \(greetingText.label)")
+        XCTAssertTrue(
+            XCUIElement.poll(timeout: 5) { greetingText.label == greeting }, "Home changed: \(greetingText.label)"
+        )
     }
 }

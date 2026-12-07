@@ -216,3 +216,27 @@ Nothing new in the kit: every change is a `MotionChange` read through `MotionPol
 | A check in the test, the score ring | `.fade`, `.number` | At once |
 | The seal at the end of the test | `SuccessSeal`, as on Saved | Stands still |
 | The floating bars and the mist of every forms page | `.motionBar()`, the limits of 3.7 | Stand still |
+
+## Added 2026-12-07 (D194): the welcome loop
+
+One continuous 15 s loop on the welcome screen (canvas `design/prototype/boas-vindas-v2-2026-12`), played at 0.7x
+(about 21.4 s a round); its last frame is its first, so it never cuts. Pure SwiftUI: a `TimelineView` at most 60
+frames a second reads one clock (`WelcomeLoopViewModel`), and every piece has its own track of keyframes
+(`Support/WelcomeLoopTracks`, tested to end where it starts). Curves are the kit's: `ease` (.22, 1, .36, 1) for
+almost everything, `soft` (.30, 1.25, .50, 1) only on the allergy flag, the ticked answer, the caption's icon and the
+mark; `inOut` for the flights and the divider's sweep; `accelerate` for a caption leaving. Shared-element moves
+start where the piece they become is and land where it goes (the time into the agenda, the agenda row into the record,
+"Latex" into the flag, the signature into Documents, the client's phone into the camera, the big before and after into
+the record's row, the follow-up button into the conversation and back). Captions: each comes in 0.05 s before its
+beat, its icon pops and its words rise 14 pt one after another (0.04 s apart, 0.5 s each); it leaves upwards 0.15 s
+before the next beat.
+
+| Where | Motion | Reduce Motion, Prefer Cross-Fade, Low Power Mode |
+|---|---|---|
+| The stage | The six beats, moving | Six stills (each beat's main moment: 1.8, 4.4, 7.2, 9.0, 12.5, 14.1 s), each held for its beat, changing with a 0.2 s crossfade |
+| The caption | Words rise one by one, the icon pops | The still's caption shows, crossfading with the still |
+| The camera's capture | A soft flash (20 % white) | No flash (also with Dim Flashing Lights) |
+| The pause button | Pauses and plays; the loop keeps its place | Same |
+
+It plays only while the welcome is in front and the app active; never in pictures; in UI tests only with
+`-uiAnimate` (`-uiMarkWelcomeLoop` adds a marker that says how it plays, for `WelcomeLoopUITests`).

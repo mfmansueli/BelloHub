@@ -167,6 +167,8 @@ struct LaunchOptions: Equatable {
         var lightDark: String?
         /// `-uiMarkMist`: every `MistBackdrop` that draws its clouds adds an element a UI test can find.
         var marksMist = false
+        /// `-uiMarkWelcomeLoop`: the welcome loop adds an element that says how it plays (`WelcomeLoopUITests`).
+        var marksWelcomeLoop = false
 
         init() {}
 
@@ -176,6 +178,7 @@ struct LaunchOptions: Equatable {
             lightDark = LaunchOptions.value(after: "-uiLightDark", in: arguments)
                 .flatMap { LightDarkChoice(rawValue: $0)?.rawValue }
             marksMist = arguments.contains("-uiMarkMist")
+            marksWelcomeLoop = arguments.contains("-uiMarkWelcomeLoop")
         }
     }
 
