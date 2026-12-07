@@ -38,7 +38,7 @@ enum FormFieldDraft {
         case .yesNo: .yesNo
         // Photos and files land in the visit and in Documents (D188), never in a client field; the review offers no
         // field for them, so this is only the safe answer if one ever asks.
-        case .photoRequest, .fileRequest: .text
+        case .photoRequest, .fileRequest, .section, .signature: .text
         }
     }
 }

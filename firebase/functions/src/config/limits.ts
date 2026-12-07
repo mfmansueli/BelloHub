@@ -55,10 +55,11 @@ export const RATE = {
   /** FORMS-B: her app makes (or asks again for) a form link per client; "share again" calls it once more. */
   formLinkOwner: perHour(120),
   /**
-   * FORMS-B: one answer per form link. SEC-09 (D188): a link may also carry up to 10 photos and files, each in its own
-   * envelope and retried on its own, so 30 covers a full form with retries; the link's slots cap what is kept.
+   * FORMS-B: one answer per form link. SEC-09 (D188): a link may also carry up to 20 photos and files (form import
+   * fidelity, 2026-12), each in its own envelope and retried on its own, so 50 covers a full form with retries; the
+   * link's slots cap what is kept.
    */
-  sealedFormLink: perHour(30),
+  sealedFormLink: perHour(50),
   deleteOwnerDay: perDay(20)
 } as const;
 
@@ -126,8 +127,11 @@ export const OFFER_DEFAULT_MINUTES = 180;
 
 export const SIZE = {
   intakeBytes: 256 * 1024,
-  /** FORMS-B: the sealed answers to one of her own forms (at most 50 questions, no photos). */
-  formBytes: 64 * 1024,
+  /**
+   * FORMS-B: the sealed answers to one of her own forms, no photos. Form import fidelity (2026-12): up to 150 questions
+   * with long answers and a signature drawing or two (`FORM.signatureBytes`), so 192 KiB: still under `inlineBytes`.
+   */
+  formBytes: 192 * 1024,
   checkinBytes: 3 * 1024 * 1024,
   dataRequestBytes: 8 * 1024,
   /**
@@ -165,14 +169,26 @@ export const FORM_LINK_PURGE_DAYS = 7;
 /**
  * FORMS-B: the caps of a published form (forms-link-contract.md section 4). The app's `CustomFormRules` keeps her inside
  * them; the server refuses anything bigger, so one link document can never approach Firestore's 1 MiB.
+ *
+ * Form import fidelity (docs/plans/form-import-fidelity-2026-12.md, C9): a real anamnesis must fit (the owner's is 114
+ * questions in 9 sections, several over 300 characters), so 150 questions (sections not counted), 500 characters each,
+ * 30 options of 200, and the whole published form at most `wireBytes` as JSON: a link document stays well under 1 MiB
+ * whatever the alphabet (`formLinkSize.test.ts`).
  */
 export const FORM = {
-  titleChars: 80,
-  detailsChars: 400,
-  questions: 50,
-  questionChars: 240,
-  options: 20,
-  optionChars: 120
+  titleChars: 120,
+  detailsChars: 1000,
+  questions: 150,
+  questionChars: 500,
+  options: 30,
+  optionChars: 200,
+  /** Section headings (kind `section`), on top of the questions. */
+  sections: 60,
+  /** The words a client signs in a signature step (kind `signature`), verbatim from her document. */
+  signatureTextChars: 4000,
+  signatures: 2,
+  /** The published form as UTF-8 JSON. */
+  wireBytes: 512 * 1024
 } as const;
 
 /**
@@ -180,11 +196,15 @@ export const FORM = {
  * same numbers. A link accepts at most as many photo and file envelopes as its form asks for (SEC-09).
  */
 export const REQUEST = {
-  photoCount: 4,
+  /** Form import fidelity (C4): "front, left side, right side" plus optional regions; was 4. */
+  photoCount: 6,
+  /** What each photo of a request shows ("Front", "Left side"), at most one per photo. */
+  photoLabelChars: 60,
   /** How to take the photos, under the request's title on the page (D199): the length of a question. */
   photoDetailsChars: 240,
   fileCount: 3,
-  itemsPerForm: 10,
+  /** Was 10: an anamnesis asks for current photos, optional regions and photos from before (C4). */
+  itemsPerForm: 20,
   /** What the page makes of a photo: at most 2048 px, a JPEG well under this. */
   photoBytes: 3 * 1024 * 1024,
   fileBytes: 10 * 1024 * 1024

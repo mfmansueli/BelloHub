@@ -11,10 +11,14 @@ import Foundation
 enum FormRequestRules {
     // MARK: - Limits
 
-    static let photoCounts = 1...4
+    /// Form import fidelity (C4): an anamnesis asks for front, left and right plus optional regions; was 1...4.
+    static let photoCounts = 1...6
     static let fileCounts = 1...3
     /// Photos and files one form may ask for in all: each is its own envelope, so this caps what one link can send.
-    static let maxItemsPerForm = 10
+    /// Was 10 (C4: current photos, optional regions and photos from before).
+    static let maxItemsPerForm = 20
+    /// What each photo of a request shows ("Front"), as on the server (`REQUEST.photoLabelChars`).
+    static let maxPhotoLabelCharacters = 60
     /// How to take the photos (D199): the length of a question, as on the server (`REQUEST.photoDetailsChars`).
     static let maxPhotoDetailsCharacters = 240
     /// A file the client sends: a PDF or a photo, like a paper she keeps (`ConsentDocument`).
@@ -38,20 +42,39 @@ enum FormRequestRules {
         case .photoRequest:
             var photo = question.photo ?? FormPhotoRequest()
             photo.count = clamped(photo.count, to: photoCounts)
+            photo.labels = cleanedLabels(photo.labels, count: photo.count)
             updated.photo = photo
             updated.file = nil
             updated.options = []
+            updated.section = nil
         case .fileRequest:
             var file = question.file ?? FormFileRequest()
             file.count = clamped(file.count, to: fileCounts)
             updated.file = file
             updated.photo = nil
             updated.options = []
-        case .text, .number, .singleChoice, .multipleChoice, .yesNo:
+            updated.section = nil
+        case .section:
             updated.photo = nil
             updated.file = nil
+            updated.options = []
+            updated.section = question.section ?? FormSectionHeading()
+        case .text, .number, .singleChoice, .multipleChoice, .yesNo, .signature:
+            updated.photo = nil
+            updated.file = nil
+            updated.section = nil
         }
         return updated
+    }
+
+    /// The labels of a photo request as they are kept and published: trimmed, cut to the cap, blank ones dropped, at
+    /// most one per photo; nil when none is left.
+    static func cleanedLabels(_ labels: [String]?, count: Int) -> [String]? {
+        let kept = (labels ?? [])
+            .map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxPhotoLabelCharacters)) }
+            .filter { !$0.isEmpty }
+            .prefix(count)
+        return kept.isEmpty ? nil : Array(kept)
     }
 
     /// How to take the photos as it is kept and published (D199): trimmed, cut to the cap, nil when nothing is left.
@@ -71,7 +94,7 @@ enum FormRequestRules {
         switch question.kind {
         case .photoRequest: clamped(question.photo?.count ?? 1, to: photoCounts)
         case .fileRequest: clamped(question.file?.count ?? 1, to: fileCounts)
-        case .text, .number, .singleChoice, .multipleChoice, .yesNo: 0
+        case .text, .number, .singleChoice, .multipleChoice, .yesNo, .section, .signature: 0
         }
     }
 

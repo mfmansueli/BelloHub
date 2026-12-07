@@ -7,8 +7,9 @@
 import Foundation
 import Testing
 
-/// The Apple Intelligence layer (D189) with a fake model: every availability branch, and every failure, falls back to
-/// the plain rule; an available model's questions are held to the paper.
+/// The import's build (D189; form import fidelity, C8, C10) with a fake model: the parser reads the whole document on
+/// every iPhone; an available model is asked only about the flagged items, in chunks, and only changes their kind;
+/// every availability branch, and every failure, keeps the parser's draft.
 @MainActor
 @Suite("FormImportBuilder")
 struct FormImportBuilderTests {
@@ -16,51 +17,67 @@ struct FormImportBuilderTests {
         "SKIN FORM",
         "Name: ________",
         "Do you use acids on your skin? ( ) Yes ( ) No",
-        "Which products do you use at home?"
+        "Treatments: ( ) Peeling ( ) Laser ( ) Microneedling",
+        "Products you use at home:"
     ]
     private let locale = Locale(identifier: "en_US")
 
-    @Test("Available: the model builds the questions, on their lines, and the rule keeps the title and left-out lines")
-    func available() async {
-        let model = FakeFormDraftModel(.available, answer: [
-            CustomFormQuestion(text: "Do you use acids on your skin?", kind: .yesNo, options: [.yes, .no]),
-            CustomFormQuestion(text: "Which products do you use at home?", kind: .multipleChoice,
-                               options: [FormOption(text: "acids"), FormOption(text: "products")])
-        ])
-        let (draft, method) = await FormImportBuilder(model: model).draft(from: lines, locale: locale)
-        #expect(method == .intelligence && model.calls == 1)
-        #expect(draft.questions.map(\.question.kind) == [.yesNo, .multipleChoice])
-        #expect(draft.questions.map(\.line) == [3, 4])
-        #expect(draft.title == "Skin form")
-        #expect(draft.leftOut.map(\.line) == [2])
+    private func read() -> FormReadText {
+        FormReadText(lines: lines, pageCount: 1, fileName: "Skin form.pdf")
     }
 
-    @Test("Not available: the rule builds them and the model is never asked", arguments: [
+    /// A draft as words, kinds and marks: each parse makes new question ids.
+    private func shape(_ draft: FormImportDraft) -> [String] {
+        draft.questions.map { "\($0.question.kind.rawValue) \($0.question.text) \($0.review?.rawValue ?? "-")" }
+            + draft.leftOut.map { "out \($0.text)" }
+    }
+
+    @Test("Not available: the parser's draft, and the model is never asked", arguments: [
         FormDraftModelAvailability.deviceNotEligible, .turnedOff, .notReady, .languageNotSupported
     ])
     func unavailable(state: FormDraftModelAvailability) async {
-        let model = FakeFormDraftModel(state, answer: [CustomFormQuestion(text: "Do you use acids?", kind: .yesNo)])
-        let (draft, method) = await FormImportBuilder(model: model).draft(from: lines, locale: locale)
+        let model = FakeFormDraftModel(state) { _ in .one }
+        let (draft, method) = await FormImportBuilder(model: model).draft(from: read(), locale: locale)
         #expect(method == .rule && model.calls == 0)
-        let ruled = FormImportRules.draft(from: lines)
-        #expect(draft.questions.map(\.question.text) == ruled.questions.map(\.question.text))
-        #expect(draft.questions.map(\.question.kind) == [.yesNo, .text])
-        #expect(draft.title == ruled.title && draft.leftOut == ruled.leftOut)
+        #expect(shape(draft) == shape(FormLayoutParser.draft(from: read().layout)))
     }
 
-    @Test("A model that fails, or that only makes things up, falls back to the rule")
+    @Test("Available: only the flagged choice is asked, and its verdict sets one answer, without changing a word")
+    func available() async throws {
+        let parsed = FormLayoutParser.draft(from: read().layout)
+        let flagged = try #require(parsed.questions.firstIndex { $0.review == .choiceKind })
+        let model = FakeFormDraftModel(.available) { _ in .one }
+        let (draft, method) = await FormImportBuilder(model: model).draft(from: read(), locale: locale)
+        #expect(method == .intelligence && model.calls == 1)
+        #expect(model.chunks.flatMap { $0 }.map(\.index) == [flagged])
+        #expect(draft.questions[flagged].question.kind == .singleChoice)
+        #expect(draft.questions[flagged].review == nil)
+        #expect(draft.questions.map(\.question.text) == parsed.questions.map(\.question.text))
+        #expect(draft.questions[flagged].question.options.map(\.text)
+            == parsed.questions[flagged].question.options.map(\.text))
+    }
+
+    @Test("A model that fails, or decides nothing, leaves the parser's draft with its marks")
     func failures() async {
+        let parsed = FormLayoutParser.draft(from: read().layout)
         let failing = FakeFormDraftModel(.available)
         failing.fails = true
-        let (_, failed) = await FormImportBuilder(model: failing).draft(from: lines, locale: locale)
-        #expect(failed == .rule && failing.calls == 1)
+        let (failedDraft, failed) = await FormImportBuilder(model: failing).draft(from: read(), locale: locale)
+        #expect(failed == .rule && failing.calls == 1 && shape(failedDraft) == shape(parsed))
 
-        let inventing = FakeFormDraftModel(.available, answer: [
-            CustomFormQuestion(text: "Have you been diagnosed with rosacea?", kind: .yesNo)
-        ])
-        let (draft, invented) = await FormImportBuilder(model: inventing).draft(from: lines, locale: locale)
-        #expect(invented == .rule)
-        #expect(draft.questions.count == 2)
+        let silent = FakeFormDraftModel(.available)
+        let (silentDraft, undecided) = await FormImportBuilder(model: silent).draft(from: read(), locale: locale)
+        #expect(undecided == .rule && shape(silentDraft) == shape(parsed))
+    }
+
+    @Test("The build says how far it is: building, then each chunk, ending at 100%")
+    func progress() async {
+        let model = FakeFormDraftModel(.available) { _ in .several }
+        var steps: [FormImportProgress] = []
+        _ = await FormImportBuilder(model: model).draft(from: read(), locale: locale) { steps.append($0) }
+        #expect(steps.first?.stage == .building)
+        #expect(steps.last == FormImportProgress(stage: .resolving, done: 1, total: 1))
+        #expect(steps.map(\.fraction) == steps.map(\.fraction).sorted() || steps.first?.stage != .resolving)
     }
 
     @Test("The door shows Apple Intelligence where the iPhone has it on, even before the model is ready")

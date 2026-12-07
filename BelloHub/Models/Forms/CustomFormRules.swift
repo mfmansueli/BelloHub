@@ -13,14 +13,16 @@ enum CustomFormRules {
 
     /// Whole numbers from 0 up to this per answer and indicator.
     static let maxOptionPoints = 999
-    static let maxQuestions = 50
-    static let maxOptions = 20
+    /// The caps of a published form, the server's `FORM` (contracts/forms.ts): change them together. Form import
+    /// fidelity (C9): a real anamnesis fits, 150 questions (sections not counted) of up to 500 characters.
+    static let maxQuestions = 150
+    static let maxOptions = 30
     static let maxIndicators = 6
     static let maxRanges = 8
-    static let titleLimit = 80
-    static let detailsLimit = 400
-    static let questionLimit = 240
-    static let optionLimit = 120
+    static let titleLimit = 120
+    static let detailsLimit = 1000
+    static let questionLimit = 500
+    static let optionLimit = 200
     static let indicatorNameLimit = 40
     static let rangeNameLimit = 60
     static let rangeNoteLimit = 400
@@ -102,9 +104,12 @@ enum CustomFormRules {
             if !question.kind.hasOwnOptions {
                 updated.options = [FormOption(text: ""), FormOption(text: "")]
             }
-        case .photoRequest, .fileRequest:
+        case .photoRequest, .fileRequest, .section, .signature:
             updated.options = []
         }
+        if kind != .text { updated.input = nil }
+        if !kind.hasOptions { updated.asksDetails = false }
+        if kind == .section { updated.isRequired = false }
         return FormRequestRules.normalized(updated)
     }
 
@@ -126,6 +131,8 @@ enum CustomFormRules {
     static func issue(of question: CustomFormQuestion) -> FormIssue.QuestionProblem? {
         let cleaned = cleaned(question)
         if cleaned.text.isEmpty { return .noText }
+        if cleaned.text.utf16.count > textLimit(of: cleaned.kind) { return .tooLong }
+        if cleaned.options.contains(where: { $0.text.utf16.count > optionLimit }) { return .optionTooLong }
         switch cleaned.kind {
         case .singleChoice, .multipleChoice:
             if cleaned.options.count < 2 { return .tooFewOptions }
@@ -134,7 +141,7 @@ enum CustomFormRules {
             if Set(names).count != names.count { return .repeatedOption }
         case .yesNo:
             if Set(cleaned.options.map(\.id)) != [FormOption.yesID, FormOption.noID] { return .tooFewOptions }
-        case .text, .number, .photoRequest, .fileRequest:
+        case .text, .number, .photoRequest, .fileRequest, .section, .signature:
             break
         }
         return nil
@@ -180,8 +187,7 @@ enum CustomFormRules {
         if trimmed(form.title).isEmpty { issues.append(.noTitle) }
         // A consent is its words: no questions, no points (D188, G).
         if form.kind == .consent { return issues + consentIssues(form.consent) }
-        if form.questions.isEmpty { issues.append(.noQuestions) }
-        if form.questions.count > maxQuestions { issues.append(.tooManyQuestions) }
+        issues += sizeIssues(form)
         if FormRequestRules.itemCount(of: form.questions) > FormRequestRules.maxItemsPerForm {
             issues.append(.tooManyItems)
         }

@@ -16,15 +16,24 @@ final class FormImportViewModel {
 
     var path: [FormImportRoute] = []
     private(set) var isReading = false
+    /// How far the read is (C10): the bar above the button says "Reading page 4 of 13 · 31%".
+    private(set) var readProgress: FormImportProgress?
     private(set) var readError: FormTextReadError?
+    private var readTask: Task<Void, Never>?
     private(set) var read: FormReadText?
     var kind: FormImportKind?
     private(set) var method = FormImportBuilder.Method.rule
     private(set) var isBuilding = false
-    /// The questions path: her form's title and questions, as she edits them.
+    /// How far the build is (C10): the bar above Continue while Apple Intelligence checks the unclear items.
+    private(set) var buildProgress: FormImportProgress?
+    private var buildTask: Task<Void, Never>?
+    /// The questions path: her form's title, its words to the client, and questions, as she edits them.
     var title = ""
+    var details = ""
     var questions: [FormImportQuestion] = []
     private(set) var leftOut: [FormImportLeftOut] = []
+    /// How many questions the document asks (C7): the review's summary says it, so she can check nothing was lost.
+    private(set) var documentQuestionCount = 0
     /// The health path (12.1).
     private(set) var health: FormHealthImport?
     private(set) var catalog: HealthFormCatalog?
@@ -89,22 +98,36 @@ final class FormImportViewModel {
 
     /// Fire-and-forget entry point for a source row; `readAsync` is what tests await.
     func read(_ source: FormImportSource) {
-        Task { await readAsync(source) }
+        guard !isReading else { return }
+        readTask = Task { await readAsync(source) }
     }
 
-    /// Reads the text and goes on to "What is it?". A second call while one is reading does nothing.
+    /// Reads the text and goes on to "What is it?". A second call while one is reading does nothing. Stopped by
+    /// `cancelReading()`, it says nothing: she chose to stop.
     func readAsync(_ source: FormImportSource) async {
         guard !isReading else { return }
         isReading = true
         readError = nil
-        defer { isReading = false }
+        readProgress = nil
+        defer {
+            isReading = false
+            readProgress = nil
+            readTask = nil
+        }
         do {
-            read = try await reader.read(source)
+            read = try await reader.read(source) { [weak self] step in self?.readProgress = step }
             kind = nil
             path = [.kind]
+        } catch .cancelled {
+            readError = nil
         } catch {
             readError = error
         }
+    }
+
+    /// The bar's Stop: the reader stops between pages and nothing is kept.
+    func cancelReading() {
+        readTask?.cancel()
     }
 
     func failReading(_ error: FormTextReadError) {
@@ -114,7 +137,13 @@ final class FormImportViewModel {
     // MARK: - Building
 
     func proceed() {
-        Task { await proceedAsync() }
+        guard !isBuilding else { return }
+        buildTask = Task { await proceedAsync() }
+    }
+
+    /// The bar's Stop while building: what was checked so far is kept, the rest stays marked for her to look at.
+    func cancelBuilding() {
+        buildTask?.cancel()
     }
 
     /// Builds the questions for the chosen kind and opens its review. The consent goes to its own package, untouched.
@@ -122,13 +151,22 @@ final class FormImportViewModel {
         guard let read, let kind, kind != .consent, !isBuilding else { return }
         isBuilding = true
         errorMessage = nil
-        defer { isBuilding = false }
-        let (draft, method) = await builder.draft(from: read.lines, locale: locale)
+        buildProgress = nil
+        defer {
+            isBuilding = false
+            buildProgress = nil
+            buildTask = nil
+        }
+        let (draft, method) = await builder.draft(from: read, locale: locale) { [weak self] step in
+            self?.buildProgress = step
+        }
         self.method = method
         leftOut = draft.leftOut
+        documentQuestionCount = draft.documentQuestions.count
         switch kind {
         case .questions:
             title = draft.title ?? Self.title(fromFile: read.fileName) ?? ""
+            details = draft.details
             questions = draft.questions
             path.append(.questions)
         case .health:
@@ -208,6 +246,7 @@ final class FormImportViewModel {
         defer { isSaving = false }
         let form = CustomForm(
             title: title.trimmingCharacters(in: .whitespacesAndNewlines),
+            details: details.trimmingCharacters(in: .whitespacesAndNewlines),
             questions: questions.map(\.question), createdAt: now()
         )
         do {

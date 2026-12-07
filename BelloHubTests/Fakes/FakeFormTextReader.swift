@@ -22,8 +22,14 @@ final class FakeFormTextReader: FormTextReading {
 
     var allowedContentTypes: [UTType] { [.pdf] }
 
-    func read(_ source: FormImportSource) async throws(FormTextReadError) -> FormReadText {
+    /// Progress the fake reports before it answers, as a real reader would page by page.
+    var steps: [FormImportProgress] = []
+
+    func read(
+        _ source: FormImportSource, progress: @escaping @MainActor @Sendable (FormImportProgress) -> Void
+    ) async throws(FormTextReadError) -> FormReadText {
         reads += 1
+        for step in steps { progress(step) }
         return try result.get()
     }
 }

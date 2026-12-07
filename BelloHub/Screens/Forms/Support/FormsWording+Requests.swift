@@ -17,7 +17,7 @@ extension FormsWording {
             parts.append(photoCount(count).resolved(in: locale))
         case .fileRequest:
             parts.append(fileCount(count).resolved(in: locale))
-        case .text, .number, .singleChoice, .multipleChoice, .yesNo:
+        case .text, .number, .singleChoice, .multipleChoice, .yesNo, .section, .signature:
             break
         }
         let need = question.isRequired
@@ -33,6 +33,9 @@ extension FormsWording {
         switch issue {
         case .tooManyQuestions: LocalizedStringResource("formBuilder.issue.tooManyQuestions")
         case .tooManyItems: LocalizedStringResource("formBuilder.issue.tooManyItems")
+        case .tooManySections: LocalizedStringResource("formBuilder.issue.tooManySections")
+        case .tooManySignatures: LocalizedStringResource("formBuilder.issue.tooManySignatures")
+        case .tooLarge: LocalizedStringResource("formBuilder.issue.tooLarge")
         case .noConsentText: LocalizedStringResource("formBuilder.issue.noConsentText")
         case .consentTooLong: LocalizedStringResource("formBuilder.issue.consentTooLong")
         case .noTitle, .noQuestions, .noIndicator, .question, .indicator: nil

@@ -1,0 +1,70 @@
+{
+ "title": "CLIENT INTAKE FORM",
+ "footer": "Bright Skin Studio · Page {n} of 1",
+ "items": [
+  {
+   "t": "p",
+   "text": "Please answer every question before your first visit."
+  },
+  {
+   "t": "h",
+   "text": "Personal details"
+  },
+  {
+   "t": "label",
+   "text": "Full name:"
+  },
+  {
+   "t": "label",
+   "text": "Date of birth:"
+  },
+  {
+   "t": "label",
+   "text": "Phone:"
+  },
+  {
+   "t": "label",
+   "text": "E-mail:"
+  },
+  {
+   "t": "q",
+   "text": "1. How many glasses of water do you drink a day?",
+   "field": "line"
+  },
+  {
+   "t": "h",
+   "text": "Health history"
+  },
+  {
+   "t": "p",
+   "text": "Do you have or have you had:"
+  },
+  {
+   "t": "table",
+   "rows": [
+    "Diabetes",
+    "High blood pressure",
+    "Epilepsy"
+   ],
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "2. Are you taking any medication?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "field": "details"
+  },
+  {
+   "t": "q",
+   "text": "3. Describe any skin reactions you have had after a treatment.",
+   "field": "tall"
+  }
+ ],
+ "detailsLabel": "Details:"
+}

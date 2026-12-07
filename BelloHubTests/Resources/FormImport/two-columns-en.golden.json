@@ -1,0 +1,64 @@
+{
+ "file": "two-columns-en.pdf",
+ "source": "textPDF",
+ "title": "Skin consultation",
+ "items": [
+  {
+   "kind": "section",
+   "text": "Lifestyle",
+   "level": 1
+  },
+  {
+   "kind": "number",
+   "text": "How many hours do you sleep per night?"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Do you smoke?"
+  },
+  {
+   "kind": "text",
+   "text": "What do you usually eat for breakfast?",
+   "input": "long"
+  },
+  {
+   "kind": "single",
+   "text": "How often do you exercise?",
+   "options": [
+    "Never",
+    "Sometimes",
+    "Often"
+   ]
+  },
+  {
+   "kind": "section",
+   "text": "Skin",
+   "level": 1
+  },
+  {
+   "kind": "multiple",
+   "text": "Which products do you use every day?",
+   "options": [
+    "Cleanser",
+    "Toner",
+    "Serum",
+    "Sunscreen"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "How would you describe your skin?",
+   "options": [
+    "Dry",
+    "Oily",
+    "Combination",
+    "Normal"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "What would you like to improve first?",
+   "input": "long"
+  }
+ ]
+}

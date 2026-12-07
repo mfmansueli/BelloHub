@@ -30,6 +30,7 @@ export function answerText(t: Translate, locale: string, question: PublicFormQue
     return value.choices.map((id) => optionLabel(t, id, question.options.find((option) => option.id === id)?.text ?? '')).join(', ');
   }
   if ('number' in value) return new Intl.NumberFormat(locale).format(value.number);
+  if ('signature' in value) return t('cl10.signed', { name: value.signature.name });
   return value.text;
 }
 

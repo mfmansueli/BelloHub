@@ -1,0 +1,663 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formQuestion.kind.section",
+   "Form question kind label (form import fidelity): a heading that groups the questions under it.",
+   "Section",
+   "Seção",
+   "Secção",
+   "Sección",
+   "Sección",
+   "Sezione",
+   "Section",
+   "Abschnitt",
+   "Bölüm",
+   "Bagian",
+   "सेक्शन",
+   "قسم"
+  ],
+  [
+   "formQuestion.kind.signature",
+   "Form question kind label: the client signs the words of this step on the link.",
+   "Signature",
+   "Assinatura",
+   "Assinatura",
+   "Firma",
+   "Firma",
+   "Firma",
+   "Signature",
+   "Unterschrift",
+   "İmza",
+   "Tanda tangan",
+   "हस्ताक्षर",
+   "توقيع"
+  ],
+  [
+   "formPreview.signaturePlaceholder",
+   "Client preview of a signature step in the form builder: where the client will draw.",
+   "The client signs here",
+   "O cliente assina aqui",
+   "O cliente assina aqui",
+   "El cliente firma aquí",
+   "El cliente firma aquí",
+   "Il cliente firma qui",
+   "Le client signe ici",
+   "Hier unterschreibt die Kundschaft",
+   "Müşteri burayı imzalar",
+   "Klien tanda tangan di sini",
+   "क्लाइंट यहाँ साइन करते हैं",
+   "يوقّع العميل هنا"
+  ],
+  [
+   "formTest.signatureNote",
+   "Test run of a form: under a signature step. Drawing happens only on the client's link.",
+   "On the link, the client signs here with a finger.",
+   "No link, o cliente assina aqui com o dedo.",
+   "No link, o cliente assina aqui com o dedo.",
+   "En el enlace, el cliente firma aquí con el dedo.",
+   "En el enlace, el cliente firma aquí con el dedo.",
+   "Nel link, il cliente firma qui con il dito.",
+   "Sur le lien, le client signe ici avec le doigt.",
+   "Im Link unterschreibt die Kundschaft hier mit dem Finger.",
+   "Bağlantıda müşteri burayı parmağıyla imzalar.",
+   "Di tautan, klien tanda tangan di sini dengan jari.",
+   "लिंक पर क्लाइंट यहाँ उंगली से साइन करते हैं।",
+   "في الرابط، يوقّع العميل هنا بإصبعه."
+  ],
+  [
+   "formBuilder.issue.tooManySections",
+   "Form builder notice: the form has more than 60 section headings.",
+   "Up to 60 sections per form.",
+   "Até 60 seções por formulário.",
+   "Até 60 secções por formulário.",
+   "Hasta 60 secciones por formulario.",
+   "Hasta 60 secciones por formulario.",
+   "Fino a 60 sezioni per modulo.",
+   "Jusqu'à 60 sections par formulaire.",
+   "Bis zu 60 Abschnitte pro Formular.",
+   "Form başına en fazla 60 bölüm.",
+   "Maksimal 60 bagian per formulir.",
+   "हर फ़ॉर्म में ज़्यादा से ज़्यादा 60 सेक्शन।",
+   "حتى 60 قسمًا في كل نموذج."
+  ],
+  [
+   "formBuilder.issue.tooManySignatures",
+   "Form builder notice: more than two signature steps.",
+   "Up to 2 signatures per form.",
+   "Até 2 assinaturas por formulário.",
+   "Até 2 assinaturas por formulário.",
+   "Hasta 2 firmas por formulario.",
+   "Hasta 2 firmas por formulario.",
+   "Fino a 2 firme per modulo.",
+   "Jusqu'à 2 signatures par formulaire.",
+   "Bis zu 2 Unterschriften pro Formular.",
+   "Form başına en fazla 2 imza.",
+   "Maksimal 2 tanda tangan per formulir.",
+   "हर फ़ॉर्म में ज़्यादा से ज़्यादा 2 हस्ताक्षर।",
+   "حتى توقيعين في كل نموذج."
+  ],
+  [
+   "formBuilder.issue.tooLarge",
+   "Form builder notice: the whole form is too big to send as a link (over 512 KB of text).",
+   "This form is too long to send. Remove some questions or shorten them.",
+   "Este formulário é longo demais para enviar. Tire ou encurte algumas perguntas.",
+   "Este formulário é demasiado longo para enviar. Retire ou encurte algumas perguntas.",
+   "Este formulario es demasiado largo para enviar. Quita o acorta algunas preguntas.",
+   "Este formulario es demasiado largo para enviar. Quita o acorta algunas preguntas.",
+   "Questo modulo è troppo lungo da inviare. Togli o accorcia alcune domande.",
+   "Ce formulaire est trop long pour être envoyé. Retirez ou raccourcissez des questions.",
+   "Dieses Formular ist zu lang zum Senden. Entferne oder kürze einige Fragen.",
+   "Bu form göndermek için çok uzun. Bazı soruları kaldırın veya kısaltın.",
+   "Formulir ini terlalu panjang untuk dikirim. Hapus atau persingkat beberapa pertanyaan.",
+   "यह फ़ॉर्म भेजने के लिए बहुत लंबा है। कुछ सवाल हटाएँ या छोटे करें।",
+   "هذا النموذج أطول من أن يُرسل. يُرجى حذف بعض الأسئلة أو اختصارها."
+  ],
+  [
+   "formQuestion.issue.tooLong",
+   "Under a question in the form builder: the words are over the cap. %lld is 500.",
+   "Up to %lld characters. Split it into two questions.",
+   "Até %lld caracteres. Divida em duas perguntas.",
+   "Até %lld caracteres. Divida em duas perguntas.",
+   "Hasta %lld caracteres. Divídela en dos preguntas.",
+   "Hasta %lld caracteres. Divídela en dos preguntas.",
+   "Fino a %lld caratteri. Dividila in due domande.",
+   "Jusqu'à %lld caractères. Divisez-la en deux questions.",
+   "Bis zu %lld Zeichen. Teile sie in zwei Fragen.",
+   "En fazla %lld karakter. İki soruya bölün.",
+   "Maksimal %lld karakter. Bagi menjadi dua pertanyaan.",
+   "ज़्यादा से ज़्यादा %lld अक्षर। इसे दो सवालों में बाँटें।",
+   "حتى %lld حرف. قسّمه إلى سؤالين."
+  ],
+  [
+   "formQuestion.issue.optionTooLong",
+   "Under a question: one of its answers is over the cap. %lld is 200.",
+   "Up to %lld characters per answer.",
+   "Até %lld caracteres por resposta.",
+   "Até %lld caracteres por resposta.",
+   "Hasta %lld caracteres por respuesta.",
+   "Hasta %lld caracteres por respuesta.",
+   "Fino a %lld caratteri per risposta.",
+   "Jusqu'à %lld caractères par réponse.",
+   "Bis zu %lld Zeichen pro Antwort.",
+   "Yanıt başına en fazla %lld karakter.",
+   "Maksimal %lld karakter per jawaban.",
+   "हर जवाब में ज़्यादा से ज़्यादा %lld अक्षर।",
+   "حتى %lld حرف لكل إجابة."
+  ],
+  [
+   "formSend.error.needsChanges",
+   "Sending a form link: the form breaks a cap (too many or too long questions). Retrying cannot help, so no 'try again'.",
+   "This form needs a change before it can be sent. Open it in Forms to see what to fix.",
+   "Este formulário precisa de um ajuste antes de ser enviado. Abra em Formulários para ver o que mudar.",
+   "Este formulário precisa de um ajuste antes de ser enviado. Abra-o em Formulários para ver o que mudar.",
+   "Este formulario necesita un cambio antes de enviarse. Ábrelo en Formularios para ver qué cambiar.",
+   "Este formulario necesita un cambio antes de enviarse. Ábrelo en Formularios para ver qué cambiar.",
+   "Questo modulo va modificato prima di inviarlo. Aprilo in Moduli per vedere cosa cambiare.",
+   "Ce formulaire doit être modifié avant l'envoi. Ouvrez-le dans Formulaires pour voir quoi changer.",
+   "Dieses Formular braucht vor dem Senden eine Änderung. Öffne es unter Formulare, um zu sehen, was zu ändern ist.",
+   "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin değişeceğini görmek için Formlar'da açın.",
+   "Formulir ini perlu diubah sebelum dikirim. Buka di Formulir untuk melihat yang perlu diperbaiki.",
+   "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे फ़ॉर्म में खोलें।",
+   "يحتاج هذا النموذج إلى تعديل قبل إرساله. افتحه في النماذج لترى ما يجب تغييره."
+  ],
+  [
+   "formSend.error.refused",
+   "Sending a form link: the server refused the form's content. Retrying sends the same thing, so no 'try again'.",
+   "The link couldn't be made for this form. Open it in Forms, check the questions, and send it again.",
+   "Não foi possível criar o link deste formulário. Abra em Formulários, confira as perguntas e envie de novo.",
+   "Não foi possível criar a ligação deste formulário. Abra-o em Formulários, confira as perguntas e envie novamente.",
+   "No se pudo crear el enlace de este formulario. Ábrelo en Formularios, revisa las preguntas y envíalo otra vez.",
+   "No se ha podido crear el enlace de este formulario. Ábrelo en Formularios, revisa las preguntas y envíalo otra vez.",
+   "Non è stato possibile creare il link di questo modulo. Aprilo in Moduli, controlla le domande e invialo di nuovo.",
+   "Impossible de créer le lien de ce formulaire. Ouvrez-le dans Formulaires, vérifiez les questions et renvoyez-le.",
+   "Der Link für dieses Formular konnte nicht erstellt werden. Öffne es unter Formulare, prüfe die Fragen und sende es erneut.",
+   "Bu form için bağlantı oluşturulamadı. Formlar'da açın, soruları kontrol edin ve yeniden gönderin.",
+   "Tautan untuk formulir ini tidak bisa dibuat. Buka di Formulir, periksa pertanyaannya, lalu kirim lagi.",
+   "इस फ़ॉर्म का लिंक नहीं बन सका। इसे फ़ॉर्म में खोलें, सवाल जाँचें और फिर से भेजें।",
+   "تعذّر إنشاء رابط لهذا النموذج. افتحه في النماذج وراجع الأسئلة ثم أرسله مرة أخرى."
+  ],
+  [
+   "formImport.error.cancelled",
+   "Form import: shown if a stopped read is ever reported; the professional stopped it herself.",
+   "Reading stopped. Pick the form again whenever you like.",
+   "Leitura interrompida. Escolha o formulário de novo quando quiser.",
+   "Leitura interrompida. Escolha o formulário de novo quando quiser.",
+   "Se detuvo la lectura. Elige el formulario otra vez cuando quieras.",
+   "Se ha detenido la lectura. Elige el formulario otra vez cuando quieras.",
+   "Lettura interrotta. Scegli di nuovo il modulo quando vuoi.",
+   "Lecture arrêtée. Choisissez à nouveau le formulaire quand vous voulez.",
+   "Lesen gestoppt. Wähl das Formular einfach wieder aus, wann du willst.",
+   "Okuma durduruldu. Formu istediğiniz zaman yeniden seçin.",
+   "Pembacaan dihentikan. Pilih formulirnya lagi kapan saja.",
+   "पढ़ना रोक दिया गया। जब चाहें फ़ॉर्म दोबारा चुनें।",
+   "توقفت القراءة. يمكن اختيار النموذج مجددًا في أي وقت."
+  ],
+  [
+   "formImport.leftOut.furniture",
+   "Form import, why a line was left out: a header, footer or page number repeated on every page.",
+   "Page header or footer",
+   "Cabeçalho ou rodapé da página",
+   "Cabeçalho ou rodapé da página",
+   "Encabezado o pie de página",
+   "Encabezado o pie de página",
+   "Intestazione o piè di pagina",
+   "En-tête ou pied de page",
+   "Kopf- oder Fußzeile",
+   "Sayfa üstbilgisi veya altbilgisi",
+   "Kepala atau kaki halaman",
+   "पेज का हेडर या फ़ुटर",
+   "رأس الصفحة أو تذييلها"
+  ],
+  [
+   "formImport.leftOut.pdfInstruction",
+   "Form import, why a line was left out: an instruction only for filling the PDF (\"Save the file\", \"Automatic summary\").",
+   "Only for filling in the PDF",
+   "Só para preencher o PDF",
+   "Só para preencher o PDF",
+   "Solo para llenar el PDF",
+   "Solo para rellenar el PDF",
+   "Serve solo a compilare il PDF",
+   "Sert seulement à remplir le PDF",
+   "Nur zum Ausfüllen des PDFs",
+   "Yalnızca PDF’i doldurmak için",
+   "Hanya untuk mengisi PDF",
+   "सिर्फ़ PDF भरने के लिए",
+   "لملء ملف PDF فقط"
+  ],
+  [
+   "formImport.leftOut.coveredBySignature",
+   "Form import, why a line was left out: initials or the date beside the signature; the signature step records them.",
+   "The signature step records it",
+   "A etapa de assinatura já registra",
+   "O passo da assinatura já regista",
+   "El paso de la firma ya lo registra",
+   "El paso de la firma ya lo registra",
+   "Lo registra già il passaggio della firma",
+   "L’étape de signature l’enregistre déjà",
+   "Der Unterschrift-Schritt hält das fest",
+   "İmza adımı bunu kaydeder",
+   "Sudah dicatat di langkah tanda tangan",
+   "हस्ताक्षर वाला चरण इसे दर्ज करता है",
+   "تسجّله خطوة التوقيع"
+  ],
+  [
+   "formImport.progress.reading",
+   "Form import progress bar, above the button: which page is being read. %1$lld is the page, %2$lld the total.",
+   "Reading page %1$lld of %2$lld",
+   "Lendo a página %1$lld de %2$lld",
+   "A ler a página %1$lld de %2$lld",
+   "Leyendo la página %1$lld de %2$lld",
+   "Leyendo la página %1$lld de %2$lld",
+   "Lettura della pagina %1$lld di %2$lld",
+   "Lecture de la page %1$lld sur %2$lld",
+   "Seite %1$lld von %2$lld wird gelesen",
+   "Sayfa %1$lld / %2$lld okunuyor",
+   "Membaca halaman %1$lld dari %2$lld",
+   "%2$lld में से पेज %1$lld पढ़ा जा रहा है",
+   "جارٍ قراءة الصفحة %1$lld من %2$lld"
+  ],
+  [
+   "formImport.progress.building",
+   "Form import progress bar: the questions read are being put in order (short step).",
+   "Putting the questions in order",
+   "Organizando as perguntas",
+   "A organizar as perguntas",
+   "Ordenando las preguntas",
+   "Ordenando las preguntas",
+   "Metto in ordine le domande",
+   "Mise en ordre des questions",
+   "Fragen werden geordnet",
+   "Sorular düzenleniyor",
+   "Menyusun pertanyaan",
+   "सवाल क्रम में लगाए जा रहे हैं",
+   "جارٍ ترتيب الأسئلة"
+  ],
+  [
+   "formImport.progress.resolving",
+   "Form import progress bar: Apple Intelligence, on the iPhone, checks the questions the import was unsure of. Keep \"Apple Intelligence\" in English.",
+   "Apple Intelligence is checking what was unclear",
+   "A Apple Intelligence está conferindo o que ficou em dúvida",
+   "O Apple Intelligence está a verificar o que ficou em dúvida",
+   "Apple Intelligence está revisando lo que quedó en duda",
+   "Apple Intelligence está revisando lo que ha quedado en duda",
+   "Apple Intelligence sta controllando ciò che non era chiaro",
+   "Apple Intelligence vérifie ce qui n’était pas clair",
+   "Apple Intelligence prüft, was unklar war",
+   "Apple Intelligence belirsiz kalanları kontrol ediyor",
+   "Apple Intelligence sedang memeriksa yang belum jelas",
+   "Apple Intelligence अस्पष्ट हिस्सों को जाँच रहा है",
+   "تتحقق Apple Intelligence مما لم يكن واضحًا"
+  ],
+  [
+   "formImport.progress.stop",
+   "Form import progress bar: button that stops reading the form, or stops Apple Intelligence checking.",
+   "Stop",
+   "Parar",
+   "Parar",
+   "Detener",
+   "Detener",
+   "Interrompi",
+   "Arrêter",
+   "Stoppen",
+   "Durdur",
+   "Hentikan",
+   "रोकें",
+   "إيقاف"
+  ],
+  [
+   "formImport.review.check",
+   "Form import review: badge on a question the import kept but was unsure of; she should look at it.",
+   "Check this",
+   "Confira",
+   "Confirme",
+   "Revisa",
+   "Revisa",
+   "Controlla",
+   "À vérifier",
+   "Prüfen",
+   "Kontrol edin",
+   "Periksa",
+   "जाँचें",
+   "للمراجعة"
+  ],
+  [
+   "formImport.review.professional",
+   "Form import review: badge on a block of the form only the professional fills (\"For office use\"); never shown to the client.",
+   "Only you",
+   "Só você",
+   "Só para si",
+   "Solo tú",
+   "Solo tú",
+   "Solo tu",
+   "Vous seule",
+   "Nur du",
+   "Yalnızca siz",
+   "Hanya kamu",
+   "सिर्फ़ आप",
+   "خاص بك"
+  ],
+  [
+   "formImport.review.added",
+   "Form import review: badge on a photo request the import added from the form's words (\"Do you have photos from before?\").",
+   "Added",
+   "Adicionado",
+   "Adicionado",
+   "Agregado",
+   "Añadido",
+   "Aggiunto",
+   "Ajouté",
+   "Hinzugefügt",
+   "Eklendi",
+   "Ditambahkan",
+   "जोड़ा गया",
+   "مضاف"
+  ],
+  [
+   "formImport.review.reason.choiceKind",
+   "Form import review: why to check a choice question; the form does not say if one or several answers are allowed.",
+   "The form doesn't say if one answer or several. Several for now.",
+   "O formulário não diz se é uma resposta ou várias. Por enquanto, várias.",
+   "O formulário não diz se é uma resposta ou várias. Para já, várias.",
+   "El formulario no dice si es una respuesta o varias. Por ahora, varias.",
+   "El formulario no dice si es una respuesta o varias. De momento, varias.",
+   "Il modulo non dice se una risposta o più. Per ora, più.",
+   "Le formulaire ne dit pas si une ou plusieurs réponses. Plusieurs pour l’instant.",
+   "Das Formular sagt nicht, ob eine oder mehrere Antworten. Vorerst mehrere.",
+   "Formda tek mi birden fazla mı yanıt olduğu yazmıyor. Şimdilik birden fazla.",
+   "Formulir tidak bilang satu atau beberapa jawaban. Untuk sekarang, beberapa.",
+   "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।",
+   "لا يذكر النموذج إن كانت إجابة واحدة أو عدة إجابات. عدة إجابات حاليًا."
+  ],
+  [
+   "formImport.review.reason.alreadyKnown",
+   "Form import review: why to check a name, date, phone or e-mail line; Bello Hub may already have it.",
+   "Bello Hub may already have this. Delete it if so.",
+   "O Bello Hub talvez já tenha isso. Se tiver, apague.",
+   "O Bello Hub talvez já tenha isto. Se tiver, apague.",
+   "Puede que Bello Hub ya lo tenga. Si es así, bórrala.",
+   "Puede que Bello Hub ya lo tenga. Si es así, bórrala.",
+   "Forse Bello Hub ce l’ha già. In tal caso, eliminala.",
+   "Bello Hub l’a peut-être déjà. Si oui, supprimez-la.",
+   "Vielleicht hat Bello Hub das schon. Dann lösch sie.",
+   "Bello Hub’da bu zaten olabilir. Öyleyse silin.",
+   "Mungkin Bello Hub sudah punya ini. Kalau begitu, hapus.",
+   "शायद Bello Hub में यह पहले से है। हो तो हटा दें।",
+   "ربما لدى Bello Hub هذا مسبقًا. يمكن حذفه في هذه الحالة."
+  ],
+  [
+   "formImport.review.reason.diagram",
+   "Form import review: why to check a question that asked to mark a drawing; the link asks in words and offers a photo instead.",
+   "The paper had a drawing to mark. The link asks in words and for a photo.",
+   "O papel tinha um desenho para marcar. O link pergunta por escrito e pede uma foto.",
+   "O papel tinha um desenho para marcar. O link pergunta por escrito e pede uma fotografia.",
+   "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
+   "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
+   "Sulla carta c’era un disegno da segnare. Il link chiede a parole e una foto.",
+   "Le papier avait un dessin à marquer. Le lien demande par écrit et une photo.",
+   "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und nach einem Foto.",
+   "Kâğıtta işaretlenecek bir çizim vardı. Bağlantı yazıyla soruyor ve fotoğraf istiyor.",
+   "Di kertas ada gambar untuk ditandai. Link bertanya lewat tulisan dan meminta foto.",
+   "काग़ज़ पर निशान लगाने के लिए चित्र था। लिंक शब्दों में पूछता है और फ़ोटो माँगता है।",
+   "كان في الورقة رسم للتحديد عليه. الرابط يسأل بالكلمات ويطلب صورة."
+  ],
+  [
+   "formImport.review.reason.tooLong",
+   "Form import review: why to check a question longer (or with more answers) than a form link allows; she shortens it before sending.",
+   "Longer than a link allows. Shorten it before sending.",
+   "Maior do que o link permite. Encurte antes de enviar.",
+   "Maior do que o link permite. Encurte antes de enviar.",
+   "Más larga de lo que permite el enlace. Acórtala antes de enviar.",
+   "Más larga de lo que permite el enlace. Acórtala antes de enviar.",
+   "Più lunga di quanto il link consenta. Accorciala prima di inviare.",
+   "Plus longue que ce que le lien permet. Raccourcissez-la avant d’envoyer.",
+   "Länger, als ein Link erlaubt. Kürz sie vor dem Senden.",
+   "Bağlantının izin verdiğinden uzun. Göndermeden önce kısaltın.",
+   "Lebih panjang dari batas link. Persingkat sebelum dikirim.",
+   "लिंक की सीमा से लंबा है। भेजने से पहले छोटा करें।",
+   "أطول مما يسمح به الرابط. يُرجى اختصاره قبل الإرسال."
+  ],
+  [
+   "formImport.review.reason.unclear",
+   "Form import review: why to check a line the import could not place as a question, heading or answer; kept as written.",
+   "We weren't sure what this is. Kept as written.",
+   "Não ficou claro o que é isto. Mantido como está.",
+   "Não ficou claro o que é isto. Mantido como está.",
+   "No quedó claro qué es. Se mantiene como está.",
+   "No ha quedado claro qué es. Se mantiene como está.",
+   "Non era chiaro cosa fosse. Lasciato com’è.",
+   "Nous ne savions pas ce que c’était. Gardé tel quel.",
+   "Unklar, was das ist. So belassen, wie es steht.",
+   "Bunun ne olduğu net değil. Olduğu gibi bırakıldı.",
+   "Belum jelas ini apa. Dibiarkan seperti aslinya.",
+   "साफ़ नहीं था कि यह क्या है। जैसा लिखा था, वैसा रखा।",
+   "لم يتضح ما هذا. أُبقي كما هو مكتوب."
+  ],
+  [
+   "formImport.summary.sections",
+   "Form import review summary: how many sections the form has. %lld is the count.",
+   {
+    "one": "%lld section",
+    "other": "%lld sections"
+   },
+   {
+    "one": "%lld seção",
+    "other": "%lld seções"
+   },
+   {
+    "one": "%lld secção",
+    "other": "%lld secções"
+   },
+   {
+    "one": "%lld sección",
+    "other": "%lld secciones"
+   },
+   {
+    "one": "%lld sección",
+    "other": "%lld secciones"
+   },
+   {
+    "one": "%lld sezione",
+    "other": "%lld sezioni"
+   },
+   {
+    "one": "%lld section",
+    "other": "%lld sections"
+   },
+   {
+    "one": "%lld Abschnitt",
+    "other": "%lld Abschnitte"
+   },
+   {
+    "one": "%lld bölüm",
+    "other": "%lld bölüm"
+   },
+   {
+    "other": "%lld bagian"
+   },
+   {
+    "one": "%lld सेक्शन",
+    "other": "%lld सेक्शन"
+   },
+   {
+    "zero": "لا أقسام",
+    "one": "قسم واحد",
+    "two": "قسمان",
+    "few": "%lld أقسام",
+    "many": "%lld قسمًا",
+    "other": "%lld قسم"
+   }
+  ],
+  [
+   "formImport.summary.photos",
+   "Form import review summary: how many photo requests the form has. %lld is the count.",
+   {
+    "one": "%lld photo request",
+    "other": "%lld photo requests"
+   },
+   {
+    "one": "%lld pedido de foto",
+    "other": "%lld pedidos de foto"
+   },
+   {
+    "one": "%lld pedido de fotografia",
+    "other": "%lld pedidos de fotografia"
+   },
+   {
+    "one": "%lld solicitud de foto",
+    "other": "%lld solicitudes de foto"
+   },
+   {
+    "one": "%lld solicitud de foto",
+    "other": "%lld solicitudes de foto"
+   },
+   {
+    "one": "%lld richiesta di foto",
+    "other": "%lld richieste di foto"
+   },
+   {
+    "one": "%lld demande de photo",
+    "other": "%lld demandes de photo"
+   },
+   {
+    "one": "%lld Fotoanfrage",
+    "other": "%lld Fotoanfragen"
+   },
+   {
+    "one": "%lld fotoğraf isteği",
+    "other": "%lld fotoğraf isteği"
+   },
+   {
+    "other": "%lld permintaan foto"
+   },
+   {
+    "one": "%lld फ़ोटो अनुरोध",
+    "other": "%lld फ़ोटो अनुरोध"
+   },
+   {
+    "zero": "لا طلبات صور",
+    "one": "طلب صورة واحد",
+    "two": "طلبا صور",
+    "few": "%lld طلبات صور",
+    "many": "%lld طلب صور",
+    "other": "%lld طلب صور"
+   }
+  ],
+  [
+   "formImport.summary.signature",
+   "Form import review summary: the form ends with the client's signature.",
+   "signature at the end",
+   "assinatura no fim",
+   "assinatura no fim",
+   "firma al final",
+   "firma al final",
+   "firma alla fine",
+   "signature à la fin",
+   "Unterschrift am Ende",
+   "sonda imza",
+   "tanda tangan di akhir",
+   "आख़िर में हस्ताक्षर",
+   "توقيع في النهاية"
+  ],
+  [
+   "formImport.summary.toCheck",
+   "Form import review summary: how many items are marked \"Check this\". %lld is the count.",
+   {
+    "one": "%lld to check",
+    "other": "%lld to check"
+   },
+   {
+    "one": "%lld para conferir",
+    "other": "%lld para conferir"
+   },
+   {
+    "one": "%lld para confirmar",
+    "other": "%lld para confirmar"
+   },
+   {
+    "one": "%lld por revisar",
+    "other": "%lld por revisar"
+   },
+   {
+    "one": "%lld por revisar",
+    "other": "%lld por revisar"
+   },
+   {
+    "one": "%lld da controllare",
+    "other": "%lld da controllare"
+   },
+   {
+    "one": "%lld à vérifier",
+    "other": "%lld à vérifier"
+   },
+   {
+    "one": "%lld zu prüfen",
+    "other": "%lld zu prüfen"
+   },
+   {
+    "one": "%lld kontrol edilecek",
+    "other": "%lld kontrol edilecek"
+   },
+   {
+    "other": "%lld perlu diperiksa"
+   },
+   {
+    "one": "%lld जाँचना है",
+    "other": "%lld जाँचने हैं"
+   },
+   {
+    "zero": "لا شيء للمراجعة",
+    "one": "عنصر واحد للمراجعة",
+    "two": "عنصران للمراجعة",
+    "few": "%lld عناصر للمراجعة",
+    "many": "%lld عنصرًا للمراجعة",
+    "other": "%lld عنصر للمراجعة"
+   }
+  ],
+  [
+   "formImport.review.detailsHeader",
+   "Form import review: header over the words the form says to the client before the questions (its description).",
+   "What the form says first",
+   "O que o formulário diz antes",
+   "O que o formulário diz antes",
+   "Lo que el formulario dice primero",
+   "Lo que el formulario dice primero",
+   "Cosa dice prima il modulo",
+   "Ce que le formulaire dit d’abord",
+   "Was das Formular zuerst sagt",
+   "Formun önce söyledikleri",
+   "Yang disampaikan formulir di awal",
+   "फ़ॉर्म पहले क्या कहता है",
+   "ما يقوله النموذج أولًا"
+  ],
+  [
+   "formImport.review.detailsPrompt",
+   "Form import review: placeholder of the field with the form's opening words to the client.",
+   "Words to the client before the questions",
+   "Palavras para o cliente antes das perguntas",
+   "Palavras para o cliente antes das perguntas",
+   "Palabras para el cliente antes de las preguntas",
+   "Palabras para el cliente antes de las preguntas",
+   "Parole per il cliente prima delle domande",
+   "Mots pour le client avant les questions",
+   "Worte an die Kundschaft vor den Fragen",
+   "Sorulardan önce danışana sözler",
+   "Kata-kata untuk klien sebelum pertanyaan",
+   "सवालों से पहले क्लाइंट के लिए शब्द",
+   "كلمات للعميل قبل الأسئلة"
+  ]
+ ]
+}

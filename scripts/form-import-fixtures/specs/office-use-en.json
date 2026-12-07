@@ -1,0 +1,30 @@
+{
+ "title": "FACIAL CONSULTATION",
+ "items": [
+  {
+   "t": "q",
+   "text": "1. What is your main skin concern?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "2. Do you wear sunscreen every day?",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "FOR OFFICE USE ONLY"
+  },
+  {
+   "t": "label",
+   "text": "Skin type observed:"
+  },
+  {
+   "t": "label",
+   "text": "Treatment plan:"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "title": "QUESTIONÁRIO DE SAÚDE",
+ "footer": "Página {n}",
+ "items": [
+  {
+   "t": "p",
+   "text": "Assinale Sim ou Não em cada item."
+  },
+  {
+   "t": "h",
+   "text": "Histórico clínico"
+  },
+  {
+   "t": "p",
+   "text": "Você tem ou já teve:"
+  },
+  {
+   "t": "table",
+   "rows": [
+    "Diabetes",
+    "Hipertensão",
+    "Problemas cardíacos",
+    "Alergia a cosméticos",
+    "Gestante ou amamentando"
+   ],
+   "options": [
+    "Sim",
+    "Não"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "Observações:",
+   "field": "tall"
+  }
+ ]
+}

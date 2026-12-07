@@ -1,0 +1,64 @@
+{
+ "file": "messy-pt.pdf",
+ "source": "textPDF",
+ "title": "Ficha de avaliação facial",
+ "items": [
+  {
+   "kind": "section",
+   "text": "Dados gerais",
+   "level": 1
+  },
+  {
+   "kind": "number",
+   "text": "Qual a sua idade?"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Usa protetor solar?"
+  },
+  {
+   "kind": "section",
+   "text": "Rotina",
+   "level": 1
+  },
+  {
+   "kind": "multiple",
+   "text": "Quais produtos usa",
+   "options": [
+    "sabonete",
+    "tônico",
+    "hidratante",
+    "sérum"
+   ]
+  },
+  {
+   "kind": "yesNo",
+   "text": "Faz algum tratamento?",
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Tem alergia a algum ativo?"
+  },
+  {
+   "kind": "section",
+   "text": "Pele",
+   "level": 1
+  },
+  {
+   "kind": "single",
+   "text": "Tipo de pele",
+   "options": [
+    "oleosa",
+    "mista",
+    "seca",
+    "normal"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Observações",
+   "input": "long"
+  }
+ ]
+}

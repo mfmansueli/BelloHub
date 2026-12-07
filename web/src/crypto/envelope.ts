@@ -20,8 +20,9 @@ export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
   intake: 256 * 1024,
   checkin: 3 * 1024 * 1024,
   datarequest: 8 * 1024,
-  // Her own form (FORMS-B): at most 50 questions of short text, no photo, so a quarter of the health form's cap.
-  form: 64 * 1024,
+  // Her own form (FORMS-B): up to 150 questions and, since the form import (C5), one or two signature drawings: the
+  // server's `formBytes` (192 KiB). The words alone stay within `textLimit`'s 48 KiB.
+  form: 192 * 1024,
   // D177: her photo of herself, a 400 px JPEG of at most 120 KB as base64 in 16 KiB blocks: under 200 KB sealed, so
   // the server keeps it in Firestore.
   avatar: 192 * 1024,
@@ -152,12 +153,29 @@ export interface DataRequestPayload {
   readonly submittedAt: string;
 }
 
-/** One answer to her own form: the words, the chosen option ids (one for single and yes/no), or a number. */
-export type FormAnswerValue = { readonly text: string } | { readonly choices: readonly string[] } | { readonly number: number };
+/**
+ * A signature step of her form (form import fidelity, C5): the name she typed, her drawing (or her typed name) as a
+ * PNG in base64, and the SHA-256 of the exact words she signed, as 64 lowercase hex digits (Swift
+ * `FormSignatureAnswer`, `ConsentTextHash`).
+ */
+export interface FormSignatureValue {
+  readonly name: string;
+  readonly png: string;
+  readonly textHash: string;
+}
+
+/** One answer to her own form: the words, the chosen option ids (one for single and yes/no), a number, or a signature. */
+export type FormAnswerValue =
+  | { readonly text: string }
+  | { readonly choices: readonly string[] }
+  | { readonly number: number }
+  | { readonly signature: FormSignatureValue };
 
 export interface FormAnswer {
   readonly questionID: string;
   readonly value: FormAnswerValue;
+  /** The few words she added after a choice that asks for details; absent when none. */
+  readonly details?: string;
 }
 
 /**

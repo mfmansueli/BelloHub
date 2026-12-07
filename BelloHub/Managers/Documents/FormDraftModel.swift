@@ -5,15 +5,15 @@
 
 import Foundation
 
-/// Builds the questions of her form from the lines read off it, with Apple Intelligence on the iPhone (D189): it
-/// guesses each question's kind (yes or no, one choice, several choices, text, number) and its choices. It only
-/// copies her form; it never concludes or adds anything (D9), and `FormImportRules.keepsToSource` drops whatever is
-/// not on the paper. Nothing leaves the iPhone. A test passes a fake; `-uiNoAI` forces the rule path.
+/// Apple Intelligence on the iPhone for what the deterministic import could not decide (D189; form import fidelity,
+/// C8): the parser reads the whole document, and the model is asked only about the flagged items, a few at a time so
+/// each request fits its small context. It picks a verdict per item and never writes words, so it can only copy her
+/// form (D9). Nothing leaves the iPhone. A test passes a fake; `-uiNoAI` forces the deterministic path.
 @MainActor
 protocol FormDraftModel {
     /// Whether the model can be used now, for a form written in `locale`'s language.
     func availability(for locale: Locale) -> FormDraftModelAvailability
 
-    /// The questions of the form, in its order. Throws when the model fails; the caller then uses the rule.
-    func questions(from lines: [String], locale: Locale) async throws -> [CustomFormQuestion]
+    /// A verdict for each check it could decide. Throws when the model fails; the item then stays flagged.
+    func decide(_ checks: [FormDraftCheck], locale: Locale) async throws -> [FormDraftVerdict]
 }

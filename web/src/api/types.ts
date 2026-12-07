@@ -448,7 +448,18 @@ export interface WirePortal {
  * The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). D188: `photo` and `file` ask the
  * client to send photos or files, each sealed in its own envelope (`customForm.ts`).
  */
-export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo' | 'photo' | 'file';
+export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo' | 'photo' | 'file' | 'section' | 'signature';
+
+/**
+ * Form import fidelity (C1, C3): a section heading's level, and how a text answer is typed. A plain one-line text has
+ * no `input`; the raw values are the wire's (Swift `FormSectionHeading`, `FormTextInput`).
+ */
+export interface SectionHeading {
+  /** 1 a section, 2 a subsection. */
+  readonly level: number;
+}
+
+export type TextInput = 'long' | 'date' | 'phone' | 'email';
 
 /** The app's three photo purposes (D189): the photo lands in the visit with it. */
 export type PhotoPurpose = 'before' | 'progress' | 'after';
@@ -462,6 +473,8 @@ export interface PhotoRequest {
   readonly showsTips: boolean;
   /** D199: how to take them, in her words, under the step's title; absent when she wrote none. */
   readonly details?: string;
+  /** Form import fidelity (C4): what each photo shows ("From the front", "Left side"), one per photo at most. */
+  readonly labels?: readonly string[];
 }
 
 /** Swift `FormFileRequest`: 1 to 3 files, each a PDF or a photo of at most 10 MB. */
@@ -508,6 +521,12 @@ export interface PublicForm {
     readonly photo?: PhotoRequest;
     /** Only on a `file` question. */
     readonly file?: FileRequest;
+    /** Only on a `section`: never answered, never counted, shown above the questions under it. */
+    readonly section?: SectionHeading;
+    /** Only on a `text` question: long, date, phone or e-mail. */
+    readonly input?: TextInput;
+    /** Only on a choice: the client may add a few words after her choice. */
+    readonly asksDetails?: boolean;
   }[];
 }
 

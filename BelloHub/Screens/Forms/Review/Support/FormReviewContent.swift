@@ -130,10 +130,16 @@ struct FormReviewContent: Equatable, Sendable {
         skipsMissingVersion: Bool = false, words: Words
     ) -> FormReviewContent {
         let byQuestion = values(response.answers)
-        let answers = form.questions.enumerated().map { index, question in
+        let details = Dictionary(response.answers.compactMap { answer in
+            answer.details.map { (answer.questionID, $0) }
+        }) { first, _ in first }
+        // Headings are not answered (form import fidelity, C1): the rows number the questions only.
+        let answers = form.questions.filter(\.kind.isQuestion).enumerated().map { index, question in
             AnswerRow(
                 id: question.id, number: index + 1, question: question.text,
-                answer: answerText(byQuestion[question.id], question: question, words: words),
+                answer: answerText(
+                    byQuestion[question.id], details: details[question.id], question: question, words: words
+                ),
                 isOptional: !question.isRequired
             )
         }
@@ -152,6 +158,18 @@ struct FormReviewContent: Equatable, Sendable {
     /// the text as written. Nil when there is no answer (or only spaces).
     static func answerText(_ value: FormAnswerValue?, question: CustomFormQuestion, words: Words) -> String? {
         FormsWording.answer(value, to: question, option: words.option, number: words.number)
+    }
+
+    /// The answer with the few words she added after it (C3): "Yes · my mother, as a teen", or the words alone. A
+    /// signature counts only for the exact words of its question (C5).
+    static func answerText(
+        _ value: FormAnswerValue?, details: String?, question: CustomFormQuestion, words: Words
+    ) -> String? {
+        if case .signature(let signature) = value, !signature.signs(question.text) { return nil }
+        let answer = answerText(value, question: question, words: words)
+        let extra = details?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !extra.isEmpty else { return answer }
+        return answer.map { $0 + " · " + extra } ?? extra
     }
 
     // MARK: - Private

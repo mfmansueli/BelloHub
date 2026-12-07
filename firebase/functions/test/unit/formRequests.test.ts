@@ -84,11 +84,19 @@ describe('photo and file requests in a published form (D188, C1-C2)', () => {
     expect(PublicFormSchema.safeParse(makeForm([photoQuestion(1, { options: [{ id: 'B0000000-0000-4000-8000-000000000001', text: 'x' }] })])).success).toBe(false);
   });
 
-  it('caps a form at ten photos and files in all', () => {
-    const ten = makeForm([photoQuestion(4), fileQuestion(3), fileQuestion(3, 'A0000000-0000-4000-8000-000000000004')]);
-    expect(PublicFormSchema.safeParse(ten).success).toBe(true);
-    const eleven = makeForm([...ten.questions, fileQuestion(1, 'A0000000-0000-4000-8000-000000000005')]);
-    expect(PublicFormSchema.safeParse(eleven).success).toBe(false);
+  it('caps a form at twenty photos and files in all (form import fidelity, C4; was ten)', () => {
+    const ids = Array.from({ length: 8 }, (_, index) => `A0000000-0000-4000-8000-00000000010${String(index)}`);
+    const full = makeForm([
+      photoQuestion(6),
+      photoQuestion(6, { id: ids[0] }),
+      photoQuestion(2, { id: ids[1] }),
+      fileQuestion(3),
+      fileQuestion(3, ids[2])
+    ]);
+    expect(REQUEST.itemsPerForm).toBe(20);
+    expect(PublicFormSchema.safeParse(full).success).toBe(true);
+    const over = makeForm([...full.questions, fileQuestion(1, ids[3])]);
+    expect(PublicFormSchema.safeParse(over).success).toBe(false);
   });
 });
 

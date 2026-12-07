@@ -1,0 +1,24 @@
+{
+ "file": "consent-signature.pdf",
+ "source": "fillablePDF",
+ "title": "Termo de consentimento – micropigmentação",
+ "items": [
+  {
+   "kind": "yesNo",
+   "text": "Está grávida ou amamentando?"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Usa anticoagulante?"
+  },
+  {
+   "kind": "section",
+   "text": "Declaração",
+   "level": 1
+  },
+  {
+   "kind": "signature",
+   "text": "Declaro que fui informada sobre o procedimento de micropigmentação, seus riscos, os cuidados necessários depois da sessão e os resultados esperados, e que tive a oportunidade de fazer perguntas. Declaro ainda que as informações que prestei nesta ficha são verdadeiras e autorizo a realização do procedimento."
+  }
+ ]
+}

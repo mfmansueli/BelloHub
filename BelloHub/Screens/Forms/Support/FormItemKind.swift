@@ -17,7 +17,7 @@ enum FormItemKind: CaseIterable, Sendable {
         switch kind {
         case .photoRequest: self = .photos
         case .fileRequest: self = .files
-        case .text, .number, .singleChoice, .multipleChoice, .yesNo: self = .question
+        case .text, .number, .singleChoice, .multipleChoice, .yesNo, .section, .signature: self = .question
         }
     }
 

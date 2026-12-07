@@ -1,0 +1,87 @@
+{
+ "title": "SKIN HISTORY",
+ "header": "Lumen Clinic – Skin history form",
+ "footer": "Page {n} of 2",
+ "items": [
+  {
+   "t": "q",
+   "text": "1. When did your skin concern start?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "2. Has it changed in the last year?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "3. Which treatments have you tried?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "4. Did any treatment cause irritation?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "5. Do you take any supplements?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "6. Are you pregnant or breastfeeding?",
+   "options": [
+    "Yes",
+    "No",
+    "Not applicable"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "7. How much time can you spend on your routine each day?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "8. What results do you expect from the treatment?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "9. Is there anything else you want us to know?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "10. How did you hear about us?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "11. Describe your current skincare routine, including cleanser, toner, serum, moisturizer and"
+  },
+  {
+   "t": "pagebreak"
+  },
+  {
+   "t": "p",
+   "text": "sunscreen, and how often you use each one."
+  },
+  {
+   "t": "q",
+   "text": "",
+   "field": "tall"
+  },
+  {
+   "t": "q",
+   "text": "12. Do you have any allergies?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "field": "details"
+  }
+ ],
+ "detailsLabel": "Details:"
+}

@@ -30,6 +30,7 @@ export function photoRequestOf(question: PublicFormQuestion): PhotoRequest {
     count: question.photo?.count ?? 1,
     isRequired: question.isRequired,
     showTips: question.photo?.showsTips ?? true,
+    labels: question.photo?.labels ?? [],
   };
 }
 

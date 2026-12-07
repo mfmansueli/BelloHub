@@ -62,12 +62,25 @@ struct FormImportKindView: View {
 
     private var continueBar: some View {
         FloatingDock {
-            Button(action: proceed) { Text("formImport.continue") }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(viewModel.isBuilding)
-                .disabled(viewModel.kind == nil && !viewModel.isBuilding)
-                .accessibilityIdentifier("formImport.continueButton")
+            VStack(spacing: Spacing.sm) {
+                if let progress = viewModel.buildProgress { buildBar(progress) }
+                Button(action: proceed) { Text("formImport.continue") }
+                    .buttonStyle(.belloPrimary)
+                    .disabled(viewModel.kind == nil || viewModel.isBuilding)
+                    .accessibilityIdentifier("formImport.continueButton")
+            }
         }
+    }
+
+    /// Above Continue while it builds (C10); Stop only while Apple Intelligence checks, the part that takes time.
+    private func buildBar(_ progress: FormImportProgress) -> some View {
+        let stops = progress.stage == .resolving
+        let stop: (() -> Void)? = stops ? { viewModel.cancelBuilding() } : nil
+        return TaskProgressBar(
+            label: Text(FormImportWording.progress(progress)), fraction: progress.fraction,
+            stopLabel: stops ? Text("formImport.progress.stop") : nil, onStop: stop,
+            identifier: "formImport.buildProgress"
+        )
     }
 
     private func proceed() {

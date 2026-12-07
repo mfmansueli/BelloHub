@@ -1,0 +1,49 @@
+{
+ "title": "FICHA DE DEPILACIÓN",
+ "items": [
+  {
+   "t": "label",
+   "text": "Nombre:"
+  },
+  {
+   "t": "label",
+   "text": "Fecha:"
+  },
+  {
+   "t": "q",
+   "text": "1. ¿Es la primera vez que se depila con cera?",
+   "options": [
+    "Sí",
+    "No"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "2. ¿Qué zonas desea depilar?",
+   "options": [
+    "Piernas",
+    "Axilas",
+    "Ingles",
+    "Cejas"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "3. ¿Cómo describiría su piel?",
+   "options": [
+    "Seca",
+    "Normal",
+    "Grasa"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "4. ¿Tiene alguna alergia conocida? ¿Cuál?",
+   "field": "box"
+  },
+  {
+   "t": "label",
+   "text": "Firma:"
+  }
+ ]
+}

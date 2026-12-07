@@ -39,6 +39,9 @@ struct FormImportLeftOutSection: View {
         switch reason {
         case .personalDetails: LocalizedStringResource("formImport.leftOut.personal")
         case .notAQuestion: LocalizedStringResource("formImport.leftOut.notQuestion")
+        case .pageFurniture: LocalizedStringResource("formImport.leftOut.furniture")
+        case .pdfInstruction: LocalizedStringResource("formImport.leftOut.pdfInstruction")
+        case .coveredBySignature: LocalizedStringResource("formImport.leftOut.coveredBySignature")
         }
     }
 }

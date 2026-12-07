@@ -20,6 +20,7 @@ import type {
   OfferedHold,
   PortalView,
   PhotoPurpose,
+  TextInput,
   ProfessionalLite,
   PublicConsent,
   PublicForm,
@@ -453,7 +454,13 @@ export function questionsOf(template: unknown): FormQuestion[] {
 
 // MARK: - Form links (FORMS-B, forms-link-contract.md)
 
-const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo', 'photo', 'file'];
+const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo', 'photo', 'file', 'section', 'signature'];
+const TEXT_INPUTS: readonly TextInput[] = ['long', 'date', 'phone', 'email'];
+
+/** Words of a list the wire may carry (photo labels), without blanks, at most `most`. */
+function words(raw: unknown, most: number): string[] {
+  return (Array.isArray(raw) ? raw : []).filter((item): item is string => typeof item === 'string' && item.trim() !== '').slice(0, most);
+}
 const PHOTO_PURPOSES: readonly PhotoPurpose[] = ['before', 'progress', 'after'];
 
 /** A count the request allows (1 to `most`), 1 when the wire says nothing usable. */
@@ -500,10 +507,21 @@ export function parsePublicForm(raw: unknown): PublicForm {
       const photo = typeof entry['photo'] === 'object' && entry['photo'] !== null ? (entry['photo'] as Record<string, unknown>) : {};
       const purpose = PHOTO_PURPOSES.find((known) => known === photo['purpose']) ?? 'before';
       const details = typeof photo['details'] === 'string' && photo['details'].trim() !== '' ? photo['details'] : undefined;
-      questions.push({ ...base, photo: { purpose, count: requestCount(photo['count'], 4), showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }) } });
+      const count = requestCount(photo['count'], 6);
+      const labels = words(photo['labels'], count);
+      questions.push({ ...base, photo: { purpose, count, showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }), ...(labels.length === 0 ? {} : { labels }) } });
     } else if (typed === 'file') {
       const file = typeof entry['file'] === 'object' && entry['file'] !== null ? (entry['file'] as Record<string, unknown>) : {};
       questions.push({ ...base, file: { count: requestCount(file['count'], 3) } });
+    } else if (typed === 'section') {
+      // A heading is never answered, so never required, whatever the wire says.
+      const level = typeof entry['section'] === 'object' && entry['section'] !== null ? (entry['section'] as Record<string, unknown>)['level'] : 1;
+      questions.push({ ...base, isRequired: false, section: { level: level === 2 ? 2 : 1 } });
+    } else if (typed === 'text') {
+      const input = TEXT_INPUTS.find((known) => known === entry['input']);
+      questions.push(input === undefined ? base : { ...base, input });
+    } else if ((typed === 'single' || typed === 'multiple' || typed === 'yesNo') && entry['asksDetails'] === true) {
+      questions.push({ ...base, asksDetails: true });
     } else {
       questions.push(base);
     }

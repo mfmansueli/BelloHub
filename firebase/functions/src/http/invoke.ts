@@ -63,7 +63,17 @@ export async function invokeUseCase(deps: Deps, useCase: AnyUseCase, call: CallI
     return output;
   } catch (error) {
     if (isAppError(error)) {
-      deps.log.info('call.rejected', { function: useCase.name, code: error.code, durationMs: deps.now() - started });
+      // Which field an INVALID_ARGUMENT refused first ("form.questions.12.text") and how many: a path only, never a
+      // value, so a refusal can be traced to its cause from the log (form import fidelity: "Couldn't create the link"
+      // had no trace). The logger's label shape redacts a path that is not plain keys and indices.
+      const fields = error.code === 'INVALID_ARGUMENT' ? (error.details as { fields?: unknown } | undefined)?.fields : undefined;
+      const paths = Array.isArray(fields) ? fields.filter((path): path is string => typeof path === 'string') : [];
+      deps.log.info('call.rejected', {
+        function: useCase.name,
+        code: error.code,
+        durationMs: deps.now() - started,
+        ...(paths.length > 0 ? { field: paths[0], count: paths.length } : {})
+      });
       throw error;
     }
     // Never the message: SDK errors can quote documents. The numeric or short code is enough to find the cause.

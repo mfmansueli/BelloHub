@@ -16,8 +16,8 @@ import Foundation
 /// - Name, date, signature and contact lines are left out: the app already asks for them.
 /// - A heading becomes the title (the first one) or is left out; a declaration or a long paragraph is left out.
 ///
-/// It never invents: every question and every choice is words from the paper (`keepsToSource` holds the AI to the
-/// same).
+/// It never invents: every question and every choice is words from the paper. The import itself reads the document's
+/// layout (`FormLayoutParser`); this rule reads plain lines for the health form's match words.
 enum FormImportRules {
     /// A line longer than this with no "?" is a paragraph (a declaration, a note), not a question.
     static let paragraphLength = 140
@@ -86,50 +86,6 @@ enum FormImportRules {
         guard words.count <= 5 else { return false }
         return FormImportWords.personalDetails.contains { detail in
             label == detail || label.hasPrefix(detail + " ")
-        }
-    }
-
-    // MARK: - Holding the AI to the paper
-
-    /// The questions whose words come from the paper. A question the model wrote with words that are not on her form
-    /// is dropped, and so is a choice it made up, so the AI only copies her form and never adds to it (D9, D189).
-    static func keepsToSource(_ questions: [CustomFormQuestion], lines: [String]) -> [CustomFormQuestion] {
-        let source = Set(lines.flatMap { words(of: $0) })
-        func fromSource(_ text: String) -> Bool {
-            let own = words(of: text).filter { $0.count >= 3 }
-            guard !own.isEmpty else { return !words(of: text).isEmpty }
-            let found = own.filter { source.contains($0) }.count
-            return Double(found) / Double(own.count) >= 0.6
-        }
-        return questions.compactMap { question in
-            guard fromSource(question.text) else { return nil }
-            var kept = question
-            if question.kind.hasOwnOptions {
-                kept.options = question.options.filter { fromSource($0.text) }
-                if kept.options.count < 2 {
-                    kept.kind = .text
-                    kept.options = []
-                }
-            }
-            return kept
-        }
-    }
-
-    /// Each question with the line it came from: the line that shares most of its words, in reading order.
-    static func located(_ questions: [CustomFormQuestion], in lines: [String]) -> [FormImportQuestion] {
-        let cleanedLines = lines.map(cleaned)
-        let lineWords = cleanedLines.map { Set(words(of: $0)) }
-        var from = 0
-        return questions.map { question in
-            let own = Set(words(of: question.text))
-            var best = (index: min(from, max(cleanedLines.count - 1, 0)), score: -1)
-            for index in lineWords.indices {
-                let score = lineWords[index].intersection(own).count - (index < from ? 1 : 0)
-                if score > best.score { best = (index, score) }
-            }
-            from = best.index
-            let source = cleanedLines.indices.contains(best.index) ? cleanedLines[best.index] : question.text
-            return FormImportQuestion(question: question, line: best.index + 1, source: source)
         }
     }
 

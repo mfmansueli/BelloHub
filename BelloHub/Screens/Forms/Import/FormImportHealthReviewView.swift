@@ -73,7 +73,7 @@ struct FormImportHealthReviewView: View {
     private func ownSection(_ own: [FormImportQuestion]) -> some View {
         Section {
             ForEach(Array(own.enumerated()), id: \.element.id) { index, item in
-                FormImportQuestionRow(question: item.question, identifier: "formImport.health.own.\(index + 1)") {
+                FormImportQuestionRow(item: item, identifier: "formImport.health.own.\(index + 1)") {
                     editing = item.question
                 }
             }
