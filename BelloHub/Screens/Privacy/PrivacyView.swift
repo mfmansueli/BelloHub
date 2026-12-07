@@ -30,7 +30,6 @@ struct PrivacyView: View {
     let keys = KeyManager()
     NavigationStack { PrivacyView() }
         .environment(AppLockService(keyManager: keys))
-        .environment(RecoveryKeyService(keyManager: keys))
         .environment(NotificationSettingsService(permissions: PermissionService()))
         .environment(ProfileService(vault: VaultService(repository: nil)))
         .environment(keys)

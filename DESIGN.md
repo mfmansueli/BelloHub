@@ -491,7 +491,8 @@ or changes waiting; IN-10: the page offer never stands as a second notice beside
 row, else the sync line; nothing while the day's error card shows). The booking page, share link, delete account,
 booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`. The next-step card
 ("Your booking page is not online yet", "Fill this day") is the screen's next step, not a notice: it does not count
-for one notice per place and stays below the notice line (coordinator, 2026-11-30).
+for one notice per place and stays below the notice line (coordinator, 2026-11-30). The page state follows the page
+the server serves (D204): a page put online from her other iPhone reads online here too, never "not online yet".
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
@@ -813,7 +814,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
 | 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.error.keyMismatch` (2026-12-07: the key on this iPhone opens none of her records, e.g. one made here before her other iPhone's arrived; same 12-word option and Unlock re-reads the key), `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.error.keyMismatch` (2026-12-07: the key on this iPhone opens none of her records, e.g. one made here before her other iPhone's arrived; Unlock re-reads the key, and `locked.keyMismatch.continueButton` "Continue without them" asks first, D201), `locked.noWords` (where the key comes from; no words to type, D203), `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
 | Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
 | 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
@@ -864,7 +865,6 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
 | 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
-| 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
 | 2.5 More (on the mist, her name on the dark card on top: `ProfileHeader` in `HeroCard`, with "Open account" written) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, appearance, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Appearance (D174, canvas fundo-2026-12; More, Preferences, after Plan; the row's line says what is chosen, "Mist · Same as iPhone"): "Background" with two `BackgroundChoiceTile`s (Mist, Plain) and the Reduce Motion note at the end, "Light or dark" with three `OptionCheckRow`s in a `ListCard` (Same as iPhone, Light, Dark). On the mist (plain when Plain is chosen). A choice applies at once, everywhere, no Save. A setting of this iPhone (`DefaultsKey.appearanceBackground`, `appearanceLightDark`), read at the root by `appAppearance(defaults:)`: `allowsMist` and `preferredColorScheme` (nil for Same as iPhone), also on the Locked window; the privacy cover takes the app window's light or dark. The camera and photo framing stay dark | `Screens/Appearance/` (`AppearanceView`; `Support/AppearanceRule`, `View+AppAppearance`) | none (`@AppStorage`) | `more.appearanceRow`, `appearance.background.mist`, `appearance.background.plain`, `appearance.lightDark.system`, `appearance.lightDark.light`, `appearance.lightDark.dark`; DEBUG `-uiBackground`, `-uiLightDark`, `-uiMarkMist` (`mistBackdrop.clouds`) |
@@ -905,7 +905,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                Records to finish → visit form (fullScreenCover)
     └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
-                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
+                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Legal notice,
                      Help; S10), Account (profile card or row → Account → Language and region,
                      Delete account sheet → Export all; Sign out; S10), Lock now
 ```
@@ -1119,7 +1119,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   German pages) and the brand line, which links the accessibility statement and, on German pages, the Impressum
   (`footer-impressum`); the landing page shows the same navigation. Existing web tokens and classes only.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
-  (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
+  (only while the vault is open and her page is published: "Replace form key"; no backup key row since D203;
   `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
   VoiceOver label, then a footnote with the new key code, or an `ErrorNotice` (offline, or any other failure);
   identifiers `privacy.replaceInboxKeyRow`, `privacy.replaceInboxKeyConfirmButton`, `privacy.replaceInboxKeyDone`,
@@ -1130,16 +1130,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.
 - **7.8 Export**: D18 copy (Save to Files or share, no e-mail link, no format choice).
-- **7.9 Backup key (optional, D63)**: opened only from Privacy > Advanced ("Only needed if iCloud Keychain is off or
-  you change Apple ID"). It opens with "You don't need to do anything" (the key is in her iCloud Keychain), then the
-  real twelve words behind Face ID (two columns, one above the default text size, so an eight-letter word is never cut;
-  forced left to right, `privacySensitive`), Save to Files and Print once revealed, and "When you need it". No "I saved
-  it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
-  the key usually arrives on its own.
-- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
+- **7.9 Backup key**: removed (D203, 2026-12-07). Her key travels with iCloud Keychain; Privacy has no backup row.
+- **7.10 Help**: five questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
   mail app, `HelpNoMailNotice` above the rows gives the address and "Copy address" (`help.noMail.notice`,
   `help.noMail.copyButton`); it comes on screen, takes VoiceOver's focus and goes once copied (a toast says it).
-- Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108), `WeekClockCard`, the 12-word grid, the preview
+- Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108), `WeekClockCard`, the preview
   bubbles. No new tokens, colors or fonts.
 
 ### Visit form: specialized by niche, with its own options
@@ -2428,8 +2423,7 @@ of a list she may have scrolled away from. Previews and tests without a toast se
   **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
 - **Quick replies (6.9)**: Save and Reset announced; "Quick reply deleted" after the sheet. **Record fields (6.13)**:
   the autosave pattern (Try again keeps the profession it was made for); "Options saved", "Options are back",
-  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Backup key (7.9)**: "Couldn't
-  prepare the file" (the words are never in a toast). **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
+  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
   dropping typed changes. **Locked**: "Couldn't open a mail app". **Other workspace**: "Erased · you're starting fresh"
   on the setup that replaces it.
 - **Publish failures (S69, `Screens/Shared/Toast/PublishFailureToaster`)**: when a publish that carried her change
@@ -2712,7 +2706,7 @@ state (`Skeleton`), an empty state with the next action (`EmptyState`), and an e
 errors keep what is on screen and offer "Try again". Offline
 is a normal state: a status line informs and never blocks (`SyncNoticeLine`, D125). S10: Plan (checking, none, active renews or ends,
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
-Export (idle, preparing, ready, error), Backup key (masked, revealed, not recognized, no key), Delete account
+Export (idle, preparing, ready, error), Delete account
 (offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
 connected, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
 that cannot be read or is above 10 MB shows an error in the sheet. Client records (2026-10-12): the record has empty

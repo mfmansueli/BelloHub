@@ -9,9 +9,8 @@ import Observation
 import Security
 
 /// Owns the seed and the derived keys of the signed-in professional. The seed is created on first use, kept in
-/// iCloud Keychain through `KeyStoring`, and turned into keys held in memory only while the app is unlocked.
-/// Showing the recovery words requires Face ID or the passcode **before** calling `recoveryPhrase()`: that check
-/// is the caller's (S3 app lock, S10 recovery screen), this type never prompts.
+/// iCloud Keychain through `KeyStoring`, and turned into keys held in memory only while the app is unlocked. This type
+/// never prompts: Face ID is the app lock's (S3).
 @MainActor
 @Observable
 final class KeyManager {
@@ -82,22 +81,6 @@ final class KeyManager {
         guard let key = try? holder.vaultKey() else { return nil }
         let digest = key.withUnsafeBytes { SHA256.hash(data: Data($0)) }
         return digest.prefix(16).map { String(format: "%02x", $0) }.joined()
-    }
-
-    // MARK: - Recovery
-
-    /// The 12 words for the stored seed. The caller has already asked for Face ID.
-    func recoveryPhrase() throws -> RecoveryPhrase {
-        guard let seed = try store.loadSeed() else { throw VaultError.noSeed }
-        return try RecoveryPhrase(entropy: seed)
-    }
-
-    /// Replaces the seed with the one the words encode, on a phone that cannot get it from iCloud Keychain.
-    func restore(from phrase: RecoveryPhrase) throws {
-        try store.saveSeed(phrase.entropy)
-        try loadInboxGeneration()
-        holder.install(entropy: phrase.entropy)
-        status = .unlocked
     }
 
     // MARK: - Inbox key pair (sealed mailbox)

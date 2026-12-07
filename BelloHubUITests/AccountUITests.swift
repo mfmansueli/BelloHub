@@ -103,29 +103,13 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
     }
 
-    /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
-    func testTheBackupKeyIsOptionalAndRevealsBehindFaceID() {
+    /// D203: no 12-word backup key anywhere; her key travels with iCloud Keychain, and Privacy says where her data is.
+    func testPrivacyOffersNoBackupWords() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
-        let privacyRow = app.buttons["more.privacyRow"]
-        XCTAssertTrue(privacyRow.waitToExist(timeout: 5))
-        XCTAssertFalse(privacyRow.label.contains("recovery key"), privacyRow.label)
-        privacyRow.tap()
-        let keyRow = app.buttons["privacy.recoveryKeyRow"]
-        XCTAssertTrue(keyRow.waitToExist(timeout: 5))
-        XCTAssertTrue(keyRow.label.contains("optional"), keyRow.label)
-        app.bringIntoView(keyRow)
-        keyRow.tap()
-
-        // Masked until Face ID (the test biometrics succeed), then twelve words, and nothing to confirm.
-        let firstWord = app.element("recoveryKey.word.1")
-        XCTAssertTrue(firstWord.waitToExist(timeout: 5))
-        let hidden = firstWord.label
-        XCTAssertFalse(hidden.contains("•"), "VoiceOver reads the dots: \(hidden)")
-        app.tapButton("recoveryKey.revealButton")
-        XCTAssertTrue(waitUntil { firstWord.label != hidden }, hidden)
-        XCTAssertTrue(app.element("recoveryKey.word.12").exists)
-        XCTAssertFalse(app.buttons["recoveryKey.confirmButton"].exists)
+        app.tapButton("more.privacyRow")
+        XCTAssertTrue(app.element("privacy.icloudRow").waitToExist(timeout: 5), "Privacy did not open")
+        XCTAssertFalse(app.buttons["privacy.recoveryKeyRow"].exists, "the backup key row is gone")
     }
 
     /// D44: an Apple account is deleted through the Apple button; the fresh authorization travels with the request

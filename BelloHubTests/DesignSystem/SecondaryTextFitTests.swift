@@ -38,7 +38,7 @@ struct SecondaryTextFitTests {
         "savedAnswers.intro", "savedOptions.intro", "tags.intro",
         "products.subtitle", "quickReplies.subtitle",
         "personalization.rename.message",
-        "recordHistory.correction.intro", "recordHistory.edit.intro", "recoveryKey.subtitle", "restoreKey.subtitle",
+        "recordHistory.correction.intro", "recordHistory.edit.intro",
         "reuseVisit.intro", "runningLate.subtitle", "sessionPlan.subtitle",
         "visitDay.intro", "visitDay.introLocked", "waitlist.subtitle", "waitlist.subtitle.none"
     ]

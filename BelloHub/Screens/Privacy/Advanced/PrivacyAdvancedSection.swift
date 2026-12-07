@@ -23,22 +23,14 @@ struct PrivacyAdvancedSection: View {
     }
 
     var body: some View {
-        SettingsSection(title: "privacy.section.advanced") {
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                ListCard(dividerInset: 72) {
-                    NavigationLink(value: MoreRoute.recoveryKey) {
-                        SettingsRow(
-                            icon: .key, area: .rest, title: Text("privacy.recoveryKey"),
-                            subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
-                        )
-                    }
-                    .buttonStyle(.belloRow)
-                    .accessibilityIdentifier("privacy.recoveryKeyRow")
-                    if showsReplace, let inboxKey {
+        // The 12-word backup key row is gone (D203): her key travels with iCloud Keychain, so the section holds only
+        // the form key replacement, and is left out when that is not offered.
+        if showsReplace, let inboxKey {
+            SettingsSection(title: "privacy.section.advanced") {
+                VStack(alignment: .leading, spacing: Spacing.row) {
+                    ListCard(dividerInset: 72) {
                         replaceRow(inboxKey)
                     }
-                }
-                if showsReplace, let inboxKey {
                     feedback(inboxKey)
                 }
             }

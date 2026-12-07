@@ -160,8 +160,8 @@ final class AppLockService {
         isLocked = false
     }
 
-    /// The vault holds records but this iPhone has no key for them: the Locked screen offers the 12 words (and its
-    /// way out) instead of opening a vault that cannot read them.
+    /// The vault holds records but this iPhone has no key for them: the Locked screen waits for it (iCloud Keychain)
+    /// instead of opening a vault that cannot read them.
     func requireRestore() {
         keyManager.lock()
         failure = .keyMissing
@@ -189,7 +189,7 @@ final class AppLockService {
     }
 
     /// Reads the key and opens, unless it opens none of her records: then the key leaves memory again and the Locked
-    /// screen offers the 12 words (and Unlock, which reads the Keychain again when the right key arrives from iCloud).
+    /// screen waits for hers (Unlock reads the Keychain again when it arrives from iCloud), or she continues without.
     /// Nothing is sealed with a key that is not hers, so her other iPhone can still read everything.
     private func open() async {
         do {

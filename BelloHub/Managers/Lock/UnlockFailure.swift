@@ -13,6 +13,6 @@ enum UnlockFailure: Equatable, Sendable {
     /// here before the right one arrived from her other iPhone).
     case keyMismatch
 
-    /// The key itself is the problem: the Locked screen offers the 12 words, and Unlock reads the Keychain again.
+    /// The key itself is the problem: the Locked screen says where it comes from, and Unlock reads the Keychain again.
     var needsKey: Bool { self == .keyMissing || self == .keyMismatch }
 }

@@ -38,13 +38,6 @@ extension PrototypeShotsUITests {
             // MA-64, the legal text, is left out: it names a real person and their address.
             screen.peek("MA-115", "privacy.lockAfterMenu")
         }
-        walk(Self.more) { screen in
-            screen.settings("more.privacyRow")
-            screen.tap("privacy.recoveryKeyRow")
-            screen.shot("MA-65", "recoveryKey.word.1")
-            screen.tap("recoveryKey.revealButton")
-            screen.shot("MA-66", "recoveryKey.printButton")
-        }
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.privacyRow")
             screen.tap("privacy.replaceInboxKeyRow")

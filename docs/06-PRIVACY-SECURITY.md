@@ -86,12 +86,12 @@ Question keys and answer value types are defined by the professional's `FormTemp
 
 That a given booking has a sealed form, its size class and time. State this honestly in the privacy policy (`LEGAL-REVIEW`). It does not learn any answer.
 
-## 4. The vault and the recovery key
+## 4. The vault and her key
 
 ### 4.1 Key hierarchy (D22, D26)
 
 ```
-entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (English wordlist, 2048 words, checksum)
+entropy E (128 bits, SecRandomCopyBytes)   // the seed, in her iCloud Keychain
    │
    └─ masterKey = HKDF-SHA256(ikm: E, salt: "bellohub.v1", info: "master", L=32)
         ├─ vaultKey   = HKDF-SHA256(ikm: masterKey, salt: ∅, info: "bellohub/vault/aes256gcm/v1", L=32)   // field and photo encryption
@@ -99,9 +99,9 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
               └─ X25519 private key (rawRepresentation = inboxSeed_g) → public key → keyId
 ```
 
-- Do **not** implement BIP-39 as a wallet. Use only the mnemonic encode/decode with checksum (SHA-256, first 4 bits) so typos are detected. Fetch the official English list with `scripts/fetch-wordlist.sh`, assert exactly 2048 unique words, commit the file (`Managers/Vault/Bip39Wordlist.swift` or a resource) and test the first and last words and the checksum rule with published vectors.
+- No 12-word phrase (D203, 2026-12-07): the BIP-39 encoding, its word list and every screen that showed or asked for the words were removed before any build shipped.
 - Add **known-answer tests**: fixed `E` → expected `masterKey`, `vaultKey`, `inboxSeed_1`, public key, `keyId` (hard-code the values after the first run and never change them without a migration).
-- Everything derived is recomputable from the 12 words. Nothing else is needed to recover.
+- Everything derived is recomputable from the seed. Nothing else is needed to recover.
 
 ### 4.2 Storage on the iPhone
 
@@ -109,21 +109,17 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
   `count.v1`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`, **not** synchronizable; it holds a number only and
   survives deleting the app on that iPhone. It is not part of the vault and is not cleared by deleting the account.
 - On first launch (before the first sensitive write) generate `E` and store it in the **iCloud Keychain**: `kSecClassGenericPassword`, service `app.bellohub.keys`, account `seed.v1`, `kSecAttrSynchronizable = true`, `kSecAttrAccessible = kSecAttrAccessibleAfterFirstUnlock`. Cache derived keys in memory only; clear them when the app locks.
-- Showing the recovery phrase requires **Face ID or the device passcode** (`LAPolicy.deviceOwnerAuthentication`) every time. The words are rendered masked until she taps "Show with Face ID" (prototype `7.9`), excluded from screenshots/screen recording where the system allows (`UIScreen.isCaptured` hides them), and never placed on the pasteboard.
-- "Save to Files" exports a small text file; "Print" uses `UIPrintInteractionController`. Both are her choice; warn that anyone with the words can read her records.
-- **The words are optional and never in her way (D63, owner 2026-11-25: "everything as easy as possible, with light-to-medium security").** The seed is synchronizable in her iCloud Keychain, so the common cases (a new iPhone with the same Apple ID, a restored iPhone backup) open the records without any words. The app keeps **no "saved" status** and never asks her to save, confirm or keep the words: no prompt after the first record, no Home card, no More subtitle, no warning in `Privacy`.
-- The words live in one optional item: `Privacy` > Advanced > "Backup key (optional)", subtitle "Only needed if iCloud Keychain is off or you change Apple ID". The screen (7.9, title "Backup key") says she does not need to do anything, reveals the words behind Face ID and offers Save to Files and Print; it has no "I saved it" step. Help ("What is the backup key?") says the same.
-- The Locked screen, when this iPhone has no key (`UnlockFailure.keyMissing`), keeps Unlock as the main action (it reads the Keychain again: the key usually arrives on its own) and offers "Use my 12-word backup key" (the restore sheet) as a secondary action.
-- The same applies when this iPhone has a key that opens none of her records (`UnlockFailure.keyMismatch`, D201): every way into the app (unlock, launch with the lock off, sign-in, the end of the setup) asks `VaultKeyChecking` first, and the key leaves memory again. A first sign-in creates a key only while the vault holds no client: on her second iPhone her records can arrive from iCloud before her key arrives from iCloud Keychain (owner's iPhone 15 Pro, 2026-12-07).
+- **Nothing to save or write down (D63, D203).** The seed is synchronizable in her iCloud Keychain, so the common cases (a new iPhone with the same Apple Account, a restored iPhone backup) open the records by themselves. The app keeps no backup words, no "saved" status, and never asks her to save anything.
+- The Locked screen, when this iPhone has no key (`UnlockFailure.keyMissing`), keeps Unlock as the only way in: it reads the Keychain again, and the key usually arrives on its own ("Check that iCloud Keychain is on, with the same Apple Account, then try again").
+- When this iPhone has a key that opens none of her records (`UnlockFailure.keyMismatch`, D201), the same applies, plus "Continue without them" after Face ID (the records it cannot open stay sealed in the vault, untouched, and are left out of her lists). Every way into the app (unlock, launch with the lock off, sign-in, the end of the setup) asks `VaultKeyChecking` first, and the key leaves memory again. A first sign-in creates a key only while the vault holds no client: on her second iPhone her records can arrive from iCloud before her key arrives from iCloud Keychain (owner's iPhone 15 Pro, 2026-12-07).
 
 ### 4.3 Loss and restore scenarios
 
 | Scenario | What happens |
 |---|---|
-| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; works without the 12 words. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
-| New iPhone, iCloud Keychain **off** or Apple ID changed | Records are encrypted and unreadable until she types the 12 words in the restore screen; then everything decrypts. Without the words the data is **unrecoverable by design**. |
-| Lost phone, recovery key saved | Restore as above. Pending envelopes still decrypt (inbox key regenerated from the same seed). |
-| No words saved and no key from iCloud Keychain | Unrecoverable. Bello cannot help; said plainly but calmly on the Backup key screen and in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
+| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; nothing to type. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
+| New iPhone, iCloud Keychain **off** or Apple ID changed | Records stay sealed and Locked waits for her key. Planned (multi-device plan): approval from an iPhone she already uses, and an optional recovery key in Apple's Passwords app. Until then, without her key the data is **unrecoverable by design**; "Continue without them" lets her work on with this iPhone's key. |
+| No key from iCloud Keychain and no other iPhone | Unrecoverable. Bello cannot help; said plainly but calmly in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
 | She rotates the inbox key (Privacy > Advanced > Replace form key, marked as a compromise, D51) | New generation `g+1` becomes current after the server took it; the generation number is a second Keychain item next to the seed (`seed.v1.inboxGeneration`, same sync), so a new iPhone publishes the same key; old generations stay for pending items; a page serving a later generation of hers is adopted before the first publish. |
 | Advanced Data Protection on/off | Works either way; recommend ADP in `Privacy` help text as optional. |
 
@@ -230,7 +226,7 @@ Cross-cutting engineering requirements that follow:
 | Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server; token expiry; rate limits; "Find my appointment" needs a code. |
 | Stolen iPhone | Data protection + Face ID/passcode lock + app lock + blur; Find My; vault keys cleared on lock. |
 | iCloud account takeover | The CloudKit copy and an iCloud Backup hold the vault sealed by the app, and the CloudKit columns are end-to-end encrypted values (§4.5); the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection (it also covers the iPhone backup). |
-| Lost phone with no recovery key | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain and without the words it is unrecoverable by design, said on the Backup key screen and in Help (D61). |
+| Lost phone | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain it is unrecoverable by design (D61). Pending envelopes still decrypt (the inbox key comes from the same seed). |
 | Modified app bypasses the free limit or the plan (D59) | Accepted by the owner: the plan and the free allowance are decided on the iPhone (StoreKit 2 verified transactions; a Keychain count on this device only plus the vault ledger). Only revenue is at stake; no data of anyone else is exposed. |
 | Malicious browser extension or compromised client device | Out of scope; limit exposure (answers only in memory). |
 | Spam bookings | Verification code, rate limits, approval mode, no-show protection (App Check enforcement off, D43). |

@@ -81,40 +81,42 @@ struct KeyManagerTests {
         #expect(manager.status == .needsRestore)
     }
 
-    @Test("The recovery words restore a lost vault: records sealed before decrypt after a restore on an empty phone")
-    func restoreOnAFreshPhone() throws {
-        let original = KeyManager(store: InMemoryKeyStore())
+    @Test("Her key arriving on a new iPhone (iCloud Keychain) opens the records sealed before")
+    func keyArrivesOnAFreshPhone() throws {
+        let originalStore = InMemoryKeyStore()
+        let original = KeyManager(store: originalStore)
         try original.prepare(createIfMissing: true)
         let sealed = try seal("Sentinel-RESTORE", with: original)
-        let words = try original.recoveryPhrase().displayText
 
-        let newPhone = KeyManager(store: InMemoryKeyStore())
+        let newStore = InMemoryKeyStore()
+        let newPhone = KeyManager(store: newStore)
         try newPhone.prepare(createIfMissing: false)
         #expect(newPhone.status == .needsRestore)
-        try newPhone.restore(from: RecoveryPhrase(parsing: words))
+        try newStore.saveSeed(try #require(try originalStore.loadSeed()))
+        try newPhone.prepare(createIfMissing: false)
 
         #expect(newPhone.status == .unlocked)
         #expect(try open(sealed, with: newPhone) == "Sentinel-RESTORE")
     }
 
-    @Test("Wrong words do not open the old records")
-    func wrongWordsDoNotDecrypt() throws {
+    @Test("Another key does not open the old records")
+    func anotherKeyDoesNotDecrypt() throws {
         let original = KeyManager(store: InMemoryKeyStore())
         try original.prepare(createIfMissing: true)
         let sealed = try seal("Sentinel-WRONG", with: original)
 
-        let stranger = KeyManager(store: InMemoryKeyStore())
-        try stranger.restore(from: RecoveryPhrase(entropy: Data(repeating: 9, count: 16)))
+        let stranger = KeyManager(store: InMemoryKeyStore(seed: Data(repeating: 9, count: 16)))
+        try stranger.prepare(createIfMissing: false)
 
         #expect(throws: SecretBox.Failure.authenticationFailed) { _ = try open(sealed, with: stranger) }
     }
 
-    @Test("The inbox key of a restored vault is the same key: pending envelopes still open")
-    func inboxKeySurvivesRestore() throws {
+    @Test("The inbox key comes from the seed alone: her other iPhone with the same seed opens pending envelopes")
+    func inboxKeyFollowsTheSeed() throws {
         let original = KeyManager(store: InMemoryKeyStore(seed: VaultVectors.entropy))
         try original.prepare(createIfMissing: false)
-        let restored = KeyManager(store: InMemoryKeyStore())
-        try restored.restore(from: RecoveryPhrase(parsing: VaultVectors.mnemonic))
+        let restored = KeyManager(store: InMemoryKeyStore(seed: VaultVectors.entropy))
+        try restored.prepare(createIfMissing: false)
 
         let first = try original.inboxPrivateKey(generation: 1).publicKey.rawRepresentation
         let second = try restored.inboxPrivateKey(generation: 1).publicKey.rawRepresentation

@@ -6,11 +6,10 @@
 import Foundation
 
 /// Known answers for the key hierarchy, computed without CryptoKit by `scripts/vault-vectors.py` (HKDF from the
-/// standard library, X25519 as the RFC 7748 ladder, BIP-39 checked against the published vectors).
+/// standard library, X25519 as the RFC 7748 ladder).
 /// **Never change these values without a migration**: they pin the keys every existing record was encrypted with.
 enum VaultVectors {
     static let entropy = Data(hexString: "00112233445566778899aabbccddeeff")
-    static let mnemonic = "abandon math mimic master filter design carbon crystal rookie group knife young"
     static let rootKey = "3f65e9462a97a6275ca6892d8cd9c6551d6b233cb5dfe25ae637805bcb1c9289"
     static let vaultKey = "49ec5ae6879a12c737bf0b3721968fbdb5cb6555eb6decd0a17a89147f3b9eb4"
     static let inboxSeed1 = "32abb76ac2d473500cea08ba1dce0556b7d7c19b53c398380ac65b964055bd98"

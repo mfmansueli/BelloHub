@@ -59,5 +59,14 @@ actor UITestBookingRepository: BookingRepository {
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
         servedKey ?? publishedProfile?.profile.inboxKey
     }
+
+    func servedPage(slug: String) async throws -> ServedPage? {
+        publishedProfile.map {
+            ServedPage(
+                inboxKey: servedKey ?? $0.profile.inboxKey, acceptingBookings: $0.profile.booking.acceptingBookings,
+                pausedUntil: $0.profile.booking.pausedUntil
+            )
+        }
+    }
 }
 #endif

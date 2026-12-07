@@ -35,4 +35,8 @@ struct OfflineBookingRepository: BookingRepository {
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
         throw BookingRepositoryError.notPublishedYet
     }
+
+    func servedPage(slug: String) async throws -> ServedPage? {
+        throw BookingRepositoryError.notPublishedYet
+    }
 }

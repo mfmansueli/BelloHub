@@ -13,7 +13,6 @@ struct LockedView: View {
     let onSignOut: () -> Void
 
     @Environment(AppLockService.self) private var lock
-    @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isLaunchOpening) private var isLaunchOpening
@@ -21,7 +20,6 @@ struct LockedView: View {
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
-    @State private var showsRestore = false
     @State private var showsWayOut = false
     @State private var confirmsOtherKey = false
 
@@ -35,14 +33,6 @@ struct LockedView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .background(Palette.bg)
-        .belloSheet(isPresented: $showsRestore) {
-            if let recoveryKey {
-                RestoreKeySheet(service: recoveryKey) {
-                    showsRestore = false
-                    Task { await lock.unlock() }
-                }
-            }
-        }
         .task(id: canPrompt) {
             guard canPrompt, !didAutoPrompt else { return }
             didAutoPrompt = true
@@ -67,14 +57,11 @@ struct LockedView: View {
                     .multilineTextAlignment(.center)
             }
             if let failure = lock.failure { failureNotice(failure) }
-            if lock.failure?.needsKey == true, recoveryKey != nil {
-                // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
-                // main action; the 12 words of 7.9 are the secondary way for an iPhone that cannot get it from there.
+            if lock.failure?.needsKey == true {
+                // Her key arrives with iCloud Keychain (D63), so Unlock, which reads it again, is the way in. No words
+                // to type any more (D203).
                 FooterNote(text: "locked.noWords", icon: .lock)
                     .accessibilityIdentifier("locked.noWords")
-                Button { showsRestore = true } label: { Text("locked.restoreKey") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("locked.restoreKeyButton")
             }
             if lock.failure == .keyMismatch { continueWithThisKey }
             Spacer(minLength: Spacing.xl)
@@ -86,7 +73,7 @@ struct LockedView: View {
 
     // MARK: - Parts
 
-    /// D201: the way on without the other key's 12 words, so a lost key never shuts her out of a working iPhone. Its
+    /// D201: the way on when her other key never arrives, so a lost key never shuts her out of a working iPhone. Its
     /// records stay sealed in the vault (nothing is erased); a native confirmation says what that means first.
     private var continueWithThisKey: some View {
         Button { confirmsOtherKey = true } label: { Text("locked.keyMismatch.continue") }
@@ -224,6 +211,5 @@ struct LockedView: View {
     let keys = KeyManager()
     LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
-        .environment(RecoveryKeyService(keyManager: keys))
         .environment(ToastService())
 }

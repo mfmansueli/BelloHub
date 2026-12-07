@@ -19,7 +19,6 @@ struct RootView: View {
     @State private var bookingSetup: BookingSetupService
     @State private var appointments: AppointmentService
     @State private var subscription: SubscriptionService
-    @State private var recoveryKey: RecoveryKeyService
     @State private var account: AccountService
     @State private var notificationSettings: NotificationSettingsService
     @State private var calendar: CalendarIntegrationService
@@ -61,7 +60,6 @@ struct RootView: View {
         _bookingSetup = State(initialValue: dependencies.bookingSetup)
         _appointments = State(initialValue: dependencies.appointments)
         _subscription = State(initialValue: dependencies.subscription)
-        _recoveryKey = State(initialValue: dependencies.recoveryKey)
         _account = State(initialValue: dependencies.account)
         _notificationSettings = State(initialValue: dependencies.notificationSettings)
         _calendar = State(initialValue: dependencies.calendar)
@@ -134,7 +132,6 @@ struct RootView: View {
         .environment(\.photoPostTools, .make(defaults: dependencies.defaults))
         .environment(publishing)
         .environment(subscription)
-        .environment(recoveryKey)
         .environment(account)
         .environment(notificationSettings)
         .environment(calendar)

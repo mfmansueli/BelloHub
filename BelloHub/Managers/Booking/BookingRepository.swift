@@ -29,4 +29,6 @@ protocol BookingRepository: Sendable {
     /// The inbox key her public page serves now (`getPublicPage`), nil when the page does not exist yet. What the
     /// clients' browsers seal to; `InboxKeyVerifier` compares it with the derived key.
     func servedInboxKey(slug: String) async throws -> InboxPublicKey?
+    /// Her public page as clients see it (`getPublicPage`), nil when no page exists at that address (D204).
+    func servedPage(slug: String) async throws -> ServedPage?
 }

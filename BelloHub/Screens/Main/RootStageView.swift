@@ -23,7 +23,6 @@ struct RootStageView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(PublishingService.self) private var publishing
     @Environment(AppLockService.self) private var appLock
-    @Environment(RecoveryKeyService.self) private var recoveryKey
     @Environment(BookingSyncService.self) private var bookingSync
     @Environment(InterfaceLanguageService.self) private var language
     @Environment(\.scenePhase) private var scenePhase
@@ -111,7 +110,7 @@ struct RootStageView: View {
     private var lockedOverApp: some View {
         LockedView(onSignOut: { model.signOut() })
             .toastHost()
-            .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
+            .environment(toasts).environment(appLock).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
             .belloLocaleTypography()
             .environment(\.locale, language.locale)

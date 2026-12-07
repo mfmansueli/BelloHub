@@ -80,7 +80,7 @@ final class RootViewModel {
             // A phone that has never had a key creates one now, but only while the vault holds nothing sealed. On her
             // second iPhone (same Apple Account) her records arrive from iCloud (D102) before her key arrives from
             // iCloud Keychain: a key made here then opened none of them and could take the place of hers in iCloud
-            // Keychain (owner's iPhone 15 Pro, 2026-12-07). Then Locked waits for her key, or takes the 12 words.
+            // Keychain (owner's iPhone 15 Pro, 2026-12-07). Then Locked waits for her key.
             await prepareKeysForSetup()
         }
     }
@@ -147,7 +147,7 @@ final class RootViewModel {
     /// The keys of a setup, at the sign-in and when the app was killed (or reinstalled) during the onboarding (only
     /// `didSignIn` used to install them, so a resumed setup ran with an empty key holder and every sealed write
     /// failed, ENTRY-ACCOUNT-02). A key is created only while the vault holds nothing it could have sealed; otherwise
-    /// her own key must come back (iCloud Keychain, or the 12 words), or her clients would stay unreadable.
+    /// her own key must come back (iCloud Keychain), or her clients would stay unreadable.
     private func prepareKeysForSetup() async {
         defer { session.claimWorkspace() }
         prepareKeys(createIfMissing: false)

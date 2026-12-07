@@ -116,4 +116,61 @@ struct VaultKeyCheckServiceTests {
         #expect(await !check.keyOpensVault())
         await #expect(throws: VaultRepositoryError.unreadable) { try await here.allClients() }
     }
+
+    // MARK: - Her two iPhones (owner's 15 Pro and 18 Pro Max, 2026-12-07)
+
+    @Test("Continue on one iPhone keeps her one key: the other opens the new records; the old stay sealed, untouched")
+    func twoIPhonesKeepOneKey() async throws {
+        let seed = Data(repeating: 3, count: 16)
+        // Her iCloud Keychain item, the same on both iPhones.
+        let keychain = InMemoryKeyStore(seed: seed)
+        let first = KeyManager(store: keychain)
+        let second = KeyManager(store: keychain)
+        try first.prepare(createIfMissing: false)
+        try second.prepare(createIfMissing: false)
+        // Her vault in iCloud, holding a client sealed with the key she lost before.
+        let container = try VaultContainerFactory.make(storage: .inMemory)
+        try await makeRepository(container, key: otherKey).save(makeClient("Ana"))
+        let onFirst = try IPhone(keys: first, container: container)
+        let onSecond = try IPhone(keys: second, container: container)
+        defer {
+            onFirst.cleanUp()
+            onSecond.cleanUp()
+        }
+        #expect(await !onFirst.check.keyOpensVault())
+        #expect(await !onSecond.check.keyOpensVault())
+
+        onFirst.check.acceptCurrentKey()
+        #expect(await onFirst.check.keyOpensVault())
+        try await onFirst.repository.save(makeClient("Bia"))
+
+        #expect(try keychain.loadSeed() == seed, "Continue made no key of its own")
+        #expect(first.vaultKeyFingerprint == second.vaultKeyFingerprint)
+        #expect(await onSecond.check.keyOpensVault(), "the other iPhone opens without its own Continue")
+        #expect(try await onSecond.repository.allClients().map(\.name) == ["Bia"], "Ana is left out there too")
+        #expect(onSecond.repository.readPolicy.skipsUnreadable, "lists of old records only are empty, not an error")
+        let old = try await makeRepository(container, key: otherKey).allClients().map(\.name)
+        #expect(old == ["Ana"], "Ana is still in the vault and still opens with the key that sealed her")
+    }
+
+    /// One iPhone of hers: its repository over the shared vault, with its key, and its own key check and defaults.
+    @MainActor
+    private struct IPhone {
+        let repository: SwiftDataClientRecordRepository
+        let check: VaultKeyCheckService
+        private let suite = "test.keycheck.\(UUID().uuidString)"
+
+        init(keys: KeyManager, container: ModelContainer) throws {
+            let defaults = try #require(UserDefaults(suiteName: suite))
+            repository = SwiftDataClientRecordRepository(
+                modelContainer: container, codec: VaultFieldCodec(keys: keys.keyProvider), clock: { TestClock.now },
+                zoneEraser: FakeZoneEraser()
+            )
+            check = VaultKeyCheckService(vault: VaultService(repository: repository), keys: keys, defaults: defaults)
+        }
+
+        func cleanUp() {
+            UserDefaults().removePersistentDomain(forName: suite)
+        }
+    }
 }

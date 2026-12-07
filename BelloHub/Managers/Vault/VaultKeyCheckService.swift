@@ -41,10 +41,14 @@ final class VaultKeyCheckService: VaultKeyChecking {
     private func check() async -> Bool {
         guard let repository = vault.repository else { return true }
         let policy = (repository as? SwiftDataClientRecordRepository)?.readPolicy
-        // Every check starts strict: a key restored from the 12 words is judged on its own.
+        // Every check starts strict: a key that arrived since the last check is judged on its own.
         policy?.skipsUnreadable = false
         do {
-            _ = try await repository.allClients()
+            // The key opens her clients: it is hers, so what it cannot open elsewhere (records sealed with a key lost
+            // before, on her other iPhone too) is left out like a damaged record, in every list, instead of failing a
+            // list whose items are all old. They stay in the vault untouched. An empty vault stays strict, so records
+            // that arrive later sealed with another key still stop at Locked at the next unlock.
+            if try await !repository.allClients().isEmpty { policy?.skipsUnreadable = true }
             return true
         } catch VaultRepositoryError.unreadable {
             if let fingerprint = keys?.vaultKeyFingerprint,

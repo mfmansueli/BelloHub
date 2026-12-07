@@ -38,31 +38,33 @@ final class PublishingService {
 
     @ObservationIgnored private let source: any PublishingSource
     /// Her inbox key generations (form key replacement, one replaced on another iPhone); nil in previews and tests.
-    @ObservationIgnored private let keys: (any InboxKeyRotating)?
+    @ObservationIgnored let keys: (any InboxKeyRotating)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let debounce: Duration
     @ObservationIgnored private let retryDelays: [Duration]
     @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
 
+    // The ones below that are not private are for +FormKey: set only by this type's files.
     @ObservationIgnored private var userID: String?
-    @ObservationIgnored private var wantsOnline = false
+    @ObservationIgnored var wantsOnline = false
     @ObservationIgnored private var isLive = false
-    @ObservationIgnored private var claimedSlug: String?
-    @ObservationIgnored private var lastProfile: PublishProfileRequest?
+    @ObservationIgnored var claimedSlug: String?
+    @ObservationIgnored var lastProfile: PublishProfileRequest?
     @ObservationIgnored private var lastAvailability: PublishAvailabilityRequest?
     @ObservationIgnored private var attempt = 0
     /// The served inbox key was checked against the derived one since the profile last changed (docs/06 3.2).
-    @ObservationIgnored private var keyVerified = false
+    @ObservationIgnored var keyVerified = false
     /// The page serves a key that is not hers: nothing is published until she retries.
-    @ObservationIgnored private var keyMismatch = false
+    @ObservationIgnored var keyMismatch = false
     /// The served key was compared with her later generations this session (`adoptServedGeneration`).
-    @ObservationIgnored private var servedGenerationChecked = false
+    @ObservationIgnored var servedGenerationChecked = false
     @ObservationIgnored private var isDirty = false
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
     @ObservationIgnored private var listenTask: Task<Void, Never>?
+    @ObservationIgnored private var servedPageTask: Task<Void, Never>?
     /// D201: the key here opens none of her records (`AppLockService`): no publish and no form key replacement.
     @ObservationIgnored var keyOpensNone: @MainActor () -> Bool = { false }
 
@@ -109,6 +111,7 @@ final class PublishingService {
                 self?.inputsDidChange()
             }
         }
+        if !wantsOnline, !wasStopped { servedPageTask = Task { [weak self] in await self?.followServedPage() } }
     }
 
     /// Forgets the session (lock, sign-out): stops every task and empties what was learned. What she chose
@@ -118,6 +121,8 @@ final class PublishingService {
         debounceTask?.cancel()
         retryTask?.cancel()
         listenTask = nil
+        servedPageTask?.cancel()
+        servedPageTask = nil
         debounceTask = nil
         retryTask = nil
         syncTask?.cancel()
@@ -324,10 +329,29 @@ final class PublishingService {
     }
 }
 
-// MARK: - Account, address and served key
+// MARK: - Account, address and served page
 
 /// In the same file as the class so these reach its private state (what the server already has this session).
 extension PublishingService {
+    /// D204: her page may be online from her other iPhone (this iPhone never tapped "Go online"): the page the server
+    /// serves says so, instead of "not online yet". Online, this iPhone keeps it current too, as the other one does;
+    /// not taking bookings, it shows as paused. Nothing is published here until something changes.
+    fileprivate func followServedPage() async {
+        guard let userID, !keyOpensNone(),
+              let slug = try? await source.inputs(now: now()).setup.slug, !slug.isEmpty,
+              let page = try? await repository.servedPage(slug: slug),
+              self.userID == userID, !wantsOnline, !Task.isCancelled
+        else { return }
+        isLive = true
+        guard page.acceptingBookings else {
+            state = .paused(until: page.pausedUntil)
+            return
+        }
+        wantsOnline = true
+        defaults.set(userID, forKey: DefaultsKey.publishingOnlineUserID)
+        state = .online
+    }
+
     /// The server account as the setup starts (ENTRY-05): idempotent, so a returning professional is recognized and
     /// keeps her address. Nil offline or on any failure: the setup then goes on as a first day.
     func setupAccount(countryCode: String, locale: String) async -> AccountInfo? {
@@ -360,41 +384,5 @@ extension PublishingService {
             try await repository.publishProfile(profile)
         }
         keyVerified = true
-    }
-}
-
-// MARK: - Form key
-
-/// In the same file so it reaches the publisher's private state (what was published and verified this session).
-extension PublishingService {
-    /// Replaces her form key when she thinks someone else has it (BREACH-PLAN section 4, D51): the next key goes to
-    /// the server as a compromise and becomes current here once the server took it; old forms still open here.
-    @discardableResult
-    func replaceInboxKey() async throws -> InboxPublicKey {
-        guard let keys, !keyOpensNone() else { throw PublishSourceError.locked }
-        let replacement = try keys.replacementInboxKey()
-        try await repository.updateInboxKey(replacement.key, compromised: true)
-        try keys.adoptInboxGeneration(replacement.generation)
-        // The server already put the new key on her page; the next publish sends it again and checks what is served.
-        keyMismatch = false
-        keyVerified = false
-        lastProfile = nil
-        if wantsOnline { await syncNow() }
-        return replacement.key
-    }
-
-    /// Once per session, before the first publish: a page serving a later generation of her own key (replaced on
-    /// another iPhone, or on this one before a restore from the 12 words) makes that generation current here, so the
-    /// app never sends back a key the server closed as compromised. Only her seed derives those keys, so a match is
-    /// hers; anything else is left to the integrity check after the publish.
-    private func adoptServedGeneration() async throws -> Bool {
-        guard !servedGenerationChecked, let keys, let slug = claimedSlug else { return false }
-        servedGenerationChecked = true
-        guard let served = try await repository.servedInboxKey(slug: slug),
-              let generation = try keys.inboxGeneration(forKeyID: served.keyId),
-              generation > keys.inboxGeneration else { return false }
-        try keys.adoptInboxGeneration(generation)
-        lastProfile = nil
-        return true
     }
 }

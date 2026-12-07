@@ -29,7 +29,6 @@ struct AppDependencies {
     let subscription: SubscriptionService
     /// Her own forms (FORMS-A, D121): the library and the builder; the links and the answers (FORMS-B/C) read it.
     let forms: FormsService
-    let recoveryKey: RecoveryKeyService
     let account: AccountService
     let notificationSettings: NotificationSettingsService
     let calendar: CalendarIntegrationService
@@ -122,7 +121,6 @@ struct AppDependencies {
                 defaults: defaults
             ),
             subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
-            recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
                 defaults: defaults
@@ -261,7 +259,6 @@ struct AppDependencies {
                 defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
             subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore,
                 deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults

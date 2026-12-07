@@ -275,7 +275,6 @@ struct MoreView: View {
         .environment(AppLockService(keyManager: keys))
         .environment(BookingSetupService(vault: VaultService(repository: nil)))
         .environment(SubscriptionService.preview())
-        .environment(RecoveryKeyService(keyManager: keys))
         .environment(PublishingService.preview)
         .environment(MainNavigation())
         .environment(ClientRegistrationService(vault: VaultService(repository: nil)))

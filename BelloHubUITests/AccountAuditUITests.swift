@@ -85,15 +85,7 @@ final class AccountAuditUITests: XCTestCase {
     }
 
     private func walkPrivacy(_ app: XCUIApplication, tag: String) throws {
-        try walk(app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy") {
-            app.bringIntoView(app.buttons["privacy.recoveryKeyRow"])
-            app.tapButton("privacy.recoveryKeyRow")
-            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitToExist(timeout: 5))
-            try self.audit(app, "\(tag) recovery key, masked")
-            app.tapButton("recoveryKey.revealButton")
-            XCTAssertTrue(app.buttons["recoveryKey.saveToFilesButton"].waitToExist(timeout: 5))
-            try self.audit(app, "\(tag) recovery key, revealed")
-            self.back(app)
+        try walk(app, row: "more.privacyRow", first: app.element("privacy.icloudRow"), tag: "\(tag) privacy") {
             app.bringIntoView(app.buttons["privacy.exportAllRow"])
             app.tapButton("privacy.exportAllRow")
             XCTAssertTrue(app.buttons["export.prepareButton"].waitToExist(timeout: 5))

@@ -51,12 +51,10 @@ enum MoreRoute: Hashable, Sendable {
     case aiSettings
     /// 7.6 Integrations.
     case integrations
-    /// 7.7 Privacy (7.8 ExportAll and 7.9 RecoveryKey open from it).
+    /// 7.7 Privacy (7.8 ExportAll opens from it).
     case privacy
     /// 7.8 ExportAll.
     case exportAll
-    /// 7.9 RecoveryKey.
-    case recoveryKey
     /// 7.10 Help.
     case help
 
@@ -73,7 +71,7 @@ enum MoreRoute: Hashable, Sendable {
         case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
         case .tags, .recordTemplate, .formTemplates, .personalization, .savedAnswerList: .clients
         case .quickReplies, .sendQueueSettings: .messages
-        case .plan, .appearance, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help:
+        case .plan, .appearance, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .help:
             .preferences
         case .account, .languageRegion, .profession: .account
         }

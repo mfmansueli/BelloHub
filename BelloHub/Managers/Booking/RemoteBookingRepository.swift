@@ -49,9 +49,17 @@ struct RemoteBookingRepository: BookingRepository {
     }
 
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
+        try await servedPage(slug: slug)?.inboxKey
+    }
+
+    func servedPage(slug: String) async throws -> ServedPage? {
         do {
             let page: PublicPage = try await client.call("getPublicPage", SlugRequest(slug: slug))
-            return page.profile.inboxKey
+            let booking = page.profile.booking
+            return ServedPage(
+                inboxKey: page.profile.inboxKey, acceptingBookings: booking?.acceptingBookings ?? false,
+                pausedUntil: booking?.pausedUntil
+            )
         } catch ServerError.notFound {
             // No page at that address yet.
             return nil
@@ -117,9 +125,16 @@ struct RemoteBookingRepository: BookingRepository {
         let keyId: String
     }
 
-    /// Only the key of the public page; every other field is ignored.
+    /// Only the key and the booking switch of the public page; every other field is ignored.
     private struct PublicPage: Decodable { let profile: PublicPageProfile }
-    private struct PublicPageProfile: Decodable { let inboxKey: InboxPublicKey? }
+    private struct PublicPageProfile: Decodable {
+        let inboxKey: InboxPublicKey?
+        let booking: PublicPageBooking?
+    }
+    private struct PublicPageBooking: Decodable {
+        let acceptingBookings: Bool
+        let pausedUntil: Date?
+    }
 
     private struct Keyring: Decodable {
         let keyring: [KeyringEntry]

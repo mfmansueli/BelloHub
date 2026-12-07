@@ -239,13 +239,13 @@ struct VaultEncryptionTests {
         }
     }
 
-    @Test("Restoring on a new phone with the 12 words opens records written on the old one")
-    func restoreFromRecoveryWords() async throws {
+    @Test("Her key on a new phone (from iCloud Keychain) opens records written on the old one")
+    func keyOnANewPhone() async throws {
         let scratch = try Scratch()
         defer { scratch.remove() }
-        let oldPhone = KeyManager(store: InMemoryKeyStore())
+        let oldStore = InMemoryKeyStore()
+        let oldPhone = KeyManager(store: oldStore)
         try oldPhone.prepare(createIfMissing: true)
-        let words = try oldPhone.recoveryPhrase().displayText
         let client = Client(name: "Ana", createdAt: clock.now, importantNote: "Sentinel-RESTORE", allergies: ["a"])
         do {
             let container = try VaultContainerFactory.make(storage: .file(scratch.store))
@@ -255,8 +255,8 @@ struct VaultEncryptionTests {
             try await repository.save(client)
         }
 
-        let newPhone = KeyManager(store: InMemoryKeyStore())
-        try newPhone.restore(from: RecordedPhrase.parse(words))
+        let newPhone = KeyManager(store: InMemoryKeyStore(seed: try oldStore.loadSeed()))
+        try newPhone.prepare(createIfMissing: false)
         let container = try VaultContainerFactory.make(storage: .file(scratch.store))
         let restored = SwiftDataClientRecordRepository(
             modelContainer: container, codec: VaultFieldCodec(keys: newPhone.keyProvider)
@@ -375,12 +375,5 @@ extension VaultEncryptionTests {
 
         #expect(!files.contains { $0.range(of: marker) != nil })
         #expect(try await repository.avatarPhotoOriginal(ownerID: owner) == whole)
-    }
-}
-
-/// Test-only shorthand for parsing recovery words.
-enum RecordedPhrase {
-    static func parse(_ words: String) throws -> RecoveryPhrase {
-        try RecoveryPhrase(parsing: words)
     }
 }
