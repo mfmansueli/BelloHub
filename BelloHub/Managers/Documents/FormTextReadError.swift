@@ -16,4 +16,6 @@ enum FormTextReadError: Error, Equatable, Sendable {
     case noText
     /// A Word file WebKit could not show.
     case wordUnreadable
+    /// She stopped a long read (form import fidelity, C10). Nothing is said: the screen goes back to where it was.
+    case cancelled
 }

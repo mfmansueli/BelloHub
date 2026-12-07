@@ -13,13 +13,25 @@ struct ScriptedFormTextReader: FormTextReading {
 
     var allowedContentTypes: [UTType] { [.pdf, .image] }
 
-    func read(_ source: FormImportSource) async throws(FormTextReadError) -> FormReadText {
+    func read(
+        _ source: FormImportSource, progress: @escaping @MainActor @Sendable (FormImportProgress) -> Void
+    ) async throws(FormTextReadError) -> FormReadText {
         switch fixture {
         case "empty": throw .noText
+        case "slow":
+            // A long document read page by page, so the progress bar can be seen and stopped (C10).
+            for page in 0...Self.slowPages {
+                if Task.isCancelled { throw .cancelled }
+                progress(FormImportProgress(stage: .reading, done: page, total: Self.slowPages))
+                if page < Self.slowPages { try? await Task.sleep(for: .milliseconds(700)) }
+            }
+            return FormReadText(lines: Self.sampleLines, pageCount: Self.slowPages, fileName: "Skin form.pdf")
         case "health": return FormReadText(lines: Self.healthLines, pageCount: 2, fileName: "Anamnesis form.pdf")
         default: return FormReadText(lines: Self.sampleLines, pageCount: 1, fileName: "Skin form.pdf")
         }
     }
+
+    static let slowPages = 13
 
     static let sampleLines = [
         "SKIN ASSESSMENT",
