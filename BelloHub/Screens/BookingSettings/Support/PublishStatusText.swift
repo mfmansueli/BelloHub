@@ -95,6 +95,10 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.error.needsService", defaultValue: "Add at least one active service to put your page online."
             )
+        case .incomplete:
+            LocalizedStringResource(
+                "publish.error.incomplete", defaultValue: "Finish what's marked Required to put your page online."
+            )
         case .addressTaken:
             LocalizedStringResource(
                 "publish.error.addressTaken", defaultValue: "That link is taken. Choose another one."
@@ -144,7 +148,7 @@ enum PublishStatusText {
     /// service) or sign in again.
     static func offersRetry(_ failure: PublishFailure) -> Bool {
         switch failure {
-        case .needsAddress, .needsService, .addressTaken, .signedOut: false
+        case .needsAddress, .needsService, .incomplete, .addressTaken, .signedOut: false
         case .offline, .busy, .locked, .rejected, .keyMismatch: true
         }
     }

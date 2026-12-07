@@ -5,15 +5,15 @@
 
 import SwiftUI
 
-/// "Before going online": what her booking page needs to go online (the rule is `PublishPayloads.firstPublishBlocker`),
-/// as the shared `ReadinessChecklist` the setup's Ready step shows (D115). Only what blocks reads as required (owner,
-/// 2026-11-28: "Requirements to go online" made the place and the hours look like blockers):
-/// 1. Her link, "Required" until chosen
-/// 2. Where she sees clients: the address of her place, the area she covers, or both, "Optional" (D-D)
-/// 3. At least one active service, "Required" until there is one
-/// 4. Her hours, never blocking, "Check" while they are still the suggested starter week (BS-18)
-/// Only displayed when her page is not yet online. Every row opens the screen that fixes it (SET-03): the services and
-/// hours rows push their `MoreRoute` on the More stack.
+/// "Before going online": what her booking page needs to go online (the rule is `GoOnlineMinimums`, D215), as the
+/// shared `ReadinessChecklist` the setup's Ready step shows (D115). Each row says Required while it is missing:
+/// 1. Her link
+/// 2. Where she sees clients: the address of her place (alone or with home visits), the area for home visits only
+/// 3. A switched-on service with its time and a price (or "price on request")
+/// 4. Her hours: required without a bookable day, "Check" while they are still the suggested starter week (BS-18)
+/// Every row opens the screen that fixes it (SET-03): the services and hours rows push their `MoreRoute` on the More
+/// stack. On a page already online (never taken offline by the rule) the list gives way to one line that opens the
+/// first item still missing.
 struct BookingReadinessSection: View {
     let viewModel: BookingSettingsViewModel
     let publishing: PublishingService
@@ -21,6 +21,8 @@ struct BookingReadinessSection: View {
     let hoursSummary: String
     let onOpenShareLink: () -> Void
     let onOpenWorkplace: () -> Void
+    /// Opens what a page already online still misses (the same routing as Go online).
+    let onOpenMissing: (GoOnlineMinimums.Item) -> Void
 
     @Environment(\.locale) private var locale
 
@@ -35,6 +37,15 @@ struct BookingReadinessSection: View {
             // Contain: without it the section's identifier would replace every row's own.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("bookingSettings.requirementsSection")
+        } else if let first = viewModel.missingMinimums.first {
+            ActionLine(
+                text: Text(spoken: LocalizedStringResource(
+                    "bookingSettings.completePage",
+                    defaultValue: "Complete your page: \(String(interface: first.addLabel))"
+                ), locale: locale),
+                tone: .attention, actionTitle: Text("bookingSettings.completePage.action"),
+                identifier: "bookingSettings.completePage"
+            ) { onOpenMissing(first) }
         }
     }
 

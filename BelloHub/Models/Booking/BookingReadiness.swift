@@ -6,8 +6,8 @@
 import Foundation
 
 /// What her booking page needs, item by item, for the readiness checklist that the setup's Ready step and Booking page
-/// share (D115). Pure: the screens only draw what it says. Going online itself is still decided by
-/// `PublishPayloads.firstPublishBlocker` (a link and a service); this agrees with it, item by item.
+/// share (D115). Pure: the screens only draw what it says. What is required is `GoOnlineMinimums`' rule (D215); this
+/// says it item by item, with the starter hours to check and the optional WhatsApp number.
 struct BookingReadiness: Equatable, Sendable {
     enum Item: String, Sendable {
         case link
@@ -47,7 +47,7 @@ struct BookingReadiness: Equatable, Sendable {
         entries.first { $0.item == item }?.state
     }
 
-    /// Nothing required is missing: the link and a service are there.
+    /// Nothing required in this list is missing.
     var canGoOnline: Bool {
         !entries.contains { $0.state == .missing }
     }
@@ -55,13 +55,13 @@ struct BookingReadiness: Equatable, Sendable {
     /// `includesWhatsApp`: the setup's Ready step lists the number too; Booking page has its own section for it.
     static func evaluate(
         slug: String?, linkCheck: LinkCheck = .unknown, setup: BookingSetup, activeServices: Int,
-        hoursAreStarter: Bool, whatsAppShown: Bool? = nil
+        hoursAreStarter: Bool, hasBookableDay: Bool = true, whatsAppShown: Bool? = nil
     ) -> BookingReadiness {
         var entries = [
             Entry(item: .link, state: linkState(slug: slug, check: linkCheck)),
             Entry(item: .place, state: placeState(setup)),
             Entry(item: .services, state: activeServices > 0 ? .done : .missing),
-            Entry(item: .hours, state: hoursAreStarter ? .attention : .done)
+            Entry(item: .hours, state: !hasBookableDay ? .missing : hoursAreStarter ? .attention : .done)
         ]
         if let whatsAppShown { entries.append(Entry(item: .whatsApp, state: whatsAppShown ? .done : .open)) }
         return BookingReadiness(entries: entries)
@@ -72,15 +72,18 @@ struct BookingReadiness: Equatable, Sendable {
         return check == .taken ? .missing : .done
     }
 
-    /// Mode-aware: an address for her place, an area for home visits, either for both. Never required (D-D).
+    /// Mode-aware: an address for her place (alone or with home visits), an area for home visits only. Required (D215,
+    /// replacing D-D):
+    /// a client must know where the visit happens, and the mode must be one she chose.
     static func placeState(_ setup: BookingSetup) -> State {
+        guard let mode = setup.workplaceMode else { return .missing }
         let hasAddress = setup.location.map(BusinessLocationFormat.isComplete) ?? false
         let hasArea = !(setup.serviceArea ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let done = switch setup.resolvedWorkplaceMode {
+        let done = switch mode {
         case .studio: hasAddress
         case .clientHomes: hasArea
-        case .both: hasAddress || hasArea
+        case .both: hasAddress
         }
-        return done ? .done : .open
+        return done ? .done : .missing
     }
 }

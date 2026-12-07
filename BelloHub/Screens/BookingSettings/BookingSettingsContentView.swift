@@ -19,6 +19,7 @@ struct BookingSettingsContentView: View {
     let signInPhone: String?
 
     @Environment(\.locale) private var locale
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
 
     init(
         service: BookingSetupService, publishing: PublishingService, profile: ProfessionalProfile?,
@@ -90,7 +91,7 @@ struct BookingSettingsContentView: View {
                     displayLink: viewModel.link?.display ?? ""
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
-                onGoOnline: pagePublish.goOnline, needsService: viewModel.needsServiceToGoOnline
+                onGoOnline: goOnline, needsService: viewModel.needsServiceToGoOnline
             ) {
                 NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
             }
@@ -133,7 +134,8 @@ struct BookingSettingsContentView: View {
             hoursSummary: AvailabilityText(formatters: formatters, firstWeekday: viewModel.firstWeekday)
                 .weekSummary(of: viewModel.availability),
             onOpenShareLink: { showsShareLink = true },
-            onOpenWorkplace: { showsWorkplace = true }
+            onOpenWorkplace: { showsWorkplace = true },
+            onOpenMissing: open
         )
         .navigationDestination(isPresented: $showsShareLink) {
             shareLinkScreen
@@ -233,6 +235,24 @@ struct BookingSettingsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
+    }
+
+    // MARK: - Go online (D215)
+
+    /// Go online publishes only when nothing required is missing; otherwise it opens the first missing item, and Back
+    /// returns here.
+    private func goOnline() {
+        if let first = viewModel.missingMinimums.first { open(first) } else { pagePublish.goOnline() }
+    }
+
+    private func open(_ item: GoOnlineMinimums.Item) {
+        switch item {
+        case .link: showsShareLink = true
+        case .place: showsWorkplace = true
+        case .services: navigation?.morePath.append(.services)
+        case .hours: navigation?.morePath.append(.availability)
+        case .name: navigation?.morePath.append(.account)
+        }
     }
 
     // MARK: - Words

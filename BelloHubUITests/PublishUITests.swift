@@ -58,6 +58,29 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Offline"))
     }
 
+    /// D215: Go online with her own place chosen and no address yet opens the address step instead of publishing, and
+    /// Back returns to the booking page, still not online.
+    func testGoOnlineWithoutAddressOpensTheAddressStep() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboardedNoAddress", "-uiOnline", "fake"]
+        )
+        app.openSettingsRow("more.bookingPageRow")
+        XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8))
+        app.tapButton("bookingSettings.chooseAddressButton")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        let save = app.buttons["shareLink.saveAddressButton"]
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
+        save.tap()
+        XCTAssertTrue(app.element("shareLink.notOnline").waitToExist(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.tapButton("bookingSettings.goOnlineButton")
+
+        XCTAssertTrue(app.buttons["workplace.saveButton"].waitToExist(timeout: 5), "the address step opened")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 5), "nothing was published")
+    }
+
     /// D205: her page lives at an address her other device chose, and that device took it offline. This device shows
     /// that address and that state, never its own; Go online changes the state only, never the address.
     func testASecondDeviceShowsTheLivePageAndGoOnlineKeepsItsAddress() {

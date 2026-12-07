@@ -26,6 +26,7 @@ struct HomePageOfflineCard: View {
         switch step {
         case .goOnline, .working: "home.pageOffline.message"
         case .needsLink: "home.pageOffline.needsLink"
+        case .incomplete: "home.pageOffline.incomplete"
         case .failed: "home.pageOffline.failed"
         }
     }
@@ -38,7 +39,7 @@ struct HomePageOfflineCard: View {
                 .buttonLoading(step == .working)
                 .disabled(step == .working)
                 .accessibilityIdentifier("home.pageOffline.button")
-        case .needsLink, .failed:
+        case .needsLink, .incomplete, .failed:
             Button(action: onOpenBookingPage) { Text("home.pageOffline.open") }
                 .accessibilityIdentifier("home.pageOffline.openButton")
         }

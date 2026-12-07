@@ -34,6 +34,9 @@ final class PublishingService {
     private(set) var isConfirmingPage = false
     /// The server account, after the first `ensureAccount` of this session. Set only by this type's files.
     var account: AccountInfo?
+    /// What her page still needs before it first goes online (`GoOnlineMinimums`, D215), read again after every vault
+    /// change: the Home offer and Share your link open the first item instead of publishing. Set by this type only.
+    var missingMinimums: [GoOnlineMinimums.Item] = []
     /// The failed publishes that carried her change (toasts.md S69), read by `PublishFailureToaster`.
     let changeFailures = PublishChangeFailures()
 
@@ -45,9 +48,9 @@ final class PublishingService {
     @ObservationIgnored let keys: (any InboxKeyRotating)?
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
-    @ObservationIgnored private let debounce: Duration
+    @ObservationIgnored let debounce: Duration
     @ObservationIgnored private let retryDelays: [Duration]
-    @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
+    @ObservationIgnored let sleeper: @Sendable (Duration) async throws -> Void
     /// How often her page is read again while the app is open (D205); nil reads it once per session (tests).
     @ObservationIgnored private let followEvery: Duration?
     /// Writes the address the server holds into her booking setup (D205), wired to `BookingSetupService`.
@@ -73,6 +76,8 @@ final class PublishingService {
     @ObservationIgnored private var retryTask: Task<Void, Never>?
     @ObservationIgnored private var listenTask: Task<Void, Never>?
     @ObservationIgnored private var servedPageTask: Task<Void, Never>?
+    /// The pending read of `missingMinimums` (`+Minimums`). Set only by this type's files.
+    @ObservationIgnored var minimumsTask: Task<Void, Never>?
     /// D201: the key here opens none of her records (`AppLockService`): no publish and no form key replacement.
     @ObservationIgnored var keyOpensNone: @MainActor () -> Bool = { false }
 
@@ -119,6 +124,7 @@ final class PublishingService {
             for await _ in source.changes() {
                 guard !Task.isCancelled else { return }
                 self?.inputsDidChange()
+                self?.scheduleMinimumsRead()
             }
         }
         // D205: whatever this iPhone chose before, the page the server serves is her page.
@@ -146,6 +152,9 @@ final class PublishingService {
         listenTask = nil
         servedPageTask?.cancel()
         servedPageTask = nil
+        minimumsTask?.cancel()
+        minimumsTask = nil
+        missingMinimums = []
         isConfirmingPage = false
         debounceTask = nil
         retryTask = nil

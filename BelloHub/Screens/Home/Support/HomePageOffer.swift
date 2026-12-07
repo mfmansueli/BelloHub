@@ -17,14 +17,18 @@ enum HomePageOffer {
         case goOnline
         case working
         case needsLink
+        /// Something else her page needs first (`GoOnlineMinimums`, D215): the card opens Booking page, whose list
+        /// says what.
+        case incomplete
         case failed
     }
 
-    static func step(_ state: PublishState, slug: String?) -> Step {
+    static func step(_ state: PublishState, slug: String?, missing: [GoOnlineMinimums.Item] = []) -> Step {
         switch state {
         case .publishing: .working
         case .error: .failed
-        case .notOnline, .online, .paused, .blocked, .stopped: (slug ?? "").isEmpty ? .needsLink : .goOnline
+        case .notOnline, .online, .paused, .blocked, .stopped:
+            (slug ?? "").isEmpty ? .needsLink : missing.isEmpty ? .goOnline : .incomplete
         }
     }
 
