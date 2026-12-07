@@ -722,6 +722,22 @@
    "Simpan",
    "सहेजें",
    "حفظ"
+  ],
+  [
+   "formReview.office.line",
+   "Form answer review: one line of the professional's own block, shown as the form has it (her own words; the same in every language).",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@",
+   "%@"
   ]
  ]
 }

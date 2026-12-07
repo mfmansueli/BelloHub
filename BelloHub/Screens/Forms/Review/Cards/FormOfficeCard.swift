@@ -42,27 +42,23 @@ struct FormOfficeCard: View {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(verbatim: question.text).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 ForEach(question.options) { option in
-                    Toggle(isOn: chosen(option.id, in: question)) { Text(verbatim: words(option)) }
-                        .tint(Palette.accent)
-                        .accessibilityIdentifier("\(identifier).\(option.id.uuidString)")
+                    ToggleRow(
+                        title: words(option), isOn: chosen(option.id, in: question),
+                        identifier: "\(identifier).\(option.id.uuidString)", insetsContent: false
+                    )
                 }
             }
         } else if question.kind.hasOptions {
-            LabeledContent {
-                Picker(selection: single(question)) {
-                    Text("formReview.office.none").tag(UUID?.none)
-                    ForEach(question.options) { option in
-                        Text(verbatim: words(option)).tag(Optional(option.id))
-                    }
-                } label: {
-                    Text(verbatim: question.text)
+            MenuRow(
+                title: LocalizedStringResource("formReview.office.line", defaultValue: "\(question.text)"),
+                selection: single(question), value: chosenWords(question), titleFont: Typography.body
+            ) {
+                Text("formReview.office.none").tag(UUID?.none)
+                ForEach(question.options) { option in
+                    Text(verbatim: words(option)).tag(Optional(option.id))
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.accent)
-                .accessibilityIdentifier(identifier)
-            } label: {
-                Text(verbatim: question.text).font(Typography.body).foregroundStyle(Palette.ink)
             }
+            .accessibilityIdentifier(identifier)
         } else {
             BelloNoteField(
                 title: Text(verbatim: question.text), text: text(question), isSensitive: true, lines: 1...6,
@@ -75,6 +71,14 @@ struct FormOfficeCard: View {
 
     private func words(_ option: FormOption) -> String {
         FormsWording.optionText(id: option.id, text: option.text, locale: locale)
+    }
+
+    /// The chosen option's words, or "Not filled in".
+    private func chosenWords(_ question: CustomFormQuestion) -> String {
+        guard let id = values[question.id]?.choiceIDs.first, let option = question.option(id) else {
+            return LocalizedStringResource("formReview.office.none").resolved(in: locale)
+        }
+        return words(option)
     }
 
     private func text(_ question: CustomFormQuestion) -> Binding<String> {
