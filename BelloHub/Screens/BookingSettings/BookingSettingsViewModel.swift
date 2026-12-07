@@ -337,7 +337,7 @@ final class BookingSettingsViewModel {
     // MARK: - Private
 
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
-        Task { await editor.autosave(edit, toasts: toasts) }
+        editor.change(edit, toasts: toasts)
     }
 
     /// Saves a rule that lives in her availability. A failure puts the rule back; with `toasts` it says so with Try

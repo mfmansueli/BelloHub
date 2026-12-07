@@ -54,7 +54,7 @@ struct PolicyViewModelTests {
             freeWindowHours: 48, clientCanReschedule: false, maxReschedules: nil, afterWindowCancel: .message,
             afterWindowReschedule: .message, askConfirmation: true, graceMinutes: 20
         )
-        await Wait.untilMain { service.setup.cancellation == expected }
+        await editor.changesSettled()
         #expect(service.setup.cancellation == expected)
         #expect(model.policy == expected)
     }
@@ -109,7 +109,8 @@ struct PolicyViewModelTests {
         let model = cancelModel(editor)
         await repository.setFailsWrites(true)
         model.setFreeWindow(72)
-        await Wait.untilMain { model.errorMessage != nil }
+        await editor.changesSettled()
+        #expect(model.errorMessage != nil)
         #expect(model.policy.freeWindowHours == CancellationPolicy.standard.freeWindowHours)
         model.dismissError()
         #expect(model.errorMessage == nil)
@@ -130,7 +131,7 @@ struct PolicyViewModelTests {
         model.setCountingMonths(6)
         let expected = NoShowPolicy(isOn: true, limit: 4, action: .approveNewBookings, lateCancelCounts: true,
             countingMonths: 6)
-        await Wait.untilMain { service.setup.noShow == expected }
+        await editor.changesSettled()
         #expect(service.setup.noShow == expected)
     }
 
@@ -141,7 +142,7 @@ struct PolicyViewModelTests {
         let service = rig.service
         let model = noShowModel(editor)
         model.setLimit(asked)
-        await Wait.untilMain { service.setup.noShow.limit == stored }
+        await editor.changesSettled()
         #expect(service.setup.noShow.limit == stored)
     }
 
@@ -176,7 +177,8 @@ struct PolicyViewModelTests {
         let model = noShowModel(editor)
         await repository.setFailsWrites(true)
         model.setLimit(5)
-        await Wait.untilMain { model.errorMessage != nil }
+        await editor.changesSettled()
+        #expect(model.errorMessage != nil)
         #expect(model.policy.limit == NoShowPolicy.standard.limit)
     }
 

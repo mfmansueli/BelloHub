@@ -71,6 +71,6 @@ final class NoShowPolicyViewModel {
     // MARK: - Private
 
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
-        Task { await editor.autosave(edit, toasts: toasts) }
+        editor.change(edit, toasts: toasts)
     }
 }

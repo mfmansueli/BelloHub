@@ -74,6 +74,22 @@ struct BookingSetupEditorTests {
         #expect(editor.saveErrorMessage == nil && editor.setup.noShow.limit == 4)
     }
 
+    @Test("Quick changes from the controls are all written, in order, and can be awaited together")
+    func quickChanges() async throws {
+        let rig = try await make()
+        let editor = rig.editor
+        let service = rig.service
+        let repository = rig.repository
+        await repository.setDelay(.milliseconds(20))
+        editor.change({ $0.noShow.limit = 5 }, toasts: nil)
+        editor.change({ $0.cancellation.freeWindowHours = 48 }, toasts: nil)
+        editor.change({ $0.noShow.limit = 4 }, toasts: nil)
+        await editor.changesSettled()
+        #expect(editor.setup.noShow.limit == 4 && editor.setup.cancellation.freeWindowHours == 48)
+        #expect(service.setup.noShow.limit == 4 && service.setup.cancellation.freeWindowHours == 48)
+        #expect(await repository.writeLog == ["setup", "setup", "setup"])
+    }
+
     @Test("Taking the stored setup again shows what another screen saved")
     func adoptStored() async throws {
         let rig = try await make()

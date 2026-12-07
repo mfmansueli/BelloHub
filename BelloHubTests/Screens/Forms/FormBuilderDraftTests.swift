@@ -43,7 +43,9 @@ struct FormBuilderDraftTests {
         builder.draft.title = "Skin"
         builder.changed()
         #expect(builder.autosave == .saving)
-        #expect(await Wait.untilMain { builder.autosave == .saved(formsNow) })
+        // The autosave itself, not a clock: in a busy run each of its main-actor steps waited seconds.
+        await builder.autosaveTask?.value
+        #expect(builder.autosave == .saved(formsNow))
         #expect(await repository.customFormDrafts().map(\.form.title) == ["Skin"])
         #expect(forms.forms.isEmpty && forms.newFormDrafts.map(\.id) == [makeID(90)])
     }
@@ -154,7 +156,8 @@ struct FormBuilderDraftTests {
         let copy = forms.duplicateDraft(of: makeSkinForm())
         let builder = makeBuilder(copy, forms: forms, isCopy: true)
         builder.resume()
-        #expect(await Wait.untilMain { builder.autosave == .saved(formsNow) })
+        await builder.autosaveTask?.value
+        #expect(builder.autosave == .saved(formsNow))
         #expect(forms.newFormDrafts.map(\.form.title) == ["Skin follow-up 2"])
     }
 
