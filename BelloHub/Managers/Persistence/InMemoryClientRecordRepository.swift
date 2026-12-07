@@ -24,6 +24,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     /// One store is one device, so no save here replaces another device's version; tests and UI-test launches put
     /// them in with `insert(_:)`.
     var recordConflictsByID: [UUID: RecordConflict] = [:]
+    var sharedEntriesByID: [UUID: SharedEntry] = [:]
     var incidentsByID: [UUID: Incident] = [:]
     var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]

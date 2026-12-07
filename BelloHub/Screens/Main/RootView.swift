@@ -82,7 +82,7 @@ struct RootView: View {
         #endif
         let defaults = dependencies.defaults
         _followUpQueue = State(initialValue: FollowUpQueueService(defaults: defaults, vault: dependencies.vault))
-        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults))
+        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults, vault: dependencies.vault))
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
@@ -210,6 +210,7 @@ struct RootView: View {
                 Task { await registration.refreshUsage() }
                 // Her notification choices, so the server's pushes follow them (SET-02).
                 dependencies.notificationSettings.sendToServer()
+                dependencies.notificationSettings.startSharing(vault: dependencies.vault)
                 followUpQueue.start(userID: userID)
                 sendQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
@@ -217,6 +218,7 @@ struct RootView: View {
             } else if stage != .app {
                 followUpQueue.stop()
                 sendQueue.stop()
+                dependencies.notificationSettings.stopSharing()
                 timeZoneNotice.stop()
                 options.clear()
                 bookingSetup.clear()

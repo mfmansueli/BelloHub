@@ -145,6 +145,32 @@ struct VaultTwoCopiesTests {
         #expect(try await first.repository.linkedAppointments().count == 1)
     }
 
+    @Test("A shared value set on both iPhones before either had the other's is one value: the later one (D210)")
+    func sharedEntryTwice() async throws {
+        let first = try makeIPhone()
+        let second = try makeIPhone()
+        defer { remove(first, second) }
+        try await first.repository.save([SharedEntry(namespace: "sendQueue.decision", key: "reminder.v1",
+                                                     payload: Data("first".utf8), updatedAt: clock.now)])
+        clock.advance(by: 60)
+        try await second.repository.save([SharedEntry(namespace: "sendQueue.decision", key: "reminder.v1",
+                                                      payload: Data("second".utf8), updatedAt: clock.now)])
+        try first.arrive(from: second)
+
+        let entries = try await first.repository.sharedEntries(namespace: "sendQueue.decision")
+        #expect(entries.map(\.payload) == [Data("second".utf8)])
+        #expect(try await first.repository.sharedEntries(namespace: "followUp.decision").isEmpty)
+
+        try await first.repository.save([SharedEntry(namespace: "sendQueue.decision", key: "reminder.v1",
+                                                     payload: Data("late".utf8), updatedAt: clock.now - 3_600)])
+        try await first.repository.save([SharedEntry(
+            namespace: "sendQueue.decision", key: "reminder.v1", payload: Data("carried".utf8),
+            updatedAt: VaultDuplicates.starterDate(at: clock.now)
+        )])
+        #expect(try await first.repository.sharedEntries(namespace: "sendQueue.decision").map(\.payload)
+            == [Data("second".utf8)], "an older write and a carried-over copy never replace the later decision")
+    }
+
     @Test("Deleting a record deletes every copy of it, so an older one never comes back")
     func deleteEveryCopy() async throws {
         let first = try makeIPhone()

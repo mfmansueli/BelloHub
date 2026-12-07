@@ -51,6 +51,15 @@ extension TreatmentRecord: VaultStorable {
     }
 }
 
+extension SharedEntry: VaultStorable {
+    static var kind: VaultKind { .sharedEntry }
+    static var sensitiveKeys: Set<String> { ["key", "payload"] }
+
+    var index: VaultIndex {
+        VaultIndex(dateA: updatedAt, textKey: namespace)
+    }
+}
+
 extension RecordConflict: VaultStorable {
     static var kind: VaultKind { .recordConflict }
     static var sensitiveKeys: Set<String> { ["other"] }

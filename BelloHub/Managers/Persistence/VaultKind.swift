@@ -69,4 +69,6 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// A version of a treatment record that a save on another device replaced (D209), owned by the record and sealed
     /// whole, until she keeps one of the two.
     case recordConflict
+    /// One small shared value (`SharedEntry`, D210): a queue decision, a chat app per client. Key and value sealed.
+    case sharedEntry
 }

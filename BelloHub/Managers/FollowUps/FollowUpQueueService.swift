@@ -9,9 +9,10 @@ import Observation
 /// The follow-up queue's own state for the signed-in user (routine-a items 5, 6 and 7): what she decided about each
 /// suggestion (snoozed, dismissed, marked as sent), the visits she is closing in steps (`VisitClosing`), and the chats
 /// opened lately (the vault's `MessageLog`, read so "Conversation opened" survives a relaunch) and the reaction notes
-/// that still ask for a follow-up. Decisions and closings
-/// are local to this iPhone (`UserDefaults`, per user: ids, dates and flags only, nothing clinical). Created once in
-/// `RootView`; `start(userID:)` when the app is unlocked, `stop()` when it locks or she signs out.
+/// that still ask for a follow-up. Decisions and closings are in her vault, one value per key (`SharedValueList`,
+/// D210), so a message she marked sent on one device is not suggested again on another (ids, dates and flags only,
+/// sealed). `UserDefaults` keeps this device's copy, read first at unlock and moved into the vault once. Created once
+/// in `RootView`; `start(userID:)` when the app is unlocked, `stop()` when it locks or she signs out.
 @MainActor
 @Observable
 final class FollowUpQueueService {
@@ -28,6 +29,8 @@ final class FollowUpQueueService {
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
+    @ObservationIgnored private let decisionList: SharedValueList<FollowUpDecision>
+    @ObservationIgnored private let closingList: SharedValueList<VisitClosing>
 
     /// How far back the chats opened are read.
     static let logWindowDays = 120
@@ -36,6 +39,8 @@ final class FollowUpQueueService {
         self.defaults = defaults
         self.vault = vault
         self.now = now
+        decisionList = SharedValueList(namespace: "followUp.decision", vault: vault, now: now)
+        closingList = SharedValueList(namespace: "followUp.closing", vault: vault, now: now)
     }
 
     // MARK: - Session
@@ -46,7 +51,16 @@ final class FollowUpQueueService {
         decisions = load([String: FollowUpDecision].self, key: Self.decisionsKey(userID)) ?? [:]
         let stored = load([VisitClosing].self, key: Self.closingsKey(userID)) ?? []
         closings = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+        decisionList.start(migrating: decisions) { [weak self] in self?.adoptDecisions($0) }
+        let local = Dictionary(closings.map { ($0.key.uuidString, $0.value) }) { first, _ in first }
+        closingList.start(migrating: local) { [weak self] in self?.adoptClosings($0) }
         Task { await refresh() }
+    }
+
+    /// Waits until what she did here is in the vault (tests).
+    func settle() async {
+        await decisionList.settle()
+        await closingList.settle()
     }
 
     /// Forgets everything in memory (what is stored stays for the next unlock).
@@ -57,6 +71,8 @@ final class FollowUpQueueService {
         messageLogs = []
         openFollowUps = []
         refreshFailed = false
+        decisionList.stop()
+        closingList.stop()
     }
 
     /// Reads again what the vault holds for the queue: the chats opened in the last months and the notes that still
@@ -96,6 +112,7 @@ final class FollowUpQueueService {
     /// Back into the list.
     func restore(_ occurrence: String) {
         decisions[occurrence] = nil
+        decisionList.set([occurrence: nil])
         persistDecisions()
     }
 
@@ -107,6 +124,7 @@ final class FollowUpQueueService {
 
     func save(_ closing: VisitClosing) {
         closings[closing.id] = closing
+        closingList.set([closing.id.uuidString: closing])
         persistClosings()
     }
 
@@ -118,6 +136,7 @@ final class FollowUpQueueService {
         closing.settled = Set(VisitClosing.Step.allCases)
         closing.isDeferred = false
         closings[recordID] = closing
+        closingList.set([recordID.uuidString: closing])
         persistClosings()
         return true
     }
@@ -128,7 +147,23 @@ final class FollowUpQueueService {
         var decision = decisions[occurrence] ?? FollowUpDecision()
         change(&decision)
         decisions[occurrence] = decision
+        decisionList.set([occurrence: decision])
         persistDecisions()
+    }
+
+    /// What the vault holds now, her other devices' changes included, in place of this device's copy.
+    private func adoptDecisions(_ stored: [String: FollowUpDecision]) {
+        guard userID != nil, decisions != stored else { return }
+        decisions = stored
+        persistDecisions()
+    }
+
+    private func adoptClosings(_ stored: [String: VisitClosing]) {
+        guard userID != nil else { return }
+        let adopted = Dictionary(stored.values.map { ($0.id, $0) }) { first, _ in first }
+        guard adopted != closings else { return }
+        closings = adopted
+        persistClosings()
     }
 
     private func persistDecisions() {
@@ -141,6 +176,8 @@ final class FollowUpQueueService {
         guard let userID else { return }
         let cutoff = now().addingTimeInterval(-30 * 86_400)
         let kept = closings.values.filter { !$0.isComplete || $0.recordCreatedAt > cutoff }
+        closingList.forget(closings.values.filter { $0.isComplete && $0.recordCreatedAt <= cutoff }
+            .map(\.id.uuidString))
         store(kept.sorted { $0.recordCreatedAt < $1.recordCreatedAt }, key: Self.closingsKey(userID))
     }
 
