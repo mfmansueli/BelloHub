@@ -115,15 +115,15 @@ struct OnboardingWorkplaceTests {
         #expect(rig.model.readySlug == "maria-cabelos", "an address the rules refuse is ignored")
     }
 
-    @Test("Ready's place row follows her mode")
+    @Test("Ready's place row follows her mode, and is required (D215)")
     func readyPlace() throws {
         let model = try makeRig().model
-        #expect(model.readyReadiness.state(of: .place) == .open)
+        #expect(model.readyReadiness.state(of: .place) == .missing)
         model.setWorkplaceMode(.clientHomes)
         model.setServiceArea("Zona Sul")
         #expect(model.readyReadiness.state(of: .place) == .done)
         model.setWorkplaceMode(.studio)
-        #expect(model.readyReadiness.state(of: .place) == .open, "an area is not an address")
+        #expect(model.readyReadiness.state(of: .place) == .missing, "an area is not an address")
     }
 
     @Test("Going back from Ready to a step keeps the choices")
