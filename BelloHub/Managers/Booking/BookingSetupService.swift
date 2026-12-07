@@ -86,7 +86,7 @@ final class BookingSetupService {
         var stored = try await repository.quickReplies()
         if stored.isEmpty {
             let defaults = BuiltInQuickReply.allCases.map { $0.reply(in: localization, now: now()) }
-            try await repository.save(defaults)
+            try await repository.saveStarters(defaults)
             stored = try await repository.quickReplies()
         }
         let upgraded = QuickReplyUpgrade.upgraded(stored, localization: localization, now: now())

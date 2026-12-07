@@ -59,9 +59,7 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
     /// iCloud then keeps both copies: the newest one this key opens is the record, on every device (D205).
     func item(kind: VaultKind, id: UUID) throws -> VaultItem? {
         let raw = kind.rawValue
-        let found = try modelContext.fetch(
-            FetchDescriptor<VaultItem>(predicate: #Predicate { $0.kindRaw == raw && $0.id == id })
-        )
+        let found = try copies(kind: kind, id: id)
         guard found.count > 1 else { return found.first }
         return VaultDuplicates.newestReadable(found) { [codec] item in
             guard let sealed = item.sealed else { return true }
@@ -75,6 +73,14 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
                 return false
             }
         }
+    }
+
+    /// Every stored copy of one record (D205): what a delete removes, so an older copy never comes back in its place.
+    func copies(kind: VaultKind, id: UUID) throws -> [VaultItem] {
+        let raw = kind.rawValue
+        return try modelContext.fetch(
+            FetchDescriptor<VaultItem>(predicate: #Predicate { $0.kindRaw == raw && $0.id == id })
+        )
     }
 
     func items(kind: VaultKind) throws -> [VaultItem] {
@@ -135,15 +141,18 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         return decoded
     }
 
-    /// Inserts or updates the item for `value`. Returns true when it was inserted.
+    /// Inserts or updates the item for `value`. Returns true when it was inserted. A `starter` (written by the app,
+    /// not by her) is inserted dated a century back so any copy of hers wins over it (`VaultDuplicates`, D207); a
+    /// starter never replaces a record that is already stored.
     @discardableResult
-    func upsert<Value: VaultStorable>(_ value: Value, createdAt: Date? = nil) throws -> Bool {
+    func upsert<Value: VaultStorable>(_ value: Value, createdAt: Date? = nil, starter: Bool = false) throws -> Bool {
         let (plain, sensitive) = try VaultCoding.split(value)
         let sealed = try sensitive.map {
             try codec.sealData($0, model: Value.kind.rawValue, id: value.id, field: "sensitive")
         }
         let now = clock()
         let existing = try item(kind: Value.kind, id: value.id)
+        if starter, existing != nil { return false }
         let target = existing ?? VaultItem(id: value.id, kindRaw: Value.kind.rawValue, createdAt: createdAt ?? now,
                                             updatedAt: now)
         if existing == nil { modelContext.insert(target) }
@@ -156,7 +165,7 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         target.statusRaw = index.statusRaw
         target.plain = plain
         target.sealed = sealed
-        target.updatedAt = now
+        target.updatedAt = starter ? VaultDuplicates.starterDate(at: now) : now
         return existing == nil
     }
 
@@ -174,6 +183,11 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
 
     func delete(_ items: [VaultItem]) {
         items.forEach { modelContext.delete($0) }
+    }
+
+    /// Deletes a record with every copy of it (D205).
+    func deleteEveryCopy(kind: VaultKind, id: UUID) throws {
+        delete(try copies(kind: kind, id: id))
     }
 
     func deleteItems(kind: VaultKind, ownerID: UUID) throws {

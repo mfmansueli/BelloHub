@@ -29,7 +29,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteTimeBlock(id: UUID) throws {
-        if let found = try item(kind: .timeBlock, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .timeBlock, id: id)
         try commit()
     }
 }

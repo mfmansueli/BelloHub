@@ -27,8 +27,9 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteClientFile(id: UUID) throws {
-        guard let item = try item(kind: .clientFile, id: id) else { return }
-        delete([item])
+        let found = try copies(kind: .clientFile, id: id)
+        guard !found.isEmpty else { return }
+        delete(found)
         try commit()
     }
 }

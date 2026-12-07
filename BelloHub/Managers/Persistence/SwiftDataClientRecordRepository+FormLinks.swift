@@ -19,8 +19,9 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteFormLink(id: UUID) throws {
-        guard let item = try item(kind: .formLink, id: id) else { return }
-        delete([item])
+        let found = try copies(kind: .formLink, id: id)
+        guard !found.isEmpty else { return }
+        delete(found)
         try commit()
     }
 

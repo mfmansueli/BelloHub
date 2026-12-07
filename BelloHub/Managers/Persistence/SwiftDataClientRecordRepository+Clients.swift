@@ -46,7 +46,7 @@ extension SwiftDataClientRecordRepository {
         for kind in owned {
             try deleteItems(kind: kind, ownerID: id)
         }
-        if let client = try item(kind: .client, id: id) { delete([client]) }
+        try deleteEveryCopy(kind: .client, id: id)
         // The registration-ledger entry is deliberately left in place.
         try commit()
     }
@@ -93,7 +93,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteConsent(id: UUID) throws {
-        if let found = try item(kind: .consent, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .consent, id: id)
         try commit()
     }
 

@@ -93,6 +93,34 @@ struct RepositoryBusinessContractTests {
         #expect(try await repository.recordTemplate()?.enabledKeys(for: .esthetician) == ["est.skin"])
     }
 
+    @Test("A setup run again on a vault that holds her work adds only what is new (D207)",
+          arguments: RepositoryFlavor.allCases)
+    func setupAgain(flavor: RepositoryFlavor) async throws {
+        let repository = try flavor.make(clock: fixture.clock)
+        var draft = makeDraft(professions: [.esthetician])
+        draft.selectedServiceKeys = ["est.glow"]
+        draft.selectedTagKeys = ["est.vip"]
+        try await repository.saveOnboarding(
+            OnboardingBuilder.build(draft: draft, catalog: makeSetupCatalog(), now: TestClock.now)
+        )
+        let mine = RecordTemplate(
+            fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)],
+            intake: [], updatedAt: TestClock.now
+        )
+        try await repository.save(mine)
+
+        draft.displayName = "Maria S. Silva"
+        draft.selectedServiceKeys = ["est.glow", "est.peel"]
+        try await repository.saveOnboarding(
+            OnboardingBuilder.build(draft: draft, catalog: makeSetupCatalog(), now: TestClock.now)
+        )
+
+        #expect(try await repository.profile()?.displayName == "Maria S. Silva", "her answers are stored")
+        #expect(try await repository.services().map(\.name).sorted() == ["Chemical Peel", "Glow Facial"])
+        #expect(try await repository.tags().map(\.name) == ["VIP"])
+        #expect(try await repository.recordTemplate()?.fields == mine.fields, "her template stays as she made it")
+    }
+
     @Test("The profile, tags and template never touch the client ledger or the client list",
           arguments: RepositoryFlavor.allCases)
     func staysApart(flavor: RepositoryFlavor) async throws {

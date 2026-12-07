@@ -21,6 +21,11 @@ extension SwiftDataClientRecordRepository {
         try commit()
     }
 
+    func saveStarter(_ template: HealthFormTemplate) throws {
+        guard try upsert(template, starter: true) else { return }
+        try commit()
+    }
+
     func patchTests(for clientID: UUID) throws -> [PatchTest] {
         try values(PatchTest.self, from: items(kind: .patchTest, ownerID: clientID))
             .sorted { ($0.testedAt, $0.id.uuidString) > ($1.testedAt, $1.id.uuidString) }

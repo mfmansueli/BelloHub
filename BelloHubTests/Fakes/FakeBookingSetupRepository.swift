@@ -79,6 +79,12 @@ actor FakeBookingSetupRepository: BookingSetupRepository {
         replies.forEach { repliesByID[$0.id] = $0 }
     }
 
+    /// Recorded like any save of several replies; what is stored stays.
+    func saveStarters(_ replies: [QuickReply]) async throws {
+        try await beginWrite("replies")
+        replies.filter { repliesByID[$0.id] == nil }.forEach { repliesByID[$0.id] = $0 }
+    }
+
     func deleteQuickReply(id: UUID) async throws {
         try await beginWrite("delete")
         repliesByID[id] = nil

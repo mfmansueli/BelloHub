@@ -231,6 +231,7 @@ final class OnboardingViewModel {
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
+        if await foundRecordsBeforeSaving() { return goBack(to: .about) }
         let built = OnboardingBuilder.build(draft: draft, catalog: catalog, now: now(), makeID: makeID)
         do {
             try await profile.saveOnboarding(built)

@@ -55,7 +55,7 @@ extension SwiftDataClientRecordRepository {
             try reassign(files, to: keptID, owner: \.clientID)
             try mergeAvatarPhotos(keeping: keptID, merging: mergedID)
             // The registration ledger is deliberately left alone (D42).
-            delete([mergedItem])
+            delete(try copies(kind: .client, id: mergedID))
             try commit()
         } catch {
             modelContext.rollback()

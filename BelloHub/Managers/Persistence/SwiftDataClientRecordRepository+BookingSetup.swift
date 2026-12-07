@@ -45,8 +45,13 @@ extension SwiftDataClientRecordRepository {
         try commit()
     }
 
+    func saveStarters(_ replies: [QuickReply]) throws {
+        try replies.forEach { try upsert($0, starter: true) }
+        try commit()
+    }
+
     func deleteQuickReply(id: UUID) throws {
-        if let found = try item(kind: .quickReply, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .quickReply, id: id)
         try commit()
     }
 }

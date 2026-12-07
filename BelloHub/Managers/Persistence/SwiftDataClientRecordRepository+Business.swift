@@ -34,7 +34,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteTag(id: UUID) throws {
-        if let found = try item(kind: .tag, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .tag, id: id)
         try commit()
     }
 
@@ -48,7 +48,7 @@ extension SwiftDataClientRecordRepository {
             try upsert(client)
             removed += 1
         }
-        if let found = try item(kind: .tag, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .tag, id: id)
         // The clients and the tag go in one context save: one transaction.
         try commit()
         return removed
@@ -67,11 +67,17 @@ extension SwiftDataClientRecordRepository {
     }
 
     func saveOnboarding(_ result: OnboardingResult) throws {
+        // What she already has is read without failing the setup: one that cannot be read is written over as before.
+        let writes = SetupFold.writes(
+            for: result, services: (try? services()) ?? [], tags: (try? tags()) ?? [],
+            hasTemplate: try item(kind: .recordTemplate, id: RecordTemplate.singletonID) != nil
+        )
         // One context save at the end: SwiftData writes the inserts as a single transaction.
-        try upsert(result.profile)
-        try result.services.forEach { try upsert($0) }
-        try result.tags.forEach { try upsert($0) }
-        try upsert(result.template)
+        try upsert(writes.profile)
+        try writes.services.forEach { try upsert($0) }
+        try writes.tags.forEach { try upsert($0) }
+        // The setup's template is the one for her professions: a template she changed on another device wins (D207).
+        if let template = writes.template { try upsert(template, starter: true) }
         try commit()
     }
 }

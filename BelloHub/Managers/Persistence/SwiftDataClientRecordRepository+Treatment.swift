@@ -40,7 +40,7 @@ extension SwiftDataClientRecordRepository {
         let record = try value(TreatmentRecord.self, from: found)
         guard record.isDraft else { throw VaultRepositoryError.recordLocked }
         let photos = try items(kind: .photo, ownerID: record.clientID).filter { $0.secondaryID == id }
-        delete([found] + photos)
+        delete(try copies(kind: .treatmentRecord, id: id) + photos)
         try commit()
     }
 
@@ -139,7 +139,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deletePhoto(id: UUID) throws {
-        if let found = try item(kind: .photo, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .photo, id: id)
         try commit()
     }
 }

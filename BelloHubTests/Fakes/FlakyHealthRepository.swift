@@ -111,6 +111,11 @@ actor FlakyHealthRepository: HealthRepository {
         try await vault.save(template)
     }
 
+    func saveStarter(_ template: HealthFormTemplate) async throws {
+        if failing.contains(.template) { throw Failure() }
+        await vault.saveStarter(template)
+    }
+
     func patchTests(for clientID: UUID) async throws -> [PatchTest] {
         try readOrFail()
         return await vault.patchTests(for: clientID)
