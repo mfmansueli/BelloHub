@@ -62,6 +62,34 @@ final class FormImportUITests: XCTestCase {
         XCTAssertTrue(app.element("formPage.scroll").waitToExist(timeout: 10), "the new form's page did not open")
     }
 
+    /// Form import fidelity (C10): a long document shows which page and how far, above the button, and Stop ends it
+    /// quietly on the first screen.
+    @MainActor
+    func testLongReadShowsItsProgressAndStops() {
+        let app = launch(fixture: "slow", extra: ["-uiNoAI"])
+        app.tapButton("formImport.source.file")
+        let bar = element(app, "formImport.reading")
+        XCTAssertTrue(bar.waitToExist(timeout: 5), "no progress bar while reading")
+        XCTAssertTrue(app.buttons["formImport.reading.stop"].waitToExist(timeout: 5), "no Stop")
+        shot("import-reading")
+        app.tapButton("formImport.reading.stop")
+        XCTAssertTrue(bar.waitToVanish(timeout: 5), "the bar stays after Stop")
+        XCTAssertFalse(element(app, "formImport.error").exists, "Stop is not an error")
+        XCTAssertFalse(app.buttons["formImport.kind.questions"].exists, "a stopped read goes nowhere")
+    }
+
+    /// Form import fidelity (C7): the review counts what the paper asks and marks what to check, keeping it.
+    @MainActor
+    func testReviewSaysWhatToCheck() {
+        let app = launch(fixture: "sample", extra: ["-uiNoAI", "-uiPlan", "active"])
+        app.tapButton("formImport.source.file")
+        app.tapButton("formImport.kind.questions")
+        app.tapButton("formImport.continueButton")
+        XCTAssertTrue(element(app, "formImport.review.summary").waitToExist(timeout: 10), "no summary")
+        XCTAssertTrue(app.buttons["formImport.review.question.1"].exists)
+        shot("import-review")
+    }
+
     @MainActor
     func testUnreadablePaperSaysWhy() {
         let app = launch(fixture: "empty", extra: ["-uiNoAI"])
@@ -79,6 +107,15 @@ final class FormImportUITests: XCTestCase {
         )
         XCTAssertTrue(app.buttons["formImport.source.file"].waitToExist(timeout: 15), "the import did not open")
         return app
+    }
+
+    /// A PNG for a person to look at, only with `TEST_RUNNER_SHOTS_DIR` set.
+    @MainActor
+    private func shot(_ name: String) {
+        guard let path = ProcessInfo.processInfo.environment["SHOTS_DIR"], !path.isEmpty else { return }
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
     }
 
     @MainActor

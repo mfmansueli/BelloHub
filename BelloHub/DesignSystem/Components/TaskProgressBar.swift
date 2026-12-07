@@ -16,6 +16,7 @@ struct TaskProgressBar: View {
     let fraction: Double
     var stopLabel: Text?
     var onStop: (() -> Void)?
+    var stopIdentifier: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
@@ -34,6 +35,7 @@ struct TaskProgressBar: View {
                 Button(action: onStop) { stopLabel }
                     .buttonStyle(.belloQuietLink)
                     .frame(maxWidth: .infinity, alignment: .trailing)
+                    .accessibilityIdentifier(stopIdentifier ?? "")
             }
         }
     }

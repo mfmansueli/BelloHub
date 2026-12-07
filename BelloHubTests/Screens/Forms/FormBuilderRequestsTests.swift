@@ -56,12 +56,13 @@ struct FormBuilderRequestsTests {
         #expect(second.id != first.id && second.question.text.isEmpty && second.number == nil)
     }
 
-    @Test("With 10 photos and files asked, no more requests fit and a request cannot be duplicated")
+    @Test("With 20 photos and files asked, no more requests fit and a request cannot be duplicated")
     func limit() {
         var form = CustomForm(title: "Before your visit", createdAt: formsNow)
         form.questions = [
-            CustomFormQuestion(id: makeID(1), text: "Face", kind: .photoRequest, photo: FormPhotoRequest(count: 4)),
-            CustomFormQuestion(id: makeID(2), text: "Back", kind: .photoRequest, photo: FormPhotoRequest(count: 4)),
+            CustomFormQuestion(id: makeID(1), text: "Face", kind: .photoRequest, photo: FormPhotoRequest(count: 6)),
+            CustomFormQuestion(id: makeID(2), text: "Back", kind: .photoRequest, photo: FormPhotoRequest(count: 6)),
+            CustomFormQuestion(id: makeID(4), text: "Neck", kind: .photoRequest, photo: FormPhotoRequest(count: 6)),
             CustomFormQuestion(id: makeID(3), text: "Exams", kind: .fileRequest, file: FormFileRequest(count: 2))
         ]
         let (viewModel, _) = makeViewModel(form)
@@ -72,22 +73,22 @@ struct FormBuilderRequestsTests {
         #expect(viewModel.editedQuestion == nil)
         let first = form.questions[0]
         let edit = FormBuilderViewModel.QuestionEdit(question: first, original: first, number: 1)
-        #expect(viewModel.requestCounts(for: edit) == 1...4)
+        #expect(viewModel.requestCounts(for: edit) == 1...6)
     }
 
     @Test("A duplicated request keeps its purpose and count, and too many items are said over the form")
     func duplicateKeepsRequest() {
         var form = CustomForm(title: "Before your visit", createdAt: formsNow)
         form.questions = [CustomFormQuestion(
-            id: makeID(1), text: "Face", kind: .photoRequest, photo: FormPhotoRequest(purpose: .after, count: 4)
+            id: makeID(1), text: "Face", kind: .photoRequest, photo: FormPhotoRequest(purpose: .after, count: 6)
         )]
         let copied = CustomFormRules.duplicatingQuestion(makeID(1), in: form)
-        let kept = FormPhotoRequest(purpose: .after, count: 4)
+        let kept = FormPhotoRequest(purpose: .after, count: 6)
         #expect(copied.questions.map(\.photo) == [kept, kept])
         var crowded = copied
-        crowded.questions.append(
-            CustomFormQuestion(text: "More", kind: .photoRequest, photo: FormPhotoRequest(count: 4))
-        )
+        crowded.questions += (0..<2).map { _ in
+            CustomFormQuestion(text: "More", kind: .photoRequest, photo: FormPhotoRequest(count: 6))
+        }
         let (viewModel, _) = makeViewModel(crowded)
         #expect(viewModel.formIssues == [.tooManyItems])
     }

@@ -6,7 +6,7 @@
 #if DEBUG
 import UniformTypeIdentifiers
 
-/// `-uiFormImport sample|health|empty`: a reader that answers with a fixed paper form at once, whatever source she
+/// `-uiFormImport sample|slow|health|empty`: a reader that answers with a fixed paper form at once, whatever source she
 /// picks, because a UI test can drive neither the document camera nor the file importer. DEBUG only.
 struct ScriptedFormTextReader: FormTextReading {
     let fixture: String
@@ -39,6 +39,7 @@ struct ScriptedFormTextReader: FormTextReading {
         "Do you use any acids on your skin? ( ) Yes ( ) No",
         "Skin type: dry, oily, combination",
         "Products you use at home:",
+        "Treatments you had: ( ) Peeling ( ) Laser ( ) Microneedling",
         "Signature: ____________"
     ]
 

@@ -84,7 +84,15 @@ struct FormImportCorpusTests {
         var score: FormImportCorpusScore
     }
 
-    static func run(_ fixture: String) async throws -> Run {
+    /// The fixture read by the real reader, as the app reads it.
+    static func read(_ fixture: String) async throws -> FormReadText {
+        let name = (fixture as NSString).deletingPathExtension
+        let bundle = Bundle(for: BundleToken.self)
+        let url = try #require(bundle.url(forResource: name, withExtension: (fixture as NSString).pathExtension))
+        return try await FormTextReader().read(.file(url))
+    }
+
+    static func run(_ fixture: String, writes: Bool = true) async throws -> Run {
         let name = (fixture as NSString).deletingPathExtension
         let bundle = Bundle(for: BundleToken.self)
         let url = try #require(bundle.url(forResource: name, withExtension: (fixture as NSString).pathExtension))
@@ -99,8 +107,10 @@ struct FormImportCorpusTests {
         let score = FormImportCorpusScore(
             fixture: fixture, golden: golden, actual: actual, draft: draft, progressIsWhole: whole
         )
-        writeActual(actual, name: name)
-        writeLayout(read.layout, name: name)
+        if writes {
+            writeActual(actual, name: name)
+            writeLayout(read.layout, name: name)
+        }
         return Run(golden: golden, actual: actual, draft: draft, score: score)
     }
 

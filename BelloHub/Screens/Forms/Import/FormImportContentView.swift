@@ -123,7 +123,8 @@ struct FormImportContentView: View {
                 label: viewModel.readProgress.map { Text(FormImportWording.progress($0)) }
                     ?? Text("formImport.reading"),
                 fraction: viewModel.readProgress?.fraction ?? 0,
-                stopLabel: Text("formImport.progress.stop"), onStop: viewModel.cancelReading
+                stopLabel: Text("formImport.progress.stop"), onStop: viewModel.cancelReading,
+                stopIdentifier: "formImport.reading.stop"
             )
             .accessibilityIdentifier("formImport.reading")
         }
