@@ -237,6 +237,8 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
             const others = Object.entries(state.answers).filter(([key]) => key !== question.key);
             set({ answers: Object.fromEntries(value === undefined ? others : [...others, [question.key, value]]) });
           }}
+          detail={state.details[question.key] ?? ''}
+          onDetailChange={(text) => { set({ details: { ...state.details, [question.key]: text } }); }}
         />
       ))}
 

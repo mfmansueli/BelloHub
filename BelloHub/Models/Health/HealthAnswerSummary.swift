@@ -51,6 +51,10 @@ enum HealthAnswerSummary {
             guard let value = value(of: answer, question: question, labels: labels, list: list) else {
                 return Row(key: key, name: question?.name ?? key, value: labels.notAnswered, isAnswered: false)
             }
+            // A yes with the details the client wrote under it (12.2, D198): "Yes · Twice, on the chin".
+            if answer == .yes, let detail = form.details?[key] {
+                return Row(key: key, name: question?.name ?? key, value: "\(value) · \(detail)", isAnswered: true)
+            }
             return Row(key: key, name: question?.name ?? key, value: value, isAnswered: true)
         }
     }

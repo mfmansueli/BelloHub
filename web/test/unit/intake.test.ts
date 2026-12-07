@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { FormContext, FormQuestion } from '../../src/api/types';
-import { EMPTY_INTAKE, buildIntakePayload, intakeProblems, isAnswered, toggleChoice, visibleQuestions, type IntakeState } from '../../src/routes/form/payload';
+import { EMPTY_INTAKE, buildIntakePayload, hasIntakeAnswers, intakeProblems, isAnswered, showsDetails, toggleChoice, visibleQuestions, type IntakeState } from '../../src/routes/form/payload';
 import { groupByDay } from '../../src/app/booking/slotDays';
 
 function question(key: string, extra: Partial<FormQuestion> = {}): FormQuestion {
@@ -133,5 +133,38 @@ describe('groupByDay', () => {
     const slots = ['2026-03-05T10:00:00.000Z', '2026-03-04T10:00:00.000Z'];
     groupByDay(slots, 'UTC');
     expect(slots[0]).toBe('2026-03-05T10:00:00.000Z');
+  });
+});
+
+describe('"If yes, ask for details" (12.2, D198)', () => {
+  const keloid = question('own.keloid', { kind: 'yesNo', asksDetails: true });
+  const plain = question('own.plain', { kind: 'yesNo' });
+  const withDetails: FormQuestion[] = [keloid, plain];
+  const context = (): FormContext => ({ ...makeContext(), intake: { ...makeContext().intake, questions: withDetails } });
+  const now = new Date('2026-12-07T10:00:00Z');
+
+  it('the field shows only under a yes of a question that asks for details', () => {
+    expect(showsDetails(keloid, true)).toBe(true);
+    expect(showsDetails(keloid, false)).toBe(false);
+    expect(showsDetails(keloid, undefined)).toBe(false);
+    expect(showsDetails(plain, true)).toBe(false);
+  });
+
+  it('the detail travels beside its yes, trimmed; an empty one is left out', () => {
+    const state: IntakeState = { ...EMPTY_INTAKE, answers: { 'own.keloid': true, 'own.plain': true }, details: { 'own.keloid': '  Twice, on the chin ', 'own.plain': 'not asked' } };
+    const payload = buildIntakePayload(state, { context: context(), localeId: 'en', now });
+    expect(payload.details).toEqual({ 'own.keloid': 'Twice, on the chin' });
+    const blank = buildIntakePayload({ ...state, details: { 'own.keloid': '   ' } }, { context: context(), localeId: 'en', now });
+    expect(blank.details).toBeUndefined();
+  });
+
+  it('a detail written before the answer turned to no stays behind', () => {
+    const state: IntakeState = { ...EMPTY_INTAKE, answers: { 'own.keloid': false }, details: { 'own.keloid': 'Twice' } };
+    expect(buildIntakePayload(state, { context: context(), localeId: 'en', now }).details).toBeUndefined();
+  });
+
+  it('a detail alone counts as something leaving the page would lose', () => {
+    expect(hasIntakeAnswers({ ...EMPTY_INTAKE, details: { 'own.keloid': 'Twice' } })).toBe(true);
+    expect(hasIntakeAnswers({ ...EMPTY_INTAKE, details: { 'own.keloid': '  ' } })).toBe(false);
   });
 });

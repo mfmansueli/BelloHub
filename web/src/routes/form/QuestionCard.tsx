@@ -12,17 +12,20 @@ import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { pickLocalized, type LocaleId } from '../../lib/locales';
 import { langAttribute } from '../../lib/text';
-import { isAnswered, toggleChoice } from './payload';
+import { isAnswered, showsDetails, toggleChoice } from './payload';
 
 interface Props {
   readonly question: FormQuestion;
   readonly value: AnswerValue | undefined;
   readonly onChange: (value: AnswerValue | undefined) => void;
+  /** What she wrote under her yes, when the question asks for details (12.2, D198). */
+  readonly detail?: string;
+  readonly onDetailChange?: (text: string) => void;
   readonly pageDefault: LocaleId;
   readonly showError: boolean;
 }
 
-export function QuestionCard({ question, value, onChange, pageDefault, showError }: Props): JSX.Element {
+export function QuestionCard({ question, value, onChange, detail = '', onDetailChange, pageDefault, showError }: Props): JSX.Element {
   const { t, locale } = useI18n();
   const label = pickLocalized(question.label, locale, pageDefault);
   const hint = pickLocalized(question.hint, locale, pageDefault);
@@ -58,6 +61,22 @@ export function QuestionCard({ question, value, onChange, pageDefault, showError
           onChange={(next) => { onChange(next === 'yes'); }}
           testId={`answer-${question.key}`}
         />
+      ) : null}
+
+      {showsDetails(question, value) && onDetailChange !== undefined ? (
+        <div class="mt-md">
+          <TextArea
+            label={t('cl4.details')}
+            value={detail}
+            onInput={onDetailChange}
+            placeholder={t('cl4.writeHere')}
+            sensitive
+            optional
+            rows={3}
+            maxLength={2000}
+            testId={`answer-${question.key}-details`}
+          />
+        </div>
       ) : null}
 
       {question.kind === 'choice' ? (

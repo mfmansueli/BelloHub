@@ -21,7 +21,7 @@ struct WelcomeLoopPauseButton: View {
                 .foregroundStyle(Palette.ink)
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 .background(Palette.roundFill, in: Circle())
-                .overlay(Circle().strokeBorder(Palette.roundEdge, lineWidth: 1))
+                .contrastEdge(Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)

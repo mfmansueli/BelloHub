@@ -32,7 +32,9 @@ struct FormsHostPresenter: ViewModifier {
                 )
             }
             .belloSheet(isPresented: $host.importsOwnForm, onDismiss: host.importDismissed) {
-                FormImportView(onSaved: host.imported, onConsent: host.makeConsent)
+                FormImportView(
+                    onSaved: host.imported, onConsent: host.makeConsent, lacksPro: !host.access.canCreate
+                )
             }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(

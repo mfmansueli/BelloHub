@@ -18,6 +18,9 @@ struct IntakePayload: Equatable, Sendable {
     /// The template version the client answered; nil when the page sent something that is not a number.
     let formVersion: Int?
     let answers: [String: HealthAnswer]
+    /// What the client wrote under a yes whose question asks for details (12.2, D198), by question key. Empty when the
+    /// page sent none; a detail without a yes beside it is dropped.
+    var details: [String: String] = [:]
     let isForMinor: Bool
     let minorName: String?
     /// Schema 1 only.
@@ -45,6 +48,7 @@ struct IntakePayload: Equatable, Sendable {
             }
             answers[key] = answer
         }
+        let details = Self.details(object["details"], answers: answers)
         let version = object["formVersion"]
         let formVersion = (version as? Int)
             ?? (version as? String).flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }
@@ -55,11 +59,25 @@ struct IntakePayload: Equatable, Sendable {
             localeId: object["localeId"] as? String,
             formVersion: formVersion,
             answers: answers,
+            details: details,
             isForMinor: object["isForMinor"] as? Bool ?? false,
             minorName: (object["minorName"] as? String).flatMap { $0.isEmpty ? nil : $0 },
             clientName: (object["clientName"] as? String).flatMap { $0.isEmpty ? nil : $0 },
             submittedAt: (object["submittedAt"] as? String).flatMap(PayloadInstant.parse)
         )
+    }
+
+    /// The details of the yes answers: text only, trimmed, and only beside a yes. Anything else in the field is left
+    /// out rather than failing the whole form (an older or newer page may send another shape).
+    static func details(_ raw: Any?, answers: [String: HealthAnswer]) -> [String: String] {
+        guard let raw = raw as? [String: Any] else { return [:] }
+        var details: [String: String] = [:]
+        for (key, value) in raw where answers[key] == .yes {
+            guard let text = (value as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty
+            else { continue }
+            details[key] = text
+        }
+        return details
     }
 }
 

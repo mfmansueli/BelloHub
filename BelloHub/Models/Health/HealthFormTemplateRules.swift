@@ -101,7 +101,8 @@ enum HealthFormTemplateRules {
             }
             let kind: HealthQuestionKind = question.kind == .choices && options.count < 2 ? .text : question.kind
             return HealthOwnQuestion(
-                key: question.key, prompt: prompt, kind: kind, options: options, isRequired: question.isRequired
+                key: question.key, prompt: prompt, kind: kind, options: options, isRequired: question.isRequired,
+                asksDetails: question.asksDetails
             )
         }
     }

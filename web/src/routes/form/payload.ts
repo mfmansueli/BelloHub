@@ -8,15 +8,23 @@ import type { AnswerValue, ConsentSignaturePayload, IntakePayload } from '../../
 
 export interface IntakeState {
   readonly answers: Readonly<Record<string, AnswerValue>>;
+  /** What she wrote under a yes whose question asks for details (12.2, D198), by question key. */
+  readonly details: Readonly<Record<string, string>>;
   readonly isForMinor: boolean;
   readonly minorName: string;
 }
 
 export const EMPTY_INTAKE: IntakeState = {
   answers: {},
+  details: {},
   isForMinor: false,
   minorName: '',
 };
+
+/** The details field shows under a yes of a question that asks for them. */
+export function showsDetails(question: FormQuestion, value: AnswerValue | undefined): boolean {
+  return question.kind === 'yesNo' && question.asksDetails === true && value === true;
+}
 
 export function visibleQuestions(questions: readonly FormQuestion[], isForMinor: boolean): FormQuestion[] {
   return questions.filter((question) => question.audience === undefined || (question.audience === 'minor') === isForMinor);
@@ -31,7 +39,7 @@ export function isAnswered(value: AnswerValue | undefined): boolean {
 
 /** Something is written or chosen that leaving the page would lose. */
 export function hasIntakeAnswers(state: IntakeState): boolean {
-  return Object.values(state.answers).some(isAnswered) || state.minorName.trim() !== '';
+  return Object.values(state.answers).some(isAnswered) || Object.values(state.details).some((text) => text.trim() !== '') || state.minorName.trim() !== '';
 }
 
 /** `none` is exclusive in a multiple choice: choosing it clears the others, choosing another clears it. */
@@ -161,10 +169,14 @@ export function buildConsentSignaturePayload(state: ConsentState, consent: Publi
 export function buildIntakePayload(state: IntakeState, input: BuildContext): IntakePayload {
   const visible = visibleQuestions(input.context.intake.questions, state.isForMinor);
   const answers: Record<string, AnswerValue> = {};
+  const details: Record<string, string> = {};
   for (const question of visible) {
     const value = state.answers[question.key];
     // An unanswered optional question is left out, never sent as an empty string.
     if (value !== undefined && isAnswered(value)) answers[question.key] = typeof value === 'string' ? value.trim() : value;
+    // A detail travels only beside the yes it explains: written, then the answer changed to no, it stays behind.
+    const detail = state.details[question.key]?.trim() ?? '';
+    if (showsDetails(question, value) && detail !== '') details[question.key] = detail;
   }
   return {
     schema: 2,
@@ -173,6 +185,7 @@ export function buildIntakePayload(state: IntakeState, input: BuildContext): Int
     localeId: input.localeId,
     formVersion: input.context.intake.formVersion,
     answers,
+    ...(Object.keys(details).length === 0 ? {} : { details }),
     isForMinor: state.isForMinor,
     ...(state.isForMinor ? { minorName: state.minorName.trim() } : {}),
     submittedAt: input.now.toISOString(),

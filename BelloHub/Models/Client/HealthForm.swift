@@ -22,4 +22,7 @@ struct HealthForm: Identifiable, Hashable, Codable, Sendable {
     // Encrypted at rest.
     var answers: [String: HealthAnswer]
     var minorName: String?
+    /// What the client wrote under a yes whose question asks for details (12.2, D198), by question key. Nil in forms
+    /// stored before it, and when she wrote none.
+    var details: [String: String]?
 }

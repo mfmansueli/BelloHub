@@ -26,6 +26,8 @@ extension PublishProfileRequest {
         var options: [Option]?
         /// True for her own question with "Required" on (12.2); absent otherwise, as the page reads a missing value.
         var required: Bool?
+        /// True for her own yes or no question with "If yes, ask for details" on (12.2, D198): a yes opens a text box.
+        var asksDetails: Bool?
     }
 
     struct Option: Encodable, Equatable, Sendable {

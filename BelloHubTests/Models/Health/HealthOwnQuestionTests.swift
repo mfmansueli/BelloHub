@@ -94,6 +94,38 @@ struct HealthOwnQuestionTests {
         #expect(!json.contains("required"))
     }
 
+    @Test("Ask details if yes (12.2, D198): stored only when on, yes or no only, kept by cleaning, sent to the page")
+    func asksDetails() throws {
+        let plain = try JSONEncoder().encode(keloids)
+        #expect(String(bytes: plain, encoding: .utf8)?.contains("asksDetails") == false)
+        let asking = HealthOwnQuestion(key: "own.d", prompt: "Keloids?", kind: .yesNo, asksDetails: true)
+        #expect(try JSONDecoder().decode(HealthOwnQuestion.self, from: JSONEncoder().encode(asking)) == asking)
+        #expect(HealthFormTemplateRules.cleaned([asking]).first?.asksDetails == true)
+        #expect(HealthOwnQuestion(prompt: "Notes", kind: .text, asksDetails: true).asksDetails == false)
+
+        let publication = HealthFormPublication(
+            template: template(own: [keloids, asking]), catalogs: [.en: makeHealthCatalog()], noneLabels: [:]
+        )
+        let questions = try #require(PublishPayloads.intake(publication, locales: [.en])).template.questions
+        #expect(questions.map(\.asksDetails) == [nil, nil, true])
+    }
+
+    @Test("The details the page sends come back beside their yes only, trimmed (12.2, D198)")
+    func detailsDecoded() throws {
+        let plaintext = Data("""
+        {"schema":2,"bookingId":"bk-1","localeId":"en","formVersion":"3",\
+        "answers":{"own.d":true,"own.n":false},\
+        "details":{"own.d":"  Twice, on the chin ","own.n":"stale","own.x":"no answer","own.e":7},\
+        "isForMinor":false,"submittedAt":"2026-10-08T14:03:21.000Z"}
+        """.utf8)
+        let payload = try IntakePayload.decode(plaintext)
+        #expect(payload.details == ["own.d": "Twice, on the chin"])
+        let without = try IntakePayload.decode(Data("""
+        {"schema":2,"bookingId":"bk-1","answers":{"own.d":true},"isForMinor":false}
+        """.utf8))
+        #expect(without.details.isEmpty)
+    }
+
     @Test("A client's answer to her question shows with her words")
     func answers() {
         let form = makeHealthForm(answers: ["own.k": .yes])

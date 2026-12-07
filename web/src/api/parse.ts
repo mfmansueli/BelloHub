@@ -435,6 +435,7 @@ export function questionsOf(template: unknown): FormQuestion[] {
       label,
       ...(hint === undefined ? {} : { hint }),
       ...(value['required'] === true ? { required: true } : {}),
+      ...(value['asksDetails'] === true && kind === 'yesNo' ? { asksDetails: true } : {}),
       ...(options === undefined ? {} : { options }),
       ...(value['audience'] === 'adult' || value['audience'] === 'minor' ? { audience: value['audience'] } : {}),
     });

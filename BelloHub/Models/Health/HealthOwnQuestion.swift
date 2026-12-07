@@ -25,20 +25,25 @@ struct HealthOwnQuestion: Identifiable, Hashable, Codable, Sendable {
     /// `required` on an intake question). Off unless she turns it on, and not stored while off, so the versions
     /// stored before the switch keep their shape and read as not required.
     var isRequired: Bool
+    /// "If yes, ask for details" (12.2, D198): a yes opens a text field on the booking page, and what the client writes
+    /// there comes back with her yes (`HealthForm.details`). Yes or no questions only; not stored while off, like
+    /// `isRequired`.
+    var asksDetails: Bool
 
     var id: String { key }
 
     init(key: String = HealthOwnQuestion.makeKey(), prompt: String, kind: HealthQuestionKind,
-         options: [HealthOption] = [], isRequired: Bool = false) {
+         options: [HealthOption] = [], isRequired: Bool = false, asksDetails: Bool = false) {
         self.key = key
         self.prompt = prompt
         self.kind = kind
         self.options = kind == .choices ? options : []
         self.isRequired = isRequired
+        self.asksDetails = kind == .yesNo && asksDetails
     }
 
     private enum CodingKeys: String, CodingKey {
-        case key, prompt, kind, options, isRequired
+        case key, prompt, kind, options, isRequired, asksDetails
     }
 
     init(from decoder: any Decoder) throws {
@@ -48,6 +53,7 @@ struct HealthOwnQuestion: Identifiable, Hashable, Codable, Sendable {
         kind = try container.decode(HealthQuestionKind.self, forKey: .kind)
         options = try container.decode([HealthOption].self, forKey: .options)
         isRequired = try container.decodeIfPresent(Bool.self, forKey: .isRequired) ?? false
+        asksDetails = try container.decodeIfPresent(Bool.self, forKey: .asksDetails) ?? false
     }
 
     func encode(to encoder: any Encoder) throws {
@@ -57,6 +63,7 @@ struct HealthOwnQuestion: Identifiable, Hashable, Codable, Sendable {
         try container.encode(kind, forKey: .kind)
         try container.encode(options, forKey: .options)
         if isRequired { try container.encode(true, forKey: .isRequired) }
+        if asksDetails { try container.encode(true, forKey: .asksDetails) }
     }
 
     static func makeKey(_ id: UUID = UUID()) -> String {

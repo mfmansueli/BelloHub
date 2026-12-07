@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formTemplates.own.asksDetails",
+   "Switch on her own yes-or-no health question (canvas 12.2): when the client answers yes, the booking page opens a text box for details.",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details",
+   "If yes, ask for details"
+  ],
+  [
+   "formTemplates.own.asksDetails.hint",
+   "Line under the switch formTemplates.own.asksDetails: what the client sees.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client.",
+   "A yes opens a text box for the client."
+  ]
+ ]
+}

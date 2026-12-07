@@ -36,6 +36,8 @@ struct ChoiceCard: View {
     var reservesTrailing = false
     /// The title's words, measured by the `.tile` and `.checklist` layouts so none is ever cut; empty when not given.
     var words: [String] = []
+    /// A badge under the words ("Pro" with its lock), so a choice says up front what it asks for.
+    var badge: LabelBadge?
     let action: () -> Void
 
     @Environment(\.motionPolicy) private var policy
@@ -58,10 +60,11 @@ struct ChoiceCard: View {
     /// without its bidi isolates), or a localized key.
     init(
         title: Text, subtitle: Text? = nil, icon: Icon? = nil, detail: Text? = nil,
-        layout: Layout = .row, reservesTrailing: Bool = false, words: [String] = [], isSelected: Bool,
-        identifier: String? = nil, action: @escaping () -> Void
+        layout: Layout = .row, reservesTrailing: Bool = false, words: [String] = [], badge: LabelBadge? = nil,
+        isSelected: Bool, identifier: String? = nil, action: @escaping () -> Void
     ) {
         self.title = title
+        self.badge = badge
         self.subtitle = subtitle
         self.icon = icon
         self.detail = detail
@@ -173,6 +176,7 @@ struct ChoiceCard: View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             titleText
             subtitleText
+            if let badge { badge.padding(.top, Spacing.xxs) }
         }
     }
 

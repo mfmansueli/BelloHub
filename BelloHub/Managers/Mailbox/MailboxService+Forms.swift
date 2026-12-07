@@ -40,7 +40,8 @@ extension MailboxService {
             let form = HealthForm(
                 id: UUID(), clientID: clientID, formVersion: version, filledBy: .client,
                 isForMinor: payload.isForMinor, signedAt: payload.submittedAt ?? item.createdAt,
-                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
+                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName,
+                details: payload.details.isEmpty ? nil : payload.details
             )
             let imported = try await repository.importHealthForm(form)
             if let link {

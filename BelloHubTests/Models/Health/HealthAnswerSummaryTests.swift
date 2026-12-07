@@ -39,6 +39,14 @@ struct HealthAnswerSummaryTests {
         #expect(result[1].value == "Not answered" && !result[1].isAnswered)
     }
 
+    @Test("A yes shows the details the client wrote under it (12.2, D198); a no never does")
+    func yesWithDetails() {
+        var form = makeHealthForm(answers: ["pregnancy": .yes, "medication": .no])
+        form.details = ["pregnancy": "Five months", "medication": "Left from a yes she took back"]
+        let result = rows(form, template: makeHealthTemplate(keys: ["medication", "pregnancy"]))
+        #expect(result.map(\.value) == ["No", "Yes · Five months"])
+    }
+
     @Test("A note that was written shows, trimmed")
     func note() {
         let form = makeHealthForm(answers: ["notes": .text("  Sensitive around the eyes ")])

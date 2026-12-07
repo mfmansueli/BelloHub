@@ -36,6 +36,8 @@ final class FormImportViewModel {
     /// What the door and the review say about Apple Intelligence on this iPhone (D189).
     let availability: FormDraftModelAvailability
     let allowsConsent: Bool
+    /// She has no Pro: the choices that need it say so before she picks one (D197), not only at Save.
+    let lacksPro: Bool
 
     // MARK: - Dependencies
 
@@ -57,6 +59,7 @@ final class FormImportViewModel {
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         locale: Locale = .current,
         allowsConsent: Bool = false,
+        lacksPro: Bool = false,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.reader = reader
@@ -68,12 +71,18 @@ final class FormImportViewModel {
         self.catalogProvider = catalogProvider
         self.locale = locale
         self.allowsConsent = allowsConsent
+        self.lacksPro = lacksPro
         self.now = now
     }
 
     /// The choices of "What is it?": the consent only when the consent package handles it.
     var kinds: [FormImportKind] {
         FormImportKind.allCases.filter { $0 != .consent || allowsConsent }
+    }
+
+    /// The choice shows the Pro badge: it needs Pro and she has none.
+    func showsPro(_ kind: FormImportKind) -> Bool {
+        lacksPro && kind.needsPro
     }
 
     // MARK: - Reading

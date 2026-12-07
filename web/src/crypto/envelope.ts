@@ -123,6 +123,8 @@ export interface IntakePayload {
   readonly localeId: string;
   readonly formVersion: string;
   readonly answers: Readonly<Record<string, AnswerValue>>;
+  /** What she wrote under a yes whose question asks for details (12.2, D198), by question key; absent when none. */
+  readonly details?: Readonly<Record<string, string>>;
   readonly isForMinor: boolean;
   /** The name of the person under 18 the visit is for (a question of the form, not a signature). */
   readonly minorName?: string;

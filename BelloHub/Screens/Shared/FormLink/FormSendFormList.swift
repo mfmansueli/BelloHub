@@ -23,8 +23,11 @@ struct FormSendFormList: View {
     @ViewBuilder
     private var list: some View {
         if viewModel.choices.isEmpty, !viewModel.formsFailed {
+            // Asking for a signature lists her consents only: with none yet it says so in its own words.
+            let isSignature = viewModel.purpose == .signature
             InlineNotice(
-                style: .info, title: "formSend.empty.title", message: "formSend.empty.message", icon: .document
+                style: .info, title: isSignature ? "consentSend.empty.title" : "formSend.empty.title",
+                message: isSignature ? "consentSend.empty.message" : "formSend.empty.message", icon: .document
             )
                 .accessibilityIdentifier("formSend.empty")
         }

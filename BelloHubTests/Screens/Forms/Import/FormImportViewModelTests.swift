@@ -53,6 +53,22 @@ struct FormImportViewModelTests {
         #expect(viewModel.kinds == [.health, .questions])
     }
 
+    @Test("Without Pro, Other questions and Consent carry the Pro badge up front; the health form never does")
+    func proBadges() {
+        let forms = FormsService(repository: InMemoryClientRecordRepository(), access: { FormsAccess(hasPro: false) })
+        let make = { (lacksPro: Bool) in
+            FormImportViewModel(
+                reader: FakeFormTextReader(lines: self.lines), model: FakeFormDraftModel(.deviceNotEligible),
+                forms: forms, templates: nil, professions: [], catalogProvider: FakeHealthFormCatalogProvider(),
+                allowsConsent: true, lacksPro: lacksPro
+            )
+        }
+        let withoutPro = make(true)
+        #expect(withoutPro.kinds.filter(withoutPro.showsPro) == [.questions, .consent])
+        let withPro = make(false)
+        #expect(withPro.kinds.filter(withPro.showsPro).isEmpty)
+    }
+
     @Test("Other questions: the review gets the paper's title and questions, and saving makes her form")
     func questions() async throws {
         let (viewModel, repository) = makeModel()

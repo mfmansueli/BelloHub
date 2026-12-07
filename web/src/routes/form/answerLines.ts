@@ -7,7 +7,7 @@ import type { Translate } from '../../i18n';
 import { pickLocalized, type LocaleId } from '../../lib/locales';
 import { langAttribute } from '../../lib/text';
 import { answerOf, fixedAnswer, type Drafts } from './customForm';
-import { isAnswered, visibleQuestions, type IntakeState } from './payload';
+import { isAnswered, showsDetails, visibleQuestions, type IntakeState } from './payload';
 
 export interface AnswerLine {
   readonly key: string;
@@ -57,7 +57,10 @@ export function intakeLines(t: Translate, locale: LocaleId, pageDefault: LocaleI
     const value = state.answers[question.key];
     if (value === undefined || !isAnswered(value)) return [];
     const label = pickLocalized(question.label, locale, pageDefault);
-    return [{ key: question.key, question: label?.text ?? question.key, lang: langAttribute(label, locale), answer: intakeText(t, locale, pageDefault, question, value) }];
+    // A yes keeps the details she wrote under it, so the copy loses nothing (12.2, D198).
+    const detail = showsDetails(question, value) ? (state.details[question.key]?.trim() ?? '') : '';
+    const answer = intakeText(t, locale, pageDefault, question, value);
+    return [{ key: question.key, question: label?.text ?? question.key, lang: langAttribute(label, locale), answer: detail === '' ? answer : `${answer} · ${detail}` }];
   });
   const minorName = state.minorName.trim();
   return state.isForMinor && minorName !== '' ? [...lines, { key: 'minorName', question: t('cl4.minor.name'), answer: minorName }] : lines;

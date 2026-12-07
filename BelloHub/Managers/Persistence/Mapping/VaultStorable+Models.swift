@@ -108,7 +108,7 @@ extension AvatarPhoto: VaultStorable {
 
 extension HealthForm: VaultStorable {
     static var kind: VaultKind { .healthForm }
-    static var sensitiveKeys: Set<String> { ["answers", "minorName"] }
+    static var sensitiveKeys: Set<String> { ["answers", "minorName", "details"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, dateA: signedAt, textKey: importedFromItemID)

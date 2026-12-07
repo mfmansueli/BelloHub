@@ -18,12 +18,14 @@ struct FormImportView: View {
     var onSaved: (FormImportSaved) -> Void = { _ in }
     /// The consent choice hands the text to the consent package (section G); nil hides the choice.
     var onConsent: ((FormReadText) -> Void)?
+    /// She has no Pro: "Other questions" and "Consent" carry the Pro badge from the start (D197).
+    var lacksPro = false
 
     var body: some View {
         FormImportContentView(viewModel: FormImportViewModel(
             reader: Self.reader(), model: AppleIntelligenceFormDraftModel.make(), forms: forms,
             templates: vault.repository, professions: profile.profile?.professions ?? [], locale: locale,
-            allowsConsent: onConsent != nil
+            allowsConsent: onConsent != nil, lacksPro: lacksPro
         ), onSaved: onSaved, onConsent: onConsent)
     }
 

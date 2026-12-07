@@ -106,7 +106,7 @@ struct RoundActionRow: View {
             .foregroundStyle(action.isMain ? Palette.onAction : Palette.ink)
             .frame(width: Self.side, height: Self.side)
             .background(action.isMain ? Palette.action : Palette.roundFill, in: Circle())
-            .overlay { Circle().strokeBorder(action.isMain ? .clear : Palette.roundEdge, lineWidth: 1) }
+            .contrastEdge(Circle(), isActive: !action.isMain)
     }
 }
 

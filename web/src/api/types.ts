@@ -650,6 +650,8 @@ export interface FormQuestion {
   readonly label: LocalizedText;
   readonly hint?: LocalizedText;
   readonly required?: boolean;
+  /** A yes or no question of hers with "If yes, ask for details" on (12.2, D198): a yes opens a text field. */
+  readonly asksDetails?: boolean;
   readonly options?: readonly { readonly value: string; readonly label: LocalizedText }[];
   /** Shown only for an adult visit or only for a minor's. */
   readonly audience?: 'adult' | 'minor';

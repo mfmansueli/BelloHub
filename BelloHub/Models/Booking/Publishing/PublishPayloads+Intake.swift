@@ -43,10 +43,14 @@ extension PublishPayloads {
             optionKeys += keys.filter { !optionKeys.contains($0) }
         }
         guard let kind, !labels.isEmpty else { return nil }
-        let required: Bool? = form.template.ownQuestions.first { $0.key == key }?.isRequired == true ? true : nil
+        let own = form.template.ownQuestions.first { $0.key == key }
+        let required: Bool? = own?.isRequired == true ? true : nil
         switch kind {
         case .yesNo:
-            return .init(key: key, kind: "yesNo", label: labels, options: nil, required: required)
+            let asksDetails: Bool? = own?.asksDetails == true ? true : nil
+            return .init(
+                key: key, kind: "yesNo", label: labels, options: nil, required: required, asksDetails: asksDetails
+            )
         case .text:
             return .init(key: key, kind: "text", label: labels, options: nil, required: required)
         case .choices:

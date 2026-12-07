@@ -49,7 +49,7 @@ struct NoticeStack<Notice: Identifiable, Row: View>: View {
                 .padding(.horizontal, Spacing.sm)
                 .frame(minWidth: 32, minHeight: 32)
                 .background(Palette.roundFill, in: Capsule())
-                .overlay { Capsule().strokeBorder(Palette.roundEdge, lineWidth: 1) }
+                .contrastEdge(Capsule())
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Rectangle())
         }

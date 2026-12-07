@@ -21,6 +21,8 @@ struct FormImportKindView: View {
                     ForEach(viewModel.kinds) { kind in
                         ChoiceCard(
                             title: Text(kind.title), subtitle: Text(kind.detail),
+                            badge: viewModel.showsPro(kind)
+                                ? LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock) : nil,
                             isSelected: viewModel.kind == kind, identifier: "formImport.kind.\(kind.rawValue)"
                         ) { viewModel.kind = kind }
                     }

@@ -49,6 +49,7 @@ struct HealthOwnQuestionSheet: View {
                     )
                 }
                 if question.kind == .choices { optionsSection }
+                if question.kind == .yesNo { detailsSection }
                 requiredSection
                 previewSection
                 if !isNew {
@@ -100,6 +101,17 @@ struct HealthOwnQuestionSheet: View {
         }
     }
 
+    /// "If yes, ask for details" (12.2, D198): a yes opens a text field on the booking page.
+    private var detailsSection: some View {
+        Section {
+            ToggleRow(
+                title: LocalizedStringResource("formTemplates.own.asksDetails").resolved(in: locale),
+                subtitle: LocalizedStringResource("formTemplates.own.asksDetails.hint").resolved(in: locale),
+                isOn: $question.asksDetails, identifier: "formTemplates.own.asksDetails", insetsContent: false
+            )
+        }
+    }
+
     /// "Required" (12.2): the booking page waits for an answer before it sends the form.
     private var requiredSection: some View {
         Section {
@@ -147,6 +159,7 @@ struct HealthOwnQuestionSheet: View {
             get: { question.kind },
             set: { kind in
                 question.kind = kind
+                if kind != .yesNo { question.asksDetails = false }
                 if kind == .choices, question.options.isEmpty {
                     question.options = [HealthOption(key: "o1", name: ""), HealthOption(key: "o2", name: "")]
                 }

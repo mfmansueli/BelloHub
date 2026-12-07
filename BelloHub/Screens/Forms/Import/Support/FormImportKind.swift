@@ -22,6 +22,9 @@ enum FormImportKind: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// A form of her questions and a consent by link are hers to make with Pro (D121); the health form is free.
+    var needsPro: Bool { self != .health }
+
     var detail: LocalizedStringResource {
         switch self {
         case .health: LocalizedStringResource("formImport.kind.health.detail")
