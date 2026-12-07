@@ -161,18 +161,18 @@
   [
    "tags.duplicates.message",
    "Client tags list, the question after tapping tags.duplicates.line: what merging does. The first copy in her list stays, with its color.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag.",
-   "Each one stays once, as the first copy on your list, with its color. Clients with either copy keep the tag."
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag.",
+   "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
   ],
   [
    "duplicates.confirm.title",
@@ -188,7 +188,7 @@
    "Merge the copies?",
    "Merge the copies?",
    "Merge the copies?",
-   "Merge the copies?"
+   "Merge the copies؟"
   ],
   [
    "duplicates.merge",
