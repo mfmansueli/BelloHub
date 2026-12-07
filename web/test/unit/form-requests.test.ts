@@ -27,7 +27,7 @@ import type { PublicForm, PublicFormQuestion } from '../../src/api/types';
 import { NO_ITEMS, firstRequestProblem, itemEntries, itemRefs, photoRequestOf, fileRequestOf } from '../../src/routes/form/requests/formRequests';
 
 function makePhotoRequest(change: Partial<PhotoRequest> = {}): PhotoRequest {
-  return { id: 'face', text: 'Face photos', details: '', purpose: 'before', count: 3, isRequired: true, showTips: true, ...change };
+  return { id: 'face', text: 'Face photos', details: '', purpose: 'before', count: 3, isRequired: true, showTips: true, labels: [], ...change };
 }
 
 function makeFileRequest(change: Partial<FileRequest> = {}): FileRequest {
@@ -43,9 +43,9 @@ function makeFiles(count: number): PickedFile[] {
 }
 
 describe('photo and file requests', () => {
-  it('keeps counts inside the builder limits: photos 1 to 4, files 1 to 3', () => {
+  it('keeps counts inside the builder limits: photos 1 to 6, files 1 to 3', () => {
     expect(clampCount(0, PHOTO_COUNT)).toBe(1);
-    expect(clampCount(9, PHOTO_COUNT)).toBe(4);
+    expect(clampCount(9, PHOTO_COUNT)).toBe(6);
     expect(clampCount(Number.NaN, FILE_COUNT)).toBe(1);
     expect(clampCount(2.6, FILE_COUNT)).toBe(3);
   });
@@ -80,12 +80,12 @@ describe('photo and file requests', () => {
     expect(fileVerdict({ name: 'movie.mov', type: 'video/quicktime', size: 10 })).toEqual({ refused: 'type' });
   });
 
-  it('asks for the authorization only when something is about to be sent, and caps a form at ten items', () => {
+  it('asks for the authorization only when something is about to be sent, and caps a form at twenty items', () => {
     expect(needsAuthorization([], [])).toBe(false);
     expect(needsAuthorization(makePhotos(1), [])).toBe(true);
     expect(needsAuthorization([], makeFiles(1))).toBe(true);
-    expect(overFormLimit(makePhotos(8), makeFiles(2))).toBe(false);
-    expect(overFormLimit(makePhotos(8), makeFiles(3))).toBe(true);
+    expect(overFormLimit(makePhotos(18), makeFiles(2))).toBe(false);
+    expect(overFormLimit(makePhotos(18), makeFiles(3))).toBe(true);
   });
 
   it('writes sizes in the page language, with Western digits in Arabic', () => {
@@ -231,7 +231,7 @@ describe('her form\'s requests on the page', () => {
   const form: PublicForm = { formID: 'form', version: 1, title: 'Follow-up', details: '', questions: [textQuestion, photoQuestion, fileQuestion] };
 
   it('reads a published request as the step\'s request', () => {
-    expect(photoRequestOf(photoQuestion)).toEqual({ id: 'p', text: 'Face photos', details: '', purpose: 'progress', count: 3, isRequired: true, showTips: false });
+    expect(photoRequestOf(photoQuestion)).toEqual({ id: 'p', text: 'Face photos', details: '', purpose: 'progress', count: 3, isRequired: true, showTips: false, labels: [] });
     // D199: how to take them, in her words, goes under the step's title.
     const withDetails: PublicFormQuestion = { ...photoQuestion, photo: { purpose: 'before', count: 1, showsTips: true, details: 'From the front, in daylight' } };
     expect(photoRequestOf(withDetails).details).toBe('From the front, in daylight');

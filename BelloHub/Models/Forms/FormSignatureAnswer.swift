@@ -14,8 +14,9 @@ struct FormSignatureAnswer: Hashable, Codable, Sendable {
     let png: String
     let textHash: String
 
-    /// The drawn signature, decoded; what the page sends at most (`FORM.signatureBytes` on the page).
-    static let maxPNGBytes = 48 * 1024
+    /// The drawn signature, decoded; what the page sends at most (`MAX_SIGNATURE_BYTES` on the page, the server's
+    /// `signatureBytes`).
+    static let maxPNGBytes = 64 * 1024
     static let maxNameCharacters = 120
 
     var image: Data? {

@@ -388,6 +388,11 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sig-ink { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .sig-hint { position: absolute; inset-inline: 0; inset-block-start: 38%; text-align: center; color: var(--ink-2); font-size: var(--fs-meta); pointer-events: none; }
 .sig-line { position: absolute; inset-inline: 8%; inset-block-end: 24%; border-block-end: 1.5px solid var(--field-border); pointer-events: none; }
+/* Form import fidelity: the section a step sits under (C1), the words a signature step signs (C5), what each photo shows (C4). */
+.eyebrow { margin-block-start: 4px; color: var(--ink-2); font-size: var(--fs-footnote); font-weight: 600; overflow-wrap: anywhere; }
+.pre-line { white-space: pre-line; }
+.sig-words { color: var(--ink); font-size: var(--fs-callout); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.req-labels { margin: 0; padding-inline-start: 1.4em; color: var(--ink-2); font-size: var(--fs-meta); line-height: 1.5; }
 .sig-typed { display: flex; align-items: center; justify-content: center; cursor: default; }
 .sig-typed-name { font-family: var(--serif); font-style: italic; font-size: var(--fs-title); color: var(--ink); overflow-wrap: anywhere; padding-inline: var(--space-sm); }
 .selfie-frame { position: relative; inline-size: min(100%, 320px); margin-inline: auto; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--sunken); }

@@ -29,8 +29,10 @@ import { Answer } from './CustomAnswer';
 import {
   INTRO,
   buildFormPayload,
+  detailsKey,
   firstProblem,
   hasDrafts,
+  headingsOf,
   isRequest,
   minutesFor,
   nextStep,
@@ -38,10 +40,17 @@ import {
   problemOf,
   requestProblem,
   sameStep,
+  signatureProblem,
+  stepQuestions,
+  textHashOf,
   textLimit,
   type Drafts,
+  type Signatures,
   type Step,
 } from './customForm';
+import { inkLength, MIN_INK } from './consent/consentRules';
+import { signaturePng, typedSignaturePng } from './consent/signatureImage';
+import { EMPTY_SIGN, SignatureStep, type SignDraft } from './SignatureStep';
 import { AuthorizationBox } from './requests/AuthorizationBox';
 import { FileStep } from './requests/FileStep';
 import { fileRequestOf, firstRequestProblem, photoRequestOf, pickedCount } from './requests/formRequests';
@@ -60,11 +69,17 @@ interface Props {
   readonly form: PublicForm;
 }
 
-export function CustomFormPage({ token, link, form }: Props): JSX.Element {
+export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element {
   const { t, locale } = useI18n();
   const pro = link.professional;
+  // One step per question she answers; her section headings show above the questions under them (C1).
+  const form = stepQuestions(whole);
   const total = form.questions.length;
   const [drafts, setDrafts] = useState<Drafts>({});
+  // C5: what she filled in on each signature step, and the signatures made from it when she continued.
+  const [signDrafts, setSignDrafts] = useState<Readonly<Record<string, SignDraft>>>({});
+  const [signatures, setSignatures] = useState<Signatures>({});
+  const [signMissing, setSignMissing] = useState<'name' | 'signature' | null>(null);
   // She came from the review to change one answer: "Continue" takes her back there.
   const [returning, setReturning] = useState(false);
   // The question whose problem is shown: browser Back shows another question without it.
@@ -91,9 +106,11 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const steps = useFormHistory<Step>({
     first: INTRO,
     same: sameStep,
-    hasAnswers: hasDrafts(drafts) || hasItems,
+    hasAnswers: hasDrafts(drafts) || hasItems || Object.keys(signDrafts).length > 0,
     onLeave: () => {
       setDrafts({});
+      setSignDrafts({});
+      setSignatures({});
       items.clear();
       envelope.current = null;
     },
@@ -127,7 +144,26 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
 
   const go = (next: Step): void => {
     setProblemAt(null);
+    setSignMissing(null);
     steps.move(next);
+  };
+
+  /** A signature step: the drawing (or the typed name) as a PNG and the words' hash, kept when she continues. */
+  const sign = async (question: PublicFormQuestion): Promise<boolean> => {
+    const draft = signDrafts[question.id] ?? EMPTY_SIGN;
+    const name = draft.name.trim();
+    const png = draft.typed ? (name === '' ? null : typedSignaturePng(name)) : inkLength(draft.strokes) >= MIN_INK ? signaturePng(draft.strokes) : null;
+    envelope.current = null;
+    if (name === '' || png === null) {
+      setSignatures((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== question.id)));
+      if (!question.isRequired && name === '' && draft.strokes.length === 0) return true;
+      setSignMissing(name === '' ? 'name' : 'signature');
+      setProblemAt(step.kind === 'question' ? step.index : null);
+      return false;
+    }
+    const textHash = await textHashOf(question.text);
+    setSignatures((current) => ({ ...current, [question.id]: { name, png, textHash } }));
+    return true;
   };
 
   const setDraft = (id: string, value: string | readonly string[]): void => {
@@ -136,9 +172,13 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
     setDrafts((current) => ({ ...current, [id]: value }));
   };
 
-  const proceed = (): void => {
+  const proceed = async (): Promise<void> => {
     if (step.kind === 'question') {
       const question = form.questions[step.index];
+      if (question?.kind === 'signature') {
+        if (await sign(question)) go(nextStep(step, total, returning));
+        return;
+      }
       const stopped = question === undefined ? false : isRequest(question) ? requestProblem(question, pickedCount(question, items.picked)) !== null : problemOf(question, drafts[question.id], locale) !== null;
       if (question !== undefined && stopped) {
         setProblemAt(step.index);
@@ -187,7 +227,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
 
   /** "Send", or "Try again" on one photo or file (`only`): the items not sent yet go first, one by one, then the answer. */
   const send = async (only?: readonly string[]): Promise<void> => {
-    const blocked = firstProblem(form, drafts, locale) ?? firstRequestProblem(form, items.picked);
+    const blocked = firstProblem(form, drafts, locale, signatures) ?? firstRequestProblem(form, items.picked);
     if (blocked !== null) {
       setReturning(true);
       go({ kind: 'question', index: blocked });
@@ -216,7 +256,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         token,
         link: 'form',
         kind: 'form',
-        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date(), items: refs, ...(authorizedAt === null || refs.length === 0 ? {} : { authorizedAt }) }),
+        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date(), items: refs, signatures, ...(authorizedAt === null || refs.length === 0 ? {} : { authorizedAt }) }),
         inboxKey,
         sealed: envelope.current,
         freshKey: () => currentInboxKey(pro.slug),
@@ -225,8 +265,10 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           setInboxKey(key);
         },
       });
-      // Done: nothing she typed or picked stays in memory.
+      // Done: nothing she typed, drew or picked stays in memory.
       setDrafts({});
+      setSignDrafts({});
+      setSignatures({});
       items.clear();
       setDone(true);
       steps.finish();
@@ -239,7 +281,17 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
 
   // A request reads as how many photos or files she added; the others as her answer.
   const reviewText = (question: PublicFormQuestion): string => {
-    if (!isRequest(question)) return answerText(t, locale, question, drafts[question.id]) ?? t('cl10.notAnswered');
+    if (question.kind === 'signature') {
+      const signature = signatures[question.id];
+      return signature === undefined ? t('cl10.notAnswered') : t('cl10.signed', { name: signature.name });
+    }
+    if (!isRequest(question)) {
+      const answer = answerText(t, locale, question, drafts[question.id]);
+      const details = question.asksDetails === true ? (drafts[detailsKey(question.id)] ?? '') : '';
+      const extra = typeof details === 'string' ? details.trim() : '';
+      if (answer === null) return extra === '' ? t('cl10.notAnswered') : extra;
+      return extra === '' ? answer : `${answer} · ${extra}`;
+    }
     const count = pickedCount(question, items.picked);
     if (count === 0) return t('cl10.notAnswered');
     return t(question.kind === 'photo' ? 'cl10.req.review.photos' : 'cl10.req.review.files', { count });
@@ -254,12 +306,12 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   if (step.kind === 'intro') {
     return (
       <>
-      <Screen mist top={top} bar={<Button onClick={proceed} testId="cl10-start">{t('cl10.start')}</Button>} footer>
+      <Screen mist top={top} bar={<Button onClick={() => { void proceed(); }} testId="cl10-start">{t('cl10.start')}</Button>} footer>
         <div data-testid="cl10-intro">
           <Title><bdi dir="auto">{form.title}</bdi></Title>
-          {form.details.trim() === '' ? null : <p class="lead"><bdi dir="auto">{form.details}</bdi></p>}
+          {form.details.trim() === '' ? null : <p class="lead pre-line"><bdi dir="auto">{form.details}</bdi></p>}
           <p class="meta mt-sm" data-testid="cl10-length">
-            {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(form) })}
+            {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(whole) })}
           </p>
         </div>
         <VisitLine startsAt={link.visit?.startsAt} timeZone={link.visit?.timeZone} />
@@ -350,14 +402,16 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const question = form.questions[step.index];
   if (question === undefined) return <Screen top={top}>{null}</Screen>;
   const draft = drafts[question.id];
-  const problem = problemAt === step.index ? problemOf(question, draft, locale) : null;
+  const problem = problemAt === step.index ? (problemOf(question, draft, locale) ?? signatureProblem(question, signatures[question.id])) : null;
+  const headings = headingsOf(whole, question.id);
+  const signing = question.kind === 'signature';
   return (
     <>
     <Screen
       top={top}
       bar={
         <>
-          <Button onClick={proceed} testId="cl10-continue">{t('common.continue')}</Button>
+          <Button onClick={() => { void proceed(); }} testId="cl10-continue">{t('common.continue')}</Button>
           <Button variant="tertiary" onClick={back} testId="cl10-back">{t('common.back')}</Button>
         </>
       }
@@ -371,12 +425,29 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         <p class="meta mt-md" data-testid="cl10-step">
           {t('cl10.step', { current: step.index + 1, total })} · {question.isRequired ? t('cl10.required') : t('cl10.optional')}
         </p>
-        <Title><bdi dir="auto">{question.text}</bdi></Title>
+        {headings.section === undefined ? null : (
+          <p class="eyebrow" data-testid="cl10-section">
+            <bdi dir="auto">{headings.section}</bdi>
+            {headings.subsection === undefined ? null : <> · <bdi dir="auto">{headings.subsection}</bdi></>}
+          </p>
+        )}
+        <Title>{signing ? t('cl10.sign.title') : <bdi dir="auto">{question.text}</bdi>}</Title>
       </div>
       {question.kind === 'photo' ? (
         <PhotoStep key={question.id} request={photoRequestOf(question)} photos={items.picked.photos[question.id] ?? []} onChange={(photos) => { items.setPhotos(question.id, photos); }} showError={problemAt === step.index} sent={items.sent} />
       ) : question.kind === 'file' ? (
         <FileStep key={question.id} request={fileRequestOf(question)} files={items.picked.files[question.id] ?? []} onChange={(files) => { items.setFiles(question.id, files); }} showError={problemAt === step.index} sent={items.sent} />
+      ) : signing ? (
+        <SignatureStep
+          key={question.id}
+          text={question.text}
+          draft={signDrafts[question.id] ?? EMPTY_SIGN}
+          onDraft={(next) => {
+            envelope.current = null;
+            setSignDrafts((current) => ({ ...current, [question.id]: next }));
+          }}
+          missing={problemAt === step.index ? signMissing : null}
+        />
       ) : (
         <Answer
           key={question.id}
@@ -386,6 +457,10 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           maxLength={textLimit(form)}
           onChange={(value) => {
             setDraft(question.id, value);
+          }}
+          details={typeof drafts[detailsKey(question.id)] === 'string' ? (drafts[detailsKey(question.id)] as string) : ''}
+          onDetails={(value) => {
+            setDraft(detailsKey(question.id), value);
           }}
         />
       )}
