@@ -21,7 +21,7 @@ struct FormImportQuestionRow: View {
         Button(action: action) {
             ListRowContent(
                 title: Text(verbatim: question.text),
-                titleFont: question.kind == .section ? Typography.section : Typography.bodyStrong,
+                titleFont: question.kind == .section ? Typography.emphasis : Typography.bodyStrong,
                 accessories: [.chevron]
             ) {
                 Text(verbatim: FormImportWording.questionDetail(question, locale: locale))
