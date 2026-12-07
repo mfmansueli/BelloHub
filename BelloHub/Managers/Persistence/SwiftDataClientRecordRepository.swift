@@ -19,6 +19,8 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
     /// Deletes the synced zone when her account is deleted (`wipeEverything(.accountDeleted)`).
     let zoneEraser: any SyncedZoneErasing
     let changes = VaultChangeBroadcaster()
+    /// Whether a kind whose every item fails to open fails the read (the default) or leaves them out (D201).
+    nonisolated let readPolicy: VaultReadPolicy
     /// Reloads the vault's lists when her other iPhone's changes arrive through CloudKit (nil when sync is off).
     private let importRelay: Task<Void, Never>?
     let logger = Logger(subsystem: "app.bellohub", category: "vault")
@@ -27,9 +29,11 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         modelContainer: ModelContainer,
         codec: VaultFieldCodec,
         clock: @escaping @Sendable () -> Date = { Date() },
-        zoneEraser: any SyncedZoneErasing = CloudKitZoneEraser()
+        zoneEraser: any SyncedZoneErasing = CloudKitZoneEraser(),
+        readPolicy: VaultReadPolicy = VaultReadPolicy()
     ) {
         self.modelContainer = modelContainer
+        self.readPolicy = readPolicy
         self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
         self.codec = codec
         self.clock = clock
@@ -88,7 +92,8 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
 
     /// Decodes every item, leaving out the ones that cannot be read so one damaged record never hides the rest.
     /// A locked vault fails the whole call (nothing can be read), and so does a vault where **every** item is
-    /// unreadable (the wrong key): that must never look like an empty vault.
+    /// unreadable (the wrong key): that must never look like an empty vault. Unless she chose to go on with this key
+    /// (`readPolicy`, D201): then they are left out like any damaged record.
     func values<Value: VaultStorable>(_ type: Value.Type, from items: [VaultItem]) throws -> [Value] {
         var unreadable = 0
         let decoded: [Value] = try items.compactMap { item in
@@ -99,7 +104,9 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
                 return nil
             }
         }
-        if !items.isEmpty && unreadable == items.count { throw VaultRepositoryError.unreadable }
+        if !items.isEmpty && unreadable == items.count && !readPolicy.skipsUnreadable {
+            throw VaultRepositoryError.unreadable
+        }
         return decoded
     }
 

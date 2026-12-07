@@ -18,6 +18,10 @@ enum DefaultsKey {
     /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 300
     /// (`LockPolicy.defaultGraceSeconds`).
     static let lockGraceSeconds = "lock.graceSeconds"
+    /// D201: the fingerprint (a hash, never the key) of the key she chose to go on with when it opened none of her
+    /// records ("Continue without them" on Locked). That key is not asked about again; the records it cannot open
+    /// stay in the vault, sealed, and are left out of her lists.
+    static let acceptedVaultKey = "vault.acceptedKey"
     /// The signed-in dummy user of `LocalDevAuthProvider`. Exists only in DEBUG builds.
     static let localDevUser = "session.localDevUser"
     /// The on-device assistant's preferences (`AIPreferences`, JSON). Absent means the defaults.
@@ -66,7 +70,7 @@ enum DefaultsKey {
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
-        registrationNudgeDismissals, photoPostPermission
+        registrationNudgeDismissals, photoPostPermission, acceptedVaultKey
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

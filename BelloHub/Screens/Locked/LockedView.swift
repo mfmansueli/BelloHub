@@ -23,6 +23,7 @@ struct LockedView: View {
     @State private var didAutoPrompt = false
     @State private var showsRestore = false
     @State private var showsWayOut = false
+    @State private var confirmsOtherKey = false
 
     var body: some View {
         // A scroll view with a minimum height of the screen: the spacers still push the button to the bottom, and
@@ -75,6 +76,7 @@ struct LockedView: View {
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("locked.restoreKeyButton")
             }
+            if lock.failure == .keyMismatch { continueWithThisKey }
             Spacer(minLength: Spacing.xl)
             actions
         }
@@ -83,6 +85,24 @@ struct LockedView: View {
     }
 
     // MARK: - Parts
+
+    /// D201: the way on without the other key's 12 words, so a lost key never shuts her out of a working iPhone. Its
+    /// records stay sealed in the vault (nothing is erased); a native confirmation says what that means first.
+    private var continueWithThisKey: some View {
+        Button { confirmsOtherKey = true } label: { Text("locked.keyMismatch.continue") }
+            .buttonStyle(.belloTertiary)
+            .disabled(lock.isAuthenticating)
+            .accessibilityIdentifier("locked.keyMismatch.continueButton")
+            .anchoredConfirmation(Text("locked.keyMismatch.confirm.title"), isPresented: $confirmsOtherKey) {
+                Button { Task { await lock.openKeepingSealedRecords() } } label: {
+                    Text("locked.keyMismatch.confirm.action")
+                }
+                .accessibilityIdentifier("locked.keyMismatch.confirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("locked.keyMismatch.confirm.message")
+            }
+    }
 
     private var lockSeal: some View {
         Image(icon: .lock)

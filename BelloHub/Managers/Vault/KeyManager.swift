@@ -76,6 +76,14 @@ final class KeyManager {
         status = .unlocked
     }
 
+    /// A short hash of the vault key in memory (nil while locked), to remember which key she chose to go on with
+    /// (D201). The hash cannot give the key back.
+    var vaultKeyFingerprint: String? {
+        guard let key = try? holder.vaultKey() else { return nil }
+        let digest = key.withUnsafeBytes { SHA256.hash(data: Data($0)) }
+        return digest.prefix(16).map { String(format: "%02x", $0) }.joined()
+    }
+
     // MARK: - Recovery
 
     /// The 12 words for the stored seed. The caller has already asked for Face ID.

@@ -10,6 +10,7 @@
 final class FakeVaultKeyCheck: VaultKeyChecking {
     var opens: Bool
     private(set) var checks = 0
+    private(set) var accepted = 0
 
     init(opens: Bool) {
         self.opens = opens
@@ -17,6 +18,10 @@ final class FakeVaultKeyCheck: VaultKeyChecking {
 
     func keyOpensVault() async -> Bool {
         checks += 1
-        return opens
+        return opens || accepted > 0
+    }
+
+    func acceptCurrentKey() {
+        accepted += 1
     }
 }

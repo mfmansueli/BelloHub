@@ -113,6 +113,33 @@ final class AppLockService {
         isLocked = true
     }
 
+    /// "Continue without them" on Locked (D201): she goes on with the key this iPhone has, after Face ID or the
+    /// passcode (the Locked screen may have waited in the background). The records it cannot open stay in the vault,
+    /// sealed, and are left out of her lists; nothing is erased or sealed again.
+    func openKeepingSealedRecords() async {
+        guard isLocked, failure == .keyMismatch, !isAuthenticating, let keyCheck else { return }
+        isAuthenticating = true
+        defer { isAuthenticating = false }
+        let reason = String(interface: LocalizedStringResource(
+            "locked.reason", defaultValue: "Open your clients and records."
+        ))
+        switch await biometrics.authenticate(reason: reason) {
+        case .success, .unavailable:
+            do {
+                try keyManager.unlock()
+            } catch {
+                failure = .keyMissing
+                return
+            }
+            keyCheck.acceptCurrentKey()
+            await open()
+        case .cancelled:
+            break
+        case .failed:
+            failure = .notRecognized
+        }
+    }
+
     func lockNow() {
         keyManager.lock()
         failure = nil

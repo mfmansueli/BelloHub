@@ -100,7 +100,8 @@ struct AppDependencies {
             session: session,
             keyManager: keyManager,
             appLock: AppLockService(
-                keyManager: keyManager, keyCheck: VaultKeyCheckService(vault: vault), defaults: defaults
+                keyManager: keyManager,
+                keyCheck: VaultKeyCheckService(vault: vault, keys: keyManager, defaults: defaults), defaults: defaults
             ),
             permissions: permissions,
             vault: vault, sync: .live(vault: vault), profile: profile,
@@ -243,8 +244,9 @@ struct AppDependencies {
             session: session,
             keyManager: keyManager,
             appLock: AppLockService(
-                keyManager: keyManager, keyCheck: VaultKeyCheckService(vault: vault), biometrics: biometrics,
-                defaults: defaults
+                keyManager: keyManager,
+                keyCheck: VaultKeyCheckService(vault: vault, keys: keyManager, defaults: defaults),
+                biometrics: biometrics, defaults: defaults
             ),
             permissions: permissions,
             vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
