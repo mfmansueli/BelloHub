@@ -27,7 +27,7 @@ enum MailboxClientMatcher {
         appointments: [Appointment], clients: [Client], phones: PhoneMatcher, unconfirmed: Bool = false
     ) -> MailboxClientFinding {
         let visit = match(bookingID: bookingID, appointments: appointments, clients: clients)
-        let sure = unconfirmed ? nil : visit
+        let sure = unconfirmed && wasHerClientBefore(visit, booking: booking, clients: clients) ? nil : visit
         let likely = sure == nil
             ? visit ?? likely(name: name, booking: booking, clients: clients, phones: phones) : nil
         guard let typedPhone, let found = sure ?? likely else {
@@ -47,6 +47,17 @@ enum MailboxClientMatcher {
         return appointments.filter { $0.bookingID == bookingID && known.contains($0.clientID) }
             .max { $0.startsAt < $1.startsAt }
             .map(MailboxClientMatch.init(visit:))
+    }
+
+    /// D82 asks "Is this {client}?" only of a visit put on a client she had before the booking (`UnprovenBookings`). A
+    /// client the booking itself made is whoever booked, so nothing waits on an answer that is never asked (the owner's
+    /// 2026-12-07 booking: the photo the client sent after booking never reached his record).
+    private static func wasHerClientBefore(
+        _ visit: MailboxClientMatch?, booking: IncomingBooking?, clients: [Client]
+    ) -> Bool {
+        guard let visit, let booking else { return true }
+        guard let client = clients.first(where: { $0.id == visit.clientID }) else { return true }
+        return client.createdAt < booking.createdAt
     }
 
     /// Likely, for her to confirm: the one client with the booking's phone; with no booking on the phone, the one

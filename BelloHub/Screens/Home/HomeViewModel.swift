@@ -116,7 +116,7 @@ final class HomeViewModel {
 
     /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
     var showsPageOffer: Bool {
-        publishing.map { HomePageOffer.shows($0.state) } ?? false
+        publishing.map { HomePageOffer.shows($0.state, confirming: $0.isConfirmingPage) } ?? false
     }
 
     var pageOfferStep: HomePageOffer.Step {

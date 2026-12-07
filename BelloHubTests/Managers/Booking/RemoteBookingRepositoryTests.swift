@@ -79,7 +79,8 @@ struct RemoteBookingRepositoryTests {
         client.answer("publishProfile", with: #"{"slug":"maria","updatedAt":"2026-10-01T15:00:00.000Z"}"#)
         client.answer("publishAvailability", with: #"{"updatedAt":"2026-10-01T15:00:00.000Z"}"#)
         let inputs = makePublishInputs()
-        try await repository.publishProfile(PublishPayloads.profile(inputs, now: TestClock.now))
+        let publishedAt = try await repository.publishProfile(PublishPayloads.profile(inputs, now: TestClock.now))
+        #expect(publishedAt != nil, "the server's time of the publish (D205)")
         try await repository.publishAvailability(PublishPayloads.availability(inputs, now: TestClock.now))
         #expect(client.calls.map(\.function) == ["publishProfile", "publishAvailability"])
         #expect(Set(client.calls[0].object.keys) == ["profile"])
@@ -121,5 +122,19 @@ struct RemoteBookingRepositoryTests {
         let (repository, client) = make()
         client.fail("ensureAccount", with: server)
         await #expect(throws: expected) { try await repository.ensureAccount(countryCode: "BR", locale: "pt-BR") }
+    }
+
+    @Test("Her page as the server serves it: the address it lives at, its switch and its time (D205)")
+    func servedPage() async throws {
+        let (repository, client) = make()
+        client.answer(
+            "getPublicPage",
+            with: #"{"profile":{"slug":"mariabonita","booking":{"acceptingBookings":false},"# +
+                #""updatedAt":"2026-12-07T16:09:28.919Z"}}"#
+        )
+        let page = try await repository.servedPage(slug: "teste")
+        #expect(page?.slug == "mariabonita", "an old address leads to her page: the page says where it lives")
+        #expect(page?.acceptingBookings == false)
+        #expect(page?.updatedAt != nil)
     }
 }

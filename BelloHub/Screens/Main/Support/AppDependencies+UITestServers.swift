@@ -22,6 +22,8 @@ extension AppDependencies {
         switch options.uiOnline {
         case "fake": UITestBookingRepository()
         case "returning": UITestBookingRepository(slug: "maria")
+        // D205: her page lives at an address her other device chose, and that device took it offline.
+        case "otherDevice": UITestBookingRepository(slug: "maria-studio", pageFromAnotherDevice: true)
         default: OfflineBookingRepository()
         }
     }

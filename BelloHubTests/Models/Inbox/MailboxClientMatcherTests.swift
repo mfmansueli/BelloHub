@@ -109,6 +109,25 @@ struct MailboxClientMatcherTests {
         #expect(finding == MailboxClientFinding(likely: MailboxClientMatch(visit: ownVisit)))
     }
 
+    @Test("An unproven booking that made its own client: that client is sure, since no question is ever asked of it")
+    func unconfirmedBookingOfItsOwnNewClientIsSure() {
+        let booked = makeIncomingBooking(id: "bk-1", status: .confirmed)
+        let newClient = Client(id: UUID(), name: "Ana Costa", phoneE164: "+5511981234410", createdAt: booked.createdAt)
+        let earlier = booked.createdAt.addingTimeInterval(-60)
+        let before = Client(id: UUID(), name: "Ana Costa", phoneE164: "+5511981234410", createdAt: earlier)
+        let made = visit(for: newClient, bookingID: "bk-1")
+        let found = find(
+            bookingID: "bk-1", booking: booked, appointments: [made], clients: [newClient], unconfirmed: true
+        )
+        #expect(found.match == MailboxClientMatch(visit: made))
+        let onHers = visit(for: before, bookingID: "bk-1")
+        let asked = find(
+            bookingID: "bk-1", booking: booked, appointments: [onHers], clients: [before], unconfirmed: true
+        )
+        #expect(asked.match == nil, "a client she had before waits for her answer")
+        #expect(asked.likely == MailboxClientMatch(visit: onHers))
+    }
+
     @Test("D157: a typed phone with no plus, or with other words, agrees with nothing", arguments: [
         "5511981234410", "11 98123-4410", "0055 11 98123-4410", "+55 11 98123-4410 ext", "+55 11 98123-4410 ramal 9",
         "call +55 11 98123-4410", "+5511981234410,9", "+55 11 98123-4410 / +55 11 97777-0007", ""

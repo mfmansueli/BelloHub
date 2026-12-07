@@ -162,7 +162,7 @@ struct ShareLinkView: View {
             ) {
                 confirmsAddressChange = true
             } else {
-                Task { await viewModel.saveAddress() }
+                saveAddress()
             }
         } label: {
             Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
@@ -173,8 +173,17 @@ struct ShareLinkView: View {
         .disabled(!viewModel.canSaveAddress)
         .accessibilityIdentifier("shareLink.saveAddressButton")
         .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
-            Task { await viewModel.saveAddress() }
+            saveAddress()
         })
+    }
+
+    /// Her own choice of address, made here: this device claims it with its next publish (D205). Any other address
+    /// difference follows the one the server holds.
+    private func saveAddress() {
+        let slug = viewModel.draft
+        Task {
+            if await viewModel.saveAddress() { publishing.chooseAddress(slug) }
+        }
     }
 
     // MARK: - Link

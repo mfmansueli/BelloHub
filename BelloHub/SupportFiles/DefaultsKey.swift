@@ -33,6 +33,10 @@ enum DefaultsKey {
     /// The user id whose page she took offline from this phone (`PublishingService.stop()`), so the screens keep saying
     /// "Offline" (and not "Not online yet") after a relaunch; going online again removes it.
     static let publishingStoppedUserID = "publishing.stoppedUserID"
+    /// When this device last published her page, the server's time, per user id (`PublishedHere`, D205).
+    static let publishingPublishedAt = "publishing.publishedAt"
+    /// The address she saved on this device that the server has not taken yet, per user id (`PublishedHere`, D205).
+    static let publishingChosenSlug = "publishing.chosenSlug"
     /// Her notification choices (`NotificationPrefs` as JSON).
     static let notificationPrefs = "notifications.prefs"
     /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
@@ -70,7 +74,7 @@ enum DefaultsKey {
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
-        registrationNudgeDismissals, photoPostPermission, acceptedVaultKey
+        registrationNudgeDismissals, photoPostPermission, acceptedVaultKey, publishingPublishedAt, publishingChosenSlug
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

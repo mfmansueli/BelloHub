@@ -36,7 +36,7 @@ struct SettingsSubtitles {
     }
 
     /// "Not online yet" until her page is published, then "Taking bookings", "Paused" or "Paused until Oct 20"; nothing
-    /// until the settings are read.
+    /// until the settings are read, or while her page is read from the server at start (D204).
     func bookingPage(now: Date = Date()) -> Text? {
         guard bookingSetup.hasLoaded else { return nil }
         let zone = timeZone
@@ -44,7 +44,10 @@ struct SettingsSubtitles {
         let summary = BookingSetupSummary.page(
             bookingSetup.setup.page, now: now, timeZone: zone, formatters: formatters
         )
-        return Text(PublishStatusText.rowSubtitle(publishing.state, pageSummary: summary).localized(in: locale))
+        let subtitle = PublishStatusText.rowSubtitle(
+            publishing.state, confirming: publishing.isConfirmingPage, pageSummary: summary
+        )
+        return subtitle.map { Text($0.localized(in: locale)) }
     }
 
     /// "Tue to Sat · 09:00 – 19:00"; nothing until the settings are read.

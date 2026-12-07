@@ -13,19 +13,19 @@ import Testing
 struct HomePageOfferTests {
     @Test("A page never published, or whose first publish is running or failed, shows the card")
     func notOnlineYet() {
-        #expect(HomePageOffer.shows(.notOnline))
-        #expect(HomePageOffer.shows(.publishing(wasOnline: false)))
-        #expect(HomePageOffer.shows(.error(.needsService, wasOnline: false)))
-        #expect(HomePageOffer.shows(.error(.offline, wasOnline: false)))
+        #expect(HomePageOffer.shows(.notOnline, confirming: false))
+        #expect(HomePageOffer.shows(.publishing(wasOnline: false), confirming: false))
+        #expect(HomePageOffer.shows(.error(.needsService, wasOnline: false), confirming: false))
+        #expect(HomePageOffer.shows(.error(.offline, wasOnline: false), confirming: false))
     }
 
     @Test("Once the link works for clients the card goes away, even while a later publish runs or fails")
     func live() {
-        #expect(!HomePageOffer.shows(.online))
-        #expect(!HomePageOffer.shows(.paused(until: nil)))
-        #expect(!HomePageOffer.shows(.blocked(.needsService)))
-        #expect(!HomePageOffer.shows(.publishing(wasOnline: true)))
-        #expect(!HomePageOffer.shows(.error(.offline, wasOnline: true)))
+        #expect(!HomePageOffer.shows(.online, confirming: false))
+        #expect(!HomePageOffer.shows(.paused(until: nil), confirming: false))
+        #expect(!HomePageOffer.shows(.blocked(.needsService), confirming: false))
+        #expect(!HomePageOffer.shows(.publishing(wasOnline: true), confirming: false))
+        #expect(!HomePageOffer.shows(.error(.offline, wasOnline: true), confirming: false))
     }
 
     @Test("With her link saved the card goes online in one tap; without one it says the link is missing (D115)")
@@ -39,6 +39,12 @@ struct HomePageOfferTests {
 
     @Test("A page she took offline herself shows no card")
     func stoppedByHer() {
-        #expect(!HomePageOffer.shows(.stopped))
+        #expect(!HomePageOffer.shows(.stopped, confirming: false))
+    }
+
+    @Test("No card while her page is read from the server at start: her other iPhone may have put it online (D204)")
+    func noCardWhileConfirming() {
+        #expect(!HomePageOffer.shows(.notOnline, confirming: true))
+        #expect(HomePageOffer.shows(.notOnline, confirming: false))
     }
 }

@@ -18,10 +18,18 @@ actor UITestBookingRepository: BookingRepository {
     private(set) var publishedAvailability: PublishAvailabilityRequest?
     private var slug: String?
     private var servedKey: InboxPublicKey?
+    /// A page her other device published and took offline (`-uiOnline otherDevice`, D205): this device never did.
+    private var otherDevicePage: ServedPage?
+    private var publishedAt = Date(timeIntervalSince1970: 1_800_000_000)
 
     /// `slug` makes the account known already (`-uiOnline returning`, ENTRY-05): a reinstall's setup.
-    init(slug: String? = nil) {
+    init(slug: String? = nil, pageFromAnotherDevice: Bool = false) {
         self.slug = slug
+        if pageFromAnotherDevice, let slug {
+            otherDevicePage = ServedPage(
+                slug: slug, inboxKey: nil, acceptingBookings: false, pausedUntil: nil, updatedAt: publishedAt
+            )
+        }
     }
 
     func isSlugAvailable(_ slug: String) async throws -> SlugAvailability {
@@ -41,10 +49,14 @@ actor UITestBookingRepository: BookingRepository {
         self.slug = slug
     }
 
-    func publishProfile(_ request: PublishProfileRequest) async throws {
+    @discardableResult
+    func publishProfile(_ request: PublishProfileRequest) async throws -> Date? {
         guard slug != nil else { throw BookingRepositoryError.rejected }
         publishedProfile = request
         servedKey = nil
+        otherDevicePage = nil
+        publishedAt = publishedAt.addingTimeInterval(1)
+        return publishedAt
     }
 
     func publishAvailability(_ request: PublishAvailabilityRequest) async throws {
@@ -61,10 +73,13 @@ actor UITestBookingRepository: BookingRepository {
     }
 
     func servedPage(slug: String) async throws -> ServedPage? {
-        publishedProfile.map {
+        guard let current = self.slug else { return nil }
+        if let otherDevicePage { return otherDevicePage }
+        return publishedProfile.map {
             ServedPage(
-                inboxKey: servedKey ?? $0.profile.inboxKey, acceptingBookings: $0.profile.booking.acceptingBookings,
-                pausedUntil: $0.profile.booking.pausedUntil
+                slug: current, inboxKey: servedKey ?? $0.profile.inboxKey,
+                acceptingBookings: $0.profile.booking.acceptingBookings, pausedUntil: $0.profile.booking.pausedUntil,
+                updatedAt: publishedAt
             )
         }
     }

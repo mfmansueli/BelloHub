@@ -28,8 +28,10 @@ enum HomePageOffer {
         }
     }
 
-    static func shows(_ state: PublishState) -> Bool {
-        switch state {
+    /// No card while her page is being read from the server at start (`confirming`, D204): it may be online already.
+    static func shows(_ state: PublishState, confirming: Bool) -> Bool {
+        if confirming { return false }
+        return switch state {
         case .notOnline: true
         case .publishing(let wasOnline), .error(_, let wasOnline): !wasOnline
         case .online, .paused, .blocked, .stopped: false

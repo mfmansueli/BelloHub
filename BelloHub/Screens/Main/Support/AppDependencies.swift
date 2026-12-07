@@ -81,6 +81,10 @@ struct AppDependencies {
         inbox.mailbox.avatarPhotos = avatarPhotos
         // D201: a key that opens none of her records never reaches her booking page.
         publishing.keyOpensNone = { [weak appLock] in appLock?.keyOpensNone ?? false }
+        // D205: the address the server holds is the one her booking setup shows, on every device.
+        publishing.adoptAddress = { [weak bookingSetup] slug, timeZoneID in
+            try await bookingSetup?.adoptAddress(slug, timeZoneID: timeZoneID)
+        }
         return self
     }
 
@@ -191,7 +195,9 @@ struct AppDependencies {
             prefs: DefaultsNotificationPrefsStore(defaults: defaults)
         )
         guard let tuning else {
-            return PublishingService(repository: repository, source: source, keys: keys, defaults: defaults)
+            return PublishingService(
+                repository: repository, source: source, keys: keys, defaults: defaults, followEvery: .seconds(60)
+            )
         }
         return PublishingService(
             repository: repository, source: source, keys: keys, defaults: defaults,

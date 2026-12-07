@@ -117,6 +117,16 @@ final class BookingSetupService {
         }
     }
 
+    /// D205: her page's address as the server holds it (another device chose it, or this one never had it). Stored like
+    /// any change of hers, so every screen and her other devices show it.
+    func adoptAddress(_ slug: String, timeZoneID: String) async throws {
+        if !hasLoaded { try await load(timeZoneID: timeZoneID) }
+        guard setup.slug != slug else { return }
+        var updated = setup
+        updated.slug = slug
+        try await saveSetup(updated)
+    }
+
     /// Stores the page switches, policies and address. The repository stamps `updatedAt`; the stored copy is read back,
     /// and what was just written is kept if that read fails.
     func saveSetup(_ updated: BookingSetup) async throws {

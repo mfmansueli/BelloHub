@@ -13,7 +13,7 @@ struct PublishStatusTextTests {
     private let english = Locale(identifier: "en")
 
     private func row(_ state: PublishState) -> String {
-        PublishStatusText.rowSubtitle(state, pageSummary: summary).resolved(in: english)
+        PublishStatusText.rowSubtitle(state, confirming: false, pageSummary: summary)?.resolved(in: english) ?? ""
     }
 
     private func link(_ state: PublishState) -> String {
@@ -29,6 +29,13 @@ struct PublishStatusTextTests {
         #expect(row(.paused(until: nil)) == "Taking bookings")
         #expect(row(.publishing(wasOnline: true)) == "Taking bookings")
         #expect(row(.error(.offline, wasOnline: true)) == "Taking bookings")
+    }
+
+    @Test("While her page is read from the server at start the row says nothing, never 'Not online yet' (D204)")
+    func rowWhileConfirming() {
+        #expect(PublishStatusText.rowSubtitle(.notOnline, confirming: true, pageSummary: summary) == nil)
+        let live = PublishStatusText.rowSubtitle(.online, confirming: true, pageSummary: summary)
+        #expect(live?.resolved(in: english) == "Taking bookings")
     }
 
     @Test("The More row tells the truth after go-live: offline, blocked, or a refused change")
