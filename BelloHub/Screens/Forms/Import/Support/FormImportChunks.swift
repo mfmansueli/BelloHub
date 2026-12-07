@@ -30,6 +30,16 @@ enum FormImportChunks {
         }
     }
 
+    /// The line as a heading of level 2, the professional's mark kept (C6).
+    private static func heading(_ question: CustomFormQuestion) -> CustomFormQuestion {
+        var heading = CustomFormQuestion(
+            id: question.id, text: question.text, kind: .section, isRequired: false,
+            section: FormSectionHeading(level: 2)
+        )
+        heading.isForProfessional = question.isForProfessional
+        return heading
+    }
+
     /// An instruction to the client is a sentence: it ends like one or is long. A short line with no full stop that the
     /// model calls an instruction ("Rotina de manhã e à noite") is a heading, kept in the form instead of left out.
     static func readsAsSentence(_ text: String) -> Bool {
@@ -78,13 +88,10 @@ enum FormImportChunks {
             case (.oneOrSeveral, .one): item.question.kind = .singleChoice
             case (.oneOrSeveral, .several): item.question.kind = .multipleChoice
             case (.whatIsIt, .question): break
-            case (.whatIsIt, .heading), (.whatIsIt, .instruction) where !Self.readsAsSentence(item.question.text):
-                let isForProfessional = item.question.isForProfessional
-                item.question = CustomFormQuestion(
-                    id: item.question.id, text: item.question.text, kind: .section, isRequired: false,
-                    section: FormSectionHeading(level: 2)
-                )
-                item.question.isForProfessional = isForProfessional
+            case (.whatIsIt, .heading):
+                item.question = Self.heading(item.question)
+            case (.whatIsIt, .instruction) where !Self.readsAsSentence(item.question.text):
+                item.question = Self.heading(item.question)
             case (.whatIsIt, .instruction):
                 removed.insert(verdict.index)
                 result.leftOut.append(

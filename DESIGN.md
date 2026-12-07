@@ -2036,6 +2036,12 @@ D163, F1 (canvas `formularios-r2-2026-12`). Pushed, title "Answer", on the clien
 "Finish review" while new, then the next answer to see. The tab bar is hidden.
 
 - **Header:** her photo, her name in serif, "form · day" and, when reviewed, the word. "Version N" only above version 1.
+- **Your part of the form** (D214, `FormOfficeCard`, `formReview.office`): only on a form with a block for the
+  professional ("For office use"), under the answers: a header, one line saying only she sees it and it is never sent,
+  then a card with each line of her block as native controls (a note field, a menu with "Not filled in" for one choice
+  or yes/no, a switch per option for several; `formReview.office.<n>`). Saved with the review in her record; on an
+  answer already reviewed the bar's button reads "Save" while her block has changes. The client's page never has these
+  questions.
 - **Result** (points forms only): `ScoreRing` with the range, the change since the last answer, and her note for the
   range; other scores are a line each. One look whatever the range (no color for good or bad). A tap opens "Where the
   points come from" with the whole sum, then "Added no points".
