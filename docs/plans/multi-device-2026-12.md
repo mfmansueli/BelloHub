@@ -1,0 +1,122 @@
+# Two devices, one business (2026-12-07)
+
+The owner runs one Bello Hub account ("Maria Bonita", user `SNc9zd…`) on two iPhones signed in to the same Apple
+Account: Mansuelli iPhone 15 Pro and Mansuelli iPhone 18 Pro Max. On 2026-12-07 he hit four failures that all come
+from the same design gap. This note says how two devices work today (read in the code and the docs), what breaks and
+why, the options, and a recommendation. **Nothing in sections 3 and 4 is built; the owner decides first.**
+
+Evidence comes from the code at `origin/main` (ed6ee1f3c) and from read-only copies of the app containers of both
+iPhones (`xcrun devicectl device copy from`, Debug builds; no production server data was read).
+
+## 1. How it works today
+
+| Part | What each device does | Shared through |
+|---|---|---|
+| **Vault seed** (the key of everything sealed) | `KeyManager.prepare(createIfMissing:)` reads the seed from the Keychain (`app.bellohub.keys` / `seed.v1`, `kSecAttrSynchronizable = true`, after first unlock). A **first sign-in** of a setup (`RootViewModel.didSignIn`) created a new seed whenever none was found, without looking at the vault. A resumed setup created one only when the vault held no client. | iCloud Keychain only (docs/06 §4.2, D63). The 12 words are the optional backup. |
+| **Vault records** | SwiftData store on the device; sealed fields (`VaultFieldCodec`, AES-GCM with the vault key, AAD `kind|id|field`). A kind whose **every** item fails to open throws `VaultRepositoryError.unreadable` (so a wrong key never looks like an empty vault). | CloudKit private database (D2, D102): every device mirrors the whole vault. |
+| **Form key on the booking page** (inbox X25519 key, derived from the seed, generation `n`) | Every device that is open and unlocked runs `PublishingService`; each publish sends **its own derived key** (`publishProfile.profile.inboxKey`), and the server applies it to her keyring and serves it (`applyInboxKey`). "Replace form key" (`updateInboxKey`, compromised) can run on any device; the generation number is a second synced Keychain item. | The server's account keyring; the generation via iCloud Keychain. |
+| **Sealed mailbox** (forms, consents, photos, check-ins) | Every device fetches every item (`MailboxService.syncAsync`), opens it with its own keys, files it into its own copy of the vault, then acknowledges it (`acknowledgeMailboxItem` **deletes** the item and its blob on the server). An item it cannot open is kept as "undecryptable" on that device; dismissing it there also acknowledges (deletes) it. | Server mailbox until the first acknowledgement; the vault through CloudKit after. |
+| **Bookings and requests** | Every device runs `BookingSyncService`: reads bookings, reschedule requests and the waitlist (on start, foreground, push, pull-to-refresh in Inbox/Week, every 90 s while running), caches the snapshot **per device** in UserDefaults, files bookings into the vault (`importIntoAgenda`: clients matched by phone, visits by booking id), and sends answers through its own `OutboundQueue`. | The server is the source of truth for every booking field and request state. |
+| **Push** | Each device registers its own FCM token (`registerDevice`); the server sends to all. | Server. |
+| **Free-registration counter** | Keychain count **on this device only** plus the vault ledger (D59). | Ledger through CloudKit. |
+
+## 2. What broke, and the exact cause
+
+**F1. Records sealed with a key the device does not hold.** 15 Pro: app installed 2026-12-05 22:59 UTC; the CloudKit
+copy of the vault arrived in the first second (91 items, first transaction is `NSCloudKitMirroringDelegate.import`).
+At the first sign-in no seed had arrived from iCloud Keychain, so `didSignIn` made a new one (`createIfMissing: true`;
+its comment said "no record can exist yet on a first sign-in", which D102 made false). Every client in the vault was
+sealed before that install (the same ciphertext byte for byte on both iPhones; the clear JSON decodes fine), and
+nothing was sealed on either iPhone since 22:52 UTC that day. The 18 Pro Max was reinstalled on 2026-12-07 10:49 UTC
+and cannot file bookings either (F3), so it does not hold the old key now. Most likely the new synchronizable seed
+replaced the old one in iCloud Keychain. **The old records open only with the old key's 12 words, if they were saved;
+they are still in the vault and in iCloud, untouched.**
+
+**F2. "Could not save the import — check your iPhone's storage".** Consequence of F1: `knownClients()` and
+`importClients()` both start with `allClients()`, which throws `unreadable`; the import mapped every error to the
+storage message, and the preview showed "Duplicates couldn't be checked yet".
+
+**F3. A booking and its reschedule never reached the agenda or the Clients list (18 Pro Max).** The inbox snapshot on
+the iPhone holds booking `9sRLPoW3HNk9C0TPF0Gr` (Custom Facial, 2026-12-08 16:00 UTC = 17:00 Rome, confirmed,
+`rescheduleCount 1`, request accepted), so the server read worked and the times are right. `importIntoAgenda` reads
+`allClients()` before it files anything, which threw (F1), so no client and no visit were written. Not a time-zone
+problem and not a cache problem.
+
+**F4. Accepted on one iPhone, still open on the other.** The request state lives on the server; each device shows its
+own cached snapshot until its next sync. The 15 Pro's snapshot read at 14:39 UTC already shows it accepted. With
+notifications off there is no push, so a device that is in the background never polls; it catches up on the next
+foreground (`RootView` scene phase) or launch.
+
+**F5. Two devices file the same thing twice.** Both iPhones run `importIntoAgenda` and the mailbox on the same server
+data; each dedupes only against its own copy of the vault, and CloudKit merges seconds later. Evidence: two clients
+"iago Botton", same phone, same `createdAt` (2026-12-05 22:47:07), different ids. The same race can double a health
+form (`importHealthForm` dedupes by item id in the local copy only) or a visit.
+
+**F6. The form key ping-pongs (follows from F1).** Each device publishes the inbox key derived from **its** seed.
+With two seeds, the page serves whichever device published last; forms sealed to one key are "undecryptable" on the
+other, and dismissing them there deletes them on the server for both.
+
+**F7. A key replaced on one device breaks the other (with two seeds).** "Replace form key" marks the old key
+compromised on the server; with one shared seed the generation travels in iCloud Keychain and both stay in step, but
+with two seeds the other device's key is closed and it cannot receive forms.
+
+**F9. Accept "succeeds" while nothing is filed (both iPhones).** Bookings are not sealed mailbox items: the booking
+and its client arrive as plain server data, so nothing had to be decrypted, and the server read worked on both iPhones
+(both snapshots hold `9sRLPoW3HNk9C0TPF0Gr` at its new time, request accepted). Accepting is a server action
+(`respondRescheduleRequest` through the `OutboundQueue`); on the server's yes, `BookingSyncService.didAnswer(request:)`
+marks the request accepted and runs a sync, whose `importIntoAgenda` throws at `allClients()` (F1) **after** the
+snapshot was saved. The error only lands in `BookingSyncService.errorMessage`; the request screen shows
+`lastFailure` (server refusals) only, so Accept looks done. Neither iPhone ever filed the original booking or its
+client (no visit with that booking id and no "Iago X. de Lima" in either vault; the phone matches the two unreadable
+"iago Botton" records). Relaunching does not help: every sync stops at the same read. With the stopgap below the app
+does not open with such a key, so this cannot happen silently any more; independently, a filing failure after an
+answer should be said on the request and on Agenda (not built).
+
+**F8. Agenda freshness without notifications.** Sync runs at launch, on foreground, on a push and every 90 s while the
+app runs; there is no refresh when the Agenda tab is chosen and no pull-to-refresh on the day/week agenda.
+
+The same holds for an iPad running the iPhone app on the same Apple Account.
+
+## 3. Options
+
+| Option | What it is | Fixes | Privacy / security | Effort | Risk |
+|---|---|---|---|---|---|
+| **A. One seed per account, guarded** | Keep iCloud Keychain as the only carrier, and never create a seed on a device that joins an account that already has one. The server keeps a **seed fingerprint** (hash, never the key) on the account at first creation; a device whose seed does not match (or has none) waits for iCloud Keychain or the 12 words, and does not publish, seal or file meanwhile. | F1, F6, F7 | No new secret leaves the device; the hash reveals nothing usable. | S–M | Low |
+| **B. Add a device from the first one** | The new device shows a code/QR; the existing device approves and hands the seed over end to end (key agreement through a server relay, or nearby). | F1 when iCloud Keychain is off | New transfer path; needs a security review and BREACH-PLAN update. | M–L | Medium |
+| **C. Same ids on every device** | Records filed from server data get ids derived from the server id (UUIDv5 of booking id, mailbox item id), so two devices write the **same** record and CloudKit merges it; clients from the page matched by phone after merge (D-merge exists). | F5 | None. | S–M | Low (migration of existing ids not needed) |
+| **D. One filing device** | A server lease names the device that files bookings and mailbox items; others only read. | F5 | None. | M | Medium (lease loss, offline leader) |
+| **E. Server "handled" for undecryptable items** | A device that cannot open an item never acknowledges it; only a device with the matching key id can. | F6 loss | None. | S | Low |
+| **F. Freshness triggers** | Refresh when the Agenda tab is chosen and on pull-to-refresh, debounced (`syncIfStale`), plus the existing foreground and 90 s poll; silent pushes stay a bonus. | F8, F4 latency | None. | S | Low |
+
+## 4. Recommendation
+
+Build **A + C + E + F** in that order. A removes the cause (two seeds) and gives every other device a clear "waiting for
+your key" state instead of silent failures; C and E make two devices safe even when both are online; F keeps the
+agenda current without notifications. Keep B for later (only needed when iCloud Keychain is off and the words are
+lost); D is not needed once C is in.
+
+**What to do with the owner's iPhones now:** if the 12 words of the old key were saved (Backup key screen before
+2026-12-05), enter them on either iPhone; iCloud Keychain then carries the right key to the other. Without them the
+old sealed fields cannot be opened by anyone (by design, docs/06 §4.2); the records stay in the vault, and the stopgap
+below lets him go on with the current key.
+
+## 5. Stopgap already committed on `fix/import-save` (not installed on any device, not yet built)
+
+All of these keep every record; none erases, re-seals or publishes anything.
+
+1. **Key check before the app opens (D201).** `AppLockService` asks `VaultKeyChecking` at unlock, at launch with the
+   lock off, after sign-in and at the end of the setup ("Open my workspace"). A key that opens none of her clients
+   leaves memory; Locked says "This iPhone has another key" with the 12-word restore, and Unlock reads the Keychain
+   again.
+2. **"Continue without them" on that Locked card**, after Face ID: remembers this key's fingerprint; records it cannot
+   open stay in the vault, sealed, and are left out of lists (`VaultReadPolicy`), so the agenda's booking import and new
+   clients work again (this is what makes F3 file).
+3. **No new seed at a first sign-in when the vault already holds clients** (same rule as a resumed setup): Locked waits
+   for her key from iCloud Keychain or the 12 words. Still open: records arriving only after that first sign-in (option
+   A closes it).
+4. **Honest import messages:** `listUnreadable`, `storageFull` only for a real out-of-space error, `saveFailed`,
+   `unavailable`; the choice step says it before Import; Import re-reads her list first; the false "duplicates
+   couldn't be checked" line is gone; the gate logs the failure kind.
+
+Not built, recommended as part of the stopgap: a device whose key opens none of her records must not publish the
+form key (F6), and an item a device cannot open must not be acknowledged from that device (E).
