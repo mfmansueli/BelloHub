@@ -22,25 +22,17 @@ enum SetupFold {
         for result: OnboardingResult, services: [Service], tags: [Tag], hasTemplate: Bool
     ) -> Writes {
         let serviceIDs = Set(services.map(\.id))
-        let serviceKeys = Set(services.map(key))
+        let serviceKeys = Set(services.map(NameFold.key))
         let tagIDs = Set(tags.map(\.id))
-        let tagNames = Set(tags.map { fold($0.name) })
+        let tagNames = Set(tags.map { NameFold.key($0.name) })
         return Writes(
             profile: result.profile,
             // The same id is the same service (her own row kept its id): stored again. Another id with a name she
             // already has is a second copy of it.
-            services: result.services.filter { serviceIDs.contains($0.id) || !serviceKeys.contains(key($0)) },
-            tags: result.tags.filter { tagIDs.contains($0.id) || !tagNames.contains(fold($0.name)) },
+            services: result.services.filter { serviceIDs.contains($0.id) || !serviceKeys.contains(NameFold.key($0)) },
+            tags: result.tags.filter { tagIDs.contains($0.id) || !tagNames.contains(NameFold.key($0.name)) },
             template: hasTemplate ? nil : result.template
         )
     }
 
-    private static func key(_ service: Service) -> String {
-        "\(service.kind ?? .service)|\(fold(service.name))"
-    }
-
-    private static func fold(_ text: String) -> String {
-        text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-    }
 }

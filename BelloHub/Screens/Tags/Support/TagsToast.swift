@@ -10,6 +10,8 @@ import Foundation
 enum TagsToast: CaseIterable {
     case saved
     case deleted
+    /// "Same tag twice" merged (D211).
+    case merged
 
     var message: String {
         String(interface: resource)
@@ -19,6 +21,7 @@ enum TagsToast: CaseIterable {
         switch self {
         case .saved: LocalizedStringResource("toast.tags.saved", defaultValue: "Tag saved")
         case .deleted: LocalizedStringResource("toast.tags.deleted", defaultValue: "Tag deleted")
+        case .merged: LocalizedStringResource("toast.tags.merged", defaultValue: "Copies merged")
         }
     }
 }

@@ -31,6 +31,8 @@ final class ServicesViewModel {
     private(set) var upcomingVisitsUnknown = false
     /// The order of her categories (D182), as her profile keeps it; nil means first-seen order.
     private(set) var categoryOrder: [String]?
+    /// "Same service twice" (D211): the copies she chose to keep apart, so the offer comes once.
+    private(set) var keptDuplicateKeys: Set<String> = []
 
     private let repository: (any ServicesRepository)?
     private let catalogProvider: any HealthFormCatalogProviding
@@ -43,6 +45,9 @@ final class ServicesViewModel {
     let toasts: ToastService?
     /// Where the category order is kept (her profile); nil in previews and in the sheets that only add a service.
     private let categoryStore: (any CategoryOrderStore)?
+    /// Where two copies of a service become one (D211); nil where the screen does not offer it.
+    let merger: (any DuplicateMergeRepository)?
+    let keptDuplicates: KeptDuplicates
 
     init(
         repository: (any ServicesRepository)?,
@@ -50,6 +55,8 @@ final class ServicesViewModel {
         categoryStore: (any CategoryOrderStore)? = nil,
         waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] },
         toasts: ToastService? = nil,
+        merger: (any DuplicateMergeRepository)? = nil,
+        keptDuplicates: KeptDuplicates = KeptDuplicates(),
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         now: @escaping @Sendable () -> Date = { Date() }
@@ -63,6 +70,9 @@ final class ServicesViewModel {
         self.toasts = toasts
         self.categoryStore = categoryStore
         categoryOrder = categoryStore?.categoryOrder
+        self.merger = merger
+        self.keptDuplicates = keptDuplicates
+        keptDuplicateKeys = keptDuplicates.keys
     }
 
     // MARK: - Reading
@@ -317,25 +327,15 @@ final class ServicesViewModel {
         }
     }
 
+    /// "Keep both": remembered here and on this iPhone.
+    func rememberKept(_ keys: [String]) {
+        keptDuplicates.keep(keys)
+        keptDuplicateKeys.formUnion(keys)
+    }
+
     /// A change from the list failed: a problem toast whose Try again repeats it (the notice above the list in
     /// previews and older tests, where there is no toast service).
-    private func report(retry: @escaping @MainActor () async -> Void) {
+    func report(retry: @escaping @MainActor () async -> Void) {
         if let toasts { toasts.showSaveFailed(retry: retry) } else { saveErrorMessage = Self.saveFailure }
-    }
-
-    // MARK: - Messages
-
-    private static var loadFailure: String {
-        String(interface: LocalizedStringResource(
-            "services.error.load",
-            defaultValue: "Couldn't open your services. Unlock your iPhone and try again."
-        ))
-    }
-
-    private static var saveFailure: String {
-        String(interface: LocalizedStringResource(
-            "services.error.save",
-            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
-        ))
     }
 }

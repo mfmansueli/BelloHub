@@ -49,7 +49,7 @@ enum BookingImporter {
             if let phone = normalized(client.phoneE164), byPhone[phone] == nil { byPhone[phone] = client.id }
         }
         let mirrors = mirrors(in: existing)
-        let serviceIDs = Set(services.map(\.id))
+        let lookup = BookingServiceLookup(services: services)
         let manual = existing.filter { $0.origin == .manual && $0.status.holdsTime }
 
         for booking in bookings.sorted(by: { $0.createdAt < $1.createdAt }) {
@@ -71,7 +71,7 @@ enum BookingImporter {
             }
             guard booking.status != .cancelledByClient, booking.status != .cancelledByPro else { continue }
             let clientID = clientID(for: booking, byPhone: &byPhone, plan: &plan)
-            var visit = newVisit(for: booking, clientID: clientID, serviceIDs: serviceIDs)
+            var visit = newVisit(for: booking, clientID: clientID, lookup: lookup)
             visit.sessionPlanID = packagePlan(of: booking, clientID: clientID, services: services, plan: &plan)
             plan.appointments.append(apply(booking, to: visit, now: now))
         }
@@ -148,11 +148,13 @@ enum BookingImporter {
         StableUUID.make("bellohub.bookingVisit.\(bookingID)")
     }
 
-    private static func newVisit(for booking: IncomingBooking, clientID: UUID, serviceIDs: Set<UUID>) -> Appointment {
+    private static func newVisit(
+        for booking: IncomingBooking, clientID: UUID, lookup: BookingServiceLookup
+    ) -> Appointment {
         Appointment(
             id: visitID(forBooking: booking.id),
             clientID: clientID,
-            serviceID: booking.serviceUUID.flatMap { serviceIDs.contains($0) ? $0 : nil },
+            serviceID: lookup.serviceID(for: booking),
             serviceName: booking.serviceName,
             startsAt: booking.startsAt,
             endsAt: booking.endsAt,

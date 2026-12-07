@@ -10,4 +10,4 @@ protocol ClientRecordRepository: ClientRepository, AgendaRepository, TreatmentRe
                                  TimeBlockRepository, MessageLogRepository, VaultWipingRepository,
                                  OptionRepository, CheckinRepository, AvatarPhotoRepository,
                                  FormLinkRepository, CustomFormRepository, ClientFileRepository,
-                                 SharedEntryRepository {}
+                                 SharedEntryRepository, DuplicateMergeRepository {}

@@ -70,6 +70,9 @@ enum DefaultsKey {
     /// This install's random id (`VaultDevice`), which marks the device that saved a version of a record (D209). A
     /// device value, so it stays when the account goes.
     static let vaultDeviceID = "vault.deviceID"
+    /// The copies of a service or tag she chose to keep apart when "Same service twice" asked (`DuplicateGroup.key`,
+    /// a string array, D211). She is asked again only when another copy appears.
+    static let keptDuplicates = "duplicates.kept"
 
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
@@ -77,7 +80,8 @@ enum DefaultsKey {
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
-        registrationNudgeDismissals, photoPostPermission, acceptedVaultKey, publishingPublishedAt, publishingChosenSlug
+        registrationNudgeDismissals, photoPostPermission, acceptedVaultKey, publishingPublishedAt, publishingChosenSlug,
+        keptDuplicates
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).
