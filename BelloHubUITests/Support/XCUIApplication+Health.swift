@@ -25,7 +25,12 @@ extension XCUIApplication {
         let add = buttons["clientRecord.documents.add"].firstMatch
         let found = add.waitToExist(timeout: 15) || scrollUntilExists(add)
         XCTAssertTrue(found, "no Add on Documents", file: file, line: line)
-        scrollUntilHittable(add)
+        // Add exists a moment before it can be tapped while a sheet slides away or the keyboard still covers it
+        // (ConsentByLinkUITests failed on this tap once): wait for it, and scroll it into view only if it stays covered.
+        if !add.waitToBeHittable(timeout: 5) {
+            scrollUntilHittable(add)
+        }
+        XCTAssertTrue(add.waitToBeHittable(timeout: 5), "Add on Documents cannot be tapped", file: file, line: line)
         add.tap()
         tapButton(choice, file: file, line: line)
     }
