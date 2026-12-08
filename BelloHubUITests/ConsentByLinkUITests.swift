@@ -26,6 +26,32 @@ final class ConsentByLinkUITests: XCTestCase {
         XCTAssertFalse(app.buttons["formSend.choice.health"].exists, "a signature sheet offered the health form")
     }
 
+    func testBlankInAskForASignatureOpensTheConsentEditorAndComesBackChosen() {
+        let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiConsentByLink", "-uiPlan", "active"])
+        XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 20))
+        app.addDocument("clientRecord.documents.askSignature")
+        let blank = app.buttons["formSend.create.blank"]
+        XCTAssertTrue(blank.waitToExist(timeout: 15) || app.scrollUntilExists(blank), "no Blank door")
+        XCTAssertFalse(app.buttons["formSend.create.template"].exists, "a signature offered the form templates")
+        app.scrollUntilHittable(blank)
+        blank.tap()
+        XCTAssertTrue(app.element("consentEditor.titleField").waitToExist(timeout: 10), "no consent editor")
+        XCTAssertFalse(app.element("formBuilder.titleField").exists, "Blank opened the form builder")
+        app.type("UI Brow consent", intoField: "consentEditor.titleField")
+        let text = app.textViews["consentEditor.textField"]
+        XCTAssertTrue(text.waitToExist(timeout: 5), "no field for her words")
+        text.tap()
+        text.typeText("I agree to the brow session explained to me.")
+        app.dismissKeyboard()
+        app.tapButton("consentEditor.save")
+        XCTAssertTrue(app.element("consentEditor.list").waitToVanish(timeout: 15), "the editor did not close")
+        let made = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'formSend.choice.' AND label CONTAINS 'UI Brow consent'"
+        )).firstMatch
+        XCTAssertTrue(made.waitToExist(timeout: 10) || app.scrollUntilExists(made), "the new consent is not offered")
+        XCTAssertTrue(made.isSelected, "the new consent comes back chosen")
+    }
+
     func testASignedConsentIsKeptAndOpensItsSignedCopy() {
         let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiConsentByLink"])
         XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 20))
