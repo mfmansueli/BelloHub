@@ -62,6 +62,25 @@ struct NotificationPlannerSendQueueTests {
         #expect(!planned.contains { $0.kind == .messagesToSend })
     }
 
+    @Test("Without the queue, Reminders ready leaves out the reminders she settled in Alerts (D216)")
+    func remindersReadyReadsHerDecisions() throws {
+        var open = input([], plans: false)
+        let visit = try #require(open.appointments.first)
+        let occurrence = MessageOccurrence.reminder(visitID: visit.id, startsAt: visit.startsAt)
+        let settled: [SendQueueDecision] = [
+            SendQueueDecision(dismissedAt: TestClock.now),
+            SendQueueDecision(snoozedUntil: TestClock.date("2026-10-02 09:00")),
+            SendQueueDecision(openedAt: TestClock.now)
+        ]
+        for decision in settled {
+            var decided = open
+            decided.decisions = [occurrence: decision]
+            #expect(!NotificationPlanner.plan(decided, texts: texts).contains { $0.kind == .remindersReady })
+        }
+        open.decisions = [occurrence: SendQueueDecision(openedAt: TestClock.days(-1), notSentAt: TestClock.now)]
+        #expect(NotificationPlanner.plan(open, texts: texts).contains { $0.kind == .remindersReady })
+    }
+
     @Test("The notice of messages to send is not shown while she is in the app")
     func notInApp() {
         #expect(!LocalNotificationKind.messagesToSend.showsInApp)

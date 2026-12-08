@@ -43,6 +43,10 @@ enum NotificationPlanner {
         var plansSendQueue = false
         /// D188 H2.6: patch tests saved with "See later", each reminded when its watch time ends.
         var waitingPatchTests: [PatchTest] = []
+        /// D216: what she decided about each message in Alerts (`SendQueueService.decisions`, keyed by
+        /// `MessageOccurrence`). "Reminders ready" leaves out the reminders she gave up, put off past the alert or
+        /// sent from Alerts, so it never counts more than Alerts holds.
+        var decisions: [String: SendQueueDecision] = [:]
     }
 
     /// Minutes before a visit that the professional is told.
@@ -148,14 +152,17 @@ enum NotificationPlanner {
     private static func remindersReady(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
         let byID = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let remindable = upcoming(input).filter {
-            $0.reminderSentAt == nil && RemindersReady.isRemindable($0, client: byID[$0.clientID])
+            $0.reminderSentAt == nil && $0.reminderMarkedSentAt == nil
+                && RemindersReady.isRemindable($0, client: byID[$0.clientID])
         }
         let byDay = Dictionary(grouping: remindable) { input.calendar.startOfDay(for: $0.startsAt) }
-        return byDay.compactMap { day, visits -> PlannedNotification? in
-            guard let first = visits.first,
+        return byDay.compactMap { day, dayVisits -> PlannedNotification? in
+            guard let first = dayVisits.first,
                   let moment = RemindersReady.moment(
                     forVisitAt: first.startsAt, prefs: input.prefs, calendar: input.calendar
-                  ), moment > input.now,
+                  ), moment > input.now else { return nil }
+            let visits = dayVisits.filter { !isSettled($0, at: moment, decisions: input.decisions) }
+            guard !visits.isEmpty,
                   let delivery = deliveryDate(
                     kind: .remindersReady, fireAt: moment, visitStartsAt: nil, window: input.prefs.quietHours,
                     calendar: input.calendar
@@ -166,6 +173,18 @@ enum NotificationPlanner {
                 body: texts.remindersReadyBody(visits.count)
             )
         }
+    }
+
+    /// A reminder she settled in Alerts (D216): given up, put off past `moment`, or its chat opened since her last
+    /// "I didn't send it".
+    private static func isSettled(
+        _ visit: Appointment, at moment: Date, decisions: [String: SendQueueDecision]
+    ) -> Bool {
+        guard let decision = decisions[MessageOccurrence.reminder(visitID: visit.id, startsAt: visit.startsAt)]
+        else { return false }
+        if decision.setsAside(at: moment) { return true }
+        guard let opened = decision.openedAt else { return false }
+        return decision.notSentAt.map { $0 < opened } ?? true
     }
 
     /// D176: at most 2 a day, on her working days (`SendQueueNotices`); quiet hours hold them like any other.

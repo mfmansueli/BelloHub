@@ -38,6 +38,8 @@ final class NotificationService {
     /// D176: when the send queue has messages due, worked out by the screens' own source (`SendQueueSource`), so the
     /// notices and Alerts never disagree. Nil (not wired, or the visits not read yet) keeps "Reminders ready".
     @ObservationIgnored var sendQueueNotices: (@MainActor (Date) -> [SendQueueNotices.Notice]?)?
+    /// D216: her decisions in Alerts (`SendQueueService.decisions`), so "Reminders ready" counts what Alerts holds.
+    @ObservationIgnored var messageDecisions: (@MainActor () -> [String: SendQueueDecision])?
 
     init(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
@@ -224,6 +226,7 @@ final class NotificationService {
             )
             input.sendQueueNotices = queueNotices ?? []
             input.plansSendQueue = queueNotices != nil
+            input.decisions = messageDecisions?() ?? [:]
             // A test she will read later is worth a reminder; one that cannot be read never stops the rest.
             input.waitingPatchTests = (try? await repository.waitingPatchTests()) ?? []
             let plan = NotificationPlanner.plan(input, texts: NotificationTexts.localized(in: locale))

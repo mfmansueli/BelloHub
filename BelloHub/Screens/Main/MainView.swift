@@ -125,6 +125,8 @@ struct MainView: View {
             followUps: followUps, queue: sendQueue
         )
         notifications.sendQueueNotices = { now in source.notices(now: now) }
+        let queue = sendQueue
+        notifications.messageDecisions = { queue.decisions }
     }
 
     /// What waits in Alerts from the booking site, from her clients' messages and from her own day (visits to close,
