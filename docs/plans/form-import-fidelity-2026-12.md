@@ -10,6 +10,7 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
 
 **Done**
 - D212 to D214 follow-ups (committed and reported).
+- 2026-12-08: forms-flows P0 items 2 and 3 on this branch: Ask for a signature's Blank opens the consent editor (`FormSendCreateDoors`, no form templates there); every file importer reads through `CoordinatedFileReader` (iCloud download first, 60 s timeout, `formImport.error.needsInternet`, copywriter pass pending). Unit + 2 UI tests green; P0 item 1 (health row detail) not started.
 - Kit committed as fixtures: `BelloHubTests/Resources/FormImport/Kit/` (10 PDFs, 01 DOCX, 02/05/09 JPG, `kit-gabarito.json`).
 - Scorer: `BelloHubTests/Screens/Forms/Import/Kit/` (`FormImportKitCase`, `FormImportKitScore`, `FormImportKitTests`). It scores reading and conversion apart.
 - Run: `scripts/test.sh only BelloHubTests/FormImportKitTests`. Output: `build/form-import-kit/scores.md`, plus `<input>.json/.layout.txt/.ordered.txt/.left.txt` for each input.
