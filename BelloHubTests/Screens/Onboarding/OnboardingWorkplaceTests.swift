@@ -51,6 +51,20 @@ struct OnboardingWorkplaceTests {
         #expect(model.draft.serviceArea?.count == BookingSetup.serviceAreaLimit)
     }
 
+    @Test("The time zone is chosen from her country's zones and stored in her profile (D215)")
+    func timeZoneFromTheCountry() throws {
+        let model = try makeRig().model
+        let brazil = try #require(model.regions.preset(for: "BR"))
+        #expect(model.timeZoneOptions == brazil.timeZones)
+        model.setTimeZone("America/Manaus")
+        #expect(model.draft.timeZoneID == "America/Manaus")
+        model.setTimeZone("Europe/Rome")
+        #expect(model.draft.timeZoneID == "America/Manaus")
+        let italy = try #require(model.regions.preset(for: "IT"))
+        model.setRegion(italy)
+        #expect(model.timeZoneOptions == ["Europe/Rome"] && model.draft.timeZoneID == "Europe/Rome")
+    }
+
     @Test("Another country drops an address picked in the old one")
     func regionDropsAddress() throws {
         let rig = try makeRig()

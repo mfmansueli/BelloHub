@@ -20,19 +20,6 @@ struct LanguageRegionTimeZoneTests {
         )
     }
 
-    @Test("The menu offers the region's zones, then the iPhone's and hers, once each")
-    func options() throws {
-        let brazil = try #require(catalog.preset(for: "BR"))
-        let options = LanguageRegionRules.timeZoneOptions(
-            current: "America/Manaus", phone: "Europe/Lisbon", preset: brazil
-        )
-        #expect(Array(options.prefix(4)) == brazil.timeZones)
-        #expect(options.last == "Europe/Lisbon")
-        #expect(Set(options).count == options.count)
-        let invalid = LanguageRegionRules.timeZoneOptions(current: "Not/AZone", phone: nil, preset: nil)
-        #expect(!invalid.contains("Not/AZone"))
-    }
-
     @Test("A new region keeps a zone it uses, else takes the iPhone's when the region uses it, else its first")
     func regionChangesTheZone() throws {
         let usa = try #require(catalog.preset(for: "US"))

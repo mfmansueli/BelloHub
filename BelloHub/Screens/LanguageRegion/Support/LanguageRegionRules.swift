@@ -77,17 +77,6 @@ enum LanguageRegionRules {
         return seen
     }
 
-    /// The zones the time-zone menu offers: the region's, then the iPhone's and hers when the region does not list
-    /// them (she may work across a border), once each and only real IANA zones.
-    static func timeZoneOptions(current: String, phone: String?, preset: RegionPreset?) -> [String] {
-        var seen: [String] = []
-        for id in (preset?.timeZones ?? []) + [phone, current].compactMap(\.self)
-        where !seen.contains(id) && TimeZone(identifier: id) != nil {
-            seen.append(id)
-        }
-        return seen
-    }
-
     static let weekStartOptions = [1, 2, 7] // Sunday, Monday, Saturday
 
     static func hasChanges(_ draft: LanguageRegionDraft, profile: ProfessionalProfile) -> Bool {
