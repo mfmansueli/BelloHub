@@ -45,14 +45,14 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
 | 02 pdf | 0.93 | 0.77 → 1.00 |
 | 02 jpg | 0.89 | 0.45 → 0.96 |
 | 03 | 1.00 | 0.76 → 1.00 |
-| 04 | 1.00 | 0.90 → 0.95 |
+| 04 | 1.00 | 0.90 → 1.00 |
 | 05 pdf | 0.94 | 0.54 → 1.00 |
-| 05 jpg | 0.94 | 0.46 → 0.68 |
+| 05 jpg | 0.94 | 0.46 → 1.00 |
 | 06 | 1.00 | 0.81 → 1.00 |
 | 07 | 1.00 | 0.67 → 1.00 |
 | 08 | 0.86 | 0.63 → 1.00 |
 | 09 pdf (held out) | 1.00 | 0.75 → 0.94 |
-| 09 jpg (held out) | 0.95 | 0.57 → 0.73 |
+| 09 jpg (held out) | 0.97 | 0.57 → 0.73 |
 | 10 (consent) | 1.00 | 0.45, still scored as questions; needs the consent path |
 
 2026-12-08 (later): `FormImportKitTests` passes; no admin line leaks on any input. Kit and corpus green; acne-fillable 114/114.
@@ -61,6 +61,12 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
 - 05 jpg: 0.68 → 0.84; the Sim/Não/Não sei header row and the single circles are still misread (kind and options wrong on 5 rows). 10: 0.45 → 0.61; it still needs the consent path.
 - Acne scan: a lowercase line right under an unfinished sentence, at its margin, now goes on it whatever Vision's line height, so the medication question keeps "anticoncepcionais, …" / "que iniciou, trocou ou suspendeu recentemente" and question 9 keeps "espironolactona, …" (rules). A lowercase wrap that asks ("liquidas? Alterna …", "cicatriz nessas regioes?", 5 lines) stays apart: joining them drops the scan's count to 110/114, which means the count leans on those fragments and 4 real questions are lost elsewhere on the scan. Trace those, then drop the `!asks` guard in `continues`.
 - Not checked: the Apple Intelligence run of the acne scan on the iPhone (item 5 below).
+
+2026-12-08 (evening):
+- The acne scan's "4 lost questions" were lost in reading, not in `FormLayoutParser`: Vision's line reader, on a whole page of form print, skipped most lines of a clean page and kept a few (page 9 gave 3 to 8 of 25 lines; same on the Mac, whatever the language or `minimumTextHeightFraction` on the simulator). `VisionLayoutReader` now reads a page taller than wide as two overlapping halves, each line kept once by the half that owns its middle (`Band`, unit-tested); a picture with a turned EXIF orientation is still read whole. Every question line of the scan is now read.
+- In a scan, a short unpunctuated line right over a numbered question ("1. …?") heads it whatever its size (`closeRecognizedHeading`); this keeps arabic.pdf at 1.00 (Vision's heights moved with the halves).
+- Corpus: acne-scanned 0.69 → 0.82 (C2 0.51 → 0.88, C3 0.76 → 0.85, C1 0.33 → 0.17), found 115 → 120 of 114: what is left is parser work on the scan (a question with options read as a section plus an options question, about 6 rows; some level-1 sections read as text). The `!asks` guard in `continues` was not dropped (not needed: the fragments it kept apart are gone). Acne-fillable 114/114; every other fixture unchanged.
+- Kit 05 jpg: 0.84 → 1.00. `FormLayoutAnswerHeader` (recognized pages, before ordering): a header of short answers ("Sim | Não | Não sei") with two or more questions left of it and below becomes, as a PDF gives it, the intro and header on one line and each row its question plus one ○ per answer; the circles Vision read as "0"/"O" are dropped. `takeHeader` drops header cells that had been added as options of the question above. Unit tests: `FormLayoutAnswerHeaderTests`.
 
 **Half done / not started**
 1. Consent path. Planned design:
