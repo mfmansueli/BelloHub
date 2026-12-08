@@ -58,9 +58,6 @@ struct AgendaDigest: Equatable, Sendable {
     /// Today's visits that still wait (the next one included).
     var leftToday: Int { week.leftToday }
 
-    /// Reminders she has not opened yet.
-    var remindersToSend: Int { remindersReady.filter { $0.openedAt == nil }.count }
-
     func client(_ id: UUID) -> Client? { clientsByID[id] }
 
     /// Nothing to show for today or the coming days: the screen shows its empty state.
