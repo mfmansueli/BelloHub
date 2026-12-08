@@ -106,9 +106,15 @@ struct RescheduleRequestViewModelTests {
     }
 
     @Test("An answer the server refuses because the request was closed says so, not an error (JOURNEY-16)")
-    func refusedAsClosed() async {
+    func refusedAsClosed() async throws {
         let (model, rig) = await makeModel()
         defer { rig.cleanUp() }
+        // The server closed it because the client canceled the visit; this device has not synced since. Without the
+        // server's side the sync that follows the refusal read the request back as pending, and the test raced it.
+        var cancelled = try #require(model.booking)
+        cancelled.status = .cancelledByClient
+        cancelled.updatedAt = TestClock.now
+        await rig.repository.replace(cancelled)
         await rig.repository.setWriteFailure(.rejected)
         model.decline()
         #expect(await Wait.untilMain { model.phase == .visitChanged })
