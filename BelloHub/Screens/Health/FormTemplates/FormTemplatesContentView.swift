@@ -22,15 +22,15 @@ struct FormTemplatesContentView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.md) {
-                ScreenIntro("formTemplates.subtitle")
-                    .accessibilityIdentifier("formTemplates.subtitle")
+                ScreenIntro("formTemplates.askHelp")
+                    .accessibilityIdentifier("formTemplates.askHelp")
                 content
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
             .padding(.bottom, Spacing.xl)
         }
-        .navigationTitle(Text("forms.health.title"))
+        .navigationTitle(Text("formTemplates.askTitle"))
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if viewModel.hasLoaded { saveBar }

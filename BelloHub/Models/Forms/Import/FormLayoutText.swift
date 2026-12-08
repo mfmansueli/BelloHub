@@ -93,13 +93,33 @@ nonisolated enum FormLayoutText {
             .map { $0.trimmingCharacters(in: .whitespaces) }
     }
 
-    /// An option as Vision reads it: a box it took for a letter ("O Si", "Seca O Normal") is dropped, and the words
-    /// on each side of it are two options.
+    /// An option as Vision reads it: a box it took for a letter or a mark ("O Si", "Seca O Normal", "L Inchaço",
+    /// "fria _] Linha", "| Nariz") is dropped, and the words on each side of it are two options. A mark counts only
+    /// before a capital, so "vitamina D" and "3 - Intensa" stay whole.
     static func withoutMisreadBoxes(_ option: String) -> [String] {
-        option.replacingOccurrences(of: #"(?:^|\s)[O口□○◯](?=\s|$)"#, with: "\u{1F}", options: .regularExpression)
+        option.replacingOccurrences(
+            of: #"(?:^|\s)[O口□○◯](?=\s|$)|(?:^|\s)[L_\]\[|J]{1,2}(?=\s+\p{Lu})"#, with: "\u{1F}",
+            options: .regularExpression
+        )
             .components(separatedBy: "\u{1F}")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
+    }
+
+    /// A recognized line with the circles Vision read as letters given back as circles: two or more "O" or "0" at the
+    /// end of a table's row ("Tem tatuagem na área? 0 0 O"), and an "O" before a short option ("O Rosto"). An "O" that
+    /// starts a sentence ("O frio provoca …") stays a word.
+    static func withRecognizedBoxes(_ text: String) -> String {
+        var line = text
+        if let trailing = line.range(of: #"(?:\s+[Oo0○◯]){2,}\s*$"#, options: .regularExpression) {
+            let count = line[trailing].split(whereSeparator: \.isWhitespace).count
+            line.replaceSubrange(trailing, with: String(repeating: " ○", count: count))
+        }
+        if let match = line.range(of: #"^\s*[O0]\s+(?=\p{Lu})"#, options: .regularExpression),
+           words(of: String(line[match.upperBound...])).count <= 3, !asks(line) {
+            line.replaceSubrange(match, with: "○ ")
+        }
+        return line
     }
 
     /// The run without the box before it.

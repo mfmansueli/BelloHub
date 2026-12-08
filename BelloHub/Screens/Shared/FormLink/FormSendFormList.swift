@@ -88,8 +88,8 @@ struct FormSendFormList: View {
             .accessibilityIdentifier("formSend.noMatch")
     }
 
-    /// "Or create one now" (Pro): Blank or From a template. Each opens the builder, which comes back with the new form
-    /// chosen; without Pro they open the Pro sheet.
+    /// "Or create one now" (Pro): Blank or From a template, each opening the builder; asking for a signature, Blank
+    /// opens the consent editor. Saving comes back with the new one chosen; without Pro they open the Pro sheet.
     private var createDoors: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "formSend.createNow")
@@ -104,23 +104,25 @@ struct FormSendFormList: View {
         }
     }
 
-    @ViewBuilder
+    /// A signature's Blank is a new consent, not a form (`FormSendCreateDoors`).
     private var createDoorPair: some View {
-        createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
-        createDoor("formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template")
+        ForEach(FormSendCreateDoors.doors(for: viewModel.purpose), id: \.self) { createDoor($0) }
     }
 
-    private func createDoor(
-        _ title: LocalizedStringKey, icon: Icon, start: FormSendCreateStart, identifier: String
-    ) -> some View {
-        Button {
+    private func createDoor(_ start: FormSendCreateStart) -> some View {
+        let isTemplate = start == .template
+        return Button {
             if viewModel.canCreateForms { viewModel.creating = start } else { viewModel.showsPro = true }
         } label: {
-            Label { Text(title) } icon: { Image(icon: icon) }
-                .frame(maxWidth: .infinity)
+            Label {
+                Text(isTemplate ? LocalizedStringKey("formsStart.template") : "formsStart.blank")
+            } icon: {
+                Image(icon: isTemplate ? .document : .plus)
+            }
+            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.belloSecondary)
-        .accessibilityIdentifier(identifier)
+        .accessibilityIdentifier(isTemplate ? "formSend.create.template" : "formSend.create.blank")
     }
 
     // MARK: - Words

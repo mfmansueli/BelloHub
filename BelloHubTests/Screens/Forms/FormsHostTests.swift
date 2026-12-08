@@ -54,6 +54,20 @@ struct FormsHostTests {
         #expect(host.builder?.draft.formID == makeID(1) && host.proReason == nil)
     }
 
+    @Test("The health form is sent from its detail on every plan, chosen in the send sheet")
+    func sendHealth() {
+        let host = makeHost(hasPro: false)
+        host.sendHealth()
+        #expect(host.sending?.formID == nil && host.sending?.id == FormSendChoice.healthID && host.proReason == nil)
+    }
+
+    @Test("The health row's detail and its questions are two routes")
+    func healthRoutes() {
+        let host = makeHost()
+        host.route = .healthDetail
+        #expect(host.route == .healthDetail && host.route != .health)
+    }
+
     @Test("A duplicate opens as a copy")
     func duplicate() {
         let host = makeHost()

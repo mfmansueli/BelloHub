@@ -81,4 +81,19 @@ struct VisionLayoutReaderTests {
         #expect(hers.first?.question.kind == .text)
         #expect(hers.first?.question.text.hasSuffix("tipos de cicatriz.") == true)
     }
+
+    @Test("A page taller than wide is read in two overlapping halves; each line is kept by one half only")
+    func bands() {
+        #expect(VisionLayoutReader.bands(width: 1000, height: 1000) == [.whole])
+        let halves = VisionLayoutReader.bands(width: 1784, height: 2524)
+        #expect(halves.count == 2)
+        #expect(halves[0].bottom > halves[1].top + 0.2)
+        for middle in stride(from: 0.0, through: 1.0, by: 0.01) {
+            #expect(halves.filter { $0.keeps(middle: middle) }.count == 1, "middle \(middle)")
+            let owner = halves.first { $0.keeps(middle: middle) }
+            // The band that keeps a line sees it whole: its middle is well inside the band.
+            if let owner, owner.top > 0 { #expect(middle - owner.top > 0.1) }
+            if let owner, owner.bottom < 1 { #expect(owner.bottom - middle > 0.1) }
+        }
+    }
 }

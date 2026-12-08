@@ -16,7 +16,7 @@ struct FormsLibraryList: View {
         SettingsSection(title: "forms.section.yours") {
             ListCard {
                 if viewModel.query.isEmpty {
-                    FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .health }
+                    FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .healthDetail }
                 }
                 if viewModel.hasNoMatch { noMatch }
                 ForEach(viewModel.shownForms) { form in

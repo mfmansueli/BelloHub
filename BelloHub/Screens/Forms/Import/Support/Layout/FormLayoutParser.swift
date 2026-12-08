@@ -21,7 +21,6 @@ struct FormLayoutParser {
         case nothing
         case initials
         case signature
-        case dateLine
         case other
     }
 
@@ -41,6 +40,34 @@ struct FormLayoutParser {
     /// A declaration waiting for its signature line.
     var declaration: FormLayoutPending?
     var lastEmitted = Emitted.nothing
+    /// What the document's instructions said about answering ("mark all the regions", "* required").
+    var cues = FormLayoutCues()
+    /// The table's header said "one answer per row".
+    var rowsTakeOne = false
+    /// The header line the table's options came from, for the review's source.
+    var gridSource: String?
+    /// The line read just before, for a table's header over its rows.
+    var previousLine: (line: FormLayout.Line, index: Int)?
+    /// The heading (or title) just emitted, which a wrapped line in lowercase goes on.
+    var headingTail: HeadingTail?
+    /// The line whose heading set the first level's size.
+    var levelOneLine: Int?
+
+    /// A table's header row: its cells over the boxes, the words before them, and the line itself.
+    struct TableHeader {
+        var columns: [String]
+        var lead: String
+        var line: FormLayout.Line
+    }
+
+    /// The end of the last heading, for its wrapped second line ("Ficha de microagulhamento" / "convencional").
+    struct HeadingTail {
+        var fontSize: Double
+        var bottom: CGFloat
+        var page: Int
+        var isTitle: Bool
+        var text: String
+    }
 
     /// The draft of a document read with its layout.
     static func draft(from layout: FormLayout) -> FormImportDraft {
@@ -186,6 +213,11 @@ struct FormLayoutParser {
         flush()
         if let held = declaration {
             emitSignature(text: held.text, from: held, isUnclear: false)
+        }
+        // A heading with nothing after it ("AMOSTRA SINTÉTICA PARA TESTE" at the end of a Word file) heads nothing.
+        while let last = draft.questions.last, last.question.kind == .section {
+            draft.questions.removeLast()
+            leaveOut(last.source, index: last.line, reason: .pageFurniture)
         }
     }
 }

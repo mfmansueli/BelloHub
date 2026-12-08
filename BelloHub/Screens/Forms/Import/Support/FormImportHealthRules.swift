@@ -33,7 +33,7 @@ enum FormImportHealthRules {
         var result = FormHealthImport(matches: [], own: [], leftOut: draft.leftOut)
         for item in draft.questions {
             // The health form has its own name, date and signature, and no headings.
-            if item.review == .alreadyKnown || item.question.kind == .signature {
+            if item.question.kind == .signature {
                 result.leftOut.append(FormImportLeftOut(line: item.line, text: item.source, reason: .personalDetails))
                 continue
             }

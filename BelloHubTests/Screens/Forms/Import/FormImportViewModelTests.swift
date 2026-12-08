@@ -69,7 +69,7 @@ struct FormImportViewModelTests {
         #expect(withPro.kinds.filter(withPro.showsPro).isEmpty)
     }
 
-    @Test("Other questions: the review gets the paper's title and every line, marked or not; saving makes her form")
+    @Test("Other questions: the review gets the title and questions, the name line left out; saving makes her form")
     func questions() async throws {
         let (viewModel, repository) = makeModel()
         await viewModel.readAsync(.images([]))
@@ -77,10 +77,9 @@ struct FormImportViewModelTests {
         await viewModel.proceedAsync()
         #expect(viewModel.path == [.kind, .questions])
         #expect(viewModel.title == "Anamnesis form")
-        #expect(viewModel.questions.map(\.question.kind) == [.text, .yesNo, .yesNo, .singleChoice, .signature])
-        #expect(viewModel.questions.first?.review == .alreadyKnown)
-        #expect(viewModel.leftOut.isEmpty)
-        #expect(viewModel.documentQuestionCount == 5)
+        #expect(viewModel.questions.map(\.question.kind) == [.yesNo, .yesNo, .singleChoice, .signature])
+        #expect(viewModel.leftOut.map(\.reason) == [.personalDetails])
+        #expect(viewModel.documentQuestionCount == 4)
 
         viewModel.delete(viewModel.questions[0].id)
         viewModel.delete(viewModel.questions[1].id)
@@ -89,7 +88,7 @@ struct FormImportViewModelTests {
             Issue.record("not saved")
             return
         }
-        #expect(form.questions.count == 3 && form.title == "Anamnesis form")
+        #expect(form.questions.count == 2 && form.title == "Anamnesis form")
         #expect(await repository.customForms().count == 1)
     }
 

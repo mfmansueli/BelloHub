@@ -8,6 +8,8 @@
 enum FormTextReadError: Error, Equatable, Sendable {
     /// The file could not be opened.
     case unreadable
+    /// The file is in iCloud, not on this iPhone, and could not be downloaded (offline, or too slow).
+    case needsInternet
     /// The file is not a picture, a PDF or a Word document.
     case unsupportedType
     /// The file is larger than `FormTextReader.maximumBytes`.

@@ -18,7 +18,8 @@ nonisolated enum FormImportVocabulary {
         "je ne sais pas", "weiß nicht", "bilmiyorum", "tidak tahu", "لا أعرف", "पता नहीं", "a combinar",
         "to be arranged", "to be agreed", "a convenir", "da concordare", "à convenir", "não se aplica",
         "not applicable", "n/a", "no aplica", "no se aplica", "non applicabile", "non applicable", "às vezes", "talvez",
-        "maybe", "quizás", "forse", "peut-être"
+        "maybe", "quizás", "forse", "peut-être", "não lembro", "nao lembro", "no recuerdo", "non ricordo",
+        "don't remember", "je ne sais plus"
     ].folded
 
     /// "Details:" after the options: the choice takes a few words too.
@@ -91,6 +92,13 @@ nonisolated enum FormImportVocabulary {
     static let address: [String] = [
         "endereço", "address", "dirección", "indirizzo", "adresse", "anschrift", "adres", "alamat", "العنوان", "पता",
         "morada"
+    ].map(FormLayoutText.folded)
+
+    /// Where a document is signed ("Local", "Local e data"): an administrative label, matched whole only, since
+    /// "Local da aplicação" asks about the body.
+    static let place: [String] = [
+        "local", "lugar", "place", "city", "cidade", "ciudad", "luogo", "lieu", "ort", "yer", "tempat",
+        "local e data", "lugar y fecha", "place and date", "luogo e data", "lieu et date", "ort und datum"
     ].map(FormLayoutText.folded)
 
     /// The start of a question asking for a count, answered on a short line (C3).
@@ -170,7 +178,8 @@ nonisolated enum FormImportVocabulary {
 
     /// A sentence that asks for one answer by how it starts: "Was it … or …?", "Foi gradual ou …?".
     static let singleStarts: [String] = [
-        "foi ", "was it ", "is it ", "fue ", "era ", "e stato ", "è stato ", "etait-ce ", "est-ce "
+        "foi ", "was it ", "is it ", "fue ", "era ", "e stato ", "è stato ", "etait-ce ", "est-ce ", "qual ", "cual ",
+        "quale ", "principal ", "main "
     ].map(FormLayoutText.folded)
     /// Words anywhere that ask for one answer: "what predominates", "on most days", "mainly".
     static let singleAnywhere: [String] = [
@@ -185,6 +194,7 @@ nonisolated enum FormImportVocabulary {
     ].folded
     static let severalPhrases: [String] = [
         "all that apply", "todas que", "todas as que", "assinale todas", "marque todas", "selecione todas",
+        "marque todos", "assinale todos", "selecione todos", "marca todas", "seleccione todas",
         "todas las que", "tutte quelle", "toutes celles", "check all", "select all", "pode marcar mais",
         "puede marcar mas"
     ].map(FormLayoutText.folded)

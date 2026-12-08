@@ -17,6 +17,7 @@ struct FormsHostPresenter: ViewModifier {
                 case .review(let clientID, let responseID):
                     FormResponseReviewView(clientID: clientID, responseID: responseID)
                 case .archived: ArchivedFormsView()
+                case .healthDetail: HealthFormDetailView()
                 case .health: FormTemplatesView()
                 }
             }
@@ -38,7 +39,8 @@ struct FormsHostPresenter: ViewModifier {
             }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(
-                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose
+                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose,
+                    healthChosen: route.formID == nil
                 ) { name, start, onSaved in
                     FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
                 }

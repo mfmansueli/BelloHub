@@ -4,6 +4,128 @@ Owner: the form-import fidelity line (branch `flow/form-import-fidelity`). Build
 D188 (photo and file requests, consents by link) and forms-link-contract.md. Written before the code; the code is built
 to these rules and proved on the corpus in `BelloHubTests/Resources/FormImport/`.
 
+## Resume here (2026-12-08, budget stop)
+
+Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`. Last commit is WORK IN PROGRESS (owner's import test kit).
+
+**Done**
+- D212 to D214 follow-ups (committed and reported).
+- 2026-12-08: forms-flows P0 items 2 and 3 on this branch: Ask for a signature's Blank opens the consent editor (`FormSendCreateDoors`, no form templates there); every file importer reads through `CoordinatedFileReader` (iCloud download first, 60 s timeout, `formImport.error.needsInternet`, copywriter pass pending). Unit + 2 UI tests green; P0 item 1 (health row detail) not started.
+- Kit committed as fixtures: `BelloHubTests/Resources/FormImport/Kit/` (10 PDFs, 01 DOCX, 02/05/09 JPG, `kit-gabarito.json`).
+- Scorer: `BelloHubTests/Screens/Forms/Import/Kit/` (`FormImportKitCase`, `FormImportKitScore`, `FormImportKitTests`). It scores reading and conversion apart.
+- Run: `scripts/test.sh only BelloHubTests/FormImportKitTests`. Output: `build/form-import-kit/scores.md`, plus `<input>.json/.layout.txt/.ordered.txt/.left.txt` for each input.
+- Held out: case 09 (PDF and JPG). No rule was tuned on it.
+- Generic parser changes, rules only:
+  - written cues (`FormLayoutCues`, `FormImportVocabulary+Cues`): "marque todas", "* obrigatória", "uma resposta por linha";
+  - instructions and continuation notes are never questions;
+  - admin rows are left out as `.personalDetails`, so the parser no longer emits `.alreadyKnown` (the goldens for intake-flat-en, word-it and scan-es were updated);
+  - photo requests split their title from the instructions and keep purpose, count and required;
+  - file requests (`FormLayoutFiles`);
+  - slash options;
+  - a table header row becomes the options of each row (`optionsSource`);
+  - a heading before options becomes their question;
+  - a heading that wraps across two lines;
+  - small headings over bigger questions;
+  - a title on a page of one size (DOCX);
+  - the kicker over a title;
+  - trailing sections are dropped;
+  - step counters and the repeated title are treated as furniture;
+  - column gutter: ignores a table's cells and never splits a table; side-by-side boxes are read in bands;
+  - VisionLayoutReader splits a row at wide gaps;
+  - recognized "O 0" circles are read as boxes.
+- 2026-12-08: `FormImportReview.alreadyKnown` removed with its string key (xcstrings and `w10-form-import.json`); `FormImportViewModelTests.questions` now expects the name line left out as `.personalDetails` (it failed before). The UI helper `addDocument` waits for Add to be hittable and scrolls it into view only if it stays covered; ConsentByLinkUITests passed twice.
+- Corpus (FormImportCorpusTests) passes, and acne-fillable still matches its golden exactly.
+
+**Kit, rules on the simulator (reading / conversion)**
+
+| Input | Reading | Conversion (baseline → now) |
+|---|---|---|
+| 01 pdf | 1.00 | 0.77 → 1.00 |
+| 01 docx | 1.00 | 0.75 → 1.00 |
+| 02 pdf | 0.93 | 0.77 → 1.00 |
+| 02 jpg | 0.89 | 0.45 → 0.96 |
+| 03 | 1.00 | 0.76 → 1.00 |
+| 04 | 1.00 | 0.90 → 1.00 |
+| 05 pdf | 0.94 | 0.54 → 1.00 |
+| 05 jpg | 0.94 | 0.46 → 1.00 |
+| 06 | 1.00 | 0.81 → 1.00 |
+| 07 | 1.00 | 0.67 → 1.00 |
+| 08 | 0.86 | 0.63 → 1.00 |
+| 09 pdf (held out) | 1.00 | 0.75 → 0.94 |
+| 09 jpg (held out) | 0.97 | 0.57 → 0.73 |
+| 10 (consent) | 1.00 | 0.45, still scored as questions; needs the consent path |
+
+2026-12-08 (later): `FormImportKitTests` passes; no admin line leaks on any input. Kit and corpus green; acne-fillable 114/114.
+- In a scan or photo, a short line with no room for an answer becomes a heading when the next line is a sentence of its own, or asks or instructs in smaller letters (`FormLayoutParser+Headings.swift`, with `closeNumberedHeading` moved there).
+- Labels side by side with no colon ("Nome da cliente  Nome da profissional", "Local  Data") are personal details (`FormLayoutParser.sideBySide`); `FormImportVocabulary.place` ("Local", "Local e data"), matched whole only.
+- 05 jpg: 0.68 → 0.84; the Sim/Não/Não sei header row and the single circles are still misread (kind and options wrong on 5 rows). 10: 0.45 → 0.61; it still needs the consent path.
+- Acne scan: a lowercase line right under an unfinished sentence, at its margin, now goes on it whatever Vision's line height, so the medication question keeps "anticoncepcionais, …" / "que iniciou, trocou ou suspendeu recentemente" and question 9 keeps "espironolactona, …" (rules). A lowercase wrap that asks ("liquidas? Alterna …", "cicatriz nessas regioes?", 5 lines) stays apart: joining them drops the scan's count to 110/114, which means the count leans on those fragments and 4 real questions are lost elsewhere on the scan. Trace those, then drop the `!asks` guard in `continues`.
+- Not checked: the Apple Intelligence run of the acne scan on the iPhone (item 5 below).
+
+2026-12-08 (evening):
+- The acne scan's "4 lost questions" were lost in reading, not in `FormLayoutParser`: Vision's line reader, on a whole page of form print, skipped most lines of a clean page and kept a few (page 9 gave 3 to 8 of 25 lines; same on the Mac, whatever the language or `minimumTextHeightFraction` on the simulator). `VisionLayoutReader` now reads a page taller than wide as two overlapping halves, each line kept once by the half that owns its middle (`Band`, unit-tested); a picture with a turned EXIF orientation is still read whole. Every question line of the scan is now read.
+- In a scan, a short unpunctuated line right over a numbered question ("1. …?") heads it whatever its size (`closeRecognizedHeading`); this keeps arabic.pdf at 1.00 (Vision's heights moved with the halves).
+- Corpus: acne-scanned 0.69 → 0.82 (C2 0.51 → 0.88, C3 0.76 → 0.85, C1 0.33 → 0.17), found 115 → 120 of 114: what is left is parser work on the scan (a question with options read as a section plus an options question, about 6 rows; some level-1 sections read as text). The `!asks` guard in `continues` was not dropped (not needed: the fragments it kept apart are gone). Acne-fillable 114/114; every other fixture unchanged.
+- Kit 05 jpg: 0.84 → 1.00. `FormLayoutAnswerHeader` (recognized pages, before ordering): a header of short answers ("Sim | Não | Não sei") with two or more questions left of it and below becomes, as a PDF gives it, the intro and header on one line and each row its question plus one ○ per answer; the circles Vision read as "0"/"O" are dropped. `takeHeader` drops header cells that had been added as options of the question above. Unit tests: `FormLayoutAnswerHeaderTests`.
+
+2026-12-08 (night), `FormLayoutParser` on the acne scan (rules, no tuning on 09):
+- Acne-scanned: 0.82 → 0.92; questions 120 → 117 of 114; C1 0.17 → 1.00; C2 0.88 → 0.89; C3 0.85 → 0.87; C7 0.45 → 0.49. Every other corpus and kit score unchanged; acne-fillable 114/114.
+- A question with its option line stays one question: on a recognized page, the words before the first box under a question that asks ("- Sim • Não • Não sei", "Antes ‖ • Durante …", "Faço força ‖ Dor ‖ • Urgência") are its first options, split at Vision's runs (`adoptsLeadAsOption`, `leadOptions` in `FormLayoutParser+Headings.swift`), instead of the question turning into a level-2 section over a table row.
+- Only real headings are sections, in a scan: a short numbered line that asks nothing over a question numbered "1." is a level-1 heading (`closeRecognizedSectionNumber`); a numbered heading is level 1 and an unnumbered one under it level 2 (`recognizedLevel`, used by `emitSection` and `closeRecognizedHeading`); a line that starts in lowercase or after a hyphen is never a heading; a numbered line of more than 10 words is a question (`FormLayoutLines.isHeading`).
+- `FormLayoutText.withoutMisreadBoxes`: a mark Vision read for a box before a capital ("L Inchaço", "fria _] Linha", "| Nariz", "J Cera quente") splits options. "-" is not a mark ("3 - Intensa" in kit 03).
+- Left on the scan: the fezes grid without boxes (3 columns × 2 rows) is split by `FormLayoutOrder` ("Bolinhas duras" text, "Pastosas" a section, the rest on a later question); options in one run with no mark between them ("Durante Depois", "Com cor Sem cor", "Cólicas Dor abdominal"); "Reaplico ‖ Não reaplico ‖ • Não uso" on its own line after a full option line becomes a second question.
+
+**Half done / not started**
+1. Consent path. Planned design:
+   - A pure type `FormConsentImport` in `Screens/Forms/Import/Support/Layout/`, built from the ordered elements.
+   - It reads paragraphs from vertical gaps and joins a paragraph across a page break, marking the join uncertain.
+   - It sets apart from the text: the kicker and title, personal labels (Nome/Local/Data), signature and initials lines, continuation notes, and the image authorization block from its heading to the end (with its photo request).
+   - It marks words as uncertain when OCR confidence is below 0.6, or below 0.9 for negation or risk words.
+   - The text is the paragraphs joined by a blank line, verbatim.
+   - `FormsHost.makeConsent` and `ConsentEditorRules.imported` use it instead of `read.lines.joined`.
+   - The consent editor shows "Set apart" and "Check these words" sections (new strings in a batch file, English first; flag them for the copywriter and translator).
+   - The kit scores case 10 by its paragraphs in order and its review-separately items.
+2. Suggested kind: `FormImportKindView` preselects Health, Form or Consent from the words, with a "Suggested" badge, and she confirms.
+3. Provenance: `FormImportQuestionSheet` shows the source snippet, the page and `optionsSource`. Add a kit test that every question's text and options appear in the read text.
+4. Unit tests for the new pure types:
+   - `FormLayoutCues`;
+   - `FormLayoutFiles`;
+   - `FormLayoutPhotos.split`, `purpose`, `isRequired`;
+   - `FormLayoutLines.slashOptions`, `isStepCounter`;
+   - `FormLayoutText.withRecognizedBoxes`;
+   - `FormLayoutOrder.bandCuts`, `isCellRow`.
+5. Device AI kit run: add a kit test to `FormImportCorpusAITests` with KIT-RULE/KIT-AI rows, then run `scripts/test.sh device 00008130-001068EE3491001C BelloHubTests/FormImportCorpusAITests`.
+6. End to end against the emulator: PublicForm fixtures, then a Playwright fill with synthetic photo and file, then open the sealed answer in a Swift test, plus the consent signature.
+7. D-rows (next after D214), DESIGN.md, the notes doc, screenshots (review with the source snippet, the consent path), fast tests, FormImportUITests, check-warnings. Then report to the coordinator.
+
+**Next task after the kit: home-visit address.** New branch `flow/home-visit-address` from this branch's tip. The owner approved it; record a D-row.
+- At booking, the client gives the address when the service is at her home.
+  - Required when the professional works only at clients' homes.
+  - "At [name]'s place" / "At my home" choice when both are possible.
+- Fields:
+  - street and number;
+  - complement;
+  - neighborhood if the country uses it;
+  - city;
+  - postal code;
+  - notes.
+- Formats are country-aware: format validation only, no maps or autocomplete on the web.
+- Outside her area: a gentle note, never a block.
+- The address travels only inside the sealed booking envelope, never in clear on the server or in logs.
+- "Remember on this device" (localStorage) is off by default.
+- App:
+  - files the address on the client and the visit;
+  - "Open in Maps" (Apple Maps; Google Maps or Waze if installed);
+  - generic lock-screen text;
+  - a reschedule with a new address updates the visit.
+- Tests:
+  - web unit and e2e;
+  - server contract and emulator: sealed only;
+  - app: filing, Maps, a UI test.
+- Strings go to a batch file, English first.
+- Merge the multi-device agent's branch (go-online minimums) before the app side.
+- Screenshots: the web step and the app visit.
+
 ## Why
 
 On 2026-12-07 the owner imported a 13-page fillable anamnesis (about 114 questions in 9 sections, subsections in one)

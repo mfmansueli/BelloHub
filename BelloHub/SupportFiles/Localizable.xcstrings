@@ -146101,6 +146101,96 @@
         }
       }
     },
+    "formImport.error.needsInternet" : {
+      "comment" : "Notice when the file is in iCloud, not on the iPhone yet, and could not be downloaded (no internet, or too slow).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الملف على iCloud ويحتاج إلى الإنترنت لفتحه. يمكن الاتصال ثم المحاولة مجددًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Datei liegt in iCloud und braucht Internet zum Öffnen. Verbinde dich und versuch es noch mal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce fichier est sur iCloud et il faut Internet pour l’ouvrir. Connectez-vous et réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ाइल iCloud में है और खोलने के लिए इंटरनेट चाहिए। कनेक्ट करके फिर से आज़माएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File ini ada di iCloud dan perlu internet untuk dibuka. Sambungkan lalu coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo file è su iCloud e serve internet per aprirlo. Connettiti e riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este arquivo está no iCloud e precisa de internet para abrir. Conecte-se e tente de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este ficheiro está no iCloud e precisa de internet para abrir. Ligue-se e tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu dosya iCloud'da ve açmak için internet gerekiyor. Bağlanıp tekrar deneyin."
+          }
+        }
+      }
+    },
     "formImport.error.needsPro" : {
       "comment" : "Notice when saving an imported form needs the Pro plan. Same words as formSend.error.needsPro.",
       "extractionState" : "manual",
@@ -151443,96 +151533,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sorular"
-          }
-        }
-      }
-    },
-    "formImport.review.reason.alreadyKnown" : {
-      "comment" : "Form import review: why to check a name, date, phone or e-mail line; Bello Hub may already have it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ربما لدى Bello Hub هذا مسبقًا. يمكن حذفه في هذه الحالة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vielleicht hat Bello Hub das schon. Dann lösch sie."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bello Hub may already have this. Delete it if so."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub may already have this. Delete it if so."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puede que Bello Hub ya lo tenga. Si es así, bórrala."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puede que Bello Hub ya lo tenga. Si es así, bórrala."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puede que Bello Hub ya lo tenga. Si es así, bórrala."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub l’a peut-être déjà. Si oui, supprimez-la."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "शायद Bello Hub में यह पहले से है। हो तो हटा दें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mungkin Bello Hub sudah punya ini. Kalau begitu, hapus."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Forse Bello Hub ce l’ha già. In tal caso, eliminala."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Bello Hub talvez já tenha isso. Se tiver, apague."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Bello Hub talvez já tenha isto. Se tiver, apague."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub’da bu zaten olabilir. Öyleyse silin."
           }
         }
       }
@@ -184837,6 +184837,186 @@
         }
       }
     },
+    "formTemplates.askHelp" : {
+      "comment" : "Help line under the title of A19a and subtitle of its row on the health form detail",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فعّل المواضيع التي يجيب عنها كل عميل جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schalte die Themen ein, die neue Kundschaft beantwortet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on the topics every new client answers."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Turn on the topics every new client answers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activa los temas que responde cada cliente nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activa los temas que responde cada cliente nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activa los temas que responde cada cliente nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activez les sujets auxquels chaque nouveau client répond."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वे विषय चालू करें जिनके जवाब हर नया क्लाइंट देता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktifkan topik yang dijawab setiap klien baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Attiva gli argomenti a cui risponde ogni nuovo cliente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ligue os assuntos que todo cliente novo responde."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ative os temas a que cada cliente novo responde."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Her yeni müşterinin yanıtladığı konuları aç."
+          }
+        }
+      }
+    },
+    "formTemplates.askTitle" : {
+      "comment" : "Title of A19a, the health form topics screen (formerly \"Health form\"), and its row on the health form detail; \"Questions you ask\" in the canvas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأسئلة التي تطرحها"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fragen, die du stellst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questions you ask"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questions you ask"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preguntas que haces"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preguntas que haces"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preguntas que haces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questions que vous posez"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप जो सवाल पूछते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pertanyaan yang Anda ajukan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Domande che fai"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perguntas que você pede"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perguntas que faz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sorduğun sorular"
+          }
+        }
+      }
+    },
     "formTemplates.error.load" : {
       "comment" : "Error state of 6.14",
       "extractionState" : "manual",
@@ -187365,96 +187545,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sağlık formu soruları"
-          }
-        }
-      }
-    },
-    "formTemplates.subtitle" : {
-      "comment" : "Subtitle of 6.14",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يجيب العملاء عنها قبل الزيارة الأولى."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Kundschaft beantwortet sie vor dem ersten Besuch."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clients answer these before their first visit."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clients answer these before their first visit."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus clientes las responden antes de su primera visita."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus clientes las responden antes de su primera visita."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus clientes las responden antes de su primera visita."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos clients y répondent avant leur première visite."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "क्लाइंट पहली विज़िट से पहले इनके जवाब देते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Klien menjawabnya sebelum kunjungan pertama."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I clienti rispondono prima del primo appuntamento."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os clientes respondem antes do primeiro atendimento."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os clientes respondem antes do primeiro atendimento."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Müşteriler bunları ilk randevudan önce yanıtlar."
           }
         }
       }

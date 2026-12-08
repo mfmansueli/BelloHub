@@ -34,6 +34,8 @@ struct FormLayoutPending {
     var fields: [FormLayout.Widget] = []
     var options: [String] = []
     var isRadio = false
+    /// Where the options were read when not under the question: a table's header.
+    var optionsSource: String?
     var group: String?
     var asksDetails = false
     /// The empty space under it on a flat page (points): a line, a box, nothing.

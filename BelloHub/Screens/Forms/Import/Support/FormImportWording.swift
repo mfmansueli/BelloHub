@@ -10,6 +10,7 @@ enum FormImportWording {
     static func error(_ error: FormTextReadError) -> LocalizedStringResource {
         switch error {
         case .unreadable: LocalizedStringResource("formImport.error.unreadable")
+        case .needsInternet: LocalizedStringResource("formImport.error.needsInternet")
         case .unsupportedType: LocalizedStringResource("formImport.error.unsupported")
         case .tooLarge: LocalizedStringResource("formImport.error.tooLarge")
         case .noText: LocalizedStringResource("formImport.error.noText")
@@ -36,7 +37,6 @@ enum FormImportWording {
     static func reviewReason(_ review: FormImportReview) -> LocalizedStringResource {
         switch review {
         case .choiceKind: LocalizedStringResource("formImport.review.reason.choiceKind")
-        case .alreadyKnown: LocalizedStringResource("formImport.review.reason.alreadyKnown")
         case .diagram: LocalizedStringResource("formImport.review.reason.diagram")
         case .tooLong: LocalizedStringResource("formImport.review.reason.tooLong")
         case .unclear: LocalizedStringResource("formImport.review.reason.unclear")

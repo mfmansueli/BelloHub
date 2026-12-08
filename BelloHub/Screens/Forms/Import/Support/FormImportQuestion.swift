@@ -23,6 +23,8 @@ struct FormImportQuestion: Identifiable, Hashable, Sendable {
     /// Vision was not sure of its words (`FormLayout.lowConfidence`): the model may not make it a heading or leave it
     /// out; it stays a question to check.
     var isMisread = false
+    /// Where its options were read when not in its own lines: the header of the table it is a row of.
+    var optionsSource: String?
 
     init(
         question: CustomFormQuestion, line: Int, source: String, page: Int? = nil,

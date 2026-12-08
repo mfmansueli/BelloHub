@@ -18,14 +18,14 @@ final class FormsHost {
         var id: UUID { draft.formID }
     }
 
-    /// The send sheet with the form chosen; `linkID` opens on that link.
+    /// The send sheet with the form chosen (`formID` nil: the health form); `linkID` opens on that link.
     struct SendRoute: Identifiable, Hashable {
-        let formID: UUID
+        let formID: UUID?
         var clientID: UUID?
         var linkID: UUID?
         /// A consent asks for a signature (D188 G).
         var purpose = FormSendPurpose.forms
-        var id: UUID { linkID ?? formID }
+        var id: String { linkID?.uuidString ?? formID?.uuidString ?? FormSendChoice.healthID }
     }
 
     /// The consent editor (D188 G): a new consent (`form` nil), one of hers, or words the import read (F5).
@@ -180,6 +180,11 @@ final class FormsHost {
             return
         }
         sending = SendRoute(formID: form.formID, purpose: FormSendPurpose(form))
+    }
+
+    /// The health form is always free (D163): no plan check.
+    func sendHealth() {
+        sending = SendRoute(formID: nil)
     }
 
     func open(_ link: FormLink, formID: UUID) {

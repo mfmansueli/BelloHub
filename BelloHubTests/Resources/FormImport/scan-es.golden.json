@@ -1,50 +1,39 @@
 {
- "file": "scan-es.jpg",
- "source": "recognized",
- "title": "Ficha de depilación",
- "items": [
-  {
-   "kind": "text",
-   "text": "Nombre",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "text",
-   "text": "Fecha",
-   "input": "date",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "yesNo",
-   "text": "¿Es la primera vez que se depila con cera?"
-  },
-  {
-   "kind": "multiple",
-   "text": "¿Qué zonas desea depilar?",
-   "options": [
-    "Piernas",
-    "Axilas",
-    "Ingles",
-    "Cejas"
-   ]
-  },
-  {
-   "kind": "single",
-   "text": "¿Cómo describiría su piel?",
-   "options": [
-    "Seca",
-    "Normal",
-    "Grasa"
-   ]
-  },
-  {
-   "kind": "text",
-   "text": "¿Tiene alguna alergia conocida? ¿Cuál?",
-   "input": "long"
-  },
-  {
-   "kind": "signature",
-   "text": "Firma"
-  }
- ]
+    "file": "scan-es.jpg",
+    "source": "recognized",
+    "title": "Ficha de depilación",
+    "items": [
+        {
+            "kind": "yesNo",
+            "text": "¿Es la primera vez que se depila con cera?"
+        },
+        {
+            "kind": "multiple",
+            "text": "¿Qué zonas desea depilar?",
+            "options": [
+                "Piernas",
+                "Axilas",
+                "Ingles",
+                "Cejas"
+            ]
+        },
+        {
+            "kind": "single",
+            "text": "¿Cómo describiría su piel?",
+            "options": [
+                "Seca",
+                "Normal",
+                "Grasa"
+            ]
+        },
+        {
+            "kind": "text",
+            "text": "¿Tiene alguna alergia conocida? ¿Cuál?",
+            "input": "long"
+        },
+        {
+            "kind": "signature",
+            "text": "Firma"
+        }
+    ]
 }

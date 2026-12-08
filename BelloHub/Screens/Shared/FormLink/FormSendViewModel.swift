@@ -106,7 +106,7 @@ final class FormSendViewModel {
         forms: (any FormVersionProviding)?, profile: ProfessionalProfile? = nil,
         locale: Locale = InterfaceLocale.current, clipboard: any ClipboardWriting = SystemClipboard(),
         sender: ClientSendViewModel? = nil, now: @escaping @Sendable () -> Date = { Date() },
-        purpose: FormSendPurpose = .forms,
+        purpose: FormSendPurpose = .forms, healthChosen: Bool = false,
         clientReader: @escaping @MainActor (VaultService, UUID) async throws -> Client? = { vault, id in
             guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             return try await repository.client(id: id)
@@ -131,8 +131,8 @@ final class FormSendViewModel {
         self.now = now
         self.clientReader = clientReader
         initialLinkID = linkID
-        selectedID = formID?.uuidString
-        showsOnlySelected = formID != nil
+        selectedID = healthChosen ? FormSendChoice.healthID : formID?.uuidString
+        showsOnlySelected = healthChosen || formID != nil
         // Without the app's services (a preview, a test) the share sheet is the only way.
         self.sender = sender ?? ClientSendViewModel(messages: nil, memory: nil, template: Self.messageTemplate)
         if let linkID { phase = .link(linkID) }

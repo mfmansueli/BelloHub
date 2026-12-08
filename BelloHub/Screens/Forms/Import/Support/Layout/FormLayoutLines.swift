@@ -38,7 +38,9 @@ enum FormLayoutLines {
         if isRecognized, goesOnAfterColon(text) { return false }
         let bigger = line.fontSize >= body * (isRecognized ? recognizedHeadingRatio : headingRatio)
         let bold = line.isBold && !bodyIsBold
-        if FormLayoutText.numbered(text) != nil { return bigger || bold }
+        // A scan's numbered heading is short; "3. Com que frequência consome doces, chocolate, açúcar, …" read taller
+        // is a question.
+        if FormLayoutText.numbered(text) != nil { return (bigger || bold) && (!isRecognized || words.count <= 10) }
         if bigger || bold || isCapitals(text, words: words) { return true }
         return !isRecognized && line.fontSize >= body * subheadingRatio && words.count <= 8 && !text.hasSuffix(":")
     }
@@ -89,6 +91,23 @@ enum FormLayoutLines {
     static func scaleRow(_ line: FormLayout.Line) -> [String]? {
         let pieces = line.text.split(whereSeparator: \.isWhitespace).map(String.init)
         return FormLayoutChoice.isScale(pieces) ? pieces : nil
+    }
+
+    /// "ETAPA 2 DE 2", "Step 1 of 3", "Parte 1/2": where the paper is, not a part of the form.
+    static func isStepCounter(_ text: String) -> Bool {
+        let folded = FormLayoutText.folded(text)
+        return folded.range(of: #"\b\d+\s*(?:de|of|di|du|von|/)\s*\d+\b"#, options: .regularExpression) != nil
+            && isCapitals(text, words: FormLayoutText.words(of: text))
+    }
+
+    /// "Sim / Não", "Manhã / Tarde / Noite / Não varia" under a question: short answers split by slashes.
+    static func slashOptions(_ text: String) -> [String]? {
+        guard text.contains("/"), !FormLayoutText.asks(text) else { return nil }
+        let parts = text.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }
+        guard parts.count >= 2, parts.allSatisfy({ part in
+            part.contains(where: \.isLetter) && FormLayoutText.words(of: part).count <= 4 && !part.hasSuffix(":")
+        }) else { return nil }
+        return parts
     }
 
     /// A row of short answers without boxes ("Dry      Oily      Combination"), as runs a wide gap splits.

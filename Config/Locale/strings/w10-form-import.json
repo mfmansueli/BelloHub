@@ -383,22 +383,6 @@
    "لا يذكر النموذج إن كانت إجابة واحدة أو عدة إجابات. عدة إجابات حاليًا."
   ],
   [
-   "formImport.review.reason.alreadyKnown",
-   "Form import review: why to check a name, date, phone or e-mail line; Bello Hub may already have it.",
-   "Bello Hub may already have this. Delete it if so.",
-   "O Bello Hub talvez já tenha isso. Se tiver, apague.",
-   "O Bello Hub talvez já tenha isto. Se tiver, apague.",
-   "Puede que Bello Hub ya lo tenga. Si es así, bórrala.",
-   "Puede que Bello Hub ya lo tenga. Si es así, bórrala.",
-   "Forse Bello Hub ce l’ha già. In tal caso, eliminala.",
-   "Bello Hub l’a peut-être déjà. Si oui, supprimez-la.",
-   "Vielleicht hat Bello Hub das schon. Dann lösch sie.",
-   "Bello Hub’da bu zaten olabilir. Öyleyse silin.",
-   "Mungkin Bello Hub sudah punya ini. Kalau begitu, hapus.",
-   "शायद Bello Hub में यह पहले से है। हो तो हटा दें।",
-   "ربما لدى Bello Hub هذا مسبقًا. يمكن حذفه في هذه الحالة."
-  ],
-  [
    "formImport.review.reason.diagram",
    "Form import review: why to check a question that asked to mark a drawing; the link asks in words and offers a photo instead.",
    "The paper had a drawing to mark. The link asks in words and for a photo.",

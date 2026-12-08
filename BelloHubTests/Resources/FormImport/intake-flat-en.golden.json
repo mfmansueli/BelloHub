@@ -1,72 +1,49 @@
 {
- "file": "intake-flat-en.pdf",
- "source": "textPDF",
- "title": "Client intake form",
- "details": "Please answer every question before your first visit.",
- "items": [
-  {
-   "kind": "section",
-   "text": "Personal details",
-   "level": 1
-  },
-  {
-   "kind": "text",
-   "text": "Full name",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "text",
-   "text": "Date of birth",
-   "input": "date",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "text",
-   "text": "Phone",
-   "input": "phone",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "text",
-   "text": "E-mail",
-   "input": "email",
-   "review": "alreadyKnown"
-  },
-  {
-   "kind": "number",
-   "text": "How many glasses of water do you drink a day?"
-  },
-  {
-   "kind": "section",
-   "text": "Health history",
-   "level": 1
-  },
-  {
-   "kind": "section",
-   "text": "Do you have or have you had",
-   "level": 2
-  },
-  {
-   "kind": "yesNo",
-   "text": "Diabetes"
-  },
-  {
-   "kind": "yesNo",
-   "text": "High blood pressure"
-  },
-  {
-   "kind": "yesNo",
-   "text": "Epilepsy"
-  },
-  {
-   "kind": "yesNo",
-   "text": "Are you taking any medication?",
-   "details": true
-  },
-  {
-   "kind": "text",
-   "text": "Describe any skin reactions you have had after a treatment.",
-   "input": "long"
-  }
- ]
+    "file": "intake-flat-en.pdf",
+    "source": "textPDF",
+    "title": "Client intake form",
+    "details": "Please answer every question before your first visit.",
+    "items": [
+        {
+            "kind": "section",
+            "text": "Personal details",
+            "level": 1
+        },
+        {
+            "kind": "number",
+            "text": "How many glasses of water do you drink a day?"
+        },
+        {
+            "kind": "section",
+            "text": "Health history",
+            "level": 1
+        },
+        {
+            "kind": "section",
+            "text": "Do you have or have you had",
+            "level": 2
+        },
+        {
+            "kind": "yesNo",
+            "text": "Diabetes"
+        },
+        {
+            "kind": "yesNo",
+            "text": "High blood pressure"
+        },
+        {
+            "kind": "yesNo",
+            "text": "Epilepsy"
+        },
+        {
+            "kind": "yesNo",
+            "text": "Are you taking any medication?",
+            "details": true
+        },
+        {
+            "kind": "text",
+            "text": "Describe any skin reactions you have had after a treatment.",
+            "input": "long"
+        }
+    ]
 }
