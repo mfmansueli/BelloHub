@@ -93,10 +93,14 @@ nonisolated enum FormLayoutText {
             .map { $0.trimmingCharacters(in: .whitespaces) }
     }
 
-    /// An option as Vision reads it: a box it took for a letter ("O Si", "Seca O Normal") is dropped, and the words
-    /// on each side of it are two options.
+    /// An option as Vision reads it: a box it took for a letter or a mark ("O Si", "Seca O Normal", "L Inchaço",
+    /// "fria _] Linha", "| Nariz") is dropped, and the words on each side of it are two options. A mark counts only
+    /// before a capital, so "vitamina D" and "3 - Intensa" stay whole.
     static func withoutMisreadBoxes(_ option: String) -> [String] {
-        option.replacingOccurrences(of: #"(?:^|\s)[O口□○◯](?=\s|$)"#, with: "\u{1F}", options: .regularExpression)
+        option.replacingOccurrences(
+            of: #"(?:^|\s)[O口□○◯](?=\s|$)|(?:^|\s)[L_\]\[|J]{1,2}(?=\s+\p{Lu})"#, with: "\u{1F}",
+            options: .regularExpression
+        )
             .components(separatedBy: "\u{1F}")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }

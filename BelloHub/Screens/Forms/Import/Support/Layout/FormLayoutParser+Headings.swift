@@ -102,6 +102,7 @@ extension FormLayoutParser {
         let before = Array(cells.prefix { FormLayoutText.boxCount($0) == 0 })
         let leadWords = FormLayoutText.words(of: lead)
         let pieces = before.count > 1 && before.flatMap(FormLayoutText.words(of:)) == leadWords ? before : [lead]
-        return pieces.map { $0.drop { !$0.isLetter && !$0.isNumber }.trimmingCharacters(in: .whitespaces) }
+        return pieces.flatMap(FormLayoutText.withoutMisreadBoxes)
+            .map { $0.drop { !$0.isLetter && !$0.isNumber }.trimmingCharacters(in: .whitespaces) }
     }
 }
