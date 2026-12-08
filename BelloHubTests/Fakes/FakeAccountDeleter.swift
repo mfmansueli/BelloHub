@@ -14,16 +14,18 @@ final class FakeAccountDeleter: AccountDeleting, Sendable {
         var error: Error?
         var requests: [AccountDeletionRequest] = []
         var upcoming: Int
+        var devices: Int?
         var previewError: Error?
     }
 
     private let state: OSAllocatedUnfairLock<State>
 
     init(
-        outcome: AccountDeletionOutcome = .deleted, error: Error? = nil, upcoming: Int = 0, previewError: Error? = nil
+        outcome: AccountDeletionOutcome = .deleted, error: Error? = nil, upcoming: Int = 0, devices: Int? = nil,
+        previewError: Error? = nil
     ) {
         state = OSAllocatedUnfairLock(initialState: State(
-            outcome: outcome, error: error, upcoming: upcoming, previewError: previewError
+            outcome: outcome, error: error, upcoming: upcoming, devices: devices, previewError: previewError
         ))
     }
 
@@ -39,10 +41,10 @@ final class FakeAccountDeleter: AccountDeleting, Sendable {
 }
 
 extension FakeAccountDeleter {
-    func upcomingBookingsToCancel() async throws -> Int {
+    func deletionPreview() async throws -> AccountDeletionPreview {
         try state.withLock { state in
             if let error = state.previewError { throw error }
-            return state.upcoming
+            return AccountDeletionPreview(upcomingBookings: state.upcoming, signedInDevices: state.devices)
         }
     }
 }

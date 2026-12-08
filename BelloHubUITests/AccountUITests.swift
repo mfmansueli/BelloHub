@@ -63,13 +63,30 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(notice.waitToExist(timeout: 5), "the count is missing")
         XCTAssertTrue(notice.label.contains("2"), notice.label)
 
-        // L3: the confirmation says her other devices lose everything too.
+        // L3: the confirmation says her other devices lose everything too (no count from the server here).
         app.bringIntoView(app.buttons["deleteAccount.continueButton"])
         app.tapButton("deleteAccount.continueButton")
         let otherDevices = app.element("deleteAccount.otherDevices")
         XCTAssertTrue(otherDevices.waitToExist(timeout: 5), "the other devices are not mentioned")
+        XCTAssertFalse(app.element("deleteAccount.deviceCount").exists, "no count without the server's")
         app.tapButton("deleteAccount.keepButton")
         XCTAssertTrue(app.waitUntilGone(otherDevices), "Keep my account did not close the sheet")
+    }
+
+    /// L3: with the server's count, the confirmation says on how many devices the account is erased.
+    func testDeletingSaysOnHowManyDevicesTheAccountIsErased() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSignedInDevices", "2"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
+        app.bringIntoView(app.buttons["account.deleteButton"])
+        app.tapButton("account.deleteButton")
+        app.bringIntoView(app.buttons["deleteAccount.continueButton"])
+        app.tapButton("deleteAccount.continueButton")
+        let count = app.element("deleteAccount.deviceCount")
+        XCTAssertTrue(count.waitToExist(timeout: 5), "the device count is missing")
+        XCTAssertTrue(count.label.contains("2"), count.label)
+        XCTAssertFalse(app.element("deleteAccount.otherDevices").exists, "one sentence, not both")
     }
 
     /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.

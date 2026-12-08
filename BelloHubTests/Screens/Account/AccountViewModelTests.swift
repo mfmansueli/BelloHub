@@ -148,17 +148,19 @@ struct AccountViewModelTests {
 
     @Test("The offer step says how many online visits deleting would cancel; offline it says nothing (ENTRY-04)")
     func deletionPreview() async throws {
-        let world = try await makeWorld(deleter: FakeAccountDeleter(upcoming: 2))
+        let world = try await makeWorld(deleter: FakeAccountDeleter(upcoming: 2, devices: 2))
         defer { world.defaults.removePersistentDomain(forName: world.suite) }
         world.viewModel.send(.tappedDelete)
         await world.viewModel.loadDeletionPreviewAsync()
         #expect(world.viewModel.upcomingBookingsToCancel == 2)
+        #expect(world.viewModel.signedInDevices == 2, "the confirmation names her devices (L3)")
         #expect(world.deleter.requests.isEmpty, "reading the count deletes nothing")
 
         let offline = try await makeWorld(deleter: FakeAccountDeleter(previewError: FakeServerError()))
         defer { offline.defaults.removePersistentDomain(forName: offline.suite) }
         await offline.viewModel.loadDeletionPreviewAsync()
         #expect(offline.viewModel.upcomingBookingsToCancel == nil)
+        #expect(offline.viewModel.signedInDevices == nil, "offline the confirmation keeps the sentence without a number")
         #expect(offline.viewModel.upcomingBookingsUnknown, "a failed read says it could not check, not none (S03)")
         #expect(!world.viewModel.upcomingBookingsUnknown)
     }

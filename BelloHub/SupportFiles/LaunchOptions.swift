@@ -60,6 +60,8 @@ struct LaunchOptions: Equatable {
     var uiRegisteredClients: Int?
     /// `-uiUpcomingBookings 2`: the online visits a deletion would cancel (ENTRY-04), for the delete offer step.
     var uiUpcomingBookings: Int?
+    /// `-uiSignedInDevices 2`: the devices signed in to the account (L3), for the delete confirmation.
+    var uiSignedInDevices: Int?
     /// `-uiStorageUnavailable`: the vault fails to open at launch and opens on Try again (ENTRY-08).
     var storageUnavailable = false
     /// Shows one screen directly instead of the tab bar, for UI tests of a screen another stage has not wired in yet:
@@ -203,6 +205,7 @@ struct LaunchOptions: Equatable {
         uiSpreadsheet = Self.value(after: "-uiSpreadsheet", in: arguments)
         uiRegisteredClients = Self.value(after: "-uiRegisteredClients", in: arguments).flatMap(Int.init)
         uiUpcomingBookings = Self.value(after: "-uiUpcomingBookings", in: arguments).flatMap(Int.init)
+        uiSignedInDevices = Self.value(after: "-uiSignedInDevices", in: arguments).flatMap(Int.init)
         storageUnavailable = arguments.contains("-uiStorageUnavailable")
         route = Self.value(after: "-uiRoute", in: arguments)
         uiPlan = Self.value(after: "-uiPlan", in: arguments)

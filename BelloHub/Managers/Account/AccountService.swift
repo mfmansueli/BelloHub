@@ -65,10 +65,11 @@ final class AccountService {
         errorMessage = nil
     }
 
-    /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step. Nil when
-    /// the server could not say (offline): the step then says nothing rather than a wrong number.
-    func upcomingBookingsToCancel() async -> Int? {
-        try? await deleter.upcomingBookingsToCancel()
+    /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step, and how many
+    /// of her devices it erases (L3), for the confirmation. Nil when the server could not say (offline): the steps then
+    /// say nothing rather than a wrong number.
+    func deletionPreview() async -> AccountDeletionPreview? {
+        try? await deleter.deletionPreview()
     }
 
     /// She read the done screen.

@@ -63,4 +63,13 @@ struct AccountRulesTests {
         #expect(AccountRules.visitsToCancel(0) == nil)
         #expect(AccountRules.visitsToCancel(nil) == nil)
     }
+
+    @Test("The delete confirmation says a device count only for two or more known devices (L3)")
+    func devicesToErase() {
+        #expect(AccountRules.devicesToErase(2) == 2)
+        #expect(AccountRules.devicesToErase(3) == 3)
+        #expect(AccountRules.devicesToErase(1) == nil, "this iPhone alone: the sentence without a number")
+        #expect(AccountRules.devicesToErase(0) == nil, "no push token yet")
+        #expect(AccountRules.devicesToErase(nil) == nil, "the server could not say")
+    }
 }

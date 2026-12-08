@@ -28,6 +28,8 @@ final class AccountViewModel {
     /// The server could not say how many online visits deleting would cancel: the offer step says it could not check,
     /// instead of reading as none (toasts.md 4.3, S03).
     private(set) var upcomingBookingsUnknown = false
+    /// How many of her devices are signed in, as the server counts them (L3); nil until known or when it could not say.
+    private(set) var signedInDevices: Int?
     /// Apple did not confirm her (a failure, or an authorization without a code). A cancelled sheet leaves nothing.
     private(set) var appleErrorMessage: String?
     /// The booking link was just copied (long press on its row); the row says so for a moment.
@@ -154,11 +156,12 @@ final class AccountViewModel {
         if event == .cancelled { appleErrorMessage = nil }
     }
 
-    /// The offer step opened: asks the server how many visits deleting would cancel.
+    /// The offer step opened: asks the server how many visits deleting would cancel and how many devices it erases.
     func loadDeletionPreviewAsync() async {
-        let count = await account.upcomingBookingsToCancel()
-        upcomingBookingsToCancel = count
-        upcomingBookingsUnknown = count == nil
+        let preview = await account.deletionPreview()
+        upcomingBookingsToCancel = preview?.upcomingBookings
+        upcomingBookingsUnknown = preview == nil
+        signedInDevices = preview?.signedInDevices
     }
 
     /// The last step: the server first, then this iPhone, then the session ends. Only reachable from `.deleting`.

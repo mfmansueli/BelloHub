@@ -271,7 +271,9 @@ struct AppDependencies {
             subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore,
-                deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults
+                deleter: OfflineAccountDeleter(
+                    upcomingBookings: options.uiUpcomingBookings ?? 0, signedInDevices: options.uiSignedInDevices
+                ), defaults: defaults
             ),
             notificationSettings: .init(store: stores.notificationPrefs, permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
