@@ -26,7 +26,8 @@ extension XCUIApplication {
         let found = add.waitToExist(timeout: 15) || scrollUntilExists(add)
         XCTAssertTrue(found, "no Add on Documents", file: file, line: line)
         // Add exists a moment before it can be tapped while a sheet slides away or the keyboard still covers it
-        // (ConsentByLinkUITests failed on this tap once): wait for it, and scroll it into view only if it stays covered.
+        // (ConsentByLinkUITests failed on this tap once): wait for it, and scroll it into view only if it stays
+        // covered.
         if !add.waitToBeHittable(timeout: 5) {
             scrollUntilHittable(add)
         }
