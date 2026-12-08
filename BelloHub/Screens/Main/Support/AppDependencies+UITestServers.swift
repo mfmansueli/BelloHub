@@ -31,7 +31,7 @@ extension AppDependencies {
     /// The inbox of a UI-test launch: the in-memory inbox server when `-uiInbox` names a scenario, none otherwise.
     static func makeUITestInbox(
         options: LaunchOptions, keyManager: KeyManager, vault: VaultService, appointments: AppointmentService,
-        defaults: UserDefaults, prefs: any NotificationPrefsStoring
+        defaults: UserDefaults
     ) -> InboxServices {
         let scenario = options.uiInbox.flatMap(UITestInboxRepository.Scenario.init(rawValue:))
         let inbox: any InboxRepository = scenario.map { scenario -> any InboxRepository in
@@ -44,7 +44,7 @@ extension AppDependencies {
         return InboxServices.make(
             repository: inbox, keys: keyManager, vault: vault, appointments: appointments,
             pushProvider: NoPushTokenProvider(), defaults: defaults, retryDelays: [.seconds(2)], pollInterval: nil,
-            notifier: UITestNotificationPoster(), notificationPrefs: prefs
+            notifier: UITestNotificationPoster()
         )
     }
 }

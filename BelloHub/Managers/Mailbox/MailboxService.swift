@@ -68,7 +68,9 @@ final class MailboxService {
     @ObservationIgnored let resolver: MailboxClientResolver
     @ObservationIgnored let notifier: any ImmediateNotifying
     @ObservationIgnored private let delivered: (any DeliveredAlertsReading)?
-    @ObservationIgnored let prefs: any NotificationPrefsStoring
+    /// Her switches as `NotificationSettingsService` applied them from her vault (D216): the app's one copy, wired by
+    /// `AppDependencies`.
+    @ObservationIgnored var prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
@@ -107,7 +109,6 @@ final class MailboxService {
         resolver = MailboxClientResolver(vault: vault, bookings: bookings)
         self.notifier = notifier
         self.delivered = delivered
-        // Her switches as `NotificationSettingsService` applied them from her vault (D216), the app's one store.
         self.prefs = prefs
         self.defaults = defaults
         self.now = now
