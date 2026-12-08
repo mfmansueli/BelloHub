@@ -4,7 +4,7 @@ Owner: the form-import fidelity line (branch `flow/form-import-fidelity`). Build
 D188 (photo and file requests, consents by link) and forms-link-contract.md. Written before the code; the code is built
 to these rules and proved on the corpus in `BelloHubTests/Resources/FormImport/`.
 
-## Resume here (2026-12-07, budget stop)
+## Resume here (2026-12-08, budget stop)
 
 Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`. Last commit is WORK IN PROGRESS (owner's import test kit).
 
@@ -33,6 +33,7 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
   - column gutter: ignores a table's cells and never splits a table; side-by-side boxes are read in bands;
   - VisionLayoutReader splits a row at wide gaps;
   - recognized "O 0" circles are read as boxes.
+- 2026-12-08: `FormImportReview.alreadyKnown` removed with its string key (xcstrings and `w10-form-import.json`); `FormImportViewModelTests.questions` now expects the name line left out as `.personalDetails` (it failed before). The UI helper `addDocument` waits for Add to be hittable and scrolls it into view only if it stays covered; ConsentByLinkUITests passed twice.
 - Corpus (FormImportCorpusTests) passes, and acne-fillable still matches its golden exactly.
 
 **Kit, rules on the simulator (reading / conversion)**
@@ -59,13 +60,7 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
 - 10: needs the consent path.
 
 **Half done / not started**
-1. Remove the unused `FormImportReview.alreadyKnown` case. The owner says no compatibility paths. Touch these places:
-   - `FormImportWording`;
-   - `FormImportHealthRules:36`;
-   - the string key `formImport.review.reason.alreadyKnown` (xcstrings and `Config/Locale/strings/w10-form-import.json`);
-   - `FormImportChunksTests`;
-   - `FormImportViewModelTests:81`.
-2. Consent path. Planned design:
+1. Consent path. Planned design:
    - A pure type `FormConsentImport` in `Screens/Forms/Import/Support/Layout/`, built from the ordered elements.
    - It reads paragraphs from vertical gaps and joins a paragraph across a page break, marking the join uncertain.
    - It sets apart from the text: the kicker and title, personal labels (Nome/Local/Data), signature and initials lines, continuation notes, and the image authorization block from its heading to the end (with its photo request).
@@ -74,18 +69,18 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
    - `FormsHost.makeConsent` and `ConsentEditorRules.imported` use it instead of `read.lines.joined`.
    - The consent editor shows "Set apart" and "Check these words" sections (new strings in a batch file, English first; flag them for the copywriter and translator).
    - The kit scores case 10 by its paragraphs in order and its review-separately items.
-3. Suggested kind: `FormImportKindView` preselects Health, Form or Consent from the words, with a "Suggested" badge, and she confirms.
-4. Provenance: `FormImportQuestionSheet` shows the source snippet, the page and `optionsSource`. Add a kit test that every question's text and options appear in the read text.
-5. Unit tests for the new pure types:
+2. Suggested kind: `FormImportKindView` preselects Health, Form or Consent from the words, with a "Suggested" badge, and she confirms.
+3. Provenance: `FormImportQuestionSheet` shows the source snippet, the page and `optionsSource`. Add a kit test that every question's text and options appear in the read text.
+4. Unit tests for the new pure types:
    - `FormLayoutCues`;
    - `FormLayoutFiles`;
    - `FormLayoutPhotos.split`, `purpose`, `isRequired`;
    - `FormLayoutLines.slashOptions`, `isStepCounter`;
    - `FormLayoutText.withRecognizedBoxes`;
    - `FormLayoutOrder.bandCuts`, `isCellRow`.
-6. Device AI kit run: add a kit test to `FormImportCorpusAITests` with KIT-RULE/KIT-AI rows, then run `scripts/test.sh device 00008130-001068EE3491001C BelloHubTests/FormImportCorpusAITests`.
-7. End to end against the emulator: PublicForm fixtures, then a Playwright fill with synthetic photo and file, then open the sealed answer in a Swift test, plus the consent signature.
-8. D-rows (next after D214), DESIGN.md, the notes doc, screenshots (review with the source snippet, the consent path), fast tests, FormImportUITests, check-warnings. Then report to the coordinator.
+5. Device AI kit run: add a kit test to `FormImportCorpusAITests` with KIT-RULE/KIT-AI rows, then run `scripts/test.sh device 00008130-001068EE3491001C BelloHubTests/FormImportCorpusAITests`.
+6. End to end against the emulator: PublicForm fixtures, then a Playwright fill with synthetic photo and file, then open the sealed answer in a Swift test, plus the consent signature.
+7. D-rows (next after D214), DESIGN.md, the notes doc, screenshots (review with the source snippet, the consent path), fast tests, FormImportUITests, check-warnings. Then report to the coordinator.
 
 **Next task after the kit: home-visit address.** New branch `flow/home-visit-address` from this branch's tip. The owner approved it; record a D-row.
 - At booking, the client gives the address when the service is at her home.
