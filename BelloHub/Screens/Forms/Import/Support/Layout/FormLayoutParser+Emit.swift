@@ -211,15 +211,38 @@ extension FormLayoutParser {
         if labels.count > 1 {
             return labels.allSatisfy { personalInput($0) != nil } ? PersonalLine(input: nil) : nil
         }
+        if let labels = sideBySide(label), labels.allSatisfy({ personalInput($0) != nil }) {
+            return PersonalLine(input: nil)
+        }
         guard FormLayoutText.words(of: label).count <= 5 else { return nil }
         if matches(label, FormImportVocabulary.date) { return PersonalLine(input: .date) }
         if matches(label, FormImportVocabulary.email) { return PersonalLine(input: .email) }
         if matches(label, FormImportVocabulary.phone) { return PersonalLine(input: .phone) }
-        if matches(label, FormImportVocabulary.name) || matches(label, FormImportVocabulary.address) {
+        if matches(label, FormImportVocabulary.name) || matches(label, FormImportVocabulary.address)
+            || FormImportVocabulary.place.contains(FormLayoutText.folded(label).trimmingCharacters(in: .whitespaces)) {
             return PersonalLine(input: nil)
         }
         return nil
     }
+
+    /// "Nome da cliente   Nome da profissional", "Local   Data": labels side by side with no colon, cut where each
+    /// personal word starts. Nil when no second label starts on the line.
+    static func sideBySide(_ label: String) -> [String]? {
+        let words = label.split(separator: " ").map(String.init)
+        let starts = [0] + words.indices.dropFirst().filter { index in
+            let word = FormLayoutText.folded(words[index])
+            return Self.personalStarts.contains(word)
+        }
+        guard starts.count > 1 else { return nil }
+        return zip(starts, starts.dropFirst() + [words.count]).map { words[$0..<$1].joined(separator: " ") }
+    }
+
+    /// The first word of every personal label, where a label beside another starts.
+    private static let personalStarts: Set<String> = Set(
+        (FormImportVocabulary.date + FormImportVocabulary.email + FormImportVocabulary.phone
+            + FormImportVocabulary.name + FormImportVocabulary.address + FormImportVocabulary.place)
+            .compactMap { $0.split(separator: " ").first.map(String.init) }
+    )
 
     /// The label is one of the words, or starts with one followed by more words.
     static func matches(_ label: String, _ words: [String]) -> Bool {

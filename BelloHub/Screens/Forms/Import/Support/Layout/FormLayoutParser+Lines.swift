@@ -40,6 +40,7 @@ extension FormLayoutParser {
             return
         }
         if readsHeading(line, text: text, element: element, index: index) { return }
+        closeRecognizedHeading(before: line, text: text, element: element)
         if continues(line, text: text, element: element) {
             pending?.extend(with: text, frame: element.frame, page: element.page)
             // "O frio provoca urticária ou mudança de cor" / "na pele?": the sentence asks after all.
@@ -115,20 +116,6 @@ extension FormLayoutParser {
         headingTail?.text = joined
         headingTail?.bottom = element.frame.maxY
         return true
-    }
-
-    /// "1. Região e objetivo", "Condição da pele" over a question in bigger letters: the heading of a box, not a
-    /// question. Never a field's label ("Nome"), which is left out on its own.
-    private mutating func closeNumberedHeading(before line: FormLayout.Line, element: FormLayoutOrder.Element) {
-        guard let open = pending, open.role == .question || open.role == .label, open.lines.count == 1, open.isOpen,
-              // A picture's letter sizes are too rough to tell a heading by.
-              !isRecognized || FormLayoutText.numbered(open.text) != nil,
-              open.blankLines == 0, open.fields.isEmpty, open.options.isEmpty, !FormLayoutText.asks(open.text),
-              !open.text.hasSuffix(":"), Self.personalInput(open.text) == nil,
-              FormLayoutText.words(of: FormLayoutText.unnumbered(open.text)).count <= 6,
-              line.fontSize >= open.fontSize + 0.4 else { return }
-        pending = nil
-        emitSection(open.text, fontSize: 0, element: element, index: open.line, level: 2)
     }
 
     // MARK: - Pieces

@@ -94,6 +94,13 @@ nonisolated enum FormImportVocabulary {
         "morada"
     ].map(FormLayoutText.folded)
 
+    /// Where a document is signed ("Local", "Local e data"): an administrative label, matched whole only, since
+    /// "Local da aplicação" asks about the body.
+    static let place: [String] = [
+        "local", "lugar", "place", "city", "cidade", "ciudad", "luogo", "lieu", "ort", "yer", "tempat",
+        "local e data", "lugar y fecha", "place and date", "luogo e data", "lieu et date", "ort und datum"
+    ].map(FormLayoutText.folded)
+
     /// The start of a question asking for a count, answered on a short line (C3).
     static let numberCues: [String] = [
         "how many", "how much", "how old", "quantos", "quantas", "cuántos", "cuántas", "cuantos", "cuantas", "quante",
