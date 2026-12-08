@@ -66,8 +66,8 @@ final class AccountService {
     }
 
     /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step, and how
-    /// many of her devices it erases (L3), for the confirmation. Nil when the server could not say (offline): the steps then
-    /// say nothing rather than a wrong number.
+    /// many of her devices it erases (L3), for the confirmation. Nil when the server could not say (offline): the steps
+    /// then say nothing rather than a wrong number.
     func deletionPreview() async -> AccountDeletionPreview? {
         try? await deleter.deletionPreview()
     }
