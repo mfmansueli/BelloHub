@@ -55,9 +55,12 @@ Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`
 | 09 jpg (held out) | 0.95 | 0.57 → 0.73 |
 | 10 (consent) | 1.00 | 0.45, still scored as questions; needs the consent path |
 
-`FormImportKitTests` still fails its `adminLeaks` expectation on two inputs:
-- 05 jpg: Vision reads the header row "Sim/Não/Não sei" as its own row and reads only one circle on some rows;
-- 10: needs the consent path.
+2026-12-08 (later): `FormImportKitTests` passes; no admin line leaks on any input. Kit and corpus green; acne-fillable 114/114.
+- In a scan or photo, a short line with no room for an answer becomes a heading when the next line is a sentence of its own, or asks or instructs in smaller letters (`FormLayoutParser+Headings.swift`, with `closeNumberedHeading` moved there).
+- Labels side by side with no colon ("Nome da cliente  Nome da profissional", "Local  Data") are personal details (`FormLayoutParser.sideBySide`); `FormImportVocabulary.place` ("Local", "Local e data"), matched whole only.
+- 05 jpg: 0.68 → 0.84; the Sim/Não/Não sei header row and the single circles are still misread (kind and options wrong on 5 rows). 10: 0.45 → 0.61; it still needs the consent path.
+- Acne scan: a lowercase line right under an unfinished sentence, at its margin, now goes on it whatever Vision's line height, so the medication question keeps "anticoncepcionais, …" / "que iniciou, trocou ou suspendeu recentemente" and question 9 keeps "espironolactona, …" (rules). A lowercase wrap that asks ("liquidas? Alterna …", "cicatriz nessas regioes?", 5 lines) stays apart: joining them drops the scan's count to 110/114, which means the count leans on those fragments and 4 real questions are lost elsewhere on the scan. Trace those, then drop the `!asks` guard in `continues`.
+- Not checked: the Apple Intelligence run of the acne scan on the iPhone (item 5 below).
 
 **Half done / not started**
 1. Consent path. Planned design:
