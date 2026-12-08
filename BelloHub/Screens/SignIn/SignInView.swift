@@ -282,7 +282,7 @@ struct SignInView: View {
         case .tooManyAttempts: "onb.signIn.error.tooMany"
         case .network: "onb.signIn.error.network"
         case .unavailable: "onb.signIn.error.unavailable"
-        case .cancelled, .appleFailed: "onb.apple.error.failed"
+        case .cancelled, .appleFailed, .accountDeleted: "onb.apple.error.failed"
         }
     }
 }

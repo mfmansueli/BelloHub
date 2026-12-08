@@ -5,7 +5,7 @@
 
 #if DEBUG
 /// UI-test states of the session slice: a notification tapped on a cold start (`-uiNotificationTap`) and a session the
-/// server ended (`-uiSessionExpired`). DEBUG only.
+/// server ended (`-uiSessionExpired`) and an account deleted on another device (`-uiDeletedElsewhere`). DEBUG only.
 enum SessionUITestSeeding {
     /// Before the app starts: the tap waits in `NotificationTapService`, as one from the AppDelegate does.
     @MainActor
@@ -22,6 +22,7 @@ enum SessionUITestSeeding {
     @MainActor
     static func afterStart(_ dependencies: AppDependencies, options: LaunchOptions) {
         if options.expiresSession { dependencies.session.expireForUITests() }
+        if options.deletedElsewhere { dependencies.session.deleteElsewhereForUITests() }
     }
 }
 #endif

@@ -95,6 +95,10 @@ struct RootStageView: View {
                     account: account, onUseAnotherAppleID: { model.signOut() },
                     onErased: { await model.didEraseOtherWorkspace() }
                 )
+            case .deletedElsewhere:
+                DeletedElsewhereView {
+                    await model.leaveDeletedAccount(erase: { [account] in try await account.eraseDeletedAccount() })
+                }
             case .app:
                 app
             }

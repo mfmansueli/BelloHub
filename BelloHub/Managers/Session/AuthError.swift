@@ -20,4 +20,6 @@ enum AuthError: Error, Equatable, Sendable {
     case cancelled
     /// Apple or the auth backend refused or could not complete the Apple sign-in.
     case appleFailed
+    /// The account no longer exists on the auth backend: it was deleted, on another of her devices (L3).
+    case accountDeleted
 }

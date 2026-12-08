@@ -48,7 +48,8 @@ struct RemoteAccountDeleterTests {
         let (deleter, client) = make()
         client.answer("previewAccountDeletion", with: #"{"upcomingBookings":1}"#)
 
-        #expect(try await deleter.deletionPreview() == AccountDeletionPreview(upcomingBookings: 1, signedInDevices: nil))
+        let preview = try await deleter.deletionPreview()
+        #expect(preview == AccountDeletionPreview(upcomingBookings: 1, signedInDevices: nil))
     }
 
     @Test("An Apple account sends the fresh authorization code")

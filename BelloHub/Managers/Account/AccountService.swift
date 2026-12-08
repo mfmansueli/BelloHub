@@ -65,8 +65,8 @@ final class AccountService {
         errorMessage = nil
     }
 
-    /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step, and how many
-    /// of her devices it erases (L3), for the confirmation. Nil when the server could not say (offline): the steps then
+    /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step, and how
+    /// many of her devices it erases (L3), for the confirmation. Nil when the server could not say (offline): the steps then
     /// say nothing rather than a wrong number.
     func deletionPreview() async -> AccountDeletionPreview? {
         try? await deleter.deletionPreview()
@@ -85,6 +85,13 @@ final class AccountService {
     /// (`VaultWipeScope.workspaceErased`). Throws when the vault could not be emptied.
     func eraseWorkspaceOnThisIPhone() async throws {
         try await wipeDevice(.workspaceErased)
+    }
+
+    /// Her account was deleted on another of her devices (L3): this iPhone drops what is left of it, as the deleting
+    /// device did (`VaultWipeScope.accountDeleted`; the synced zone and the seed are already gone there). Throws when
+    /// the vault could not be emptied.
+    func eraseDeletedAccount() async throws {
+        try await wipeDevice(.accountDeleted)
     }
 
     // MARK: - Private

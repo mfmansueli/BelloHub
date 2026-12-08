@@ -100,6 +100,9 @@ struct LaunchOptions: Equatable {
     /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
     /// provider never expires by itself).
     var expiresSession = false
+    /// `-uiDeletedElsewhere` starts as if her account had been deleted on another device (L3), so "Erased on another
+    /// device" shows (the dev provider never loses its user).
+    var deletedElsewhere = false
     /// `-uiSlowAuth`: every sign-in step and the last server call of a sign-out take `slowAuthDelay`, as Firebase and a
     /// cold function do on a slow network, so a UI test sees the busy states and that sign-out never waits for them.
     var slowsAuth = false
@@ -193,11 +196,9 @@ struct LaunchOptions: Equatable {
         catalogSection = Self.value(after: "-catalogSection", in: arguments)
         catalogTextSize = Self.value(after: "-catalogTextSize", in: arguments)
         catalogDark = arguments.contains("-catalogDark")
-        uiDark = arguments.contains("-uiDark")
-        uiIncreaseContrast = arguments.contains("-uiIncreaseContrast")
+        (uiDark, uiIncreaseContrast) = (arguments.contains("-uiDark"), arguments.contains("-uiIncreaseContrast"))
         uiReduceMotion = arguments.contains("-uiReduceMotion")
-        keepsAnimations = arguments.contains("-uiAnimate")
-        showsOpening = arguments.contains("-uiOpening")
+        (keepsAnimations, showsOpening) = (arguments.contains("-uiAnimate"), arguments.contains("-uiOpening"))
         keepsState = arguments.contains("-uiKeepState")
         seed = Self.value(after: "-uiSeed", in: arguments)
         biometricsMode = Self.value(after: "-uiBiometrics", in: arguments)
@@ -218,6 +219,7 @@ struct LaunchOptions: Equatable {
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
         notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
         expiresSession = arguments.contains("-uiSessionExpired")
+        deletedElsewhere = arguments.contains("-uiDeletedElsewhere")
         slowsAuth = arguments.contains("-uiSlowAuth")
         uiToastHold = arguments.contains("-uiToastHold")
         uiBoldText = arguments.contains("-uiBoldText")

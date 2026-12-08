@@ -160,7 +160,7 @@ struct AccountViewModelTests {
         defer { offline.defaults.removePersistentDomain(forName: offline.suite) }
         await offline.viewModel.loadDeletionPreviewAsync()
         #expect(offline.viewModel.upcomingBookingsToCancel == nil)
-        #expect(offline.viewModel.signedInDevices == nil, "offline the confirmation keeps the sentence without a number")
+        #expect(offline.viewModel.signedInDevices == nil, "offline: the sentence without a number")
         #expect(offline.viewModel.upcomingBookingsUnknown, "a failed read says it could not check, not none (S03)")
         #expect(!world.viewModel.upcomingBookingsUnknown)
     }

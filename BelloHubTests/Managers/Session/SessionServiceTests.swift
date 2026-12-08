@@ -83,6 +83,25 @@ struct SessionServiceTests {
         #expect(!session.showsExpiryPrompt)
     }
 
+    @Test("A user the auth backend no longer knows was deleted elsewhere, not expired; signing out clears it (L3)")
+    func deletedElsewhere() async throws {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults)
+        await session.restore()
+
+        provider.tokenError = .accountDeleted
+        await #expect(throws: ServerError.unauthenticated) { try await session.idToken() }
+        #expect(session.wasDeletedElsewhere)
+        #expect(!session.isExpired && !session.showsExpiryPrompt, "signing in again cannot bring it back")
+
+        await session.signOut().value
+        #expect(!session.wasDeletedElsewhere)
+        session.markDeletedElsewhere()
+        #expect(!session.wasDeletedElsewhere, "nobody signed in: nothing was deleted here")
+    }
+
     @Test("Offline is not an expired session, and the development provider never expires")
     func noExpiry() async {
         let (defaults, name) = makeDefaults()

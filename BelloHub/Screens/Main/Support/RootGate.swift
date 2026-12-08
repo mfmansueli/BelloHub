@@ -9,14 +9,16 @@
 /// answer; it still wins over the onboarding, which could not save anything sealed without them. A sign-out clears the
 /// lock, so a previous session's lock never hides the next professional's setup (`AppLockService.clearForSignOut`).
 /// A workspace that belongs to another Apple ID comes before everything else: nothing of it is opened, shown or
-/// overwritten (D-B). Pure, so every combination is tested.
+/// overwritten (D-B). An account deleted on another of her devices comes first of all (L3): nothing of it can be
+/// opened or synced again, and only "Erased on another device" is left to say. Pure, so every combination is tested.
 enum RootGate {
     static func stage(
         sessionState: SessionService.State,
         hasCompletedSetup: Bool,
         isLocked: Bool,
         signInMode: SignInMode?,
-        workspaceOwnerID: String? = nil
+        workspaceOwnerID: String? = nil,
+        deletedElsewhere: Bool = false
     ) -> RootStage {
         switch sessionState {
         case .unknown:
@@ -24,6 +26,7 @@ enum RootGate {
         case .signedOut:
             return signInMode.map(RootStage.signIn) ?? .welcome
         case .signedIn(let user):
+            if deletedElsewhere { return .deletedElsewhere }
             if let workspaceOwnerID, workspaceOwnerID != user.id { return .otherWorkspace }
             if isLocked { return .locked }
             return hasCompletedSetup ? .app : .setup
@@ -53,7 +56,7 @@ enum RootGate {
         switch stage {
         case .app: true
         case .locked: before
-        case .loading, .welcome, .signIn, .setup, .otherWorkspace: false
+        case .loading, .welcome, .signIn, .setup, .otherWorkspace, .deletedElsewhere: false
         }
     }
 }

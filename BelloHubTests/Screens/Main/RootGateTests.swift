@@ -12,11 +12,22 @@ struct RootGateTests {
 
     private func stage(
         _ state: SessionService.State, setup: Bool = false, locked: Bool = false, mode: SignInMode? = nil,
-        owner: String? = nil
+        owner: String? = nil, deletedElsewhere: Bool = false
     ) -> RootStage {
         RootGate.stage(
-            sessionState: state, hasCompletedSetup: setup, isLocked: locked, signInMode: mode, workspaceOwnerID: owner
+            sessionState: state, hasCompletedSetup: setup, isLocked: locked, signInMode: mode, workspaceOwnerID: owner,
+            deletedElsewhere: deletedElsewhere
         )
+    }
+
+    @Test("An account deleted on another device comes before the lock, the setup and another workspace (L3)")
+    func deletedElsewhere() {
+        #expect(stage(.signedIn(user), setup: true, deletedElsewhere: true) == .deletedElsewhere)
+        #expect(stage(.signedIn(user), setup: true, locked: true, deletedElsewhere: true) == .deletedElsewhere)
+        #expect(stage(.signedIn(user), deletedElsewhere: true) == .deletedElsewhere)
+        #expect(stage(.signedIn(user), owner: "u2", deletedElsewhere: true) == .deletedElsewhere)
+        #expect(stage(.signedOut, deletedElsewhere: true) == .welcome, "signed out: the start, as always")
+        #expect(!RootStage.deletedElsewhere.isSignedOut)
     }
 
     @Test("Before the saved session is read the app is loading")
@@ -87,7 +98,7 @@ struct RootGateTests {
         open = RootGate.appWasOpen(after: .locked, before: open)
         #expect(open)
         // Signing out from the Locked screen ends it, so the next session's lock is a plain Locked stage.
-        for stage in [RootStage.welcome, .signIn(.existing), .setup, .otherWorkspace, .loading] {
+        for stage in [RootStage.welcome, .signIn(.existing), .setup, .otherWorkspace, .deletedElsewhere, .loading] {
             #expect(!RootGate.appWasOpen(after: stage, before: true))
         }
     }

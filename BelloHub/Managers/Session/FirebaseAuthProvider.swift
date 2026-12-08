@@ -75,6 +75,8 @@ struct FirebaseAuthProvider: AuthProvider {
         case .networkError: return .network
         case .tooManyRequests: return .tooManyAttempts
         case .operationNotAllowed: return .unavailable
+        // The server's `deleteAccount` removes her Auth user; this device learns it when its token is refreshed (L3).
+        case .userNotFound: return .accountDeleted
         default: return .appleFailed
         }
     }
