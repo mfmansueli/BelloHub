@@ -179,6 +179,44 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(row.label.contains("Rua Augusta"), row.label)
     }
 
+    /// D215: the place step sets the business time zone from her country's zones, and Language and region shows it.
+    func testPlaceStepSetsTheBusinessTimeZone() {
+        let app = XCUIApplication.launchedForUITests()
+        app.createAccount()
+        app.type("Maria Silva", intoField: "onboarding.about.nameField")
+        app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.countryRow")
+        let usa = app.buttons["onboarding.workplace.country.US"]
+        XCTAssertTrue(app.scrollUntilExists(usa), "no United States")
+        usa.tap()
+        let zoneRow = app.buttons["onboarding.workplace.timeZoneMenu"]
+        XCTAssertTrue(zoneRow.waitToExist(timeout: 5), "no time zone row")
+        zoneRow.tap()
+        let chicago = app.buttons["onboarding.workplace.timeZone.America/Chicago"]
+        XCTAssertTrue(app.scrollUntilExists(chicago), "no Chicago")
+        XCTAssertFalse(app.buttons["onboarding.workplace.timeZone.Europe/Rome"].exists, "another country's zone")
+        chicago.tap()
+        XCTAssertTrue(zoneRow.waitToExist(timeout: 5))
+        XCTAssertTrue(zoneRow.label.contains("Central"), zoneRow.label)
+        app.tapButton("onboarding.workplace.continueButton")
+        app.tapButton("onboarding.profession.choice.esthetician")
+        app.tapButton("onboarding.profession.continueButton")
+        app.tapButton("onboarding.services.continueButton")
+        app.tapButton("onboarding.ready.continueButton")
+
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
+        app.tab(4).tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
+        app.tapButton("more.accountRow")
+        let languageRegion = app.buttons["account.languageRegionRow"]
+        XCTAssertTrue(app.scrollUntilExists(languageRegion), "no Language and region row")
+        app.bringIntoView(languageRegion)
+        app.tapButton("account.languageRegionRow")
+        let stored = app.buttons["languageRegion.timeZoneMenu"]
+        XCTAssertTrue(app.scrollUntilExists(stored), "no time zone in Language and region")
+        XCTAssertTrue(stored.label.contains("Central"), stored.label)
+    }
+
     /// D115, home visits: the area she covers reaches Ready and Booking page, with no address asked.
     func testHomeVisitsPathKeepsTheArea() {
         let app = XCUIApplication.launchedForUITests()
