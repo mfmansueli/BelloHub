@@ -9,8 +9,9 @@ import SwiftUI
 /// client and opening her health section), check-ins and copy or deletion requests the phone opened from the sealed
 /// mailbox, the items that could not be opened or matched, and the photos clients sent that wait for her (D206). A row
 /// that knows its client leads to the next step (her record, a reaction note, a check visit, a message, her export or
-/// the deletion of her data); every row ends with the action that clears it and acknowledges it on the server (`MailboxAlerts`). The client's own words (her
-/// note, the name and phone she typed) are shown as she wrote them, inside the app only, never on the lock screen.
+/// the deletion of her data); every row ends with the action that clears it and acknowledges it on the server
+/// (`MailboxAlerts`). The client's own words (her note, the name and phone she typed) are shown as she wrote them,
+/// inside the app only, never on the lock screen.
 struct MailboxAlertsSection: View {
     let alerts: MailboxAlerts
     let formatters: Formatters
