@@ -5,6 +5,7 @@
 
 import CoreGraphics
 import Foundation
+import ImageIO
 import Vision
 
 /// A picture of a page as a `FormLayout.Page` (form import fidelity, C8): Vision on the iPhone, in whatever language
@@ -63,27 +64,76 @@ nonisolated struct VisionLayoutReader {
         }
     }
 
+    /// The line reader over the picture in `bands`. On a whole page of form print it skipped most lines of a clean
+    /// page and kept a few, a different few on each run (the acne scan lost whole questions on the simulator and on the
+    /// Mac, 2026-12-08); each half read alone gives every line. A picture with a turned orientation is read whole.
     private func lineRuns(_ image: Data, pageSize: CGSize) async throws -> [FormLayout.Run] {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
         request.automaticallyDetectsLanguage = true
-        return try await request.perform(on: image).compactMap { Self.run(of: $0, pageSize: pageSize) }
+        guard let source = CGImageSourceCreateWithData(image as CFData, nil),
+              let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
+              Self.isUpright(source) else {
+            return try await request.perform(on: image).compactMap { Self.run(of: $0, pageSize: pageSize) }
+        }
+        var runs: [FormLayout.Run] = []
+        for band in Self.bands(width: picture.width, height: picture.height) {
+            let height = Double(picture.height)
+            let rect = CGRect(x: 0, y: (band.top * height).rounded(), width: Double(picture.width),
+                              height: ((band.bottom - band.top) * height).rounded())
+            guard let part = picture.cropping(to: rect) else { continue }
+            runs += try await request.perform(on: part).compactMap { Self.run(of: $0, pageSize: pageSize, band: band) }
+        }
+        return runs
     }
 
-    private static func run(of observation: RecognizedTextObservation, pageSize: CGSize) -> FormLayout.Run? {
+    private static func isUpright(_ source: CGImageSource) -> Bool {
+        let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
+        let orientation = properties?[kCGImagePropertyOrientation] as? UInt32
+        return orientation == nil || orientation == CGImagePropertyOrientation.up.rawValue
+    }
+
+    private static func run(
+        of observation: RecognizedTextObservation, pageSize: CGSize, band: Band = .whole
+    ) -> FormLayout.Run? {
         guard let candidate = observation.topCandidates(1).first else { return nil }
         let text = candidate.string.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return nil }
         let box = observation.boundingBox.cgRect
+        let span = band.bottom - band.top
         let frame = CGRect(
-            x: box.minX * pageSize.width, y: (1 - box.maxY) * pageSize.height,
-            width: box.width * pageSize.width, height: box.height * pageSize.height
+            x: box.minX * pageSize.width, y: (band.top + (1 - box.maxY) * span) * pageSize.height,
+            width: box.width * pageSize.width, height: box.height * span * pageSize.height
         )
+        guard band.keeps(middle: frame.midY / pageSize.height) else { return nil }
         return FormLayout.Run(text: text, frame: frame, confidence: Double(candidate.confidence))
     }
 
     // MARK: - Pure
+
+    /// A horizontal band of the picture, `top` to `bottom` as shares of its height. It keeps the lines whose middle
+    /// lies from `from` up to `to`: bands overlap by far more than a line, so a line near the seam is read whole by
+    /// both and kept once, by the band that owns its middle.
+    struct Band: Equatable {
+        var top: Double
+        var bottom: Double
+        var from: Double
+        var to: Double
+
+        static let whole = Band(top: 0, bottom: 1, from: 0, to: 1)
+
+        func keeps(middle: Double) -> Bool {
+            middle >= from && (middle < to || to == 1)
+        }
+    }
+
+    /// A page taller than wide is read as two overlapping halves (the seam in the middle of the overlap); anything
+    /// squarer is read whole.
+    static func bands(width: Int, height: Int) -> [Band] {
+        guard Double(height) > Double(width) * 1.2 else { return [.whole] }
+        return [Band(top: 0, bottom: 0.75, from: 0, to: 0.59375), Band(top: 0.4375, bottom: 1, from: 0.59375, to: 1)]
+    }
 
     /// The runs of `found` that cover no run already `read`: at most half of a run's area may lie under one read,
     /// so a line both readers saw is kept once and a line only one saw is kept.
