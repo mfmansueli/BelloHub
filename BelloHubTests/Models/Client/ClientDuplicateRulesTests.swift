@@ -23,6 +23,34 @@ struct ClientDuplicateRulesTests {
         #expect(ClientDuplicateRules.samePhoneFirst([ana, bia], as: makePerson()).map(\.id) == [ana.id, bia.id])
     }
 
+    @Test("D208: the same phone on two clients is one doubled client; the oldest stays, a number alone or none is not")
+    func doubledBySamePhone() {
+        var older = makePerson("iago Botton", phone: "+393331234567")
+        older.createdAt = TestClock.days(-3)
+        let twin = makePerson("iago Botton", phone: " +393331234567 ")
+        let ana = makePerson("Ana", phone: "+5511900000001")
+        let noPhone = makePerson("Bia")
+        let otherNoPhone = makePerson("Bia")
+
+        let groups = ClientDuplicateRules.doubled(in: [twin, ana, older, noPhone, otherNoPhone])
+
+        #expect(groups.count == 1)
+        #expect(groups.first?.kept.id == older.id)
+        #expect(groups.first?.extras.map(\.id) == [twin.id])
+        #expect(ClientDuplicateRules.doubled(in: [ana, noPhone]).isEmpty)
+    }
+
+    @Test("D208: three copies make one group, and its key changes when another copy appears")
+    func doubledKeyFollowsTheCopies() {
+        let first = makePerson(phone: "+5511900000001")
+        let second = makePerson(phone: "+5511900000001")
+        let pair = ClientDuplicateRules.doubled(in: [first, second])
+        let three = ClientDuplicateRules.doubled(in: [first, second, makePerson(phone: "+5511900000001")])
+
+        #expect(three.first?.extras.count == 2)
+        #expect(pair.first?.key != three.first?.key, "Keep both is asked again for a new copy")
+    }
+
     // MARK: - One candidate
 
     @Test("The same id is the same client")

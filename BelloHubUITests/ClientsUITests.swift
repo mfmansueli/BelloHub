@@ -229,6 +229,29 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.clientRows.firstMatch.label.contains("Ana Maria Costa"))
     }
 
+    /// D208: a client on the list twice (the same phone, filed on two devices) gets one quiet line: Merge opens
+    /// "Merge with a duplicate" with the copy first; Keep both lets the line go.
+    func testADoubledClientLineOpensTheMergeAndKeepBothLetsItGo() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "doubledClient"])
+        app.openClientsTab()
+        let line = app.buttons["clients.doubled"]
+        XCTAssertTrue(line.waitToExist(timeout: 10), "no line for the doubled client")
+        XCTAssertTrue(line.label.contains("Camila Rocha"), line.label)
+
+        line.tap()
+        app.tapButton("clients.doubled.mergeButton")
+        XCTAssertTrue(app.element("clientMerge.list").waitToExist(timeout: 5), "Merge did not open the merge sheet")
+        let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "clientMerge.row.")).firstMatch
+        XCTAssertTrue(first.waitToExist(timeout: 5))
+        XCTAssertTrue(first.label.contains("Camila"), "the copy is not offered first: \(first.label)")
+        app.tapButton("clientMerge.cancelButton")
+
+        XCTAssertTrue(line.waitToExist(timeout: 5))
+        line.tap()
+        app.tapButton("clients.doubled.keepButton")
+        XCTAssertTrue(line.waitToVanish(timeout: 5), "Keep both did not let the line go")
+    }
+
     // MARK: - Helpers
 
     /// D137: a long press on a saved chip, "Delete from list", the question, and the chip leaves the editor.

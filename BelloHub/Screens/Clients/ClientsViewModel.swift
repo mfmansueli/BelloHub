@@ -33,7 +33,8 @@ final class ClientsViewModel {
     private let profile: ProfileService
     private let phone: any PhoneLaunching
     private let now: @Sendable () -> Date
-    private var clients: [Client] = []
+    /// Internal for +Doubled.
+    private(set) var clients: [Client] = []
     private var appointments: [Appointment] = []
     private var services: [Service] = []
     /// Every record's clear mark: walk-ins count as visits, and a chosen "Come back in" sets the return.
@@ -48,13 +49,20 @@ final class ClientsViewModel {
     /// Counts the builds started, so a slow one that finishes late never overwrites a newer one.
     private var buildGeneration = 0
 
+    /// D208: the doubled clients she chose to keep apart (`DuplicateGroup.key`), so the line comes once per copy.
+    /// Internal for +Doubled.
+    let keptDuplicates: KeptDuplicates
+    var keptDuplicateKeys: Set<String>
+
     init(
         vault: VaultService, profile: ProfileService, phone: any PhoneLaunching = PhoneLauncher(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        keptDuplicates: KeptDuplicates = KeptDuplicates(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.vault = vault
         self.profile = profile
         self.phone = phone
+        self.keptDuplicates = keptDuplicates
+        keptDuplicateKeys = keptDuplicates.keys
         self.now = now
     }
 

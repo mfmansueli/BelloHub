@@ -278,7 +278,9 @@ struct ClientsView: View {
 
 private extension ClientsView {
     /// What sits over the list. No section at all while there is nothing: an empty one leaves a gap under the title.
-    var showsTop: Bool { showsRefreshError || freeRegistrations != nil || viewModel.winBackCount > 0 }
+    var showsTop: Bool {
+        showsRefreshError || freeRegistrations != nil || viewModel.winBackCount > 0 || viewModel.doubled != nil
+    }
 
     var showsRefreshError: Bool { viewModel.errorMessage != nil || viewModel.detailsFailed }
 
@@ -304,6 +306,9 @@ private extension ClientsView {
                     WinBackStrip(
                         counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale), onOpen: onOpenWinBack
                     )
+                }
+                if let doubled = viewModel.doubled {
+                    ClientDoubledLine(group: doubled, onKeep: viewModel.keepDoubledApart)
                 }
             }
             .listRowInsets(EdgeInsets())

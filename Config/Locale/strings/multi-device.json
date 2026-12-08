@@ -285,6 +285,38 @@
    "Foto yang dikirim lewat halaman pemesananmu. Hanya nomornya yang cocok, jadi cek dulu.",
    "आपके बुकिंग पेज से भेजी गई फ़ोटो। सिर्फ़ नंबर मेल खाता है, इसलिए पहले जाँच लें।",
    "صورة مُرسلة من صفحة الحجز. يتطابق الرقم فقط، لذا يُرجى التحقق أولًا."
+  ],
+  [
+   "clients.doubled.line",
+   "Clients list, one quiet line over the list (2026-12-08, D208): a client is on her list twice (two records with the same phone number, e.g. made on two devices). %@ is the client's name. Tapping it asks duplicates.confirm.title with duplicates.merge / duplicates.keep and clients.doubled.message. Avoid the word \"client\": she may call them patients.",
+   "On your list twice: %@",
+   "Duas vezes na sua lista: %@",
+   "Duas vezes na sua lista: %@",
+   "Dos veces en tu lista: %@",
+   "Dos veces en tu lista: %@",
+   "Due volte nel tuo elenco: %@",
+   "Deux fois dans votre liste : %@",
+   "Zweimal in deiner Liste: %@",
+   "Listenizde iki kez: %@",
+   "Dua kali di daftarmu: %@",
+   "आपकी सूची में दो बार: %@",
+   "مرتان في قائمتك: %@"
+  ],
+  [
+   "clients.doubled.message",
+   "Clients list, message of the question (title duplicates.confirm.title \"Merge the copies?\") asked from clients.doubled.line (D208). Merge opens the existing merge screen, where she picks what to keep; Keep both stops asking about these two records.",
+   "Both have the same phone number, maybe from two devices. Merge opens them side by side, so you choose what to keep.",
+   "Os dois têm o mesmo número, talvez de dois aparelhos. Juntar mostra os dois lado a lado, e você escolhe o que manter.",
+   "Os dois têm o mesmo número, talvez de dois dispositivos. Juntar mostra-os lado a lado, para escolher o que manter.",
+   "Los dos tienen el mismo número, quizá de dos dispositivos. Combinar los muestra lado a lado para que elijas qué conservar.",
+   "Los dos tienen el mismo número, quizá de dos dispositivos. Combinar los muestra lado a lado para que elijas qué conservar.",
+   "Hanno lo stesso numero, forse da due dispositivi. Unisci li mostra affiancati, così scegli cosa tenere.",
+   "Les deux ont le même numéro, peut-être depuis deux appareils. Fusionner les affiche côte à côte pour choisir ce que vous gardez.",
+   "Beide haben dieselbe Nummer, vielleicht von zwei Geräten. Zusammenführen zeigt sie nebeneinander, damit du wählst, was bleibt.",
+   "İkisinde de aynı numara var, belki iki cihazdan. Birleştir ikisini yan yana gösterir, neyin kalacağını siz seçersiniz.",
+   "Keduanya punya nomor yang sama, mungkin dari dua perangkat. Gabungkan menampilkan keduanya, jadi kamu pilih yang disimpan.",
+   "दोनों का नंबर एक ही है, शायद दो डिवाइस से। मिलाएँ दोनों को साथ दिखाता है, ताकि आप चुनें कि क्या रखना है।",
+   "لكليهما رقم الهاتف نفسه، ربما من جهازين. يعرضهما الدمج جنبًا إلى جنب لتختار ما تحتفظ به."
   ]
  ]
 }

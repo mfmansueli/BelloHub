@@ -43,7 +43,7 @@ enum UITestSeeding {
     @MainActor
     private static func seedWorkspaceIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
         // "onboardedNoAddress": her own place chosen, no address yet (D215's Go online routing).
-        let seeds = ["onboarded", "onboardedNoAddress", "clientWithHealth", "clients", "appointments"]
+        let seeds = ["onboarded", "onboardedNoAddress", "clientWithHealth", "clients", "doubledClient", "appointments"]
         guard let seed = options.seed, seeds.contains(seed), !options.keepsState
         else { return }
         let defaults = dependencies.defaults
@@ -80,8 +80,13 @@ enum UITestSeeding {
             let client = Client(id: healthClientID, name: "Ana Costa", createdAt: Date())
             _ = try? await dependencies.vault.repository?.save(client)
         }
-        if seed == "clients", let repository = dependencies.vault.repository {
+        if seed == "clients" || seed == "doubledClient", let repository = dependencies.vault.repository {
             _ = try? await ClientsFixtures.seed(into: repository, now: Date())
+            // D208: Camila filed again on another device, with her number.
+            if seed == "doubledClient" {
+                let copy = Client(name: "Camila Rocha", phoneE164: "+5511955550003", createdAt: Date())
+                _ = try? await repository.save(copy)
+            }
         }
         if options.uiInbox == UITestInboxRepository.Scenario.newClientHeld.rawValue {
             // The service the held requests ask for, priced, so Home and Plan say what they are worth (D61).
