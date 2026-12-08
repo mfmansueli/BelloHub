@@ -39,12 +39,13 @@ struct FollowUpQueueTests {
         makeAppointment(clientID: client.id, daysFromNow: -daysAgo, serviceID: service.id)
     }
 
-    @Test("A reminder given up in Alerts leaves this list and Home's count wherever the decision is (D216)",
-          .disabled("WIP: the fixture's visit tomorrow is not reminder-ready in AgendaDigest; see the plan's Resume here"))
+    @Test("A reminder given up in Alerts leaves this list and Home's count wherever the decision is (D216)")
     func reminderGivenUpInAlerts() throws {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")
-        let visit = makeAppointment(clientID: ana.id, daysFromNow: 1, serviceID: glow.id)
+        // Booked later today, so its evening-before moment has passed and AgendaDigest lists it as reminder-ready
+        // (a visit tomorrow is ready only from this evening).
+        let visit = makeAppointment(clientID: ana.id, daysFromNow: 0, hour: 18, status: .booked, serviceID: glow.id)
         let before = queue([visit], clients: [ana], services: [glow])
         let reminder = try #require(before.rows.flatMap(\.items).first { $0.kind == .reminder })
         #expect(reminder.occurrence == MessageOccurrence.reminder(visitID: visit.id, startsAt: visit.startsAt),
