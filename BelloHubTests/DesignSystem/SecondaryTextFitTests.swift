@@ -28,7 +28,7 @@ struct SecondaryTextFitTests {
         "bookingSettings.preview.subtitle",
         "cancelPolicy.free.subtitle", "cancelPolicy.grace.subtitle", "clientMerge.conflicts.intro",
         "clientMessage.subtitle.noNumber", "credentials.subtitle", "export.delivery.subtitle", "exportRecord.intro",
-        "formTemplates.subtitle", "forms.archived.intro", "import.mapping.subtitle",
+        "formTemplates.askHelp", "forms.archived.intro", "import.mapping.subtitle",
         "import.sources.subtitle", "incident.intro", "formImport.source.intro",
         "languageRegion.section.currency.subtitle", "languageRegion.section.messages.subtitle",
         "languageRegion.section.timeZone.subtitle", "languageRegion.section.words.subtitle", "locked.subtitle",

@@ -16,20 +16,11 @@ struct FormsHealthRow: View {
     var body: some View {
         Button(action: action) {
             SettingsRow(
-                icon: .shield, area: .forms, title: Text("forms.health.title"), subtitle: Text(verbatim: subtitle),
+                icon: .shield, area: .forms, title: Text("forms.health.title"), subtitle: Text(verbatim: FormsWording.healthSummary(version: version, locale: locale)),
                 showsChevron: true
             )
         }
         .buttonStyle(.belloRow)
         .accessibilityIdentifier("forms.healthRow")
-    }
-
-    private var subtitle: String {
-        let free = LocalizedStringResource("formSend.choice.free").resolved(in: locale)
-        guard let version else { return free }
-        return [
-            free,
-            LocalizedStringResource("forms.health.version", defaultValue: "version \(version)").resolved(in: locale)
-        ].joined(separator: " · ")
     }
 }

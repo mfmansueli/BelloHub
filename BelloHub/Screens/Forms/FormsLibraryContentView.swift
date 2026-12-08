@@ -122,7 +122,7 @@ struct FormsLibraryContentView: View {
     private var healthForm: some View {
         SettingsSection(title: "forms.section.health") {
             ListCard {
-                FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .health }
+                FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .healthDetail }
                 if viewModel.archivedCount > 0 {
                     FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }

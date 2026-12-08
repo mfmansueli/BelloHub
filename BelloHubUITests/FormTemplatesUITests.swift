@@ -48,4 +48,19 @@ final class FormTemplatesUITests: XCTestCase {
         let consentRows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'formTemplates.consent.'"))
         XCTAssertEqual(consentRows.count, 0)
     }
+
+    /// P0.1 (A19-detalhe): the health row opens its detail, whose Send opens the send sheet on the health form.
+    func testTheHealthRowOpensItsDetailWithSend() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"])
+        app.openSettingsRow("more.formsRow")
+        XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
+        let row = app.buttons["forms.healthRow"]
+        app.scrollUntilHittable(row)
+        row.tap()
+        XCTAssertTrue(app.buttons["healthFormDetail.questions"].waitToExist(timeout: 10), "no detail")
+        app.tapButton("healthFormDetail.send")
+        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the send sheet did not ask who")
+        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
+        XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the health form is not chosen")
+    }
 }

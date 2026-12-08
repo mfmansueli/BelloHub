@@ -25,8 +25,11 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
 
     var id: String { Self.id(of: target) }
 
+    /// The health form's one id, whatever its version.
+    static let healthID = "health"
+
     /// One id per form across its versions: a link of version 2 and the form now on version 3 are the same choice.
     static func id(of target: FormLinkTarget) -> String {
-        target.formID?.uuidString ?? "health"
+        target.formID?.uuidString ?? healthID
     }
 }
