@@ -327,13 +327,22 @@ extension FormLayoutParser {
     private func continues(_ line: FormLayout.Line, text: String, element: FormLayoutOrder.Element) -> Bool {
         guard let open = pending, open.isOpen, !(open.role == .label && open.text.hasSuffix(":")),
               FormLayoutText.numbered(text) == nil,
-              !(text.hasSuffix(":") && FormLayoutText.words(of: text).count <= 5 && text.first?.isUppercase == true),
-              abs(line.fontSize - open.fontSize) <= max(1, open.fontSize * (isRecognized ? 0.35 : 0.12)) else {
-            return false
-        }
+              !(text.hasSuffix(":") && FormLayoutText.words(of: text).count <= 5 && text.first?.isUppercase == true)
+        else { return false }
         let previous = open.lines.last ?? ""
         let endsOpen = !(previous.last.map { ".?:!؟？".contains($0) } ?? true)
         let startsLower = text.first?.isLowercase == true
+        // Vision's line heights swing with what a line holds ("espironolactona, ácidos, …" read at 11 under a
+        // first line at 17): a lowercase line right under an unfinished sentence, at its margin, goes on it. One that
+        // asks stays apart: the acne scan's count of 114 still leans on those pieces (see the plan's Resume here).
+        let wrapsInPicture = isRecognized && endsOpen && startsLower && !FormLayoutText.asks(text)
+            && element.page == open.lastPage
+            && element.frame.minY - open.lastFrame.maxY < open.fontSize * 1.2
+            && abs(element.frame.minX - open.lastFrame.minX) <= open.fontSize
+        guard wrapsInPicture
+            || abs(line.fontSize - open.fontSize) <= max(1, open.fontSize * (isRecognized ? 0.35 : 0.12)) else {
+            return false
+        }
         // A question of its own after an instruction's finished sentence ("…se aplicam." / "O que quer melhorar?").
         if open.role == .paragraph || Self.isRequest(open.lines.first ?? ""), !endsOpen, !startsLower,
            FormLayoutText.asks(text) { return false }
