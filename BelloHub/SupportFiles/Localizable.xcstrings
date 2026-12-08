@@ -184844,7 +184844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فعّل المواضيع التي يجيب عنها كل عميل جديد."
+            "value" : "تفعيل المواضيع التي يجيب عنها كل عميل جديد."
           }
         },
         "de" : {
@@ -184922,7 +184922,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her yeni müşterinin yanıtladığı konuları aç."
+            "value" : "Her yeni müşterinin yanıtladığı konuları açın."
           }
         }
       }
@@ -184988,7 +184988,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pertanyaan yang Anda ajukan"
+            "value" : "Pertanyaan yang kamu ajukan"
           }
         },
         "it" : {
@@ -185012,7 +185012,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sorduğun sorular"
+            "value" : "Sorduğunuz sorular"
           }
         }
       }
