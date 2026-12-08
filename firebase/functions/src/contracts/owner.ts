@@ -464,8 +464,11 @@ export const deleteAccount = {
   })
 };
 
-/** ENTRY-04: for the delete offer step, the confirmed visits still to come that deleting would cancel. */
+/**
+ * ENTRY-04: for the delete offer step, the confirmed visits still to come that deleting would cancel. L3: `devices`, how
+ * many of her devices are signed in (one per push token), for the confirmation; a count only.
+ */
 export const previewAccountDeletion = {
   input: z.strictObject({}),
-  output: z.strictObject({ upcomingBookings: z.number().int() })
+  output: z.strictObject({ upcomingBookings: z.number().int(), devices: z.number().int().min(0) })
 };

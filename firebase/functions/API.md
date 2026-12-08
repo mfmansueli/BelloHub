@@ -992,10 +992,10 @@ Owner-written on purpose: it only decides what reaches her own phone. Limit: the
 ```ts
 deleteClientServerData: req { phone?: E164; bookingIds?: string[]; portalClientRef?: Uuid }   res { deleted: { bookings: number; mailboxItems: number; requests: number; waitlist: number; portals: number; contacts: number } }
 deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped"; cancelledBookings: number }
-previewAccountDeletion: req {}   res { upcomingBookings: number }
+previewAccountDeletion: req {}   res { upcomingBookings: number; devices: number }
 ```
 `previewAccountDeletion` (ENTRY-04): for the delete offer step, how many **confirmed** visits still to come deleting
-would cancel (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
+would cancel, and `devices` (L3), how many of her devices are signed in, one per push token (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
 e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
