@@ -145201,6 +145201,96 @@
         }
       }
     },
+    "formImport.error.needsInternet" : {
+      "comment" : "Notice when the file is in iCloud, not on the iPhone yet, and could not be downloaded (no internet, or too slow).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الملف على iCloud ويحتاج إلى الإنترنت لفتحه. يمكن الاتصال ثم المحاولة مجددًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Datei liegt in iCloud und braucht Internet zum Öffnen. Verbinde dich und versuch es noch mal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce fichier est sur iCloud et il faut Internet pour l’ouvrir. Connectez-vous et réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ाइल iCloud में है और खोलने के लिए इंटरनेट चाहिए। कनेक्ट करके फिर से आज़माएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "File ini ada di iCloud dan perlu internet untuk dibuka. Sambungkan lalu coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo file è su iCloud e serve internet per aprirlo. Connettiti e riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este arquivo está no iCloud e precisa de internet para abrir. Conecte-se e tente de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este ficheiro está no iCloud e precisa de internet para abrir. Ligue-se e tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu dosya iCloud'da ve açmak için internet gerekiyor. Bağlanıp tekrar deneyin."
+          }
+        }
+      }
+    },
     "formImport.error.needsPro" : {
       "comment" : "Notice when saving an imported form needs the Pro plan. Same words as formSend.error.needsPro.",
       "extractionState" : "manual",

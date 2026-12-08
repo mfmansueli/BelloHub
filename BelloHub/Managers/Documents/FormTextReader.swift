@@ -25,13 +25,16 @@ final class FormTextReader: FormTextReading {
 
     private let wordRenderer: WordDocumentRenderer
     private let vision: VisionLayoutReader
+    private let files: any CoordinatedFileReading
 
     init(
         wordRenderer: WordDocumentRenderer = WordDocumentRenderer(),
-        vision: VisionLayoutReader = VisionLayoutReader()
+        vision: VisionLayoutReader = VisionLayoutReader(),
+        files: any CoordinatedFileReading = CoordinatedFileReader()
     ) {
         self.wordRenderer = wordRenderer
         self.vision = vision
+        self.files = files
     }
 
     var allowedContentTypes: [UTType] {
@@ -59,7 +62,7 @@ final class FormTextReader: FormTextReading {
             let layout = FormLayout(pages: pages, source: .recognized)
             return try Self.nonEmpty(FormReadText(layout: layout, pageCount: pictures.count))
         case .file(let url):
-            let (data, type) = try await Self.load(url)
+            let (data, type) = try await load(url)
             var text: FormReadText
             if type.conforms(to: .pdf) {
                 text = try await Self.read(pdf: data, vision: vision, progress: progress)
@@ -97,18 +100,27 @@ final class FormTextReader: FormTextReading {
 
     // MARK: - Files
 
-    private static func load(_ url: URL) async throws(FormTextReadError) -> (Data, UTType) {
-        let result = await Task.detached(priority: .userInitiated) { () -> Result<(Data, UTType), FormTextReadError> in
-            let isScoped = url.startAccessingSecurityScopedResource()
-            defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
-            let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentTypeKey])
-            if let size = values?.fileSize, size > maximumBytes { return .failure(.tooLarge) }
-            let type = values?.contentType ?? UTType(filenameExtension: url.pathExtension) ?? .data
-            guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return .failure(.unreadable) }
-            guard data.count <= maximumBytes else { return .failure(.tooLarge) }
-            return .success((Data(data), type))
-        }.value
-        return try result.get()
+    /// Through `CoordinatedFileReading`, so a file still in iCloud Drive is downloaded first (forms-flows P0 item 3);
+    /// the wait shows as the reading bar's first step.
+    private func load(_ url: URL) async throws(FormTextReadError) -> (Data, UTType) {
+        do {
+            return try await files.read(url) { url in
+                let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentTypeKey])
+                if let size = values?.fileSize, size > Self.maximumBytes { throw FormTextReadError.tooLarge }
+                let type = values?.contentType ?? UTType(filenameExtension: url.pathExtension) ?? .data
+                guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else {
+                    throw FormTextReadError.unreadable
+                }
+                guard data.count <= Self.maximumBytes else { throw FormTextReadError.tooLarge }
+                return (Data(data), type)
+            }
+        } catch let error as FormTextReadError {
+            throw error
+        } catch CoordinatedFileError.needsDownload {
+            throw .needsInternet
+        } catch {
+            throw Task.isCancelled ? .cancelled : .unreadable
+        }
     }
 
     private static func nonEmpty(_ text: FormReadText) throws(FormTextReadError) -> FormReadText {

@@ -207,6 +207,22 @@
       "تعذّر فتحه. يمكن تجربة صورة أو ملف آخر."
     ],
     [
+      "formImport.error.needsInternet",
+      "Notice when the file is in iCloud, not on the iPhone yet, and could not be downloaded (no internet, or too slow).",
+      "This file is in iCloud and needs the internet to open. Connect and try again.",
+      "Este arquivo está no iCloud e precisa de internet para abrir. Conecte-se e tente de novo.",
+      "Este ficheiro está no iCloud e precisa de internet para abrir. Ligue-se e tente novamente.",
+      "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo.",
+      "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo.",
+      "Questo file è su iCloud e serve internet per aprirlo. Connettiti e riprova.",
+      "Ce fichier est sur iCloud et il faut Internet pour l’ouvrir. Connectez-vous et réessayez.",
+      "Diese Datei liegt in iCloud und braucht Internet zum Öffnen. Verbinde dich und versuch es noch mal.",
+      "Bu dosya iCloud'da ve açmak için internet gerekiyor. Bağlanıp tekrar deneyin.",
+      "File ini ada di iCloud dan perlu internet untuk dibuka. Sambungkan lalu coba lagi.",
+      "यह फ़ाइल iCloud में है और खोलने के लिए इंटरनेट चाहिए। कनेक्ट करके फिर से आज़माएँ।",
+      "هذا الملف على iCloud ويحتاج إلى الإنترنت لفتحه. يمكن الاتصال ثم المحاولة مجددًا."
+    ],
+    [
       "formImport.error.unsupported",
       "Notice when the file is not a PDF, a Word file or a picture.",
       "This kind of file can't be read. Choose a PDF or a Word file.",
