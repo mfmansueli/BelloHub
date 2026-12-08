@@ -1690,7 +1690,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
   screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
   "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
-  "Time zone" section (native menu, `languageRegion.timeZoneMenu`; each zone by its CLDR name in her language,
+  "Time zone" section (the shared `TimeZoneChoiceRow`, `languageRegion.timeZoneMenu`; D215: only her business
+  country's zones, never the iPhone's; the setup's "Where do you see clients?" step shows the same row under the
+  country, `onboarding.workplace.timeZoneMenu`; each zone by its CLDR name in her language,
   first letter capitalized, with its CLDR city in her language after " · " only when another offered zone has the
   same name, and the catalog's own name for London, Dublin, Istanbul and Rio Branco, `TimeZoneLabel`, SEG-1) and,
   with unsaved changes, Cancel with a
