@@ -269,7 +269,7 @@
   "cl10.send": "Send answers",
   "cl10.start": "Start",
   "cl10.step": "Question {current} of {total}",
-  "cl10.details": "Details (optional)",
+  "cl10.details": "Details",
   "cl10.sign.title": "Read and sign",
   "cl10.signed": "Signed by {name}",
   "cl2.after": "After your {service} · {date}",

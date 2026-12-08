@@ -269,7 +269,7 @@
   "cl10.send": "जवाब भेजें",
   "cl10.start": "शुरू करें",
   "cl10.step": "सवाल {current}/{total}",
-  "cl10.details": "विवरण (वैकल्पिक)",
+  "cl10.details": "विवरण",
   "cl10.sign.title": "पढ़ें और हस्ताक्षर करें",
   "cl10.signed": "{name} ने हस्ताक्षर किए",
   "cl2.after": "आपके {service} के बाद · {date}",

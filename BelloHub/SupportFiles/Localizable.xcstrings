@@ -548,85 +548,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُمحى كل شيء من كل جهاز مسجَّل الدخول بهذا الحساب، لا من هذا الجهاز فقط."
+            "value" : "ويشمل ذلك كل جهاز مسجَّل الدخول بهذا الحساب، لا هذا الجهاز فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es wird auf jedem Gerät gelöscht, das mit diesem Konto angemeldet ist, nicht nur auf diesem."
+            "value" : "Das gilt für jedes Gerät, das mit diesem Konto angemeldet ist, nicht nur für dieses."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's erased on every device signed in to this account, not only this one."
+            "value" : "That includes every device signed in to this account, not only this one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It's erased on every device signed in to this account, not only this one."
+            "value" : "That includes every device signed in to this account, not only this one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+            "value" : "Esto incluye todos los dispositivos con sesión iniciada en esta cuenta, no solo este."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+            "value" : "Esto incluye todos los dispositivos con sesión iniciada en esta cuenta, no solo este."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+            "value" : "Esto incluye todos los dispositivos con sesión iniciada en esta cuenta, no solo este."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tout est effacé sur tous les appareils connectés à ce compte, pas seulement sur celui-ci."
+            "value" : "Cela vaut pour tous les appareils connectés à ce compte, pas seulement celui-ci."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह सिर्फ़ इस डिवाइस पर नहीं, इस खाते से साइन इन हर डिवाइस पर मिट जाता है।"
+            "value" : "यह सिर्फ़ इस डिवाइस पर नहीं, इस खाते से साइन इन हर डिवाइस पर लागू होता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua dihapus di setiap perangkat yang masuk ke akun ini, bukan hanya di sini."
+            "value" : "Ini berlaku di semua perangkat yang masuk ke akun ini, bukan hanya di sini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene cancellato su tutti i dispositivi collegati a questo account, non solo su questo."
+            "value" : "Vale per tutti i dispositivi collegati a questo account, non solo per questo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo é apagado em todos os aparelhos conectados a esta conta, não só neste."
+            "value" : "Isso vale para todos os aparelhos conectados a esta conta, não só este."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo é apagado em todos os dispositivos com sessão iniciada nesta conta, não só neste."
+            "value" : "Isto inclui todos os dispositivos com sessão iniciada nesta conta, não só este."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca bu cihazda değil, bu hesapla oturum açılmış her cihazda silinir."
+            "value" : "Bu, yalnızca bu cihazı değil, bu hesapla oturum açılmış tüm cihazları kapsar."
           }
         }
       }
@@ -17774,85 +17774,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة مُرسلة من صفحة الحجز. يتطابق الرقم فقط، لذا يُرجى التحقق أولًا."
+            "value" : "صورة من صفحة الحجز. رقم الهاتف وحده هو المتطابق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Foto über deine Buchungsseite. Nur die Nummer stimmt überein, prüfe das zuerst."
+            "value" : "Ein Foto über deine Buchungsseite. Nur die Telefonnummer stimmt überein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A photo sent from your booking page. Only the phone number matches, so check first."
+            "value" : "A photo from your booking page. Only the phone number matches."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo sent from your booking page. Only the phone number matches, so check first."
+            "value" : "A photo from your booking page. Only the phone number matches."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que compruébalo primero."
+            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que revisa primero."
+            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que revisa primero."
+            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une photo envoyée depuis votre page de réservation. Seul le numéro correspond : vérifiez d’abord."
+            "value" : "Une photo envoyée depuis votre page de réservation. Seul le numéro de téléphone correspond."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके बुकिंग पेज से भेजी गई फ़ोटो। सिर्फ़ नंबर मेल खाता है, इसलिए पहले जाँच लें।"
+            "value" : "आपके बुकिंग पेज से आई फ़ोटो। सिर्फ़ फ़ोन नंबर मेल खाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto yang dikirim lewat halaman pemesananmu. Hanya nomornya yang cocok, jadi cek dulu."
+            "value" : "Foto dari halaman pemesananmu. Hanya nomor teleponnya yang cocok."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero, quindi controlla prima."
+            "value" : "Una foto dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma foto enviada pela sua página de agendamento. Só o número coincide, então confira antes."
+            "value" : "Uma foto da sua página de agendamento. Só o número de telefone coincide."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma fotografia enviada pela sua página de marcações. Só o número coincide, por isso confirme primeiro."
+            "value" : "Uma fotografia da sua página de marcações. Só o número de telefone coincide."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu sayfanızdan gönderilen bir fotoğraf. Yalnızca numara eşleşiyor, önce kontrol edin."
+            "value" : "Randevu sayfanızdan gelen bir fotoğraf. Yalnızca telefon numarası eşleşiyor."
           }
         }
       }
@@ -46070,13 +46070,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "إكمال صفحتك: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Vervollständige deine Seite: %@"
           }
         },
         "en" : {
@@ -46094,61 +46094,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Completa tu página: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Completa tu página: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Completa tu página: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Complétez votre page : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "अपना पेज पूरा करें: %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Lengkapi halamanmu: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Completa la tua pagina: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Complete sua página: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Complete a sua página: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete your page: %@"
+            "value" : "Sayfanızı tamamlayın: %@"
           }
         }
       }
@@ -46160,13 +46160,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "فتح"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Öffnen"
           }
         },
         "en" : {
@@ -46184,61 +46184,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Abrir"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Abrir"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Abrir"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Ouvrir"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "खोलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Buka"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Apri"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Abrir"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Abrir"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open"
+            "value" : "Aç"
           }
         }
       }
@@ -103934,91 +103934,91 @@
       }
     },
     "clients.doubled.message" : {
-      "comment" : "Clients list, message of the question (title duplicates.confirm.title \"Merge the copies?\") asked from clients.doubled.line (D208). Merge opens the existing merge screen, where she picks what to keep; Keep both stops asking about these two records.",
+      "comment" : "Clients list, message of the question (title duplicates.confirm.title \"Merge the copies?\") asked from clients.doubled.line (D208). Merge opens the existing merge screen (Merge with a duplicate), where she checks both and confirms; Keep both stops asking about these two records. The word for Merge here is exactly the label of duplicates.merge in each language (the client merge screen's verb: pt-BR Mesclar, pt-PT Juntar, es Combinar, it Unisci, fr Fusionner, de Zusammenführen, tr Birleştir, id Gabungkan, hi मिलाएँ, ar دمج).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لكليهما رقم الهاتف نفسه، ربما من جهازين. يعرضهما الدمج جنبًا إلى جنب لتختار ما تحتفظ به."
+            "value" : "للملفين رقم الهاتف نفسه. يعرض «دمج» الملفين أولًا، ولا يتغير شيء قبل التأكيد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beide haben dieselbe Nummer, vielleicht von zwei Geräten. Zusammenführen zeigt sie nebeneinander, damit du wählst, was bleibt."
+            "value" : "Beide Profile haben dieselbe Nummer. Zusammenführen zeigt sie dir zuerst; nichts ändert sich, bevor du bestätigst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Both have the same phone number, maybe from two devices. Merge opens them side by side, so you choose what to keep."
+            "value" : "Both profiles have the same phone number. Merge shows them first; nothing changes until you confirm."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Both have the same phone number, maybe from two devices. Merge opens them side by side, so you choose what to keep."
+            "value" : "Both profiles have the same phone number. Merge shows them first; nothing changes until you confirm."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos tienen el mismo número, quizá de dos dispositivos. Combinar los muestra lado a lado para que elijas qué conservar."
+            "value" : "Los dos perfiles tienen el mismo número. Combinar te los muestra antes y nada cambia hasta que confirmes."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos tienen el mismo número, quizá de dos dispositivos. Combinar los muestra lado a lado para que elijas qué conservar."
+            "value" : "Los dos perfiles tienen el mismo número. Combinar te los muestra antes y nada cambia hasta que confirmes."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos tienen el mismo número, quizá de dos dispositivos. Combinar los muestra lado a lado para que elijas qué conservar."
+            "value" : "Los dos perfiles tienen el mismo número. Combinar te los muestra antes y nada cambia hasta que confirmes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les deux ont le même numéro, peut-être depuis deux appareils. Fusionner les affiche côte à côte pour choisir ce que vous gardez."
+            "value" : "Les deux profils ont le même numéro. Fusionner vous les montre d’abord ; rien ne change avant votre confirmation."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दोनों का नंबर एक ही है, शायद दो डिवाइस से। मिलाएँ दोनों को साथ दिखाता है, ताकि आप चुनें कि क्या रखना है।"
+            "value" : "दोनों प्रोफ़ाइल का नंबर एक ही है। “मिलाएँ” पहले दोनों को दिखाता है; आपकी पुष्टि से पहले कुछ नहीं बदलता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keduanya punya nomor yang sama, mungkin dari dua perangkat. Gabungkan menampilkan keduanya, jadi kamu pilih yang disimpan."
+            "value" : "Kedua profil punya nomor yang sama. Dengan “Gabungkan”, keduanya ditampilkan dulu; tidak ada yang berubah sebelum kamu konfirmasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanno lo stesso numero, forse da due dispositivi. Unisci li mostra affiancati, così scegli cosa tenere."
+            "value" : "I due profili hanno lo stesso numero. Con «Unisci» li vedi prima, e nulla cambia finché non confermi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os dois têm o mesmo número, talvez de dois aparelhos. Juntar mostra os dois lado a lado, e você escolhe o que manter."
+            "value" : "Os dois perfis têm o mesmo número. Mesclar mostra os dois antes, e nada muda até você confirmar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os dois têm o mesmo número, talvez de dois dispositivos. Juntar mostra-os lado a lado, para escolher o que manter."
+            "value" : "Os dois perfis têm o mesmo número. Juntar mostra-os primeiro, e nada muda até confirmar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İkisinde de aynı numara var, belki iki cihazdan. Birleştir ikisini yan yana gösterir, neyin kalacağını siz seçersiniz."
+            "value" : "İki profilde de aynı numara var. “Birleştir” önce ikisini gösterir; siz onaylayana kadar hiçbir şey değişmez."
           }
         }
       }
@@ -117890,13 +117890,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies؟"
+            "value" : "دمج النسخ؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Kopien zusammenführen?"
           }
         },
         "en" : {
@@ -117914,79 +117914,79 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "¿Combinar las copias?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "¿Combinar las copias?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "¿Combinar las copias?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Fusionner les copies ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "कॉपियाँ मिलाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Gabungkan salinannya?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Unire le copie?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Mesclar as cópias?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Juntar as cópias?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge the copies?"
+            "value" : "Kopyalar birleştirilsin mi?"
           }
         }
       }
     },
     "duplicates.keep" : {
-      "comment" : "Services and Client tags, button in the question: keep the copies apart; the line does not come back for them (D211).",
+      "comment" : "Services, Client tags and Clients, button in the question: keep the copies apart; the line does not come back for them (D211). Where \"both\" agrees in gender it agrees with \"copies\" in duplicates.confirm.title.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "الإبقاء على النسختين"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Beide behalten"
           }
         },
         "en" : {
@@ -118004,79 +118004,79 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Conservar las dos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Conservar las dos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Conservar las dos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Garder les deux"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "दोनों रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Pertahankan keduanya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Tienile entrambe"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Manter as duas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "Manter as duas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep both"
+            "value" : "İkisi de kalsın"
           }
         }
       }
     },
     "duplicates.merge" : {
-      "comment" : "Services and Client tags: the action word of the 'Same service twice' line, and the button in the question that merges the copies into one (D211). Short verb.",
+      "comment" : "Services, Client tags and Clients: the action word of the 'Same service twice' / 'On your list twice' line, and the button in the question that merges the copies (D211, D208). Short verb; the same verb as the client merge screen (clientMerge.title) and the word clients.doubled.message quotes.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "دمج"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Zusammenführen"
           }
         },
         "en" : {
@@ -118094,61 +118094,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Combinar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Combinar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Combinar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Fusionner"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "मिलाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Gabungkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Unisci"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Mesclar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Juntar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge"
+            "value" : "Birleştir"
           }
         }
       }
@@ -145934,7 +145934,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lesen gestoppt. Wähl das Formular einfach wieder aus, wann du willst."
+            "value" : "Lesen gestoppt. Wähle das Formular wieder aus, wann du willst."
           }
         },
         "en" : {
@@ -146108,85 +146108,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الملف على iCloud ويحتاج إلى الإنترنت لفتحه. يمكن الاتصال ثم المحاولة مجددًا."
+            "value" : "هذا الملف لا يزال على iCloud. يُرجى الاتصال بالإنترنت والمحاولة مجددًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Datei liegt in iCloud und braucht Internet zum Öffnen. Verbinde dich und versuch es noch mal."
+            "value" : "Diese Datei liegt noch in iCloud. Verbinde dich mit dem Internet und versuche es erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+            "value" : "This file is still in iCloud. Connect to the internet and try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is in iCloud and needs the internet to open. Connect and try again."
+            "value" : "This file is still in iCloud. Connect to the internet and try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+            "value" : "Este archivo sigue en iCloud. Conéctate a internet y vuelve a intentarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+            "value" : "Este archivo sigue en iCloud. Conéctate a internet y vuelve a intentarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo está en iCloud y necesita internet para abrirse. Conéctate y vuelve a intentarlo."
+            "value" : "Este archivo sigue en iCloud. Conéctate a internet y vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce fichier est sur iCloud et il faut Internet pour l’ouvrir. Connectez-vous et réessayez."
+            "value" : "Ce fichier est encore sur iCloud. Connectez-vous à Internet et réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह फ़ाइल iCloud में है और खोलने के लिए इंटरनेट चाहिए। कनेक्ट करके फिर से आज़माएँ।"
+            "value" : "यह फ़ाइल अभी iCloud में है। इंटरनेट से कनेक्ट करके फिर से कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "File ini ada di iCloud dan perlu internet untuk dibuka. Sambungkan lalu coba lagi."
+            "value" : "File ini masih di iCloud. Sambungkan ke internet, lalu coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo file è su iCloud e serve internet per aprirlo. Connettiti e riprova."
+            "value" : "Questo file è ancora su iCloud. Connettiti a internet e riprova."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este arquivo está no iCloud e precisa de internet para abrir. Conecte-se e tente de novo."
+            "value" : "Este arquivo ainda está no iCloud. Conecte-se à internet e tente de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este ficheiro está no iCloud e precisa de internet para abrir. Ligue-se e tente novamente."
+            "value" : "Este ficheiro ainda está no iCloud. Ligue-se à internet e tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu dosya iCloud'da ve açmak için internet gerekiyor. Bağlanıp tekrar deneyin."
+            "value" : "Bu dosya hâlâ iCloud’da. İnternete bağlanıp tekrar deneyin."
           }
         }
       }
@@ -148778,7 +148778,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Metto in ordine le domande"
+            "value" : "Ordinamento delle domande"
           }
         },
         "pt-BR" : {
@@ -150890,7 +150890,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sorulardan önce danışana sözler"
+            "value" : "Sorulardan önce müşteriye söylenecekler"
           }
         }
       }
@@ -151406,7 +151406,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous seule"
+            "value" : "Vous seulement"
           }
         },
         "hi" : {
@@ -151550,7 +151550,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Formular sagt nicht, ob eine oder mehrere Antworten. Vorerst mehrere."
+            "value" : "Das Formular sagt nicht, ob eine oder mehrere Antworten möglich sind. Vorerst mehrere."
           }
         },
         "en" : {
@@ -151586,7 +151586,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le formulaire ne dit pas si une ou plusieurs réponses. Plusieurs pour l’instant."
+            "value" : "Le formulaire ne dit pas s’il faut une ou plusieurs réponses. Plusieurs pour l’instant."
           }
         },
         "hi" : {
@@ -151598,13 +151598,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir tidak bilang satu atau beberapa jawaban. Untuk sekarang, beberapa."
+            "value" : "Formulir tidak menyebut apakah satu atau beberapa jawaban. Untuk sekarang, beberapa."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il modulo non dice se una risposta o più. Per ora, più."
+            "value" : "Il modulo non dice se è ammessa una sola risposta o più. Per ora, più."
           }
         },
         "pt-BR" : {
@@ -151634,25 +151634,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كان في الورقة رسم للتحديد عليه. الرابط يسأل بالكلمات ويطلب صورة."
+            "value" : "كان في الورقة رسم للتحديد عليه. يسأل الرابط كتابةً ويطلب صورة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und nach einem Foto."
+            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und bittet um ein Foto."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The paper had a drawing to mark. The link asks in words and for a photo."
+            "value" : "The paper had a drawing to mark. The link asks in words and asks for a photo."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The paper had a drawing to mark. The link asks in words and for a photo."
+            "value" : "The paper had a drawing to mark. The link asks in words and asks for a photo."
           }
         },
         "es" : {
@@ -151676,7 +151676,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le papier avait un dessin à marquer. Le lien demande par écrit et une photo."
+            "value" : "Le papier avait un dessin à marquer. Le lien pose la question par écrit et demande une photo."
           }
         },
         "hi" : {
@@ -151688,13 +151688,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di kertas ada gambar untuk ditandai. Link bertanya lewat tulisan dan meminta foto."
+            "value" : "Di kertas ada gambar untuk ditandai. Tautan bertanya lewat tulisan dan meminta foto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sulla carta c’era un disegno da segnare. Il link chiede a parole e una foto."
+            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede a parole e chiede una foto."
           }
         },
         "pt-BR" : {
@@ -151730,7 +151730,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Länger, als ein Link erlaubt. Kürz sie vor dem Senden."
+            "value" : "Länger, als ein Link erlaubt. Kürze sie vor dem Senden."
           }
         },
         "en" : {
@@ -151778,7 +151778,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lebih panjang dari batas link. Persingkat sebelum dikirim."
+            "value" : "Lebih panjang dari batas tautan. Persingkat sebelum dikirim."
           }
         },
         "it" : {
@@ -164654,7 +164654,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حتى %lld حرف. قسّمه إلى سؤالين."
+            "value" : "حتى %lld حرف. يمكن تقسيمه إلى سؤالين."
           }
         },
         "de" : {
@@ -177596,7 +177596,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formun sizin doldurmanızı istediği kısım. Yalnızca siz görürsünüz; danışana asla gönderilmez."
+            "value" : "Formun sizin doldurmanızı istediği kısım. Yalnızca siz görürsünüz; müşteriye asla gönderilmez."
           }
         }
       }
@@ -181592,7 +181592,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. افتحه في النماذج لترى ما يجب تغييره."
+            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في النماذج لمعرفة ما يلزم تغييره."
           }
         },
         "de" : {
@@ -182042,7 +182042,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر إنشاء رابط لهذا النموذج. افتحه في النماذج وراجع الأسئلة ثم أرسله مرة أخرى."
+            "value" : "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في النماذج ومراجعة الأسئلة ثم إرساله مرة أخرى."
           }
         },
         "de" : {
@@ -182114,7 +182114,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível criar a ligação deste formulário. Abra-o em Formulários, confira as perguntas e envie novamente."
+            "value" : "Não foi possível criar o link deste formulário. Abra-o em Formulários, confira as perguntas e envie novamente."
           }
         },
         "tr" : {
@@ -184838,7 +184838,7 @@
       }
     },
     "formTemplates.askHelp" : {
-      "comment" : "Help line under the title of A19a and subtitle of its row on the health form detail",
+      "comment" : "Screen intro of A19a under the title formTemplates.askTitle, and subtitle of its row on the health form detail. One line (SecondaryTextFitTests). Replaces formTemplates.subtitle.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -184886,7 +184886,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Activez les sujets auxquels chaque nouveau client répond."
+            "value" : "Activez les sujets auxquels répond chaque nouveau client."
           }
         },
         "hi" : {
@@ -184910,7 +184910,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ligue os assuntos que todo cliente novo responde."
+            "value" : "Ative os temas que todo cliente novo responde."
           }
         },
         "pt-PT" : {
@@ -184922,19 +184922,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her yeni müşterinin yanıtladığı konuları açın."
+            "value" : "Her yeni müşterinin yanıtlayacağı konuları açın."
           }
         }
       }
     },
     "formTemplates.askTitle" : {
-      "comment" : "Title of A19a, the health form topics screen (formerly \"Health form\"), and its row on the health form detail; \"Questions you ask\" in the canvas",
+      "comment" : "Title of A19a, the health form topics screen (inline navigation title), and of its row on the health form detail (Forms > Health form). The topics she turns on are the questions every new client answers. \"Questions you ask\" in the canvas.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الأسئلة التي تطرحها"
+            "value" : "الأسئلة المطروحة"
           }
         },
         "de" : {
@@ -185000,7 +185000,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perguntas que você pede"
+            "value" : "Perguntas que você faz"
           }
         },
         "pt-PT" : {
@@ -199790,13 +199790,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "إضافة ساعات العمل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "füge deine Arbeitszeiten hinzu"
           }
         },
         "en" : {
@@ -199814,61 +199814,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "añade tu horario"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "agrega tu horario"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "agrega tu horario"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "ajoutez vos horaires"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "अपने काम के घंटे जोड़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "tambahkan jam kerjamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "aggiungi i tuoi orari"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "adicione seus horários"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "adicione o seu horário"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your hours"
+            "value" : "çalışma saatlerinizi ekleyin"
           }
         }
       }
@@ -199880,13 +199880,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "اختيار رابطك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "wähle deinen Link"
           }
         },
         "en" : {
@@ -199904,61 +199904,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "elige tu enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "elige tu enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "elige tu enlace"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "choisissez votre lien"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "अपना लिंक चुनें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "pilih tautanmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "scegli il tuo link"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "escolha seu link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "escolha o seu link"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "choose your link"
+            "value" : "bağlantınızı seçin"
           }
         }
       }
@@ -199970,13 +199970,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "إضافة اسمك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "füge deinen Namen hinzu"
           }
         },
         "en" : {
@@ -199994,61 +199994,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "añade tu nombre"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "agrega tu nombre"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "agrega tu nombre"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "ajoutez votre nom"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "अपना नाम जोड़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "tambahkan namamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "aggiungi il tuo nome"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "adicione seu nome"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "adicione o seu nome"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add your name"
+            "value" : "adınızı ekleyin"
           }
         }
       }
@@ -200060,13 +200060,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "تحديد مكان استقبال العملاء"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "gib an, wo du deine Kundschaft empfängst"
           }
         },
         "en" : {
@@ -200084,61 +200084,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indica dónde atiendes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indica dónde atiendes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indica dónde atiendes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indiquez où vous recevez vos clients"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "बताएँ कि आप क्लाइंट से कहाँ मिलते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "tentukan tempat kamu melayani klien"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indica dove ricevi i clienti"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "diga onde você atende"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "indique onde atende"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "say where you see clients"
+            "value" : "nerede hizmet verdiğinizi belirtin"
           }
         }
       }
@@ -200150,13 +200150,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "إضافة خدمة بمدتها وسعرها"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "füge eine Leistung mit Dauer und Preis hinzu"
           }
         },
         "en" : {
@@ -200174,61 +200174,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "añade un servicio con tiempo y precio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "agrega un servicio con tiempo y precio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "agrega un servicio con tiempo y precio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "ajoutez une prestation avec sa durée et son prix"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "अवधि और कीमत के साथ एक सेवा जोड़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "tambahkan layanan dengan durasi dan harganya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "aggiungi un servizio con durata e prezzo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "adicione um serviço com tempo e preço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "adicione um serviço com tempo e preço"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "add a service with its time and price"
+            "value" : "süresi ve fiyatı olan bir hizmet ekleyin"
           }
         }
       }
@@ -213530,85 +213530,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "تنقص بعض العناصر قبل أن يتمكن العملاء من الحجز."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Es fehlt noch etwas, damit deine Kundschaft buchen kann."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "A few things are missing before clients can book."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "A few things are missing before clients can book."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Faltan algunos datos para que tus clientes puedan reservar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Faltan algunos datos para que tus clientes puedan reservar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Faltan algunos datos para que tus clientes puedan reservar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Il manque quelques éléments pour que vos clients puissent réserver."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "क्लाइंट बुकिंग कर सकें, इसके लिए कुछ चीज़ें बाकी हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Masih ada yang kurang agar klien bisa memesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Mancano alcune cose perché i clienti possano prenotare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Faltam alguns itens para os clientes poderem agendar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Faltam alguns dados para os clientes poderem marcar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page needs a few things before clients can book. See what's missing."
+            "value" : "Müşterilerinizin randevu alabilmesi için birkaç eksik var."
           }
         }
       }
@@ -221120,91 +221120,91 @@
       }
     },
     "import.problem.listUnreadable.message" : {
-      "comment" : "Import, warning notice under import.problem.listUnreadable.title: what happened and the way out. Reopening the app shows the Locked screen, which reads the key again and offers the 12-word backup key.",
+      "comment" : "Import, warning notice under import.problem.listUnreadable.title: what happened and the way out. Reopening the app checks the key again and, when it still opens none of her records, shows the Locked screen (\"This iPhone has another key\").",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub وفتحه مجددًا للتحقق من المفتاح مرة أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Diesem iPhone fehlt der Schlüssel, der deine Kundschaft schützt, daher wurde niemand importiert. Schließe Bello Hub und öffne es erneut, um den Schlüssel noch einmal zu prüfen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close and reopen Bello Hub to check the key again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close and reopen Bello Hub to check the key again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Este iPhone no tiene la clave que protege a tus clientes, así que no se ha importado a nadie. Cierra y vuelve a abrir Bello Hub para comprobar la clave."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Este iPhone no tiene la llave que protege a tus clientes, así que no se importó a nadie. Cierra y vuelve a abrir Bello Hub para revisar la llave."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Este iPhone no tiene la llave que protege a tus clientes, así que no se importó a nadie. Cierra y vuelve a abrir Bello Hub para revisar la llave."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Cet iPhone n’a pas la clé qui protège vos clients : personne n’a été importé. Fermez puis rouvrez Bello Hub pour vérifier à nouveau la clé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए कोई इम्पोर्ट नहीं हुआ। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa kuncinya lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Questo iPhone non ha la chiave che protegge i tuoi clienti, quindi nessuno è stato importato. Chiudi e riapri Bello Hub per controllare di nuovo la chiave."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Este iPhone não tem a chave que protege seus clientes, então ninguém foi importado. Feche e abra o Bello Hub de novo para verificar a chave."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Este iPhone não tem a chave que protege os seus clientes, por isso ninguém foi importado. Feche e volte a abrir o Bello Hub para verificar a chave."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone doesn't have the key that protects your clients, so nobody was imported. Close Bello Hub and open it again to bring your key back."
+            "value" : "Bu iPhone’da müşterilerinizi koruyan anahtar yok, bu yüzden kimse içe aktarılmadı. Anahtarı yeniden kontrol etmek için Bello Hub’ı kapatıp tekrar açın."
           }
         }
       }
@@ -221216,85 +221216,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "تعذّر فتح قائمة العملاء"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Die Liste deiner Kundschaft lässt sich nicht öffnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your client list can't be opened"
+            "value" : "Can't open your client list"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Can't open your client list"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "No se ha podido abrir tu lista de clientes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "No se pudo abrir tu lista de clientes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "No se pudo abrir tu lista de clientes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Impossible d’ouvrir votre liste de clients"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "क्लाइंट सूची नहीं खुल सकी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Daftar klienmu tidak bisa dibuka"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Impossibile aprire l’elenco dei clienti"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Não foi possível abrir sua lista de clientes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Não foi possível abrir a sua lista de clientes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client list can't be opened"
+            "value" : "Müşteri listeniz açılamıyor"
           }
         }
       }
@@ -221306,85 +221306,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "يُرجى المحاولة بعد قليل. يبقى من حُفظ بالفعل في قائمتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Versuche es gleich noch einmal. Wer schon gespeichert ist, bleibt in deiner Liste."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Try again in a moment. Anyone already saved stays on your list."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Try again in a moment. Anyone already saved stays on your list."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Vuelve a intentarlo en un momento. Quien ya se ha guardado sigue en tu lista."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Vuelve a intentarlo en un momento. Quien ya se guardó sigue en tu lista."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Vuelve a intentarlo en un momento. Quien ya se guardó sigue en tu lista."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Réessayez dans un instant. Les personnes déjà enregistrées restent dans votre liste."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "थोड़ी देर में फिर से कोशिश करें। जो पहले से सहेजे जा चुके हैं, वे आपकी सूची में रहेंगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Coba lagi sebentar lagi. Yang sudah tersimpan tetap ada di daftarmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Riprova tra poco. Chi è già stato salvato resta nel tuo elenco."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Tente de novo em instantes. Quem já foi salvo continua na sua lista."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Tente novamente daqui a pouco. Quem já foi guardado continua na sua lista."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again in a moment. Anyone already saved stays in your list."
+            "value" : "Birazdan tekrar deneyin. Kaydedilmiş olanlar listenizde kalır."
           }
         }
       }
@@ -224762,13 +224762,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم الرد عليه من جهازك الآخر."
+            "value" : "سبق الرد عليه من جهازك الآخر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schon auf deinem anderen Gerät beantwortet."
+            "value" : "Bereits auf deinem anderen Gerät beantwortet."
           }
         },
         "en" : {
@@ -224786,7 +224786,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya se respondió en tu otro dispositivo."
+            "value" : "Ya se ha respondido en tu otro dispositivo."
           }
         },
         "es-419" : {
@@ -224804,7 +224804,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Déjà répondu depuis votre autre appareil."
+            "value" : "Réponse déjà donnée sur votre autre appareil."
           }
         },
         "hi" : {
@@ -224822,19 +224822,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai già risposto dall'altro dispositivo."
+            "value" : "Hai già risposto dal tuo altro dispositivo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Já respondida no seu outro aparelho."
+            "value" : "Já respondido no seu outro aparelho."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Já respondida no seu outro dispositivo."
+            "value" : "Já respondido no seu outro dispositivo."
           }
         },
         "tr" : {
@@ -235208,91 +235208,91 @@
       }
     },
     "locked.error.keyMismatch.message" : {
-      "comment" : "Locked screen, under locked.error.keyMismatch.title. Below it come locked.noWords and the button locked.restoreKey (\"Use my 12-word backup key\"); Unlock reads the key again. Sibling of locked.error.keyMissing.message.",
+      "comment" : "Locked screen, under locked.error.keyMismatch.title. Below it come locked.noWords (check iCloud Keychain) and the button locked.keyMismatch.continue; Unlock reads the key again. Sibling of locked.error.keyMissing.message.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "سجلاتك محمية بمفتاح جهاز iPhone الآخر لديك. يصل المفتاح عادةً من سلسلة مفاتيح iCloud خلال بضع دقائق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Deine Akten sind mit dem Schlüssel deines anderen iPhone geschützt. Er kommt meist innerhalb weniger Minuten aus dem iCloud-Schlüsselbund."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Your records are protected with your other iPhone's key. It usually comes from iCloud Keychain within a few minutes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Your records are protected with your other iPhone's key. It usually comes from iCloud Keychain within a few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Tus fichas están protegidas con la clave de tu otro iPhone. Suele llegar del Llavero de iCloud en unos minutos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Tus fichas están protegidas con la llave de tu otro iPhone. Suele llegar del Llavero de iCloud en unos minutos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Tus fichas están protegidas con la llave de tu otro iPhone. Suele llegar del Llavero de iCloud en unos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Vos dossiers sont protégés par la clé de votre autre iPhone. Elle arrive en général du trousseau iCloud en quelques minutes."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "आपके रिकॉर्ड आपके दूसरे iPhone की कुंजी से सुरक्षित हैं। यह आम तौर पर कुछ मिनटों में iCloud कीचेन से आ जाती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Berkas klienmu dilindungi kunci dari iPhone-mu yang lain. Biasanya kunci itu datang dari Rantai Kunci iCloud dalam beberapa menit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Le tue schede sono protette con la chiave del tuo altro iPhone. Di solito arriva dal Portachiavi iCloud in pochi minuti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Suas fichas estão protegidas com a chave do seu outro iPhone. Ela costuma chegar das Chaves do iCloud em poucos minutos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "As suas fichas estão protegidas com a chave do seu outro iPhone. Costuma chegar do Porta-chaves em iCloud em poucos minutos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records were protected with the key from your other iPhone. It usually arrives with iCloud Keychain within a few minutes."
+            "value" : "Müşteri dosyalarınız diğer iPhone’unuzun anahtarıyla korunuyor. Genellikle birkaç dakika içinde iCloud Anahtar Zinciri’nden gelir."
           }
         }
       }
@@ -235304,13 +235304,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "على هذا الـ iPhone مفتاح آخر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Dieses iPhone hat einen anderen Schlüssel"
           }
         },
         "en" : {
@@ -235328,61 +235328,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Este iPhone tiene otra clave"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Este iPhone tiene otra llave"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Este iPhone tiene otra llave"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Cet iPhone a une autre clé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "इस iPhone पर दूसरी कुंजी है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "iPhone ini punya kunci lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Questo iPhone ha un’altra chiave"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Este iPhone tem outra chave"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Este iPhone tem outra chave"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has another key"
+            "value" : "Bu iPhone’da başka bir anahtar var"
           }
         }
       }
@@ -236024,13 +236024,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "متابعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Weiter"
           }
         },
         "en" : {
@@ -236048,61 +236048,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuer"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "आगे बढ़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Lanjutkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continua"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Continuar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue"
+            "value" : "Devam et"
           }
         }
       }
@@ -236114,85 +236114,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "تبقى السجلات المحمية بالمفتاح الآخر مختومة على هذا الـ iPhone، لكن لا يمكن فتحها هنا. لا يُحذف شيء. ويُستخدم مفتاح هذا الـ iPhone لكل ما هو جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Akten mit dem anderen Schlüssel bleiben versiegelt auf diesem iPhone, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Records protected with the other key stay sealed on this iPhone, but it can't open them. Nothing is deleted. Everything new uses this iPhone's key."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Records protected with the other key stay sealed on this iPhone, but it can't open them. Nothing is deleted. Everything new uses this iPhone's key."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Las fichas protegidas con la otra clave siguen selladas en este iPhone, pero no se pueden abrir aquí. No se elimina nada. Todo lo nuevo usa la clave de este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Las fichas protegidas con la otra llave siguen selladas en este iPhone, pero no se pueden abrir aquí. No se elimina nada. Todo lo nuevo usa la llave de este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Las fichas protegidas con la otra llave siguen selladas en este iPhone, pero no se pueden abrir aquí. No se elimina nada. Todo lo nuevo usa la llave de este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Les dossiers protégés par l’autre clé restent scellés sur cet iPhone, mais il ne peut pas les ouvrir. Rien n’est supprimé. Tout ce qui est nouveau utilise la clé de cet iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "दूसरी कुंजी से सुरक्षित रिकॉर्ड इस iPhone पर सील रहते हैं, पर यहाँ खुल नहीं सकते। कुछ भी हटाया नहीं जाता। हर नई चीज़ इस iPhone की कुंजी इस्तेमाल करती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Berkas yang dilindungi kunci lain tetap tersegel di iPhone ini, tetapi tidak bisa dibuka di sini. Tidak ada yang dihapus. Semua yang baru memakai kunci iPhone ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Le schede protette con l’altra chiave restano sigillate su questo iPhone, ma qui non si possono aprire. Non viene eliminato nulla. Tutto ciò che è nuovo usa la chiave di questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "As fichas protegidas com a outra chave continuam seladas neste iPhone, mas ele não consegue abri-las. Nada é excluído. Tudo o que for novo usa a chave deste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "As fichas protegidas com a outra chave continuam seladas neste iPhone, mas ele não as consegue abrir. Nada é eliminado. Tudo o que for novo usa a chave deste iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records protected with the other key stay on this iPhone, sealed, but it can't open them. Nothing is deleted. New clients and records use this iPhone's key."
+            "value" : "Diğer anahtarla korunan dosyalar bu iPhone’da mühürlü kalır ama burada açılamaz. Hiçbir şey silinmez. Yeni her şey bu iPhone’un anahtarını kullanır."
           }
         }
       }
@@ -236204,13 +236204,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key؟"
+            "value" : "المتابعة بمفتاح هذا الـ iPhone؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Mit dem Schlüssel dieses iPhone weitermachen?"
           }
         },
         "en" : {
@@ -236228,151 +236228,151 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "¿Continuar con la clave de este iPhone?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "¿Continuar con la llave de este iPhone?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "¿Continuar con la llave de este iPhone?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Continuer avec la clé de cet iPhone ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "इस iPhone की कुंजी के साथ आगे बढ़ें?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Lanjutkan dengan kunci iPhone ini?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Continuare con la chiave di questo iPhone?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Continuar com a chave deste iPhone?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Continuar com a chave deste iPhone?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue with this iPhone's key?"
+            "value" : "Bu iPhone’un anahtarıyla devam edilsin mi?"
           }
         }
       }
     },
     "locked.keyMismatch.continue" : {
-      "comment" : "Locked screen, third button under \"Use my 12-word backup key\", only when this iPhone's key opens none of her records (D201): go on with this iPhone's key without the old records. Short.",
+      "comment" : "Locked screen, button under the notice, only when this iPhone's key opens none of her records (D201): go on with this iPhone's key; the records sealed with the other key stay sealed. Short.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "المتابعة دون هذه السجلات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Ohne diese Akten weiter"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continue without them"
+            "value" : "Continue without those records"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continue without those records"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuar sin esas fichas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuar sin esas fichas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuar sin esas fichas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuer sans ces dossiers"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "इन रिकॉर्ड के बिना आगे बढ़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Lanjutkan tanpa berkas itu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continua senza quelle schede"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuar sem essas fichas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Continuar sem essas fichas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue without them"
+            "value" : "Bu dosyalar olmadan devam et"
           }
         }
       }
@@ -306524,13 +306524,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "يلزم إكمال ما عليه علامة «مطلوب» لتفعيل صفحتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Erledige alles mit „Pflicht“, um deine Seite online zu stellen."
           }
         },
         "en" : {
@@ -306548,61 +306548,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Completa lo marcado como Obligatorio para poner tu página en línea."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Completa lo marcado como Obligatorio para poner tu página en línea."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Completa lo marcado como Obligatorio para poner tu página en línea."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Terminez ce qui est marqué Obligatoire pour mettre votre page en ligne."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "पेज ऑनलाइन करने के लिए “ज़रूरी” वाले काम पूरे करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Lengkapi yang bertanda Wajib agar halamanmu bisa online."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Completa ciò che è segnato come Obbligatorio per mettere online la pagina."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Conclua o que está marcado como Obrigatório para colocar sua página no ar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Conclua o que está marcado como Obrigatório para pôr a sua página online."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finish what's marked Required to put your page online."
+            "value" : "Sayfanızı yayına almak için Zorunlu olarak işaretlenenleri tamamlayın."
           }
         }
       }
@@ -356678,13 +356678,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "خدمة مكررة: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Doppelt angelegt: %@"
           }
         },
         "en" : {
@@ -356702,61 +356702,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Servicio repetido: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Servicio repetido: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Servicio repetido: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Prestation en double : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "एक ही सेवा दो बार: %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Layanan ganda: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Servizio doppio: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Serviço repetido: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Serviço repetido: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same service twice: %@"
+            "value" : "Yinelenen hizmet: %@"
           }
         }
       }
@@ -356768,85 +356768,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "تبقى النسخة الأولى من كل خدمة بسعرها ومدتها. وتنتقل إليها الزيارات والمواعيد والباقات. وتبقى سجلات الجلسات كما كُتبت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete wechseln zu ihr. Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "The first copy of each stays, with its price and time. Visits, bookings and packages move to it. Records stay as written."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "The first copy of each stays, with its price and time. Visits, bookings and packages move to it. Records stay as written."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "La première copie de chaque prestation est conservée, avec son prix et sa durée. Visites, rendez-vous et forfaits y sont rattachés. Les fiches de soin restent telles quelles."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "हर सेवा की पहली कॉपी अपनी कीमत और अवधि के साथ रहती है। विज़िट, अपॉइंटमेंट और पैकेज उसी पर आ जाते हैं। ट्रीटमेंट रिकॉर्ड जैसे लिखे हैं, वैसे ही रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Salinan pertama tiap layanan tetap ada, dengan harga dan durasinya. Kunjungan, janji temu, dan paket perawatan pindah ke salinan itu. Catatan perawatan tetap seperti semula."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Resta la prima copia di ogni servizio, con prezzo e durata. Visite, appuntamenti e pacchetti passano a quella copia. Le schede trattamento restano com’erano."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list, with its price and time. Visits, bookings, packages and add-ons move to it. Client records stay as they are."
+            "value" : "Her hizmetin ilk kopyası fiyatı ve süresiyle kalır. Ziyaretler, randevular ve paketler ona geçer. Uygulama kayıtları olduğu gibi kalır."
           }
         }
       }
@@ -375944,13 +375944,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "تصنيف مكرر: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Doppelt angelegt: %@"
           }
         },
         "en" : {
@@ -375968,61 +375968,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etiqueta repetida: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etiqueta repetida: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etiqueta repetida: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Étiquette en double : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "एक ही टैग दो बार: %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Label ganda: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etichetta doppia: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etiqueta repetida: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Etiqueta repetida: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same tag twice: %@"
+            "value" : "Yinelenen etiket: %@"
           }
         }
       }
@@ -376034,85 +376034,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "تبقى النسخة الأولى من كل تصنيف بلونها. ويحتفظ العملاء الذين لديهم أي نسخة بالتصنيف."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Von jeder Markierung bleibt die erste Kopie, mit ihrer Farbe. Wer eine der Kopien hatte, behält die Markierung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "The first copy of each stays, with its color. Clients tagged with any copy keep the tag."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "The first copy of each stays, with its colour. Clients tagged with any copy keep the tag."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "La première copie de chaque étiquette est conservée, avec sa couleur. Les clients qui avaient l’une des copies gardent l’étiquette."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "हर टैग की पहली कॉपी अपने रंग के साथ रहती है। जिन क्लाइंट पर कोई भी कॉपी लगी थी, उन पर टैग बना रहता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Salinan pertama tiap label tetap ada, dengan warnanya. Klien yang punya salinan mana pun tetap memakai label itu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Resta la prima copia di ogni etichetta, con il suo colore. Chi aveva una delle copie mantiene l’etichetta."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Fica a primeira cópia de cada etiqueta, com a cor dela. Quem tinha qualquer cópia continua com a etiqueta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Fica a primeira cópia de cada etiqueta, com a sua cor. Quem tinha qualquer cópia mantém a etiqueta."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each one stays once, as the first copy on your list. Clients with either copy keep the tag."
+            "value" : "Her etiketin ilk kopyası rengiyle kalır. Kopyalardan birine sahip müşteriler etiketi korur."
           }
         }
       }
@@ -396176,13 +396176,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "تم دمج النسخ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Kopien zusammengeführt"
           }
         },
         "en" : {
@@ -396200,61 +396200,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copies fusionnées"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "कॉपियाँ मिला दी गईं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Salinan digabungkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copie unite"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Cópias mescladas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Cópias juntadas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Kopyalar birleştirildi"
           }
         }
       }
@@ -397166,13 +397166,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "تم دمج النسخ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Kopien zusammengeführt"
           }
         },
         "en" : {
@@ -397190,61 +397190,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copias combinadas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copies fusionnées"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "कॉपियाँ मिला दी गईं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Salinan digabungkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Copie unite"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Cópias mescladas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Cópias juntadas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copies merged"
+            "value" : "Kopyalar birleştirildi"
           }
         }
       }
@@ -411500,13 +411500,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "فارغ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Leer"
           }
         },
         "en" : {
@@ -411524,61 +411524,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vacío"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vacío"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vacío"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vide"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "खाली"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Kosong"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vuoto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vazio"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Vazio"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empty"
+            "value" : "Boş"
           }
         }
       }
@@ -411590,13 +411590,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "الإبقاء على هذه النسخة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Diese Version behalten"
           }
         },
         "en" : {
@@ -411614,61 +411614,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Conservar esta versión"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Conservar esta versión"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Conservar esta versión"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Garder cette version"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "यही संस्करण रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Pertahankan versi ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Tieni questa versione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Manter esta versão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Manter esta versão"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this version"
+            "value" : "Bu sürüm kalsın"
           }
         }
       }
@@ -411680,85 +411680,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "حفظ جهازك الآخر نسخة مختلفة في الوقت نفسه. يظهر محتواها أدناه. السجل مقفل، لذا يمكن إضافة تصحيح لاستخدام هذا النص."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Dein anderes Gerät hat gleichzeitig eine andere Version gespeichert. Unten steht, was sie enthält. Der Eintrag ist gesperrt: Um diesen Text zu übernehmen, füge eine Korrektur hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Your other device saved another version at the same time. Below is what it says. The record is locked: to use those words, add a correction."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Your other device saved another version at the same time. Below is what it says. The record is locked: to use those words, add a correction."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Tu otro dispositivo ha guardado otra versión al mismo tiempo. Abajo ves lo que dice. El registro está bloqueado: para usar ese texto, añade una corrección."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Tu otro dispositivo guardó otra versión al mismo tiempo. Abajo ves lo que dice. El registro está bloqueado: para usar ese texto, agrega una corrección."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Tu otro dispositivo guardó otra versión al mismo tiempo. Abajo ves lo que dice. El registro está bloqueado: para usar ese texto, agrega una corrección."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Votre autre appareil a enregistré une autre version au même moment. Son contenu figure ci-dessous. La fiche de soin est verrouillée : pour reprendre ce texte, ajoutez une correction."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "आपके दूसरे डिवाइस ने उसी समय एक और संस्करण सहेजा। उसमें क्या लिखा है, नीचे देखें। रिकॉर्ड लॉक है, इसलिए वह टेक्स्ट इस्तेमाल करने के लिए सुधार जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Perangkatmu yang lain menyimpan versi lain pada saat yang sama. Isinya ada di bawah. Catatan terkunci, jadi untuk memakai teks itu, tambahkan koreksi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Il tuo altro dispositivo ha salvato un’altra versione nello stesso momento. Qui sotto vedi cosa dice. La scheda trattamento è bloccata: per usare quel testo, aggiungi una correzione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Seu outro aparelho salvou outra versão ao mesmo tempo. Veja abaixo o que ela diz. O registro está bloqueado: para usar esse texto, adicione uma correção."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "O seu outro dispositivo guardou outra versão ao mesmo tempo. Veja abaixo o que diz. O registo está bloqueado: para usar esse texto, acrescente uma correção."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. This visit can no longer be changed directly: to use its words, add a correction."
+            "value" : "Diğer cihazınız aynı anda başka bir sürüm kaydetti. Aşağıda o sürümün içeriği var. Kayıt kilitli; bu metni kullanmak için düzeltme ekleyin."
           }
         }
       }
@@ -411770,85 +411770,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "حفظ جهازك الآخر نسخة مختلفة في الوقت نفسه. يظهر محتواها أدناه؛ يُرجى اختيار النسخة التي يُحتفظ بها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Dein anderes Gerät hat gleichzeitig eine andere Version gespeichert. Unten steht, was sie enthält. Wähle, welche bleibt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Your other device saved another version at the same time. Below is what it says. Choose the one to keep."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Your other device saved another version at the same time. Below is what it says. Choose the one to keep."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Tu otro dispositivo ha guardado otra versión al mismo tiempo. Abajo ves lo que dice; elige cuál conservar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Tu otro dispositivo guardó otra versión al mismo tiempo. Abajo ves lo que dice; elige cuál conservar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Tu otro dispositivo guardó otra versión al mismo tiempo. Abajo ves lo que dice; elige cuál conservar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Votre autre appareil a enregistré une autre version au même moment. Son contenu figure ci-dessous ; choisissez celle à garder."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "आपके दूसरे डिवाइस ने उसी समय एक और संस्करण सहेजा। उसमें क्या लिखा है, नीचे देखें और चुनें कि कौन-सा रखना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Perangkatmu yang lain menyimpan versi lain pada saat yang sama. Isinya ada di bawah; pilih yang ingin dipertahankan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Il tuo altro dispositivo ha salvato un’altra versione nello stesso momento. Qui sotto vedi cosa dice: scegli quale tenere."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Seu outro aparelho salvou outra versão ao mesmo tempo. Veja abaixo o que ela diz e escolha qual manter."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "O seu outro dispositivo guardou outra versão ao mesmo tempo. Veja abaixo o que diz e escolha qual manter."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your other device saved a different version of this visit at the same time. This is what that version says. Choose the one to keep."
+            "value" : "Diğer cihazınız aynı anda başka bir sürüm kaydetti. Aşağıda o sürümün içeriği var; hangisinin kalacağını seçin."
           }
         }
       }
@@ -411860,13 +411860,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "تعديل من جهازين"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Auf zwei Geräten geändert"
           }
         },
         "en" : {
@@ -411884,61 +411884,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Cambios en dos dispositivos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Cambios en dos dispositivos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Cambios en dos dispositivos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Modifié sur deux appareils"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "दो डिवाइस पर बदलाव"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Diubah di dua perangkat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Modifiche da due dispositivi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Alterações em dois aparelhos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "Alterações em dois dispositivos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changed on two devices"
+            "value" : "İki cihazda değiştirildi"
           }
         }
       }
@@ -411950,13 +411950,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "استخدام النسخة الأخرى"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Andere Version übernehmen"
           }
         },
         "en" : {
@@ -411974,61 +411974,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usar la otra versión"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usar la otra versión"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usar la otra versión"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Utiliser l’autre version"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "दूसरा संस्करण इस्तेमाल करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Pakai versi lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usa l’altra versione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usar a outra versão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Usar a outra versão"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use the other version"
+            "value" : "Diğer sürümü kullan"
           }
         }
       }

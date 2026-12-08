@@ -140,7 +140,7 @@
    "En fazla %lld karakter. İki soruya bölün.",
    "Maksimal %lld karakter. Bagi menjadi dua pertanyaan.",
    "ज़्यादा से ज़्यादा %lld अक्षर। इसे दो सवालों में बाँटें।",
-   "حتى %lld حرف. قسّمه إلى سؤالين."
+   "حتى %lld حرف. يمكن تقسيمه إلى سؤالين."
   ],
   [
    "formQuestion.issue.optionTooLong",
@@ -172,14 +172,14 @@
    "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin değişeceğini görmek için Formlar'da açın.",
    "Formulir ini perlu diubah sebelum dikirim. Buka di Formulir untuk melihat yang perlu diperbaiki.",
    "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे फ़ॉर्म में खोलें।",
-   "يحتاج هذا النموذج إلى تعديل قبل إرساله. افتحه في النماذج لترى ما يجب تغييره."
+   "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في النماذج لمعرفة ما يلزم تغييره."
   ],
   [
    "formSend.error.refused",
    "Sending a form link: the server refused the form's content. Retrying sends the same thing, so no 'try again'.",
    "The link couldn't be made for this form. Open it in Forms, check the questions, and send it again.",
    "Não foi possível criar o link deste formulário. Abra em Formulários, confira as perguntas e envie de novo.",
-   "Não foi possível criar a ligação deste formulário. Abra-o em Formulários, confira as perguntas e envie novamente.",
+   "Não foi possível criar o link deste formulário. Abra-o em Formulários, confira as perguntas e envie novamente.",
    "No se pudo crear el enlace de este formulario. Ábrelo en Formularios, revisa las preguntas y envíalo otra vez.",
    "No se ha podido crear el enlace de este formulario. Ábrelo en Formularios, revisa las preguntas y envíalo otra vez.",
    "Non è stato possibile creare il link di questo modulo. Aprilo in Moduli, controlla le domande e invialo di nuovo.",
@@ -188,7 +188,7 @@
    "Bu form için bağlantı oluşturulamadı. Formlar'da açın, soruları kontrol edin ve yeniden gönderin.",
    "Tautan untuk formulir ini tidak bisa dibuat. Buka di Formulir, periksa pertanyaannya, lalu kirim lagi.",
    "इस फ़ॉर्म का लिंक नहीं बन सका। इसे फ़ॉर्म में खोलें, सवाल जाँचें और फिर से भेजें।",
-   "تعذّر إنشاء رابط لهذا النموذج. افتحه في النماذج وراجع الأسئلة ثم أرسله مرة أخرى."
+   "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في النماذج ومراجعة الأسئلة ثم إرساله مرة أخرى."
   ],
   [
    "formImport.error.cancelled",
@@ -200,7 +200,7 @@
    "Se ha detenido la lectura. Elige el formulario otra vez cuando quieras.",
    "Lettura interrotta. Scegli di nuovo il modulo quando vuoi.",
    "Lecture arrêtée. Choisissez à nouveau le formulaire quand vous voulez.",
-   "Lesen gestoppt. Wähl das Formular einfach wieder aus, wann du willst.",
+   "Lesen gestoppt. Wähle das Formular wieder aus, wann du willst.",
    "Okuma durduruldu. Formu istediğiniz zaman yeniden seçin.",
    "Pembacaan dihentikan. Pilih formulirnya lagi kapan saja.",
    "पढ़ना रोक दिया गया। जब चाहें फ़ॉर्म दोबारा चुनें।",
@@ -278,7 +278,7 @@
    "A organizar as perguntas",
    "Ordenando las preguntas",
    "Ordenando las preguntas",
-   "Metto in ordine le domande",
+   "Ordinamento delle domande",
    "Mise en ordre des questions",
    "Fragen werden geordnet",
    "Sorular düzenleniyor",
@@ -343,7 +343,7 @@
    "Solo tú",
    "Solo tú",
    "Solo tu",
-   "Vous seule",
+   "Vous seulement",
    "Nur du",
    "Yalnızca siz",
    "Hanya kamu",
@@ -374,29 +374,29 @@
    "O formulário não diz se é uma resposta ou várias. Para já, várias.",
    "El formulario no dice si es una respuesta o varias. Por ahora, varias.",
    "El formulario no dice si es una respuesta o varias. De momento, varias.",
-   "Il modulo non dice se una risposta o più. Per ora, più.",
-   "Le formulaire ne dit pas si une ou plusieurs réponses. Plusieurs pour l’instant.",
-   "Das Formular sagt nicht, ob eine oder mehrere Antworten. Vorerst mehrere.",
+   "Il modulo non dice se è ammessa una sola risposta o più. Per ora, più.",
+   "Le formulaire ne dit pas s’il faut une ou plusieurs réponses. Plusieurs pour l’instant.",
+   "Das Formular sagt nicht, ob eine oder mehrere Antworten möglich sind. Vorerst mehrere.",
    "Formda tek mi birden fazla mı yanıt olduğu yazmıyor. Şimdilik birden fazla.",
-   "Formulir tidak bilang satu atau beberapa jawaban. Untuk sekarang, beberapa.",
+   "Formulir tidak menyebut apakah satu atau beberapa jawaban. Untuk sekarang, beberapa.",
    "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।",
    "لا يذكر النموذج إن كانت إجابة واحدة أو عدة إجابات. عدة إجابات حاليًا."
   ],
   [
    "formImport.review.reason.diagram",
    "Form import review: why to check a question that asked to mark a drawing; the link asks in words and offers a photo instead.",
-   "The paper had a drawing to mark. The link asks in words and for a photo.",
+   "The paper had a drawing to mark. The link asks in words and asks for a photo.",
    "O papel tinha um desenho para marcar. O link pergunta por escrito e pede uma foto.",
    "O papel tinha um desenho para marcar. O link pergunta por escrito e pede uma fotografia.",
    "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
    "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
-   "Sulla carta c’era un disegno da segnare. Il link chiede a parole e una foto.",
-   "Le papier avait un dessin à marquer. Le lien demande par écrit et une photo.",
-   "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und nach einem Foto.",
+   "Sulla carta c’era un disegno da segnare. Il link lo chiede a parole e chiede una foto.",
+   "Le papier avait un dessin à marquer. Le lien pose la question par écrit et demande une photo.",
+   "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und bittet um ein Foto.",
    "Kâğıtta işaretlenecek bir çizim vardı. Bağlantı yazıyla soruyor ve fotoğraf istiyor.",
-   "Di kertas ada gambar untuk ditandai. Link bertanya lewat tulisan dan meminta foto.",
+   "Di kertas ada gambar untuk ditandai. Tautan bertanya lewat tulisan dan meminta foto.",
    "काग़ज़ पर निशान लगाने के लिए चित्र था। लिंक शब्दों में पूछता है और फ़ोटो माँगता है।",
-   "كان في الورقة رسم للتحديد عليه. الرابط يسأل بالكلمات ويطلب صورة."
+   "كان في الورقة رسم للتحديد عليه. يسأل الرابط كتابةً ويطلب صورة."
   ],
   [
    "formImport.review.reason.tooLong",
@@ -408,9 +408,9 @@
    "Más larga de lo que permite el enlace. Acórtala antes de enviar.",
    "Più lunga di quanto il link consenta. Accorciala prima di inviare.",
    "Plus longue que ce que le lien permet. Raccourcissez-la avant d’envoyer.",
-   "Länger, als ein Link erlaubt. Kürz sie vor dem Senden.",
+   "Länger, als ein Link erlaubt. Kürze sie vor dem Senden.",
    "Bağlantının izin verdiğinden uzun. Göndermeden önce kısaltın.",
-   "Lebih panjang dari batas link. Persingkat sebelum dikirim.",
+   "Lebih panjang dari batas tautan. Persingkat sebelum dikirim.",
    "लिंक की सीमा से लंबा है। भेजने से पहले छोटा करें।",
    "أطول مما يسمح به الرابط. يُرجى اختصاره قبل الإرسال."
   ],
@@ -638,7 +638,7 @@
    "Parole per il cliente prima delle domande",
    "Mots pour le client avant les questions",
    "Worte an die Kundschaft vor den Fragen",
-   "Sorulardan önce danışana sözler",
+   "Sorulardan önce müşteriye söylenecekler",
    "Kata-kata untuk klien sebelum pertanyaan",
    "सवालों से पहले क्लाइंट के लिए शब्द",
    "كلمات للعميل قبل الأسئلة"
@@ -670,7 +670,7 @@
    "Quello che il modulo chiede di compilare a te. Lo vedi solo tu; non viene mai inviato al cliente.",
    "Ce que le formulaire vous demande de remplir. Visible par vous uniquement ; jamais envoyé au client.",
    "Was das Formular dich ausfüllen lässt. Nur du siehst es; es geht nie an die Kundschaft.",
-   "Formun sizin doldurmanızı istediği kısım. Yalnızca siz görürsünüz; danışana asla gönderilmez.",
+   "Formun sizin doldurmanızı istediği kısım. Yalnızca siz görürsünüz; müşteriye asla gönderilmez.",
    "Yang diminta formulir untuk kamu isi. Hanya kamu yang melihatnya; tidak pernah dikirim ke klien.",
    "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।",
    "ما يطلب النموذج تعبئته من جهتك. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."

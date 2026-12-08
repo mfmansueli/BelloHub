@@ -269,7 +269,7 @@
   "cl10.send": "Yanıtları gönder",
   "cl10.start": "Başla",
   "cl10.step": "Soru {current}/{total}",
-  "cl10.details": "Ayrıntılar (isteğe bağlı)",
+  "cl10.details": "Ayrıntılar",
   "cl10.sign.title": "Okuyun ve imzalayın",
   "cl10.signed": "İmzalayan: {name}",
   "cl2.after": "{service} işleminizden sonra · {date}",
