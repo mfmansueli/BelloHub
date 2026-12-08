@@ -541,6 +541,96 @@
         }
       }
     },
+    "account.delete.confirm.otherDevices" : {
+      "comment" : "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3): deleting the account also erases everything on her other iPhone or iPad signed in to the same account (they sync), not only on the device in her hand. A fact before the irreversible tap.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُمحى كل شيء من كل جهاز مسجَّل الدخول بهذا الحساب، لا من هذا الجهاز فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Es wird auf jedem Gerät gelöscht, das mit diesem Konto angemeldet ist, nicht nur auf diesem."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's erased on every device signed in to this account, not only this one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It's erased on every device signed in to this account, not only this one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se borra en todos los dispositivos con esta cuenta, no solo en este."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout est effacé sur tous les appareils connectés à ce compte, pas seulement sur celui-ci."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह सिर्फ़ इस डिवाइस पर नहीं, इस खाते से साइन इन हर डिवाइस पर मिट जाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua dihapus di setiap perangkat yang masuk ke akun ini, bukan hanya di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viene cancellato su tutti i dispositivi collegati a questo account, non solo su questo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tudo é apagado em todos os aparelhos conectados a esta conta, não só neste."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tudo é apagado em todos os dispositivos com sessão iniciada nesta conta, não só neste."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yalnızca bu cihazda değil, bu hesapla oturum açılmış her cihazda silinir."
+          }
+        }
+      }
+    },
     "account.delete.confirm.title" : {
       "comment" : "Delete account sheet, final step: title.",
       "extractionState" : "manual",

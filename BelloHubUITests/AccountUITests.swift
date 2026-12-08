@@ -62,8 +62,14 @@ final class AccountUITests: XCTestCase {
         let notice = app.element("deleteAccount.upcomingNotice")
         XCTAssertTrue(notice.waitToExist(timeout: 5), "the count is missing")
         XCTAssertTrue(notice.label.contains("2"), notice.label)
+
+        // L3: the confirmation says her other devices lose everything too.
+        app.bringIntoView(app.buttons["deleteAccount.continueButton"])
+        app.tapButton("deleteAccount.continueButton")
+        let otherDevices = app.element("deleteAccount.otherDevices")
+        XCTAssertTrue(otherDevices.waitToExist(timeout: 5), "the other devices are not mentioned")
         app.tapButton("deleteAccount.keepButton")
-        XCTAssertTrue(app.waitUntilGone(notice), "Keep my account did not close the sheet")
+        XCTAssertTrue(app.waitUntilGone(otherDevices), "Keep my account did not close the sheet")
     }
 
     /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
