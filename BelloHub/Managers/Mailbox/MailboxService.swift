@@ -185,6 +185,7 @@ final class MailboxService {
         }
         errorMessage = nil
         await readDeliveredAlerts(before: items)
+        await refreshPhotoOffers(onServer: Set(items.map(\.id)))
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }

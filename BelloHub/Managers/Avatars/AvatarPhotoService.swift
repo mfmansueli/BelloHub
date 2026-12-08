@@ -139,9 +139,10 @@ final class AvatarPhotoService {
 
     /// Prepares the framed photo and saves it as the owner's, in place of any earlier one, with the whole photo it was
     /// framed from (`original`; a `.replace` is prepared here too, so its bytes may be the full-size source). The
-    /// circle shows it at once. Throws `AvatarPhotoFailure`.
+    /// circle shows it at once. `photoID`: the id a photo a client sent takes from its mailbox item (D206). Throws
+    /// `AvatarPhotoFailure`.
     func setPhoto(
-        _ source: Data, for ownerID: UUID, original: AvatarOriginalChange? = nil
+        _ source: Data, for ownerID: UUID, original: AvatarOriginalChange? = nil, photoID: UUID? = nil
     ) async throws(AvatarPhotoFailure) {
         guard let repository = vault.repository else { throw .notSaved }
         saving.insert(ownerID)
@@ -161,6 +162,8 @@ final class AvatarPhotoService {
         do {
             if let change {
                 photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared, original: change)
+            } else if let photoID {
+                photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared, photoID: photoID)
             } else {
                 photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared)
             }

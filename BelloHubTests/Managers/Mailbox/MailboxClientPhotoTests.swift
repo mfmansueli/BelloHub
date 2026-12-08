@@ -161,6 +161,72 @@ struct MailboxClientPhotoTests {
         #expect(await Wait.until { await repository.writes.count == 2 })
     }
 
+    @Test("D206: the photo takes the item's id, so her other iPhone filing the same item makes the same record")
+    func sameIDOnEveryDevice() async throws {
+        let (rig, photos) = try await makeRig()
+        defer { withExtendedLifetime(photos) { rig.cleanUp() } }
+        await rig.repository.setMailbox([try makeItem(rig)])
+
+        await rig.start()
+
+        #expect(try await photoID(rig) == MailboxItemUUID.make(itemID: Self.firstID))
+    }
+
+    @Test("D206: an offer her other iPhone answered leaves with its item on the next sync")
+    func answeredOnTheOtherIPhone() async throws {
+        let (rig, photos) = try await makeRig()
+        defer { withExtendedLifetime(photos) { rig.cleanUp() } }
+        try await photos.setPhoto(TestJPEG.make(color: .systemRed), for: rig.clientID)
+        await rig.repository.setMailbox([try makeItem(rig)])
+        await rig.start()
+        #expect(rig.mailbox.photoOffers.map(\.id) == [Self.firstID])
+
+        await rig.repository.setMailbox([])
+        await rig.mailbox.syncAsync()
+
+        #expect(rig.mailbox.photoOffers.isEmpty)
+    }
+
+    @Test("D206: a photo that only looks like hers waits in Alerts, not on her record; Yes makes it her photo")
+    func likelyWaitsForHerYes() async throws {
+        let (rig, photos) = try await makeRig(withVisit: false)
+        defer { withExtendedLifetime(photos) { rig.cleanUp() } }
+        await rig.start()
+        rig.mailbox.photoOffers = [ClientPhotoOffer(
+            id: Self.firstID, clientID: rig.clientID, photo: TestJPEG.make(), receivedAt: TestClock.now,
+            isSure: false, bookingID: "bk-unproven"
+        )]
+        #expect(rig.mailbox.photoOffer(for: rig.clientID) == nil, "her record asks only about her own photo")
+        let alerts = MailboxAlerts.make(
+            messages: [], undecryptable: [], imports: [], clientNames: [rig.clientID: "Ana Costa"],
+            photoOffers: rig.mailbox.photoOffers
+        )
+        #expect(alerts.photos.map(\.isSure) == [false])
+
+        await rig.mailbox.confirmPhotoOffer(id: Self.firstID)
+
+        #expect(try await photoID(rig) == MailboxItemUUID.make(itemID: Self.firstID))
+        #expect(rig.mailbox.photoOffers.isEmpty)
+    }
+
+    @Test("D206: a photo that only looked like hers becomes hers once her visit of its booking is on the phone")
+    func likelyBecomesSure() async throws {
+        let (rig, photos) = try await makeRig()
+        defer { withExtendedLifetime(photos) { rig.cleanUp() } }
+        await rig.start()
+        await rig.repository.setMailbox([try makeItem(rig)])
+        // Waiting, so the sync leaves the item itself alone: only the offer's own new match can file it.
+        rig.mailbox.photoOffers = [ClientPhotoOffer(
+            id: Self.firstID, clientID: rig.clientID, photo: TestJPEG.make(), receivedAt: TestClock.now,
+            isSure: false, bookingID: MailboxRig.bookingID
+        )]
+
+        await rig.mailbox.syncAsync()
+
+        #expect(try await photoID(rig) != nil)
+        #expect(rig.mailbox.photoOffers.isEmpty)
+    }
+
     @Test("No client for its booking yet: it waits on the server and becomes her photo once her visit is here")
     func waitsForHerVisit() async throws {
         let (rig, photos) = try await makeRig(withVisit: false)

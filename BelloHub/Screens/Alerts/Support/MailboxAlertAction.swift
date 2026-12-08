@@ -27,4 +27,9 @@ enum MailboxAlertAction: Equatable, Sendable {
     case chooseClient(itemID: String, isForm: Bool)
     /// D82: she confirms the client the item looked like; a health form is then put into that record.
     case confirmClient(itemID: String, clientID: UUID, isForm: Bool)
+    /// D206: a client's photo. "Use" puts it in place of hers; "It's {client}" says the photo is that client's; "Not
+    /// now" lets it go (it leaves the server).
+    case usePhoto(itemID: String)
+    case confirmPhoto(itemID: String)
+    case dismissPhoto(itemID: String)
 }

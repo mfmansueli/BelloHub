@@ -148,6 +148,7 @@ struct AlertsContentView: View {
         case .exportData(let clientID): recordSheet = .exportRecord(clientID: clientID)
         case .chooseClient(let itemID, let isForm): clientChoice = ClientChoice(itemID: itemID, isForm: isForm)
         case let .confirmClient(id, client, isForm): viewModel.choose(clientID: client, for: id, isForm: isForm)
+        case .usePhoto, .confirmPhoto, .dismissPhoto: viewModel.photo(action)
         }
     }
 

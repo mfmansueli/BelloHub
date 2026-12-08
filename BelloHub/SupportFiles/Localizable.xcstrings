@@ -17677,6 +17677,186 @@
         }
       }
     },
+    "alerts.photo.likely" : {
+      "comment" : "Alerts, \"From your clients\", message of a row titled alerts.identity.title (\"Is this %@?\") (2026-12-08, D206): someone sent a photo of themselves from the booking page, and only the phone number links it to this client, so nothing is saved until the professional says yes. Buttons: alerts.identity.yes (\"Yes, it's %@\") and clientRecord.photoOffer.notNow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صورة مُرسلة من صفحة الحجز. يتطابق الرقم فقط، لذا يُرجى التحقق أولًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ein Foto über deine Buchungsseite. Nur die Nummer stimmt überein, prüfe das zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A photo sent from your booking page. Only the phone number matches, so check first."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A photo sent from your booking page. Only the phone number matches, so check first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que compruébalo primero."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que revisa primero."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número, así que revisa primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une photo envoyée depuis votre page de réservation. Seul le numéro correspond : vérifiez d’abord."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बुकिंग पेज से भेजी गई फ़ोटो। सिर्फ़ नंबर मेल खाता है, इसलिए पहले जाँच लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto yang dikirim lewat halaman pemesananmu. Hanya nomornya yang cocok, jadi cek dulu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero, quindi controlla prima."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma foto enviada pela sua página de agendamento. Só o número coincide, então confira antes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma fotografia enviada pela sua página de marcações. Só o número coincide, por isso confirme primeiro."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu sayfanızdan gönderilen bir fotoğraf. Yalnızca numara eşleşiyor, önce kontrol edin."
+          }
+        }
+      }
+    },
+    "alerts.photo.message" : {
+      "comment" : "Alerts, \"From your clients\", message of a row titled clientRecord.photoOffer.title (\"Use the new photo?\") (2026-12-08, D206): a client who already has a photo on her record sent a new one from the booking page. Buttons: clientRecord.photoOffer.use and clientRecord.photoOffer.notNow. %@ is the client's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أرسل %@ صورة جديدة من صفحة الحجز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat über deine Buchungsseite ein neues Foto geschickt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sent a new photo from your booking page."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ sent a new photo from your booking page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha enviado una foto nueva desde tu página de reservas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ envió una foto nueva desde tu página de reservas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ envió una foto nueva desde tu página de reservas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a envoyé une nouvelle photo depuis votre page de réservation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने आपके बुकिंग पेज से नई फ़ोटो भेजी है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ mengirim foto baru lewat halaman pemesananmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha inviato una nuova foto dalla tua pagina di prenotazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ enviou uma foto nova pela sua página de agendamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ enviou uma nova fotografia pela sua página de marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ randevu sayfanızdan yeni bir fotoğraf gönderdi."
+          }
+        }
+      }
+    },
     "alerts.reachOut.message" : {
       "comment" : "Alerts: the one card about the follow-up queue. %@ = counted clients (\"3 clients\").",
       "extractionState" : "manual",

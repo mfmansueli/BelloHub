@@ -253,6 +253,38 @@
    "Copies merged",
    "Copies merged",
    "Copies merged"
+  ],
+  [
+   "alerts.photo.message",
+   "Alerts, \"From your clients\", message of a row titled clientRecord.photoOffer.title (\"Use the new photo?\") (2026-12-08, D206): a client who already has a photo on her record sent a new one from the booking page. Buttons: clientRecord.photoOffer.use and clientRecord.photoOffer.notNow. %@ is the client's name.",
+   "%@ sent a new photo from your booking page.",
+   "%@ enviou uma foto nova pela sua página de agendamento.",
+   "%@ enviou uma nova fotografia pela sua página de marcações.",
+   "%@ envió una foto nueva desde tu página de reservas.",
+   "%@ ha enviado una foto nueva desde tu página de reservas.",
+   "%@ ha inviato una nuova foto dalla tua pagina di prenotazione.",
+   "%@ a envoyé une nouvelle photo depuis votre page de réservation.",
+   "%@ hat über deine Buchungsseite ein neues Foto geschickt.",
+   "%@ randevu sayfanızdan yeni bir fotoğraf gönderdi.",
+   "%@ mengirim foto baru lewat halaman pemesananmu.",
+   "%@ ने आपके बुकिंग पेज से नई फ़ोटो भेजी है।",
+   "أرسل %@ صورة جديدة من صفحة الحجز."
+  ],
+  [
+   "alerts.photo.likely",
+   "Alerts, \"From your clients\", message of a row titled alerts.identity.title (\"Is this %@?\") (2026-12-08, D206): someone sent a photo of themselves from the booking page, and only the phone number links it to this client, so nothing is saved until the professional says yes. Buttons: alerts.identity.yes (\"Yes, it's %@\") and clientRecord.photoOffer.notNow.",
+   "A photo sent from your booking page. Only the phone number matches, so check first.",
+   "Uma foto enviada pela sua página de agendamento. Só o número coincide, então confira antes.",
+   "Uma fotografia enviada pela sua página de marcações. Só o número coincide, por isso confirme primeiro.",
+   "Una foto enviada desde tu página de reservas. Solo coincide el número, así que revisa primero.",
+   "Una foto enviada desde tu página de reservas. Solo coincide el número, así que compruébalo primero.",
+   "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero, quindi controlla prima.",
+   "Une photo envoyée depuis votre page de réservation. Seul le numéro correspond : vérifiez d’abord.",
+   "Ein Foto über deine Buchungsseite. Nur die Nummer stimmt überein, prüfe das zuerst.",
+   "Randevu sayfanızdan gönderilen bir fotoğraf. Yalnızca numara eşleşiyor, önce kontrol edin.",
+   "Foto yang dikirim lewat halaman pemesananmu. Hanya nomornya yang cocok, jadi cek dulu.",
+   "आपके बुकिंग पेज से भेजी गई फ़ोटो। सिर्फ़ नंबर मेल खाता है, इसलिए पहले जाँच लें।",
+   "صورة مُرسلة من صفحة الحجز. يتطابق الرقم فقط، لذا يُرجى التحقق أولًا."
   ]
  ]
 }

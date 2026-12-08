@@ -27,6 +27,10 @@ protocol AvatarPhotoRepository: Sendable {
     /// before they reach the store.
     @discardableResult
     func saveAvatarPhoto(ownerID: UUID, data: PhotoData) async throws -> AvatarPhoto
+    /// Like `saveAvatarPhoto(ownerID:data:)`, with the photo's id given: a photo a client sent takes its id from the
+    /// mailbox item (D206), so two iPhones that file it make one record.
+    @discardableResult
+    func saveAvatarPhoto(ownerID: UUID, data: PhotoData, photoID: UUID) async throws -> AvatarPhoto
     /// Replaces the owner's photo like `saveAvatarPhoto(ownerID:data:)`, and stores, or keeps, the whole photo it was
     /// framed from (`original`). Keeping an original the owner does not have keeps none.
     @discardableResult

@@ -27,6 +27,7 @@ enum AlertBlockIDs {
         ids += attempts.map { "attempt.\($0.id)" }
         if mailbox.importedCount > 0 { ids.append("imported") }
         ids += mailbox.items.map { "mailbox.\($0.id)" }
+        ids += mailbox.photos.map { "photo.\($0.id)" }
         ids += toClose.map { "toClose.\($0.id.uuidString)" }
         ids += records.items.map { "records.\($0.id)" }
         if let visit = list.upcomingVisit { ids.append("upcoming.\(visit.id.uuidString)") }

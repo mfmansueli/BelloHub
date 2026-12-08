@@ -30,16 +30,16 @@ final class AlertsViewModel {
     private let regionChannel: MessagingChannel
     /// What arrives through her link (S8); nil in tests that only check the local part.
     private let inbox: BookingSyncService?
-    /// The sealed mailbox (S8); nil in tests that only check the local part.
-    private let mailbox: MailboxService?
+    /// The sealed mailbox (S8); nil in tests that only check the local part. Internal for +Photos.
+    let mailbox: MailboxService?
     private let permissions: PermissionService
     private let notifications: NotificationService
     private let settingsOpener: any SettingsOpening
     /// Where a check-in is kept when she marks it handled (FT-10); nil in tests that only check the rest.
     private let vault: VaultService?
     private let photos: any PhotoProcessing
-    /// The app's toast (TS-04); nil in tests that do not read it.
-    private let toasts: ToastService?
+    /// The app's toast (TS-04); nil in tests that do not read it. Internal for +Photos.
+    let toasts: ToastService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -171,7 +171,7 @@ final class AlertsViewModel {
         guard let mailbox else { return .empty }
         return MailboxAlerts.make(
             messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports,
-            clientNames: clientNames, clientPhones: clientPhones
+            clientNames: clientNames, clientPhones: clientPhones, photoOffers: mailbox.photoOffers
         )
     }
 
