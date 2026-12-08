@@ -146,6 +146,13 @@ actor UITestInboxRepository: InboxRepository {
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        if scenario == .answeredElsewhere {
+            // Her other device declined first; the server takes only the first answer.
+            bookings[index].status = .declined
+            bookings[index].pendingReason = nil
+            bookings[index].updatedAt = Date()
+            throw BookingRepositoryError.rejected
+        }
         bookings[index].status = approve ? .confirmed : .declined
         bookings[index].pendingReason = nil
         bookings[index].updatedAt = Date()

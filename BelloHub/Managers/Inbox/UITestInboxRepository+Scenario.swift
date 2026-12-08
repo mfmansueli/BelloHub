@@ -28,6 +28,9 @@ extension UITestInboxRepository {
         /// `fixtures` plus two photos Helena sent after booking (D177): the first becomes her photo, the second waits
         /// as an offer on her record.
         case clientPhoto
+        /// `fixtures`, with Ana's request declined on her other device just before this one's answer arrives: the
+        /// answer is refused (BOOKING_NOT_ACTIVE) and the screen shows the other device's answer (S5).
+        case answeredElsewhere
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool {

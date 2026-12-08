@@ -98,7 +98,16 @@ final class BookingRequestViewModel {
     /// The answer is saved but the server cannot be reached: it goes out once she is online.
     var isWaitingForNetwork: Bool { sync.queue.waitingOn != nil }
 
-    var errorMessage: String? { sync.lastFailure.map { BookingSyncService.text(for: $0) } }
+    var errorMessage: String? {
+        RefusedAnswer.failure(
+            phase: phase, refused: sync.refusedAnswers.contains(bookingID), lastFailure: sync.lastFailure
+        ).map { BookingSyncService.text(for: $0) }
+    }
+
+    /// S5: her answer came second; the outcome is her other device's (or the client's).
+    var answeredElsewhere: Bool {
+        RefusedAnswer.answeredElsewhere(phase: phase, refused: sync.refusedAnswers.contains(bookingID))
+    }
 
     /// Open visit and Message <name> once she answered (`RequestNextSteps`). The visit is the one the approval put on
     /// her calendar, known after the next sync.

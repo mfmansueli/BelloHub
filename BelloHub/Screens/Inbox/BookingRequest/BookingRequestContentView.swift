@@ -308,7 +308,7 @@ private extension BookingRequestContentView {
                 RequestOutcomeNotice(
                     phase: viewModel.phase, acceptedText: "bookingRequest.approved",
                     declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
-                    identifier: "bookingRequest.outcome"
+                    identifier: "bookingRequest.outcome", answeredElsewhere: viewModel.answeredElsewhere
                 )
             }
         }

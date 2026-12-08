@@ -154,7 +154,7 @@ struct RescheduleRequestContentView: View {
                 RequestOutcomeNotice(
                     phase: viewModel.phase, acceptedText: "rescheduleRequest.accepted",
                     declinedText: "rescheduleRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
-                    identifier: "rescheduleRequest.outcome"
+                    identifier: "rescheduleRequest.outcome", answeredElsewhere: viewModel.answeredElsewhere
                 )
             }
         }

@@ -224575,6 +224575,96 @@
         }
       }
     },
+    "inbox.answeredElsewhere" : {
+      "comment" : "Booking request and reschedule request screens, under the outcome line (\"Approved\" / \"Declined\"), 2026-12-08 (S5): her answer from this device reached the server after the request was already answered on her other device (often because this one was offline), so the outcome shown is the other device's. A fact, nothing to do.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم الرد عليه من جهازك الآخر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schon auf deinem anderen Gerät beantwortet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already answered on your other device."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Already answered on your other device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya se respondió en tu otro dispositivo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya se respondió en tu otro dispositivo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya se respondió en tu otro dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjà répondu depuis votre autre appareil."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके दूसरे डिवाइस पर पहले ही जवाब दिया जा चुका है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sudah dijawab di perangkatmu yang lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai già risposto dall'altro dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já respondida no seu outro aparelho."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já respondida no seu outro dispositivo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diğer cihazınızda zaten yanıtlandı."
+          }
+        }
+      }
+    },
     "inbox.decline" : {
       "comment" : "Button: decline a booking or reschedule request.",
       "extractionState" : "manual",

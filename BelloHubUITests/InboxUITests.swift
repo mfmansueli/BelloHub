@@ -108,6 +108,22 @@ final class InboxUITests: XCTestCase {
         XCTAssertFalse(app.buttons["bookingRequest.next.openVisit"].exists, "Open visit after a decline")
     }
 
+    /// S5: her answer reaches the server after her other device declined the request: the screen shows that answer
+    /// and says where it came from, with no error line.
+    func testAnAnswerAfterAnotherDeviceAnsweredShowsThatAnswer() {
+        let app = launchedOnAlerts(inbox: "answeredElsewhere")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
+        XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 5))
+
+        app.tapButton("bookingRequest.acceptButton")
+        XCTAssertTrue(
+            app.element("bookingRequest.outcome.answeredElsewhere").waitToExist(timeout: 10),
+            "the other device's answer is not shown as such"
+        )
+        XCTAssertFalse(app.element("bookingRequest.error").exists, "an error line for an answer that came second")
+        XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
+    }
+
     func testAcceptingARescheduleRequest() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila")
@@ -152,9 +168,9 @@ final class InboxUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func launchedOnAlerts(extra: [String] = []) -> XCUIApplication {
+    private func launchedOnAlerts(inbox: String = "fixtures", extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication.launchedForUITests(
-            arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"] + extra
+            arguments: ["-uiSeed", "onboarded", "-uiInbox", inbox] + extra
         )
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "the inbox did not sync")

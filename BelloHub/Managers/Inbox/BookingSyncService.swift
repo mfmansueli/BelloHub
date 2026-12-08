@@ -33,6 +33,10 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// JOURNEY-16: reschedule requests the server would not answer because they were already closed (the visit was
     /// canceled or moved first). 2.11 says so instead of an error.
     private(set) var closedRequests: Set<String> = []
+    /// S5 (docs/plans/multi-device-2026-12.md): booking and reschedule requests whose answer from this device the server
+    /// refused for good. The server takes only the first answer, so this is most often a queued answer sent after her
+    /// other device (or the client) closed the request; the screens read it through `RefusedAnswer`.
+    private(set) var refusedAnswers: Set<String> = []
     /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
     /// +RefusedMoves.
     var refusedMoves: [Appointment] = []
@@ -135,6 +139,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         answering = []
         slotTaken = []
         closedRequests = []
+        refusedAnswers = []
         sentNewClientHold = nil
         sentNotificationPrefs = nil
         lastFailure = nil
@@ -274,6 +279,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Approves or declines a booking request (2.10). Decided now, sent when the server answers.
     func respond(toBooking bookingID: String, approve: Bool) {
         answering.insert(bookingID)
+        refusedAnswers.remove(bookingID)
         lastFailure = nil
         queue.enqueue(.respondBookingRequest(bookingId: bookingID, approve: approve))
     }
@@ -282,6 +288,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
     func respond(toReschedule requestID: String, accept: Bool) {
         answering.insert(requestID)
         slotTaken.remove(requestID)
+        refusedAnswers.remove(requestID)
         lastFailure = nil
         queue.enqueue(.respondRescheduleRequest(requestId: requestID, accept: accept))
     }
@@ -339,14 +346,25 @@ extension BookingSyncService {
         }
     }
 
-    /// BOOKING_NOT_ACTIVE on a reschedule answer: closed on the server first (JOURNEY-16); 2.11 says so, the card goes.
+    /// BOOKING_NOT_ACTIVE: the request was closed on the server first. A reschedule whose visit changed says so on
+    /// 2.11 (JOURNEY-16); one answered first, on her other device or by the client, shows the server's answer after the
+    /// sync below, and the screen says where it came from (S5, `RefusedAnswer`). Not `lastFailure`: the old
+    /// "could not be read" line was wrong for an answer that simply came second.
     private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
-        guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
+        guard failure == .rejected else {
             lastFailure = failure
             return
         }
-        closedRequests.insert(id)
-        update(request: id) { $0.status = .cancelled }
+        switch kind {
+        case .respondRescheduleRequest(let id, _):
+            refusedAnswers.insert(id)
+            closedRequests.insert(id)
+            update(request: id) { $0.status = .cancelled }
+        case .respondBookingRequest(let id, _):
+            refusedAnswers.insert(id)
+        default:
+            break
+        }
         syncNow()
     }
 

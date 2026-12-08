@@ -317,6 +317,22 @@
    "Keduanya punya nomor yang sama, mungkin dari dua perangkat. Gabungkan menampilkan keduanya, jadi kamu pilih yang disimpan.",
    "दोनों का नंबर एक ही है, शायद दो डिवाइस से। मिलाएँ दोनों को साथ दिखाता है, ताकि आप चुनें कि क्या रखना है।",
    "لكليهما رقم الهاتف نفسه، ربما من جهازين. يعرضهما الدمج جنبًا إلى جنب لتختار ما تحتفظ به."
+  ],
+  [
+   "inbox.answeredElsewhere",
+   "Booking request and reschedule request screens, under the outcome line (\"Approved\" / \"Declined\"), 2026-12-08 (S5): her answer from this device reached the server after the request was already answered on her other device (often because this one was offline), so the outcome shown is the other device's. A fact, nothing to do.",
+   "Already answered on your other device.",
+   "Já respondida no seu outro aparelho.",
+   "Já respondida no seu outro dispositivo.",
+   "Ya se respondió en tu otro dispositivo.",
+   "Ya se respondió en tu otro dispositivo.",
+   "Hai già risposto dall'altro dispositivo.",
+   "Déjà répondu depuis votre autre appareil.",
+   "Schon auf deinem anderen Gerät beantwortet.",
+   "Diğer cihazınızda zaten yanıtlandı.",
+   "Sudah dijawab di perangkatmu yang lain.",
+   "आपके दूसरे डिवाइस पर पहले ही जवाब दिया जा चुका है।",
+   "تم الرد عليه من جهازك الآخر."
   ]
  ]
 }

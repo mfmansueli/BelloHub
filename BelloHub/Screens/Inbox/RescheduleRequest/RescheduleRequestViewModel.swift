@@ -60,7 +60,16 @@ final class RescheduleRequestViewModel {
 
     var isWaitingForNetwork: Bool { sync.queue.waitingOn != nil }
 
-    var errorMessage: String? { sync.lastFailure.map { BookingSyncService.text(for: $0) } }
+    var errorMessage: String? {
+        RefusedAnswer.failure(
+            phase: phase, refused: sync.refusedAnswers.contains(requestID), lastFailure: sync.lastFailure
+        ).map { BookingSyncService.text(for: $0) }
+    }
+
+    /// S5: her answer came second; the outcome is her other device's.
+    var answeredElsewhere: Bool {
+        RefusedAnswer.answeredElsewhere(phase: phase, refused: sync.refusedAnswers.contains(requestID))
+    }
 
     // MARK: - Loading
 
