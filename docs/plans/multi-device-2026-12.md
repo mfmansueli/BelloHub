@@ -11,6 +11,8 @@ iPhones (`xcrun devicectl device copy from`, Debug builds; no production server 
 
 ## Resume here (2026-12-08, branch fix/import-save, worktree w32-import)
 
+**Ship-round verification (2026-12-08):** `scripts/test.sh fast` first stopped at its privacy pre-check (W4's `EKCalendarItem.creationDate` matched the file-timestamp pattern, a false positive); `check-privacy.sh` now matches a file's creation-date keys only. After that fix: Fast 5786 passed, 0 failed, 0 skipped (1 expected failure); `check-warnings.sh`: zero warnings on simulator, device, Release and the test targets. Left: step 6 (install on both iPhones, clean-worktrees) and the not-built parts of L3 (device count, "Erased on another device").
+
 **Done and committed:** D215 go-online minimums (rule, routing, Home offer, UI test, D215 row; the business country and time zone in the place step are NOT done). Shared decisions carried key by key, then simplified (below). `SendQueueDeviceUITests` (device only, `--writes`; Alerts on the 15 Pro was empty, so nothing was reproduced there). Owner decision: the app has never shipped, so no migrations or carry-ins.
 
 **Half done (WIP commit "D216 WIP"):**
