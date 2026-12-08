@@ -16,7 +16,8 @@ struct FormsHealthRow: View {
     var body: some View {
         Button(action: action) {
             SettingsRow(
-                icon: .shield, area: .forms, title: Text("forms.health.title"), subtitle: Text(verbatim: FormsWording.healthSummary(version: version, locale: locale)),
+                icon: .shield, area: .forms, title: Text("forms.health.title"),
+                subtitle: Text(verbatim: FormsWording.healthSummary(version: version, locale: locale)),
                 showsChevron: true
             )
         }

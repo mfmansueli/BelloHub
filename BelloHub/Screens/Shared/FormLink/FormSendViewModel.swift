@@ -132,7 +132,7 @@ final class FormSendViewModel {
         self.clientReader = clientReader
         initialLinkID = linkID
         selectedID = healthChosen ? FormSendChoice.healthID : formID?.uuidString
-        showsOnlySelected = selectedID != nil
+        showsOnlySelected = healthChosen || formID != nil
         // Without the app's services (a preview, a test) the share sheet is the only way.
         self.sender = sender ?? ClientSendViewModel(messages: nil, memory: nil, template: Self.messageTemplate)
         if let linkID { phase = .link(linkID) }
