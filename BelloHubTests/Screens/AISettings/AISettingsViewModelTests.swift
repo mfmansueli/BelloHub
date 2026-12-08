@@ -49,8 +49,9 @@ struct AISettingsViewModelTests {
     }
 
     @Test("What was saved comes back when the screen opens", arguments: [true, false])
-    func restores(voiceEnabled: Bool) {
+    func restores(voiceEnabled: Bool) async {
         let (model, _) = makeModel(stored: AIPreferences(voiceEnabled: voiceEnabled))
+        await model.loadAsync()
         #expect(model.voiceEnabled == voiceEnabled)
     }
 

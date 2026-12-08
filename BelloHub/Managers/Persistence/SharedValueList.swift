@@ -75,6 +75,14 @@ final class SharedValueList<Value: Codable & Sendable> {
         deliver(entries)
     }
 
+    /// The list as the vault holds it now, read once without watching (a screen that reads it when it opens); nil
+    /// when the vault cannot be read.
+    func values() async -> [String: Value]? {
+        guard let repository = vault.repository,
+              let entries = try? await repository.sharedEntries(namespace: namespace) else { return nil }
+        return Self.decode(entries)
+    }
+
     /// Waits for the writes asked so far (tests, and a screen that must read what it just wrote).
     func settle() async {
         await writing?.value
@@ -114,10 +122,14 @@ final class SharedValueList<Value: Codable & Sendable> {
 
     private func deliver(_ entries: [SharedEntry]) {
         guard pending == 0 else { return }
+        onChange?(Self.decode(entries))
+    }
+
+    private static func decode(_ entries: [SharedEntry]) -> [String: Value] {
         var values: [String: Value] = [:]
         for entry in entries where !entry.isRemoval {
             if let value = try? JSONDecoder().decode(Value.self, from: entry.payload) { values[entry.key] = value }
         }
-        onChange?(values)
+        return values
     }
 }

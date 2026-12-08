@@ -24,8 +24,6 @@ enum DefaultsKey {
     static let acceptedVaultKey = "vault.acceptedKey"
     /// The signed-in dummy user of `LocalDevAuthProvider`. Exists only in DEBUG builds.
     static let localDevUser = "session.localDevUser"
-    /// The on-device assistant's preferences (`AIPreferences`, JSON). Absent means the defaults.
-    static let aiPreferences = "ai.preferences"
     /// The user id whose booking page she put online from this phone (`PublishingService`). While it equals the
     /// signed-in
     /// user, changes to her page are published by themselves; stopping removes it.
@@ -74,7 +72,7 @@ enum DefaultsKey {
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, hideNamesOnLockScreen,
-        appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
+        appleCalendarEnabled, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, planPendingPurchaseAt,
         registrationNudgeDismissals, photoPostPermission, acceptedVaultKey, publishingPublishedAt, publishingChosenSlug,
         keptDuplicates
