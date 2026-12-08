@@ -320,7 +320,7 @@ extension BookingSyncService {
         case (.respondBookingRequest(let id, _), .failed(let failure)),
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
-            if failure == .rejected { didRefuseAnswer(action.kind) } else { lastFailure = failure }
+            lastFailure = didFailAnswer(action.kind, failure: failure) ?? lastFailure
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)

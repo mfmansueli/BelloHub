@@ -10,8 +10,9 @@ extension BookingSyncService {
     /// says so on 2.11 (JOURNEY-16); a request answered first, on her other device (S5, often while this one was
     /// offline with its answer queued) or by the client, shows the server's answer after the sync, and the screen says
     /// where it came from (`RefusedAnswer`). Not `lastFailure`: its "could not be read" line was wrong for an answer
-    /// that came second.
-    func didRefuseAnswer(_ kind: OutboundAction.Kind) {
+    /// that came second. Returns the failure for the error line: nil for a refusal.
+    func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) -> BookingRepositoryError? {
+        guard failure == .rejected else { return failure }
         if case .respondRescheduleRequest(let id, _) = kind {
             refusedAnswers.insert(id)
             closedRequests.insert(id)
@@ -20,5 +21,6 @@ extension BookingSyncService {
             refusedAnswers.insert(id)
         }
         syncNow()
+        return nil
     }
 }
