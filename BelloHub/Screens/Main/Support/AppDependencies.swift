@@ -151,22 +151,21 @@ struct AppDependencies {
                                   pushProvider: makePushProvider())
     }
 
-    /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
-    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
-    /// UserDefaults is dropped unread, since an edited backup could have set it.
-    /// The local alerts with her switches (the app's one copy, D216) and check-in reminders in the session's defaults
-    /// (R2-02): a store left on `.standard` wrote past the UI-test suite, so one test run's choices stayed there.
+    /// The local alerts with her switches and check-in reminders, both the app's one copy of what her vault holds
+    /// (D216).
     private static func makeNotifications(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
         stores: AppStores, scheduler: any NotificationScheduling = UserNotificationScheduler()
     ) -> NotificationService {
         NotificationService(
             appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-            prefs: stores.notificationPrefs, scheduler: scheduler,
-            checkIns: DefaultsCheckInReminderStore(defaults: stores.defaults)
+            prefs: stores.notificationPrefs, scheduler: scheduler
         )
     }
 
+    /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
+    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
+    /// UserDefaults is dropped unread, since an edited backup could have set it.
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
         defaults.removeObject(forKey: DefaultsKey.legacySubscriptionSnapshot)
         return SubscriptionService(

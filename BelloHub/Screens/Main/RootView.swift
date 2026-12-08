@@ -212,6 +212,7 @@ struct RootView: View {
                 // Her notification choices, so the server's pushes follow them (SET-02).
                 dependencies.notificationSettings.sendToServer()
                 dependencies.notificationSettings.startSharing(vault: dependencies.vault)
+                notifications.startSharing()
                 followUpQueue.start(userID: userID)
                 sendQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
@@ -220,6 +221,7 @@ struct RootView: View {
                 followUpQueue.stop()
                 sendQueue.stop()
                 dependencies.notificationSettings.stopSharing()
+                notifications.stopSharing()
                 timeZoneNotice.stop()
                 options.clear()
                 bookingSetup.clear()

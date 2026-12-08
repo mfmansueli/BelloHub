@@ -121,4 +121,45 @@ struct NotificationServiceTests {
         #expect(scheduler.plans.isEmpty)
         #expect(scheduler.removeAllCount == 0)
     }
+
+    @Test("A check-in reminder set on one iPhone waits on the other, and taken back there it goes on both (D216)")
+    func checkInRemindersShared() async throws {
+        let world = try await CalendarWorld.make()
+        let first = await makeService(world, scheduler: FakeNotificationScheduler())
+        let second = await makeService(world, scheduler: FakeNotificationScheduler())
+        first.startSharing()
+        second.startSharing()
+        defer { first.stopSharing(); second.stopSharing() }
+
+        await first.remindToCheckIn(clientID: world.ana.id)
+        await first.settleSharing()
+        #expect(await Wait.untilMain { second.hasCheckInReminder(clientID: world.ana.id) })
+
+        await second.cancelCheckIn(clientID: world.ana.id)
+        await second.settleSharing()
+        #expect(await Wait.untilMain { !first.hasCheckInReminder(clientID: world.ana.id) })
+    }
+
+    @Test("Check-in reminders live only in the vault: a new sign-in reads them back, another account has none")
+    func checkInRemindersFromTheVault() async throws {
+        let world = try await CalendarWorld.make()
+        let service = await makeService(world, scheduler: FakeNotificationScheduler())
+        service.startSharing()
+        await service.remindToCheckIn(clientID: world.ana.id)
+        await service.settleSharing()
+        service.stopSharing()
+        await service.removeAll()
+        #expect(!service.hasCheckInReminder(clientID: world.ana.id))
+
+        service.startSharing()
+        #expect(await Wait.untilMain { service.hasCheckInReminder(clientID: world.ana.id) })
+        service.stopSharing()
+
+        let other = try await CalendarWorld.make()
+        let fresh = await makeService(other, scheduler: FakeNotificationScheduler())
+        fresh.startSharing()
+        defer { fresh.stopSharing() }
+        await fresh.settleSharing()
+        #expect(!fresh.hasCheckInReminder(clientID: world.ana.id))
+    }
 }
