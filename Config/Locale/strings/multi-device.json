@@ -349,6 +349,109 @@
    "Ini berlaku di semua perangkat yang masuk ke akun ini, bukan hanya di sini.",
    "यह सिर्फ़ इस डिवाइस पर नहीं, इस खाते से साइन इन हर डिवाइस पर लागू होता है।",
    "ويشمل ذلك كل جهاز مسجَّل الدخول بهذا الحساب، لا هذا الجهاز فقط."
+  ],
+  [
+   "account.delete.confirm.devices",
+   "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account. %lld is that count (always 2 or more). Deleting erases the account on every one of them. A fact before the irreversible tap.",
+   {
+    "one": "This erases the account on %lld device.",
+    "other": "This erases the account on %lld devices."
+   },
+   {
+    "one": "Isso apaga a conta em %lld aparelho.",
+    "other": "Isso apaga a conta em %lld aparelhos."
+   },
+   {
+    "one": "Isto apaga a conta em %lld dispositivo.",
+    "other": "Isto apaga a conta em %lld dispositivos."
+   },
+   {
+    "one": "Esto borra la cuenta en %lld dispositivo.",
+    "other": "Esto borra la cuenta en %lld dispositivos."
+   },
+   {
+    "one": "Esto borra la cuenta en %lld dispositivo.",
+    "other": "Esto borra la cuenta en %lld dispositivos."
+   },
+   {
+    "one": "L'account verrà cancellato su %lld dispositivo.",
+    "other": "L'account verrà cancellato su %lld dispositivi."
+   },
+   {
+    "one": "Le compte sera effacé sur %lld appareil.",
+    "other": "Le compte sera effacé sur %lld appareils."
+   },
+   {
+    "one": "Das Konto wird auf %lld Gerät gelöscht.",
+    "other": "Das Konto wird auf %lld Geräten gelöscht."
+   },
+   {
+    "one": "Bu işlem hesabı %lld cihazda siler.",
+    "other": "Bu işlem hesabı %lld cihazda siler."
+   },
+   {
+    "other": "Ini menghapus akun di %lld perangkat."
+   },
+   {
+    "one": "इससे खाता %lld डिवाइस पर मिट जाएगा।",
+    "other": "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+   },
+   {
+    "zero": "سيُمحى الحساب من %lld جهاز.",
+    "one": "سيُمحى الحساب من جهاز واحد.",
+    "two": "سيُمحى الحساب من جهازين.",
+    "few": "سيُمحى الحساب من %lld أجهزة.",
+    "many": "سيُمحى الحساب من %lld جهازًا.",
+    "other": "سيُمحى الحساب من %lld جهاز."
+   }
+  ],
+  [
+   "deletedElsewhere.title",
+   "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted on another of her devices, so this device can no longer open it. Title, short.",
+   "Erased on another device",
+   "Apagada em outro aparelho",
+   "Apagada noutro dispositivo",
+   "Se borró en otro dispositivo",
+   "Se borró en otro dispositivo",
+   "Cancellato su un altro dispositivo",
+   "Effacé sur un autre appareil",
+   "Auf einem anderen Gerät gelöscht",
+   "Başka bir cihazda silindi",
+   "Dihapus di perangkat lain",
+   "दूसरे डिवाइस पर मिटाया गया",
+   "مُحي على جهاز آخر"
+  ],
+  [
+   "deletedElsewhere.message",
+   "Under deletedElsewhere.title: what happened, in one line. Her account was deleted on another device; what was left of it on this iPhone is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in).",
+   "Your account was deleted on another device, so it's erased here too.",
+   "Sua conta foi apagada em outro aparelho, então ela também sai deste.",
+   "A sua conta foi apagada noutro dispositivo, por isso também sai deste.",
+   "Tu cuenta se borró en otro dispositivo, así que también se borra aquí.",
+   "Tu cuenta se borró en otro dispositivo, así que también se borra aquí.",
+   "Il tuo account è stato cancellato su un altro dispositivo, quindi viene cancellato anche qui.",
+   "Votre compte a été supprimé sur un autre appareil, il est donc effacé ici aussi.",
+   "Dein Konto wurde auf einem anderen Gerät gelöscht, deshalb wird es auch hier gelöscht.",
+   "Hesabınız başka bir cihazda silindi, bu yüzden burada da siliniyor.",
+   "Akunmu dihapus di perangkat lain, jadi di sini juga dihapus.",
+   "आपका खाता दूसरे डिवाइस पर मिटा दिया गया है, इसलिए यहाँ से भी मिट जाएगा।",
+   "حُذف حسابك على جهاز آخر، لذا سيُمحى من هنا أيضًا."
+  ],
+  [
+   "deletedElsewhere.done",
+   "The one button of the 'Erased on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, like OK.",
+   "Got it",
+   "Entendi",
+   "Entendido",
+   "Entendido",
+   "Entendido",
+   "Ho capito",
+   "J'ai compris",
+   "Verstanden",
+   "Anladım",
+   "Mengerti",
+   "ठीक है",
+   "حسنًا"
   ]
  ]
 }
