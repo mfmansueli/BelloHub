@@ -246,9 +246,14 @@ extension FormLayoutParser {
     /// The header read as the columns; the line the parser had opened for it is dropped, its intro kept as an
     /// instruction ("one answer per row") or the table's heading.
     private mutating func takeHeader(_ header: TableHeader, element: FormLayoutOrder.Element) {
+        let cells = header.line.runs.map { FormLayoutText.withoutBlanks($0.text) }.filter { !$0.isEmpty }
         if var open = pending, open.lines.last == FormLayoutText.withoutBlanks(header.line.text) {
             open.lines.removeLast()
             pending = open.lines.isEmpty ? nil : open
+        } else if var open = pending, open.options.count > cells.count, open.options.suffix(cells.count) == cells[...] {
+            // A picture's header has no boxes of its own: it was read as more options of the question above.
+            open.options.removeLast(cells.count)
+            pending = open
         }
         flush()
         gridColumns = header.columns

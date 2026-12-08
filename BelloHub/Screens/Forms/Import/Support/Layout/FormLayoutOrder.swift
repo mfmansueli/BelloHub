@@ -51,6 +51,7 @@ nonisolated enum FormLayoutOrder {
                     lines.append(line)
                 }
             }
+            if layout.source == .recognized { lines = FormLayoutAnswerHeader.normalized(lines) }
             elements += ordered(lines: lines, widgets: page.widgets, page: index, size: page.size)
         }
         return (elements, setAside)
