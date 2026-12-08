@@ -40,12 +40,14 @@ enum CalendarEventPlanner {
     }
 
     /// What to add, change and remove so `existing` (the "Bello Hub" calendar) matches `drafts`. An event of no visit,
-    /// or a second event of the same visit, is removed.
+    /// or a second event of the same visit, is removed. W4: the oldest one is kept, by its creation date, which every
+    /// device reads alike; two devices that each made one (the calendar syncs through iCloud) then remove the same one,
+    /// where by the per-device identifier each could remove the one the other kept.
     static func changes(drafts: [CalendarEventDraft], existing: [CalendarEventRecord]) -> CalendarEventChanges {
         var changes = CalendarEventChanges()
         var byVisit: [UUID: CalendarEventRecord] = [:]
         let wanted = Set(drafts.map(\.appointmentID))
-        for record in existing.sorted(by: { $0.identifier < $1.identifier }) {
+        for record in existing.sorted(by: keptFirst) {
             guard let id = record.appointmentID, wanted.contains(id), byVisit[id] == nil else {
                 changes.deletes.append(record.identifier)
                 continue
@@ -80,6 +82,10 @@ enum CalendarEventPlanner {
     }
 
     // MARK: - Private
+
+    private static func keptFirst(_ lhs: CalendarEventRecord, _ rhs: CalendarEventRecord) -> Bool {
+        (lhs.createdAt ?? .distantFuture, lhs.identifier) < (rhs.createdAt ?? .distantFuture, rhs.identifier)
+    }
 
     private static func title(
         for visit: Appointment, clientName: String?, showsNames: Bool, genericTitle: String
