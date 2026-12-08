@@ -40,6 +40,7 @@ extension FormLayoutParser {
             return
         }
         if readsHeading(line, text: text, element: element, index: index) { return }
+        closeRecognizedSectionNumber(before: text, element: element)
         closeRecognizedHeading(before: line, text: text, element: element)
         if continues(line, text: text, element: element) {
             pending?.extend(with: text, frame: element.frame, page: element.page)
@@ -66,8 +67,11 @@ extension FormLayoutParser {
     private mutating func readsHeading(
         _ line: FormLayout.Line, text: String, element: FormLayoutOrder.Element, index: Int
     ) -> Bool {
+        // In a scan, a line that starts in lowercase or after a hyphen ("sérum, hidratante, …", "-treino, creatina, …")
+        // is the rest of a sentence Vision read taller, never a heading.
         guard isHeading(line), !Self.isRequest(text),
-              !(FormLayoutText.asks(text) && FormLayoutText.words(of: text).count > 4) else {
+              !(FormLayoutText.asks(text) && FormLayoutText.words(of: text).count > 4),
+              !isRecognized || text.first?.isUppercase == true || text.first?.isNumber == true else {
             return false
         }
         flush()
@@ -197,6 +201,7 @@ extension FormLayoutParser {
             readGridRow(boxed.lead, boxes: FormLayoutText.boxCount(text), line: line, element: element, index: index)
             return true
         }
+        if adoptsLeadAsOption(boxed, options: options, line: line, element: element) { return true }
         if let open = pending, open.isOpen, open.role != .paragraph, open.answerLines < 1.6,
            FormLayoutText.numbered(boxed.lead) == nil, !FormLayoutText.asks(boxed.lead) {
             pending = nil

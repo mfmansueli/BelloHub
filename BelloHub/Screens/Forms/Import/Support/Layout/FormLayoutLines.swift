@@ -38,7 +38,9 @@ enum FormLayoutLines {
         if isRecognized, goesOnAfterColon(text) { return false }
         let bigger = line.fontSize >= body * (isRecognized ? recognizedHeadingRatio : headingRatio)
         let bold = line.isBold && !bodyIsBold
-        if FormLayoutText.numbered(text) != nil { return bigger || bold }
+        // A scan's numbered heading is short; "3. Com que frequência consome doces, chocolate, açúcar, …" read taller
+        // is a question.
+        if FormLayoutText.numbered(text) != nil { return (bigger || bold) && (!isRecognized || words.count <= 10) }
         if bigger || bold || isCapitals(text, words: words) { return true }
         return !isRecognized && line.fontSize >= body * subheadingRatio && words.count <= 8 && !text.hasSuffix(":")
     }

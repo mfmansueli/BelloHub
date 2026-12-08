@@ -260,6 +260,8 @@ extension FormLayoutParser {
         let level: Int
         if let given {
             level = given
+        } else if let recognized = recognizedLevel(of: text) {
+            level = recognized
         } else if let first = levelOneSize, fontSize < first - 0.3 {
             level = 2
         } else {

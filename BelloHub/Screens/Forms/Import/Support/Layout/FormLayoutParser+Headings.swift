@@ -47,6 +47,61 @@ extension FormLayoutParser {
         let numberedQuestion = numbered != nil && FormLayoutText.asks(text)
         guard isSentence || leads || numberedQuestion else { return }
         pending = nil
+        let level = recognizedLevel(of: open.text) ?? 1
+        emitSection(open.text, fontSize: 0, element: element, index: open.line, level: level)
+    }
+
+    /// "1. Hormônios, ciclo menstrual e anticoncepcional" right over "1. Se você menstrua, …": in a scan, a short
+    /// numbered line that asks nothing, with the questions under it numbered again from 1, is a section's heading
+    /// whatever Vision's line heights.
+    mutating func closeRecognizedSectionNumber(before text: String, element: FormLayoutOrder.Element) {
+        guard isRecognized, let open = pending, open.role == .question || open.role == .label, open.lines.count == 1,
+              open.isOpen, open.blankLines == 0, open.fields.isEmpty, open.options.isEmpty,
+              element.page == open.lastPage, let heading = FormLayoutText.numbered(open.text),
+              FormLayoutText.numbered(text)?.marker == "1", heading.rest.first?.isUppercase == true,
+              !FormLayoutText.asks(open.text), !open.text.hasSuffix("."), !open.text.hasSuffix(","),
+              !open.text.hasSuffix(":"), FormLayoutText.words(of: heading.rest).count <= 9 else { return }
+        pending = nil
         emitSection(open.text, fontSize: 0, element: element, index: open.line, level: 1)
+    }
+
+    /// A scan's heading level, where Vision's line heights cannot tell it: a numbered or lettered heading ("A. …",
+    /// "6. …") is the first level, and a heading without a number under one is the second ("Rotina de manhã e à
+    /// noite" under "6. Barreira cutânea, …"). Nil when the document's headings carry no numbers.
+    func recognizedLevel(of text: String) -> Int? {
+        guard isRecognized else { return nil }
+        if FormLayoutText.numbered(text) != nil { return 1 }
+        let numberedBefore = draft.questions.contains { item in
+            item.question.kind == .section && FormLayoutText.numbered(item.source) != nil
+        }
+        return numberedBefore ? 2 : nil
+    }
+
+    /// In a scan, Vision often misses the first circle of an option line ("- Sim • Não • Não sei", "Antes ‖ • Durante
+    /// ‖ …") right under a question that asks: the words before the first box are its first options, not a table
+    /// row's question, and the question stays one question (it never turns into a section over its own options).
+    mutating func adoptsLeadAsOption(
+        _ boxed: FormLayoutLines.Boxed, options: [String], line: FormLayout.Line, element: FormLayoutOrder.Element
+    ) -> Bool {
+        guard isRecognized, var open = pending, open.isOpen, open.role == .question || open.role == .label,
+              open.fields.isEmpty, open.options.isEmpty, open.answerLines < 1.6, FormLayoutText.asks(open.text),
+              FormLayoutText.numbered(boxed.lead) == nil, !FormLayoutText.asks(boxed.lead),
+              FormLayoutText.words(of: boxed.lead).count <= 4 else { return false }
+        open.role = .question
+        open.addOptions(leadOptions(boxed.lead, line: line) + options, frame: element.frame, page: element.page)
+        open.asksDetails = open.asksDetails || boxed.asksDetails
+        pending = open
+        return true
+    }
+
+    /// The lead's own cells when Vision split it at wide gaps ("Faço força ‖ Dor"), each without the mark a missed
+    /// circle left ("- Sim").
+    private func leadOptions(_ lead: String, line: FormLayout.Line) -> [String] {
+        let cells = line.runs.map { FormLayoutText.withRecognizedBoxes(FormLayoutText.withoutBlanks($0.text)) }
+            .filter { !$0.isEmpty }
+        let before = Array(cells.prefix { FormLayoutText.boxCount($0) == 0 })
+        let leadWords = FormLayoutText.words(of: lead)
+        let pieces = before.count > 1 && before.flatMap(FormLayoutText.words(of:)) == leadWords ? before : [lead]
+        return pieces.map { $0.drop { !$0.isLetter && !$0.isNumber }.trimmingCharacters(in: .whitespaces) }
     }
 }
