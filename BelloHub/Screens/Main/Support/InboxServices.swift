@@ -38,7 +38,8 @@ struct InboxServices {
         pushProvider: any PushTokenProviding, defaults: UserDefaults = .standard,
         retryDelays: [Duration] = [.seconds(15), .seconds(60), .seconds(300)], pollInterval: Duration? = .seconds(90),
         notifier: any ImmediateNotifying = UserNotificationPoster(),
-        deliveredAlerts: (any DeliveredAlertsReading)? = UserNotificationDeliveredAlerts()
+        deliveredAlerts: (any DeliveredAlertsReading)? = UserNotificationDeliveredAlerts(),
+        notificationPrefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore()
     ) -> InboxServices {
         let clientLinks = ClientLinkService(repository: repository)
         let manualBooking = ManualBookingDependencies(
@@ -67,7 +68,7 @@ struct InboxServices {
         )
         let mailbox = MailboxService(
             repository: repository, keys: keys, vault: vault, queue: queue, bookings: bookings, notifier: notifier,
-            delivered: deliveredAlerts, defaults: defaults
+            delivered: deliveredAlerts, prefs: notificationPrefs, defaults: defaults
         )
         let formLinks = FormLinkService(vault: vault, inbox: repository, queue: queue)
         let formResponses = FormResponseService(vault: vault)

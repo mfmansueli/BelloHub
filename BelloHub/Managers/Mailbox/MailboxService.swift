@@ -95,7 +95,7 @@ final class MailboxService {
         bookings: BookingSyncService,
         notifier: any ImmediateNotifying = UserNotificationPoster(),
         delivered: (any DeliveredAlertsReading)? = nil,
-        prefs: (any NotificationPrefsStoring)? = nil,
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -107,8 +107,8 @@ final class MailboxService {
         resolver = MailboxClientResolver(vault: vault, bookings: bookings)
         self.notifier = notifier
         self.delivered = delivered
-        // Her switches live in the same defaults suite as everything else of the session (UI tests use their own).
-        self.prefs = prefs ?? DefaultsNotificationPrefsStore(defaults: defaults)
+        // Her switches as `NotificationSettingsService` applied them from her vault (D216), the app's one store.
+        self.prefs = prefs
         self.defaults = defaults
         self.now = now
     }

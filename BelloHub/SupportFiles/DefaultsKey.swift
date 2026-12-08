@@ -37,8 +37,6 @@ enum DefaultsKey {
     static let publishingPublishedAt = "publishing.publishedAt"
     /// The address she saved on this device that the server has not taken yet, per user id (`PublishedHere`, D205).
     static let publishingChosenSlug = "publishing.chosenSlug"
-    /// Her notification choices (`NotificationPrefs` as JSON).
-    static let notificationPrefs = "notifications.prefs"
     /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
     static let checkInReminders = "notifications.checkInReminders"
     /// When she put Home's free-registration card away, per count left (`[RegistrationNudge.Dismissal]` as JSON,
@@ -77,7 +75,7 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
         registrationNudgeDismissals, photoPostPermission, acceptedVaultKey, publishingPublishedAt, publishingChosenSlug,

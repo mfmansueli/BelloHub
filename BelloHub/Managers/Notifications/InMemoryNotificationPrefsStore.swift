@@ -6,9 +6,9 @@
 import Foundation
 import os
 
-/// Notification prefs for as long as the process lives: previews and tests that build a screen without the session's
-/// `NotificationSettingsService`. The app hands every screen that service's store (the session's defaults: the
-/// UI-test suite in a test launch), so a switch one test run turned off never leaks into the next (R2-02).
+/// Notification prefs for as long as the process lives. Her vault is their only copy (D216): the app makes one of
+/// these (`AppDependencies`), `NotificationSettingsService` fills it from the vault, and the scheduler, the mailbox,
+/// the publisher and every screen read it. Previews and tests that build a screen without the session get their own.
 final class InMemoryNotificationPrefsStore: NotificationPrefsStoring, Sendable {
     private let state: OSAllocatedUnfairLock<NotificationPrefs>
 
