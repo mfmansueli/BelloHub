@@ -60,8 +60,7 @@ struct TimeZoneNoticeContent: View {
     ) -> some View {
         Menu {
             Section {
-                Button { viewModel.usePhoneZone(mismatch) } label: { Text("timeZoneNotice.usePhone") }
-                    .accessibilityIdentifier(id("usePhone"))
+                phoneChoice(mismatch)
                 Button { keep(mismatch) } label: { Text("timeZoneNotice.keep") }
                     .accessibilityIdentifier(id("keep"))
             } header: {
@@ -82,6 +81,20 @@ struct TimeZoneNoticeContent: View {
         .accessibilityIdentifier(id(nil))
     }
 
+    /// D215: the iPhone's zone is saved only when it is one of her country's; otherwise the same place in the menu
+    /// opens Language and region at the time zone row, named after that row.
+    @ViewBuilder
+    private func phoneChoice(_ mismatch: TimeZoneMismatch) -> some View {
+        switch viewModel.phoneAction(for: mismatch) {
+        case .usePhoneZone:
+            Button { viewModel.usePhoneZone(mismatch) } label: { Text("timeZoneNotice.usePhone") }
+                .accessibilityIdentifier(id("usePhone"))
+        case .chooseInLanguageRegion:
+            Button { openLanguageRegion(showingTimeZone: true) } label: { Text("languageRegion.timeZone") }
+                .accessibilityIdentifier(id("chooseZone"))
+        }
+    }
+
     // MARK: - Private
 
     private func id(_ element: String?) -> String {
@@ -93,7 +106,8 @@ struct TimeZoneNoticeContent: View {
         withAnimation(motion.allowsFade ? Motion.ease(Motion.Duration.fade) : nil) { viewModel.keep(mismatch) }
     }
 
-    private func openLanguageRegion() {
+    private func openLanguageRegion(showingTimeZone: Bool = false) {
+        navigation?.languageRegionShowsTimeZone = showingTimeZone
         navigation?.selection = .more
         // The same path as Quick access (HOME-09): Back leads to Account, the screen that lists it.
         navigation?.morePath = QuickAccessItem.languageRegion.path

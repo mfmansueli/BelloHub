@@ -26,6 +26,9 @@ final class MainNavigation {
     var morePath: [MoreRoute] = []
     /// A place on the Alerts list to scroll to, set by a tapped notification; Alerts clears it once it is shown.
     var alertsFocus: AlertsFocus?
+    /// Language and region should scroll to its time zone row (the time-zone notice, D215); the screen clears it once
+    /// it has.
+    var languageRegionShowsTimeZone = false
     /// A day for Calendar to show, set by a screen of another tab (This week's day rows, WORK-21); Calendar clears it
     /// once it is shown.
     var calendarDay: Date?

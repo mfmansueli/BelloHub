@@ -14,12 +14,33 @@ final class TimeZoneNoticeUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testHomeNamesBothZonesAndUsesTheIPhoneZone() {
+    func testHomeNamesBothZonesAndOpensTheTimeZoneOutsideHerCountry() {
+        // D215: Rome is not one of Brazil's zones, so the iPhone choice opens Language and region at the time zone.
         let app = XCUIApplication.launchedWithPhoneZone("Europe/Rome", locale: "en")
         let message = app.element("home.timeZoneNotice")
         XCTAssertTrue(message.waitToExist(timeout: 10), "no time-zone notice on Home")
         XCTAssertTrue(message.label.contains("Rome"), "VoiceOver hears the iPhone's zone: \(message.label)")
         XCTAssertTrue(message.label.contains("São Paulo"), "VoiceOver hears the business zone: \(message.label)")
+
+        message.tap()
+        let choose = app.menuItem("home.timeZoneNotice.chooseZone", englishLabel: "Business time zone")
+        XCTAssertTrue(choose.waitToExist(timeout: 5), "the choices did not open")
+        XCTAssertFalse(
+            app.menuItem("home.timeZoneNotice.usePhone", englishLabel: "Use my iPhone's time zone").exists,
+            "a zone of another country is offered as the business zone"
+        )
+        choose.tap()
+
+        let row = app.element("languageRegion.timeZoneMenu")
+        XCTAssertTrue(row.waitToExist(timeout: 10), "Language and region did not open")
+        XCTAssertTrue(row.isHittable, "the time zone row is not on screen")
+        XCTAssertTrue(app.buttons["languageRegion.saveButton"].exists, "not Language and region")
+    }
+
+    func testHomeUsesTheIPhoneZoneInHerCountry() {
+        let app = XCUIApplication.launchedWithPhoneZone("America/Manaus", locale: "en")
+        let message = app.element("home.timeZoneNotice")
+        XCTAssertTrue(message.waitToExist(timeout: 10), "no time-zone notice on Home")
 
         message.tap()
         let usePhone = app.menuItem("home.timeZoneNotice.usePhone", englishLabel: "Use my iPhone's time zone")
@@ -56,7 +77,7 @@ final class TimeZoneNoticeUITests: XCTestCase {
         let link = app.menuItem("calendar.timeZoneNotice.languageRegion", englishLabel: "Language and region")
         XCTAssertTrue(link.waitToExist(timeout: 5), "the choices did not open")
         XCTAssertTrue(
-            app.menuItem("calendar.timeZoneNotice.usePhone", englishLabel: "Use my iPhone's time zone").exists
+            app.menuItem("calendar.timeZoneNotice.chooseZone", englishLabel: "Business time zone").exists
         )
         link.tap()
 

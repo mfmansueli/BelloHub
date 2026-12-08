@@ -73,6 +73,7 @@ struct TimeZoneNoticeViewModelTests {
         let mismatch = try #require(world.viewModel.mismatch(now: TestClock.now))
         #expect(mismatch.phoneAheadMinutes == 300)
         #expect(world.viewModel.showsRegionNote(for: mismatch))
+        #expect(world.viewModel.phoneAction(for: mismatch) == .chooseInLanguageRegion, "Rome is not a Brazilian zone")
     }
 
     @Test("Another Brazilian zone: the notice shows without the region note")
@@ -82,6 +83,7 @@ struct TimeZoneNoticeViewModelTests {
         let mismatch = try #require(world.viewModel.mismatch(now: TestClock.now))
         #expect(mismatch.phoneAheadMinutes == -60)
         #expect(!world.viewModel.showsRegionNote(for: mismatch))
+        #expect(world.viewModel.phoneAction(for: mismatch) == .usePhoneZone)
     }
 
     @Test("Nothing shows with the same hour, before her profile exists (setup), or when the notice is off")

@@ -47,6 +47,15 @@ final class TimeZoneNoticeViewModel {
         )
     }
 
+    /// What the iPhone choice does: save the iPhone's zone, or open Language and region at the time zone row when that
+    /// zone is not one of her business country's (`TimeZoneNoticePhoneAction`, D215).
+    func phoneAction(for mismatch: TimeZoneMismatch) -> TimeZoneNoticePhoneAction {
+        TimeZoneNoticePhoneAction.action(
+            phoneZoneID: mismatch.pair.phoneZoneID, businessRegionCode: profile.profile?.regionCode,
+            regions: notice.regions
+        )
+    }
+
     // MARK: - Actions
 
     /// "Keep it": hides the notice until one of the two zones changes.
