@@ -25,7 +25,7 @@ struct FormImportChunksTests {
             item("Do you smoke?", kind: .yesNo, line: 2),
             item("Please answer in capitals.", review: .unclear, line: 3),
             item("Habits", review: .unclear, line: 4),
-            item("Name", review: .alreadyKnown, line: 5)
+            item("Name", line: 5)
         ], leftOut: [])
     }
 
@@ -63,7 +63,7 @@ struct FormImportChunksTests {
         ], into: draft, asked: checks)
         #expect(merged.questions.map(\.question.text) == ["Skin type?", "Do you smoke?", "Habits", "Name"])
         #expect(merged.questions.map(\.question.kind) == [.singleChoice, .yesNo, .section, .text])
-        #expect(merged.questions.map(\.review) == [nil, nil, nil, .alreadyKnown])
+        #expect(merged.questions.map(\.review) == [nil, nil, nil, nil])
         #expect(merged.leftOut.map(\.text) == ["Please answer in capitals."])
         #expect(merged.leftOut.map(\.reason) == [.notAQuestion])
     }

@@ -78,7 +78,6 @@ struct FormImportViewModelTests {
         #expect(viewModel.path == [.kind, .questions])
         #expect(viewModel.title == "Anamnesis form")
         #expect(viewModel.questions.map(\.question.kind) == [.text, .yesNo, .yesNo, .singleChoice, .signature])
-        #expect(viewModel.questions.first?.review == .alreadyKnown)
         #expect(viewModel.leftOut.isEmpty)
         #expect(viewModel.documentQuestionCount == 5)
 

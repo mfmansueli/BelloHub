@@ -37,7 +37,6 @@ enum FormImportWording {
     static func reviewReason(_ review: FormImportReview) -> LocalizedStringResource {
         switch review {
         case .choiceKind: LocalizedStringResource("formImport.review.reason.choiceKind")
-        case .alreadyKnown: LocalizedStringResource("formImport.review.reason.alreadyKnown")
         case .diagram: LocalizedStringResource("formImport.review.reason.diagram")
         case .tooLong: LocalizedStringResource("formImport.review.reason.tooLong")
         case .unclear: LocalizedStringResource("formImport.review.reason.unclear")
