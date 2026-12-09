@@ -265,7 +265,7 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     }
     if (hasItems && authorizedAt === null) {
       setAuthTried(true);
-      window.requestAnimationFrame(focusFirstInvalid);
+      focusFirstInvalid();
       return;
     }
     setBusy(true);
@@ -478,7 +478,7 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
             onDisabledPress={() => {
               setSignMissing(signLack);
               setProblemAt(step.index);
-              window.requestAnimationFrame(focusFirstInvalid);
+              focusFirstInvalid();
             }}
             onClick={() => { void proceed(); }}
             describedBy={lackText === null ? undefined : 'cl10-missing'}

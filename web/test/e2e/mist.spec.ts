@@ -35,12 +35,13 @@ test('choosing an option moves nothing', async ({ page, mock, slugFor }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const link = await mock.seedFormLink(slugFor('maria'), 'custom');
   await open(page, `/f/${link.token}`);
-  await page.getByTestId('cl10-start').click();
-  const boxes = () => page.locator('label.option').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().toJSON() as unknown));
-  // The question has arrived: its entrance is over.
-  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((item) => item.finished)));
+  await expect(page.getByTestId('cl10-step')).toBeVisible();
+  // In page coordinates: the tap may scroll the row out from under the bar, which is not the row moving.
+  const boxes = () => page.locator('label.option').evaluateAll((rows) => rows.map((row) => { const box = row.getBoundingClientRect(); return { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height }; }));
+  // The question has arrived: its entrance is over (the first page's mist keeps drifting behind it, and moves no row).
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((item) => !(item instanceof CSSAnimation && item.animationName.startsWith('mist-'))).map((item) => item.finished)));
   const before = await boxes();
-  await tap(page, `cl10-option-${CUSTOM_FORM.questions[0]?.options[1]?.id ?? ''}`);
+  await tap(page, `cl10-option-${CUSTOM_FORM.questions.filter((item) => item.kind !== 'section')[0]?.options[1]?.id ?? ''}`);
   // The row gives a little under the finger and comes back.
   await expect.poll(boxes).toEqual(before);
 });

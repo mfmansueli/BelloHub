@@ -88,22 +88,24 @@ async function addPhotos(page: Page, count: number): Promise<void> {
   await expect(page.locator('.req-thumb img')).toHaveCount(count);
 }
 
-async function openLink(page: Page, mock: Mock, slug: string, kind: 'requests' | 'consent', state: { selfie?: boolean; visit?: boolean } = {}): Promise<{ token: string; linkId: string }> {
+async function openLink(page: Page, mock: Mock, slug: string, kind: 'requests' | 'consent' | 'signed', state: { selfie?: boolean; visit?: boolean } = {}): Promise<{ token: string; linkId: string }> {
   const link = await mock.seedFormLink(slug, kind, state);
   await open(page, `/f/${link.token}`);
   return link;
 }
 
-/** From the intro to the review: two photos, the files given (if any), and a note in words. */
+/**
+ * From the first page to "Send": two photos, the files given (if any), and a note in words. One part only, so there is
+ * no review (D232, W6a): the last question carries the authorization and "Send".
+ */
 async function answerRequests(page: Page, files: { name: string; mimeType: string; buffer: Buffer }[] = []): Promise<void> {
-  await page.getByTestId('cl10-start').click();
   await addPhotos(page, 2);
   await page.getByTestId('cl10-continue').click();
   if (files.length > 0) await page.getByTestId('req-file-input').setInputFiles(files);
   await page.getByTestId('cl10-continue').click();
   await page.getByTestId('cl10-answer-text').fill(NOTE);
-  await page.getByTestId('cl10-continue').click();
-  await expect(page.getByTestId('cl10-review')).toBeVisible();
+  await expect(page.getByTestId('cl10-send')).toBeVisible();
+  await expect(page.getByTestId('cl10-review')).toHaveCount(0);
 }
 
 /** The envelopes the page posted, in order, with their kind and item id. */
@@ -159,8 +161,7 @@ test.describe('photo and file requests on a form link', () => {
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
     await expect(page.getByTestId('cl10-visit')).toContainText('December 10');
 
-    await page.getByTestId('cl10-start').click();
-    // D199: how to take them, in her words, under the step's title.
+    // D232 (W1): the first page is the first question. D199: how to take them, in her words, under the step's title.
     await expect(page.getByTestId('req-photo-details')).toHaveText('From the front and from each side, in daylight');
     await expect(page.getByTestId('req-photo-tip')).toBeVisible();
     // Required: one photo at least before "Continue".
@@ -185,10 +186,8 @@ test.describe('photo and file requests on a form link', () => {
     await expect(page.getByTestId('req-file-row-1')).toContainText('report.jpg');
     await page.getByTestId('cl10-continue').click();
     await page.getByTestId('cl10-answer-text').fill(NOTE);
-    await page.getByTestId('cl10-continue').click();
-
-    await expect(page.getByTestId('cl10-review-answer-0')).toHaveText(words('cl10.req.review.photos', { count: 2 }));
-    await expect(page.getByTestId('cl10-review-answer-1')).toHaveText(words('cl10.req.review.files', { count: 2 }));
+    // One part: no review; the authorization sits on the last question (W6a).
+    await expect(page.getByTestId('cl10-review')).toHaveCount(0);
     // Unticked at the start; without it, nothing leaves.
     // The last sentence, which names no one: Bello Hub cannot open them.
     await expect(page.getByTestId('req-auth')).toContainText(words('cl10.req.auth.text').split('. ').at(-1) ?? '');
@@ -285,16 +284,14 @@ test.describe('photo and file requests on a form link', () => {
     expect(most).toBe(1);
   });
 
-  test('removing a photo gives the tile back, focused; the steps and the review pass axe', async ({ page, mock, slugFor }) => {
+  test('removing a photo gives the tile back, focused; the steps and the last one with "Send" pass axe', async ({ page, mock, slugFor }) => {
     await openLink(page, mock, slugFor('maria'), 'requests');
-    await page.getByTestId('cl10-start').click();
     await addPhotos(page, 2);
     await page.getByTestId('req-photo-remove-0').click();
     await expect(page.locator('.req-thumb img')).toHaveCount(1);
     await expect(page.getByTestId('req-photo-add')).toBeFocused();
     await expect(page.getByTestId('req-photo-remove-0')).toHaveAttribute('aria-label', 'Remove photo 1');
     expect(await axe(page)).toEqual([]);
-    await page.getByTestId('cl10-continue').click();
     await page.getByTestId('cl10-continue').click();
     await page.getByTestId('cl10-continue').click();
     await expect(page.getByTestId('req-auth')).toBeVisible();
@@ -321,6 +318,22 @@ async function drawSignature(page: Page): Promise<void> {
   await page.mouse.down();
   for (let step = 1; step <= 12; step += 1) await page.mouse.move(box.x + box.width * (0.15 + step * 0.05), box.y + box.height * (0.6 - (step % 2) * 0.25));
   await page.mouse.up();
+}
+
+/** From the page's signature row to its own screen, a drawing (or her typed name), and "Done". */
+async function signOnScreen(page: Page, how: 'drawn' | 'typed' = 'drawn'): Promise<void> {
+  await page.getByTestId('cl11-signature-row').click();
+  await expect(page.getByTestId('cl11-signature-screen')).toBeVisible();
+  if (how === 'typed') await page.getByTestId('cl11-signature-mode').click();
+  else await drawSignature(page);
+  await page.getByTestId('cl11-signature-done').click();
+}
+
+/** The signature screen fits the window: no scroll either way. */
+async function expectNoScroll(page: Page): Promise<void> {
+  const sizes = await page.evaluate(() => ({ scroll: document.documentElement.scrollHeight, view: window.innerHeight, wide: document.documentElement.scrollWidth, width: window.innerWidth }));
+  expect(sizes.scroll).toBeLessThanOrEqual(sizes.view);
+  expect(sizes.wide).toBeLessThanOrEqual(sizes.width);
 }
 
 /** getUserMedia answered by a moving canvas (a stand-in front camera), or refused. */
@@ -382,7 +395,7 @@ test.describe('the consent a booking asks for after the health form (G7, D200)',
     expect(ofKind(await mock.inbox(slug), 'intake')).toHaveLength(1);
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
-    await drawSignature(page);
+    await signOnScreen(page);
     await page.getByTestId('cl11-sign').click();
 
     await expect(page.getByTestId('sealed-message')).toBeVisible();
@@ -406,37 +419,63 @@ test.describe('the consent a booking asks for after the health form (G7, D200)',
   });
 });
 
-test.describe('a consent by link', () => {
-  test('asks for the name, the agreement and the signature, then seals one signature with the hash of her words @core', async ({ page, mock, slugFor }) => {
+test.describe('a consent by link (D232: one page, the signature on its own screen)', () => {
+  test('"Sign" says what is missing; the signature screen takes a drawing, not a tap; one signature is sealed with the hash of her words @core', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     await openLink(page, mock, slug, 'consent', { visit: true });
     await expect(page.getByTestId('cl11-text')).toContainText('microneedling can leave the skin red');
     await expect(page.getByTestId('cl10-visit')).toContainText('December 10');
+    await expect(page.getByTestId('cl11-version')).toBeVisible();
     await expect(page.getByTestId('cl11-agree')).not.toBeChecked();
-    // No selfie asked: one step, and "Sign" is on it.
-    await expect(page.getByTestId('cl11-step')).toHaveCount(0);
+    await expect(page.getByTestId('cl11-signature-row')).toContainText(words('cl11.sign.row'));
 
-    await page.getByTestId('cl11-sign').click();
-    await expect(page.getByTestId('cl11-signer-name')).toBeFocused();
+    // Dimmed, still focusable, with one line of what is missing.
+    const sign = page.getByTestId('cl11-sign');
+    await expect(sign).toHaveAttribute('aria-disabled', 'true');
+    for (const key of ['cl11.missing.name', 'cl11.missing.agree', 'cl11.missing.signature']) await expect(page.getByTestId('cl11-missing')).toContainText(words(key));
+    await expect(sign).toHaveAttribute('aria-describedby', 'cl11-missing');
+    // Dimmed, not disabled: a tap still answers (Playwright waits for "enabled", so it is forced, as a finger is).
+    await sign.click({ force: true });
+    // Focus goes to the first thing missing, in the page's order: the tick comes before the name.
+    await expect(page.getByTestId('cl11-agree')).toBeFocused();
     await expect(page.locator('main')).toContainText(words('cl11.err.name'));
     await expect(page.locator('main')).toContainText(words('cl11.err.agree'));
-    await expect(page.locator('main')).toContainText(words('cl11.err.signature'));
+    await expect(page.getByTestId('cl11-signature-error')).toHaveText(words('cl11.err.signature'));
+    await expect(page.getByTestId('form-link-done')).toHaveCount(0);
 
     // One word is not a full name.
     await page.getByTestId('cl11-signer-name').fill('Ana');
     await tap(page, 'cl11-agree');
-    // A tap is not a signature.
-    await page.getByTestId('cl11-signature-pad').scrollIntoViewIfNeeded();
-    const box = await page.getByTestId('cl11-signature-pad').boundingBox();
+    await page.getByTestId('cl11-signature-row').click();
+    await expect(page.getByTestId('cl11-signature-screen')).toBeVisible();
+    await expect(page.locator('#page-title')).toBeFocused();
+    await expect(page.getByTestId('cl11-signature-name')).toHaveText('Ana');
+    // A tap is not a signature: "Done" stays dimmed and says so.
+    const pad = page.getByTestId('cl11-signature-pad');
+    const box = await pad.boundingBox();
     await page.mouse.click((box?.x ?? 0) + 20, (box?.y ?? 0) + 20);
-    await page.getByTestId('cl11-sign').click();
-    await expect(page.locator('main')).toContainText(words('cl11.err.name'));
-    await expect(page.locator('main')).toContainText(words('cl11.err.signature'));
-    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await expect(page.getByTestId('cl11-signature-done')).toHaveAttribute('aria-disabled', 'true');
+    await page.getByTestId('cl11-signature-done').click({ force: true });
+    await expect(page.getByTestId('cl11-signature-missing')).toHaveText(words('cl11.err.signature'));
     await page.getByTestId('cl11-signature-clear').click();
     await drawSignature(page);
-    await expect(page.getByTestId('cl11-signature-pad')).toHaveAttribute('data-signed', 'true');
-    await page.getByTestId('cl11-sign').click();
+    await expect(pad).toHaveAttribute('data-signed', 'true');
+    await page.getByTestId('cl11-signature-done').click();
+
+    // Back on the page: the signature as a row with "Redo"; "Cancel" on the screen keeps it as it was.
+    await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
+    await page.getByTestId('cl11-signature-redo').click();
+    await expect(pad).toHaveAttribute('data-signed', 'true');
+    await page.getByTestId('cl11-signature-clear').click();
+    await page.getByTestId('cl11-signature-cancel').click();
+    await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
+    await expect(page.getByTestId('cl11-missing')).toHaveText(words('cl11.missing', { list: words('cl11.missing.name') }));
+    await sign.click({ force: true });
+    await expect(page.locator('main')).toContainText(words('cl11.err.name'));
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await expect(page.getByTestId('cl11-missing')).toHaveCount(0);
+    await expect(sign).not.toHaveAttribute('aria-disabled', 'true');
+    await sign.click();
 
     await expect(page.getByTestId('form-link-done')).toContainText(words('cl11.done.title'));
     await expect(page.getByTestId('cl10-back-to-chat')).toBeVisible();
@@ -455,8 +494,9 @@ test.describe('a consent by link', () => {
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
     await expect(page.getByTestId('cl11-agree').locator('xpath=..')).toContainText(words('cl11.agreeGuardian'));
-    await drawSignature(page);
-    await page.getByTestId('cl11-sign').click();
+    await signOnScreen(page);
+    await expect(page.getByTestId('cl11-missing')).toContainText(words('cl11.missing.relation'));
+    await page.getByTestId('cl11-sign').click({ force: true });
     await expect(page.locator('main')).toContainText(words('cl11.err.relation'));
     await tap(page, 'cl11-relation-mother');
     await page.getByTestId('cl11-sign').click();
@@ -467,11 +507,15 @@ test.describe('a consent by link', () => {
   test('anyone who cannot draw signs with the typed name, which stays required', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     await openLink(page, mock, slug, 'consent');
+    await page.getByTestId('cl11-signature-row').click();
     await page.getByTestId('cl11-signature-mode').click();
-    await expect(page.getByTestId('cl11-signature-typed')).toContainText('Your name goes here');
+    await expect(page.getByTestId('cl11-signature-typed')).toContainText(words('cl11.sign.typedEmpty'));
+    await page.getByTestId('cl11-signature-done').click({ force: true });
+    await expect(page.getByTestId('cl11-signature-missing')).toHaveText(words('cl11.err.name'));
+    await page.getByTestId('cl11-signature-cancel').click();
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
-    await expect(page.getByTestId('cl11-signature-typed')).toContainText('Ana Souza');
     await tap(page, 'cl11-agree');
+    await signOnScreen(page, 'typed');
     expect(await axe(page)).toEqual([]);
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('form-link-done')).toBeVisible();
@@ -486,7 +530,7 @@ test.describe('a consent by link', () => {
     await openLink(page, mock, slug, 'consent');
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
-    await drawSignature(page);
+    await signOnScreen(page);
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('retry-hint')).toBeVisible();
     cut = false;
@@ -497,21 +541,24 @@ test.describe('a consent by link', () => {
     await signature(mock, slug);
   });
 
-  test('the selfie: a second step, the front camera only, no gallery, the camera off once taken (D191)', async ({ page, mock, slugFor }) => {
+  test('the selfie comes right after the signature, from the front camera only; the page then shows both with Redo (D191)', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     await fakeCamera(page, 'front');
     await openLink(page, mock, slug, 'consent', { selfie: true });
-    await expect(page.getByTestId('cl11-step')).toHaveText('Step 1 of 2');
+    await expect(page.getByTestId('cl11-signature-row')).toContainText(words('cl11.sign.rowSelfie'));
     await page.getByTestId('cl11-signer-name').fill('Marina Costa');
     await tap(page, 'cl11-agree');
-    await drawSignature(page);
-    await page.getByTestId('cl11-continue').click();
-    await expect(page.getByTestId('cl11-step')).toHaveText('Step 2 of 2');
+    await signOnScreen(page);
     await expect(page.getByTestId('cl11-selfie')).toContainText('So Maria knows it was you who signed.');
-    // No way to pick a picture: there is no file input on this step.
+    // No way to pick a picture: there is no file input while the camera works.
     await expect(page.locator('input[type="file"]')).toHaveCount(0);
-    await page.getByTestId('cl11-sign').click();
-    await expect(page.getByTestId('cl11-selfie-error')).toHaveText('Take the selfie to sign.');
+    // Back skips the signature screen: the page, signed, with the selfie still to take.
+    await page.goBack();
+    await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
+    await expect(page.getByTestId('cl11-missing')).toHaveText(words('cl11.missing', { list: words('cl11.missing.selfie') }));
+    await page.getByTestId('cl11-sign').click({ force: true });
+    await expect(page.getByTestId('cl11-selfie-error')).toHaveText(words('cl11.err.selfie'));
+    await page.getByTestId('cl11-selfie-row').click();
 
     await page.getByTestId('cl11-selfie-start').click();
     await expect(page.getByTestId('cl11-selfie-video')).toBeVisible();
@@ -522,6 +569,7 @@ test.describe('a consent by link', () => {
     await page.getByTestId('cl11-selfie-take').click();
     await expect(page.getByTestId('cl11-selfie-image')).toBeVisible();
     await expect(page.getByTestId('cl11-selfie-video')).toHaveCount(0);
+    await expect(page.getByTestId('cl11-selfie-redo')).toBeVisible();
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('form-link-done')).toBeVisible();
 
@@ -530,16 +578,32 @@ test.describe('a consent by link', () => {
     expect(metadataSegments(selfie)).toEqual([]);
   });
 
-  test('a blocked camera says how to allow it', async ({ page, mock, slugFor }) => {
+  test('a blocked camera says how to allow it, offers Try again and the camera app, whose photo is the selfie', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
     await fakeCamera(page, 'denied');
-    await openLink(page, mock, slugFor('maria'), 'consent', { selfie: true });
+    await openLink(page, mock, slug, 'consent', { selfie: true });
     await page.getByTestId('cl11-signer-name').fill('Marina Costa');
     await tap(page, 'cl11-agree');
-    await drawSignature(page);
-    await page.getByTestId('cl11-continue').click();
+    await signOnScreen(page);
     await page.getByTestId('cl11-selfie-start').click();
-    await expect(page.getByTestId('cl11-selfie-problem')).toHaveAttribute('data-problem', 'denied');
-    await expect(page.getByTestId('cl11-selfie-start')).toHaveText('Try again');
+    const help = page.getByTestId('cl11-camera-help');
+    await expect(help).toHaveAttribute('data-problem', 'denied');
+    await expect(help).toContainText(words('cl11.camera.title'));
+    await expect(page.getByTestId('cl11-camera-retry')).toBeVisible();
+    await expect(page.getByTestId('cl11-camera-app')).toBeVisible();
+    // The phone's own camera, front first, with no permission for the site.
+    const input = page.getByTestId('cl11-camera-input');
+    await expect(input).toHaveAttribute('capture', 'user');
+    await expect(input).toHaveAttribute('accept', 'image/*');
+    expect(await axe(page)).toEqual([]);
+    await input.setInputFiles({ name: 'IMG_0001.jpg', mimeType: 'image/jpeg', buffer: await cameraPhoto(page, 3000, 2000) });
+    await expect(page.getByTestId('cl11-selfie-image')).toBeVisible();
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+    const selfie = Buffer.from(String((await signature(mock, slug))['selfieJpeg']), 'base64');
+    expect(jpegSize(selfie)).toEqual({ width: 720, height: 720 });
+    expect(metadataSegments(selfie)).toEqual([]);
+    expect(selfie.includes(SECRET_PLACE)).toBe(false);
   });
 
   test('leaving with something written or drawn asks first, as her own form does; Back goes to the step before', async ({ page, mock, slugFor }) => {
@@ -548,20 +612,21 @@ test.describe('a consent by link', () => {
     await open(page, `/f/${token}`);
     await page.getByTestId('cl11-signer-name').fill('Marina Costa');
     await tap(page, 'cl11-agree');
-    await drawSignature(page);
-    await page.getByTestId('cl11-continue').click();
-    await expect(page.getByTestId('cl11-step')).toHaveText('Step 2 of 2');
-    // Back: the step before, with everything still there.
+    await page.getByTestId('cl11-signature-row').click();
+    // Back from the signature screen: the page, with everything still there.
     await page.goBack();
-    await expect(page.getByTestId('cl11-step')).toHaveText('Step 1 of 2');
     await expect(page.getByTestId('cl11-signer-name')).toHaveValue('Marina Costa');
+    await signOnScreen(page);
+    await expect(page.getByTestId('cl11-selfie')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
     await page.goBack();
     const sheet = page.getByTestId('form-leave');
     await expect(sheet).toBeVisible();
     await page.getByTestId('form-leave-stay').click();
     await expect(sheet).toBeHidden();
     await expect(page.getByTestId('cl11-signer-name')).toHaveValue('Marina Costa');
-    await expect(page.getByTestId('cl11-signature-pad')).toHaveAttribute('data-signed', 'true');
+    await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
     await page.goBack();
     await expect(sheet).toBeVisible();
     await page.getByTestId('form-leave-go').click();
@@ -585,8 +650,7 @@ test.describe('a consent by link', () => {
       const link = await openLink(page, mock, slugFor('maria'), 'consent', { selfie: true });
       await page.getByTestId('cl11-signer-name').fill('Marina Costa');
       await tap(page, 'cl11-agree');
-      await drawSignature(page);
-      await page.getByTestId('cl11-continue').click();
+      await signOnScreen(page);
       await expect(page.getByTestId('cl11-phone')).toBeVisible();
       await expect(page.getByTestId('cl11-qr')).toHaveAttribute('aria-label', 'QR code that opens this page on a phone');
       await expect(page.getByTestId('cl11-phone')).toContainText(`/f/${link.token}`);
@@ -595,6 +659,101 @@ test.describe('a consent by link', () => {
   });
 });
 
+test.describe('the signature screen', () => {
+  test.skip(({ lowEnd }) => lowEnd, 'the page is the same');
+
+  test('standing up it suggests turning the phone; turned, the drawing is kept, scaled, and nothing scrolls', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openLink(page, mock, slug, 'consent');
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await tap(page, 'cl11-agree');
+    await page.getByTestId('cl11-signature-row').click();
+    await expect(page.getByTestId('cl11-signature-turn')).toBeVisible();
+    await drawSignature(page);
+    const pad = page.getByTestId('cl11-signature-pad');
+    const tall = await pad.boundingBox();
+    expect((tall?.width ?? 0) / (tall?.height ?? 1)).toBeCloseTo(3, 0);
+    const inkTall = await pad.locator('path.sig-ink').getAttribute('d');
+    await expectNoScroll(page);
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.getByTestId('cl11-signature-turn')).toBeHidden();
+    await expect(pad).toHaveAttribute('data-signed', 'true');
+    const wide = await pad.boundingBox();
+    expect((wide?.width ?? 0) / (wide?.height ?? 1)).toBeCloseTo(3, 0);
+    expect(wide?.width ?? 0).toBeGreaterThan(tall?.width ?? 0);
+    // The strokes live in the pad's own units: the same path, drawn larger.
+    expect(await pad.locator('path.sig-ink').getAttribute('d')).toBe(inkTall);
+    await expectNoScroll(page);
+    for (const id of ['cl11-signature-done', 'cl11-signature-clear', 'cl11-signature-cancel']) {
+      const button = await page.getByTestId(id).boundingBox();
+      expect(button?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect((button?.y ?? 0) + (button?.height ?? 0)).toBeLessThanOrEqual(390);
+    }
+    await page.getByTestId('cl11-signature-done').click();
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+    expect(pngSize((await signature(mock, slug))['signaturePng'])).toEqual([900, 300]);
+  });
+
+  test('the signature step of her own form opens the same screen, and the drawing travels in the sealed answer (W5)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    await openLink(page, mock, slug, 'signed');
+    await page.getByTestId('cl10-continue').click();
+    await expect(page.getByTestId('cl10-signature-text')).toContainText('I declare that the information above is true.');
+    // One part: "Send" is on this step, dimmed until it is signed.
+    const send = page.getByTestId('cl10-send');
+    await expect(send).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByTestId('cl10-missing')).toBeVisible();
+    await page.getByTestId('cl10-signer-name').fill('Ana Souza');
+    await page.getByTestId('cl10-signature-row').click();
+    await expect(page.getByTestId('cl11-signature-screen')).toBeVisible();
+    await drawSignature(page);
+    await page.getByTestId('cl11-signature-done').click();
+    await expect(page.getByTestId('cl10-signature-redo')).toBeVisible();
+    await expect(send).not.toHaveAttribute('aria-disabled', 'true');
+    await send.click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+    const answer = ofKind(await mock.inbox(slug), 'form')[0];
+    const signed = (answer?.payload['answers'] as { value: { signature?: { name: string; png: string } } }[]).find((item) => item.value.signature !== undefined);
+    expect(signed?.value.signature?.name).toBe('Ana Souza');
+    expect(signed?.value.signature?.png.length ?? 0).toBeGreaterThan(100);
+  });
+});
+
+/** Browser by browser (W7e): the steps that allow the camera where she is, never assuming an iPhone or Safari. */
+const BROWSERS = [
+  { name: 'Safari on an iPhone', browser: 'iosSafari', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', steps: ['cl11.camera.iosSafari.1', 'cl11.camera.iosSafari.2'] },
+  { name: 'Chrome on an iPhone', browser: 'iosApp', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1', steps: ['cl11.camera.iosApp.1'], app: 'Chrome' },
+  { name: 'Chrome on Android', browser: 'android', userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', steps: ['cl11.camera.android.1', 'cl11.camera.android.2'] },
+  { name: 'Samsung Internet', browser: 'android', userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36', steps: ['cl11.camera.android.1', 'cl11.camera.android.2'] },
+  { name: 'an app on an iPhone that names no browser', browser: 'unknown', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', steps: [] },
+] as const;
+
+for (const each of BROWSERS) {
+  test.describe(`a blocked camera in ${each.name}`, () => {
+    test.use({ userAgent: each.userAgent });
+    test.skip(({ browserName, lowEnd }) => browserName !== 'chromium' || lowEnd, 'the browser is told by its user agent; one engine is enough');
+
+    test('shows the steps for that browser', async ({ page, mock, slugFor }) => {
+      await fakeCamera(page, 'denied');
+      await openLink(page, mock, slugFor('maria'), 'consent', { selfie: true });
+      await page.getByTestId('cl11-signer-name').fill('Marina Costa');
+      await tap(page, 'cl11-agree');
+      await signOnScreen(page, 'typed');
+      await page.getByTestId('cl11-selfie-start').click();
+      const help = page.getByTestId('cl11-camera-help');
+      await expect(help).toHaveAttribute('data-browser', each.browser);
+      for (const key of each.steps) await expect(page.getByTestId('cl11-camera-steps')).toContainText(words(key));
+      if ('app' in each) await expect(page.getByTestId('cl11-camera-steps')).toContainText(words('cl11.camera.iosApp.2', { app: each.app }));
+      if (each.browser === 'unknown') await expect(page.getByTestId('cl11-camera-generic')).toHaveText(words('cl11.camera.generic'));
+      await expect(page.getByTestId('cl11-camera-retry')).toBeVisible();
+      await expect(page.getByTestId('cl11-camera-app')).toBeVisible();
+    });
+  });
+}
+
 test.describe('Arabic, right to left', () => {
   test.use({ locale: 'ar' });
 
@@ -602,7 +761,6 @@ test.describe('Arabic, right to left', () => {
     const slug = slugFor('maria');
     await openLink(page, mock, slug, 'requests');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await page.getByTestId('cl10-start').click();
     await addPhotos(page, 2);
     await noHorizontalScroll(page);
     await page.getByTestId('cl10-continue').click();
@@ -610,7 +768,6 @@ test.describe('Arabic, right to left', () => {
     // Her file's Latin name is isolated inside the right-to-left row.
     await expect(page.getByTestId('req-file-row-0').locator('bdi')).toHaveText('blood-test.pdf');
     await noHorizontalScroll(page);
-    await page.getByTestId('cl10-continue').click();
     await page.getByTestId('cl10-continue').click();
     await tap(page, 'req-auth-box');
     await page.getByTestId('cl10-send').click();
@@ -621,7 +778,10 @@ test.describe('Arabic, right to left', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
+    await page.getByTestId('cl11-signature-row').click();
     await drawSignature(page);
+    await noHorizontalScroll(page);
+    await page.getByTestId('cl11-signature-done').click();
     await noHorizontalScroll(page);
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('form-link-done')).toBeVisible();

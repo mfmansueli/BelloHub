@@ -125,11 +125,12 @@ export class Mock {
 
   /**
    * FORMS-B: a form link her app made for one client: her own form (`custom`), her form with a photo and a file request
-   * (`requests`, D188), one of her consents (`consent`, with `selfie` when it asks for one) or her health form.
+   * (`requests`, D188), one of her consents (`consent`, with `selfie` when it asks for one), her form ending in a
+   * signature step (`signed`, D232 W5) or her health form.
    */
   seedFormLink(
     slug: string,
-    kind: 'custom' | 'health' | 'requests' | 'consent',
+    kind: 'custom' | 'health' | 'requests' | 'consent' | 'signed',
     state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean } = {},
   ): Promise<{ token: string; linkId: string }> {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });

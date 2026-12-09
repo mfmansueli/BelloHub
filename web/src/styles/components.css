@@ -381,9 +381,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 
 /* F3, the consent: her text as she wrote it (line breaks kept), the finger signature and the selfie (D191). */
 .consent-text p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
-.sig-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-row); }
 .sig-pad { position: relative; inline-size: 100%; aspect-ratio: 3; border-radius: var(--radius-input); border: 1.5px solid var(--field-border); background: var(--surface); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
-.sig-pad[aria-invalid='true'] { border-color: var(--coral-text); }
 .sig-pad svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 .sig-ink { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .sig-hint { position: absolute; inset-inline: 0; inset-block-start: 38%; text-align: center; color: var(--ink-2); font-size: var(--fs-meta); pointer-events: none; }
@@ -449,6 +447,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sig-actions .sig-error { flex-basis: 100%; margin: 0; min-block-size: 0; }
 .sig-actions .sig-error:empty { display: none; }
 .sig-actions > .link-button { margin-inline-end: auto; }
+.sig-top > .link-button, .sig-actions > .link-button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; }
 @media (orientation: landscape) {
   .sig-turn { display: none; }
   .sig-main { grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-lg); }

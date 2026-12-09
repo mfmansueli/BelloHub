@@ -33,7 +33,7 @@ import { GEOGRAPHIC_CALLING_CODES } from '../../phone-engine/generated/callingCo
 import { callingCodeOf } from '../../phone-engine/src/canonical';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
-import { CONSENT, CUSTOM_FORM, REQUEST_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
+import { CONSENT, CUSTOM_FORM, REQUEST_FORM, SIGNED_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
 import { DEFAULT_RULES, freeSlots, isFree, type Busy, type SlotRules } from './slots';
 
 const MINUTE = 60_000;
@@ -149,7 +149,7 @@ interface FormLink {
   slug: string;
   linkId: string;
   /** D188: `requests` is her own form with a photo and a file request; `consent` one of her consents to sign. */
-  kind: 'custom' | 'health' | 'requests' | 'consent';
+  kind: 'custom' | 'health' | 'requests' | 'consent' | 'signed';
   expiresAt: number;
   /** D191: the consent asks for a selfie. */
   selfie?: boolean;
@@ -1108,6 +1108,8 @@ export class MockApi {
           ? { kind: 'custom', form: CUSTOM_FORM }
           : link.kind === 'requests'
             ? { kind: 'custom', form: REQUEST_FORM }
+            : link.kind === 'signed'
+              ? { kind: 'custom', form: SIGNED_FORM }
             : link.kind === 'consent'
               ? { kind: 'consent', consent: { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: link.selfie === true } }
               : { kind: 'health', formVersion: 1, template: TEMPLATE },
@@ -1121,7 +1123,7 @@ export class MockApi {
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (envelope.kind === 'formPhoto' || envelope.kind === 'formFile') return this.submitFormItem(link, envelope as SealedEnvelope);
     // Her own form seals kind 'form', the health form kind 'intake' (contract section 3), a consent 'consentSignature'.
-    const expected = link.kind === 'custom' || link.kind === 'requests' ? 'form' : link.kind === 'consent' ? 'consentSignature' : 'intake';
+    const expected = link.kind === 'custom' || link.kind === 'requests' || link.kind === 'signed' ? 'form' : link.kind === 'consent' ? 'consentSignature' : 'intake';
     if (envelope.kind !== expected) throw new MockError('KIND_MISMATCH');
     const inbox = this.keyOf(link.slug);
     if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');

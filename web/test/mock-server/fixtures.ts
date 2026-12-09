@@ -51,7 +51,9 @@ export const CUSTOM_FORM: PublicForm = {
   version: 3,
   title: 'Skin follow-up',
   details: 'Your answers help prepare your next visit.',
+  // Two parts (D232, W2a and W6a): her headings label the steps, and the review groups the answers by them.
   questions: [
+    { id: 'a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d', text: 'Your skin', kind: 'section', isRequired: false, options: [], section: { level: 1 } },
     {
       id: '0b9a8c7d-6e5f-4a3b-9c2d-1e0f2a3b4c5d',
       text: 'How has your skin felt during the day?',
@@ -84,6 +86,7 @@ export const CUSTOM_FORM: PublicForm = {
         { id: 'F0F00000-0000-4000-8000-000000000002', text: '' },
       ],
     },
+    { id: 'b1c2d3e4-f5a6-4b7c-9d8e-9f0a1b2c3d4e', text: 'Habits', kind: 'section', isRequired: false, options: [], section: { level: 1 } },
     { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many hours a day are you in the sun?', kind: 'number', isRequired: false, options: [] },
     { id: '4f5a6b7c-8d9e-4f0a-9b2c-3d4e5f6a7b8c', text: 'Did you start a new product? Which one?', kind: 'text', isRequired: false, options: [] },
   ],
@@ -102,6 +105,18 @@ export const REQUEST_FORM: PublicForm = {
     { id: '8b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e', text: 'Photos of your face', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'before', count: 2, showsTips: true, details: 'From the front and from each side, in daylight' } },
     { id: '9c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f', text: 'Recent exams', kind: 'file', isRequired: false, options: [], file: { count: 2 } },
     { id: 'ad5e6f7a-8b9c-4d0e-9f2a-3b4c5d6e7f80', text: 'Anything we should know?', kind: 'text', isRequired: false, options: [] },
+  ],
+};
+
+/** D232 (W5): her own form ending in a signature step, which opens the same signature screen as a consent. */
+export const SIGNED_FORM: PublicForm = {
+  formID: 'c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f',
+  version: 1,
+  title: 'Treatment record',
+  details: '',
+  questions: [
+    { id: 'd4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f7a', text: 'Anything we should know?', kind: 'text', isRequired: false, options: [] },
+    { id: 'e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a8b', text: 'I declare that the information above is true.', kind: 'signature', isRequired: true, options: [] },
   ],
 };
 

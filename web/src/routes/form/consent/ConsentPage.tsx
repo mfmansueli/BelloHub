@@ -179,7 +179,7 @@ export function ConsentPage({ professional, consent, originalUrl, visit, step, o
             disabled={missing !== null}
             onDisabledPress={() => {
               setTried(true);
-              window.requestAnimationFrame(focusFirstInvalid);
+              focusFirstInvalid();
             }}
             onClick={sign}
             describedBy={missing === null ? undefined : 'cl11-missing'}

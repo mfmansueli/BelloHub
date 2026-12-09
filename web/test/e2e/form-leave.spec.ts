@@ -10,7 +10,9 @@ import { expect, noHorizontalScroll, open, tap, test, type Mock } from './suppor
 const SECRET = 'SECRET-ANSWER-9d41c7';
 const HOUR = 60;
 const BEFORE = '/help';
-const optionId = (question: number, index: number): string => CUSTOM_FORM.questions[question]?.options[index]?.id ?? '';
+/** The questions she answers, one per step: her form without its headings. */
+const STEPS = CUSTOM_FORM.questions.filter((item) => item.kind !== 'section');
+const optionId = (question: number, index: number): string => STEPS[question]?.options[index]?.id ?? '';
 
 /** A page, then the form: Back has somewhere to go, and a full page load to get there. */
 async function openAfterAnotherPage(page: Page, path: string): Promise<void> {
@@ -29,7 +31,6 @@ const next = (page: Page): Promise<void> => page.getByTestId('cl10-continue').cl
 const isOn = (page: Page, number: number): Promise<void> => expect(page.getByTestId('cl10-step')).toContainText(`Question ${String(number)} of 5`);
 
 async function answerThree(page: Page): Promise<void> {
-  await page.getByTestId('cl10-start').click();
   await tap(page, `cl10-option-${optionId(0, 1)}`);
   await next(page);
   await tap(page, `cl10-option-${optionId(1, 0)}`);
@@ -108,8 +109,9 @@ test.describe("the browser's Back inside her own form", () => {
     await isOn(page, 2);
     await page.goBack();
     await isOn(page, 1);
+    // The first question is the first page (D232): one more Back would leave, so with answers it asks.
     await page.goBack();
-    await expect(page.getByTestId('cl10-intro')).toBeVisible();
+    await expect(page.getByTestId('form-leave')).toBeVisible();
   });
 
   test('from the review it goes to the last question; after "Change" it goes back to the review', async ({ page, mock, slugFor }) => {
@@ -146,7 +148,7 @@ test.describe('leaving a form', () => {
     const warnings = watchWarnings(page);
     await openCustom(page, mock, slugFor('maria'));
     await answerThree(page);
-    for (let step = 0; step < 4; step += 1) {
+    for (let step = 0; step < 3; step += 1) {
       await page.goBack();
     }
     const sheet = page.getByTestId('form-leave');
@@ -154,9 +156,7 @@ test.describe('leaving a form', () => {
     await expect(page.getByTestId('form-leave-stay')).toBeFocused();
     await page.getByTestId('form-leave-stay').click();
     await expect(sheet).toBeHidden();
-    await page.getByTestId('cl10-start').click();
     await expect(page.getByTestId(`cl10-option-${optionId(0, 1)}`)).toBeChecked();
-    await page.goBack();
     await page.goBack();
     await expect(sheet).toBeVisible();
     await expectNothingKept(page);
@@ -169,19 +169,17 @@ test.describe('leaving a form', () => {
   test('Escape stays', async ({ page, mock, slugFor }) => {
     await openCustom(page, mock, slugFor('maria'));
     await answerThree(page);
-    for (let step = 0; step < 4; step += 1) await page.goBack();
+    for (let step = 0; step < 3; step += 1) await page.goBack();
     await expect(page.getByTestId('form-leave')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('form-leave')).toBeHidden();
-    await page.getByTestId('cl10-start').click();
     await expect(page.getByTestId(`cl10-option-${optionId(0, 1)}`)).toBeChecked();
   });
 
   test('without answers it leaves without asking', async ({ page, mock, slugFor }) => {
     await openCustom(page, mock, slugFor('maria'));
-    await page.getByTestId('cl10-start').click();
-    await page.goBack();
-    await expect(page.getByTestId('cl10-intro')).toBeVisible();
+    // The first page is the first question (D232): nothing chosen, so Back leaves at once.
+    await isOn(page, 1);
     await page.evaluate(() => { window.history.back(); });
     await page.waitForURL(`**${BEFORE}`);
   });
@@ -201,7 +199,6 @@ test.describe('leaving a form', () => {
   test('a refresh and a closed tab warn only with answers', async ({ page, mock, slugFor }) => {
     const warnings = watchWarnings(page);
     await openCustom(page, mock, slugFor('maria'));
-    await page.getByTestId('cl10-start').click();
     await page.reload();
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
     expect(warnings).toEqual([]);
@@ -442,12 +439,10 @@ test.describe('her words on an Arabic page', () => {
     };
     await check(CUSTOM_FORM.title);
     await check(CUSTOM_FORM.details);
-    await page.getByTestId('cl10-start').click();
-    await check(CUSTOM_FORM.questions[0]?.text ?? '');
-    await check(CUSTOM_FORM.questions[0]?.options[0]?.text ?? '');
-    await page.goBack();
+    await check(STEPS[0]?.text ?? '');
+    await check(STEPS[0]?.options[0]?.text ?? '');
     await answerAll(page);
-    await check(CUSTOM_FORM.questions[4]?.text ?? '');
+    await check(STEPS[4]?.text ?? '');
     await mock.endFormLink(token, 'cancelled');
     await page.getByTestId('cl10-send').click();
     await expect(page.getByTestId('kept-answers')).toBeVisible();

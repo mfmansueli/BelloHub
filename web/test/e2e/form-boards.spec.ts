@@ -9,7 +9,8 @@ import { CUSTOM_FORM } from '../mock-server/fixtures';
 import { expect, open, tap, test } from './support';
 
 const folder = process.env['BOARDS_DIR'] ?? '';
-const optionId = (question: number, index: number): string => CUSTOM_FORM.questions[question]?.options[index]?.id ?? '';
+// Her headings are not steps: the steps are the questions she answers.
+const optionId = (question: number, index: number): string => CUSTOM_FORM.questions.filter((item) => item.kind !== 'section')[question]?.options[index]?.id ?? '';
 
 async function shot(page: Page, code: string): Promise<void> {
   await page.screenshot({ path: resolve(folder, `board-${code}.png`) });
@@ -24,10 +25,9 @@ test.describe('the boards of the form link page', () => {
     const link = await mock.seedFormLink(slugFor('maria'), 'custom');
     await open(page, `/f/${link.token}`);
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
-    await shot(page, '4A');
-    await page.getByTestId('cl10-start').click();
+    // D232 (W1): the first page is the first question, so 4A and 4B are one picture now.
     await expect(page.getByTestId('cl10-step')).toBeVisible();
-    await shot(page, '4B');
+    await shot(page, '4A');
     const next = () => page.getByTestId('cl10-continue').click();
     await next();
     await expect(page.getByRole('alert')).toBeVisible();
