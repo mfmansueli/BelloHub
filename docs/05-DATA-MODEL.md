@@ -34,7 +34,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 | `ClientCheckin` | `feeling`, `note` |
 | `Client` | `importantNote`, `rememberedLines` (dated lines to remember always: text, since, the visit or the answer it came from; optional, added in W8; the note is never rewritten into them; an older app version that saves the client again drops them), `allergies`, `sensitivities`, `preferences`, `recurringRequests`, `stopReason`, `fieldEntries` (her client-level record fields, D128) |
 | `Photo` | `image`, `thumbnail` (encrypted file bytes in `externalStorage`); `captureSettings` (the light and zoom it was taken with, D143f) |
-| `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09), `atClientHome` (a home visit booked through her link, D116: it says where a client is seen) |
+| `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09), `atClientHome` (a home visit booked through her link, D116: it says where a client is seen), `visitAddress` (the address the client sent sealed for a home visit, D236) |
 | `TimeBlock` | `reason` |
 | `SavedOption` | `name` (a saved sensitivity can be health information) |
 | `SessionPlan` | `name` (her name for a plan can say what it treats), `notes` |
