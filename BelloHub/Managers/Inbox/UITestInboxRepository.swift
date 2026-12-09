@@ -315,7 +315,6 @@ actor UITestInboxRepository: InboxRepository {
         devices.removeAll { $0 == fcmToken }
     }
 }
-#endif
 
 extension UITestInboxRepository {
     /// What the scenario's clients sealed: Helena's health form (and the mailbox items or her photos when asked), or
@@ -331,3 +330,4 @@ extension UITestInboxRepository {
         return fixtures
     }
 }
+#endif
