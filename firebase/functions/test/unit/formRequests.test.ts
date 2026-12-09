@@ -142,9 +142,9 @@ describe('the new sealed kinds (D188)', () => {
     v: 1, suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305', keyId: 'abcdefghijk', kind, itemId: LINK, enc: 'A'.repeat(43), ct
   });
 
-  it('accepts formPhoto, formFile and consentSignature envelopes', () => {
-    expect(MAILBOX_KINDS).toEqual(['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature']);
-    for (const kind of ['formPhoto', 'formFile', 'consentSignature']) expect(EnvelopeSchema.safeParse(envelope(kind)).success).toBe(true);
+  it('accepts formPhoto, formFile, consentSignature and (D236) address envelopes', () => {
+    expect(MAILBOX_KINDS).toEqual(['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature', 'address']);
+    for (const kind of ['formPhoto', 'formFile', 'consentSignature', 'address']) expect(EnvelopeSchema.safeParse(envelope(kind)).success).toBe(true);
     expect(EnvelopeSchema.safeParse(envelope('video')).success).toBe(false);
   });
 
@@ -208,13 +208,11 @@ describe('pushes for the new kinds (D188, D67)', () => {
   });
 });
 
-describe('the consent a booking asks for (G7, D200)', () => {
+describe('the health form published for the booking page (D235)', () => {
   const template = { questions: [{ key: 'allergies' }] };
 
-  it('publishes her consent with the health form, hash checked, and keeps a form without one as before', () => {
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent() }).success).toBe(true);
+  it('takes the questions only: no consent goes with it, the booking page never asks for a signature', () => {
     expect(IntakePublishSchema.safeParse({ formVersion: 2, template }).success).toBe(true);
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent('Words', { textHash: consentTextHash('Other') }) }).success).toBe(false);
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: { en: { text: 'An older consent map' } } }).success).toBe(false);
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent() }).success).toBe(false);
   });
 });

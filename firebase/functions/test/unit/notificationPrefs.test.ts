@@ -95,6 +95,13 @@ describe('pushDelivery (SET-02)', () => {
     expect(aps.apns?.payload?.aps).toEqual({ contentAvailable: true });
   });
 
+  it('only wakes the app for the address of a home visit, whatever her choices (D236)', () => {
+    const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
+    const context = { mailboxKind: 'address' as const };
+    expect(pushDelivery(undefined, mailbox, local(10), context)).toBe('silent');
+    expect(pushDelivery(prefs(), mailbox, local(10), context)).toBe('silent');
+  });
+
   it('rings a data request even with Client check-ins off, passive only inside quiet hours (D71)', () => {
     const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
     expect(pushDelivery(prefs({ clientCheckIns: false }), mailbox, local(10), { mailboxKind: 'datarequest' })).toBe('alert');

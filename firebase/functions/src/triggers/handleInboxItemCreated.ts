@@ -10,7 +10,8 @@ import type { PushMessage } from '../push/PushSender.js';
  * item's kind decides that and never reaches the payload. An answer through a form link (FORMS-B, kind `form`, or
  * `intake` from a health-form link) rings like a health form: the same alert, never the client or the form. D188: a
  * photo or a file sent with a form answer (`formPhoto`, `formFile`) only wakes the app (the answer rings once); a
- * consent signed by link (`consentSignature`) rings with "A client signed a consent", never who or which.
+ * consent signed by link (`consentSignature`) rings with "A client signed a consent", never who or which. The address of
+ * a home visit (`address`, D236) only wakes the app: its booking or its move rings on its own.
  */
 export async function handleInboxItemCreated(deps: Deps, ownerUid: string, itemId: string, kind?: InboxItemDoc['kind']): Promise<void> {
   const message: PushMessage = { kind: 'mailbox', id: itemId, ...(kind === 'consentSignature' ? { mailboxEvent: 'signed' as const } : {}) };

@@ -63,7 +63,8 @@ export function isToday(startsAt: number, timeZone: string, now: number): boolea
  * cancellation; a request, a move, a confirmation, a reschedule request and the waitlist always come. A new mailbox
  * item (D67) always wakes the app; a check-in with her "Client check-ins" off rings nothing (`silent`), while a data
  * request rings whatever that switch says (D71: it starts a legal deadline). A client's photo (`avatar`, D177) never
- * rings: it only wakes the app; nor does a photo or a file sent with a form answer (D188), whose answer rings once. A
+ * rings: it only wakes the app; nor does a photo or a file sent with a form answer (D188), whose answer rings once, nor
+ * the address of a home visit (D236), which comes with its booking or its move. A
  * consent signed by link rings with its own generic words (`mailbox.signed`). Inside her quiet hours what comes is
  * passive. Pure: `now` is a parameter.
  */
@@ -73,6 +74,8 @@ export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: P
   if (message.kind === 'mailbox' && context.mailboxKind === 'checkin' && prefs?.clientCheckIns === false) return 'silent';
   // D177: a client's photo of herself is not worth a ring (D67 notice levels): it only wakes the app, at any hour.
   if (message.kind === 'mailbox' && context.mailboxKind === 'avatar') return 'silent';
+  // D236: the address of a home visit comes with the booking or its move, which ring on their own.
+  if (message.kind === 'mailbox' && context.mailboxKind === 'address') return 'silent';
   // D188: each photo or file of a form answer only wakes the app; the answer that comes last rings once for all of them.
   if (message.kind === 'mailbox' && (context.mailboxKind === 'formPhoto' || context.mailboxKind === 'formFile')) return 'silent';
   if (!prefs) return 'alert';

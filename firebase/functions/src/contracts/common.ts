@@ -109,9 +109,10 @@ export const InboxKeySchema = z.strictObject({
 
 /**
  * Every kind of sealed item (docs/06 section 3.4). D188: `formPhoto` and `formFile` (one photo or file of a form link,
- * each in its own envelope) and `consentSignature` (a consent signed by link, D191).
+ * each in its own envelope) and `consentSignature` (a consent signed by link, D191). D236: `address`, the client's
+ * address for a home visit, sent through the booking's own link.
  */
-export const MAILBOX_KINDS = ['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature'] as const;
+export const MAILBOX_KINDS = ['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature', 'address'] as const;
 
 /** The longest ciphertext any kind may carry, in base64url characters: the largest cap (a file) plus the slack. */
 const MAX_CT_CHARS = Math.ceil(((SIZE.formFileBytes + SIZE.envelopeSlackBytes) * 4) / 3) + 4;

@@ -153,6 +153,11 @@ export const SIZE = {
    * 400 KiB), as base64, in 16 KiB blocks. Usually above `inlineBytes` with a selfie, so it goes to Storage.
    */
   consentSignatureBytes: 640 * 1024,
+  /**
+   * D236: the client's address for a home visit (street, complement, neighbourhood, city, postal code, a note: a few
+   * hundred characters), padded to 1 KiB blocks like the health form.
+   */
+  addressBytes: 4 * 1024,
   /** Envelope overhead allowed on top of the plaintext cap: padding, the 16 byte tag. */
   envelopeSlackBytes: 1024,
   /** Above this an envelope goes to Cloud Storage instead of Firestore (docs/11 section 2). */
