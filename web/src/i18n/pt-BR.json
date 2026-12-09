@@ -735,7 +735,7 @@
   "cl11.sign.rowSelfie": "Assinatura e selfie",
   "cl11.sign.ready": "Pronta",
   "cl11.sign.done": "Pronto",
-  "cl11.sign.turn": "Vire o celular para ter mais espaço",
+  "cl11.sign.turn": "Vire o celular de lado para ter mais espaço",
   "cl11.selfie.row": "Selfie",
   "cl11.selfie.ready": "Tirada",
   "cl11.camera.title": "A câmera está bloqueada",
@@ -748,5 +748,5 @@
   "cl11.camera.android.2": "Permissões › Câmera › Permitir",
   "cl11.camera.generic": "Libere a câmera para este site nos ajustes do navegador e tente de novo.",
   "cl11.camera.app": "Usar o app da câmera",
-  "cl11.camera.appNote": "Abre a câmera do celular, sem pedir nada ao site. Tire a selfie agora."
+  "cl11.camera.appNote": "Abre a câmera do celular, sem precisar de permissão. Tire a selfie agora."
 }

@@ -716,14 +716,14 @@
   "cl11.selfie.row": "Swafoto",
   "cl11.selfie.ready": "Sudah diambil",
   "cl11.camera.title": "Kamera diblokir",
-  "cl11.camera.intro": "Untuk mengambil swafoto di sini, izinkan kamera untuk situs ini:",
+  "cl11.camera.intro": "Untuk mengambil swafoto di sini, izinkan akses kamera untuk situs ini:",
   "cl11.camera.iosSafari.1": "Ketuk aA di samping alamat",
   "cl11.camera.iosSafari.2": "Pengaturan Situs Web › Kamera › Izinkan",
   "cl11.camera.iosApp.1": "Buka Pengaturan di ponsel",
   "cl11.camera.iosApp.2": "{app} › Kamera: aktifkan",
   "cl11.camera.android.1": "Ketuk ikon di sebelah kiri alamat",
   "cl11.camera.android.2": "Izin › Kamera › Izinkan",
-  "cl11.camera.generic": "Izinkan kamera untuk situs ini di pengaturan browser, lalu coba lagi.",
+  "cl11.camera.generic": "Izinkan akses kamera untuk situs ini di pengaturan browser, lalu coba lagi.",
   "cl11.camera.app": "Pakai aplikasi kamera",
   "cl11.camera.appNote": "Membuka kamera ponsel tanpa perlu izin. Ambil swafotonya sekarang."
 }

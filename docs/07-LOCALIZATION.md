@@ -1329,6 +1329,27 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
   fotografare*, *Comment photographier*, *Wie fotografiert werden soll*, *Nasıl çekilecek*, *Cara memotret*, *फ़ोटो कैसे लेनी
   है*, *طريقة التصوير*).
 
+**LANG-52: the forms P5 client pages (translator, 2026-12-09).** The keys `cl10.part(s)`, `cl10.offline`, `cl11.missing*`,
+`cl11.sign.*`, `cl11.selfie.ready`, `cl11.redo` and `cl11.camera.*`, after the copywriter's pass (W1-W10).
+
+- **Allow the camera** gives access, not the camera: pt-PT *permita o acesso à câmara*, es *permite el acceso a la cámara*,
+  it *consenti l’accesso alla fotocamera*, fr *autorisez l’accès à la caméra*, de *erlauben Sie dieser Website den Zugriff auf
+  die Kamera*, id *izinkan akses kamera*, ar *السماح بالوصول إلى الكاميرا*; pt-BR *libere a câmera* and tr *kamera izni verin*
+  are already the everyday words. The settings paths (*Website Settings › Camera › Allow*) keep the browser's own labels.
+- **Still needed: {list}** is a label that holds one item or several, so it never agrees in number: de *Noch offen:*, it *Da
+  completare:*, ar *ما زال مطلوبًا:*; pt and es *Falta:* and fr *Il manque :* are impersonal and stay.
+- **Ready / Taken** agree with their row's noun: the signature (pt *Pronta*, es *Lista*, it *Pronta*, fr *Prête*) and the
+  selfie, whose gender is LANG-51's (fr *Pris*, it *Scattato*, es *Hecho*, pt *Tirada*). **Redo** is the language's button verb
+  for doing it again: de *Wiederholen* (not *Neu machen*).
+- **Sideways** is said: pt-BR *de lado*, pt-PT *na horizontal*, es *en horizontal*, it and fr *in orizzontale*, *à
+  l’horizontale*; de *quer*.
+- **No internet** on a form uses the word of `err.network`: pt-PT *Sem ligação*, it *Nessuna connessione*, fr *Pas de
+  connexion*, de *Keine Verbindung* (never *Niente internet* or *Pas d’internet*, which are spoken).
+- **Nothing more to do** in ar is *لا يلزم أي إجراء آخر* (not *لا شيء آخر مطلوب*, a calque).
+- fr and it write the typographic apostrophe (’) and fr the no-break space before *:* (LANG-38) in every key of this batch.
+- hi is unchanged: its file sits about 20 bytes under the 15 KB gzip budget, and its short forms (`cl10.answered.text`,
+  `cl11.phone.text`, `cl10.offline`) drop only what the screen already says.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

@@ -704,7 +704,7 @@
   "cl11.selfie.here": "Bu bilgisayarın kamerasını kullan",
   "cl11.selfie.take": "Selfie çek",
   "cl11.selfie.frame": "Yüzünüzü çerçevenin ortasına getirin.",
-  "cl11.selfie.only": "O an, ön kamerayla çekilir.",
+  "cl11.selfie.only": "Ön kamerayla o anda çekilir.",
   "cl11.selfie.sealed": "Selfie gönderilmeden önce bu cihazda mühürlenir. Yalnızca {name} görebilir.",
   "cl11.selfie.alt": "Selfie’niz",
   "cl11.selfie.none": "Bu cihazda ön kamera bulunamadı.",
