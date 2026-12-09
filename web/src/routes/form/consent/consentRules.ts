@@ -65,7 +65,7 @@ const INKED = 'ink';
 
 /**
  * Everything that stops "Sign", in the order of the page (D223: one page, the selfie right after the signature). The
- * page names them in its one-line hint ("Missing: the signature and the selfie.") while "Sign" stays dimmed.
+ * page names them in its one-line hint ("Still needed: the signature and the selfie.") while "Sign" stays dimmed.
  */
 export function consentProblems(draft: ConsentDraft, consent: PublicConsent): ConsentProblem[] {
   const found = signatureProblems(consentStateOf(draft, hasSignature(draft) ? INKED : null), consent).map((problem) => FROM_F1[problem]);
