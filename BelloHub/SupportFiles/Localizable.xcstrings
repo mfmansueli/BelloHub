@@ -452,7 +452,7 @@
       }
     },
     "account.delete.confirm.devices" : {
-      "comment" : "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account. %lld is that count (always 2 or more). Deleting erases the account on every one of them. A fact before the irreversible tap.",
+      "comment" : "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account, this one included. %lld is that count (always 2 or more, so the one form never shows). Same voice as otherDevices (\"That includes…\"): deleting the account reaches every one of those devices. A fact before the irreversible tap.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -461,37 +461,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld أجهزة."
+                  "value" : "ويشمل ذلك %lld أجهزة سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهازًا."
+                  "value" : "ويشمل ذلك %lld جهازًا سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من جهاز واحد."
+                  "value" : "ويشمل ذلك الجهاز الذي سُجِّل الدخول فيه بهذا الحساب."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهاز."
+                  "value" : "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من جهازين."
+                  "value" : "ويشمل ذلك الجهازين اللذين سُجِّل الدخول فيهما بهذا الحساب."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهاز."
+                  "value" : "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب."
                 }
               }
             }
@@ -503,13 +503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Das Konto wird auf %lld Gerät gelöscht."
+                  "value" : "Das gilt für %lld Gerät, das mit diesem Konto angemeldet ist."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Das Konto wird auf %lld Geräten gelöscht."
+                  "value" : "Das gilt für die %lld Geräte, die mit diesem Konto angemeldet sind."
                 }
               }
             }
@@ -521,13 +521,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This erases the account on %lld device."
+                  "value" : "That includes the %lld device signed in to this account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This erases the account on %lld devices."
+                  "value" : "That includes the %lld devices signed in to this account."
                 }
               }
             }
@@ -539,13 +539,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "This erases the account on %lld device."
+                  "value" : "That includes the %lld device signed in to this account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "This erases the account on %lld devices."
+                  "value" : "That includes the %lld devices signed in to this account."
                 }
               }
             }
@@ -557,13 +557,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -575,13 +575,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -593,13 +593,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -611,13 +611,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Le compte sera effacé sur %lld appareil."
+                  "value" : "Cela vaut pour %lld appareil connecté à ce compte."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Le compte sera effacé sur %lld appareils."
+                  "value" : "Cela vaut pour les %lld appareils connectés à ce compte."
                 }
               }
             }
@@ -629,13 +629,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+                  "value" : "यह इस खाते से साइन इन %lld डिवाइस पर लागू होता है।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+                  "value" : "यह इस खाते से साइन इन %lld डिवाइस पर लागू होता है।"
                 }
               }
             }
@@ -647,7 +647,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ini menghapus akun di %lld perangkat."
+                  "value" : "Ini berlaku di %lld perangkat yang masuk ke akun ini."
                 }
               }
             }
@@ -659,13 +659,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "L'account verrà cancellato su %lld dispositivo."
+                  "value" : "Vale per il %lld dispositivo collegato a questo account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "L'account verrà cancellato su %lld dispositivi."
+                  "value" : "Vale per i %lld dispositivi collegati a questo account."
                 }
               }
             }
@@ -677,19 +677,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelho."
+                  "value" : "Isso vale para o %lld aparelho conectado a esta conta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelhos."
+                  "value" : "Isso vale para os %lld aparelhos conectados a esta conta."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelhos."
+                  "value" : "Isso vale para os %lld aparelhos conectados a esta conta."
                 }
               }
             }
@@ -701,13 +701,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isto apaga a conta em %lld dispositivo."
+                  "value" : "Isto inclui o %lld dispositivo com sessão iniciada nesta conta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isto apaga a conta em %lld dispositivos."
+                  "value" : "Isto inclui os %lld dispositivos com sessão iniciada nesta conta."
                 }
               }
             }
@@ -719,13 +719,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu işlem hesabı %lld cihazda siler."
+                  "value" : "Bu hesapla oturum açılmış %lld cihaz da buna dahildir."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu işlem hesabı %lld cihazda siler."
+                  "value" : "Bu hesapla oturum açılmış %lld cihaz da buna dahildir."
                 }
               }
             }
@@ -118166,7 +118166,7 @@
       }
     },
     "deletedElsewhere.done" : {
-      "comment" : "The one button of the 'Erased on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, like OK.",
+      "comment" : "The one button of the 'Account deleted on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, the same words as alerts.mailbox.imported.done.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -118256,181 +118256,181 @@
       }
     },
     "deletedElsewhere.message" : {
-      "comment" : "Under deletedElsewhere.title: what happened, in one line. Her account was deleted on another device; what was left of it on this iPhone is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in).",
+      "comment" : "Under deletedElsewhere.title: the consequence on this iPhone, in one line. What was left of the account here (clients, records) is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in). Erase is the local-wipe verb of otherWorkspace.erase.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُذف حسابك على جهاز آخر، لذا سيُمحى من هنا أيضًا."
+            "value" : "تُمسح بيانات عملائك وسجلاتهم من هذا الـ iPhone أيضًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Konto wurde auf einem anderen Gerät gelöscht, deshalb wird es auch hier gelöscht."
+            "value" : "Auch deine Kundschaft und alle Akten werden von diesem iPhone gelöscht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your account was deleted on another device, so it's erased here too."
+            "value" : "Your clients and their records are erased from this iPhone too."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your account was deleted on another device, so it's erased here too."
+            "value" : "Your clients and their records are erased from this iPhone too."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre compte a été supprimé sur un autre appareil, il est donc effacé ici aussi."
+            "value" : "Vos clients et leurs dossiers sont aussi effacés de cet iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका खाता दूसरे डिवाइस पर मिटा दिया गया है, इसलिए यहाँ से भी मिट जाएगा।"
+            "value" : "आपके क्लाइंट और उनके रिकॉर्ड इस iPhone से भी मिट जाएँगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akunmu dihapus di perangkat lain, jadi di sini juga dihapus."
+            "value" : "Semua klien dan berkasnya juga dihapus dari iPhone ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo account è stato cancellato su un altro dispositivo, quindi viene cancellato anche qui."
+            "value" : "Anche i tuoi clienti e le loro schede vengono cancellati da questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua conta foi apagada em outro aparelho, então ela também sai deste."
+            "value" : "Seus clientes e fichas também são apagados deste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua conta foi apagada noutro dispositivo, por isso também sai deste."
+            "value" : "Os seus clientes e fichas também são apagados deste iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hesabınız başka bir cihazda silindi, bu yüzden burada da siliniyor."
+            "value" : "Müşteri dosyalarınız bu iPhone’dan da silinir."
           }
         }
       }
     },
     "deletedElsewhere.title" : {
-      "comment" : "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted on another of her devices, so this device can no longer open it. Title, short.",
+      "comment" : "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted (Delete account) on another of her devices, so this device can no longer open it. Title, short. The verb is the glossary's delete, as on the Delete account button.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُحي على جهاز آخر"
+            "value" : "تم حذف الحساب من جهاز آخر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf einem anderen Gerät gelöscht"
+            "value" : "Konto auf einem anderen Gerät gelöscht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erased on another device"
+            "value" : "Account deleted on another device"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erased on another device"
+            "value" : "Account deleted on another device"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Effacé sur un autre appareil"
+            "value" : "Compte supprimé sur un autre appareil"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरे डिवाइस पर मिटाया गया"
+            "value" : "खाता दूसरे डिवाइस पर हटा दिया गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dihapus di perangkat lain"
+            "value" : "Akun dihapus di perangkat lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancellato su un altro dispositivo"
+            "value" : "Account eliminato su un altro dispositivo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagada em outro aparelho"
+            "value" : "Conta excluída em outro aparelho"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagada noutro dispositivo"
+            "value" : "Conta eliminada noutro dispositivo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir cihazda silindi"
+            "value" : "Hesap başka bir cihazda silindi"
           }
         }
       }

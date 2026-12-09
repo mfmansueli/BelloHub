@@ -28,7 +28,7 @@ final class SessionService {
     /// cannot sync until she signs in again. The vault is untouched (ENTRY-ACCOUNT-10).
     private(set) var isExpired = false
     /// Her account was deleted on another of her devices (the auth backend no longer knows her user, L3): the gate
-    /// shows "Erased on another device" until she leaves with "Got it" (`RootGate`).
+    /// shows "Account deleted on another device" until she leaves with "Got it" (`RootGate`).
     private(set) var wasDeletedElsewhere = false
     private var expiryPromptDismissedAt: Date?
 

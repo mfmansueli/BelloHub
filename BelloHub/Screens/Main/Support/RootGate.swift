@@ -10,7 +10,8 @@
 /// lock, so a previous session's lock never hides the next professional's setup (`AppLockService.clearForSignOut`).
 /// A workspace that belongs to another Apple ID comes before everything else: nothing of it is opened, shown or
 /// overwritten (D-B). An account deleted on another of her devices comes first of all (L3): nothing of it can be
-/// opened or synced again, and only "Erased on another device" is left to say. Pure, so every combination is tested.
+/// opened or synced again, and only "Account deleted on another device" is left to say. Pure, so every combination is
+/// tested.
 enum RootGate {
     static func stage(
         sessionState: SessionService.State,

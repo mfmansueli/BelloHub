@@ -101,8 +101,8 @@ final class RootViewModel {
 
     // MARK: - Deleted on another device (L3)
 
-    /// "Got it" on "Erased on another device": what is left of the deleted account on this iPhone goes (vault, key,
-    /// its settings), as on the device that deleted it, and she is back at the start. A wipe that fails still ends
+    /// "Got it" on "Account deleted on another device": what is left of the deleted account on this iPhone goes
+    /// (vault, key, its settings), as on the device that deleted it, and she is back at the start. A wipe that fails still ends
     /// the session: the workspace flags it leaves behind make the next sign-in offer to erase it (D-B).
     func leaveDeletedAccount(erase: () async throws -> Void) async {
         try? await erase()
