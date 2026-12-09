@@ -6,6 +6,7 @@
 // outside her area is a gentle note, never a block: she decides.
 
 import type { ProfessionalLite } from '../../api/types';
+import { cleanText, placeLine } from './addressOrder';
 import { modeOf } from './where';
 
 export interface HomeAddress {
@@ -126,11 +127,11 @@ export function mayBeOutsideArea(address: HomeAddress, pro: Pick<ProfessionalLit
   return !known.some((place) => place === city || words(place).includes(words(city)) || words(city).includes(words(place)) || (area !== '' && words(place).includes(words(area))));
 }
 
-/** The address as the professional reads it, one line per part (a part left empty is left out). */
-export function addressLines(address: HomeAddress): string[] {
-  const first = [address.street.trim(), address.extra.trim()].filter(Boolean).join(', ');
-  const last = [address.postal.trim(), address.city.trim()].filter(Boolean).join(' ');
-  return [first, address.area.trim(), last].filter(Boolean);
+/** The address as the professional reads it in the app (VisitAddress.lines), one line per part (a part left empty is
+ * left out): the street and the apartment, the neighbourhood, then the city and the postal code in the country's order. */
+export function addressLines(address: HomeAddress, country: string | undefined): string[] {
+  const first = [cleanText(address.street), cleanText(address.extra)].filter(Boolean).join(', ');
+  return [first, cleanText(address.area), placeLine(address.city, address.postal, country)].filter(Boolean);
 }
 
 /** The sealed payload (kind `address`, docs/06 section 3.4). Optional parts are left out when empty. */

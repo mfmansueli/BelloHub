@@ -113,8 +113,9 @@ describe('the sealed payload (kind address)', () => {
     expect(paddingUnit('address', false)).toBe(1024);
   });
 
-  it('reads as the professional writes it, one line per part', () => {
-    expect(addressLines(makeAddress({ extra: 'apto 42', area: 'Jardins' }))).toEqual(['Rua das Flores 120, apto 42', 'Jardins', '01310-100 São Paulo']);
+  it('reads as the professional reads it in the app, one line per part', () => {
+    expect(addressLines(makeAddress({ extra: 'apto 42', area: 'Jardins' }), 'BR')).toEqual(['Rua das Flores 120, apto 42', 'Jardins', 'São Paulo 01310-100']);
+    expect(addressLines(makeAddress({ street: '  Rua  das\nFlores 120 ', postal: '' }), 'BR')).toEqual(['Rua das Flores 120', 'São Paulo']);
   });
 });
 

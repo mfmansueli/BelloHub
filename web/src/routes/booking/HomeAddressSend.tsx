@@ -77,7 +77,7 @@ export function HomeAddressSend({ slug, firstName, country, inboxKey: pageKey, m
   return (
     <>
       <p data-testid="home-visit-address">
-        {addressLines(address).map((line, index) => (
+        {addressLines(address, country).map((line, index) => (
           <span key={index}>
             {index > 0 ? <br /> : null}
             <bdi>{line}</bdi>

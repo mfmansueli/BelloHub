@@ -123,6 +123,8 @@ test.describe('home visits (D116)', () => {
     await expect(page.getByTestId('home-visit')).toContainText('Where');
     await expect(page.getByTestId('home-visit-where')).toHaveText('At your home');
     await expect(page.getByTestId('home-visit-address')).toContainText(`${STREET}, apto 42`);
+    // The app's order for Brazil: the city, then the CEP (addressOrder.ts).
+    await expect(page.getByTestId('home-visit-address')).toContainText('São Paulo 01310-100');
     await expect(page.getByTestId('address-sent')).toBeVisible();
     await expect(page.getByTestId('sign-later')).toHaveText("If Maria needs your signature, you'll get a link or sign on the day.");
     const [booking] = await mock.bookings(slug);
