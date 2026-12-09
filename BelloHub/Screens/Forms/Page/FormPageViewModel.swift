@@ -45,6 +45,13 @@ final class FormPageViewModel {
     var isLocked: Bool { access.hasEnded(ownsForms: true) }
     /// She changed it and has not saved: Edit says so and goes on from there.
     var hasDraft: Bool { forms.draft(for: formID) != nil }
+    /// Answered (signed), waiting and expired (F6); nil until the links were read.
+    var usage: FormUsage? {
+        guard linkList.hasLoaded else { return nil }
+        return FormUsage.make(
+            kind: form?.kind, answers: answers.count(.all), linkStates: linkList.shown.map(\.state)
+        )
+    }
 
     // MARK: - Loading
 

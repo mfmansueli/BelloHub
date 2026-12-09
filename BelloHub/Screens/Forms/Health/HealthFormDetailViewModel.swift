@@ -20,6 +20,7 @@ final class HealthFormDetailViewModel {
     let host: FormsHost
 
     private let health: (any HealthRepository)?
+    private let links: FormLinkService?
     private let professions: @MainActor () -> [ProfessionID]
     private let localization: AppLocalization
     private let catalogProvider: any HealthFormCatalogProviding
@@ -28,6 +29,7 @@ final class HealthFormDetailViewModel {
     init(
         forms: FormsService,
         health: (any HealthRepository)?,
+        links: FormLinkService? = nil,
         professions: @escaping @MainActor () -> [ProfessionID],
         localization: AppLocalization,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
@@ -35,6 +37,7 @@ final class HealthFormDetailViewModel {
     ) {
         host = FormsHost(forms: forms)
         self.health = health
+        self.links = links
         self.professions = professions
         self.localization = localization
         self.catalogProvider = catalogProvider
@@ -43,6 +46,13 @@ final class HealthFormDetailViewModel {
 
     var version: Int? { template?.version }
 
+    /// Answered, waiting and expired health-form links (A19-detalhe); nil until the links were read.
+    var usage: FormUsage? {
+        guard let links, links.hasLoaded else { return nil }
+        let states = links.links.filter(\.target.isHealth).map(links.state(of:))
+        return FormUsage.make(kind: nil, answers: nil, linkStates: states)
+    }
+
     // MARK: - Load
 
     /// Reads it again each time the screen shows: a save in "Questions you ask" makes a new version.
@@ -50,6 +60,7 @@ final class HealthFormDetailViewModel {
     func load() async {
         guard !isLoading else { return }
         isLoading = true
+        await links?.load()
         defer {
             isLoading = false
             hasLoaded = true

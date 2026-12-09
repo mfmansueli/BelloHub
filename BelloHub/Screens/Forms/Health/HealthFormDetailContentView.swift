@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The body of A19-detalhe: the name and "Free · version N", Send as the round action of every form's page (F6), and
-/// "Questions you ask" (A19a) one step in. "Fill in here" and the usage counts come with the in-person mode (P4).
+/// The body of A19-detalhe: the name and "Free · version N", Send as on every form's detail (F6, D219), its usage, and
+/// "Questions you ask" (A19a) one step in. "Fill in here" comes with the in-person mode (P4).
 struct HealthFormDetailContentView: View {
     @State private var viewModel: HealthFormDetailViewModel
     @Environment(\.locale) private var locale
@@ -19,8 +19,13 @@ struct HealthFormDetailContentView: View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
                 header
-                RoundActionRow(actions: [sendAction])
+                FormDetailSendButton(
+                    title: "forms.page.sendShort", hint: "forms.page.send", identifier: "healthFormDetail.send",
+                    action: viewModel.send
+                )
+                if let usage = viewModel.usage { FormUsageSection(usage: usage) }
                 ListCard { questionsRow }
+                    .environment(\.isOnMist, false)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -46,13 +51,6 @@ struct HealthFormDetailContentView: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("healthFormDetail.header")
-    }
-
-    private var sendAction: RoundAction {
-        RoundAction(
-            id: "healthFormDetail.send", icon: .send, title: Text("forms.page.sendShort"), isMain: true,
-            hint: Text("forms.page.send")
-        ) { viewModel.send() }
     }
 
     private var questionsRow: some View {

@@ -11,11 +11,12 @@ struct HealthFormDetailView: View {
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile
     @Environment(VaultService.self) private var vault: VaultService?
+    @Environment(FormLinkService.self) private var links: FormLinkService?
     @Environment(\.locale) private var locale
 
     var body: some View {
         HealthFormDetailContentView(viewModel: HealthFormDetailViewModel(
-            forms: forms, health: vault?.repository,
+            forms: forms, health: vault?.repository, links: links,
             professions: { [profile] in profile.profile?.professions ?? [] },
             localization: AppLocalization(locale: locale)
         ))
