@@ -17,18 +17,18 @@
   [
    "more.row.forms.subtitle",
    "More row (M1, D218) under 'Forms and consents': what the screen holds. One short line.",
-   "Questions and terms for your clients",
+   "What your clients answer and sign",
    "Perguntas e termos para o cliente",
-   "Perguntas e termos para o cliente",
-   "Preguntas y términos para tus clientes",
-   "Preguntas y términos para tus clientes",
-   "Domande e termini per i clienti",
-   "Questions et conditions pour vos clients",
-   "Fragen und Bedingungen für deine Kundschaft",
-   "Müşterileriniz için sorular ve koşullar",
-   "Pertanyaan dan ketentuan untuk klien",
-   "आपके क्लाइंट के लिए सवाल और शर्तें",
-   "أسئلة وشروط لعملائك"
+   "O que os clientes respondem e assinam",
+   "Lo que tus clientes responden y firman",
+   "Lo que tus clientes responden y firman",
+   "Da compilare e firmare per i clienti",
+   "Ce que vos clients remplissent et signent",
+   "Was deine Kundschaft beantwortet und unterschreibt",
+   "Müşterilerinizin yanıtlayıp imzaladıkları",
+   "Yang dijawab dan ditandatangani klien",
+   "क्लाइंट जो भरते हैं और जिन पर हस्ताक्षर करते हैं",
+   "ما يجيب عنه العملاء ويوقّعونه"
   ],
   [
    "forms.create.form",
@@ -139,7 +139,7 @@
    "Alle Berufe",
    "Tüm meslekler",
    "Semua profesi",
-   "सभी काम",
+   "सभी पेशे",
    "كل المهن"
   ],
   [
@@ -256,19 +256,19 @@
   ],
   [
    "formSend.who.note",
-   "Send sheet, under the client list (F6-para): tapping a name opens that client's chat with the message and link ready.",
-   "Tap a name: their WhatsApp opens with the message ready. Without WhatsApp, it goes by text message.",
-   "Toque no nome: o WhatsApp dele abre com a mensagem pronta. Sem WhatsApp, vai por SMS.",
-   "Toque no nome: o WhatsApp do cliente abre com a mensagem pronta. Sem WhatsApp, segue por SMS.",
-   "Toca un nombre: se abre su WhatsApp con el mensaje listo. Sin WhatsApp, va por SMS.",
-   "Toca un nombre: se abre su WhatsApp con el mensaje listo. Sin WhatsApp, va por SMS.",
-   "Tocca un nome: si apre il suo WhatsApp con il messaggio pronto. Senza WhatsApp, parte un SMS.",
-   "Touchez un nom : son WhatsApp s’ouvre avec le message prêt. Sans WhatsApp, il part par SMS.",
-   "Tippe auf einen Namen: WhatsApp öffnet sich mit der fertigen Nachricht. Ohne WhatsApp geht sie per SMS.",
-   "Bir isme dokunun: WhatsApp mesaj hazır şekilde açılır. WhatsApp yoksa SMS ile gider.",
-   "Ketuk nama: WhatsApp-nya terbuka dengan pesan siap kirim. Tanpa WhatsApp, dikirim lewat SMS.",
-   "नाम पर टैप करें: उनका WhatsApp तैयार मैसेज के साथ खुलेगा। WhatsApp न हो तो SMS से जाएगा।",
-   "عند الضغط على الاسم يُفتح واتساب العميل والرسالة جاهزة. وإن لم يكن لديه واتساب، تُرسل عبر رسالة نصية."
+   "Send sheet, under the client list (F6-para): tapping a name opens her chat with that client (WhatsApp or Messages, ClientSendPlan) with the message and link ready. Names no app: the region and her last send choose it.",
+   "Tap a name: the chat opens with the message ready.",
+   "Toque no nome: a conversa com o cliente abre com a mensagem pronta.",
+   "Toque no nome: a conversa com o cliente abre-se com a mensagem pronta.",
+   "Toca un nombre: se abre el chat con el mensaje listo.",
+   "Toca un nombre: se abre el chat con el mensaje listo.",
+   "Tocca un nome: si apre la chat con il messaggio pronto.",
+   "Touchez un nom : la conversation s’ouvre avec le message prêt.",
+   "Tippe auf einen Namen: Der Chat öffnet sich mit der fertigen Nachricht.",
+   "Bir isme dokunun: sohbet, mesaj hazır şekilde açılır.",
+   "Ketuk nama: chat terbuka dengan pesan siap kirim.",
+   "नाम पर टैप करें: चैट तैयार संदेश के साथ खुलेगी।",
+   "عند الضغط على الاسم تُفتح المحادثة والرسالة جاهزة."
   ]
  ]
 }

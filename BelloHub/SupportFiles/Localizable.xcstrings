@@ -7574,7 +7574,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos"
+            "value" : "Fotografias"
           }
         },
         "tr" : {
@@ -7634,13 +7634,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanner"
+            "value" : "Numériser"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्कैन"
+            "value" : "स्कैन करें"
           }
         },
         "id" : {
@@ -115118,91 +115118,91 @@
       }
     },
     "consentScan.found.initials" : {
-      "comment" : "Under a paper's initials line (F5c): until consents ask for initials per page, the signature stands for them.",
+      "comment" : "Under a paper's initials line (F5c): a text consent asks no initials, only the signature. States what the app asks, never that the signature replaces the initials (no legal claim).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التوقيع يغني عن الأحرف الأولى"
+            "value" : "يُطلب التوقيع فقط"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Unterschrift deckt das Kürzel ab"
+            "value" : "Nur die Unterschrift wird abgefragt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signature covers the initials"
+            "value" : "Only the signature is asked for"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature covers the initials"
+            "value" : "Only the signature is asked for"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma cubre las iniciales"
+            "value" : "Solo se pide la firma"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma cubre las iniciales"
+            "value" : "Solo se pide la firma"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma cubre las iniciales"
+            "value" : "Solo se pide la firma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La signature couvre le paraphe"
+            "value" : "Seule la signature est demandée"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हस्ताक्षर में आद्याक्षर शामिल"
+            "value" : "सिर्फ़ हस्ताक्षर लिया जाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangan sudah mencakup paraf"
+            "value" : "Hanya tanda tangan yang diminta"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma copre la sigla"
+            "value" : "Si chiede solo la firma"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A assinatura cobre a rubrica"
+            "value" : "Só a assinatura é pedida"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A assinatura substitui a rubrica"
+            "value" : "Só é pedida a assinatura"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmza parafı da kapsar"
+            "value" : "Yalnızca imza istenir"
           }
         }
       }
@@ -115226,13 +115226,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The full name is always asked"
+            "value" : "The full name is always asked for"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The full name is always asked"
+            "value" : "The full name is always asked for"
           }
         },
         "es" : {
@@ -115316,13 +115316,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signature is always asked"
+            "value" : "The signature is always asked for"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature is always asked"
+            "value" : "The signature is always asked for"
           }
         },
         "es" : {
@@ -115496,13 +115496,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep as it is"
+            "value" : "Keep as is"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep as it is"
+            "value" : "Keep as is"
           }
         },
         "es" : {
@@ -115616,13 +115616,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanner le papier"
+            "value" : "Numériser le papier"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "काग़ज़ स्कैन"
+            "value" : "काग़ज़ स्कैन करें"
           }
         },
         "id" : {
@@ -115658,7 +115658,7 @@
       }
     },
     "consentScan.words.hint" : {
-      "comment" : "VoiceOver hint of a word to check: opens its fixes and Keep as it is.",
+      "comment" : "VoiceOver hint of a word to check: opens its fixes and Keep as is.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -150092,85 +150092,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقترح بناءً على ما قُرئ."
+            "value" : "مقترح بناءً على الورقة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorgeschlagen nach dem Gelesenen."
+            "value" : "Vorschlag anhand des Papiers."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggested from what we read."
+            "value" : "Suggested from the paper."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested from what we read."
+            "value" : "Suggested from the paper."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerido por lo que hemos leído."
+            "value" : "Sugerido a partir del papel."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerido por lo que leímos."
+            "value" : "Sugerido a partir del papel."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerido por lo que leímos."
+            "value" : "Sugerido a partir del papel."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggéré d’après ce que nous avons lu."
+            "value" : "Suggéré d’après le papier."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पढ़े गए के आधार पर सुझाया।"
+            "value" : "काग़ज़ के आधार पर सुझाया गया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disarankan dari yang terbaca."
+            "value" : "Disarankan berdasarkan kertas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggerito da ciò che abbiamo letto."
+            "value" : "Suggerito in base al foglio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerido pelo que lemos."
+            "value" : "Sugerido a partir do papel."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerido a partir do que lemos."
+            "value" : "Sugerido a partir do papel."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Okunana göre önerildi."
+            "value" : "Kâğıda göre önerildi."
           }
         }
       }
@@ -155726,7 +155726,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippe auf eine Zeile, um sie aufzunehmen."
+            "value" : "Tippe auf eine Zeile, um daraus ein Element zu machen."
           }
         },
         "en" : {
@@ -185816,91 +185816,91 @@
       }
     },
     "formSend.who.note" : {
-      "comment" : "Send sheet, under the client list (F6-para): tapping a name opens that client's chat with the message and link ready.",
+      "comment" : "Send sheet, under the client list (F6-para): tapping a name opens her chat with that client (WhatsApp or Messages, ClientSendPlan) with the message and link ready. Names no app: the region and her last send choose it.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند الضغط على الاسم يُفتح واتساب العميل والرسالة جاهزة. وإن لم يكن لديه واتساب، تُرسل عبر رسالة نصية."
+            "value" : "عند الضغط على الاسم تُفتح المحادثة والرسالة جاهزة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippe auf einen Namen: WhatsApp öffnet sich mit der fertigen Nachricht. Ohne WhatsApp geht sie per SMS."
+            "value" : "Tippe auf einen Namen: Der Chat öffnet sich mit der fertigen Nachricht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a name: their WhatsApp opens with the message ready. Without WhatsApp, it goes by text message."
+            "value" : "Tap a name: the chat opens with the message ready."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tap a name: their WhatsApp opens with the message ready. Without WhatsApp, it goes by text message."
+            "value" : "Tap a name: the chat opens with the message ready."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca un nombre: se abre su WhatsApp con el mensaje listo. Sin WhatsApp, va por SMS."
+            "value" : "Toca un nombre: se abre el chat con el mensaje listo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca un nombre: se abre su WhatsApp con el mensaje listo. Sin WhatsApp, va por SMS."
+            "value" : "Toca un nombre: se abre el chat con el mensaje listo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca un nombre: se abre su WhatsApp con el mensaje listo. Sin WhatsApp, va por SMS."
+            "value" : "Toca un nombre: se abre el chat con el mensaje listo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Touchez un nom : son WhatsApp s’ouvre avec le message prêt. Sans WhatsApp, il part par SMS."
+            "value" : "Touchez un nom : la conversation s’ouvre avec le message prêt."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नाम पर टैप करें: उनका WhatsApp तैयार मैसेज के साथ खुलेगा। WhatsApp न हो तो SMS से जाएगा।"
+            "value" : "नाम पर टैप करें: चैट तैयार संदेश के साथ खुलेगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ketuk nama: WhatsApp-nya terbuka dengan pesan siap kirim. Tanpa WhatsApp, dikirim lewat SMS."
+            "value" : "Ketuk nama: chat terbuka dengan pesan siap kirim."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tocca un nome: si apre il suo WhatsApp con il messaggio pronto. Senza WhatsApp, parte un SMS."
+            "value" : "Tocca un nome: si apre la chat con il messaggio pronto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toque no nome: o WhatsApp dele abre com a mensagem pronta. Sem WhatsApp, vai por SMS."
+            "value" : "Toque no nome: a conversa com o cliente abre com a mensagem pronta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toque no nome: o WhatsApp do cliente abre com a mensagem pronta. Sem WhatsApp, segue por SMS."
+            "value" : "Toque no nome: a conversa com o cliente abre-se com a mensagem pronta."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir isme dokunun: WhatsApp mesaj hazır şekilde açılır. WhatsApp yoksa SMS ile gider."
+            "value" : "Bir isme dokunun: sohbet, mesaj hazır şekilde açılır."
           }
         }
       }
@@ -186140,7 +186140,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी काम"
+            "value" : "सभी पेशे"
           }
         },
         "id" : {
@@ -242594,67 +242594,67 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أسئلة وشروط لعملائك"
+            "value" : "ما يجيب عنه العملاء ويوقّعونه"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragen und Bedingungen für deine Kundschaft"
+            "value" : "Was deine Kundschaft beantwortet und unterschreibt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questions and terms for your clients"
+            "value" : "What your clients answer and sign"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions and terms for your clients"
+            "value" : "What your clients answer and sign"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preguntas y términos para tus clientes"
+            "value" : "Lo que tus clientes responden y firman"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preguntas y términos para tus clientes"
+            "value" : "Lo que tus clientes responden y firman"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preguntas y términos para tus clientes"
+            "value" : "Lo que tus clientes responden y firman"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions et conditions pour vos clients"
+            "value" : "Ce que vos clients remplissent et signent"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके क्लाइंट के लिए सवाल और शर्तें"
+            "value" : "क्लाइंट जो भरते हैं और जिन पर हस्ताक्षर करते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pertanyaan dan ketentuan untuk klien"
+            "value" : "Yang dijawab dan ditandatangani klien"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Domande e termini per i clienti"
+            "value" : "Da compilare e firmare per i clienti"
           }
         },
         "pt-BR" : {
@@ -242666,13 +242666,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perguntas e termos para o cliente"
+            "value" : "O que os clientes respondem e assinam"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterileriniz için sorular ve koşullar"
+            "value" : "Müşterilerinizin yanıtlayıp imzaladıkları"
           }
         }
       }
