@@ -688,6 +688,17 @@ says Yes/No in the reader's language); a choice has two or more worded options. 
 indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown, cancelled or purged link; her page or
 health form taken down), `LINK_EXPIRED`. Rate limited like `getFormContext`.
 
+### 5.21 `getConsentPage`  (token, D227, D229)
+```ts
+req: { token: Token; page: number /* 0 to 9 */ }   // a consent link's token and the page's place in its document
+res: { contentType: "image/jpeg"; data: string /* base64 */ }
+```
+One page of the document of a consent link (`content.consent.document.pages[page]` of 5.20), as her app drew it: a JPEG
+of at most 600 KiB and 1600 px. Only the pages the link published, by their place: a token opens nothing but its own
+consent. Errors: `NOT_FOUND` (unknown, cancelled or purged link, a link that is not a consent with a document, a page
+it does not have, or a stored page whose bytes are not its hash), `LINK_EXPIRED`. Rate limited like
+`getFormLinkContext`.
+
 ## 6. Owner functions (the iOS app)  (owner: Auth + App Check)
 
 All owner calls use the signed-in professional's uid. The app reads her own documents directly from Firestore
@@ -1021,7 +1032,16 @@ data is deleted in every case**; the app may tell her to revoke in Settings when
 createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */ }
                 res { url: string /* <web>/f/<token> */; expiresAt: Instant /* made + 30 days */ }
 cancelFormLink: req { linkId: Uuid }   res { ok: true }
+putConsentPages: req { pages: { sha256: Hex64; data?: string /* base64 JPEG */ }[] /* 1 to 10, at most 4 with data */ }
+                 res { missing: Hex64[] /* the pages asked about (no data) that are not stored */ }
 ```
+D227, D229: a consent (`consent`, forms-link-contract.md 7.2 and 7.6) may be her own document: `document.pages` lists
+each page's SHA-256 and size, `asksInitials` asks for initials on every page, `imageUse` carries her own words for a
+separate image-use tick, and `textHash` is the hash of all that is signed (`consentContentHash`). The pages go up first
+through `putConsentPages`: each JPEG (≤ 600 KiB, checked against its hash) is stored once under
+`consentPages/{uid}/{sha256}.jpg`; a page sent without data is a question, answered in `missing`. `createFormLink`
+refuses a document whose pages are not all stored (`NOT_FOUND`). Pro like her consents (`PRO_REQUIRED`); 60 calls an
+hour; logs counts only. Her pages are deleted with her account.
 One individual link per client and form version (`docs/plans/forms-link-contract.md`). The app makes the `linkId` and
 keeps, in its vault, which client and version it is for: **the server never learns the client**. `formLinks/{linkId}`
 (function-only) holds her uid, the SHA-256 of the token, `kind` (`custom` | `health`), the published `form` (custom
@@ -1125,11 +1145,11 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 

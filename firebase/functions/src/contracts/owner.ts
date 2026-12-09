@@ -23,7 +23,8 @@ import {
   text,
   CountryCode
 } from './common.js';
-import { PublicConsentSchema, PublicFormSchema } from './forms.js';
+import { CONSENT } from '../config/limits.js';
+import { PublicConsentSchema, PublicFormSchema, Sha256Hex } from './forms.js';
 import { AvailabilityInputSchema, PublicProfileInputSchema } from './profile.js';
 
 const Decision = z.enum(['allowed', 'needsSubscription']);
@@ -226,6 +227,38 @@ export const createFormLink = {
       path: ['consent']
     }),
   output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
+};
+
+/** Standard base64 (what Swift's `base64EncodedString` writes), at most the encoded size of `bytes`. */
+const base64Of = (bytes: number) =>
+  z
+    .string()
+    .max(Math.ceil(bytes / 3) * 4)
+    .regex(/^[A-Za-z0-9+/]*={0,2}$/);
+
+/**
+ * D229: the pages of her consent documents (D227), each a JPEG named by its SHA-256. A page with `data` is stored
+ * (checked against its hash; the same page again changes nothing); a page without `data` is only asked about, and
+ * `missing` lists those the server does not have, so the app sends each page once whatever the number of links.
+ * At most `CONSENT.pagesPerCall` pages carry data in one call.
+ */
+export const putConsentPages = {
+  input: z
+    .strictObject({
+      pages: z
+        .array(z.strictObject({ sha256: Sha256Hex, data: base64Of(CONSENT.pageBytes).optional() }))
+        .min(1)
+        .max(CONSENT.documentPages)
+    })
+    .superRefine((input, ctx) => {
+      if (input.pages.filter((page) => page.data !== undefined).length > CONSENT.pagesPerCall) {
+        ctx.addIssue({ code: 'custom', message: 'too many pages with data in one call', path: ['pages'] });
+      }
+      if (new Set(input.pages.map((page) => page.sha256)).size !== input.pages.length) {
+        ctx.addIssue({ code: 'custom', message: 'the same page twice', path: ['pages'] });
+      }
+    }),
+  output: z.strictObject({ missing: z.array(Sha256Hex) })
 };
 
 /** FORMS-B: she cancels a link she made; the page then says the link no longer works. */

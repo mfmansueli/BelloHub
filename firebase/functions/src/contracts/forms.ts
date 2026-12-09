@@ -172,25 +172,75 @@ export function consentTextHash(text: string): string {
   return sha256Hex(text);
 }
 
+/** A SHA-256 as 64 lowercase hex digits, the only shape a hash takes on the wire. */
+export const Sha256Hex = z.string().regex(/^[0-9a-f]{64}$/);
+
+/** D227: one page of her document as the app drew it: the SHA-256 of its JPEG and its size in pixels. */
+const ConsentPageSchema = z.strictObject({
+  sha256: Sha256Hex,
+  width: z.number().int().min(1).max(CONSENT.pageSide),
+  height: z.number().int().min(1).max(CONSENT.pageSide)
+});
+
+/** D227: her own document, shown to the client as its pages, in order. */
+const ConsentDocumentSchema = z.strictObject({
+  fileName: text(CONSENT.fileNameChars).optional(),
+  pages: z.array(ConsentPageSchema).min(1).max(CONSENT.documentPages)
+});
+
+/** What one hash covers (D228): the text, the image-use words and the document's pages. */
+export interface SignedConsentParts {
+  readonly text: string;
+  readonly imageUse?: string | undefined;
+  readonly document?: { readonly pages: readonly { readonly sha256: string }[] } | undefined;
+}
+
+/** The separator of the parts a consent's hash covers (U+001E, the record separator), the Swift `ConsentTextHash`'s. */
+const PART = '\x1e';
+
+/**
+ * D228: the hash of everything the client signs, the Swift `ConsentTextHash.signed`. With no image-use words and no
+ * document it is the text's own hash (D188, unchanged); otherwise the text, "image-use" and her words, then "page" and
+ * each page's SHA-256 in order, joined by U+001E, hashed once.
+ */
+export function consentContentHash(consent: SignedConsentParts): string {
+  const parts = [consent.text];
+  if (consent.imageUse !== undefined) parts.push('image-use', consent.imageUse);
+  for (const page of consent.document?.pages ?? []) parts.push('page', page.sha256);
+  return parts.length === 1 ? consentTextHash(consent.text) : sha256Hex(parts.join(PART));
+}
+
 /**
  * D188 (G): a consent by link as the client's page gets it, the JSON of the app's `PublicConsent`: her title, her
- * words (copied as they are, up to `CONSENT.textChars`), the version and the hash of those words, and whether a selfie
- * is asked (D191). The hash must be the SHA-256 of the exact text sent, so a page and an app can never disagree on
- * which words were signed. Strict: nothing else of her form travels.
+ * words (copied as they are, up to `CONSENT.textChars`), the version and the hash of what is signed, and whether a
+ * selfie is asked (D191). D227: or her own document (`document.pages`, served one by one by `getConsentPage`), with
+ * initials on every page when she asks (`asksInitials`, only with a document), and a separate image-use tick in her
+ * own words (`imageUse`). The hash must be `consentContentHash` of what was sent, so a page and an app can never
+ * disagree on what was signed. Strict: nothing else of her form travels.
  */
 export const PublicConsentSchema = z
   .strictObject({
     consentID: FormUuid,
     version: z.number().int().min(1).max(100_000),
     title: text(FORM.titleChars),
-    // Her words as they are: never cleaned or reflowed here, or the hash would no longer match.
-    text: z.string().min(1).max(CONSENT.textChars),
-    textHash: z.string().regex(/^[0-9a-f]{64}$/),
-    asksSelfie: z.boolean()
+    // Her words as they are: never cleaned or reflowed here, or the hash would no longer match. Empty only beside a
+    // document (D227), which is then what she asks the client to read.
+    text: z.string().max(CONSENT.textChars),
+    textHash: Sha256Hex,
+    asksSelfie: z.boolean(),
+    imageUse: z.string().min(1).max(CONSENT.imageUseChars).optional(),
+    asksInitials: z.boolean().optional(),
+    document: ConsentDocumentSchema.optional()
   })
   .superRefine((consent, ctx) => {
-    if (consentTextHash(consent.text) !== consent.textHash) {
-      ctx.addIssue({ code: 'custom', message: 'the hash is not the hash of the text', path: ['textHash'] });
+    if (consent.text === '' && consent.document === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'a consent needs words or a document', path: ['text'] });
+    }
+    if (consent.asksInitials === true && consent.document === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'initials ride only on a document', path: ['asksInitials'] });
+    }
+    if (consentContentHash(consent) !== consent.textHash) {
+      ctx.addIssue({ code: 'custom', message: 'the hash is not the hash of what is signed', path: ['textHash'] });
     }
   });
 

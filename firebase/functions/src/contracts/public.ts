@@ -26,6 +26,7 @@ import {
   looseText,
   text
 } from './common.js';
+import { CONSENT } from '../config/limits.js';
 import { PublicConsentSchema, PublicFormSchema } from './forms.js';
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
@@ -413,6 +414,15 @@ export const getFormLinkContext = {
       z.strictObject({ kind: z.literal('consent'), consent: PublicConsentSchema })
     ])
   })
+};
+
+/**
+ * D227, D229: one page of the document of a consent link, as the app drew it (a JPEG, base64). Only an open link to a
+ * consent with a document serves its pages; anything else is NOT_FOUND.
+ */
+export const getConsentPage = {
+  input: z.strictObject({ token: Token, page: z.number().int().min(0).max(CONSENT.documentPages - 1) }),
+  output: z.strictObject({ contentType: z.literal('image/jpeg'), data: z.string() })
 };
 
 // MARK: - Portal

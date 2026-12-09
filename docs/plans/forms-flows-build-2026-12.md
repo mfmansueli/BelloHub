@@ -22,7 +22,8 @@ Design, as built:
 - **Contract** (forms-link-contract.md 7.6): `PublicConsent` gains `imageUse`, `asksInitials`, `document.pages`; `putConsentPages` (owner) stores the pages, `getConsentPage` (token) serves one; `createFormLink` refuses a document whose pages it does not have (`NOT_FOUND`). `consentSignature` gains `initials` and `imageUse` (still schema 1). Release order: **server, then the page, then the app** (an older page shows no pages and is never sent a document consent until the app ships; an older app never sends one). FORM_LINK_DAYS stays 30.
 
 - [x] 0. Plan: this list, the design, D227-D229.
-- [ ] 1. Server: `contracts/forms.ts` (published consent), `limits.ts` (CONSENT pages), `putConsentPages`, `getConsentPage`, `createFormLink` checks the pages, account deletion removes them, API.md, forms-link-contract.md 7.6; unit tests.
+- [x] 1. Server: `contracts/forms.ts` (published consent), `limits.ts` (CONSENT pages), `putConsentPages`, `getConsentPage`, `createFormLink` checks the pages, account deletion removes them, API.md, forms-link-contract.md 7.6; unit tests.
+  - Done: `scripts/test-firebase.sh static` + `unit` green (1209 unit tests); emulator run of `consentPages`, `formItems`, `formLinks` 39/39.
 - [ ] 2. Web: types, parse, client; the consent page shows the pages, "Initial" per page and the image-use tick; payload; strings in 14 localizations (hi short); unit + e2e.
 - [ ] 3. App models: `FormConsentText` (document, image use, initials, ask again), the signed hash, versions only for the signed words, `PublicConsent`, `ConsentSignaturePayload`, `ConsentRecord` + filing, the vault's `consentPage`; unit tests.
 - [ ] 4. App editor (F5a, F5b): mode picker, attach / view / replace a document, full name and signature always, initials, image use with her words.

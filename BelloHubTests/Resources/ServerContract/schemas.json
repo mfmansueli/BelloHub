@@ -855,7 +855,6 @@
             },
             "text": {
               "type": "string",
-              "minLength": 1,
               "maxLength": 20000
             },
             "textHash": {
@@ -864,6 +863,57 @@
             },
             "asksSelfie": {
               "type": "boolean"
+            },
+            "imageUse": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "asksInitials": {
+              "type": "boolean"
+            },
+            "document": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "maxLength": 480
+                },
+                "pages": {
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1600
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1600
+                      }
+                    },
+                    "required": [
+                      "sha256",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "pages"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -1798,6 +1848,47 @@
       "additionalProperties": false
     }
   },
+  "getConsentPage": {
+    "access": "token",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22}$"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        }
+      },
+      "required": [
+        "token",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "contentType": {
+          "type": "string",
+          "const": "image/jpeg"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "contentType",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
   "getFormContext": {
     "access": "token",
     "input": {
@@ -1902,7 +1993,6 @@
             },
             "text": {
               "type": "string",
-              "minLength": 1,
               "maxLength": 20000
             },
             "textHash": {
@@ -1911,6 +2001,58 @@
             },
             "asksSelfie": {
               "type": "boolean"
+            },
+            "imageUse": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "asksInitials": {
+              "type": "boolean"
+            },
+            "document": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "pages": {
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1600
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1600
+                      }
+                    },
+                    "required": [
+                      "sha256",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "pages"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -2303,7 +2445,6 @@
                     },
                     "text": {
                       "type": "string",
-                      "minLength": 1,
                       "maxLength": 20000
                     },
                     "textHash": {
@@ -2312,6 +2453,58 @@
                     },
                     "asksSelfie": {
                       "type": "boolean"
+                    },
+                    "imageUse": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "asksInitials": {
+                      "type": "boolean"
+                    },
+                    "document": {
+                      "type": "object",
+                      "properties": {
+                        "fileName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "pages": {
+                          "minItems": 1,
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1600
+                              },
+                              "height": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1600
+                              }
+                            },
+                            "required": [
+                              "sha256",
+                              "width",
+                              "height"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "pages"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -5029,7 +5222,6 @@
                     },
                     "text": {
                       "type": "string",
-                      "minLength": 1,
                       "maxLength": 20000
                     },
                     "textHash": {
@@ -5038,6 +5230,57 @@
                     },
                     "asksSelfie": {
                       "type": "boolean"
+                    },
+                    "imageUse": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "asksInitials": {
+                      "type": "boolean"
+                    },
+                    "document": {
+                      "type": "object",
+                      "properties": {
+                        "fileName": {
+                          "type": "string",
+                          "maxLength": 480
+                        },
+                        "pages": {
+                          "minItems": 1,
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1600
+                              },
+                              "height": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1600
+                              }
+                            },
+                            "required": [
+                              "sha256",
+                              "width",
+                              "height"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "pages"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -5147,6 +5390,59 @@
       "required": [
         "slug",
         "updatedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "putConsentPages": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "pages": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "data": {
+                "type": "string",
+                "maxLength": 819200,
+                "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+              }
+            },
+            "required": [
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "pages"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "required": [
+        "missing"
       ],
       "additionalProperties": false
     }

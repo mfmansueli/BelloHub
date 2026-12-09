@@ -170,6 +170,33 @@ whose they are). Each of hers is deleted with every item that came through it an
 not; ids that are not hers are ignored. The output counts `formLinks`. The app's wiring (send the ids when she deletes
 a client) is F4's. An account deletion already removes every link and object.
 
+### 7.6 A consent as her document, initials, image use (forms plan P3, D227 to D229)
+
+`PublicConsent` (7.2) gains three optional fields; the app (`PublicConsent`, `FormConsentText`), the functions
+(`contracts/forms.ts`, `config/limits.ts` `CONSENT`) and the page (`api/types.ts`, `api/parse.ts`) hold them:
+
+```json
+{ "consentID": "UUID", "version": 3, "title": "Chemical peel", "text": "", "textHash": "64 hex", "asksSelfie": false,
+  "imageUse": "her own words, <= 500",
+  "asksInitials": true,
+  "document": { "fileName": "termo-peeling.pdf", "pages": [ { "sha256": "64 hex", "width": 1240, "height": 1600 } ] } }
+```
+
+- `text` may be empty only beside a `document`; `asksInitials` rides only on a document; 1 to 10 pages, each a JPEG
+  of at most 1600 px and 600 KiB drawn once by the app (no metadata).
+- `textHash` covers everything signed (`consentContentHash`, Swift `ConsentTextHash.signed`): with no `imageUse` and
+  no `document` it is SHA-256 of `text` (7.2, unchanged); otherwise SHA-256 of `text`, then `"image-use"` and her
+  words, then `"page"` and each page's SHA-256 in order, joined by U+001E.
+- Pages: `putConsentPages` (owner, API.md 6.8) stores each page once under `consentPages/{uid}/{sha256}.jpg`;
+  `createFormLink` refuses a document whose pages it does not have (`NOT_FOUND`); `getConsentPage` (token, API.md 5.21)
+  serves one page of an open consent link by its place. A page is her template, not sealed (like her words); it goes
+  with her account.
+- `consentSignature` (7.3) gains, still schema 1: `initials?: [{ page: 0-9, at: ISO }]` (one per page of the document,
+  when it asks for them) and `imageUse?: boolean` (present only when the consent has `imageUse`: true = she ticked it,
+  false = she signed without it). An older app ignores both.
+- Release order: **functions first, then the page, then the app.** An older page never receives a consent with these
+  fields, because only the new app makes one; an older app never sends one.
+
 ## 8. Form import fidelity (2026-12-07): sections, inputs, details, photo labels, signature
 
 Plan and criteria: `docs/plans/form-import-fidelity-2026-12.md`. The app (`PublicForm`, `CustomFormRules+Caps`), the

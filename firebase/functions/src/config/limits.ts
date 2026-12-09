@@ -60,6 +60,8 @@ export const RATE = {
    * link's slots cap what is kept.
    */
   sealedFormLink: perHour(50),
+  /** D229: her consent pages go up once per page whatever the number of links; a few documents an hour, with retries. */
+  consentPagesOwner: perHour(60),
   deleteOwnerDay: perDay(20)
 } as const;
 
@@ -216,7 +218,21 @@ export const CONSENT = {
   /** D191: what the page sends at most, decoded: the drawn signature and the selfie. */
   signatureBytes: 64 * 1024,
   selfieBytes: 400 * 1024,
-  nameChars: 120
+  nameChars: 120,
+  /**
+   * D227: her own document, shown to the client as its pages (pictures, so no browser needs a PDF viewer): at most
+   * this many pages, each a JPEG of at most `pageBytes` and `pageSide` pixels on its long side (the app's
+   * `ConsentPageRules`).
+   */
+  documentPages: 10,
+  pageBytes: 600 * 1024,
+  pageSide: 1600,
+  /** D229: the pages one `putConsentPages` call carries, so a request stays small on a phone's connection. */
+  pagesPerCall: 4,
+  /** D227: the document's file name, as she chose it. */
+  fileNameChars: 120,
+  /** D227: the image-use words she writes for the separate tick (D55: never Bello Hub's). */
+  imageUseChars: 500
 } as const;
 
 /** Rows handled per cleanup pass; the job loops until a pass finds nothing. */

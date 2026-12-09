@@ -240,6 +240,13 @@
         }
       },
       {
+        "source": "/api/getConsentPage",
+        "function": {
+          "functionId": "getConsentPage",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "/api/submitSealed",
         "function": {
           "functionId": "submitSealed",
