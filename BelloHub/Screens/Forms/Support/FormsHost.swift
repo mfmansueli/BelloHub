@@ -38,16 +38,24 @@ final class FormsHost {
         let id: UUID
     }
 
-    /// "From a template" (the list) or one template's card (that template), before she uses it.
-    struct TemplatesRoute: Identifiable, Hashable {
+    /// The creating gallery (A20a, D221): one kind's templates with Blank first, filtered by profession.
+    struct GalleryRoute: Identifiable, Hashable {
+        let kind: CustomFormKind
         let templates: [FormTemplate]
-        var start: FormTemplate?
-        var id: String { start?.key ?? "all" }
+        /// Hers, for the filter to start on.
+        let professions: [ProfessionID]
+        var id: String { kind.rawValue }
+    }
+
+    /// What she chose in the gallery: it opens once the gallery has gone, so two sheets are never on screen at once.
+    enum GalleryChoice: Hashable {
+        case blank(CustomFormKind)
+        case template(FormTemplate)
     }
 
     var route: FormsRoute?
     var builder: BuilderRoute?
-    var templates: TemplatesRoute?
+    var gallery: GalleryRoute?
     /// "From your own form": the import's door (F5).
     var importsOwnForm = false
     var sending: SendRoute?
@@ -60,8 +68,8 @@ final class FormsHost {
     private var importedConsent: FormReadText?
     /// A consent she just made: its page opens once the editor has gone.
     private var madeConsent: UUID?
-    /// The template she chose to use: its copy opens once the preview has gone.
-    private var chosenTemplate: FormTemplate?
+    /// What she chose in the gallery: it opens once the gallery has gone.
+    private var galleryChoice: GalleryChoice?
     private let forms: FormsService
 
     init(forms: FormsService) {
@@ -81,20 +89,25 @@ final class FormsHost {
         builder = BuilderRoute(draft: template.map(forms.draft(from:)) ?? forms.blankDraft(), isCopy: false)
     }
 
-    /// "From a template", or one template's card: the preview first, free on every plan.
-    func preview(_ templates: [FormTemplate], start: FormTemplate? = nil) {
-        guard !templates.isEmpty || start != nil else { return }
-        self.templates = TemplatesRoute(templates: templates, start: start)
+    /// "New form" or "New consent" (F1): the gallery, free to look at on every plan; with no template of that kind,
+    /// Blank opens at once (`FormGalleryRules`). Making one needs Pro, checked when she chooses.
+    func openGallery(kind: CustomFormKind, templates: [FormTemplate], professions: [ProfessionID]) {
+        let offered = FormGalleryRules.templates(templates, kind: kind)
+        guard FormGalleryRules.opensGallery(templates: offered) else {
+            make(.blank(kind))
+            return
+        }
+        gallery = GalleryRoute(kind: kind, templates: offered, professions: professions)
     }
 
-    /// "Use this template": remembered while the preview closes, then the builder opens on her copy.
-    func use(_ template: FormTemplate) {
-        chosenTemplate = template
+    /// Blank or "Use this template": remembered while the gallery closes.
+    func choose(_ choice: GalleryChoice) {
+        galleryChoice = choice
     }
 
-    func templatesDismissed() {
-        defer { chosenTemplate = nil }
-        if let chosenTemplate { create(chosenTemplate) }
+    func galleryDismissed() {
+        defer { galleryChoice = nil }
+        if let galleryChoice { make(galleryChoice) }
     }
 
     func importOwnForm() {
@@ -125,6 +138,22 @@ final class FormsHost {
     }
 
     // MARK: - Consents (D188 G)
+
+    /// A blank form in the builder, a blank consent in its editor, or her copy of a template.
+    private func make(_ choice: GalleryChoice) {
+        switch choice {
+        case .blank(.questions): create()
+        case .blank(.consent): createConsent()
+        case .template(let template) where template.form.kind == .consent:
+            guard access.canCreate else {
+                proReason = .create
+                return
+            }
+            let copy = forms.draft(from: template)
+            consent = ConsentRoute(form: copy, isNew: true, id: copy.formID)
+        case .template(let template): create(template)
+        }
+    }
 
     /// A new consent from her own words: Pro, like her forms (Q5).
     func createConsent() {

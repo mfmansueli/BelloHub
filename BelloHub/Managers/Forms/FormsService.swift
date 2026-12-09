@@ -154,6 +154,11 @@ final class FormsService {
         library(for: localization)?.templates(for: professions) ?? []
     }
 
+    /// Every template of the library in one language, for the gallery's profession filter (A20a).
+    func allTemplates(localization: AppLocalization) -> [FormTemplate] {
+        library(for: localization)?.templates ?? []
+    }
+
     func template(_ key: String, localization: AppLocalization) -> FormTemplate? {
         library(for: localization)?.template(key)
     }

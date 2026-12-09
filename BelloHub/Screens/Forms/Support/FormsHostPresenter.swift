@@ -27,9 +27,11 @@ struct FormsHostPresenter: ViewModifier {
                 }
                 .presentationDetents([.large])
             }
-            .belloSheet(item: $host.templates, onDismiss: host.templatesDismissed) { route in
-                FormTemplatePreviewSheet(
-                    templates: route.templates, start: route.start, needsPro: !host.access.canCreate, onUse: host.use
+            .belloSheet(item: $host.gallery, onDismiss: host.galleryDismissed) { route in
+                FormGallerySheet(
+                    kind: route.kind, templates: route.templates, professions: route.professions,
+                    needsPro: !host.access.canCreate, onBlank: { host.choose(.blank(route.kind)) },
+                    onUse: { host.choose(.template($0)) }
                 )
             }
             .belloSheet(isPresented: $host.importsOwnForm, onDismiss: host.importDismissed) {
