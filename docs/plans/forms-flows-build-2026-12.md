@@ -9,6 +9,19 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
+## P2 progress (flow/forms-p2, w39-forms-p2)
+
+Resume from the first unticked line. Each line is one commit. Built on flow/forms-p5 (P1 + P5; `flow/form-import-fidelity` already merged, so the reading files are this branch's to touch). D-rows take the next free numbers after D224.
+
+- [x] 0. Plan copied into this worktree with this list.
+- [ ] 1. The paper door is a native Menu (F1-ia): Scan, Photos, Files on `IntelligenceButton`; the system picker opens from Forms and consents and the import sheet opens only with what she picked (cancel stays on F1). One picker modifier (`FormImportSourcePicker`) for the door, the import's fallback list and the consent editor.
+- [ ] 2. No "What is it?" step: reading goes on to the review with the kind suggested by rules (`FormImportKindRules`); the review starts with the Tipo picker (F3c-tipo, D197 Pro labels); Consent hands the words to F5c.
+- [ ] 3. The review is the editor (F3c, F3c-mais): each item with its paper snippet, "Not used" lines turn into items on a tap, "Add" menu (Question, Section, Photos, Files, Signature); the builder's Add menu gets Section and Signature (caps: 2 signatures, 60 sections) through `FormItemRules`.
+- [ ] 4. Consent from paper (F5a, F5c): Scan paper / From a file in the consent editor; the text exactly as printed (lines joined, paragraphs kept), low-confidence words to check with a fix or Keep, signature/initials/date/name lines found and not copied (`ConsentPaperRules`); no AI; the hash from the saved text.
+- [ ] 5. Save lands on the detail: a form on F6, the health form on A19-detalhe, a consent on F6 (already).
+- [ ] 6. Strings (forms-p2.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
+- [ ] 7. Unit tests (kind rules, unused lines, item rules, consent paper rules, the import and consent VMs) + UI (FormImportUITests); FormImportKitTests, FormImportCorpusTests; zero warnings.
+
 ## P5 progress (flow/forms-p5, w38-forms-p5)
 
 Resume from the first unticked line. Web only (web/); no server or contract change (P5 lists none). D-rows: D223 to D231 above shift by one after P1 (D217 went to L3), so P5 takes the next free numbers from D223 on, as the lines below say.
