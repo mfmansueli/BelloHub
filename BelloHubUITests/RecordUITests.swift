@@ -19,8 +19,9 @@ final class RecordUITests: XCTestCase {
         let locked = XCUIApplication.lockedRecordID
 
         XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
-        XCTAssertTrue(app.element("recordHistory.lockNotice").exists)
-        XCTAssertTrue(app.element("recordHistory.incidents").exists)
+        // The overview's sections come in one after another (StaggeredStack), so each is waited for, not read at once.
+        XCTAssertTrue(app.element("recordHistory.lockNotice").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("recordHistory.incidents").waitToExist(timeout: 5))
         // The lazy list builds a row only once it scrolls near the screen.
         XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
         // The correction sheet: the original stays; Save waits, and the line under it says what is missing (FC-24):
