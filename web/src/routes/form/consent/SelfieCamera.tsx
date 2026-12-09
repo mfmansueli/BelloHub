@@ -1,8 +1,12 @@
-// F3, the selfie taken now (D191, canvas 13): the front camera inside the page (getUserMedia, facing the person),
-// never the gallery, so the photo is of whoever is signing at that moment. For a client under 18 the guardian who signs
-// takes it. The preview is mirrored like a mirror; the photo is kept the right way round, as the centre square, at most
-// 720 px, re-encoded with no metadata (lib/image.ts canvasJpeg). The camera stops as soon as the photo is taken, when
-// she leaves the step, and when the page goes. On a computer the page first offers to continue on a phone.
+// F3 and D232 (W7-selfie, W7d): the selfie taken now, on its own step right after the signature's "Done" (or from
+// "Redo" on the selfie's row). The front camera inside the page (getUserMedia, facing the person), never the gallery,
+// so the photo is of whoever is signing at that moment; for a client under 18 the guardian who signs takes it. The
+// preview is mirrored like a mirror; the photo is kept the right way round, as the centre square, at most 720 px,
+// re-encoded with no metadata (lib/image.ts canvasJpeg). The camera stops as soon as the photo is taken, when she leaves
+// the step, and when the page goes. On a computer the page first offers to continue on a phone.
+//
+// When the camera does not start, the help names the steps of the browser the page detects and offers the phone's own
+// camera app (CameraHelp, W7e-1 to W7e-4).
 
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -12,17 +16,16 @@ import { StatusLine } from '../../../components/Feedback';
 import { Icon } from '../../../components/Icon';
 import { useT } from '../../../i18n';
 import { canvasJpeg } from '../../../lib/image';
-import { MAX_SELFIE_BYTES, SELFIE_SIDE, cameraProblem, looksLikeComputer, pointerSignals, selfieCrop, type CameraProblem } from './device';
+import { CameraHelp } from './CameraHelp';
+import { MAX_SELFIE_BYTES, SELFIE_SIDE, browserHelpOf, browserSignals, cameraProblem, looksLikeComputer, pointerSignals, selfieCrop, type CameraProblem } from './device';
 import { PhoneHandoff } from './PhoneHandoff';
 
 interface Props {
-  /** The selfie taken (a JPEG as base64), or null. */
-  readonly photo: string | null;
-  readonly onPhoto: (photo: string | null) => void;
+  /** The photo, taken (a JPEG as base64). */
+  readonly onPhoto: (photo: string) => void;
   /** Her professional's first name: only she can see it. */
   readonly name: string;
   readonly forMinor: boolean;
-  readonly error?: string | undefined;
 }
 
 type Stage = { readonly kind: 'ready' } | { readonly kind: 'starting' } | { readonly kind: 'live' } | { readonly kind: 'problem'; readonly problem: CameraProblem };
@@ -31,12 +34,13 @@ function stop(stream: MediaStream | null): void {
   for (const track of stream?.getTracks() ?? []) track.stop();
 }
 
-export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): JSX.Element {
+export function SelfieCamera({ onPhoto, name, forMinor }: Props): JSX.Element {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const [stage, setStage] = useState<Stage>({ kind: 'ready' });
   const [computer] = useState(() => looksLikeComputer(pointerSignals()));
+  const [browser] = useState(() => browserHelpOf(browserSignals()));
   // "Take" waits for the first frame: a tap before it would take nothing (a slow camera, a busy phone).
   const [framed, setFramed] = useState(false);
 
@@ -106,69 +110,67 @@ export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): 
     onPhoto(jpeg.base64);
   };
 
-  const retake = (): void => {
-    onPhoto(null);
-    void start();
-  };
-
-  const problemText = (problem: CameraProblem): string => t(problem === 'denied' ? 'cl11.selfie.denied' : problem === 'none' ? 'cl11.selfie.none' : 'cl11.selfie.failed');
-
   return (
     <div class="stack" data-testid="cl11-selfie">
       <p class="lead">{forMinor ? t('cl11.selfie.whyGuardian', { name }) : t('cl11.selfie.why', { name })}</p>
-      {computer && photo === null && stage.kind !== 'live' ? <PhoneHandoff url={window.location.href} /> : null}
-      <div class="selfie-frame" data-stage={photo === null ? stage.kind : 'taken'}>
-        {photo !== null ? (
-          <img class="selfie-image" src={`data:image/jpeg;base64,${photo}`} alt={t('cl11.selfie.alt')} data-testid="cl11-selfie-image" />
-        ) : stage.kind === 'live' ? (
-          <video
-            ref={video}
-            class="selfie-video"
-            autoPlay
-            playsInline
-            muted
-            aria-hidden="true"
-            onLoadedData={() => { setFramed(true); }}
-            onPlaying={() => { setFramed(true); }}
-            data-testid="cl11-selfie-video"
-          />
-        ) : (
-          <span class="selfie-placeholder" aria-hidden="true">
-            <Icon name="user" />
-          </span>
-        )}
-        {photo === null && stage.kind === 'live' ? <span class="selfie-guide" aria-hidden="true" /> : null}
-      </div>
-      {photo === null && stage.kind === 'live' ? <p class="meta center">{t('cl11.selfie.frame')}</p> : null}
-      {stage.kind === 'problem' && photo === null ? (
-        <p class="field-error" role="alert" data-testid="cl11-selfie-problem" data-problem={stage.problem}>
-          <Icon name="alert" />
-          <span>{problemText(stage.problem)}</span>
-        </p>
-      ) : null}
-      {error === undefined || photo !== null || stage.kind === 'problem' ? null : (
-        <p class="field-error" role="alert" data-testid="cl11-selfie-error">
-          <Icon name="alert" />
-          <span>{error}</span>
-        </p>
-      )}
-      {photo !== null ? (
-        <Button variant="secondary" onClick={retake} testId="cl11-selfie-retake">
-          <Icon name="repeat" />
-          {t('cl11.selfie.retake')}
-        </Button>
-      ) : stage.kind === 'live' ? (
-        <Button variant="secondary" busy={!framed} onClick={take} testId="cl11-selfie-take">
-          <Icon name="camera" />
-          {t('cl11.selfie.take')}
-        </Button>
+      {computer && stage.kind !== 'live' && stage.kind !== 'problem' ? <PhoneHandoff url={window.location.href} /> : null}
+      {stage.kind === 'problem' ? (
+        <CameraHelp
+          problem={stage.problem}
+          browser={browser}
+          computer={computer}
+          onRetry={() => {
+            void start();
+          }}
+          onPhoto={onPhoto}
+        />
       ) : (
-        <Button variant="secondary" busy={stage.kind === 'starting'} onClick={() => { void start(); }} testId="cl11-selfie-start">
-          <Icon name="camera" />
-          {stage.kind === 'problem' ? t('common.retry') : computer ? t('cl11.selfie.here') : t('cl11.selfie.start')}
-        </Button>
+        <>
+          <div class="selfie-frame" data-stage={stage.kind}>
+            {stage.kind === 'live' ? (
+              <video
+                ref={video}
+                class="selfie-video"
+                autoPlay
+                playsInline
+                muted
+                aria-hidden="true"
+                onLoadedData={() => {
+                  setFramed(true);
+                }}
+                onPlaying={() => {
+                  setFramed(true);
+                }}
+                data-testid="cl11-selfie-video"
+              />
+            ) : (
+              <span class="selfie-placeholder" aria-hidden="true">
+                <Icon name="user" />
+              </span>
+            )}
+            {stage.kind === 'live' ? <span class="selfie-guide" aria-hidden="true" /> : null}
+          </div>
+          {stage.kind === 'live' ? <p class="meta center">{t('cl11.selfie.frame')}</p> : null}
+          {stage.kind === 'live' ? (
+            <Button busy={!framed} onClick={take} testId="cl11-selfie-take">
+              <Icon name="camera" />
+              {t('cl11.selfie.take')}
+            </Button>
+          ) : (
+            <Button
+              busy={stage.kind === 'starting'}
+              onClick={() => {
+                void start();
+              }}
+              testId="cl11-selfie-start"
+            >
+              <Icon name="camera" />
+              {computer ? t('cl11.selfie.here') : t('cl11.selfie.start')}
+            </Button>
+          )}
+          <p class="meta">{t('cl11.selfie.only')}</p>
+        </>
       )}
-      <p class="meta">{t('cl11.selfie.only')}</p>
       <StatusLine tone="success" icon="lock">
         {t('cl11.selfie.sealed', { name })}
       </StatusLine>
