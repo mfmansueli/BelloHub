@@ -57,7 +57,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Photos by kind and compare | kept | Photos: Filter menu, latest before and after, one Compare, the one-photo notice (D161) |
 | Details, next booking, habits | kept, moved (D161) | About › Details and Habits; next booking: first line of History |
 | What you know / "From your list" | refined, joined | About › About <client> (only filled rows; one Add lists the rest; a row opens what it shows: the lists editor, the note line by line, or the field) |
-| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161); the folder is gone, a health form opens its answer page (D173) |
+| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161); the folder is gone, a health form opens its answer page (D173). P6 (D230): a waiting link says "Sent yesterday · opened today, 9:12"; an expired one stays 7 days with the Expired chip and opens its screen (Send another); Kept rows have no chip |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
 | Pending from the agenda: Register | kept | History line "Visit with no record" › Register |
 | Appointment open / register | kept | History lines and Next step |
@@ -67,7 +67,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
-| New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). "New field" opens the one new-field sheet and comes back with it chosen; after keeping one, the notice links to About and "Remember another" keeps the next. Finishing stays on the answer |
+| New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). "New field" opens the one new-field sheet and comes back with it chosen; after keeping one, the notice links to About and "Remember another" keeps the next. Opening it reviews it (P6, D231); the bar offers the next answer |
 | New: what changed in About | new | a History line at its day, under All (`RecordChanges`, `RecordChangeWording`, board 7G) › About with the field marked |
 | New: client fields (MORE-1, D130) | new | About, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |

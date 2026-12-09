@@ -33,6 +33,7 @@ form (always free). Change it only together.
 | formVersion | number | health: the published intake form version when made (the page serves the current one) |
 | createdAt, expiresAt, purgeAt | Timestamp | expiresAt = createdAt + 30 d; purgeAt = expiresAt + 7 d |
 | answeredAt | Timestamp? | set in the submitSealed transaction |
+| openedAt | Timestamp? | P6 (D230): set by `getFormLinkContext` on the first opening of a link not answered; a time only; read by the owner with `getFormLinkOpens` |
 
 `inbox/{uid}/items/{itemId}` (InboxItemDoc) gains `formLinkId?: string`; `bookingId` is absent for an item that came
 through a form link. Account deletion deletes her form links.

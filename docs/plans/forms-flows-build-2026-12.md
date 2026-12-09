@@ -9,6 +9,27 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
+## P6 progress (flow/forms-copy, w40-forms-copy)
+
+Resume from the first unticked line. D-rows: D230, D231 (D229 was the last taken).
+
+Design, as built:
+- **Four statuses** (D230): Waiting, To review, Kept, Expired; one chip (`FormLinkStatusChip`, `Screens/Shared/FormLink`) on Documents, the link's screen, a form's page and Alerts. Under "Waiting" only Expired has a chip; under "Kept" none. The line under a waiting link is `FormLinkLine`: "Sent yesterday · opened today, 9:12" (Documents, History, the rotor, a form's page). "{done} of {total}" is not built: nothing outside the client's phone knows it.
+- **Opened**: `getFormLinkContext` records `openedAt` on the first opening (a time only); `getFormLinkOpens` (contracts/owner.ts) gives the app her opened links; `FormLinkService` asks at most once a minute after a load. Links last 30 days (unchanged).
+- **Expired** links stay 7 days in Documents with the chip; tapping one opens its screen with "Send another". W8a: the expired page names her and offers "Ask on WhatsApp" (`LINK_EXPIRED` details carry the slug; no new web strings: hi is at its budget).
+- **Opening an answer reviews it** (D231); Alerts "Answers to review" (`AnswersToReviewSection`); a tapped notice of a filed answer opens its review over the record (F16); push text unchanged.
+- **Reminder to answer** (A28): `SendQueueKind.formReminder`, 2 days after sharing, 3-day window, never past the link.
+- Release order: **server, then the page, then the app**.
+
+- [x] 0. Plan: this list, D230, D231; the 30-to-7 line corrected (links stay 30 days).
+- [x] 1. Server: `openedAt` on the first opening, `getFormLinkOpens`, `LINK_EXPIRED` with the slug, API.md, schemas synced; unit + emulator tests.
+  - Done: static ok; unit 1213/1213; emulator formLinks + formItems + consentPages 42/42.
+- [x] 2. Web (W8a): an expired link names her and asks on WhatsApp; mock server; e2e.
+  - Done: web quick green; e2e form-link.spec.ts 23 passed (4 skipped).
+- [x] 3. App: `FormLink.openedAt`, the status model and chip, Documents (expired, opened line), History, the link's steps ("Opened by the client"), review on open, Alerts "Answers to review", the reminder kind, the push tap to F16, strings (forms-p6.json).
+- [x] 4. Tests: unit (status rules, reminder rules, opened/merged, review on open, openings, send-queue reminder, routes, AnswersToReview, FormLinkLine), UI (MailboxAlertsUITests, SendQueueUITests, FormAnswerReviewUITests, FormsReviewUITests), fast, check-warnings.
+- [x] 5. DESIGN.md, docs/flows.
+
 ## P3 progress (flow/forms-copy, w40-forms-copy)
 
 Resume from the first unticked line. Each line is one commit. Built on flow/forms-copy (P0, P1, P2, P5 and the copy passes). D-rows: D227, D228, D229 (D226 was the last taken).
@@ -270,7 +291,7 @@ DESIGN.md and the `docs/flows/` rows updated, the copy through the copywriter th
   - Camera help: `device.ts` (per-browser steps from the user agent and platform, a generic line when unknown), `PhoneHandoff.tsx` (QR).
   - Link states: `LinkStates.tsx`, `LinkEnded.tsx`.
   - Strings in `web/src/i18n/*.json` (all 14).
-- **Server:** none beyond P6, but the 7-day expiry text must match P6.
+- **Server:** none beyond P6. Links last 30 days (P6 kept `FORM_LINK_DAYS`); any expiry text says 30, never 7.
 - **Tests.**
   - Unit: `web/test/unit/form-link.test.ts`, `form-requests.test.ts`, and a new `device.test.ts` (user-agent table → steps).
   - E2E: `form-link.spec.ts`, `form-requests.spec.ts`, `photo.spec.ts`, `rtl.spec.ts`, `languages.spec.ts`, and a new `consent-sign.spec.ts` (portrait hint, rotation keeps strokes, Assinar disabled until done, Android viewport).
@@ -286,8 +307,8 @@ DESIGN.md and the `docs/flows/` rows updated, the copy through the copywriter th
   - Push: `Managers/Push/NotificationTapService.swift` opens F16.
 - **Server.**
   - `firebase/functions/src/public/getFormLinkContext.ts` records "opened" (`lib/formLinks.ts`, `lib/docs.ts`).
-  - The app reads it through `contracts/forms.ts`.
-  - `config/limits.ts` `FORM_LINK_DAYS` goes from 30 to 7 (this is a mailbox-life decision, so check `FORM_LINK_PURGE_DAYS`).
+  - The app reads it through `getFormLinkOpens` in `contracts/owner.ts` (an owner call, not `contracts/forms.ts`).
+  - `config/limits.ts` `FORM_LINK_DAYS` stays 30, and so do the purge days: the canvas's "O link vale 7 dias" was never the owner's decision (corrected 2026-12-09).
   - `owner/cancelFormLink.ts` is unchanged.
 - **Strings:** `linkStatus.waiting`, `linkStatus.toReview`, `linkStatus.kept`, `linkStatus.expired`, `linkStatus.line` ("enviado {sent} · aberto {opened} · {done} de {total}").
 - **Tests.**

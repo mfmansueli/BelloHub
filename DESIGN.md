@@ -87,7 +87,7 @@ answer, booking request, document), so the same kind of state always has the sam
 | Tone | `StatusPalette` | Means | Examples |
 |---|---|---|---|
 | Neutral | `completed`, `locked` (a lock in place of the dot) | Finished or locked: nothing to do, nothing wrong | Locked, Completed, Reviewed, Answered |
-| Info | `info` (slate) | Still open for a while; nothing to do yet | A form link created or copied |
+| Info | `info` (slate) | Still open for a while; nothing to do yet | A form link created or copied, "Waiting" (`FormLinkStatusChip`) |
 | Editable | `editable` (neutral) | Her own record she can still change | Editable until 16:42 tomorrow (`EditableUntilChip`, D147) |
 | Warning | `pending` (amber) | Waits for her | Draft, Booked (to confirm), To review, To see, Not signed, Running late, Link waiting |
 | Critical | `attention` (coral) | Went wrong or was lost | Cancelled, No-show, Link expired, Reaction, Counts (no-show) |
@@ -1424,6 +1424,21 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
   and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). With VoiceOver every list is whole, and what waits for an
   answer always is, so the "Waiting for you" rotor (these four lists too) and a tapped notification reach every row (the scroll's anchor is inside the row).
+
+### Form link statuses and answers to review (P6, D230, D231)
+
+- **`FormLinkStatusChip`** (`Screens/Shared/FormLink`): the one chip of a sent form, consent or health form, ids
+  `formLinkStatus.<waiting|toReview|kept|expired>`. Waiting is `info`, To review `pending`, Kept `completed`, Expired
+  `attention`; where it shows is `FormLinkStatusRules.showsChip` (under Documents' "Waiting" only Expired, under
+  "Kept" none). Used by Documents, the link's screen header, a form's page and Alerts.
+- **The line under a link** (`FormLinkLine`): "Sent yesterday · opened today, 9:12", "Not sent yet", "Expired
+  yesterday". The link's steps add "Opened by the client" between Shared and the answer.
+- **Answers to review** (`AnswersToReviewSection`, `alerts.answers`, count `alerts.answers.count`, rows
+  `alerts.answers.<responseID>`): first under the notices; a `PersonRow` with the form and when it came, the "To
+  review" chip and a chevron; a tap opens the review. Opening an answer reviews it, so the review's bar offers the
+  next answer (or saves a changed note) and never says "Finish review" on arrival.
+- **Reminder to answer** in "To send": the row's line is "Skin check · sent Monday" or "… · opened, not answered"
+  ("not signed" for a consent).
 
 ### Send queue on Alerts (D176, canvas design/prototype/fila-envio-2026-12)
 
