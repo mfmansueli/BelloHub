@@ -174,7 +174,7 @@ struct MoreView: View {
                 link(.formTemplates, identifier: "more.formsRow") {
                     SettingsRow(
                         icon: .document, area: .forms, title: Text("more.row.forms"),
-                        subtitle: Text("forms.moreRow.subtitle"), badge: formsToSee, showsChevron: true
+                        subtitle: Text("more.row.forms.subtitle"), badge: formsToSee, showsChevron: true
                     )
                 }
                 link(.recordTemplate, identifier: "more.recordFieldsRow") {

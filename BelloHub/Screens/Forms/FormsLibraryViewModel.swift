@@ -69,11 +69,12 @@ final class FormsLibraryViewModel {
     var yours: [CustomForm] { forms.active }
     /// Forms she is building and has never saved.
     var drafts: [CustomFormDraft] { forms.newFormDrafts }
-    /// Only a long list has a search (D151).
-    var showsSearch: Bool { ChoiceSearch.showsSearch(optionCount: yours.count + drafts.count) }
-    var shownForms: [CustomForm] { isSearching ? yours.filter { matches($0.title) } : yours }
-    var shownDrafts: [CustomFormDraft] { isSearching ? drafts.filter { matches($0.form.title) } : drafts }
-    var hasNoMatch: Bool { isSearching && shownForms.isEmpty && shownDrafts.isEmpty }
+    /// The search is the bar's button once she has a form, a consent or a draft (F1s).
+    var showsSearch: Bool { FormsLibrarySections.showsSearch(formCount: yours.count, draftCount: drafts.count) }
+    /// What F1 lists, by section, with the search applied (`FormsLibrarySections`).
+    var sections: FormsLibrarySections {
+        FormsLibrarySections.make(active: yours, drafts: drafts, query: showsSearch ? query : "")
+    }
     var archivedCount: Int { forms.archived.count }
     /// She has no form: known only once they were read.
     var isEmpty: Bool { hasLoaded && yours.isEmpty && drafts.isEmpty }
@@ -82,6 +83,8 @@ final class FormsLibraryViewModel {
     /// The answers could not be counted: said once, over the list, never as zero.
     var countsFailed: Bool { responses?.countsFailed ?? false }
     var templates: [FormTemplate] { forms.templates(for: professions(), localization: localization) }
+    /// Every template of the library, for the gallery's profession filter (A20a).
+    var allTemplates: [FormTemplate] { forms.allTemplates(localization: localization) }
     var access: FormsAccess { forms.currentAccess }
     var hasLoaded: Bool { forms.hasLoaded }
     /// Not read yet, with nothing on screen; a refresh keeps the list, and a failure says so instead.
@@ -127,6 +130,16 @@ final class FormsLibraryViewModel {
     }
 
     // MARK: - Actions
+
+    /// "New form" (F1, A20a): the gallery with Blank first, or the builder at once when there is no template.
+    func createForm() {
+        host.openGallery(kind: .questions, templates: allTemplates, professions: professions())
+    }
+
+    /// "New consent" (F1): the same gallery for consents, or the consent editor at once when there is no template.
+    func createConsent() {
+        host.openGallery(kind: .consent, templates: allTemplates, professions: professions())
+    }
 
     /// One of her forms: its page.
     func open(_ form: CustomForm) {
@@ -191,14 +204,6 @@ final class FormsLibraryViewModel {
     }
 
     // MARK: - Private
-
-    private var isSearching: Bool {
-        showsSearch && !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    private func matches(_ title: String) -> Bool {
-        ChoiceSearch.matches([title], query: query.trimmingCharacters(in: .whitespacesAndNewlines))
-    }
 
     /// The health form's version for its row. A failure leaves the row without it: the health screen says why.
     private func loadHealthVersion() async {
