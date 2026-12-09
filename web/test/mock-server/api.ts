@@ -1104,9 +1104,10 @@ export class MockApi {
 
   private formLink(token: unknown, now: number): FormLink {
     const link = this.formLinks.get(str(token, 'token'));
-    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED.
+    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED, naming her public address
+    // (P6, W8a), as the server does.
     if (link === undefined) throw new MockError('NOT_FOUND');
-    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED');
+    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED', { slug: link.slug });
     return link;
   }
 

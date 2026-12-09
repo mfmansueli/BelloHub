@@ -23,9 +23,10 @@ interface Props<T> {
   readonly children: (data: T, update: (next: T) => void, reload: () => void) => ComponentChildren;
   /**
    * A link with its own words for "gone" and "expired": a form link has no visit that is over and no booking page to
-   * send her to, so the booking links' expired page would say the wrong thing.
+   * send her to, so the booking links' expired page would say the wrong thing. `slug` is her public address when the
+   * server named it on an expired link (WEB-05, W8a), never anything about the client.
    */
-  readonly linkError?: (code: 'notFound' | 'expired') => JSX.Element;
+  readonly linkError?: (code: 'notFound' | 'expired', slug: string | null) => JSX.Element;
 }
 
 export function TokenLayout<T>({ load, deps, professionalOf, children, linkError }: Props<T>): JSX.Element {
@@ -45,8 +46,9 @@ export function TokenLayout<T>({ load, deps, professionalOf, children, linkError
   if (state.status === 'error') {
     const error = state.error;
     if (error instanceof ApiError && (error.code === 'notFound' || error.code === 'expired')) {
-      if (linkError !== undefined) return linkError(error.code);
-      return <ExpiredLink slug={error.code === 'expired' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null} />;
+      const slug = error.code === 'expired' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null;
+      if (linkError !== undefined) return linkError(error.code, slug);
+      return <ExpiredLink slug={slug} />;
     }
     return <FullState title={t('state.loadFailed.title')} text={t('state.loadFailed.text')} action={{ label: t('common.retry'), onClick: reload }} testId="load-failed" />;
   }

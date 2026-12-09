@@ -20,7 +20,7 @@ export function FormLinkPage({ token }: { token: string }): JSX.Element {
       load={() => api.getFormLinkContext(token)}
       deps={[token]}
       professionalOf={(link) => link.professional}
-      linkError={(code) => <LinkGone code={code} />}
+      linkError={(code, slug) => <LinkGone code={code} slug={slug} />}
     >
       {(link) => <FormLink token={token} link={link} />}
     </TokenLayout>

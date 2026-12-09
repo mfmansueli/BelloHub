@@ -304,6 +304,9 @@ test.describe('the ends of a form link', () => {
     const expired = await mock.seedFormLink(slug, 'custom', { expired: true });
     await open(page, `/f/${expired.token}`);
     await expect(page.getByTestId('form-link-expired')).toContainText('This link has expired.');
+    // W8a (P6): the server names her page, so the expired link says who sent it and asks her on WhatsApp.
+    await expect(page.locator('header.topbar')).toContainText('Maria');
+    await expect(page.getByTestId('form-link-expired-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511912345678/);
     await open(page, '/f/AAAAAAAAAAAAAAAAAAAAAA');
     await expect(page.getByTestId('form-link-gone')).toContainText('This link no longer works.');
     const answered = await mock.seedFormLink(slug, 'custom', { answered: true });
