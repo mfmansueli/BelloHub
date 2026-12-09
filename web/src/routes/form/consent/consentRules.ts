@@ -63,20 +63,23 @@ const ORDER: readonly ConsentProblem[] = ['signerName', 'relation', 'agree', 'si
 /** While she draws there is no picture yet: the ink rule stands for it (the picture is made at "Sign"). */
 const INKED = 'ink';
 
-/** Everything that stops "Sign" (the selfie only on its own step), in the order of the page. */
-export function consentProblems(draft: ConsentDraft, consent: PublicConsent, withSelfie: boolean): ConsentProblem[] {
+/**
+ * Everything that stops "Sign", in the order of the page (D232: one page, the selfie right after the signature). The
+ * page names them in its one-line hint ("Missing: the signature and the selfie.") while "Sign" stays dimmed.
+ */
+export function consentProblems(draft: ConsentDraft, consent: PublicConsent): ConsentProblem[] {
   const found = signatureProblems(consentStateOf(draft, hasSignature(draft) ? INKED : null), consent).map((problem) => FROM_F1[problem]);
-  return ORDER.filter((problem) => found.includes(problem) && (problem !== 'selfie' || withSelfie));
+  return ORDER.filter((problem) => found.includes(problem));
 }
 
-/** The selfie is a second step after the signature (canvas 13, "Step 2 of 2"). */
-export function stepsOf(consent: PublicConsent): 1 | 2 {
-  return consent.asksSelfie ? 2 : 1;
+/** Where the signature's "Done" leads: the selfie when the consent asks for one and none is taken yet, else the page. */
+export function afterSignature(draft: ConsentDraft, consent: PublicConsent): 'selfie' | 'page' {
+  return consent.asksSelfie && draft.selfie === null ? 'selfie' : 'page';
 }
 
 /** What she signed, as F1's state, or null while something is missing or the picture could not be made. */
 export function signedConsent(draft: ConsentDraft, consent: PublicConsent, png: string | null): ConsentState | null {
-  if (png === null || consentProblems(draft, consent, true).length > 0) return null;
+  if (png === null || consentProblems(draft, consent).length > 0) return null;
   const state = consentStateOf(consent.asksSelfie ? draft : { ...draft, selfie: null }, png);
   return signatureProblems(state, consent).length === 0 ? state : null;
 }

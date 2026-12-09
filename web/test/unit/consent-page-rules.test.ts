@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PublicConsent } from '../../src/api/types';
-import { EMPTY_CONSENT, MIN_INK, consentProblems, hasConsentDraft, hasSignature, inkLength, signedConsent, stepsOf } from '../../src/routes/form/consent/consentRules';
+import { EMPTY_CONSENT, MIN_INK, afterSignature, consentProblems, hasConsentDraft, hasSignature, inkLength, signedConsent } from '../../src/routes/form/consent/consentRules';
 import { cameraProblem, looksLikeComputer, selfieCrop } from '../../src/routes/form/consent/device';
 import { MAX_POINTS, addPoint, padPoint, strokesPath } from '../../src/routes/form/consent/signature';
 import type { ConsentDraft, Stroke } from '../../src/routes/form/consent/types';
@@ -25,16 +25,16 @@ function makeDraft(change: Partial<ConsentDraft> = {}): ConsentDraft {
 
 describe('the consent page', () => {
   it('asks, in the order of the page, for the name, the agreement and the signature', () => {
-    expect(consentProblems(EMPTY_CONSENT, makeConsent(), false)).toEqual(['signerName', 'agree', 'signature']);
+    expect(consentProblems(EMPTY_CONSENT, makeConsent())).toEqual(['signerName', 'agree', 'signature']);
     // A full name, as on paper: two words at least (F1's rule).
-    expect(consentProblems(makeDraft({ signerName: 'Ana' }), makeConsent(), false)).toEqual(['signerName']);
-    expect(consentProblems(makeDraft(), makeConsent(), false)).toEqual([]);
+    expect(consentProblems(makeDraft({ signerName: 'Ana' }), makeConsent())).toEqual(['signerName']);
+    expect(consentProblems(makeDraft(), makeConsent())).toEqual([]);
   });
 
   it('for someone under 18 also asks who the guardian is (D17)', () => {
     const draft = makeDraft({ forMinor: true });
-    expect(consentProblems(draft, makeConsent(), false)).toEqual(['relation']);
-    expect(consentProblems({ ...draft, relation: 'mother' }, makeConsent(), false)).toEqual([]);
+    expect(consentProblems(draft, makeConsent())).toEqual(['relation']);
+    expect(consentProblems({ ...draft, relation: 'mother' }, makeConsent())).toEqual([]);
   });
 
   it('a tap is not a signature; a line is; the typed name is the accessible way to sign', () => {
@@ -42,7 +42,7 @@ describe('the consent page', () => {
     expect(hasSignature(makeDraft())).toBe(true);
     expect(hasSignature(makeDraft({ strokes: [], typedSignature: true }))).toBe(true);
     // Typed or drawn, the name stays required.
-    expect(consentProblems(makeDraft({ strokes: [], typedSignature: true, signerName: ' ' }), makeConsent(), false)).toEqual(['signerName']);
+    expect(consentProblems(makeDraft({ strokes: [], typedSignature: true, signerName: ' ' }), makeConsent())).toEqual(['signerName']);
   });
 
   it('measures ink in the same units across and down', () => {
@@ -51,13 +51,18 @@ describe('the consent page', () => {
     expect(MIN_INK).toBeLessThan(0.5);
   });
 
-  it('asks for the selfie only on its own step, and only when the consent asks (D191)', () => {
+  it('asks for the selfie only when the consent asks (D191), last, after the signature (D232)', () => {
     const consent = makeConsent({ asksSelfie: true });
-    expect(stepsOf(consent)).toBe(2);
-    expect(stepsOf(makeConsent())).toBe(1);
-    expect(consentProblems(makeDraft(), consent, false)).toEqual([]);
-    expect(consentProblems(makeDraft(), consent, true)).toEqual(['selfie']);
-    expect(consentProblems(makeDraft({ selfie: 'JPEG' }), consent, true)).toEqual([]);
+    expect(consentProblems(makeDraft(), makeConsent())).toEqual([]);
+    expect(consentProblems(makeDraft(), consent)).toEqual(['selfie']);
+    expect(consentProblems(EMPTY_CONSENT, consent)).toEqual(['signerName', 'agree', 'signature', 'selfie']);
+    expect(consentProblems(makeDraft({ selfie: 'JPEG' }), consent)).toEqual([]);
+  });
+
+  it('the signature\'s "Done" goes on to the selfie only when one is asked and none is taken yet (D232)', () => {
+    expect(afterSignature(makeDraft(), makeConsent({ asksSelfie: true }))).toBe('selfie');
+    expect(afterSignature(makeDraft({ selfie: 'JPEG' }), makeConsent({ asksSelfie: true }))).toBe('page');
+    expect(afterSignature(makeDraft(), makeConsent())).toBe('page');
   });
 
   it('hands over F1\'s state, which seals with the text version and hash and nothing more', () => {

@@ -10,6 +10,12 @@ export interface Stroke {
   readonly points: readonly { readonly x: number; readonly y: number }[];
 }
 
+/**
+ * D232: a consent is one page to read and choose; the signature is its own screen, and the selfie its own step right
+ * after it. Each is an entry of the browser's history (app/formHistory.ts), so Back goes to the page.
+ */
+export type ConsentStep = 'page' | 'sign' | 'selfie';
+
 /** What she filled in on the page, in memory only. */
 export interface ConsentDraft {
   /** Someone under 18 will be seen: she signs as their parent or guardian (D17). */

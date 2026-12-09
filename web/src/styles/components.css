@@ -413,6 +413,56 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .qr-ink { fill: var(--surface); }
 }
 
+/* D232 (W1): the language of a form link's first page, the browser's own select at the end of the top bar. */
+.lang-select { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding-inline: 12px 4px; border-radius: 22px; background: var(--surface); border: 1px solid var(--field-border); color: var(--ink-2); }
+.lang-select select { min-block-size: 42px; max-inline-size: 11em; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-meta); font-weight: 600; }
+.lang-select:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lang-select select:focus { outline: none; }
+
+/* D232 (W5, W7, W7-feito): the signature and the selfie as rows of the page, with a small picture and "Redo" once done. */
+.row-button { inline-size: 100%; color: var(--ink); cursor: pointer; border: 1px solid var(--field-border); }
+.row-button[aria-invalid='true'] { border-color: var(--coral-text); }
+.row-button .icon-dir { flex: none; color: var(--ink-2); }
+.sign-row .grow > .strong, .sign-row .grow > .meta { display: block; }
+.sign-row-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; border-radius: var(--radius-tile-small); background: var(--sunken); color: var(--ink); }
+.sign-row-photo { flex: none; inline-size: 44px; block-size: 44px; border-radius: var(--radius-tile-small); object-fit: cover; }
+.sig-thumb { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 84px; block-size: 44px; border-radius: var(--radius-tile-small); background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); overflow: hidden; }
+.sig-thumb svg { inline-size: 100%; block-size: 100%; }
+.sig-thumb-name { font-family: var(--serif); font-style: italic; font-size: var(--fs-meta); padding-inline: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* D232 (W7-assinar, W7-assinar-retrato): the signature's own screen. It never scrolls: the pad keeps its proportions
+   (three times wider than tall) and takes the largest size that fits (container units). Lying down, the actions move
+   beside the pad, away from the edges. */
+.sig-screen { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow: hidden; }
+.sig-main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--space-sm); block-size: 100%; max-inline-size: 1100px; margin-inline: auto;
+  padding: max(var(--space-sm), env(safe-area-inset-top)) max(var(--space-gutter), env(safe-area-inset-right)) max(var(--space-sm), env(safe-area-inset-bottom)) max(var(--space-gutter), env(safe-area-inset-left)); }
+.sig-main:focus { outline: none; }
+.sig-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-row); }
+.sig-title { font-size: var(--fs-section); font-weight: 600; }
+.sig-turn { display: flex; align-items: center; gap: var(--space-sm); }
+.sig-turn-phone { flex: none; inline-size: 28px; block-size: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; color: var(--ink); }
+.sig-stage { container-type: size; display: flex; align-items: center; justify-content: center; min-block-size: 0; }
+.sig-box { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); inline-size: min(100cqw, calc((100cqh - 2em) * 3)); }
+.sig-box .sig-pad { inline-size: 100%; }
+.sig-name { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sig-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-sm) var(--space-md); }
+.sig-actions .sig-error { flex-basis: 100%; margin: 0; min-block-size: 0; }
+.sig-actions .sig-error:empty { display: none; }
+.sig-actions > .link-button { margin-inline-end: auto; }
+@media (orientation: landscape) {
+  .sig-turn { display: none; }
+  .sig-main { grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-lg); }
+  .sig-top { grid-column: 1 / -1; }
+  .sig-stage { grid-row: 2; grid-column: 1; }
+  .sig-actions { grid-row: 2; grid-column: 2; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; inline-size: min(220px, 32vw); }
+  .sig-actions > .link-button { margin-inline-end: 0; order: 3; }
+  .sig-actions .btn { inline-size: 100%; }
+}
+
+/* D232 (W7e): the steps to allow the camera in the browser the page detected. */
+.camera-steps { padding-inline-start: 1.4em; list-style: decimal; }
+.camera-steps > li + li { margin-block-start: var(--space-xs); }
+
 /* Motion: one layer (docs/09). Everything lives inside no-preference, so Reduce Motion shows the final state at once. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(var(--rise-offset)); } to { opacity: 1; transform: none; } }
@@ -438,6 +488,9 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   dialog.sheet[open] { animation: slide-up var(--dur-sheet) var(--ease); }
   dialog.sheet[open]::backdrop { animation: fade var(--dur-fade) ease; }
   .seal { animation: pop var(--dur-pop) 0.1s var(--soft) backwards; }
+  /* D232 (W7-assinar-retrato): the phone in the hint turns, to say "lie it down"; with Reduce Motion it stays still. */
+  @keyframes turn-phone { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+  .sig-turn-phone { animation: turn-phone 2.4s var(--ease) infinite alternate; }
   .seal::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; pointer-events: none; animation: ring var(--dur-ring) 0.45s var(--ease) 1 both; }
   .seal path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: draw var(--dur-draw) 0.38s var(--ease) forwards; }
   .btn:active, .chip:active, .slot:active, .day:active, .list-row:active, .option:active { transform: scale(var(--press-scale)); }

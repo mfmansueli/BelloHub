@@ -37,6 +37,11 @@ export interface FormHistory<S> {
   readonly step: S;
   /** Shows a step: the entry before when it is the one she came from, a new entry otherwise. */
   readonly move: (to: S) => void;
+  /**
+   * Shows a step in place of the one on the screen, with no new entry: a step that only leads on to the next (the
+   * signature's "Done" opening the selfie, D232), so Back from the next one goes to the page before both.
+   */
+  readonly replace: (to: S) => void;
   /** She is about to lose her answers: the page asks. */
   readonly asking: boolean;
   readonly stay: () => void;
@@ -88,6 +93,12 @@ export function useFormHistory<S>({ first, same, hasAnswers, onLeave }: Options<
     trail.steps = [...trail.steps.slice(0, trail.place + 1), to];
     trail.place += 1;
     window.history.pushState({ [PLACE]: trail.place }, '');
+    show(to);
+  };
+
+  const replace = (to: S): void => {
+    if (same(to, trail.shown)) return;
+    if (trail.armed && trail.place > 0) trail.steps = [...trail.steps.slice(0, trail.place), to];
     show(to);
   };
 
@@ -194,5 +205,5 @@ export function useFormHistory<S>({ first, same, hasAnswers, onLeave }: Options<
     if (hasAnswers) arm();
   }, [hasAnswers]);
 
-  return { step, move, asking, stay, leave, finish, end };
+  return { step, move, replace, asking, stay, leave, finish, end };
 }

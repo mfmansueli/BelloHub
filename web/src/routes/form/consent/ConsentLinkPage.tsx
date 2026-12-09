@@ -21,6 +21,7 @@ import { LinkAnswered, LinkDone } from '../LinkStates';
 import { buildConsentSignaturePayload, type ConsentState } from '../payload';
 import { sendOutcome, type LinkEnd } from '../sendOutcome';
 import { ConsentPage } from './ConsentPage';
+import type { ConsentStep } from './types';
 
 interface Props {
   readonly token: string;
@@ -46,8 +47,8 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
   // anyway starts the page again, empty (a new key remounts the consent page and drops its draft).
   const [drafted, setDrafted] = useState(false);
   const [round, setRound] = useState(0);
-  const steps = useFormHistory<1 | 2>({
-    first: 1,
+  const steps = useFormHistory<ConsentStep>({
+    first: 'page',
     same: (a, b) => a === b,
     hasAnswers: drafted,
     onLeave: () => {
@@ -58,7 +59,7 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
   });
   const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
 
-  if (answered) return <LinkAnswered professional={pro} />;
+  if (answered) return <LinkAnswered professional={pro} kind="consent" />;
   if (done) return <LinkDone professional={pro} kind="consent" />;
   if (ended !== null) {
     return (
@@ -150,6 +151,8 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
         visit={link.visit}
         step={steps.step}
         onStep={steps.move}
+        onReplace={steps.replace}
+        languages
         busy={busy}
         problem={problem}
         onSign={(state) => {

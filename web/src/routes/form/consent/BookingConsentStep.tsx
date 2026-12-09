@@ -20,6 +20,7 @@ import { LinkEnded } from '../LinkEnded';
 import { buildConsentSignaturePayload, type ConsentState } from '../payload';
 import { sendOutcome, type LinkEnd } from '../sendOutcome';
 import { ConsentPage } from './ConsentPage';
+import type { ConsentStep } from './types';
 
 interface Props {
   readonly token: string;
@@ -44,8 +45,8 @@ export function BookingConsentStep({ token, context, consent, inboxKey: firstKey
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(firstKey);
   const [drafted, setDrafted] = useState(false);
   const [round, setRound] = useState(0);
-  const steps = useFormHistory<1 | 2>({
-    first: 1,
+  const steps = useFormHistory<ConsentStep>({
+    first: 'page',
     same: (a, b) => a === b,
     hasAnswers: drafted,
     onLeave: () => {
@@ -141,6 +142,7 @@ export function BookingConsentStep({ token, context, consent, inboxKey: firstKey
         consent={consent}
         step={steps.step}
         onStep={steps.move}
+        onReplace={steps.replace}
         busy={busy}
         lead={
           <StatusLine tone="success" icon="check" testId="cl4-consent-next">
