@@ -1254,15 +1254,21 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
   Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
   "From your own form" full width under them with the sparkle (`forms.new.ownForm`, "Apple Intelligence" in text
-  only where the iPhone has it, D189). It opens "Your own form" (`FormImportView`): Scan, Photo, File ("PDF or Word,
-  from Files", the Add sheet's words), "Read on your iPhone. The photo or file never leaves it."; then "What is it?"
-  (Health form, free; Other questions; Consent; without Pro the last two carry the quiet Pro label under their words,
-  D197), "Check the questions" with "Left out (N)", and for the health form
-  "Already in your health form" (turned on) and "Your new questions". Reading a long document and Apple Intelligence's
+  only where the iPhone has it, D189). It is a native menu (F1-ia, D225; `formImport.menu.<scan, photos, files>`, Scan
+  only where the iPhone has the document camera); the picked paper opens "Your own form" (`FormImportView`) reading it,
+  "Read on your iPhone. The photo or file never leaves it.", and then the review at once, which is the editor (F3c):
+  "Type" at the top, a `MenuRow` already on what the paper looks like (`formImport.kindMenu`: Form, Health form,
+  Consent; without Pro "Pro" under the kinds that need it, D197) with "Suggested from what we read." under it while it
+  is, then the questions, each with the paper's words it came from ("Page 2 · “…”", `FormImportWording.paperSource`),
+  "Not used (N)" (`formImport.leftOut.<line>`: a tap makes the line a question where it stood), and "Add", the
+  builder's native Add menu (`formImport.add`, `formImport.add.<question, section, photos, files, signature>`); for
+  the health form "Already in your health form" (turned on) and "Your new questions". Choosing Consent opens the
+  consent editor on the words (D226). Saving opens the item's page (the health form's detail for the health form).
+  Reading a long document and Apple Intelligence's
   check show `TaskProgressBar` (form import fidelity, C10) above the screen's button, never a spinner instead of it:
   "Reading page 4 of 13" and the whole percent (`formImport.reading`, `formImport.buildProgress`), while the orange
-  button under it reads Stop (`formImport.reading.stop`, `formImport.buildProgress.stop`; D212). "Check the
-  questions" says how many questions the document asks, then "9 sections · 2 photo requests · signature at the end ·
+  button under it reads Stop (`formImport.reading.stop`, `formImport.buildProgress.stop`; D212). The review
+  says how many questions the document asks, then "9 sections · 2 photo requests · signature at the end ·
   5 to check" (`formImport.review.summary`); a row the import kept but was unsure of carries the orange "Check this"
   badge and why under its kind, a block only she fills "Only you", an added photo request "Added"; the form's opening
   words are an editable field ("What the form says first"). With no form yet the card says what a form is for. Each question form's row has its own Send
@@ -1295,7 +1301,7 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **Builder start and items** (D188, B; canvas formularios-fotos-2026-12): a new blank form opens on its title, with the
   keyboard up, and no warning. The empty form shows three tiles (`FormBuilderAddTiles`): Question (pink, forms area),
   Photos (purple, clients area), Files (blue, agenda area). With items, the list header counts them and "Add" is a
-  native menu with the same three (`formBuilder.add`). Each item's row starts with its kind's `IconTile`; a request's
+  native menu with those three, Section and Signature (`formBuilder.add`, D225; two signatures at most, `FormItemRules`). Each item's row starts with its kind's `IconTile`; a request's
   detail line reads "Photos · Before · 3 photos · required". "At least one question" (`formBuilder.noQuestions`) shows
   only after she saves or tests an empty form. Form-level limits are warning notices (`formBuilder.formIssue`): more
   than 10 photos and files, a consent without its text or too long. Duplicate hides when the copy would pass the limit.
@@ -2063,6 +2069,12 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
   health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "From your own form"
   offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
+  A new consent with no words offers "Scan paper" and "From a file" above the text (F5a, `consentEditor.paper.<scan,
+  file>`). Read from paper (F5c, D226) the words are exactly as printed, paragraphs kept, never rewritten; a notice
+  says to check them and how many words to check (`consentEditor.paper.check`); "Words to check" lists each with the
+  words around it, the word in `coralText`, and a native menu of the other readings and "Keep as it is"
+  (`consentEditor.check.<id>`); "Found on the paper, not copied" lists the signature, initials, date and name lines
+  with what the signing does instead (`consentEditor.mark.<kind>`).
   A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All

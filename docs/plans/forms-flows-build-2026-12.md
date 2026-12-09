@@ -19,7 +19,7 @@ Resume from the first unticked line. Each line is one commit. Built on flow/form
 - [x] 3. The review is the editor (F3c, F3c-mais): each item with its paper snippet, "Not used" lines turn into items on a tap, "Add" menu (Question, Section, Photos, Files, Signature); the builder's Add menu gets Section and Signature (caps: 2 signatures, 60 sections) through `FormItemRules`.
 - [x] 4. Consent from paper (F5a, F5c): Scan paper / From a file in the consent editor; the text exactly as printed (lines joined, paragraphs kept), low-confidence words to check with a fix or Keep, signature/initials/date/name lines found and not copied (`ConsentPaperRules`); no AI; the hash from the saved text.
 - [x] 5. Save lands on the detail: a form on F6, the health form on A19-detalhe, a consent on F6 (already).
-- [ ] 6. Strings (forms-p2.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
+- [x] 6. Strings (forms-p2.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
 - [ ] 7. Unit tests (kind rules, unused lines, item rules, consent paper rules, the import and consent VMs) + UI (FormImportUITests); FormImportKitTests, FormImportCorpusTests; zero warnings.
 
 ## P5 progress (flow/forms-p5, w38-forms-p5)

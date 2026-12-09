@@ -327,7 +327,9 @@ Next step shown: the faces of who answered, under "To see" - ✅
 | To see: faces (`Components/FormsToSeeSection.swift`) | that answer's review | yes | 🔧 D163 | |
 | Sections: health form, forms, consents, drafts (`FormsLibraryList.swift`, `FormsLibrarySections`) | the health detail (A19-detalhe) or the form's detail (F6) | yes | 🔧 P1 D218 | Search is the bar's button |
 | New form / New consent (`FormsCreateButtons`, empty state `FormsNewCard`) | the gallery (`FormGallerySheet`): Blank first, templates by profession, preview, Use | yes | 🔧 P1 D221 | No consent template yet: New consent opens its editor at once. Pro (D121) |
-| From your own paper (`IntelligenceButton`) | the import (F5) | yes | 🔧 P1 D218 | Apple Intelligence symbol only where available |
+| From your own paper (`IntelligenceButton`) | a native menu Scan / Photos / Files (F1-ia), then the read and the review (F3b, F3c) | yes | 🔧 P2 D225 | Apple Intelligence symbol only where available; Scan only with the document camera; cancelling a picker stays here |
+| The import review (`FormImportReviewView`, `FormImportHealthReviewView`) | Type (`MenuRow`, suggested by `FormImportKindRules`), items with their paper words, Not used (a tap makes a question), Add (Question, Section, Photos, Files, Signature); Save opens the item's detail | yes | 🔧 P2 D225 | Consent as the type opens the consent editor (F5c) |
+| Consent editor from paper (`ConsentPaperSourceSection`, `ConsentPaperFindingsSection`) | Scan paper / From a file on a new empty consent (F5a); the words as printed, Words to check (fix or Keep as it is), Found on the paper, not copied (F5c) | yes | 🔧 P2 D226 | OCR plus cleanup only, never AI (`ConsentPaperRules`, `ConsentPaperWords`) |
 | Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
 | A form's detail (F6): Send, Usage, Edit, See it as your client does, one line of answers and links with Filter (`Page/FormPageLine.swift`) | "Who is it for?" then her chat (D220), builder, test, answer, link status | yes | 🔧 P1 D219 | "Fill in here" waits for P4 |
 States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).

@@ -335,148 +335,6 @@
       "تعذّر الحفظ. يُرجى المحاولة مرة أخرى."
     ],
     [
-      "formImport.read.pages",
-      "How many pages the imported form has, on the file card.",
-      {
-        "one": "%lld page",
-        "other": "%lld pages"
-      },
-      {
-        "one": "%lld página",
-        "other": "%lld páginas"
-      },
-      {
-        "one": "%lld página",
-        "other": "%lld páginas"
-      },
-      {
-        "one": "%lld página",
-        "other": "%lld páginas"
-      },
-      {
-        "one": "%lld página",
-        "other": "%lld páginas"
-      },
-      {
-        "one": "%lld pagina",
-        "other": "%lld pagine"
-      },
-      {
-        "one": "%lld page",
-        "other": "%lld pages"
-      },
-      {
-        "one": "%lld Seite",
-        "other": "%lld Seiten"
-      },
-      {
-        "one": "%lld sayfa",
-        "other": "%lld sayfa"
-      },
-      {
-        "other": "%lld halaman"
-      },
-      {
-        "one": "%lld पेज",
-        "other": "%lld पेज"
-      },
-      {
-        "zero": "لا صفحات",
-        "one": "صفحة واحدة",
-        "two": "صفحتان",
-        "few": "%lld صفحات",
-        "many": "%lld صفحة",
-        "other": "%lld صفحة"
-      }
-    ],
-    [
-      "formImport.read.lines",
-      "How many lines were read from the form, on the file card.",
-      {
-        "one": "%lld line read",
-        "other": "%lld lines read"
-      },
-      {
-        "one": "%lld linha lida",
-        "other": "%lld linhas lidas"
-      },
-      {
-        "one": "%lld linha lida",
-        "other": "%lld linhas lidas"
-      },
-      {
-        "one": "%lld línea leída",
-        "other": "%lld líneas leídas"
-      },
-      {
-        "one": "%lld línea leída",
-        "other": "%lld líneas leídas"
-      },
-      {
-        "one": "%lld riga letta",
-        "other": "%lld righe lette"
-      },
-      {
-        "one": "%lld ligne lue",
-        "other": "%lld lignes lues"
-      },
-      {
-        "one": "%lld Zeile gelesen",
-        "other": "%lld Zeilen gelesen"
-      },
-      {
-        "one": "%lld satır okundu",
-        "other": "%lld satır okundu"
-      },
-      {
-        "other": "%lld baris terbaca"
-      },
-      {
-        "one": "%lld पंक्ति पढ़ी गई",
-        "other": "%lld पंक्तियाँ पढ़ी गईं"
-      },
-      {
-        "zero": "الأسطر المقروءة: %lld",
-        "one": "الأسطر المقروءة: %lld",
-        "two": "الأسطر المقروءة: %lld",
-        "few": "الأسطر المقروءة: %lld",
-        "many": "الأسطر المقروءة: %lld",
-        "other": "الأسطر المقروءة: %lld"
-      }
-    ],
-    [
-      "formImport.read.scan",
-      "Name on the file card when the form came from a scan or a photo (no file name to show); the line under it counts pages and lines.",
-      "Your paper form",
-      "Seu formulário em papel",
-      "O seu formulário em papel",
-      "Tu formulario en papel",
-      "Tu formulario en papel",
-      "Il tuo modulo cartaceo",
-      "Votre formulaire papier",
-      "Dein Papierformular",
-      "Kâğıt formunuz",
-      "Formulir kertasmu",
-      "आपका काग़ज़ी फ़ॉर्म",
-      "نموذجك الورقي"
-    ],
-    [
-      "formImport.kind.title",
-      "Header over the three choices: what her imported paper or file is. Not \"this form\": it can be a consent (LANG-51).",
-      "What is it?",
-      "O que é?",
-      "O que é?",
-      "¿Qué es?",
-      "¿Qué es?",
-      "Che cos’è?",
-      "De quoi s’agit-il ?",
-      "Was ist es?",
-      "Bu ne?",
-      "Ini apa?",
-      "यह क्या है?",
-      "ما نوعه؟"
-    ],
-    [
       "formImport.kind.health",
       "Choice: the imported form is her health form.",
       "Health form",
@@ -493,54 +351,6 @@
       "استمارة صحية"
     ],
     [
-      "formImport.kind.health.detail",
-      "Line under \"Health form\": its questions join her health form; the health form is free, the other two need Pro (D121).",
-      "Adds to your health form, which is free",
-      "Entra no seu formulário de saúde, que é grátis",
-      "Junta-se ao seu questionário de saúde, que é gratuito",
-      "Se suma a tu cuestionario de salud, que es gratis",
-      "Se añade a tu cuestionario de salud, que es gratuito",
-      "Si aggiunge al tuo questionario salute, che è gratuito",
-      "S’ajoute à votre questionnaire santé, qui est gratuit",
-      "Kommt in deinen Anamnesebogen, der kostenlos ist",
-      "Ücretsiz sağlık formunuza eklenir",
-      "Ditambahkan ke formulir kesehatanmu, yang gratis",
-      "आपके स्वास्थ्य फ़ॉर्म में जुड़ता है, जो मुफ़्त है",
-      "يُضاف إلى استمارتك الصحية المجانية"
-    ],
-    [
-      "formImport.kind.questions",
-      "Choice: the imported form is other questions.",
-      "Other questions",
-      "Outras perguntas",
-      "Outras perguntas",
-      "Otras preguntas",
-      "Otras preguntas",
-      "Altre domande",
-      "Autres questions",
-      "Andere Fragen",
-      "Diğer sorular",
-      "Pertanyaan lain",
-      "दूसरे सवाल",
-      "أسئلة أخرى"
-    ],
-    [
-      "formImport.kind.questions.detail",
-      "Line under \"Other questions\".",
-      "Becomes one of your forms",
-      "Vira um dos seus formulários",
-      "Passa a ser um dos seus formulários",
-      "Se vuelve uno de tus formularios",
-      "Pasa a ser uno de tus formularios",
-      "Diventa uno dei tuoi moduli",
-      "Devient l’un de vos formulaires",
-      "Wird eines deiner Formulare",
-      "Formlarınızdan biri olur",
-      "Jadi salah satu formulirmu",
-      "आपके फ़ॉर्म में से एक बन जाता है",
-      "يصبح أحد نماذجك"
-    ],
-    [
       "formImport.kind.consent",
       "Choice: the imported form is a consent.",
       "Consent",
@@ -555,38 +365,6 @@
       "Persetujuan",
       "सहमति",
       "موافقة"
-    ],
-    [
-      "formImport.kind.consent.detail",
-      "Line under \"Consent\". Clients in the generic plural (LANG-01).",
-      "Clients sign it by link",
-      "Os clientes assinam por link",
-      "Os clientes assinam por link",
-      "Los clientes lo firman por enlace",
-      "Los clientes lo firman por enlace",
-      "I clienti lo firmano tramite link",
-      "Les clients le signent par lien",
-      "Deine Kundschaft unterschreibt per Link",
-      "Müşteriler bağlantıyla imzalar",
-      "Klien menandatanganinya lewat tautan",
-      "क्लाइंट लिंक से हस्ताक्षर करते हैं",
-      "يوقّعها العملاء عبر رابط"
-    ],
-    [
-      "formImport.continue",
-      "Button after choosing what the form is.",
-      "Continue",
-      "Continuar",
-      "Continuar",
-      "Continuar",
-      "Continuar",
-      "Continua",
-      "Continuer",
-      "Weiter",
-      "Devam",
-      "Lanjut",
-      "जारी रखें",
-      "متابعة"
     ],
     [
       "formImport.review.intro",
@@ -754,22 +532,6 @@
       "Membuka pertanyaan untuk diubah.",
       "बदलने के लिए सवाल खोलता है।",
       "يفتح السؤال لتعديله."
-    ],
-    [
-      "formImport.leftOut.title",
-      "Collapsed section with lines that did not become questions; the number is how many.",
-      "Left out (%lld)",
-      "Deixadas de fora (%lld)",
-      "Deixadas de fora (%lld)",
-      "Omitidas (%lld)",
-      "Omitidas (%lld)",
-      "Escluse (%lld)",
-      "Écartées (%lld)",
-      "Ausgelassen (%lld)",
-      "Dışarıda kalanlar (%lld)",
-      "Tidak dipakai (%lld)",
-      "छोड़ी गईं (%lld)",
-      "المستبعَد (%lld)"
     ],
     [
       "formImport.leftOut.personal",
