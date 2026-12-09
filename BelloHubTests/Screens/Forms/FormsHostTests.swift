@@ -141,10 +141,29 @@ struct FormsHostTests {
         #expect(withoutPro.consent == nil && withoutPro.proReason == .create)
     }
 
-    @Test("Her own form opens its door on any plan")
+    @Test("The paper door opens its picker on any plan; what she picked opens the import, a failure too")
     func ownForm() {
         let host = makeHost(hasPro: false)
-        host.importOwnForm()
-        #expect(host.importsOwnForm)
+        host.importOwnForm(.files)
+        #expect(host.paperStart == .files && host.importing == nil)
+        host.picked(.success(.images([])))
+        #expect(host.importing != nil)
+        host.importing = nil
+        host.picked(.failure(.unreadable))
+        if case .failure(let error)? = host.importing?.pick {
+            #expect(error == .unreadable)
+        } else {
+            Issue.record("the failure did not open the import")
+        }
+    }
+
+    @Test("Saving an import lands on what was saved: a form's detail, the health form's detail")
+    func importedLandsOnDetail() {
+        let host = makeHost()
+        let form = CustomForm(title: "Skin", createdAt: TestClock.now)
+        host.imported(.form(form))
+        #expect(host.route == .page(formID: form.formID))
+        host.imported(.health(version: 2))
+        #expect(host.route == .healthDetail)
     }
 }

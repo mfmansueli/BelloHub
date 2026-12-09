@@ -46,11 +46,11 @@ struct ConsentEditorRulesTests {
         #expect(ConsentEditorRules.issues(ConsentEditorRules.blank(now: formsNow, rule: .off)).contains(.noConsentText))
     }
 
-    @Test("What the import read becomes a consent: lines as read, the file's name as the title, the selfie by rule")
+    @Test("What the import read becomes a consent: its words, no signature line, the file's name, the selfie by rule")
     func importedRead() {
         let read = FormReadText(lines: ["Eu autorizo.", "Assinatura"], pageCount: 1, fileName: "Termo laser.pdf")
         let form = ConsentEditorRules.imported(read, now: formsNow, rule: .suggested)
-        #expect(form.title == "Termo laser" && form.consent?.text == "Eu autorizo.\nAssinatura")
+        #expect(form.title == "Termo laser" && form.consent?.text == "Eu autorizo.")
         #expect(form.consent?.asksSelfie == true)
         let scan = ConsentEditorRules.imported(
             FormReadText(lines: ["Eu autorizo."], pageCount: 1, fileName: nil), now: formsNow, rule: .off
