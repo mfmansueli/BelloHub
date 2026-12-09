@@ -76,6 +76,7 @@ struct FormSendContentView<NewForm: View>: View {
             if old != nil, new == nil { viewModel.problemMayBeFixed() }
         }
         .onChange(of: subscription?.hasActivePlan) { viewModel.accessChanged() }
+        .onChange(of: viewModel.hasSent) { _, sent in if sent { dismiss() } }
     }
 
     @ToolbarContentBuilder
@@ -98,7 +99,7 @@ struct FormSendContentView<NewForm: View>: View {
     }
 
     private var title: LocalizedStringKey {
-        if viewModel.phase == .choosingClient { return "formSend.client.title" }
+        if viewModel.phase == .choosingClient { return "formSend.who.title" }
         return viewModel.purpose == .signature ? "consentSend.title" : "formSend.title"
     }
 

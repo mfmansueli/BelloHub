@@ -75,6 +75,10 @@ final class FormSendViewModel {
     var copiedAt: Date?
     /// A form to answer, or a consent to sign ("Ask for a signature", D188 G).
     let purpose: FormSendPurpose
+    /// From the record (only "what") or from Forms ("Who is it for?", then her chat at once), D220.
+    let context: FormSendContext
+    /// Her chat opened with the link, or she shared it: the sheet closes, there is no "link ready" screen (D220).
+    private(set) var hasSent = false
     /// The client's visits still to come (D188, H2.2), soonest first.
     var visits: [Appointment] = []
     /// The visit the link goes to; nil for none. Starts on the next one.
@@ -117,6 +121,7 @@ final class FormSendViewModel {
         }
     ) {
         self.purpose = purpose
+        context = FormSendContext.make(clientID: clientID, linkID: linkID)
         self.visitsReader = visitsReader
         timeZoneID = profile?.timeZoneID ?? TimeZone.current.identifier
         self.clientID = clientID
@@ -226,8 +231,13 @@ final class FormSendViewModel {
         visits = []
         visitID = nil
         Task { await loadVisits(of: picked.id) }
-        guard let target = selected?.target, let open = links.openLink(for: picked.id, target: target) else { return }
-        show(open, reused: true)
+        if let target = selected?.target, let open = links.openLink(for: picked.id, target: target) {
+            // Sending again could send her the same message twice: the open link shows instead.
+            show(open, reused: true)
+            return
+        }
+        // From Forms the form is already chosen: picking her makes the link and opens her chat (F6-para).
+        if context == .forms, selected != nil { createLink() }
     }
 
     /// "Create new form" came back with a saved form: it is first and chosen, for the same client.
@@ -289,6 +299,11 @@ final class FormSendViewModel {
         } catch {
             if error == .needsPro { showsPro = true } else { problem = Self.problem(for: error) }
         }
+    }
+
+    /// The link left this iPhone: the sheet closes.
+    func markSent() {
+        hasSent = true
     }
 
     /// Back from a link to the list (to send another form).

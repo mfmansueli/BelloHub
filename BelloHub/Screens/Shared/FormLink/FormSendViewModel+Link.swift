@@ -69,7 +69,11 @@ extension FormSendViewModel {
     /// says "Shared on WhatsApp", "Shared by SMS", shared or copied (D132). Closing the share sheet records nothing.
     func didSend(_ sent: ClientSendChannel) {
         guard let link else { return }
-        Task { await recordShare(of: link, via: FormLinkChannel(sent)) }
+        Task {
+            await recordShare(of: link, via: FormLinkChannel(sent))
+            // A share that was not kept stays on screen to say so; otherwise the sheet's work is done (D220).
+            if errorMessage == nil { markSent() }
+        }
     }
 
     /// Kept, or said: the steps under it would go on saying it was not sent.
