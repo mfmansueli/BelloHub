@@ -14,14 +14,16 @@ the canvas is a draft.
 Resume from the first unticked line. Each line is one commit. D-rows: D217 was taken by L3 (multi-device), so P1's rows are D218 (More row, F1), D219 (one detail), D220 (send to WhatsApp), D221 (gallery), D222 (FilterMenu only where long); the other phases' numbers in section 4 shift by one too (take the next free number when you add them).
 
 - [x] 0. Plan copied into this worktree with this list.
-- [ ] 1. IntelligenceButton: the `apple.intelligence` symbol beside the name, IntelligencePalette gradient, only when available.
-- [ ] 2. More row "Forms and consents" + subtitle (M1); F1 inline title, two create buttons + AI door, sections (health, forms, consents, drafts, archived collapsed), toolbar search, empty state F1e (`FormsLibrarySections`).
-- [ ] 3. Gallery (A20a): New form / New consent open it with Blank first; FilterMenu by profession; NewFormSheet removed.
-- [ ] 4. Detail (F6): Send as the main action, usage counts, Edit, See as the client sees it; the health detail (A19-detalhe) gets its usage line. "Fill in here" waits for P4 (no in-person mode yet).
-- [ ] 5. Send: from Forms "Who is it for?" picks the client and opens her chat at once; from the record no "To"/"Change" row; the sheet closes once her chat opened (F6-para, F8a).
-- [ ] 6. Record Documents (A23a): check the two parts and the Kept filter against the canvas.
-- [ ] 7. Strings (forms-p1.json, 14 localizations drafted), D-rows, DESIGN.md, docs/flows, PROGRESS (copywriter + translator marks).
+- [x] 1. IntelligenceButton: the `apple.intelligence` symbol beside the name, IntelligencePalette gradient, only when available.
+- [x] 2. More row "Forms and consents" + subtitle (M1); F1 inline title, two create buttons + AI door, sections (health, forms, consents, drafts, archived collapsed), toolbar search, empty state F1e (`FormsLibrarySections`). The canvas's one-line section notes were dropped (SecondaryTextFitTests: a section subtitle must fit one line).
+- [x] 3. Gallery (A20a): New form / New consent open it with Blank first; FilterMenu by profession; NewFormSheet removed.
+- [x] 4. Detail (F6): Send as the main action, usage counts, Edit, See as the client sees it; the health detail (A19-detalhe) gets its usage line. "Fill in here" waits for P4 (no in-person mode yet).
+- [x] 5. Send: from Forms "Who is it for?" picks the client and opens her chat at once; from the record no "To"/"Change" row; the sheet closes once her chat opened (F6-para, F8a).
+- [x] 6. Record Documents (A23a): checked; Waiting / To see / Kept with the Kept FilterMenu already match (no change).
+- [x] 7. Strings (forms-p1.json, 14 localizations drafted), D-rows, DESIGN.md, docs/flows, PROGRESS (copywriter + translator marks).
 - [ ] 8. Unit tests + UI tests (FormsUITests, FormsCreateUITests, FormPageUITests, FormsSendUITests, FormSendUITests, FormTemplatesUITests, DocumentsKeptFilterUITests); fast + only; zero warnings.
+  - Done: `scripts/test.sh fast` 5821/5823 passed (the one failure is `ClientRegistrationServiceTests/importTwoThousand`, a 60 s timing limit hit at 68 s under load; not touched here). UI run of the 10 classes: 33/39 passed. Fixed after it: `FormsUITests/testWithoutAPlanCreateOpensTheProSheet` (old template strip id) and `FormTemplatesUITests/testTheHealthRowOpensItsDetailWithSend` (needs `-uiInbox fixtures` to make the link). The other four failures look environmental (`FormSendUITests/testWithANumber…` crashed while the automation session took 3 min to start; two `FormsUITests` could not find `more.formsRow` at launch; one drag did not land) and must be re-run.
+  - Left: re-run `scripts/test.sh only BelloHubUITests/FormsUITests BelloHubUITests/FormTemplatesUITests/testTheHealthRowOpensItsDetailWithSend BelloHubUITests/FormSendUITests/testWithANumberTheLinkOpensHerWhatsAppChat` (blocked on 2026-12-09 by w32-import's 6 h full UI run holding the xcodebuild lock), then `check-warnings.sh`.
 
 Left for later phases or a follow-up: F8a multi-select ("O quê" with the health form and the service's consent ticked), consent templates (A20b) content, Versões and "Sugerido nos serviços" on F6 (P3/P8), "Preencher aqui" (P4).
 
