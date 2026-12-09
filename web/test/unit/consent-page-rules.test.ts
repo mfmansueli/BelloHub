@@ -51,7 +51,7 @@ describe('the consent page', () => {
     expect(MIN_INK).toBeLessThan(0.5);
   });
 
-  it('asks for the selfie only when the consent asks (D191), last, after the signature (D232)', () => {
+  it('asks for the selfie only when the consent asks (D191), last, after the signature (D223)', () => {
     const consent = makeConsent({ asksSelfie: true });
     expect(consentProblems(makeDraft(), makeConsent())).toEqual([]);
     expect(consentProblems(makeDraft(), consent)).toEqual(['selfie']);
@@ -59,7 +59,7 @@ describe('the consent page', () => {
     expect(consentProblems(makeDraft({ selfie: 'JPEG' }), consent)).toEqual([]);
   });
 
-  it('the signature\'s "Done" goes on to the selfie only when one is asked and none is taken yet (D232)', () => {
+  it('the signature\'s "Done" goes on to the selfie only when one is asked and none is taken yet (D223)', () => {
     expect(afterSignature(makeDraft(), makeConsent({ asksSelfie: true }))).toBe('selfie');
     expect(afterSignature(makeDraft({ selfie: 'JPEG' }), makeConsent({ asksSelfie: true }))).toBe('page');
     expect(afterSignature(makeDraft(), makeConsent())).toBe('page');

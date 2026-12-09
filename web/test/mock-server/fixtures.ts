@@ -51,7 +51,7 @@ export const CUSTOM_FORM: PublicForm = {
   version: 3,
   title: 'Skin follow-up',
   details: 'Your answers help prepare your next visit.',
-  // Two parts (D232, W2a and W6a): her headings label the steps, and the review groups the answers by them.
+  // Two parts (D224, W2a and W6a): her headings label the steps, and the review groups the answers by them.
   questions: [
     { id: 'a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d', text: 'Your skin', kind: 'section', isRequired: false, options: [], section: { level: 1 } },
     {
@@ -108,7 +108,7 @@ export const REQUEST_FORM: PublicForm = {
   ],
 };
 
-/** D232 (W5): her own form ending in a signature step, which opens the same signature screen as a consent. */
+/** D223 (W5): her own form ending in a signature step, which opens the same signature screen as a consent. */
 export const SIGNED_FORM: PublicForm = {
   formID: 'c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f',
   version: 1,

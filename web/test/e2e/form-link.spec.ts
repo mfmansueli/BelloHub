@@ -114,7 +114,7 @@ test.describe('her own form through a form link (Cl-10)', () => {
   test('every kind is answered one step at a time, reviewed, and sent as one sealed form envelope only she can open @core', async ({ page, mock, guard, slugFor }) => {
     const slug = slugFor('maria');
     const { linkId } = await openCustom(page, mock, slug);
-    // The first page (D232, W1): who asks (her page identity), the form, its length, that the answers are sealed here,
+    // The first page (D224, W1): who asks (her page identity), the form, its length, that the answers are sealed here,
     // and the first question right below, under its part.
     await expect(page.locator('.brand-head')).toContainText('Maria Beauty');
     await expect(page.getByTestId('cl10-intro')).toContainText(CUSTOM_FORM.title);
@@ -393,7 +393,7 @@ async function scanEveryState(page: Page, mock: Mock, slug: string, prefix: stri
   await open(page, `/f/${health.token}`);
   await expect(page.getByTestId('submit-intake')).toBeVisible();
   await scan(page, `${prefix} health form`);
-  // D232: the consent on one page, what is missing, the signature's own screen, and the page once signed.
+  // D223: the consent on one page, what is missing, the signature's own screen, and the page once signed.
   const consent = await mock.seedFormLink(slug, 'consent', { selfie: true });
   await open(page, `/f/${consent.token}`);
   await expect(page.getByTestId('cl11-text')).toBeVisible();

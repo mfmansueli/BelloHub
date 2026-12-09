@@ -12,7 +12,7 @@ import { toAsciiDigits } from '../../lib/digits';
 export type Drafts = Readonly<Record<string, string | readonly string[]>>;
 
 /**
- * D232: the first question is the first page (W1: who sent it, how long it takes and the privacy line sit above it), so
+ * D224: the first question is the first page (W1: who sent it, how long it takes and the privacy line sit above it), so
  * there is no intro step. `sign` is the signature's own screen for the signature question at `index` (W5); `review`
  * shows only when her form has more than one part (W6a).
  */

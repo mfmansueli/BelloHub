@@ -1,4 +1,4 @@
-// D232 (W7e-1 to W7e-4): the camera did not start for the selfie. When it is blocked, the steps to allow it are the ones
+// D224 (W7e-1 to W7e-4): the camera did not start for the selfie. When it is blocked, the steps to allow it are the ones
 // of the browser the page detects (device.ts): Safari on an iPhone, another browser or app on an iPhone (the switch is in
 // the iPhone's Settings, under that app's name), Chrome or Samsung Internet on Android, and one generic line for
 // anything else, never steps that could be wrong. A computer also gets the code to carry on on a phone.

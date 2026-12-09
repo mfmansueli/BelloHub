@@ -1,4 +1,4 @@
-// F3 and D232: what the page can tell about the device it runs on, from the browser's own signals only, so the consent
+// F3 and D224: what the page can tell about the device it runs on, from the browser's own signals only, so the consent
 // page says the right thing for it. Two guesses, both only ever a hint:
 //  - whether this looks like a computer (a fine pointer and no touch), so the page offers to move to a phone for the
 //    finger signature and the selfie (D191);

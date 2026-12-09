@@ -64,7 +64,7 @@ const ORDER: readonly ConsentProblem[] = ['signerName', 'relation', 'agree', 'si
 const INKED = 'ink';
 
 /**
- * Everything that stops "Sign", in the order of the page (D232: one page, the selfie right after the signature). The
+ * Everything that stops "Sign", in the order of the page (D223: one page, the selfie right after the signature). The
  * page names them in its one-line hint ("Missing: the signature and the selfie.") while "Sign" stays dimmed.
  */
 export function consentProblems(draft: ConsentDraft, consent: PublicConsent): ConsentProblem[] {

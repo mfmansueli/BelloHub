@@ -108,7 +108,7 @@ function bytesToBase64(bytes: Uint8Array): string {
 /**
  * D177: her photo of herself, as the professional will see it in a circle: the centre square of the picture, drawn at
  * 400 by 400 px and re-encoded as a JPEG of at most 120 KB, with no metadata at all (no EXIF, no location). Throws a
- * PhotoError. The consent's selfie taken with the phone's own camera app (D232) uses the same steps at its own size.
+ * PhotoError. The consent's selfie taken with the phone's own camera app (D224) uses the same steps at its own size.
  */
 export async function squarePhoto(file: File, side = AVATAR_SIDE, maxBytes = MAX_AVATAR_BYTES): Promise<EncodedPhoto> {
   const maxBase64 = Math.ceil(maxBytes / 3) * 4;

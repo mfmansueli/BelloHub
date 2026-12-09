@@ -1,4 +1,4 @@
-// D232 (W7e-1 to W7e-4): the camera help names the steps of the browser the page detects, from its user agent alone.
+// D224 (W7e-1 to W7e-4): the camera help names the steps of the browser the page detects, from its user agent alone.
 // Never an iPhone or Safari by default: an Android phone, another iPhone browser and anything unknown each get their
 // own words, and anything the page does not recognise gets one generic line (no steps that could be wrong).
 

@@ -235,7 +235,7 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
       top={
         <header class="topbar">
           <ProHeader professional={pro} />
-          {/* D232 (W1): a form link's first page offers her languages at the top; a booking's page has them on its home. */}
+          {/* D224 (W1): a form link's first page offers her languages at the top; a booking's page has them on its home. */}
           {target.link === 'form' ? <LanguageSelect offered={pro.locales} /> : null}
         </header>
       }

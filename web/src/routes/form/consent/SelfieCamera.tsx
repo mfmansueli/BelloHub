@@ -1,4 +1,4 @@
-// F3 and D232 (W7-selfie, W7d): the selfie taken now, on its own step right after the signature's "Done" (or from
+// F3 and D223 (W7-selfie, W7d): the selfie taken now, on its own step right after the signature's "Done" (or from
 // "Redo" on the selfie's row). The front camera inside the page (getUserMedia, facing the person), never the gallery,
 // so the photo is of whoever is signing at that moment; for a client under 18 the guardian who signs takes it. The
 // preview is mirrored like a mirror; the photo is kept the right way round, as the centre square, at most 720 px,

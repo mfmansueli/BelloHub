@@ -1,4 +1,4 @@
-// D232 (W1): the language of a form link's first page, as the browser's own select: one tap opens the phone's native
+// D224 (W1): the language of a form link's first page, as the browser's own select: one tap opens the phone's native
 // list (a wheel on an iPhone, a dialog on Android, a menu on a computer), with only the languages she offers, each in
 // its own name. The choice is kept like the booking page's chooser (docs/07 section 7) and the whole page switches at
 // once. With one language there is nothing to choose, so nothing shows.

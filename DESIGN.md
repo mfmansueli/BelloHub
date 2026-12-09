@@ -1669,6 +1669,28 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   address. Identifiers `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`,
   `home-visit-where`, `home-visit-next`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
   dark, 320, 390 and 1440 px; Arabic).
+- **Forms by link, phase P5 (D223, D224, 2026-12-09; canvas formularios-fluxos-2026-12, W artboards)**:
+  - Cl-10 first page = first question: the top bar has her header and, at the end, `LanguageSelect` (a native `select`
+    with a 16 px globe, the languages by their own names, hidden with fewer than two); under it the intro block
+    (`cl10-intro`: her form's title as a `section`, details, `cl10-length` "about N minutes · N parts|questions", the visit
+    line, the sealed status line), then the part eyebrow (`cl10-part`, "Part 1 of 2 · Her heading"), the step line and
+    the question. Back shows from the second question on. The mist stands behind the first page only.
+  - The review (`cl10-review`) only with two parts or more, one `h2.section` per part (`cl10-review-part-N`); with one
+    part the authorization, upload list and "Send" sit on the last question.
+  - Cl-11 consent: one page (version eyebrow `cl11-version`, title, visit, her words in a card, who signs, the tick, the
+    full name), then a row button "Signature" / "Signature and selfie" (`.sign-row`, `sign` icon, chevron) that opens
+    `SignatureScreen` (`.sig-screen`: fixed, no scroll; title and Cancel on top; the turn hint `.sig-turn` with a phone
+    that turns, only standing up; the 3:1 pad sized by container queries; Clear and Done (44 px) beside it, in a side
+    column lying down). After Done: rows with a small picture of the signature (`SignatureThumb`) and of the selfie, each
+    with "Redo" (`cl11-signed-rows`). "Sign" is dimmed with `.bar-note` "Missing: …" under it (`cl11-missing`).
+  - Selfie step: its own screen with the camera; when the camera does not start, `CameraHelp` (`cl11-camera-help`): a
+    title, the numbered steps of the detected browser (`.camera-steps`) or the generic line, "Try again" (secondary) and
+    "Use the camera app" (opens `<input capture="user">`, with a meta note). A computer keeps the QR to the phone.
+  - Her own form's signature step: her words in a well, the full name, then the same row and screen (`cl10-signature-row`,
+    `cl10-signature-redo`); "Send" / "Continue" dimmed with `cl10-missing` until signed.
+  - States: `form-offline` (warning `Notice` at the top while offline, answers kept in memory), a signed consent link says
+    "already signed" (`cl11.answered.*`). Identifiers above; e2e `form-requests.spec.ts`, `form-link.spec.ts` (axe en, ar,
+    dark, Increase Contrast over every state, the signature screen included), `form-leave.spec.ts`.
 
 ### Smart slots (D56)
 

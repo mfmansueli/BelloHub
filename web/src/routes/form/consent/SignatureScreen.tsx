@@ -1,4 +1,4 @@
-// D232 (W7-assinar, W7-assinar-retrato): the signature on its own screen, never inside a scroll. The pad fills the
+// D223 (W7-assinar, W7-assinar-retrato): the signature on its own screen, never inside a scroll. The pad fills the
 // screen's width with its baseline and her name under it; "Clear" and "Done" sit beside it, away from the edges (the
 // island on one side, the home gesture below). Lying down is the main layout; standing up, a short hint with a phone
 // that turns suggests it ("Turn your phone for more room"). A web page cannot turn the phone itself, and not every

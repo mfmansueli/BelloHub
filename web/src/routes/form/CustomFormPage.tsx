@@ -1,4 +1,4 @@
-// Cl-10: her own form through a form link (FORMS-B), one question per step. D232 (W1, W2a, W5, W6a): the first page
+// Cl-10: her own form through a form link (FORMS-B), one question per step. D224 (W1, W2a, W6a) and D223 (W5): the first page
 // is the first question, with who asks, how long it takes, the privacy line and the language above it (no separate
 // intro); each step asks one question with its part ("Part 2 of 3 · Her heading"), the progress and whether it is
 // required; a signature opens its own full screen (SignatureScreen). The review ("Check your answers", grouped by part)

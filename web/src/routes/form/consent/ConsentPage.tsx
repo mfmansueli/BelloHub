@@ -1,4 +1,4 @@
-// F3 and D232 (W7, W7-assinar, W7-selfie, W7-feito), a consent by link: ONE page that scrolls only to read and
+// F3 and D223 (W7, W7-assinar, W7-selfie, W7-feito), a consent by link: ONE page that scrolls only to read and
 // choose. The client reads her professional's text exactly as she wrote it, says who will be seen (herself, or someone
 // under 18: then she signs as the guardian, D17), writes her full name and ticks "I have read and agree" (unticked at
 // the start). The signature is a row, "Signature and selfie": it opens the signature's own screen (SignatureScreen,

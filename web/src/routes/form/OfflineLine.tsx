@@ -1,4 +1,4 @@
-// D232 (W8d): no internet while she fills in a form link. What she wrote stays on this page (in its memory only: never
+// D224 (W8d): no internet while she fills in a form link. What she wrote stays on this page (in its memory only: never
 // in the browser's storage, docs/06), so the line asks her to keep the page open and carry on; it goes as soon as the
 // connection is back, and "Send" works again. A send that fails meanwhile keeps everything for "Try again".
 

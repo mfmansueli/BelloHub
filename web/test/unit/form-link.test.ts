@@ -163,7 +163,7 @@ describe('the client: getFormLinkContext and a sealed answer through a link', ()
 });
 
 describe('her own form: steps', () => {
-  it('starts on the first question (D232, W1: no intro), goes through each, then the review; back walks the same way', () => {
+  it('starts on the first question (D224, W1: no intro), goes through each, then the review; back walks the same way', () => {
     expect(FIRST).toEqual({ kind: 'question', index: 0 });
     expect(nextStep({ kind: 'question', index: 0 }, 2)).toEqual({ kind: 'question', index: 1 });
     expect(nextStep({ kind: 'question', index: 1 }, 2)).toEqual({ kind: 'review' });

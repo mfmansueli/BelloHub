@@ -11,7 +11,7 @@ export interface Stroke {
 }
 
 /**
- * D232: a consent is one page to read and choose; the signature is its own screen, and the selfie its own step right
+ * D223: a consent is one page to read and choose; the signature is its own screen, and the selfie its own step right
  * after it. Each is an entry of the browser's history (app/formHistory.ts), so Back goes to the page.
  */
 export type ConsentStep = 'page' | 'sign' | 'selfie';

@@ -1,4 +1,4 @@
-// Form import fidelity (C5) and D232 (W5): a signature step of her own form. Her document's words, exactly as she
+// Form import fidelity (C5) and D223 (W5): a signature step of her own form. Her document's words, exactly as she
 // imported them, in a card the client reads; then her full name, and the signature as a row ("Signature: tap to
 // sign") that opens the same full-screen signature as a consent (SignatureScreen), never a pad inside the scroll. Back
 // from it, the row shows the signature with "Redo". The drawing becomes a PNG and the words' SHA-256 travels with it

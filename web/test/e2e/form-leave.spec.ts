@@ -109,7 +109,7 @@ test.describe("the browser's Back inside her own form", () => {
     await isOn(page, 2);
     await page.goBack();
     await isOn(page, 1);
-    // The first question is the first page (D232): one more Back would leave, so with answers it asks.
+    // The first question is the first page (D224): one more Back would leave, so with answers it asks.
     await page.goBack();
     await expect(page.getByTestId('form-leave')).toBeVisible();
   });
@@ -178,7 +178,7 @@ test.describe('leaving a form', () => {
 
   test('without answers it leaves without asking', async ({ page, mock, slugFor }) => {
     await openCustom(page, mock, slugFor('maria'));
-    // The first page is the first question (D232): nothing chosen, so Back leaves at once.
+    // The first page is the first question (D224): nothing chosen, so Back leaves at once.
     await isOn(page, 1);
     await page.evaluate(() => { window.history.back(); });
     await page.waitForURL(`**${BEFORE}`);

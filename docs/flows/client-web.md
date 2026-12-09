@@ -288,15 +288,29 @@ States: closed ✅ · seal / key failure - sealed again to her current key, as C
 ### Cl-10 Her form by link  (`routes/form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `LinkStates.tsx`, `/f/{token}`)
 Reached from: the individual link she shares from the app ("Send form", D132); never from the booking page.
 Purpose: the client answers her form (or the health form) once, sealed to her iPhone.
-Next step shown: intro → one question per step ("Necessário" marks the required ones) → review with Change → Send (busy while sealing) → done page with no result - ✅
+Next step shown: the first page is the first question (who asks, length, sealed line, languages above it; D224) → one question per step, with its part ("Part 1 of 2 · …") → review with Change only with two parts or more, else Send on the last question → done page with no result - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Start | first question | yes | 🔧 FORMS-B | Shows how many questions and about how long |
+| First page (W1, D224) | the first question, on the same page | yes | 🔧 P5 | No Start button any more; the length says the minutes and the parts (or questions); `LanguageSelect` in the top bar |
+| Signature step (W5, D223) | the row opens the signature's own screen; back, the row shows it with Redo | yes | 🔧 P5 | Continue / Send dimmed with "Missing: …" until the name and the signature are there |
 | Each answer type (text, one, several, number, yes/no) | next step | yes | 🔧 FORMS-B | Yes/no in the reader's language; numbers checked in place |
 | Photo request step (`requests/PhotoStep.tsx`) | photos sealed one by one | yes | ✅ | Her "how to take them" under the title when she wrote it or took a suggestion (`req-photo-details`, D199), then the tips |
 | Send | sealed `form` envelope (or `intake` with `linkId` for the health form) → done page | yes | 🔧 FORMS-B | Points, indicators and results never reach the page |
 | Browser Back | the step before, answers kept; under the first step it asks before leaving (`LeaveSheet.tsx`) | yes | ✅ | At once without answers; one Back leaves after sending |
-States: expired, cancelled (gone), already answered, seal / key failure, offline ✅ · expired or cancelled while she writes: the same words, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅ · answers the server always refuses: says so, no "try again" ✅.
+States: expired, cancelled (gone), already answered, seal / key failure, offline (a warning line at the top, answers kept on the page, W8d) ✅ · cancelled link with her name and WhatsApp (W8a) and the expired link's name (W8c) wait for the server (P6) 🟡 · expired or cancelled while she writes: the same words, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅ · answers the server always refuses: says so, no "try again" ✅.
+
+### Cl-11 A consent by link  (`routes/form/consent/ConsentLinkPage.tsx`, `ConsentPage.tsx`, `SignatureScreen.tsx`, `SelfieCamera.tsx`, `CameraHelp.tsx`, `/f/{token}`; also after the health form of a booking that asks for it, `BookingConsentStep.tsx`)
+Reached from: the link she sends from the app (Ask for a signature).
+Purpose: the client reads her words and signs once, sealed to her iPhone.
+Next step shown: one page (read, who signs, tick, full name) → "Signature" row → the signature's own screen → (the selfie step when asked) → back on the page with both and Redo → Sign → done - ✅ (D223)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Signature row | `SignatureScreen`, no scroll, landscape first with a turn hint standing up | yes | 🔧 P5 | Turning keeps the strokes, scaled; "type my name" for anyone who cannot draw; Cancel keeps what was there |
+| Done | the selfie step when one is asked (replaces the screen: Back returns to the page), else the page | yes | 🔧 P5 | |
+| Selfie step | front camera; blocked → `CameraHelp` for the detected browser, Try again, Use the camera app | yes | 🔧 P5 | iPhone Safari, iPhone apps (Chrome, Firefox, Edge, Google, Instagram, Facebook…), Android browsers, generic; a computer also gets the QR (D224) |
+| Sign | sealed `consentSignature` → done | yes | 🔧 P5 | Dimmed with "Missing: …" (`cl11-missing`); a tap marks the fields and focuses the first |
+| Browser Back | the step before; leaving with something written or drawn asks first | yes | ✅ | |
+States: already signed ("already signed", `cl11.answered.*`) ✅ · expired, gone ✅ · offline line ✅ · a failed send keeps the same sealed signature ✅ · the signed date (W8b) waits for the server (P6) 🟡.
 
 ### Cl-7 Your information  (`routes/data/MyDataPage.tsx`, `/m/{token}/data`)
 Reached from: Bk-9 "Your information".

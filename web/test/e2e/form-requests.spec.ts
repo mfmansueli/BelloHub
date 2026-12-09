@@ -96,7 +96,7 @@ async function openLink(page: Page, mock: Mock, slug: string, kind: 'requests' |
 
 /**
  * From the first page to "Send": two photos, the files given (if any), and a note in words. One part only, so there is
- * no review (D232, W6a): the last question carries the authorization and "Send".
+ * no review (D224, W6a): the last question carries the authorization and "Send".
  */
 async function answerRequests(page: Page, files: { name: string; mimeType: string; buffer: Buffer }[] = []): Promise<void> {
   await addPhotos(page, 2);
@@ -161,7 +161,7 @@ test.describe('photo and file requests on a form link', () => {
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
     await expect(page.getByTestId('cl10-visit')).toContainText('December 10');
 
-    // D232 (W1): the first page is the first question. D199: how to take them, in her words, under the step's title.
+    // D224 (W1): the first page is the first question. D199: how to take them, in her words, under the step's title.
     await expect(page.getByTestId('req-photo-details')).toHaveText('From the front and from each side, in daylight');
     await expect(page.getByTestId('req-photo-tip')).toBeVisible();
     // Required: one photo at least before "Continue".
@@ -419,7 +419,7 @@ test.describe('the consent a booking asks for after the health form (G7, D200)',
   });
 });
 
-test.describe('a consent by link (D232: one page, the signature on its own screen)', () => {
+test.describe('a consent by link (D223: one page, the signature on its own screen)', () => {
   test('"Sign" says what is missing; the signature screen takes a drawing, not a tap; one signature is sealed with the hash of her words @core', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     await openLink(page, mock, slug, 'consent', { visit: true });

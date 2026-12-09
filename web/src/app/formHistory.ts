@@ -39,7 +39,7 @@ export interface FormHistory<S> {
   readonly move: (to: S) => void;
   /**
    * Shows a step in place of the one on the screen, with no new entry: a step that only leads on to the next (the
-   * signature's "Done" opening the selfie, D232), so Back from the next one goes to the page before both.
+   * signature's "Done" opening the selfie, D223), so Back from the next one goes to the page before both.
    */
   readonly replace: (to: S) => void;
   /** She is about to lose her answers: the page asks. */

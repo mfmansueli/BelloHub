@@ -25,7 +25,7 @@ test.describe('the boards of the form link page', () => {
     const link = await mock.seedFormLink(slugFor('maria'), 'custom');
     await open(page, `/f/${link.token}`);
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
-    // D232 (W1): the first page is the first question, so 4A and 4B are one picture now.
+    // D224 (W1): the first page is the first question, so 4A and 4B are one picture now.
     await expect(page.getByTestId('cl10-step')).toBeVisible();
     await shot(page, '4A');
     const next = () => page.getByTestId('cl10-continue').click();

@@ -411,13 +411,13 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .qr-ink { fill: var(--surface); }
 }
 
-/* D232 (W1): the language of a form link's first page, the browser's own select at the end of the top bar. */
+/* D224 (W1): the language of a form link's first page, the browser's own select at the end of the top bar. */
 .lang-select { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding-inline: 12px 4px; border-radius: 22px; background: var(--surface); border: 1px solid var(--field-border); color: var(--ink-2); }
 .lang-select select { min-block-size: 42px; max-inline-size: 11em; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-meta); font-weight: 600; }
 .lang-select:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .lang-select select:focus { outline: none; }
 
-/* D232 (W5, W7, W7-feito): the signature and the selfie as rows of the page, with a small picture and "Redo" once done. */
+/* D223 (W5, W7, W7-feito): the signature and the selfie as rows of the page, with a small picture and "Redo" once done. */
 .row-button { inline-size: 100%; color: var(--ink); cursor: pointer; border: 1px solid var(--field-border); }
 .row-button[aria-invalid='true'] { border-color: var(--coral-text); }
 .row-button .icon-dir { flex: none; color: var(--ink-2); }
@@ -428,7 +428,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sig-thumb svg { inline-size: 100%; block-size: 100%; }
 .sig-thumb-name { font-family: var(--serif); font-style: italic; font-size: var(--fs-meta); padding-inline: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* D232 (W7-assinar, W7-assinar-retrato): the signature's own screen. It never scrolls: the pad keeps its proportions
+/* D223 (W7-assinar, W7-assinar-retrato): the signature's own screen. It never scrolls: the pad keeps its proportions
    (three times wider than tall) and takes the largest size that fits (container units). Lying down, the actions move
    beside the pad, away from the edges. */
 .sig-screen { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow: hidden; }
@@ -458,7 +458,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .sig-actions .btn { inline-size: 100%; }
 }
 
-/* D232 (W7e): the steps to allow the camera in the browser the page detected. */
+/* D224 (W7e): the steps to allow the camera in the browser the page detected. */
 .camera-steps { padding-inline-start: 1.4em; list-style: decimal; }
 .camera-steps > li + li { margin-block-start: var(--space-xs); }
 
@@ -487,7 +487,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   dialog.sheet[open] { animation: slide-up var(--dur-sheet) var(--ease); }
   dialog.sheet[open]::backdrop { animation: fade var(--dur-fade) ease; }
   .seal { animation: pop var(--dur-pop) 0.1s var(--soft) backwards; }
-  /* D232 (W7-assinar-retrato): the phone in the hint turns, to say "lie it down"; with Reduce Motion it stays still. */
+  /* D223 (W7-assinar-retrato): the phone in the hint turns, to say "lie it down"; with Reduce Motion it stays still. */
   @keyframes turn-phone { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
   .sig-turn-phone { animation: turn-phone 2.4s var(--ease) infinite alternate; }
   .seal::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; pointer-events: none; animation: ring var(--dur-ring) 0.45s var(--ease) 1 both; }
