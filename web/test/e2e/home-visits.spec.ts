@@ -283,6 +283,7 @@ test.describe('home visits (D116)', () => {
     await page.getByTestId('confirm-reschedule').click();
     await expect(page.getByTestId('done-text')).toBeVisible();
     await expect(page.getByTestId('home-visit-address')).toContainText(STREET);
+    await expect(page.getByTestId('home-visit-address')).toContainText('São Paulo 01310-100');
     await expect(page.getByTestId('address-sent')).toBeVisible();
     const [item] = (await mock.inbox(slug)).filter((entry) => entry.kind === 'address');
     expect(item?.bookingId).toBe(bookingId);
