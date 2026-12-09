@@ -34,7 +34,8 @@ Design, as built:
 - [x] 6. Sending: the pages go up before the link (`FormLinkService`).
 - [x] 7. Strings (forms-p3.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
   - Done: unit run of the 20 touched suites 150/150 (models, editor, versions, sending, repository, schema).
-- [ ] 8. Tests: unit (rules, payload round-trip), UI (ConsentByLinkUITests), firebase unit, web quick + e2e; check-warnings.
+- [x] 8. Tests: unit (rules, payload round-trip), UI (ConsentByLinkUITests), firebase unit, web quick + e2e; check-warnings.
+  - Done 2026-12-09: firebase unit 1210/1210 + emulator 39/39; web quick green + e2e form-requests 52 passed (5 skipped); app fast 5865/5869 (left: `importTwoThousand` timing under load and `IntelligenceButtonSnapshotTests` (P2 menu door, not drawn by the harness), neither touched here; `FormsEncryptionTests` fixed after); UI ConsentByLinkUITests + FormPageUITests 13/13; check-warnings zero on simulator, device, Release and tests.
 
 ## P2 progress (flow/forms-p2, w39-forms-p2)
 

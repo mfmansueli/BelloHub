@@ -82,8 +82,6 @@ struct ConsentNewVersionSheet: View {
 
 #if DEBUG
 #Preview {
-    Color.clear.sheet(isPresented: .constant(true)) {
-        ConsentNewVersionSheet(ask: ConsentNewVersionAsk(version: 3, signedEarlier: 8)) { _ in }
-    }
+    ConsentNewVersionSheet(ask: ConsentNewVersionAsk(version: 3, signedEarlier: 8)) { _ in }
 }
 #endif
