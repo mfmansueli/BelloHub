@@ -211898,13 +211898,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل استمارة الصحة لتجيب عنها %@ قبل الموعد."
+            "value" : "يمكن إرسال الاستمارة الصحية إلى %@ للإجابة عنها قبل الموعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schicke den Gesundheitsbogen, damit %@ ihn vor dem Termin ausfüllt."
+            "value" : "Schick den Anamnesebogen, damit %@ ihn vor dem Termin ausfüllen kann."
           }
         },
         "en" : {
@@ -211922,19 +211922,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el formulario de salud para que %@ lo responda antes de la cita."
+            "value" : "Envía el cuestionario de salud para que %@ lo responda antes de la cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el formulario de salud para que %@ lo responda antes de la cita."
+            "value" : "Envía el cuestionario de salud para que %@ lo responda antes de la cita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el formulario de salud para que %@ lo responda antes de la cita."
+            "value" : "Envía el cuestionario de salud para que %@ lo responda antes de la cita."
           }
         },
         "fr" : {
@@ -211958,25 +211958,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invia la scheda salute, così %@ risponde prima dell’appuntamento."
+            "value" : "Invia il questionario salute, così %@ risponde prima dell’appuntamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie a ficha de saúde para %@ responder antes do atendimento."
+            "value" : "Envie o formulário de saúde para %@ responder antes do atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie a ficha de saúde para %@ responder antes da marcação."
+            "value" : "Envie o questionário de saúde para %@ responder antes da marcação."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ randevudan önce yanıtlasın diye sağlık formunu gönderin."
+            "value" : "%@ randevudan önce yanıtlasın diye sağlık formunu gönder."
           }
         }
       }
