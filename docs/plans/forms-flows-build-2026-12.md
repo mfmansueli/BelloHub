@@ -364,7 +364,9 @@ Waves (max 2 agents): P0 → (P1 ∥ P5) → (P2 ∥ P3) → (P4 ∥ P6) → (P7
 | D225 | Four link statuses (Esperando, Para revisar, Guardado, Vencido); "opened" recorded by the server; links last 30 days (unchanged); Lembrar after 2 days | A23a, A28 |
 | D226 | Opening the answers marks them reviewed; the push opens the review | F16, A27 |
 | D227 | The health form has no visible versions; versions are for consents only | A19a, A24a |
-| D228 | The booking page never asks for a signature (replaces D200); a new client gets "Enviar ficha de saúde" | W10c, A30 |
+| D235 | The booking page never asks for a signature (replaces D200; planned here as D228, a number P3 took) | W10c |
+| D236 | A home visit's address is asked on the page and sent sealed (`address`); Open in Maps on the visit | Bk-2, Bk-8, Cl-9 |
+| D237 | A new client gets "Send health form" as the next step, after an accept and after a save | A30 |
 | D229 | A service suggests a consent and an aftercare text only | F18 |
 | D230 | The client page never assumes a phone or browser: per-browser camera help, the file input fallback, first page merged, W6a only with parts, consent on one page | W1, W7, W7e-1..4 |
 | D231 | FilterMenu only where a list can pass ~6 items (Guardados, gallery) | A23a, A20a |
