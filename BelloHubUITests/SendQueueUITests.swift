@@ -88,6 +88,17 @@ final class SendQueueUITests: XCTestCase {
 
     // MARK: - Helpers
 
+    /// P6 (A28): a form sent 3 days ago and not answered waits in "To send" as a reminder, with its own line.
+    func testAFormNotAnsweredForTwoDaysWaitsAsAReminder() throws {
+        let app = launch(["-uiSendQueue", "-uiFormReminder"])
+        app.tapButton("alerts.sendQueue.seeAll")
+        XCTAssertTrue(app.element("sendQueue.screen").waitToExist(timeout: 5), "See all did not open")
+        // `SendQueueUITestSeeding.reminderLinkID`.
+        let reminder = app.element("sendQueue.row.formReminder:5E9D0000-0000-4000-8000-000000000300")
+        app.bringIntoView(reminder)
+        XCTAssertTrue(reminder.exists, "no Reminder to answer for the form she sent")
+    }
+
     private func launch(_ arguments: [String]) -> XCUIApplication {
         XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiTab", "alerts"] + arguments)
     }

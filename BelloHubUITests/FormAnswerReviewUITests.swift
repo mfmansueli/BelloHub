@@ -6,16 +6,17 @@
 import XCTest
 
 /// FORMS-C (D133): a new answer to one of her forms shows as the record's one "Para ver" line and opens its review
-/// directly: her result, where the points come from, the comparison, every answer and her note. Finishing takes it out
-/// of "Para ver" and she stays on the answer. "Always remember" keeps an answer in a client field, with what it says
-/// now and what it will say; when the vault refuses, nothing changes and her choice stays.
+/// directly: her result, where the points come from, the comparison, every answer and her note. Opening it takes it
+/// out of "Para ver" (P6, D231); a note she writes is saved and she stays on the answer. "Always remember" keeps an
+/// answer in a client field, with what it says now and what it will say; when the vault refuses, nothing changes and
+/// her choice stays.
 @MainActor
 final class FormAnswerReviewUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    func testANewAnswerOpensItsReviewAndFinishingTakesItOutOfParaVer() {
+    func testANewAnswerOpensItsReviewAndOpeningTakesItOutOfParaVer() {
         let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiFormAnswers"])
         let news = app.element("clientRecord.news")
         XCTAssertTrue(news.waitToExist(timeout: 10), "the new answer shows under Para ver")
