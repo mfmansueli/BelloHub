@@ -351,22 +351,6 @@
    "مثال: موافقة على تركيب الرموش"
   ],
   [
-   "consentEditor.new",
-   "Row at the end of \"Your forms\": make a new consent that clients sign by link.",
-   "New consent",
-   "Novo consentimento",
-   "Novo consentimento",
-   "Nuevo consentimiento",
-   "Nuevo consentimiento",
-   "Nuovo consenso",
-   "Nouveau consentement",
-   "Neue Einwilligung",
-   "Yeni onam",
-   "Persetujuan baru",
-   "नई सहमति",
-   "موافقة جديدة"
-  ],
-  [
    "consentEditor.new.hint",
    "Line under \"New consent\" in the Forms list. Clients in the generic plural (LANG-01).",
    "Your own text, signed by clients on their phone",

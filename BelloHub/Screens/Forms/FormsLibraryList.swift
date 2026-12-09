@@ -18,12 +18,12 @@ struct FormsLibraryList: View {
             if sections.hasNoMatch { noMatch }
             if sections.showsFixedRows { health }
             if !sections.forms.isEmpty {
-                SettingsSection(title: "forms.section.forms", subtitle: "forms.section.forms.note") {
+                SettingsSection(title: "forms.section.forms") {
                     formCard(sections.forms)
                 }
             }
             if !sections.consents.isEmpty {
-                SettingsSection(title: "forms.section.consents", subtitle: "forms.section.consents.note") {
+                SettingsSection(title: "forms.section.consents") {
                     formCard(sections.consents)
                 }
             }
@@ -57,7 +57,7 @@ struct FormsLibraryList: View {
 
     /// The health form (A19-detalhe): fixed and free, every new client can get it.
     private var health: some View {
-        SettingsSection(title: "forms.section.health", subtitle: "forms.section.health.note") {
+        SettingsSection(title: "forms.section.health") {
             ListCard {
                 FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .healthDetail }
             }
