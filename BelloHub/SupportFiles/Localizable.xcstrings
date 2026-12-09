@@ -114578,7 +114578,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prüfe den Text: Er wurde vom Papier gelesen."
+            "value" : "Prüfe den Text: Er wurde vom Papier abgelesen."
           }
         },
         "en" : {
@@ -114614,7 +114614,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vérifiez le texte : il a été lu sur le papier."
+            "value" : "Vérifiez le texte : il a été lu sur le papier."
           }
         },
         "hi" : {
@@ -114632,7 +114632,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controlla il testo: è stato letto dalla carta."
+            "value" : "Controlla il testo: è stato letto dal foglio."
           }
         },
         "pt-BR" : {
@@ -115082,19 +115082,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "तारीख़ हस्ताक्षर पर दर्ज होती है"
+            "value" : "हस्ताक्षर के समय तारीख़ दर्ज हो जाती है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanggal tercatat saat menandatangani"
+            "value" : "Tanggal tercatat saat ditandatangani"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La data si registra alla firma"
+            "value" : "La data viene registrata alla firma"
           }
         },
         "pt-BR" : {
@@ -115112,7 +115112,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tarih imzalarken kaydedilir"
+            "value" : "Tarih, imza atılırken kaydedilir"
           }
         }
       }
@@ -115220,7 +115220,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der volle Name wird immer abgefragt"
+            "value" : "Der vollständige Name wird immer abgefragt"
           }
         },
         "en" : {
@@ -115442,7 +115442,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "काग़ज़ पर मिला, कॉपी नहीं"
+            "value" : "काग़ज़ पर मिला, कॉपी नहीं किया गया"
           }
         },
         "id" : {
@@ -115454,13 +115454,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trovato sulla carta, non copiato"
+            "value" : "Trovato sul foglio, non copiato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Achado no papel, não copiado"
+            "value" : "Encontrado no papel, não copiado"
           }
         },
         "pt-PT" : {
@@ -115574,7 +115574,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مسح الورقة"
+            "value" : "مسح الورقة ضوئيًا"
           }
         },
         "de" : {
@@ -115760,7 +115760,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wörter zum Prüfen"
+            "value" : "Zu prüfende Wörter"
           }
         },
         "en" : {
@@ -148184,7 +148184,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pergunta, secção, fotos, ficheiros ou assinatura."
+            "value" : "Pergunta, secção, fotografias, ficheiros ou assinatura."
           }
         },
         "tr" : {
@@ -153044,7 +153044,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede per iscritto e richiede una foto."
+            "value" : "Sul foglio c’era un disegno da segnare. Il link lo chiede per iscritto e richiede una foto."
           }
         },
         "pt-BR" : {
@@ -153386,7 +153386,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur le papier : « %@ »"
+            "value" : "Sur le papier : « %@ »"
           }
         },
         "hi" : {
@@ -153404,7 +153404,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sulla carta: “%@”"
+            "value" : "Sul foglio: “%@”"
           }
         },
         "pt-BR" : {
@@ -153476,7 +153476,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Page %lld · « %@ »"
+            "value" : "Page %lld · « %@ »"
           }
         },
         "hi" : {
@@ -155786,13 +155786,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toque numa linha para virar item."
+            "value" : "Toque em uma linha para transformá-la em item."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toque numa linha para a tornar um item."
+            "value" : "Toque numa linha para a transformar num item."
           }
         },
         "tr" : {
@@ -155810,7 +155810,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير مستخدَم (%lld)"
+            "value" : "أسطر غير مستخدمة (%lld)"
           }
         },
         "de" : {
@@ -155882,7 +155882,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não usado (%lld)"
+            "value" : "Não utilizadas (%lld)"
           }
         },
         "tr" : {
@@ -185864,7 +185864,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Touchez un nom : la conversation s’ouvre avec le message prêt."
+            "value" : "Touchez un nom : la conversation s’ouvre avec le message prêt."
           }
         },
         "hi" : {
@@ -185900,7 +185900,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir isme dokunun: sohbet, mesaj hazır şekilde açılır."
+            "value" : "Bir isme dokunun: sohbet, mesaj hazır olarak açılır."
           }
         }
       }
@@ -185954,7 +185954,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour qui ?"
+            "value" : "Pour qui ?"
           }
         },
         "hi" : {
@@ -195746,7 +195746,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voir comme votre client"
+            "value" : "Voir comme votre client le voit"
           }
         },
         "hi" : {
@@ -195782,7 +195782,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterinizin gördüğü gibi görün"
+            "value" : "Müşterinizin gözünden bakın"
           }
         }
       }
@@ -195974,7 +195974,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "منتهية"
+            "value" : "منتهية الصلاحية"
           }
         },
         "de" : {
@@ -196022,7 +196022,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समय खत्म"
+            "value" : "समाप्त"
           }
         },
         "id" : {
@@ -196040,7 +196040,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vencidos"
+            "value" : "Expirados"
           }
         },
         "pt-PT" : {
@@ -196178,19 +196178,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendientes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendientes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendientes"
           }
         },
         "fr" : {
@@ -196220,7 +196220,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esperando"
+            "value" : "Aguardando"
           }
         },
         "pt-PT" : {
@@ -197054,7 +197054,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أسئلة يجيب عنها العميل: البشرة والشعر والصور والفحوصات."
+            "value" : "أسئلة يجيب عنها العميل: البشرة والشعر والصور ونتائج التحاليل."
           }
         },
         "de" : {
@@ -197096,25 +197096,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Des questions auxquelles votre client répond : peau, cheveux, photos, examens."
+            "value" : "Des questions auxquelles votre client répond : peau, cheveux, photos, analyses."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट जिन सवालों के जवाब देते हैं: त्वचा, बाल, फ़ोटो, जाँच।"
+            "value" : "क्लाइंट जिन सवालों के जवाब देते हैं: त्वचा, बाल, फ़ोटो, टेस्ट रिपोर्ट।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pertanyaan yang dijawab klien: kulit, rambut, foto, hasil tes."
+            "value" : "Pertanyaan yang dijawab klien: kulit, rambut, foto, hasil lab."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Domande a cui risponde il cliente: pelle, capelli, foto, esami."
+            "value" : "Domande a cui risponde il cliente: pelle, capelli, foto, analisi."
           }
         },
         "pt-BR" : {
@@ -197126,7 +197126,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perguntas a que o cliente responde: pele, cabelo, fotografias, exames."
+            "value" : "Perguntas a que o cliente responde: pele, cabelo, fotografias, análises."
           }
         },
         "tr" : {
@@ -242600,7 +242600,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was deine Kundschaft beantwortet und unterschreibt"
+            "value" : "Was deine Kundschaft ausfüllt und unterschreibt"
           }
         },
         "en" : {
@@ -242654,7 +242654,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Da compilare e firmare per i clienti"
+            "value" : "Cosa compilano e firmano i clienti"
           }
         },
         "pt-BR" : {
@@ -242672,7 +242672,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilerinizin yanıtlayıp imzaladıkları"
+            "value" : "Müşterilerinizin doldurup imzaladıkları"
           }
         }
       }

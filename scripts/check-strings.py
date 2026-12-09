@@ -431,6 +431,14 @@ KEY_RULES = [
     (r"^duplicates\.keep$", ("es", "es-MX", "es-419"), r"\blas dos\b", True, "LANG-52 es: Keep both agrees with las copias"),
     (r"^duplicates\.keep$", ("it",), r"\bentrambe\b", True, "LANG-52 it: Keep both agrees with le copie"),
     (r"^duplicates\.keep$", ("ar",), r"النسختين", True, "LANG-52 ar: Keep both names the two copies (النسختين)"),
+    # LANG-53 (docs/07 §4.22): the paper she brings and the scan of it.
+    (r"(?i)scan", ("ar",), r"^(?!.*ضوئي).*(^|\s)(ال)?مسح", False, "LANG-53 ar: a scan is مسح ضوئي; bare مسح is erase (§4.7)"),
+    (r"^(formImport|consentScan|paper|ai\.menu)\.", ("it",), r"(?i)\b(sulla|dalla|della|la) carta\b", False,
+     "LANG-53 it: the paper is il foglio; sulla carta also means in theory"),
+    (r"^(formSend\.who\.|formImport\.review\.source|consentScan\.check$|forms\.empty\.)", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-53 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (r"^forms\.detail\.usage\.expired$", ("pt-BR", "pt-PT", "fr", "it", "id", "hi"), r"(?i)vencid|समय", False,
+     "LANG-53: an expired link's count says the link's own word (Link expirado / scaduto / समाप्त)"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.

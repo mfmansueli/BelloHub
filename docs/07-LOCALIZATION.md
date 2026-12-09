@@ -1377,6 +1377,35 @@ agree with the copies (pt, es, it, ar), on a clientMerge.title or clients.double
 duplicates.merge (`SAME_VERB`), and on a deletedElsewhere.done that differs from alerts.mailbox.imported.done
 (`SAME_WORDS`).
 
+### 4.22 Forms and consents, P1 and P2 (LANG-53, translator, decided 2026-12-09)
+
+The native pass over `forms-p1.json`, `forms-p2.json` and `more.row.forms` (D218 to D222), after the copywriter's pass.
+English master first; these are the localizations' calls.
+
+- **The Usage counts** (`forms.detail.usage.*`) use the words the app already gives a link in that state, so a number
+  and the link it counts read the same: pt-BR *Aguardando* (as `clientRecord.documents.waitingAll`) and *Expirados*
+  (*Link expirado*; *vencido* is a bill), es and es-MX *Pendientes*, hi *समाप्त*, ar *منتهية الصلاحية*. A count agrees
+  with the links (pt *Respondidos*, es *Firmados*), never with her.
+- **Test results in a list of what a form asks** are the File request's chips (LANG-51): pt-PT *análises*, it *analisi*,
+  fr *analyses*, id *hasil lab* (*tes* is trying a form, LANG-44), hi *टेस्ट रिपोर्ट* (*जाँच* is a check), ar *نتائج
+  التحاليل*. pt-BR *exames*, es-MX *estudios*, es *análisis*, de *Befunde*, tr *tahliller* stay.
+- **A form is filled in** where the language says so of a paper: de *ausfüllen* (also in the More row's line), tr
+  *doldurmak*; it *compilare*. The English *answer* stays for a question.
+- **The paper** she brings is it *il foglio* (*sul foglio*, *dal foglio*): *sulla carta* also means "in theory". ar a
+  scan is always *مسح … ضوئيًا* (§4.7): *مسح الورقة* alone reads as erasing it.
+- **The lines left out of an import** are a header that agrees with the lines: pt-PT *Não utilizadas*, ar *أسطر غير
+  مستخدمة*; es *Sin usar* and the pt-BR canvas *Não usado* agree with nothing. Tapping one makes *the line* an item:
+  pt-BR *transformá-la em item*, pt-PT *a transformar num item*.
+- **What the signing records itself** is said of the thing, never as if the date or name signed: tr *imza atılırken*, id
+  *saat ditandatangani*, hi *हस्ताक्षर के समय*, it *viene registrata*.
+- **See it as your client does** is tr *Müşterinizin gözünden bakın* (*görün* also reads "appear") and fr *Voir comme
+  votre client le voit* (*comme votre client* alone is "like your client").
+- **fr** keeps the no-break space of LANG-38 on these screens too (`formSend.who.*`, the import's quoted source, the
+  scan notice, the empty state).
+
+`scripts/check-strings.py` checks the ar scan, the it paper, the fr spaces of these keys and the expired count
+(LANG-53). No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
