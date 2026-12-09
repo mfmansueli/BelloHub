@@ -301,7 +301,7 @@
   "cl10.send": "إرسال الإجابات",
   "cl10.start": "البدء",
   "cl10.step": "السؤال {current} من {total}",
-  "cl10.details": "تفاصيل",
+  "cl10.details": "التفاصيل",
   "cl10.sign.title": "القراءة والتوقيع",
   "cl10.signed": "التوقيع: {name}",
   "cl2.after": "بعد {service} · {date}",

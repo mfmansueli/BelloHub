@@ -635,7 +635,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "यह इस खाते से साइन इन %lld डिवाइस पर लागू होता है।"
+                  "value" : "यह इस खाते से साइन इन सभी %lld डिवाइस पर लागू होता है।"
                 }
               }
             }
@@ -719,13 +719,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu hesapla oturum açılmış %lld cihaz da buna dahildir."
+                  "value" : "Bu hesapla oturum açılmış %lld cihaz buna dahildir."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu hesapla oturum açılmış %lld cihaz da buna dahildir."
+                  "value" : "Bu hesapla oturum açılmış %lld cihazın tümü buna dahildir."
                 }
               }
             }
@@ -14678,7 +14678,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "J'ai compris"
+            "value" : "J’ai compris"
           }
         },
         "hi" : {
@@ -18056,13 +18056,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة من صفحة الحجز. رقم الهاتف وحده هو المتطابق."
+            "value" : "صورة وصلت عبر صفحة الحجز. يتطابق رقم الهاتف فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Foto über deine Buchungsseite. Nur die Telefonnummer stimmt überein."
+            "value" : "Foto über deine Buchungsseite erhalten. Nur die Telefonnummer stimmt überein."
           }
         },
         "en" : {
@@ -18080,19 +18080,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "fr" : {
@@ -18116,19 +18116,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono."
+            "value" : "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma foto da sua página de agendamento. Só o número de telefone coincide."
+            "value" : "Uma foto enviada pela sua página de agendamento. Só o número de telefone coincide."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma fotografia da sua página de marcações. Só o número de telefone coincide."
+            "value" : "Uma fotografia enviada pela sua página de marcações. Só o número de telefone coincide."
           }
         },
         "tr" : {
@@ -18146,7 +18146,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل %@ صورة جديدة من صفحة الحجز."
+            "value" : "وصلتك صورة جديدة من %@ عبر صفحة الحجز."
           }
         },
         "de" : {
@@ -118214,7 +118214,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "J'ai compris"
+            "value" : "J’ai compris"
           }
         },
         "hi" : {
@@ -133988,7 +133988,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este campo foi excluído em outro dispositivo."
+            "value" : "Este campo foi excluído em outro aparelho."
           }
         },
         "pt-PT" : {
@@ -146486,7 +146486,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lesen gestoppt. Wähle das Formular wieder aus, wann du willst."
+            "value" : "Lesen abgebrochen. Du kannst das Formular jederzeit erneut auswählen."
           }
         },
         "en" : {
@@ -151364,7 +151364,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كلمات للعميل قبل الأسئلة"
+            "value" : "كلمة للعميل قبل الأسئلة"
           }
         },
         "de" : {
@@ -151406,25 +151406,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mots pour le client avant les questions"
+            "value" : "Quelques mots au client avant les questions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सवालों से पहले क्लाइंट के लिए शब्द"
+            "value" : "सवालों से पहले क्लाइंट के लिए कुछ शब्द"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kata-kata untuk klien sebelum pertanyaan"
+            "value" : "Kata pengantar untuk klien sebelum pertanyaan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parole per il cliente prima delle domande"
+            "value" : "Due parole per il cliente prima delle domande"
           }
         },
         "pt-BR" : {
@@ -152144,13 +152144,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।"
+            "value" : "फ़ॉर्म में नहीं लिखा कि एक जवाब चुनना है या कई। अभी के लिए कई।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir tidak menyebut apakah satu atau beberapa jawaban. Untuk sekarang, beberapa."
+            "value" : "Formulir tidak menyebut apakah jawabannya satu atau beberapa. Untuk sekarang, beberapa."
           }
         },
         "it" : {
@@ -152192,7 +152192,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und bittet um ein Foto."
+            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt schriftlich und bittet um ein Foto."
           }
         },
         "en" : {
@@ -152228,7 +152228,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le papier avait un dessin à marquer. Le lien pose la question par écrit et demande une photo."
+            "value" : "Le formulaire papier avait un schéma à annoter. Le lien pose la question par écrit et demande une photo."
           }
         },
         "hi" : {
@@ -152246,7 +152246,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede a parole e chiede una foto."
+            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede per iscritto e richiede una foto."
           }
         },
         "pt-BR" : {
@@ -165206,13 +165206,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حتى %lld حرف. يمكن تقسيمه إلى سؤالين."
+            "value" : "حتى %lld حرف. يمكن تقسيم السؤال إلى سؤالين."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bis zu %lld Zeichen. Teile sie in zwei Fragen."
+            "value" : "Bis zu %lld Zeichen. Teile sie in zwei Fragen auf."
           }
         },
         "en" : {
@@ -165248,7 +165248,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jusqu'à %lld caractères. Divisez-la en deux questions."
+            "value" : "Jusqu’à %lld caractères. Divisez-la en deux questions."
           }
         },
         "hi" : {
@@ -178070,13 +178070,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما يطلب النموذج تعبئته من جهتك. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
+            "value" : "ما يطلب منك النموذج تعبئته. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was das Formular dich ausfüllen lässt. Nur du siehst es; es geht nie an die Kundschaft."
+            "value" : "Was du laut Formular selbst ausfüllst. Nur du siehst es; es geht nie an die Kundschaft."
           }
         },
         "en" : {
@@ -178100,13 +178100,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que el formulario te pide completar. Solo tú lo ves; nunca se envía al cliente."
+            "value" : "Lo que el formulario te pide llenar. Solo tú lo ves; nunca se envía al cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que el formulario te pide completar. Solo tú lo ves; nunca se envía al cliente."
+            "value" : "Lo que el formulario te pide llenar. Solo tú lo ves; nunca se envía al cliente."
           }
         },
         "fr" : {
@@ -178118,7 +178118,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।"
+            "value" : "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप इसे देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।"
           }
         },
         "id" : {
@@ -178130,7 +178130,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quello che il modulo chiede di compilare a te. Lo vedi solo tu; non viene mai inviato al cliente."
+            "value" : "Quello che il modulo ti chiede di compilare. Lo vedi solo tu; non viene mai inviato al cliente."
           }
         },
         "pt-BR" : {
@@ -182144,7 +182144,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في النماذج لمعرفة ما يلزم تغييره."
+            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في «النماذج» لمعرفة ما يلزم تغييره."
           }
         },
         "de" : {
@@ -182186,13 +182186,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce formulaire doit être modifié avant l'envoi. Ouvrez-le dans Formulaires pour voir quoi changer."
+            "value" : "Ce formulaire doit être modifié avant l’envoi. Ouvrez-le dans Formulaires pour voir quoi changer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे फ़ॉर्म में खोलें।"
+            "value" : "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे “फ़ॉर्म” में खोलें।"
           }
         },
         "id" : {
@@ -182222,7 +182222,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin değişeceğini görmek için Formlar'da açın."
+            "value" : "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin düzeltileceğini görmek için Formlar’da açın."
           }
         }
       }
@@ -182594,7 +182594,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في النماذج ومراجعة الأسئلة ثم إرساله مرة أخرى."
+            "value" : "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في «النماذج» ومراجعة الأسئلة ثم إرساله مرة أخرى."
           }
         },
         "de" : {
@@ -182642,7 +182642,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस फ़ॉर्म का लिंक नहीं बन सका। इसे फ़ॉर्म में खोलें, सवाल जाँचें और फिर से भेजें।"
+            "value" : "इस फ़ॉर्म का लिंक नहीं बन सका। इसे “फ़ॉर्म” में खोलें, सवाल जाँचें और फिर से भेजें।"
           }
         },
         "id" : {
@@ -182672,7 +182672,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu form için bağlantı oluşturulamadı. Formlar'da açın, soruları kontrol edin ve yeniden gönderin."
+            "value" : "Bu form için bağlantı oluşturulamadı. Formlar’da açın, soruları kontrol edin ve yeniden gönderin."
           }
         }
       }
@@ -200612,13 +200612,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد مكان استقبال العملاء"
+            "value" : "تحديد مكان تقديم الخدمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "gib an, wo du deine Kundschaft empfängst"
+            "value" : "gib an, wo deine Termine stattfinden"
           }
         },
         "en" : {
@@ -200654,7 +200654,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "indiquez où vous recevez vos clients"
+            "value" : "indiquez où vous exercez"
           }
         },
         "hi" : {
@@ -200672,7 +200672,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "indica dove ricevi i clienti"
+            "value" : "indica dove incontri i clienti"
           }
         },
         "pt-BR" : {
@@ -200726,19 +200726,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "añade un servicio con tiempo y precio"
+            "value" : "añade un servicio con duración y precio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "agrega un servicio con tiempo y precio"
+            "value" : "agrega un servicio con duración y precio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "agrega un servicio con tiempo y precio"
+            "value" : "agrega un servicio con duración y precio"
           }
         },
         "fr" : {
@@ -200768,13 +200768,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "adicione um serviço com tempo e preço"
+            "value" : "adicione um serviço com duração e preço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "adicione um serviço com tempo e preço"
+            "value" : "adicione um serviço com duração e preço"
           }
         },
         "tr" : {
@@ -221678,7 +221678,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub وفتحه مجددًا للتحقق من المفتاح مرة أخرى."
+            "value" : "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub ثم فتحه من جديد لإعادة التحقق من المفتاح."
           }
         },
         "de" : {
@@ -221726,13 +221726,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए कोई इम्पोर्ट नहीं हुआ। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।"
+            "value" : "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए किसी को इम्पोर्ट नहीं किया गया। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa kuncinya lagi."
+            "value" : "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa ulang kuncinya."
           }
         },
         "it" : {
@@ -236672,7 +236672,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten mit dem anderen Schlüssel bleiben versiegelt auf diesem iPhone, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone."
+            "value" : "Akten, die mit dem anderen Schlüssel geschützt sind, bleiben auf diesem iPhone versiegelt, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone."
           }
         },
         "en" : {
@@ -307076,7 +307076,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم إكمال ما عليه علامة «مطلوب» لتفعيل صفحتك."
+            "value" : "يلزم إكمال ما عليه علامة «مطلوب» لنشر صفحتك."
           }
         },
         "de" : {
@@ -357326,7 +357326,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete wechseln zu ihr. Einträge bleiben, wie sie sind."
+            "value" : "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete werden ihr zugeordnet. Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
@@ -357344,19 +357344,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "fr" : {
@@ -357386,13 +357386,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão."
+            "value" : "Fica a primeira cópia de cada serviço, com o preço e a duração dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão."
+            "value" : "Fica a primeira cópia de cada serviço, com o seu preço e duração. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão."
           }
         },
         "tr" : {
@@ -376610,19 +376610,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "fr" : {
@@ -412454,7 +412454,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifié sur deux appareils"
+            "value" : "Modifications sur deux appareils"
           }
         },
         "hi" : {

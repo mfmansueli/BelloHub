@@ -279,6 +279,9 @@ STYLE_RULES = [
     ("ar", "all", r"(?<![ء-ي])[وبل]?(ال|لل)?دولة(?![ء-ي])", "LANG-40 ar: country is البلد (glossary), code رمز البلد"),
     # LANG-43 (docs/07 §4.14, glossary "appointment"): hi अपॉइंटमेंट is feminine.
     ("hi", "all", r"नया अपॉइंटमेंट", "LANG-43 hi: अपॉइंटमेंट is feminine: नई अपॉइंटमेंट"),
+    # LANG-52 (docs/07 §4.21, glossary "device"): pt-BR her iPhone or iPad is an aparelho in the app; the booking pages
+    # (Esquecer este dispositivo) and the legal texts keep dispositivo.
+    ("pt-BR", "app", r"(?i)\bdispositivos?\b", "LANG-52 pt-BR: a device is aparelho in the app (glossary)"),
 ]
 
 
@@ -423,11 +426,21 @@ KEY_RULES = [
      "LANG-46 pt-PT: the link is link; ligação is the connection"),
     # LANG-47 (docs/07 §4.16): ما تغيّر alone also says "did not change".
     (r"^formReview\.filter\.changed", ("ar",), r"(^|\s)ما\s", False, "LANG-47 ar: the filter is التغييرات, never ما تغيّر"),
+    # LANG-52 (docs/07 §4.21): "Keep both" agrees with "copies" (duplicates.confirm.title) where "both" has a gender.
+    (r"^duplicates\.keep$", ("pt-BR", "pt-PT"), r"\bas duas\b", True, "LANG-52 pt: Keep both agrees with as cópias"),
+    (r"^duplicates\.keep$", ("es", "es-MX", "es-419"), r"\blas dos\b", True, "LANG-52 es: Keep both agrees with las copias"),
+    (r"^duplicates\.keep$", ("it",), r"\bentrambe\b", True, "LANG-52 it: Keep both agrees with le copie"),
+    (r"^duplicates\.keep$", ("ar",), r"النسختين", True, "LANG-52 ar: Keep both names the two copies (النسختين)"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
 SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
-              ("clientRecord.about.readOnly", "forms.row.readOnly")]
+              ("clientRecord.about.readOnly", "forms.row.readOnly"),
+              ("alerts.mailbox.imported.done", "deletedElsewhere.done")]
+
+# LANG-52 (docs/07 §4.21, D208, D211): one verb, the client merge screen's, so every localization has the first key's
+# words inside each of the others (case aside).
+SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message"))]
 
 
 def swift_files(*roots):
@@ -682,6 +695,15 @@ def check_style(catalog, errors):
                      for key in (first, second)]
             if words[0] != words[1]:
                 errors.append(f"style: {second} [{code}] must have the words of {first} (LANG-45)")
+    for source, targets in SAME_VERB:
+        for code in lib.LOCALIZATIONS:
+            verb = " ".join(lib.entry_values(catalog["strings"].get(source, {}).get("localizations", {}).get(code))
+                            .values()).casefold()
+            for target in targets:
+                text = " ".join(lib.entry_values(catalog["strings"].get(target, {}).get("localizations", {}).get(code))
+                                .values()).casefold()
+                if verb and text and verb not in text:
+                    errors.append(f"style: {target} [{code}] must say the verb of {source} (LANG-52)")
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,

@@ -261,7 +261,7 @@
   "cl10.send": "Kirim jawaban",
   "cl10.start": "Mulai",
   "cl10.step": "Pertanyaan {current} dari {total}",
-  "cl10.details": "Detail",
+  "cl10.details": "Keterangan",
   "cl10.sign.title": "Baca dan tanda tangani",
   "cl10.signed": "Ditandatangani oleh {name}",
   "cl2.after": "Setelah {service} Anda · {date}",

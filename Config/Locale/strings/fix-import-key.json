@@ -42,9 +42,9 @@
    "Cet iPhone n’a pas la clé qui protège vos clients : personne n’a été importé. Fermez puis rouvrez Bello Hub pour vérifier à nouveau la clé.",
    "Diesem iPhone fehlt der Schlüssel, der deine Kundschaft schützt, daher wurde niemand importiert. Schließe Bello Hub und öffne es erneut, um den Schlüssel noch einmal zu prüfen.",
    "Bu iPhone’da müşterilerinizi koruyan anahtar yok, bu yüzden kimse içe aktarılmadı. Anahtarı yeniden kontrol etmek için Bello Hub’ı kapatıp tekrar açın.",
-   "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa kuncinya lagi.",
-   "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए कोई इम्पोर्ट नहीं हुआ। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।",
-   "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub وفتحه مجددًا للتحقق من المفتاح مرة أخرى."
+   "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa ulang kuncinya.",
+   "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए किसी को इम्पोर्ट नहीं किया गया। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।",
+   "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub ثم فتحه من جديد لإعادة التحقق من المفتاح."
   ],
   [
    "import.problem.saveFailed.message",
@@ -136,7 +136,7 @@
    "Las fichas protegidas con la otra clave siguen selladas en este iPhone, pero no se pueden abrir aquí. No se elimina nada. Todo lo nuevo usa la clave de este iPhone.",
    "Le schede protette con l’altra chiave restano sigillate su questo iPhone, ma qui non si possono aprire. Non viene eliminato nulla. Tutto ciò che è nuovo usa la chiave di questo iPhone.",
    "Les dossiers protégés par l’autre clé restent scellés sur cet iPhone, mais il ne peut pas les ouvrir. Rien n’est supprimé. Tout ce qui est nouveau utilise la clé de cet iPhone.",
-   "Akten mit dem anderen Schlüssel bleiben versiegelt auf diesem iPhone, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone.",
+   "Akten, die mit dem anderen Schlüssel geschützt sind, bleiben auf diesem iPhone versiegelt, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone.",
    "Diğer anahtarla korunan dosyalar bu iPhone’da mühürlü kalır ama burada açılamaz. Hiçbir şey silinmez. Yeni her şey bu iPhone’un anahtarını kullanır.",
    "Berkas yang dilindungi kunci lain tetap tersegel di iPhone ini, tetapi tidak bisa dibuka di sini. Tidak ada yang dihapus. Semua yang baru memakai kunci iPhone ini.",
    "दूसरी कुंजी से सुरक्षित रिकॉर्ड इस iPhone पर सील रहते हैं, पर यहाँ खुल नहीं सकते। कुछ भी हटाया नहीं जाता। हर नई चीज़ इस iPhone की कुंजी इस्तेमाल करती है।",
