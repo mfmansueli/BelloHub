@@ -32,7 +32,7 @@ struct NavigationTitleFitTests {
     static let inlineTitleKeys = [
         "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",
         "formTemplates.own.title", "formTemplates.askTitle", "forms.create.form", "forms.create.consent",
-        "formSend.who.title",
+        "formSend.who.title", "clientMode.choose.consent", "clientMode.choose.form",
         "account.delete.title", "addOns.editor.addTitle", "services.option.addTitle", "services.option.editTitle",
         "services.package.addTitle", "services.package.editTitle", "addOns.showsWith",
         "newAppointment.serviceList.title", "appointmentEdit.title", "addOns.editor.editTitle",

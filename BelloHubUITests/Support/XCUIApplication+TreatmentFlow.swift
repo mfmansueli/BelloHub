@@ -11,14 +11,15 @@ extension XCUIApplication {
     /// v1. The camera is always the scripted one, because a simulator has none.
     @MainActor
     static func launchedOnTreatmentFlow(
-        voice: Bool = false, locale: String? = nil, largestText: Bool = false, toastHold: Bool = false
+        voice: Bool = false, locale: String? = nil, largestText: Bool = false, toastHold: Bool = false,
+        extraArguments: [String] = []
     ) -> XCUIApplication {
         var arguments = [
             "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
         ]
         if voice { arguments += ["-uiVoice", "scripted"] }
         if toastHold { arguments.append("-uiToastHold") }
-        return launchedForUITests(locale: locale, largestText: largestText, arguments: arguments)
+        return launchedForUITests(locale: locale, largestText: largestText, arguments: arguments + extraArguments)
     }
 
     /// Opens a field of the visit's line (its key, or "result" and "return").
