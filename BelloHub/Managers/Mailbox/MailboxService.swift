@@ -232,6 +232,8 @@ final class MailboxService {
             await processMessage(plaintext, kind: kind, item: item)
         case .formPhoto, .formFile, .consentSignature:
             await processRequestItem(plaintext, kind: kind, item: item)
+        case .address:
+            await processAddress(plaintext, item: item)
         }
     }
 

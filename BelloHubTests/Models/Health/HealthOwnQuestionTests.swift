@@ -69,6 +69,16 @@ struct HealthOwnQuestionTests {
         #expect(questions[2].kind == "multiChoice" && questions[2].options?.map(\.value) == ["o1", "o2"])
     }
 
+    @Test("D235: the page's health form carries no consent: the booking never asks for a signature")
+    func intakeHasNoConsent() throws {
+        let publication = HealthFormPublication(
+            template: template(own: [keloids]), catalogs: [.en: makeHealthCatalog()], noneLabels: [:]
+        )
+        let intake = try #require(PublishPayloads.intake(publication, locales: [.en]))
+        let json = String(bytes: try JSONEncoder().encode(intake), encoding: .utf8) ?? ""
+        #expect(json.contains("template") && !json.contains("consent"))
+    }
+
     @Test("Required (12.2) is stored only when on, reads as off in a question stored before it, and survives cleaning")
     func requiredStored() throws {
         let plain = try JSONEncoder().encode(keloids)

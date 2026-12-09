@@ -36,6 +36,13 @@ struct AddressRequestReplyTests {
         ) == nil)
     }
 
+    @Test("D236: once the client sent her address from the page, there is nothing to ask")
+    func notOnceTheAddressArrived() {
+        var visit = makeVisit(hoursFromNow: 24, home: true)
+        visit.visitAddress = VisitAddress(country: "BR", street: "Rua das Flores 120", city: "São Paulo")
+        #expect(AddressRequestReply.reply(for: visit, in: .en, now: now) == nil)
+    }
+
     @Test("Its id never collides with a built-in reply")
     func distinctID() {
         #expect(!BuiltInQuickReply.allCases.map(\.id).contains(AddressRequestReply.id))

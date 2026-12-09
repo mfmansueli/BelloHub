@@ -69,9 +69,11 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
     /// Why she cancelled, in her words (WORK-09). Hers only, never sent; encrypted at rest. Nil in older visits.
     var cancellationReason: String?
     /// D116: a home visit booked through her link (she goes to the client), mirrored from the booking. Encrypted at
-    /// rest: it says where a client is seen. No client address is ever kept with it. Nil: at her place (and older
-    /// visits).
+    /// rest: it says where a client is seen. Nil: at her place (and older visits).
     var atClientHome: Bool?
+    /// D236: the address the client sent sealed for this home visit; nil until it arrives (or for a visit at her
+    /// place). Encrypted at rest, on this visit only.
+    var visitAddress: VisitAddress?
 
     /// D116: she goes to the client for this visit.
     var isHomeVisit: Bool { atClientHome == true }
@@ -110,7 +112,8 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         createdAt: Date,
         updatedAt: Date? = nil,
         privateNote: String? = nil,
-        atClientHome: Bool? = nil
+        atClientHome: Bool? = nil,
+        visitAddress: VisitAddress? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -146,6 +149,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         self.updatedAt = updatedAt ?? createdAt
         self.privateNote = privateNote
         self.atClientHome = atClientHome
+        self.visitAddress = visitAddress
     }
 
     var interval: DateInterval {

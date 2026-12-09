@@ -41,26 +41,6 @@ enum ConsentLinkFiling {
         )
     }
 
-    /// G7 (D200): the consent her booking page asked for after the health form. The words the client saw must be this
-    /// version's (`textHash`); the id is the mailbox item's (`MailboxItemUUID`), so filing it again writes the same
-    /// record. Labelled with her consent's title, signed on the day the client agreed.
-    static func record(
-        fromBooking payload: ConsentSignaturePayload, id: UUID, clientID: UUID, form: CustomForm, receivedAt: Date
-    ) throws(Refusal) -> ConsentRecord {
-        guard form.formID == payload.consentID, form.version == payload.version else { throw .otherConsent }
-        guard form.kind == .consent, let consent = form.consent, !consent.isEmpty else { throw .notAConsent }
-        guard consent.hash == payload.textHash else { throw .textChanged }
-        let signer = signer(of: payload)
-        return ConsentRecord(
-            id: id, clientID: clientID, kind: .treatment, isSigned: true,
-            signedAt: payload.agreedAt ?? payload.submittedAt ?? receivedAt, createdAt: receivedAt,
-            label: form.title, source: .link, consentFormID: form.formID, textVersion: form.version,
-            textHash: consent.hash, signedName: signer.name, guardian: signer.guardian, signature: payload.signature,
-            initials: initials(of: payload, consent: consent),
-            allowsImageUse: consent.imageUse == nil ? nil : payload.imageUse == true
-        )
-    }
-
     /// D227: the pages initialled that the document has; nil when the consent did not ask for initials. A page the
     /// client skipped stays missing in her record (the page asks for every one; the record keeps what arrived).
     static func initials(of payload: ConsentSignaturePayload, consent: FormConsentText) -> [ConsentInitial]? {
