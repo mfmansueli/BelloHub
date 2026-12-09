@@ -17,7 +17,9 @@ struct MailboxAddressTests {
     ) -> [String: Any] {
         [
             "schema": 1, "bookingId": bookingID,
-            "address": ["country": "BR", "street": street, "city": "São Paulo", "postal": "01310-100", "area": "Jardins"],
+            "address": [
+                "country": "BR", "street": street, "city": "São Paulo", "postal": "01310-100", "area": "Jardins"
+            ],
             "submittedAt": ISO8601DateFormatter().string(from: TestClock.now.addingTimeInterval(-minutesAgo * 60))
         ]
     }

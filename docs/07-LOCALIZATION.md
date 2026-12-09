@@ -1284,9 +1284,12 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
 - **Her own question's details** (D198): her switch *If yes, ask for details* (*A yes opens an optional text box for the
   client.*); the client reads the label *Details* (the page adds *optional*), never *Tell us more* (*us* is not the
   professional).
-- **The consent after the health form** (D200): *Your health form was sent. One last step: {name} asks for your
-  signature.* The client's verb is *sign*; a possessive (*{name}'s consent*) would read as the professional
-  consenting.
+- **No signature at booking** (D235): Bk-8 says *If {name} needs your signature, you'll get a link or sign on the day.*
+  The client's verb stays *sign*.
+- **The home-visit address** (D236): the fields follow the country's own words (*bairro*, *colonia*, *mahalle*, *PIN
+  code*); *May be outside {name}'s area* is a note, never a refusal; *Remember on this device*. The words live in the
+  lazy `home` part (`web/src/i18n/parts/`), loaded only on a home-visit booking, so the core chunk stays inside the hi
+  budget (14.9 of 15 KB).
 - **How to take them** is the photo request's optional field (*Optional: light, distance, angles*), the *how* of LANG-51's
   one line.
 

@@ -10,10 +10,13 @@ import Testing
 /// D236: how a home visit's address reads, what the map apps search for, and which of two addresses wins.
 @Suite("VisitAddress")
 struct VisitAddressTests {
-    private func makeAddress(country: String = "BR", postal: String? = "01310-100", at minutes: Double? = 0) -> VisitAddress {
+    private func makeAddress(
+        country: String = "BR", postal: String? = "01310-100", at minutes: Double? = 0
+    ) -> VisitAddress {
         VisitAddress(
             country: country, street: "Rua das Flores 120", extra: "apto 42", area: "Jardins", city: "São Paulo",
-            postal: postal, directions: "Blue gate", submittedAt: minutes.map { TestClock.now.addingTimeInterval($0 * 60) }
+            postal: postal, directions: "Blue gate",
+            submittedAt: minutes.map { TestClock.now.addingTimeInterval($0 * 60) }
         )
     }
 

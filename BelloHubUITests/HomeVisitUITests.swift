@@ -95,7 +95,9 @@ final class HomeVisitUITests: XCTestCase {
 
     /// Home in `locale` (English by default) and dark with Bianca's home visit next. Skipped in the last 40 minutes
     /// before midnight in the business zone, when her visit would be tomorrow's.
-    private func launchedWithBiancaNext(locale: String = "en", scenario: String = "homeVisit") throws -> XCUIApplication {
+    private func launchedWithBiancaNext(
+        locale: String = "en", scenario: String = "homeVisit"
+    ) throws -> XCUIApplication {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
         let minutes = calendar.component(.hour, from: Date()) * 60 + calendar.component(.minute, from: Date())

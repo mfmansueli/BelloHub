@@ -36,7 +36,8 @@ extension UITestInboxRepository {
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool {
-            [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit, .homeVisitAddress, .clientMovesOnTheWeb].contains(self)
+            [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit, .homeVisitAddress, .clientMovesOnTheWeb]
+                .contains(self)
         }
         /// What clients sent (flow-mailbox) is served.
         var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }

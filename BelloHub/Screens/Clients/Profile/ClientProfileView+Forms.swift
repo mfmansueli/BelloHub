@@ -44,4 +44,21 @@ extension ClientProfileView {
         }
         onRecordSheet(.sendForm(clientID: viewModel.clientID, linkID: link?.id))
     }
+
+    /// A30 (D237): "Send health form" for a client she just saved, on her record's first screen.
+    @ViewBuilder
+    func healthFormStep(_ snapshot: ClientProfileSnapshot) -> some View {
+        if let onHealthFormStep {
+            HealthFormNextStepCard(
+                firstName: snapshot.client.firstName, identifierPrefix: "clientProfile",
+                onSend: {
+                    onAgendaSheet(.clientMessage(ClientMessageRequest(
+                        clientID: viewModel.clientID, kind: .healthForm(appointmentID: nil)
+                    )))
+                    onHealthFormStep()
+                },
+                onLater: onHealthFormStep
+            )
+        }
+    }
 }

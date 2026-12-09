@@ -7,8 +7,9 @@ import Foundation
 
 /// D116: "Ask for the address", the ready message the visit's message sheet offers first for a home visit whose
 /// address has not arrived (D236: the client types it on the booking page and it comes sealed; a send that never got
-/// through, or a visit she made herself, leaves her to ask). It is not one of her stored quick replies: it appears only for a home visit that
-/// is still ahead, in her business language, and cannot be edited or deleted from the list (`builtInKey` is set).
+/// through, or a visit she made herself, leaves her to ask). It is not one of her stored quick replies: it appears only
+/// for a home visit that is still ahead, in her business language, and cannot be edited or deleted from the list
+/// (`builtInKey` is set).
 enum AddressRequestReply {
     /// What the message log keeps (the kind, never the text) and what marks the reply as not hers to edit.
     static let key = "askAddress"

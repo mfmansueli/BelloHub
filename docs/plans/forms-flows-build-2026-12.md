@@ -295,7 +295,7 @@ DESIGN.md and the `docs/flows/` rows updated, the copy through the copywriter th
   - UI: `FormsReviewUITests`, `FormAnswerReviewUITests`, `MailboxAlertsUITests`, `SendQueueUITests`.
 - **Risk.** Medium. The server deploy goes first; the app must accept links without "opened".
 
-### P7. Booking page (S–M).
+### P7. Booking page (S–M). Done 2026-12-09 (flow/forms-p7): D235, D236 (home-visit address, added to P7), D237.
 - **Screens:** W10a (removed step), W10c, A30.
 - **Web:** `web/src/routes/form/consent/BookingConsentStep.tsx` (remove), `IntakePage.tsx`, `web/src/routes/booking/ConfirmedStep.tsx`.
 - **App.**
