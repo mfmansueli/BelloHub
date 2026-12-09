@@ -1,6 +1,6 @@
 // The booking flow as a person walks it, in small steps so each spec can stop where it needs to.
 
-import { expect, tap, open } from './support';
+import { expect, tap, open, timesLoaded } from './support';
 import type { Page } from '@playwright/test';
 
 export interface BookingInput {
@@ -37,8 +37,9 @@ export async function chooseService(page: Page, slug: string, input: BookingInpu
 
 /** Bk-4: choose a slot (the page keeps it on hold) and continue. Returns the ISO instant of the slot taken. */
 export async function chooseSlot(page: Page, slotIndex = 0): Promise<string> {
+  await timesLoaded(page);
   const slots = page.locator('[data-testid^="slot-"]');
-  await expect(slots.first()).toBeVisible();
+  await expect(slots.first(), 'a free time on the day Bk-4 shows').toBeVisible();
   // The mock answers from the real clock: late in the day the first day can have fewer free times than the index asks
   // for (a time already booked is gone from the list), so take the last one shown rather than wait for ever.
   const slot = slots.nth(Math.min(slotIndex, (await slots.count()) - 1));
