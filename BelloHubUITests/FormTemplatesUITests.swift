@@ -51,7 +51,9 @@ final class FormTemplatesUITests: XCTestCase {
 
     /// P0.1 (A19-detalhe): the health row opens its detail, whose Send opens the send sheet on the health form.
     func testTheHealthRowOpensItsDetailWithSend() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"])
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards", "-uiInbox", "fixtures"]
+        )
         app.openSettingsRow("more.formsRow")
         XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
         let row = app.buttons["forms.healthRow"]

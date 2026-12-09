@@ -35,7 +35,9 @@ struct FormsLibrarySectionsTests {
 
     @Test("A search keeps only the names that match, ignoring case and accents, and hides the fixed rows")
     func search() {
-        let active = [makeForm(1, "Pele sensível"), makeForm(2, "Limpeza de pele", kind: .consent), makeForm(3, "Cabelo")]
+        let active = [
+            makeForm(1, "Pele sensível"), makeForm(2, "Limpeza de pele", kind: .consent), makeForm(3, "Cabelo")
+        ]
         let sections = FormsLibrarySections.make(active: active, drafts: [makeDraft(9, "Unhas")], query: " PELE ")
         #expect(sections.forms.map(\.title) == ["Pele sensível"] && sections.consents.count == 1)
         #expect(sections.drafts.isEmpty && !sections.showsFixedRows && !sections.hasNoMatch)

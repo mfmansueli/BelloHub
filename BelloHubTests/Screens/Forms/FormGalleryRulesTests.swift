@@ -28,7 +28,8 @@ struct FormGalleryRulesTests {
 
     @Test("Only the templates of the kind she is making")
     func kind() {
-        #expect(FormGalleryRules.templates(library, kind: .questions).map(\.key) == ["face", "hair", "nails", "general"])
+        let forms = FormGalleryRules.templates(library, kind: .questions)
+        #expect(forms.map(\.key) == ["face", "hair", "nails", "general"])
         #expect(FormGalleryRules.templates(library, kind: .consent).map(\.key) == ["peel"])
     }
 
