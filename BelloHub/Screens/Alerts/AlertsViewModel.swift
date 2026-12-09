@@ -293,15 +293,6 @@ final class AlertsViewModel {
         toasts?.show(AlertsToastLine.allSeen.text, action: ToastAction(.undo) { inbox.restoreSeen(before) })
     }
 
-    func markImportsSeen() {
-        mailbox?.markImportsSeen()
-    }
-
-    /// She opened one imported form, or set it aside.
-    func markImportSeen(id: String) {
-        mailbox?.markImportSeen(id: id)
-    }
-
     /// Nothing named the client of an item and she chose her: a check-in or a request now leads to her record; a
     /// health form goes into that record.
     func choose(clientID: UUID, for itemID: String, isForm: Bool) {

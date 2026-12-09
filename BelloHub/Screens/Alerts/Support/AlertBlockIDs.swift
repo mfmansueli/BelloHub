@@ -12,12 +12,12 @@ enum AlertBlockIDs {
         list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty,
         sendQueue: SendQueue = .empty, toClose: [Appointment] = [], attention: BookingAttentionAlerts = .empty,
         activity: BookingActivity = .empty,
-        attempts: [BookingAttemptAlert] = [], identities: [String] = [], answers: [UUID] = []
+        attempts: [BookingAttemptAlert] = [], identities: [String] = [], answers: [String] = []
     ) -> [String] {
         // D176: the send queue sits on top; its rows enter and leave as she sends.
         var ids: [String] = sendQueue.now.prefix(SendQueueAlertsSection.rowLimit).map { "sendQueue.\($0.id)" }
         // P6 (F12): the answers to review lead the notices; each leaves as she opens it.
-        ids += answers.map { "answer.\($0.uuidString)" }
+        ids += answers.map { "answer.\($0)" }
         ids += attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
         ids += attention.overlaps.map { "overlap.\($0.id)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
@@ -27,7 +27,6 @@ enum AlertBlockIDs {
         ids += identities.map { "identity.\($0)" }
         ids += activity.items.map { "activity.\($0.id)" }
         ids += attempts.map { "attempt.\($0.id)" }
-        if mailbox.importedCount > 0 { ids.append("imported") }
         ids += mailbox.items.map { "mailbox.\($0.id)" }
         ids += mailbox.photos.map { "photo.\($0.id)" }
         ids += toClose.map { "toClose.\($0.id.uuidString)" }

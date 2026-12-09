@@ -5,9 +5,9 @@
 
 import XCTest
 
-/// "From your clients" in Alerts (docs/06 section 3.5) against the in-memory inbox server (`-uiInbox fixtures`): the
-/// sealed health form of the fixtures is opened on the simulator and imported into Helena's record, the card says so,
-/// and "Got it" clears it. P6 (F12): an answer to one of her forms waits under "Answers to review" until she opens it.
+/// Alerts against the in-memory inbox server (`-uiInbox fixtures`): the sealed health form of the fixtures is opened on
+/// the simulator and imported into Helena's record, and waits under "Answers to review" (P6, F12) until she opens its
+/// answers; an answer to one of her forms waits there too until she opens its review.
 @MainActor
 final class MailboxAlertsUITests: XCTestCase {
     /// `UITestInboxFixtures.intakeItemID`.
@@ -20,14 +20,16 @@ final class MailboxAlertsUITests: XCTestCase {
     func testImportedHealthFormIsAnnouncedAndCleared() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
         app.openAlertsTab()
-        let card = app.element("alerts.mailbox.imported.\(Self.intakeItemID)")
-        XCTAssertTrue(card.waitToExist(timeout: 30), "the sealed form was not imported")
+        let row = app.element("alerts.answers.health.\(Self.intakeItemID)")
+        XCTAssertTrue(row.waitToExist(timeout: 30), "the sealed form was not imported")
+        XCTAssertFalse(app.element("alerts.mailbox.imported.\(Self.intakeItemID)").exists, "said twice")
 
-        let done = app.buttons["alerts.mailbox.imported.\(Self.intakeItemID).action"]
-        app.bringIntoView(done)
-        done.tap()
+        app.bringIntoView(row)
+        row.tap()
+        XCTAssertTrue(app.element("healthAnswer.header").waitToExist(timeout: 10), "her answers did not open (D173)")
+        app.goBack()
 
-        XCTAssertTrue(card.waitToVanish(timeout: 5), "the card stayed")
+        XCTAssertTrue(row.waitToVanish(timeout: 10), "opening it did not clear it")
     }
 
     func testAnAnswerToReviewOpensItsReviewAndLeavesOnceOpened() {

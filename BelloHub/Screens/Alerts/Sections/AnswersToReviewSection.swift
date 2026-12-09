@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// "Answers to review" in Alerts (P6, D231, canvas F12): one row per answer to her forms she has not opened, with the
-/// client, the form and when it came, and the shared "To review" chip. A tap opens the review (F16), which reviews it:
-/// the row leaves on the way back. The header counts them, quietly.
+/// "Answers to review" in Alerts (P6, D231, canvas F12): one row per answer to her forms, or health form, she has not
+/// opened, with the client, the form and when it came, and the shared "To review" chip. A tap opens the review (F16)
+/// or the health form's answers, which marks it: the row leaves on the way back. The header counts them, quietly.
 struct AnswersToReviewSection: View {
     let answers: AnswersToReview
     let formatters: Formatters
@@ -31,7 +31,7 @@ struct AnswersToReviewSection: View {
 
     private func row(_ item: AnswersToReview.Item) -> some View {
         let name = item.clientName ?? LocalizedStringResource("calendar.visit.unknownClient").resolved(in: locale)
-        return NavigationLink(value: AgendaRoute.formResponse(clientID: item.clientID, responseID: item.id)) {
+        return NavigationLink(value: route(item)) {
             PersonRow(name: name, person: .client(item.clientID), accessories: [.chevron]) {
                 Text(spoken: details(item), locale: locale)
             } badges: {
@@ -43,13 +43,32 @@ struct AnswersToReviewSection: View {
         .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text(LocalizedStringResource("alerts.answers.hint", defaultValue: "Opens the answer")))
-        .accessibilityIdentifier("alerts.answers.\(item.id.uuidString)")
+        .accessibilityIdentifier("alerts.answers.\(item.id)")
+        // A tapped notice about a health form still in the mailbox scrolls here (`AlertsFocus.mailboxItem`).
+        .background(alignment: .top) {
+            if case .healthForm(let itemID, _) = item.opens {
+                Color.clear.frame(height: 0).id(AlertsFocus.mailboxItem(id: itemID).anchor).accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func route(_ item: AnswersToReview.Item) -> AgendaRoute {
+        switch item.opens {
+        case .answer(let responseID): .formResponse(clientID: item.clientID, responseID: responseID)
+        case .healthForm(_, let formID): .healthAnswer(clientID: item.clientID, formID: formID)
+        }
     }
 
     /// "Skin check · today, 9:12".
     private func details(_ item: AnswersToReview.Item) -> String {
-        let title = item.formTitle.map(BidiIsolate.wrap)
-            ?? LocalizedStringResource("alerts.answers.form", defaultValue: "Form").resolved(in: locale)
+        let title = item.formTitle.map(BidiIsolate.wrap) ?? fallbackTitle(item)
         return "\(title) · \(formatters.recentMoment(item.receivedAt, now: now))"
+    }
+
+    private func fallbackTitle(_ item: AnswersToReview.Item) -> String {
+        guard item.isHealthForm else {
+            return LocalizedStringResource("alerts.answers.form", defaultValue: "Form").resolved(in: locale)
+        }
+        return LocalizedStringResource("formSend.choice.health").resolved(in: locale)
     }
 }

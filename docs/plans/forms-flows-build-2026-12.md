@@ -17,7 +17,8 @@ Design, as built:
 - **Four statuses** (D230): Waiting, To review, Kept, Expired; one chip (`FormLinkStatusChip`, `Screens/Shared/FormLink`) on Documents, the link's screen, a form's page and Alerts. Under "Waiting" only Expired has a chip; under "Kept" none. The line under a waiting link is `FormLinkLine`: "Sent yesterday · opened today, 9:12" (Documents, History, the rotor, a form's page). "{done} of {total}" is not built: nothing outside the client's phone knows it.
 - **Opened**: `getFormLinkContext` records `openedAt` on the first opening (a time only); `getFormLinkOpens` (contracts/owner.ts) gives the app her opened links; `FormLinkService` asks at most once a minute after a load. Links last 30 days (unchanged).
 - **Expired** links stay 7 days in Documents with the chip; tapping one opens its screen with "Send another". W8a: the expired page names her and offers "Ask on WhatsApp" (`LINK_EXPIRED` details carry the slug; no new web strings: hi is at its budget).
-- **Opening an answer reviews it** (D231); Alerts "Answers to review" (`AnswersToReviewSection`); a tapped notice of a filed answer opens its review over the record (F16); push text unchanged.
+- **Opening an answer reviews it** (D231); Alerts "Answers to review" (`AnswersToReviewSection`): the answers to her forms and the health forms filed by link (they left "From your clients"); a tapped notice of a filed answer opens its review over the record (F16), a health form its answers; push text unchanged.
+- **Open (owner):** F12 also lists a consent signed by link as "To review" until opened; not built (no seen mark on a signed consent yet), it is Kept at once. See D231.
 - **Reminder to answer** (A28): `SendQueueKind.formReminder`, 2 days after sharing, 3-day window, never past the link.
 - Release order: **server, then the page, then the app**.
 
@@ -29,6 +30,7 @@ Design, as built:
 - [x] 3. App: `FormLink.openedAt`, the status model and chip, Documents (expired, opened line), History, the link's steps ("Opened by the client"), review on open, Alerts "Answers to review", the reminder kind, the push tap to F16, strings (forms-p6.json).
 - [x] 4. Tests: unit (status rules, reminder rules, opened/merged, review on open, openings, send-queue reminder, routes, AnswersToReview, FormLinkLine), UI (MailboxAlertsUITests, SendQueueUITests, FormAnswerReviewUITests, FormsReviewUITests), fast, check-warnings.
 - [x] 5. DESIGN.md, docs/flows.
+- [x] 6. Review fixes: health forms under "Answers to review" (the imported card left "From your clients"), History's answer chip is the shared one (no "Reviewed" chip).
 
 ## P3 progress (flow/forms-copy, w40-forms-copy)
 

@@ -1434,9 +1434,11 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **The line under a link** (`FormLinkLine`): "Sent yesterday · opened today, 9:12", "Not sent yet", "Expired
   yesterday". The link's steps add "Opened by the client" between Shared and the answer.
 - **Answers to review** (`AnswersToReviewSection`, `alerts.answers`, count `alerts.answers.count`, rows
-  `alerts.answers.<responseID>`): first under the notices; a `PersonRow` with the form and when it came, the "To
-  review" chip and a chevron; a tap opens the review. Opening an answer reviews it, so the review's bar offers the
-  next answer (or saves a changed note) and never says "Finish review" on arrival.
+  `alerts.answers.<responseID>` and `alerts.answers.health.<itemID>`): first under the notices; a `PersonRow` with the
+  form ("Health form" for one) and when it came, the "To review" chip and a chevron; a tap opens the review or the
+  health form's answers. The health forms filed by link live here, no longer in "From your clients". Opening an answer reviews it, so the review's bar offers the
+  next answer (or saves a changed note) and never says "Finish review" on arrival. History's answer rows use the
+  same chip while new and none once reviewed.
 - **Reminder to answer** in "To send": the row's line is "Skin check · sent Monday" or "… · opened, not answered"
   ("not signed" for a consent).
 

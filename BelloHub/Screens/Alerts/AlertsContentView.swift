@@ -84,7 +84,7 @@ struct AlertsContentView: View {
             if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
-            if !mailbox.isEmpty {
+            if mailbox.hasRows {
                 MailboxAlertsSection(alerts: mailbox, formatters: formatters, onAction: handle)
             }
             if !toClose.isEmpty || !records.isEmpty {
@@ -134,7 +134,6 @@ struct AlertsContentView: View {
     private func handle(_ action: MailboxAlertAction) {
         switch action {
         case .resolve(let item): viewModel.resolve(item)
-        case .importSeen(let id): viewModel.markImportSeen(id: id)
         case .logReaction(let clientID, let appointmentID, let checkinID):
             recordSheet = .incident(
                 clientID: clientID, appointmentID: appointmentID,

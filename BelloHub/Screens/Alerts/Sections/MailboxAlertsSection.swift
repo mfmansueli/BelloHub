@@ -5,8 +5,7 @@
 
 import SwiftUI
 
-/// The "From your clients" section of Alerts: the health forms added since she last looked (one row each, naming the
-/// client and opening her health section), check-ins and copy or deletion requests the phone opened from the sealed
+/// The "From your clients" section of Alerts: check-ins and copy or deletion requests the phone opened from the sealed
 /// mailbox, the items that could not be opened or matched, and the photos clients sent that wait for her (D206). A row
 /// that knows its client leads to the next step (her record, a reaction note, a check visit, a message, her export or
 /// the deletion of her data); every row ends with the action that clears it and acknowledges it on the server
@@ -30,13 +29,11 @@ struct MailboxAlertsSection: View {
     }
 
     private enum Entry: Identifiable {
-        case imported(MailboxAlerts.Imported)
         case item(MailboxAlerts.Item)
         case photo(MailboxAlerts.Photo)
 
         var itemID: String {
             switch self {
-            case .imported(let form): form.id
             case .item(let item): item.id
             case .photo(let photo): photo.id
             }
@@ -44,21 +41,20 @@ struct MailboxAlertsSection: View {
 
         var id: String {
             switch self {
-            case .imported: "imported.\(itemID)"
             case .item: "item.\(itemID)"
             case .photo: "photo.\(itemID)"
             }
         }
     }
 
+    /// The health forms filed by themselves are under "Answers to review" (P6, F12), so they are not here twice.
     private var entries: [Entry] {
-        alerts.imported.map(Entry.imported) + alerts.items.map(Entry.item) + alerts.photos.map(Entry.photo)
+        alerts.items.map(Entry.item) + alerts.photos.map(Entry.photo)
     }
 
     @ViewBuilder
     private func row(_ entry: Entry) -> some View {
         switch entry {
-        case .imported(let form): MailboxImportedRow(form: form, onAction: onAction)
         case .item(let item): row(item)
         case .photo(let photo): MailboxPhotoRow(photo: photo, onAction: onAction)
         }

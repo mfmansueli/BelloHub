@@ -49,7 +49,8 @@ final class MailboxFlowUITests: XCTestCase {
     func testHerHealthFormOpensHerAnswers() {
         let app = launch()
         app.openAlertsTab()
-        let open = app.element("alerts.mailbox.imported.\(Self.intakeID).open")
+        // P6 (F12): under "Answers to review".
+        let open = app.element("alerts.answers.health.\(Self.intakeID)")
         XCTAssertTrue(open.waitToExist(timeout: 30), "the form was not imported")
 
         app.bringIntoView(open)
@@ -128,7 +129,7 @@ final class MailboxFlowUITests: XCTestCase {
         client.tap()
 
         XCTAssertTrue(
-            app.element("alerts.mailbox.imported.\(Self.unmatchedID)").waitToExist(timeout: 15),
+            app.element("alerts.answers.health.\(Self.unmatchedID)").waitToExist(timeout: 15),
             "the form did not go into the chosen record"
         )
         XCTAssertFalse(choose.exists)

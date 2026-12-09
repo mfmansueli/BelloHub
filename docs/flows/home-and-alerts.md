@@ -78,7 +78,7 @@ book, visits to close and records - ✅
 | To send: a row's Add (no phone) | the client's edit sheet | yes | 🔧 flow/send-queue | Skipped by one by one |
 | To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. Next: 17:30." |
 | Updates header | (header only) | n/a | 🔧 flow/send-queue | Over the alerts as they were, only when To send shows |
-| Answers to review (P6, D231) | the answer's review (F16), which reviews it | yes | 🔧 flow/forms-copy | First under Updates; the row leaves once opened; no filter |
+| Answers to review (P6, D231) | the answer's review (F16), which reviews it; a health form's answers (D173), which marks it seen | yes | 🔧 flow/forms-copy | First under Updates; the row leaves once opened; no filter; health forms moved here from From your clients |
 | To send: Reminder to answer (P6, A28) | the one-by-one sheet with the reminder text | yes | 🔧 flow/forms-copy | A link sent 2 days ago and not answered |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no

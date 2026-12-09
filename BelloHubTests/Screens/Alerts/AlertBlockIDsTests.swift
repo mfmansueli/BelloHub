@@ -22,7 +22,8 @@ struct AlertBlockIDsTests {
 
         let ids = AlertBlockIDs.make(list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: mailbox)
 
-        #expect(ids == ["request.b1", "reschedule.r1", "waitlist", "imported", "mailbox.m1"])
+        // Health forms are answers to review (P6).
+        #expect(ids == ["request.b1", "reschedule.r1", "waitlist", "mailbox.m1"])
     }
 
     @Test("Attention cards come first and booking activity follows the requests")

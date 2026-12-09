@@ -11,8 +11,6 @@ import Foundation
 enum MailboxAlertAction: Equatable, Sendable {
     /// Mark a message handled, or dismiss an item that did not open or match: it leaves the list and the server.
     case resolve(MailboxAlerts.Item)
-    /// One imported health form was opened or set aside.
-    case importSeen(id: String)
     /// 4.9 Incident for the client, tied to the visit the check-in is about and started from what the client sent.
     case logReaction(clientID: UUID, appointmentID: UUID?, checkinID: String)
     /// Keep a check-in in the client's record (the note and the photo), then mark it handled (FT-10).

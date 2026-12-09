@@ -89,6 +89,9 @@ struct MailboxAlerts: Equatable, Sendable {
 
     var isEmpty: Bool { items.isEmpty && imported.isEmpty && photos.isEmpty }
 
+    /// Rows of "From your clients": the imported health forms are under "Answers to review" (P6, F12).
+    var hasRows: Bool { !items.isEmpty || !photos.isEmpty }
+
     static let empty = MailboxAlerts(items: [], imported: [])
 
     /// `clientNames` are her clients' names by id: a match to a client who is gone (her data was deleted) names nobody.

@@ -21,26 +21,10 @@ struct RecordEventRow: View {
     let onOpen: (() -> Void)?
     @Environment(\.locale) private var locale
 
-    /// New things only, and "Reviewed" for an answer she went through.
+    /// New things only: "To see", or the shared "To review" of an answer to her form (`FormLinkStatusChip`, P6).
     enum Chip {
         case toSee
         case toReview
-        case reviewed
-
-        var label: LocalizedStringKey {
-            switch self {
-            case .toSee: "clientRecord.timeline.toSee"
-            case .toReview: "clientRecord.timeline.toReview"
-            case .reviewed: "clientRecord.timeline.reviewed"
-            }
-        }
-
-        var style: StatusStyle {
-            switch self {
-            case .toSee, .toReview: StatusPalette.pending
-            case .reviewed: StatusPalette.completed
-            }
-        }
     }
 
     var body: some View {
@@ -50,7 +34,11 @@ struct RecordEventRow: View {
             details: {
                 if let detail { Text(spoken: detail, locale: locale) }
             }, badges: {
-                if let chip { StatusChip(label: chip.label, style: chip.style) }
+                switch chip {
+                case .toSee: StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.pending)
+                case .toReview: FormLinkStatusChip(status: .toReview)
+                case nil: EmptyView()
+                }
             }
         )
     }

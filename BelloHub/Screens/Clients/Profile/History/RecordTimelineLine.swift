@@ -42,7 +42,8 @@ struct RecordTimelineLine: View {
         case .formAnswer(let answer):
             event(
                 date: answer.at, title: answer.formTitle, detail: answerDetail(answer),
-                chip: item.isNew ? .toReview : (answer.isReviewed ? .reviewed : nil),
+                // The shared chip while it waits (P6); a reviewed answer has none, like Documents' "Kept".
+                chip: item.isNew ? .toReview : nil,
                 identifier: "clientRecord.timeline.answer.\(answer.id.uuidString)",
                 onOpen: actions.openAnswer.map { open in { open(answer.id) } }
             )

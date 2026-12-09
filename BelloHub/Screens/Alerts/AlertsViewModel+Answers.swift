@@ -8,11 +8,11 @@ import Foundation
 /// "Answers to review" (P6, D231, F12), and what the sealed mailbox's rows do: kept out of the type's body, which is
 /// long enough.
 extension AlertsViewModel {
-    /// The answers to her forms she has not opened yet; empty in tests without the answers.
+    /// The answers to her forms and the health forms she has not opened yet; empty in tests without either.
     var answersToReview: AnswersToReview {
-        guard let responses else { return .empty }
-        return AnswersToReview.make(
-            responses.newResponses, clientNames: clientNames, formTitle: { forms?.form($0)?.title }
+        AnswersToReview.make(
+            responses?.newResponses ?? [], healthForms: mailbox?.imports ?? [], clientNames: clientNames,
+            formTitle: { forms?.form($0)?.title }
         )
     }
 
