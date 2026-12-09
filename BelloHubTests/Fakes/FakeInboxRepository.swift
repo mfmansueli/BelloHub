@@ -26,28 +26,30 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var writes: [String] = []
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
-    private(set) var publishedForms: [String: PublicForm?] = [:]
+    var publishedForms: [String: PublicForm?] = [:]
     /// D229: the consent pages the server keeps, by hash, and each `putConsentPages` call as it came
     /// (`FakeInboxRepository+ConsentPages`).
     var storedPages: [String: Data] = [:]
     var pageCalls: [[ConsentPageUpload]] = []
-    private(set) var publishedVisits: [String: FormLinkVisit?] = [:]
+    var publishedVisits: [String: FormLinkVisit?] = [:]
     /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
-    private(set) var formLinkNow = TestClock.now
+    var formLinkNow = TestClock.now
     /// The sealed mailbox: what `mailboxItems` lists, and the envelopes kept "in Storage" for `mailboxItem(id:)`.
     private(set) var mailbox: [MailboxItem] = []
     private var storedEnvelopes: [String: SealedEnvelope] = [:]
     /// Every read, as `name` (or `name:id`), in order.
-    private(set) var reads: [String] = []
+    var reads: [String] = []
     /// Every read fails with this until set back to nil (offline).
-    private var readFailure: BookingRepositoryError?
+    var readFailure: BookingRepositoryError?
     /// `closeBookingByOwner` fails with this until set back to nil (the CL-02 stub answers TRY_AGAIN).
     private var closeFailure: BookingRepositoryError?
     /// Holds `bookings(uid:since:)` after it took its list and before it answers, so a test can act while a sync's
     /// read is in flight: the answer is the server as it was when the read began.
     private var bookingsGate: Gate?
     /// Holds every `createFormLink` answer, so a test can act while the server is being asked.
-    private var formLinkGate: Gate?
+    var formLinkGate: Gate?
+    /// P6: what `getFormLinkOpens` answers, by lowercased link id.
+    var openings: [String: Date] = [:]
 
     init(bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []) {
         self.bookings = bookings
@@ -315,20 +317,12 @@ actor FakeInboxRepository: InboxRepository {
         bookings.removeAll { bookingIds.contains($0.id) || $0.client.phone == phone }
     }
 
-    func registerDevice(fcmToken: String, locale: String?) async throws {
-        try write("registerDevice:\(fcmToken)")
-    }
-
-    func unregisterDevice(fcmToken: String) async throws {
-        try write("unregisterDevice:\(fcmToken)")
-    }
-
     private func read(_ call: String) throws {
         reads.append(call)
         if let readFailure { throw readFailure }
     }
 
-    private func write(_ call: String) throws {
+    func write(_ call: String) throws {
         if let writeFailure { throw writeFailure }
         writes.append(call)
     }
@@ -362,25 +356,15 @@ extension FakeInboxRepository {
     }
 }
 
-extension FakeInboxRepository {
-    func setFormLinkNow(_ now: Date) { formLinkNow = now }
+// MARK: - Devices
 
-    /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
-    func createFormLink(
-        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
-    ) async throws -> FormLinkAddress {
-        try write("createFormLink:\(linkId):\(Self.target(of: content))")
-        await formLinkGate?.wait()
-        publishedForms[linkId] = content.form
-        publishedVisits[linkId] = visit
-        let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
-            .prefix(22))
-        let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")
-        return FormLinkAddress(url: url, expiresAt: formLinkNow.addingTimeInterval(FormLinkRules.lifetime))
+extension FakeInboxRepository {
+    func registerDevice(fcmToken: String, locale: String?) async throws {
+        try write("registerDevice:\(fcmToken)")
     }
 
-    func cancelFormLink(linkId: String) async throws {
-        try write("cancelFormLink:\(linkId)")
+    func unregisterDevice(fcmToken: String) async throws {
+        try write("unregisterDevice:\(fcmToken)")
     }
 }
 

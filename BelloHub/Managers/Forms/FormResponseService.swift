@@ -99,6 +99,16 @@ final class FormResponseService {
         return stored
     }
 
+    /// She opened the answer (P6, D231): it counts as reviewed, so it leaves "To review" and Alerts' "Answers to
+    /// review". Returns the answer as stored now; one already reviewed is returned as it is, without a write.
+    func markOpened(_ response: FormResponse) async throws -> FormResponse {
+        let opened = FormReviewRules.opened(response, now: now())
+        guard opened != response else { return response }
+        let stored = try await repository().update(opened, basedOn: response)
+        noteStored(stored)
+        return stored
+    }
+
     /// Writes one of the client's fields and its trail on the answer, both or neither.
     func apply(_ update: FormFieldUpdate, to response: FormResponse) async throws -> FormFieldUpdateOutcome {
         #if DEBUG

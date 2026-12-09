@@ -24,6 +24,9 @@ struct AlertsView: View {
     @Environment(ToastService.self) private var toasts: ToastService?
     /// Her notification switches, from the session's defaults (R2-02); missing only in previews.
     @Environment(NotificationSettingsService.self) private var notificationSettings: NotificationSettingsService?
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
+    @Environment(FormsService.self) private var forms: FormsService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -34,7 +37,8 @@ struct AlertsView: View {
                 prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(),
                 inbox: inbox, mailbox: mailbox, queue: queue, sendQueue: sendQueue,
                 regionChannel: AgendaBusinessContext(profile: profile.profile).preferredChannel,
-                vault: vault, photos: photos, toasts: toasts
+                vault: vault, photos: photos, toasts: toasts, formLinks: formLinks, responses: responses,
+                forms: forms
             )
         )
         // Her zone and week start are only known once her profile is read: new ones build a new ViewModel.

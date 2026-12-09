@@ -122,7 +122,26 @@ enum FormLinkRules {
         }
         merged.cancelRequestedAt = earliest(stored.cancelRequestedAt, link.cancelRequestedAt)
         merged.cancelledAt = earliest(stored.cancelledAt, link.cancelledAt)
+        merged.openedAt = earliest(stored.openedAt, link.openedAt)
         return merged
+    }
+
+    /// Records when the client first opened the link (P6, D230): the earliest time known wins, so a later reading never
+    /// moves it.
+    static func opened(_ link: FormLink, at date: Date) -> FormLink {
+        guard link.openedAt.map({ date < $0 }) ?? true else { return link }
+        var opened = link
+        opened.openedAt = date
+        return opened
+    }
+
+    /// At most this many links in one `getFormLinkOpens` call (the server's `FORM_LINK_OPENS_PER_CALL`).
+    static let openingsPerCall = 100
+
+    /// The links worth asking the server whether they were opened: confirmed, not answered and still open, and not
+    /// known to be opened already (an opening never changes once read).
+    static func awaitingOpening(_ links: [FormLink], now: Date) -> [FormLink] {
+        links.filter { !$0.isPending && $0.openedAt == nil && $0.sharedAt != nil && state(of: $0, now: now).isOpen }
     }
 
     private static func earliest(_ first: Date?, _ second: Date?) -> Date? {

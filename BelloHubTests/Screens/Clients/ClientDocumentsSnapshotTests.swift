@@ -22,8 +22,21 @@ struct ClientDocumentsSnapshotTests {
         let form = makeHealthForm(clientID: clientID)
         let unsigned = makeHealthForm(clientID: clientID, signedAt: nil, filledBy: .professional)
         let documents: [ClientDocument] = [
-            .link(.init(id: "l1", formTitle: "Acompanhamento da pele", isShared: true, at: TestClock.days(-1))),
-            .link(.init(id: "l2", formTitle: "Formulário de saúde", isShared: false, at: TestClock.days(-1))),
+            .link(.init(
+                id: "l1", formTitle: "Acompanhamento da pele", isShared: true, at: TestClock.days(-1),
+                link: FormLinkRules.opened(
+                    makeFormLink(createdAt: TestClock.days(-1), sharedAt: TestClock.days(-1)), at: TestClock.days(0)
+                )
+            )),
+            .link(.init(
+                id: "l2", formTitle: "Formulário de saúde", isShared: false, at: TestClock.days(-1),
+                link: makeFormLink(createdAt: TestClock.days(-1))
+            )),
+            // P6: expired with nothing back, its chip and its line.
+            .link(.init(
+                id: "l3", formTitle: "Satisfação", isShared: true, at: TestClock.days(-32),
+                link: makeFormLink(createdAt: TestClock.days(-32), sharedAt: TestClock.days(-32))
+            )),
             .answer(.init(id: UUID(), formTitle: "Satisfação", version: 1, at: TestClock.days(-1), isReviewed: false)),
             .answer(.init(id: UUID(), formTitle: "Satisfação", version: 1, at: TestClock.days(-3), isReviewed: true)),
             .healthForm(form), .healthForm(unsigned),

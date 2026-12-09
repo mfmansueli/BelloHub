@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// Who answered, with the photo and the serif name, and under it the form's name as it was sent and when (or that she
-/// has seen it). The version shows once there is more than one to tell apart. The layout is `ClientAnswerHeader`,
+/// Who answered, with the photo and the serif name, and under it the form's name as it was sent and when the client
+/// answered. The version shows once there is more than one to tell apart. The layout is `ClientAnswerHeader`,
 /// shared with the health form answer page.
 struct FormReviewHeader: View {
     let clientID: UUID
@@ -25,15 +25,9 @@ struct FormReviewHeader: View {
     private var line: String {
         let now = Date()
         let title = BidiIsolate.wrap(form.title)
-        let first: String
-        if let reviewedAt = response.reviewedAt, !response.isNew {
-            let day = formatters.recentDay(reviewedAt, now: now, midSentence: true)
-            first = LocalizedStringResource(
-                "formReview.header.reviewed", defaultValue: "\(title) · reviewed \(day)"
-            ).resolved(in: locale)
-        } else {
-            first = "\(title) · \(formatters.recentMoment(response.submittedAt, now: now, midSentence: true))"
-        }
+        // When the client answered, always: opening the answer reviews it (P6, D231), so "reviewed today" would only
+        // repeat that she is reading it now.
+        let first = "\(title) · \(formatters.recentMoment(response.submittedAt, now: now, midSentence: true))"
         guard response.version > 1 else { return first }
         let version = response.version
         return [

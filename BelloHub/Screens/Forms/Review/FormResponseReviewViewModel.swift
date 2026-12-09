@@ -208,7 +208,10 @@ final class FormResponseReviewViewModel {
                   let owner = try await repository.client(id: clientID) else { return fail() }
             let hadUnsavedNote = hasUnsavedNote
             let hadUnsavedOffice = hasUnsavedOffice
-            response = found
+            // Opening it is reviewing it (P6, D231): it leaves "To review" and its Alert. A failed write leaves it
+            // new; she still reads it, and the next opening tries again.
+            let seen = (try? await responses.markOpened(found)) ?? found
+            response = seen
             form = version
             client = owner
             self.answers = answers
@@ -216,8 +219,8 @@ final class FormResponseReviewViewModel {
                 forms.version($1, of: $0)
             }
             // What she is writing stays when the answer is read again.
-            if !hadUnsavedNote { note = found.note ?? "" }
-            if !hadUnsavedOffice { office = FormOfficeAnswers.values(of: found) }
+            if !hadUnsavedNote { note = seen.note ?? "" }
+            if !hadUnsavedOffice { office = FormOfficeAnswers.values(of: seen) }
             errorMessage = nil
             await loadNext()
         } catch {

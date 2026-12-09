@@ -51,15 +51,25 @@ struct NotificationDestinationTests {
         #expect(resolve(.appointment(id: visit)) == .init(tab: .calendar, screen: .agenda(.appointment(id: visit))))
     }
 
-    @Test("An answer already filed opens its client's record; one still in the mailbox opens Alerts")
+    @Test("An answer already filed opens its review (F16), a health form its answers; one still in the mailbox, Alerts")
     func filedItems() {
         let client = UUID()
+        let response = UUID()
+        let form = UUID()
         let lookup = NotificationDestination.Lookup(
-            pendingRequestIDs: [], rescheduleRequestIDs: [:], appointmentIDs: [:], filedItems: ["item-1": client]
+            pendingRequestIDs: [], rescheduleRequestIDs: [:], appointmentIDs: [:],
+            filedItems: [
+                "item-1": .answer(clientID: client, responseID: response),
+                "item-3": .healthForm(clientID: client, formID: form)
+            ]
         )
         #expect(
             NotificationDestination.resolve(.mailboxItem(id: "item-1"), lookup: lookup)
-                == .init(tab: .clients, screen: .client(client))
+                == .init(tab: .clients, screen: .formResponse(clientID: client, responseID: response))
+        )
+        #expect(
+            NotificationDestination.resolve(.mailboxItem(id: "item-3"), lookup: lookup)
+                == .init(tab: .clients, screen: .healthAnswer(clientID: client, formID: form))
         )
         #expect(
             NotificationDestination.resolve(.mailboxItem(id: "item-2"), lookup: lookup)
@@ -91,5 +101,14 @@ struct NotificationDestinationTests {
         #expect(taps.take() == nil)
         taps.receive(userInfo: ["nothing": "ours"])
         #expect(taps.pending == nil)
+    }
+
+    @Test("The review opens over the client's record, so Back lands there (P6)")
+    func reviewOverRecord() {
+        let navigation = MainNavigation()
+        let client = UUID()
+        navigation.open(.init(tab: .clients, screen: .formResponse(clientID: client, responseID: UUID())))
+        #expect(navigation.selection == .clients)
+        #expect(navigation.clientsPath.count == 2)
     }
 }

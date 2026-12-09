@@ -15,6 +15,8 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
     case howDidItGo
     case reactionFollowUp
     case cancelled
+    /// P6 (D230, A28): a form, consent or health form she sent 2 days ago that is still not answered.
+    case formReminder
     case birthday
     case returnDue
     case notBack
@@ -50,7 +52,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .reminder: .reminderHour
         case .aftercare: .afterEnd
         case .noShow: .afterStart
-        case .howDidItGo, .reactionFollowUp, .cancelled, .birthday, .returnDue, .notBack: .clock
+        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .birthday, .returnDue, .notBack: .clock
         }
     }
 
@@ -62,17 +64,18 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .aftercare: 120
         case .noShow: 60
         case .birthday: 9 * 60
-        case .howDidItGo, .reactionFollowUp, .cancelled, .returnDue, .notBack: 10 * 60
+        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .returnDue, .notBack: 10 * 60
         }
     }
 
-    /// Canvas "Quando passa a hora": a reminder until 2 hours before the visit, aftercare 2 days, how did it go and the
-    /// rebooking offers 3 days, a birthday until 2 days after it. Returns, plans, not back and reactions never pass.
+    /// Canvas "Quando passa a hora": a reminder until 2 hours before the visit, aftercare 2 days, how did it go, the
+    /// rebooking offers and a form's reminder 3 days (never past the link's own end), a birthday until 2 days after
+    /// it. Returns, plans, not back and reactions never pass.
     var window: Window? {
         switch self {
         case .reminder: .beforeVisit(minutes: 120)
         case .aftercare: .days(2)
-        case .howDidItGo, .noShow, .cancelled: .days(3)
+        case .howDidItGo, .noShow, .cancelled, .formReminder: .days(3)
         case .birthday: .daysAfterDate(2)
         case .reactionFollowUp, .returnDue, .notBack: nil
         }
@@ -87,6 +90,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .reactionFollowUp: "reactionCheckIn"
         case .noShow: "noShowRebook"
         case .cancelled: "cancelledRebook"
+        case .formReminder: "formReminder"
         case .birthday: "birthday"
         case .returnDue: "followUp"
         case .notBack: "winBack"
@@ -108,7 +112,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .returnDue: .returnDue
         case .notBack: .notBack
         case .birthday: .birthday
-        case .noShow, .aftercare, .howDidItGo, .reactionFollowUp, .cancelled: nil
+        case .noShow, .aftercare, .howDidItGo, .reactionFollowUp, .cancelled, .formReminder: nil
         }
     }
 
@@ -116,7 +120,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
     var isAboutVisit: Bool {
         switch self {
         case .reminder, .noShow, .aftercare, .howDidItGo, .cancelled: true
-        case .reactionFollowUp, .birthday, .returnDue, .notBack: false
+        case .reactionFollowUp, .formReminder, .birthday, .returnDue, .notBack: false
         }
     }
 
@@ -130,6 +134,8 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .reactionFollowUp:
             LocalizedStringResource("sendQueue.kind.reactionFollowUp", defaultValue: "Reaction follow-up")
         case .cancelled: LocalizedStringResource("sendQueue.kind.cancelled", defaultValue: "Canceled visit")
+        case .formReminder:
+            LocalizedStringResource("sendQueue.kind.formReminder", defaultValue: "Reminder to answer")
         case .birthday: LocalizedStringResource("sendQueue.kind.birthday", defaultValue: "Birthday")
         case .returnDue: LocalizedStringResource("sendQueue.kind.returnDue", defaultValue: "Time to come back")
         case .notBack: LocalizedStringResource("sendQueue.kind.notBack", defaultValue: "Not back in a while")

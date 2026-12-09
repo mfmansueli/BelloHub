@@ -10,6 +10,8 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
     enum Kind: Hashable, Sendable {
         case created
         case shared(FormLinkChannel)
+        /// The client opened the link (P6, D230): the server's time, nothing else.
+        case opened
         /// Made and not sent yet: what is missing is hers.
         case notSent
         case waiting
@@ -34,6 +36,7 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
         case .created: "created"
         case .shared(.copy): "copied"
         case .shared: "shared"
+        case .opened: "opened"
         case .notSent: "notSent"
         case .waiting: "waiting"
         case .answered: "answered"
@@ -54,6 +57,9 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
         var steps = [FormLinkStep(kind: .created, date: link.createdAt)]
         if let sharedAt = link.sharedAt {
             steps.append(FormLinkStep(kind: .shared(link.sharedVia ?? .shareSheet), date: sharedAt))
+        }
+        if let openedAt = link.openedAt {
+            steps.append(FormLinkStep(kind: .opened, date: openedAt))
         }
         switch FormLinkRules.state(of: link, now: now) {
         case .created:

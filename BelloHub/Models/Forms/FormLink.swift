@@ -41,13 +41,16 @@ struct FormLink: Identifiable, Hashable, Codable, Sendable {
     /// What her form was when the link was made: a consent (D188 G) or nil for questions and the health form, so the
     /// status and its answer open the right thing. An older app ignores the key.
     var formKind: CustomFormKind?
+    /// When the client first opened the link, as the server recorded it (P6, D230, `getFormLinkOpens`): a time only.
+    /// Nil until it is known, and for a link made before the server kept it.
+    var openedAt: Date?
 
     init(
         id: UUID = UUID(), clientID: UUID, target: FormLinkTarget, title: String, questionCount: Int, createdAt: Date,
         expiresAt: Date, sharedAt: Date? = nil, sharedVia: FormLinkChannel? = nil, answeredAt: Date? = nil,
         answerID: UUID? = nil, publishedDetails: String? = nil, pendingSince: Date? = nil,
         cancelRequestedAt: Date? = nil, cancelledAt: Date? = nil, visit: FormLinkVisit? = nil,
-        formKind: CustomFormKind? = nil
+        formKind: CustomFormKind? = nil, openedAt: Date? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -66,6 +69,7 @@ struct FormLink: Identifiable, Hashable, Codable, Sendable {
         self.cancelledAt = cancelledAt
         self.visit = visit
         self.formKind = formKind
+        self.openedAt = openedAt
     }
 
     /// The id as the server and the sealed payload write it.

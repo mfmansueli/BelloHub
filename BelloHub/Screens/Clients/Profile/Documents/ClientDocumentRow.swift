@@ -34,13 +34,16 @@ struct ClientDocumentRow: View {
 
     // MARK: - Kinds
 
+    /// P6 (A23a): "Sent yesterday · opened today, 9:12" under the title; only an expired link has a chip in "Waiting".
+    /// A tap opens the link's own screen, where Send again (or another way) is.
     private func linkRow(_ link: ClientFormLinkStatus) -> some View {
-        let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
-        let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
+        let now = Date()
+        let status = FormLinkStatusRules.status(of: link.link, answerIsNew: nil, now: now)
+        let line = FormLinkLine.line(of: link.link, formatters: formatters, now: now, locale: locale) ?? ""
         return row(icon: document.kind.icon, title: Text(verbatim: link.formTitle), words: link.formTitle) {
-            Text(spoken: "\(state.resolved(in: locale)) · \(waiting)", locale: locale)
+            Text(spoken: line, locale: locale)
         } badges: {
-            EmptyView()
+            if let status, FormLinkStatusRules.showsChip(status, in: .waiting) { FormLinkStatusChip(status: status) }
         }
     }
 
@@ -48,7 +51,7 @@ struct ClientDocumentRow: View {
         row(icon: document.kind.icon, title: Text("clientRecord.documents.healthForm")) {
             Text(spoken: formDetail(form), locale: locale)
         } badges: {
-            if isNew { StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.pending) }
+            if isNew { FormLinkStatusChip(status: .toReview) }
             if form.signedAt != nil {
                 StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
             } else {
@@ -63,11 +66,8 @@ struct ClientDocumentRow: View {
         return row(icon: document.kind.icon, title: Text(verbatim: answer.formTitle), words: answer.formTitle) {
             Text(spoken: "\(formatters.shortDate(answer.at)) · \(version)", locale: locale)
         } badges: {
-            if answer.isReviewed {
-                StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)
-            } else {
-                StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
-            }
+            // Kept answers have no chip (A23a): their place in "Kept" says it.
+            if !answer.isReviewed { FormLinkStatusChip(status: .toReview) }
         }
     }
 

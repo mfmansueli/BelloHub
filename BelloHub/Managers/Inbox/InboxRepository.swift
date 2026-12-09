@@ -70,6 +70,9 @@ protocol InboxRepository: Sendable {
     func putConsentPages(_ pages: [ConsentPageUpload]) async throws -> [String]
     /// D132: she cancelled the link (`cancelFormLink`); the page then says it no longer works. Idempotent.
     func cancelFormLink(linkId: String) async throws
+    /// P6 (D230): when the client first opened each of these links (`getFormLinkOpens`), by lowercased link id. Only
+    /// opened links of hers are in it; at most `FormLinkRules.openingsPerCall` ids per call.
+    func formLinkOpenings(linkIds: [String]) async throws -> [String: Date]
     func removeWaitlistEntry(id: String) async throws
     /// `markNoShow` with `reset`: her count starts from zero and online booking opens again for her (2.10).
     func resetNoShowCount(phone: String) async throws

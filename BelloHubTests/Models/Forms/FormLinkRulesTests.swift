@@ -115,4 +115,34 @@ struct FormLinkRulesTests {
         #expect(!FormLinkRules.needsPro(.health(version: 3), access: free))
         #expect(!FormLinkRules.needsPro(.custom(formID: makeID(1), version: 1), access: FormsAccess(hasPro: true)))
     }
+
+    // MARK: - Opened (P6, D230)
+
+    @Test("Opened keeps the earliest time; merging two copies keeps it too")
+    func opened() {
+        let link = makeFormLink(sharedAt: formsNow)
+        let first = FormLinkRules.opened(link, at: formsNow.addingTimeInterval(60))
+        let later = FormLinkRules.opened(first, at: formsNow.addingTimeInterval(600))
+        let earlier = FormLinkRules.opened(first, at: formsNow.addingTimeInterval(30))
+
+        #expect(first.openedAt == formsNow.addingTimeInterval(60))
+        #expect(later == first, "a later reading never moves it")
+        #expect(earlier.openedAt == formsNow.addingTimeInterval(30))
+        #expect(FormLinkRules.merged(first, over: link).openedAt == first.openedAt)
+        #expect(FormLinkRules.merged(link, over: first).openedAt == first.openedAt)
+    }
+
+    @Test("Only sent, open links not known to be opened are asked about")
+    func awaitingOpening() {
+        let sent = makeFormLink(sharedAt: formsNow, id: makeID(1))
+        let notSent = makeFormLink(id: makeID(2))
+        let opened = FormLinkRules.opened(makeFormLink(sharedAt: formsNow, id: makeID(3)), at: formsNow)
+        var answered = makeFormLink(sharedAt: formsNow, answeredAt: formsNow, id: makeID(4))
+        answered.answerID = makeID(9)
+        var pending = makeFormLink(sharedAt: formsNow, id: makeID(5))
+        pending.pendingSince = formsNow
+
+        #expect(FormLinkRules.awaitingOpening([sent, notSent, opened, answered, pending], now: formsNow) == [sent])
+        #expect(FormLinkRules.awaitingOpening([sent], now: sent.expiresAt).isEmpty, "an expired link is not asked")
+    }
 }

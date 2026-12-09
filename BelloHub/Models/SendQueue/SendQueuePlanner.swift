@@ -20,6 +20,8 @@ enum SendQueuePlanner {
         var plans: [SessionPlan] = []
         /// Reaction notes with "Follow up" on (JOURNEY-14).
         var reactionNotes: [IncidentFollowUpMark] = []
+        /// Her form links (P6): the ones sent and still not answered call for a reminder.
+        var formLinks: [FormLink] = []
         var messageLogs: [MessageLog] = []
         var decisions: [String: SendQueueDecision] = [:]
         /// "Don't send this to her again": `optOutKey(clientID:kind:)` pairs.
@@ -51,7 +53,8 @@ enum SendQueuePlanner {
     static func make(_ input: Input) -> SendQueue {
         let clients = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let visits = Dictionary(input.appointments.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let candidates = (visitItems(input, clients: clients) + dateItems(input, clients: clients))
+        let candidates = (visitItems(input, clients: clients) + dateItems(input, clients: clients)
+            + formReminders(input, clients: clients))
             .filter { isWanted($0, input: input) }
         let calendar = input.calendar
         let today = calendar.startOfDay(for: input.now)

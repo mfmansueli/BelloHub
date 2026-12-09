@@ -278,7 +278,7 @@ struct ClientProfileView: View {
                     fileStore: vault.repository, catalogStore: vault.repository, profile: profile,
                     photos: photoProcessing, locale: locale, toasts: toasts
                 ),
-                newFormIDs: newFormIDs, links: formLinks, answers: formAnswers,
+                newFormIDs: newFormIDs, links: documentLinks, answers: formAnswers,
                 actions: documentActions(clientID: clientID)
             )
         }

@@ -29,5 +29,13 @@ extension UITestInboxRepository {
     func cancelFormLink(linkId: String) async throws {
         if FormUITestFailure.offline.isAsked { throw BookingRepositoryError.unreachable }
     }
+
+    /// P6: with `-uiFormOpened`, every link asked about was opened an hour ago, so a test sees "opened".
+    func formLinkOpenings(linkIds: [String]) async throws -> [String: Date] {
+        if FormUITestFailure.offline.isAsked { throw BookingRepositoryError.unreachable }
+        guard ProcessInfo.processInfo.arguments.contains("-uiFormOpened") else { return [:] }
+        let opened = Date().addingTimeInterval(-3_600)
+        return Dictionary(linkIds.map { ($0.lowercased(), opened) }) { first, _ in first }
+    }
 }
 #endif

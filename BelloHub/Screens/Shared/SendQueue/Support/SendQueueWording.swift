@@ -53,6 +53,8 @@ struct SendQueueWording {
             resource = LocalizedStringResource(
                 "sendQueue.line.cancelled", defaultValue: "Canceled visit · offer another time"
             )
+        case .formReminder:
+            return formReminderLine(item)
         case .birthday:
             resource = item.isBelated(now: now, calendar: calendar)
                 ? LocalizedStringResource("sendQueue.line.birthdayBelated", defaultValue: "Belated birthday")
@@ -145,6 +147,24 @@ struct SendQueueWording {
     func shortMoment(_ date: Date) -> String {
         let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: formatters.timeZone)
         return "\(date.formatted(style.weekday(.abbreviated))), \(formatters.time(date))"
+    }
+
+    /// P6 (A28): "Health form · sent Monday", or "Skin check · opened, not answered" once the client opened it ("not
+    /// signed" for a consent).
+    private func formReminderLine(_ item: SendQueueItem) -> String {
+        guard let link = item.formLink else {
+            return SendQueueKind.formReminder.label.resolved(in: locale)
+        }
+        let title = BidiIsolate.wrap(FormLinkWords.title(of: link, locale: locale))
+        if link.openedAt != nil {
+            let resource = link.isConsent
+                ? LocalizedStringResource("sendQueue.line.consentOpened", defaultValue: "\(title) · opened, not signed")
+                : LocalizedStringResource("sendQueue.line.formOpened", defaultValue: "\(title) · opened, not answered")
+            return resource.resolved(in: locale)
+        }
+        let day = formatters.recentDay(link.sharedAt ?? link.createdAt, now: now, midSentence: true)
+        return LocalizedStringResource("sendQueue.line.formSent", defaultValue: "\(title) · sent \(day)")
+            .resolved(in: locale)
     }
 
     private func returnLine(_ item: SendQueueItem, service: String) -> LocalizedStringResource {

@@ -74,11 +74,13 @@ struct AlertsContentView: View {
         let attention = viewModel.attentionAlerts
         let activity = viewModel.activity(now: now)
         let attempts = viewModel.attempts
+        let answers = viewModel.answersToReview
         // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !queue.isEmpty { sendQueueSection(queue, now: now) }
             if !queue.isEmpty, hasNotices(list, inbox: inbox, now: now) { noticesHeader }
+            if !answers.isEmpty { AnswersToReviewSection(answers: answers, formatters: formatters, now: now) }
             if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
@@ -110,7 +112,7 @@ struct AlertsContentView: View {
         .motionRows(ids: AlertBlockIDs.make(
             list: list, inbox: inbox, mailbox: mailbox, records: records, sendQueue: queue, toClose: toClose,
             attention: attention, activity: activity, attempts: attempts,
-            identities: viewModel.identityQuestions(now: now).map(\.id)
+            identities: viewModel.identityQuestions(now: now).map(\.id), answers: answers.items.map(\.id)
         ))
         .rotors([waitingRotor(AlertsRotorEntries.Input(
             attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox,
@@ -254,7 +256,7 @@ struct AlertsContentView: View {
         !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
             || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
             || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
-            || !viewModel.identityQuestions(now: now).isEmpty
+            || !viewModel.identityQuestions(now: now).isEmpty || !viewModel.answersToReview.isEmpty
     }
 
     /// "To send" (D176): the messages due now, "Send one by one", and the way to the full list. The old "To reach

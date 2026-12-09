@@ -19,6 +19,13 @@ extension RemoteInboxRepository {
     func cancelFormLink(linkId: String) async throws {
         let _: FormLinkAcknowledged = try await perform("cancelFormLink", FormLinkIDRequest(linkId: linkId))
     }
+
+    func formLinkOpenings(linkIds: [String]) async throws -> [String: Date] {
+        let answer: FormLinkOpens = try await perform("getFormLinkOpens", FormLinkIDsRequest(linkIds: linkIds))
+        return Dictionary(answer.links.map { ($0.linkId.lowercased(), $0.openedAt) }) { first, second in
+            min(first, second)
+        }
+    }
 }
 
 /// Only the keys that apply: no `form` or `consent` key at all for the health form, and no `visit` without one (the
@@ -48,6 +55,17 @@ private struct FormLinkRequest: Encodable {
 }
 
 private struct FormLinkIDRequest: Encodable { let linkId: String }
+
+private struct FormLinkIDsRequest: Encodable { let linkIds: [String] }
+
+private struct FormLinkOpens: Decodable {
+    struct Opened: Decodable {
+        let linkId: String
+        let openedAt: Date
+    }
+
+    let links: [Opened]
+}
 
 private struct FormLinkCreated: Decodable {
     let url: String

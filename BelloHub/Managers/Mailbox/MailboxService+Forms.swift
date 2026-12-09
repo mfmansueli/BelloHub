@@ -57,7 +57,8 @@ extension MailboxService {
             persist()
             guard ringsLocally(for: item.id) else { return true }
             await notifier.post(MailboxNotification.healthForm(
-                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: currentDate(), calendar: .current
+                itemID: item.id, clientID: clientID, formID: form.id, prefs: prefs.load(), now: currentDate(),
+                calendar: .current
             ))
             return true
         } catch {
@@ -117,7 +118,8 @@ extension MailboxService {
             formLinkAnswered?()
             guard imported, ringsLocally(for: item.id) else { return }
             await notifier.post(MailboxNotification.formAnswer(
-                itemID: item.id, clientID: link.clientID, prefs: prefs.load(), now: currentDate(), calendar: .current
+                itemID: item.id, clientID: link.clientID, responseID: response.id, prefs: prefs.load(),
+                now: currentDate(), calendar: .current
             ))
         } catch {
             report(error)

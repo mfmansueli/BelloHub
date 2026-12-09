@@ -9,7 +9,10 @@ import Testing
 
 @Suite("ClientDocumentGroups")
 struct ClientDocumentGroupsTests {
-    private let link = ClientFormLinkStatus(id: "l1", formTitle: "Skin", isShared: true, at: TestClock.days(-1))
+    private let link = ClientFormLinkStatus(
+        id: "l1", formTitle: "Skin", isShared: true, at: TestClock.days(-1),
+        link: makeFormLink(createdAt: TestClock.days(-1), sharedAt: TestClock.days(-1))
+    )
 
     private func answer(_ daysAgo: Int, reviewed: Bool) -> ClientFormAnswerLine {
         ClientFormAnswerLine(

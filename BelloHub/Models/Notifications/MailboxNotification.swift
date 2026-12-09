@@ -13,8 +13,9 @@ import Foundation
 enum MailboxNotification {
     static let threadID = "bello.mailbox"
 
-    static func healthForm(itemID: String, clientID: UUID, prefs: NotificationPrefs, now: Date, calendar: Calendar)
-        -> LocalAlert {
+    static func healthForm(
+        itemID: String, clientID: UUID, formID: UUID? = nil, prefs: NotificationPrefs, now: Date, calendar: Calendar
+    ) -> LocalAlert {
         LocalAlert(
             id: "bello.mailbox.\(itemID)", threadID: threadID,
             title: String(interface: LocalizedStringResource(
@@ -23,17 +24,21 @@ enum MailboxNotification {
             body: String(interface: LocalizedStringResource(
                 "push.mailbox.form.body", defaultValue: "A client sent a health form."
             )),
-            // A tap opens the client's record, where the form now is (T1).
-            userInfo: NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: clientID.uuidString),
+            // A tap opens the form's answers over the client's record (T1, P6).
+            userInfo: NotificationRoute.userInfo(
+                local: NotificationRoute.healthFormKind, id: clientID.uuidString, answerID: formID?.uuidString
+            ),
             deliverAt: deliveryDate(.formReceived, prefs: prefs, now: now, calendar: calendar)
         )
     }
 
     /// D132: a client answered one of her forms through its link. Generic like the server's ("You received an
-    /// answer"): never the client's name, the form's title or an answer. A tap opens the client's record, where the
-    /// answer waits under "Para ver".
-    static func formAnswer(itemID: String, clientID: UUID, prefs: NotificationPrefs, now: Date, calendar: Calendar)
-        -> LocalAlert {
+    /// answer"): never the client's name, the form's title or an answer. A tap opens the answer's review over the
+    /// client's record (P6, F16), which reviews it.
+    static func formAnswer(
+        itemID: String, clientID: UUID, responseID: UUID? = nil, prefs: NotificationPrefs, now: Date,
+        calendar: Calendar
+    ) -> LocalAlert {
         LocalAlert(
             id: "bello.mailbox.\(itemID)", threadID: threadID,
             title: String(interface: LocalizedStringResource(
@@ -42,7 +47,9 @@ enum MailboxNotification {
             body: String(interface: LocalizedStringResource(
                 "push.mailbox.formAnswer.body", defaultValue: "A client answered a form you sent."
             )),
-            userInfo: NotificationRoute.userInfo(local: NotificationRoute.formAnswerKind, id: clientID.uuidString),
+            userInfo: NotificationRoute.userInfo(
+                local: NotificationRoute.formAnswerKind, id: clientID.uuidString, answerID: responseID?.uuidString
+            ),
             deliverAt: deliveryDate(.formReceived, prefs: prefs, now: now, calendar: calendar)
         )
     }

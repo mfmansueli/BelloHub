@@ -77,6 +77,16 @@ enum FormReviewRules {
         return reviewed
     }
 
+    /// Opening an answer is reviewing it (P6, D231, F16): the first opening sets `reviewedAt`, which takes it out
+    /// of "To review" everywhere and clears its Alert; her note, decision and her block stay as they are. An answer
+    /// already reviewed is returned unchanged.
+    static func opened(_ response: FormResponse, now: Date) -> FormResponse {
+        guard response.isNew else { return response }
+        var opened = response
+        opened.reviewedAt = now
+        return opened
+    }
+
     /// The answer with a field update recorded: the decision becomes "update a field" and the update joins the
     /// trail (a second update of the same field keeps both, oldest first).
     static func recording(_ update: FormFieldUpdate, on response: FormResponse) -> FormResponse {

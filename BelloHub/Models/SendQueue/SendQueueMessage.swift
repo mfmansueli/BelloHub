@@ -65,6 +65,16 @@ enum SendQueueMessage {
             return LocalizedStringResource("sendQueue.message.cancelled", defaultValue: """
                 Hi {name}! Your {service} was canceled, no problem. Would you like to book another time? {link}
                 """).resolved(in: locale)
+        case .formReminder:
+            // The link is already in her chat with the client, above this message: the reminder only points to it.
+            guard item.formLink?.isConsent == true else {
+                return LocalizedStringResource("sendQueue.message.formReminder", defaultValue: """
+                    Hi {name}! A quick reminder about the form I sent you. It only takes a couple of minutes.
+                    """).resolved(in: locale)
+            }
+            return LocalizedStringResource("sendQueue.message.consentReminder", defaultValue: """
+                Hi {name}! A quick reminder about the consent I sent you to read and sign.
+                """).resolved(in: locale)
         case .birthday:
             guard item.isBelated(now: context.now, calendar: context.formatters.calendar) else {
                 return ClientMessageComposer.template(for: .birthday, comeBack: nil, localization: context.localization)

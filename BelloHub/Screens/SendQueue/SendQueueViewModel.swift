@@ -21,7 +21,7 @@ final class SendQueueViewModel {
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         followUps: FollowUpQueueService, queue: SendQueueService,
         prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
-        regionChannel: MessagingChannel = .whatsapp, toasts: ToastService? = nil
+        regionChannel: MessagingChannel = .whatsapp, toasts: ToastService? = nil, formLinks: FormLinkService? = nil
     ) {
         self.settings = settings
         self.regionChannel = regionChannel
@@ -29,7 +29,7 @@ final class SendQueueViewModel {
         let digestSource = AgendaDigestSource(
             service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs
         )
-        source = SendQueueSource(digest: digestSource, followUps: followUps, queue: queue)
+        source = SendQueueSource(digest: digestSource, followUps: followUps, queue: queue, formLinks: formLinks)
     }
 
     // MARK: - Reading

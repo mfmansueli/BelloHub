@@ -67,7 +67,7 @@ struct FormResponseReviewViewModelTests {
     func opens() async throws {
         let rig = try await makeRig()
         #expect(rig.viewModel.form?.version == 1 && rig.viewModel.client?.name == "Ana Costa")
-        #expect(rig.viewModel.isNew && rig.viewModel.errorMessage == nil)
+        #expect(!rig.viewModel.isNew && rig.viewModel.errorMessage == nil, "opening it reviewed it (P6, D231)")
         #expect(rig.viewModel.answeredQuestions.map(\.id) == [10, 20, 30].map(makeID))
         #expect(rig.viewModel.fieldRows.map(\.key) == [fieldKey])
         #expect(rig.viewModel.comparisonGap == .firstAnswer)
@@ -106,11 +106,13 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.keptQuestionIDs == [makeID(10)])
     }
 
-    @Test("Opening an answer does not mark it as reviewed")
-    func openingChangesNothing() async throws {
+    @Test("Opening an answer reviews it: it leaves what waits everywhere, in memory and in the vault (P6, D231)")
+    func openingReviews() async throws {
         let rig = try await makeRig()
-        #expect(rig.responses.newResponses.map(\.id) == [rig.answer.id])
-        #expect(await repository.newFormResponses().count == 1)
+        #expect(rig.responses.newResponses.isEmpty)
+        #expect(await repository.newFormResponses().isEmpty)
+        let stored = await repository.formResponses(for: makeID(500)).first { $0.id == rig.answer.id }
+        #expect(stored?.reviewedAt == formsNow)
     }
 
     @Test("Finishing keeps the note, stays on the answer, and takes it out of what waits everywhere")
@@ -168,7 +170,6 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.remembered?.value == "Soap; Gel")
         #expect(rig.viewModel.fieldUpdates.map(\.after.value) == ["Soap; Gel"])
         #expect(await repository.client(id: makeID(500))?.fieldEntries?.first?.value == "Soap; Gel")
-        #expect(rig.viewModel.isNew, "keeping an answer does not finish the review")
     }
 
     @Test("A field that changed meanwhile is never overwritten: the new value shows, to check again")

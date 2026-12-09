@@ -43,6 +43,11 @@ enum MessageOccurrence {
         "reaction:\(noteID.uuidString)"
     }
 
+    /// P6: the one reminder of one form link that waits for its answer.
+    static func formReminder(linkID: UUID) -> String {
+        "formReminder:\(linkID.uuidString)"
+    }
+
     static func birthday(clientID: UUID, year: Int) -> String {
         "birthday:\(clientID.uuidString):\(year)"
     }

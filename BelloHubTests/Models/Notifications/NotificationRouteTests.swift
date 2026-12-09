@@ -50,6 +50,16 @@ struct NotificationRouteTests {
         let client = UUID()
         let form = NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: client.uuidString)
         #expect(NotificationRoute(userInfo: form) == .client(id: client))
+        // P6 (F16): an alert that names its answer opens it.
+        let answer = UUID()
+        let named = NotificationRoute.userInfo(
+            local: NotificationRoute.formAnswerKind, id: client.uuidString, answerID: answer.uuidString
+        )
+        #expect(NotificationRoute(userInfo: named) == .formResponse(clientID: client, responseID: answer))
+        let health = NotificationRoute.userInfo(
+            local: NotificationRoute.healthFormKind, id: client.uuidString, answerID: answer.uuidString
+        )
+        #expect(NotificationRoute(userInfo: health) == .healthAnswer(clientID: client, formID: answer))
         let checkIn = NotificationRoute.userInfo(local: NotificationRoute.checkInKind, id: "ck-1")
         #expect(NotificationRoute(userInfo: checkIn) == .mailboxItem(id: "ck-1"))
         let bare = NotificationRoute.userInfo(local: NotificationRoute.checkInKind)

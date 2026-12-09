@@ -17,6 +17,14 @@ extension ClientProfileView {
         )
     }
 
+    /// Documents' "Waiting" (P6, A23a): the waiting links, then the ones that expired lately with nothing back.
+    var documentLinks: [ClientFormLinkStatus] {
+        ClientFormAnswers.documentLinks(
+            formLinkService?.links ?? [], clientID: viewModel.clientID, now: Date(),
+            title: { FormLinkWords.title(of: $0, locale: locale) }
+        )
+    }
+
     /// One line per answer to her forms, with her result once reviewed.
     var formAnswers: [ClientFormAnswerLine] {
         ClientFormAnswers.lines(

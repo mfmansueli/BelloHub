@@ -12,10 +12,12 @@ enum AlertBlockIDs {
         list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty,
         sendQueue: SendQueue = .empty, toClose: [Appointment] = [], attention: BookingAttentionAlerts = .empty,
         activity: BookingActivity = .empty,
-        attempts: [BookingAttemptAlert] = [], identities: [String] = []
+        attempts: [BookingAttemptAlert] = [], identities: [String] = [], answers: [UUID] = []
     ) -> [String] {
         // D176: the send queue sits on top; its rows enter and leave as she sends.
         var ids: [String] = sendQueue.now.prefix(SendQueueAlertsSection.rowLimit).map { "sendQueue.\($0.id)" }
+        // P6 (F12): the answers to review lead the notices; each leaves as she opens it.
+        ids += answers.map { "answer.\($0.uuidString)" }
         ids += attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
         ids += attention.overlaps.map { "overlap.\($0.id)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }

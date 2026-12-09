@@ -190,10 +190,9 @@ struct RecordTimelineLine: View {
         return "\(versionText) · \(BidiIsolate.wrap(result))"
     }
 
+    /// The same line as Documents and the link's page (P6, `FormLinkLine`): "Sent yesterday · opened today, 9:12".
     private func linkDetail(_ link: ClientFormLinkStatus) -> String {
-        let state: LocalizedStringResource = link.isShared
-            ? "clientRecord.link.shared" : "clientRecord.link.created"
-        let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
-        return "\(state.resolved(in: locale)) · \(waiting)"
+        FormLinkLine.line(of: link.link, formatters: formatters, now: now, locale: locale)
+            ?? LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
     }
 }

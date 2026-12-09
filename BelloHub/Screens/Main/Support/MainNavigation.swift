@@ -68,6 +68,12 @@ final class MainNavigation {
         case .incident(let clientID, let incidentID):
             path.append(ClientsRoute.profile(clientID: clientID))
             clientsRecordSheet = .incidentDetail(clientID: clientID, incidentID: incidentID)
+        case .formResponse(let clientID, let responseID):
+            path.append(ClientsRoute.profile(clientID: clientID))
+            path.append(RecordRoute.formResponse(clientID: clientID, responseID: responseID))
+        case .healthAnswer(let clientID, let formID):
+            path.append(ClientsRoute.profile(clientID: clientID))
+            path.append(AgendaRoute.healthAnswer(clientID: clientID, formID: formID))
         case .alertsFocus(let focus): alertsFocus = focus
         case .calendarToday: calendarDay = now
         case nil: break

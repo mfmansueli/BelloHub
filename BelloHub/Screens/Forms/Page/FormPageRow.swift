@@ -48,7 +48,7 @@ struct FormPageRow: View {
                 Text(spoken: details, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
-                if isNew { StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending) }
+                if let status { FormLinkStatusChip(status: status) }
             }
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
@@ -81,8 +81,18 @@ struct FormPageRow: View {
         return known ?? LocalizedStringResource("calendar.visit.unknownClient").resolved(in: locale)
     }
 
-    private var isNew: Bool {
-        if case .answer(let row) = item.kind { row.isNew } else { false }
+    /// The shared chip (P6): an answer that waits for her says To review; a link still waiting, or one that expired
+    /// with nothing back, says so. A reviewed answer and an ended link have none (the words say it).
+    private var status: FormLinkStatus? {
+        switch item.kind {
+        case .answer(let row): row.isNew ? .toReview : nil
+        case .link(let entry):
+            switch entry.state {
+            case .created, .copied, .shared: .waiting
+            case .expired: .expired
+            case .answered, .ending, .ended: nil
+            }
+        }
     }
 
     /// A link that ended has nothing more to do: dimmed.
@@ -108,7 +118,8 @@ struct FormPageRow: View {
         switch item.kind {
         case .answer(let row): answerDetails(row)
         case .link(let entry):
-            "\(entry.state.title.resolved(in: locale)) · \(when(entry.link, state: entry.state))"
+            [entry.state.title.resolved(in: locale), when(entry.link, state: entry.state), opened(entry)]
+                .compactMap { $0 }.joined(separator: " · ")
         }
     }
 
@@ -130,6 +141,12 @@ struct FormPageRow: View {
             ).resolved(in: locale)
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// "opened today, 9:12" while the link waits and the client opened it (P6, D230).
+    private func opened(_ entry: FormLinkEntry) -> String? {
+        guard entry.state.isOpen, let openedAt = entry.link.openedAt else { return nil }
+        return FormLinkLine.opened(openedAt, formatters: formatters, now: now, locale: locale)
     }
 
     /// Until when an open link works; for the others, when it ended.

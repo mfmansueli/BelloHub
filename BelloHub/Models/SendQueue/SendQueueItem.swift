@@ -25,6 +25,8 @@ struct SendQueueItem: Identifiable, Equatable, Sendable {
     var planName: String?
     /// The birthday it wishes, so a late one can say so.
     var birthdayDate: Date?
+    /// P6: the form link a "Reminder to answer" is about (its title, when it was sent, whether it was opened).
+    var formLink: FormLink?
     /// Chats opened before this moment do not count as this message (the visit's start, a week before a birthday).
     var countsChatsSince: Date
     /// Every occurrence this item stands for, its own first.

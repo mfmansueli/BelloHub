@@ -18,6 +18,16 @@ struct NotificationDestination: Equatable, Sendable {
         case alertsFocus(AlertsFocus)
         /// The Calendar tab on today (JOURNEY-05: the tab alone kept the day she left it on).
         case calendarToday
+        /// P6 (F16): the review of one answer, over the client's record, so Back lands there.
+        case formResponse(clientID: UUID, responseID: UUID)
+        /// One health form's answers, over the client's record.
+        case healthAnswer(clientID: UUID, formID: UUID)
+    }
+
+    /// Something the mailbox brought and filed by itself, not seen yet.
+    enum Filed: Equatable, Sendable {
+        case answer(clientID: UUID, responseID: UUID)
+        case healthForm(clientID: UUID, formID: UUID)
     }
 
     let tab: MainTab
@@ -31,8 +41,8 @@ struct NotificationDestination: Equatable, Sendable {
         var rescheduleRequestIDs: [String: String] = [:]
         /// Her visits by the server's booking id.
         var appointmentIDs: [String: UUID] = [:]
-        /// Answers and health forms already filed and not seen yet: mailbox item id to client.
-        var filedItems: [String: UUID] = [:]
+        /// Answers and health forms already filed and not seen yet, by mailbox item id.
+        var filedItems: [String: Filed] = [:]
     }
 
     static func resolve(_ route: NotificationRoute, lookup: Lookup) -> NotificationDestination {
@@ -48,13 +58,17 @@ struct NotificationDestination: Equatable, Sendable {
         case .alerts:
             return alerts(nil)
         case .mailboxItem(let id):
-            // Filed by itself: its place is the client's record, where the news is. The rest waits on Alerts.
-            if let clientID = lookup.filedItems[id] {
-                return NotificationDestination(tab: .clients, screen: .client(clientID))
-            }
-            return onThisPhone(route)
+            // Filed by itself: it opens itself (F16), over the client's record. The rest waits on Alerts.
+            return onThisPhone(lookup.filedItems[id].map(filed) ?? route)
         default:
             return onThisPhone(route)
+        }
+    }
+
+    private static func filed(_ item: Filed) -> NotificationRoute {
+        switch item {
+        case .answer(let clientID, let responseID): .formResponse(clientID: clientID, responseID: responseID)
+        case .healthForm(let clientID, let formID): .healthAnswer(clientID: clientID, formID: formID)
         }
     }
 
@@ -75,6 +89,10 @@ struct NotificationDestination: Equatable, Sendable {
             NotificationDestination(tab: .home, screen: .agenda(.followUps(filter)))
         case .calendarToday:
             NotificationDestination(tab: .calendar, screen: .calendarToday)
+        case .formResponse(let clientID, let responseID):
+            NotificationDestination(tab: .clients, screen: .formResponse(clientID: clientID, responseID: responseID))
+        case .healthAnswer(let clientID, let formID):
+            NotificationDestination(tab: .clients, screen: .healthAnswer(clientID: clientID, formID: formID))
         case .bookingRequest, .booking, .rescheduleRequest, .waitlist, .alerts:
             alerts(nil)
         }

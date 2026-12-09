@@ -157,4 +157,14 @@ struct FormReviewRulesTests {
         #expect(answer.fieldUpdates == [first, second])
         #expect(answer.decision == .updateField)
     }
+
+    @Test("Opening an answer reviews it once; an answer already reviewed stays as it was (P6, D231)")
+    func openingReviews() {
+        let new = makeAnswer(reviewedAnswers)
+        let opened = FormReviewRules.opened(new, now: formsNow)
+        #expect(opened.reviewedAt == formsNow)
+        #expect(!opened.isNew)
+        #expect(opened.note == new.note && opened.decision == new.decision)
+        #expect(FormReviewRules.opened(opened, now: formsNow.addingTimeInterval(60)) == opened)
+    }
 }

@@ -50,18 +50,35 @@ enum ClientFormAnswers {
     }
 
     /// The links of this client still waiting for an answer (made or shared, not expired), newest first. An answered
-    /// link shows as its answer; an expired one is gone from the record.
+    /// link shows as its answer.
     static func waitingLinks(
         _ links: [FormLink], clientID: UUID, now: Date, title: (FormLink) -> String
     ) -> [ClientFormLinkStatus] {
-        links.filter { $0.clientID == clientID && FormLinkRules.state(of: $0, now: now).isOpen }
-            .map { link in
-                ClientFormLinkStatus(
-                    id: link.id.uuidString, formTitle: title(link), isShared: link.sharedAt != nil,
-                    at: link.sharedAt ?? link.createdAt
-                )
-            }
-            .sorted { ($0.at, $0.id) > ($1.at, $1.id) }
+        statuses(
+            links.filter { $0.clientID == clientID && !$0.isPending && FormLinkRules.state(of: $0, now: now).isOpen },
+            title: title
+        )
+    }
+
+    /// What Documents lists under "Waiting" (P6, D230, A23a): the links still waiting, then the ones that expired
+    /// lately with nothing back and were not sent again (`FormLinkStatusRules.recentlyExpired`), newest first.
+    static func documentLinks(
+        _ links: [FormLink], clientID: UUID, now: Date, title: (FormLink) -> String
+    ) -> [ClientFormLinkStatus] {
+        let expired = statuses(
+            FormLinkStatusRules.recentlyExpired(links, clientID: clientID, now: now), title: title
+        )
+        return waitingLinks(links, clientID: clientID, now: now, title: title) + expired
+    }
+
+    private static func statuses(_ links: [FormLink], title: (FormLink) -> String) -> [ClientFormLinkStatus] {
+        links.map { link in
+            ClientFormLinkStatus(
+                id: link.id.uuidString, formTitle: title(link), isShared: link.sharedAt != nil,
+                at: link.sharedAt ?? link.createdAt, link: link
+            )
+        }
+        .sorted { ($0.at, $0.id) > ($1.at, $1.id) }
     }
 
     /// The History's changes: each field she updated from an answer, what it said before and what it says now, the
