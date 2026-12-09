@@ -2539,6 +2539,56 @@
       "additionalProperties": false
     }
   },
+  "getFormLinkOpens": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "linkIds": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        }
+      },
+      "required": [
+        "linkIds"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "linkId": {},
+              "openedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "linkId",
+              "openedAt"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "links"
+      ],
+      "additionalProperties": false
+    }
+  },
   "getHold": {
     "access": "public",
     "input": {

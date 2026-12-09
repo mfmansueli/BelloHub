@@ -1032,6 +1032,7 @@ data is deleted in every case**; the app may tell her to revoke in Settings when
 createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */ }
                 res { url: string /* <web>/f/<token> */; expiresAt: Instant /* made + 30 days */ }
 cancelFormLink: req { linkId: Uuid }   res { ok: true }
+getFormLinkOpens: req { linkIds: Uuid[] /* 1 to 100 */ }   res { links: { linkId: Uuid; openedAt: Instant }[] }
 putConsentPages: req { pages: { sha256: Hex64; data?: string /* base64 JPEG */ }[] /* 1 to 10, at most 4 with data */ }
                  res { missing: Hex64[] /* the pages asked about (no data) that are not stored */ }
 ```
@@ -1056,6 +1057,12 @@ iPhone and the App Store verifier is unconfigured, so until H14 switches it on t
 `cancelFormLink` deletes her link (the page then says it no longer works; an answer already in her mailbox stays);
 an absent link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
 `cancelFormLink` the owner-call rate. Logs ids only; the token and the URL never leave the response.
+P6 (D230): the page's first `getFormLinkContext` on a link nobody answered records `openedAt` (a time only; a failed
+write never stops the page). `getFormLinkOpens` tells her app which of the links it asks about the client opened, and
+when: only her own opened links come back (another professional's, a cancelled, purged or unopened one is simply
+missing, so ids are never probed); the owner-call rate; logs counts only. The app accepts links with no `openedAt`
+(links made before P6). An expired link's `LINK_EXPIRED` carries `details.slug`, her public address (W8a: the page
+names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`.
 
 ---
 
@@ -1149,7 +1156,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 

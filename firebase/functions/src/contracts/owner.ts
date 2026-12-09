@@ -267,6 +267,18 @@ export const cancelFormLink = {
   output: OkSchema
 };
 
+/** P6 (D230): at most this many links in one `getFormLinkOpens` call (Firestore reads them in one batch). */
+export const FORM_LINK_OPENS_PER_CALL = 100;
+
+/**
+ * P6 (D230): when the client first opened each of these links of hers. Only opened links of hers come back: a time
+ * and the link id, nothing else (never who opened it, from where, or how far she got).
+ */
+export const getFormLinkOpens = {
+  input: z.strictObject({ linkIds: z.array(Uuid).min(1).max(FORM_LINK_OPENS_PER_CALL) }),
+  output: z.strictObject({ links: z.array(z.strictObject({ linkId: Uuid, openedAt: Instant })) })
+};
+
 /** Registers an appointment added by hand, creates a booking doc with phone/email hashes and mints a manage link. */
 export const registerManualBooking = {
   input: z.strictObject({

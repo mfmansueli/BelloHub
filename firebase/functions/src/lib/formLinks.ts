@@ -1,14 +1,15 @@
 // FORMS-B (docs/plans/forms-link-contract.md): the individual form link. Pure helpers plus the one lookup by token.
 
-import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
+import type { DocumentReference, DocumentSnapshot, Firestore } from 'firebase-admin/firestore';
 
 import { FORM_LINK_DAYS, FORM_LINK_PURGE_DAYS } from '../config/limits.js';
 import type { PublicConsentWire, PublicFormWire } from '../contracts/forms.js';
 import { base64url, keyedDigest, sha256Hex } from './crypto.js';
-import type { FormLinkDoc, MailboxKind } from './docs.js';
+import type { AccountDoc, FormLinkDoc, MailboxKind } from './docs.js';
 import { AppError } from './errors.js';
 import type { Reader } from './store.js';
-import { ms, refs } from './store.js';
+import { dataOf, ms, refs, ts, txReader } from './store.js';
+import { runTransaction } from './tx.js';
 
 const DAY_MS = 86_400_000;
 
@@ -118,6 +119,8 @@ export function isSameFormLink(
 /**
  * The form link a token opens: its hash is looked up, the token itself is never stored. Unknown, cancelled (deleted)
  * and purged links are NOT_FOUND; a link past `expiresAt` but not yet purged is LINK_EXPIRED, so the page can say so.
+ * P6 (W8a): LINK_EXPIRED carries `details.slug`, her public address (like an expired booking link's TOKEN_EXPIRED,
+ * WEB-05), so the page can name her and offer "Ask on WhatsApp"; never anything about the client.
  */
 export async function findFormLinkByToken(reader: Reader, db: Firestore, token: string, now: number): Promise<TokenFormLink> {
   const result = await reader.query(refs(db).formLinks().where('tokenHash', '==', formLinkTokenHash(token)).limit(1));
@@ -125,6 +128,49 @@ export async function findFormLinkByToken(reader: Reader, db: Firestore, token: 
   if (!snapshot) throw new AppError('NOT_FOUND');
   const data = snapshot.data() as FormLinkDoc;
   if (now >= ms(data.purgeAt)) throw new AppError('NOT_FOUND');
-  if (now >= ms(data.expiresAt)) throw new AppError('LINK_EXPIRED');
+  if (now >= ms(data.expiresAt)) {
+    const slug = dataOf<AccountDoc>(await reader.doc(refs(db).account(data.ownerUid)))?.slug;
+    throw new AppError('LINK_EXPIRED', slug ? { slug } : undefined);
+  }
   return { id: snapshot.id, ref: snapshot.ref, data };
+}
+
+/**
+ * P6 (D230): whether opening the link now is its first opening worth keeping: nobody opened it before and it is not
+ * answered yet (an answered link has nothing left to remind about). Pure.
+ */
+export function isFirstOpening(link: Pick<FormLinkDoc, 'openedAt' | 'answeredAt'>): boolean {
+  return link.openedAt === undefined && link.answeredAt === undefined;
+}
+
+/**
+ * P6 (D230): records the first time the client opened the link, a timestamp and nothing else. In a transaction, so two
+ * pages opening at once keep the earlier time. Best effort: the page opens even when this write fails.
+ */
+export async function recordOpening(db: Firestore, ref: DocumentReference, now: number): Promise<boolean> {
+  return runTransaction(db, async (tx) => {
+    const current = dataOf<FormLinkDoc>(await txReader(tx).doc(ref));
+    if (!current || !isFirstOpening(current)) return false;
+    tx.update(ref, { openedAt: ts(now) });
+    return true;
+  });
+}
+
+/**
+ * P6 (D230): of the links she asked about, the ones that are hers and were opened, with when. A link of another
+ * professional, a cancelled or purged one, and one nobody opened are left out alike, so ids are never probed. Pure.
+ */
+export function openedLinks(
+  snapshots: readonly Pick<DocumentSnapshot, 'id' | 'exists' | 'data'>[],
+  ownerUid: string,
+  now: number
+): { linkId: string; openedAt: number }[] {
+  const opened: { linkId: string; openedAt: number }[] = [];
+  for (const snapshot of snapshots) {
+    if (!snapshot.exists) continue;
+    const link = snapshot.data() as FormLinkDoc;
+    if (link.ownerUid !== ownerUid || link.openedAt === undefined || now >= ms(link.purgeAt)) continue;
+    opened.push({ linkId: snapshot.id, openedAt: ms(link.openedAt) });
+  }
+  return opened;
 }

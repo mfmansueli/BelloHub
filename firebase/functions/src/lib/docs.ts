@@ -437,6 +437,12 @@ export interface FormLinkDoc {
   answeredAt?: Timestamp;
   answeredItemId?: string;
   answeredCtHash?: string;
+  /**
+   * P6 (D230): when the client first opened the link (`getFormLinkContext`), so her app can say "opened" and hold the
+   * reminder. A time only: never who, from where or how far she got. Absent on links nobody opened, and on links made
+   * before P6.
+   */
+  openedAt?: Timestamp;
 }
 
 export interface PortalDoc {

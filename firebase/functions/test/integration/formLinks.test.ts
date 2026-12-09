@@ -13,6 +13,7 @@ import { cancelFormLink } from '../../src/owner/cancelFormLink.js';
 import { createFormLink } from '../../src/owner/createFormLink.js';
 import { deleteAccount } from '../../src/owner/deleteAccount.js';
 import { ensureAccount } from '../../src/owner/ensureAccount.js';
+import { getFormLinkOpens } from '../../src/owner/getFormLinkOpens.js';
 import { getMailboxItem } from '../../src/owner/getMailboxItem.js';
 import { getFormLinkContext } from '../../src/public/getFormLinkContext.js';
 import { submitSealed } from '../../src/public/submitSealed.js';
@@ -248,11 +249,57 @@ describe('getFormLinkContext', () => {
     expect((await context(token)).answered).toBe(false);
 
     env.clock.advance(1);
-    await expect(context(token)).rejects.toMatchObject({ code: 'LINK_EXPIRED' });
+    await expect(context(token)).rejects.toMatchObject({ code: 'LINK_EXPIRED', details: { slug: pro.slug } });
     await expect(submit(token, envelope('form'), 'form')).rejects.toMatchObject({ code: 'LINK_EXPIRED' });
     env.clock.advance(7 * DAY);
     await expect(context(token)).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await expect(context('z'.repeat(22))).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+});
+
+describe('the opening of a form link (P6, D230)', () => {
+  const opens = (linkIds: string[], context = owner()) =>
+    env.call(getFormLinkOpens, { linkIds }, context) as Promise<{ links: { linkId: string; openedAt: string }[] }>;
+
+  it('records the first opening as a time only, and keeps it when the page opens again', async () => {
+    await giveActivePlan();
+    const linkId = randomUUID();
+    const token = tokenOf((await make(linkId, makeForm())).url);
+    expect((await linkDoc(linkId))?.openedAt).toBeUndefined();
+
+    await context(token);
+    const first = env.clock.now();
+    env.clock.advance(3_600_000);
+    await context(token);
+
+    expect((await linkDoc(linkId))?.openedAt?.toMillis()).toBe(first);
+    expect(await opens([linkId])).toEqual({ links: [{ linkId, openedAt: new Date(first).toISOString() }] });
+  });
+
+  it('answers only her own opened links: another professional, an unopened or unknown link is simply missing', async () => {
+    await giveActivePlan();
+    const opened = randomUUID();
+    const unopened = randomUUID();
+    await context(tokenOf((await make(opened, makeForm())).url));
+    await make(unopened, makeForm());
+
+    expect((await opens([opened, unopened, randomUUID()])).links.map((link) => link.linkId)).toEqual([opened]);
+    await expect(opens([opened], ownerContext('someone-else'))).resolves.toEqual({ links: [] });
+  });
+
+  it('records nothing once the link is answered, and a cancelled link is gone from the answer', async () => {
+    await giveActivePlan();
+    const linkId = randomUUID();
+    const token = tokenOf((await make(linkId, makeForm())).url);
+    await submit(token, envelope('form'), 'form');
+
+    await context(token);
+    expect((await linkDoc(linkId))?.openedAt).toBeUndefined();
+
+    const other = randomUUID();
+    await context(tokenOf((await make(other, makeForm())).url));
+    await env.call(cancelFormLink, { linkId: other }, owner());
+    await expect(opens([other])).resolves.toEqual({ links: [] });
   });
 });
 

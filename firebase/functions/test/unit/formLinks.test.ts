@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 
 import { CONSENT, FORM } from '../../src/config/limits.js';
 import { NO_OPTION_ID, PublicConsentSchema, PublicFormSchema, YES_OPTION_ID, consentContentHash, consentTextHash } from '../../src/contracts/forms.js';
-import { createFormLink, putConsentPages } from '../../src/contracts/owner.js';
+import { FORM_LINK_OPENS_PER_CALL, createFormLink, getFormLinkOpens, putConsentPages } from '../../src/contracts/owner.js';
 import { consentPagePath, pageProblem } from '../../src/lib/consentPages.js';
 import { sha256Hex, sha256HexBytes } from '../../src/lib/crypto.js';
 import { submitSealed } from '../../src/contracts/public.js';
-import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isSameFormLink } from '../../src/lib/formLinks.js';
+import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isFirstOpening, isSameFormLink, openedLinks } from '../../src/lib/formLinks.js';
 import { pushDelivery } from '../../src/lib/notificationPrefs.js';
 import { buildFcmMessage } from '../../src/push/fcmMessage.js';
 
@@ -256,5 +256,43 @@ describe('a published consent with her document, initials and image use (D227, D
     expect(pageProblem(Buffer.from([0x89, 0x50, 0x4e]), hash)).toBe('notJpeg');
     expect(pageProblem(Buffer.alloc(CONSENT.pageBytes + 1, 0xff), hash)).toBe('tooLarge');
     expect(consentPagePath('uid-1', hash)).toBe(`consentPages/uid-1/${hash}.jpg`);
+  });
+});
+
+describe('the opening of a form link (P6, D230)', () => {
+  const at = (ms: number) => Timestamp.fromMillis(ms);
+  const NOW = Date.UTC(2026, 11, 9, 9, 12);
+  const link = (fields: Record<string, unknown>) => ({
+    ownerUid: 'maria', tokenHash: 'h', kind: 'custom', formVersion: 1, createdAt: at(NOW - DAY), expiresAt: at(NOW + 29 * DAY),
+    purgeAt: at(NOW + 36 * DAY), ...fields
+  });
+  const snapshot = (id: string, data?: Record<string, unknown>) => ({ id, exists: data !== undefined, data: () => data });
+
+  it('keeps only the first opening, and none once the link is answered', () => {
+    expect(isFirstOpening({})).toBe(true);
+    expect(isFirstOpening({ openedAt: at(NOW) })).toBe(false);
+    expect(isFirstOpening({ answeredAt: at(NOW) })).toBe(false);
+  });
+
+  it('answers only her own opened links, with the time and nothing else', () => {
+    const opened = openedLinks([
+      snapshot('a', link({ openedAt: at(NOW - 3_600_000) })),
+      snapshot('b', link({})),
+      snapshot('c', link({ ownerUid: 'someone else', openedAt: at(NOW) })),
+      snapshot('d'),
+      snapshot('e', link({ openedAt: at(NOW - 40 * DAY), purgeAt: at(NOW - 1) }))
+    ] as never, 'maria', NOW);
+
+    expect(opened).toEqual([{ linkId: 'a', openedAt: NOW - 3_600_000 }]);
+  });
+
+  it('takes one to a hundred link ids and answers a link id and a time per opened link', () => {
+    const id = '0f0e0d0c-0b0a-4908-8706-050403020100';
+    expect(getFormLinkOpens.input.safeParse({ linkIds: [id] }).success).toBe(true);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: [] }).success).toBe(false);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: Array.from({ length: FORM_LINK_OPENS_PER_CALL + 1 }, () => id) }).success).toBe(false);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: ['not-a-uuid'] }).success).toBe(false);
+    expect(getFormLinkOpens.output.safeParse({ links: [{ linkId: id, openedAt: '2026-12-09T09:12:00.000Z' }] }).success).toBe(true);
+    expect(getFormLinkOpens.output.safeParse({ links: [{ linkId: id, openedAt: '2026-12-09T09:12:00.000Z', client: 'Ana' }] }).success).toBe(false);
   });
 });

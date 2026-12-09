@@ -79,6 +79,7 @@ export const suggestBookingTime = defineCallable(useCase('suggestBookingTime'));
 export const mintManageLink = defineCallable(useCase('mintManageLink'));
 export const createFormLink = defineCallable(useCase('createFormLink'));
 export const cancelFormLink = defineCallable(useCase('cancelFormLink'));
+export const getFormLinkOpens = defineCallable(useCase('getFormLinkOpens'));
 export const putConsentPages = defineCallable(useCase('putConsentPages'));
 export const registerManualBooking = defineCallable(useCase('registerManualBooking'));
 export const offerWaitlistSlot = defineCallable(useCase('offerWaitlistSlot'));
