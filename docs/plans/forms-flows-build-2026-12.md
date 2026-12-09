@@ -9,7 +9,22 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
-## P1 progress (flow/forms-p1, w37-forms-p1)
+## P5 progress (flow/forms-p5, w38-forms-p5)
+
+Resume from the first unticked line. Web only (web/); no server or contract change (P5 lists none). D-rows: D223 to D231 above shift by one after P1 (D217 went to L3), so P5 takes the next free numbers from D223 on, as the lines below say.
+
+- [x] 0. Plan copied into this worktree with this list.
+- [x] 1. Camera help per browser (W7e-1..4): `consent/device.ts` `browserHelpOf` (iPhone Safari, another iPhone browser or app by name, Android Chrome/Samsung, anything else generic), `CameraHelp.tsx` with "Try again" and "Use the camera app" (`capture="user"`, `squarePhoto` at the selfie size); `device.test.ts`.
+- [x] 2. The signature's own screen (W7-assinar, W7-assinar-retrato): `SignatureScreen.tsx`, fixed, no scroll, landscape layout, portrait hint with the turning phone (still under Reduce Motion), strokes in pad units so turning keeps them, "I can't draw: type my name"; `SignaturePad.tsx` removed.
+- [x] 3. Consent on one page (W7, W7-selfie, W7-feito): text, who, tick, name, then the "Signature and selfie" row → signature → selfie (formHistory `replace`, so Back skips the signature) → back with thumbnails and Redo each; "Sign" dimmed with a one-line "Missing: …" hint; version eyebrow; language select.
+- [x] 4. The form's signature (W5) is a row that opens the same screen; "Continue" dimmed with the hint while a required signature lacks the name or the drawing.
+- [x] 5. First page merged (W1: form title, length, privacy, language select above the first question; no intro step), part label (W2a: "Part 2 of 3 · heading"), review only with more than one part (W6a, grouped by part), the last question sends otherwise; the health form link gets the language select and the privacy line at the top.
+- [x] 6. Link states: already signed for a consent (W8b), expired/cancelled keep their words (W8a, W8c: the server sends no name for them, see "Left"), offline line (W8d: answers kept in the page's memory only, never storage, docs/06).
+- [ ] 7. Strings (14 localizations drafted, English first), D-rows, DESIGN.md web section, docs/flows, PROGRESS copywriter marks.
+- [ ] 8. Unit tests + e2e (`consent-sign.spec.ts` new; form-link, form-requests, form-leave, form-boards, rtl, languages, a11y updated) on Chromium (Pixel 7, the Android profile), WebKit (iPhone 14) and low-end; `scripts/test-web.sh quick` + targeted e2e.
+
+Left for later (needs the server, P6): W8a with her name and "Ask on WhatsApp" (LINK_EXPIRED carries no slug), W8c "{name} cancelled this request" (a cancelled link is NOT_FOUND), W8b "received on 8 Dec at 9:30" (no answeredAt on the wire); W9 (previous answers filled in) needs a sealed prefill from the app (P8); W7f/W7g the client's PDF copy.
+
 
 Resume from the first unticked line. Each line is one commit. D-rows: D217 was taken by L3 (multi-device), so P1's rows are D218 (More row, F1), D219 (one detail), D220 (send to WhatsApp), D221 (gallery), D222 (FilterMenu only where long); the other phases' numbers in section 4 shift by one too (take the next free number when you add them).
 

@@ -11,12 +11,18 @@ import { toAsciiDigits } from '../../lib/digits';
 /** What is on the screen for each question, by question id: the words or number as typed, or the chosen option ids. */
 export type Drafts = Readonly<Record<string, string | readonly string[]>>;
 
-export type Step = { readonly kind: 'intro' } | { readonly kind: 'question'; readonly index: number } | { readonly kind: 'review' };
+/**
+ * D232: the first question is the first page (W1: who sent it, how long it takes and the privacy line sit above it), so
+ * there is no intro step. `sign` is the signature's own screen for the signature question at `index` (W5); `review`
+ * shows only when her form has more than one part (W6a).
+ */
+export type Step = { readonly kind: 'question'; readonly index: number } | { readonly kind: 'sign'; readonly index: number } | { readonly kind: 'review' };
 
-export const INTRO: Step = { kind: 'intro' };
+export const FIRST: Step = { kind: 'question', index: 0 };
 
 export function sameStep(a: Step, b: Step): boolean {
-  return a.kind === 'question' && b.kind === 'question' ? a.index === b.index : a.kind === b.kind;
+  if (a.kind === 'review' || b.kind === 'review') return a.kind === b.kind;
+  return a.kind === b.kind && a.index === b.index;
 }
 
 /** Something is written or chosen that leaving the page would lose. */
@@ -52,6 +58,49 @@ export function headingsOf(form: PublicForm, questionId: string): { readonly sec
     }
   }
   return { ...(section === undefined ? {} : { section }), ...(subsection === undefined ? {} : { subsection }) };
+}
+
+/** One part of her form (W2a): the questions under one of her top-level headings, by their place among the steps. */
+export interface FormPart {
+  /** Her heading; absent for the questions before her first heading. */
+  readonly title?: string;
+  readonly indexes: readonly number[];
+}
+
+/** Her form's parts: each top-level heading starts one, and the questions before the first heading make one too. */
+export function partsOf(form: PublicForm): readonly FormPart[] {
+  const parts: { title?: string; indexes: number[] }[] = [];
+  let current: { title?: string; indexes: number[] } | null = null;
+  let index = 0;
+  for (const question of form.questions) {
+    if (question.kind === 'section') {
+      if ((question.section?.level ?? 1) >= 2) continue;
+      current = { title: question.text, indexes: [] };
+      parts.push(current);
+      continue;
+    }
+    if (current === null) {
+      current = { indexes: [] };
+      parts.push(current);
+    }
+    current.indexes.push(index);
+    index += 1;
+  }
+  return parts.filter((part) => part.indexes.length > 0);
+}
+
+/** The part a step's question belongs to, as "Part 2 of 3" with its heading; null when her form has one part. */
+export function partOf(parts: readonly FormPart[], index: number): { readonly number: number; readonly total: number; readonly title?: string } | null {
+  if (parts.length < 2) return null;
+  const at = parts.findIndex((part) => part.indexes.includes(index));
+  if (at < 0) return null;
+  const part = parts[at];
+  return { number: at + 1, total: parts.length, ...(part?.title === undefined ? {} : { title: part.title }) };
+}
+
+/** W6a: "Check your answers" only for a form of more than one part; a shorter one sends from its last question. */
+export function hasReview(form: PublicForm): boolean {
+  return partsOf(form).length > 1;
 }
 
 /** Where the few words after a choice are kept in the drafts. */
@@ -92,19 +141,24 @@ export function fixedAnswer(id: string): 'yes' | 'no' | null {
 
 // MARK: - Steps
 
+/** The last question of a form with no review: its button sends the answers. */
+export function sendsHere(step: Step, total: number, review: boolean): boolean {
+  return !review && step.kind === 'question' && step.index >= total - 1;
+}
+
 /** After "Continue": the next question, then the review. Coming from the review, back to it. */
 export function nextStep(step: Step, total: number, returning = false): Step {
   if (step.kind === 'review') return step;
-  if (returning && step.kind === 'question') return { kind: 'review' };
-  const next = step.kind === 'intro' ? 0 : step.index + 1;
+  if (returning) return { kind: 'review' };
+  const next = step.index + 1;
   return next < total ? { kind: 'question', index: next } : { kind: 'review' };
 }
 
-/** After "Back": the question before, the intro before the first, the last question before the review. */
+/** After "Back": the question before, and the last question before the review. The first question has none. */
 export function previousStep(step: Step, total: number): Step {
-  if (step.kind === 'intro') return step;
-  if (step.kind === 'review') return total > 0 ? { kind: 'question', index: total - 1 } : INTRO;
-  return step.index > 0 ? { kind: 'question', index: step.index - 1 } : INTRO;
+  if (step.kind === 'review') return total > 0 ? { kind: 'question', index: total - 1 } : FIRST;
+  if (step.kind === 'sign') return { kind: 'question', index: step.index };
+  return step.index > 0 ? { kind: 'question', index: step.index - 1 } : step;
 }
 
 // MARK: - Numbers

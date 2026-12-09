@@ -41,15 +41,19 @@ export function LinkDone({ professional, kind = 'form' }: { professional: Profes
   );
 }
 
-/** One answer per link: a second visit, or a second device, finds the first answer already with her. */
-export function LinkAnswered({ professional }: { professional: ProfessionalLite }): JSX.Element {
+/**
+ * One answer per link (W8b): a second visit, or a second device, finds the first answer already with her. A consent
+ * says it was signed, a form that it was answered; there is nothing to do again either way.
+ */
+export function LinkAnswered({ professional, kind = 'form' }: { professional: ProfessionalLite; kind?: 'form' | 'consent' }): JSX.Element {
   const { t } = useI18n();
-  useDocumentTitle(t('cl10.answered.title'));
+  const title = kind === 'consent' ? t('cl11.answered.title') : t('cl10.answered.title');
+  useDocumentTitle(title);
   return (
     <Screen top={<Top professional={professional} />} footer>
       <div class="state" data-testid="form-link-answered">
-        <Title>{t('cl10.answered.title')}</Title>
-        <p class="lead">{t('cl10.answered.text', { name: professional.firstName })}</p>
+        <Title>{title}</Title>
+        <p class="lead">{kind === 'consent' ? t('cl11.answered.text', { name: professional.firstName }) : t('cl10.answered.text', { name: professional.firstName })}</p>
         <p class="meta">{t('cl10.close')}</p>
       </div>
     </Screen>

@@ -25,7 +25,7 @@ import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import type { InboxKey, SealedEnvelope } from '../../api/types';
 import { Button, LinkButton } from '../../components/Button';
 import { Segmented } from '../../components/Choices';
-import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
+import { ErrorNotice, Notice, Seal, StatusLine } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
@@ -40,6 +40,8 @@ import { BookingConsentStep } from './consent/BookingConsentStep';
 import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
 import { EMPTY_INTAKE, buildIntakePayload, hasIntakeAnswers, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
+import { LanguageSelect } from '../../components/LanguageSelect';
+import { OfflineLine } from './OfflineLine';
 import { QuestionCard } from './QuestionCard';
 import { sendOutcome, type LinkEnd } from './sendOutcome';
 import { useStepFocus } from './useStepFocus';
@@ -229,11 +231,26 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
 
   return (
     <>
-    <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>} bar={<Button busy={busy} onClick={() => { void submit(); }} testId="submit-intake">{busy ? t('cl4.sealing') : t('cl4.submit', { name: pro.firstName })}</Button>}>
+    <Screen
+      top={
+        <header class="topbar">
+          <ProHeader professional={pro} />
+          {/* D232 (W1): a form link's first page offers her languages at the top; a booking's page has them on its home. */}
+          {target.link === 'form' ? <LanguageSelect offered={pro.locales} /> : null}
+        </header>
+      }
+      bar={<Button busy={busy} onClick={() => { void submit(); }} testId="submit-intake">{busy ? t('cl4.sealing') : t('cl4.submit', { name: pro.firstName })}</Button>}
+    >
+      <OfflineLine />
       <div>
         <Title>{t('cl4.title')}</Title>
         <p class="lead">{t('cl4.sub', { name: pro.firstName })}</p>
       </div>
+      {target.link === 'form' ? (
+        <StatusLine tone="success" icon="lock" testId="cl4-sealed-note">
+          {t('cl10.sealedNote', { name: pro.firstName })}
+        </StatusLine>
+      ) : null}
 
       {visibleQuestions(questions, state.isForMinor).map((question) => (
         <QuestionCard

@@ -1,7 +1,9 @@
-// Cl-10: her own form through a form link (FORMS-B), one question per step, as the approved prototype draws it
-// (cliIntro, cliQuestion, cliError, cliReview, cliDone). The intro says who asks and how long it takes; each step asks
-// one question with the progress and whether it is required; the review shows every answer with a way back to change
-// it; "Send" seals the answers in this browser with her inbox key (docs/06 section 3) and only the envelope leaves.
+// Cl-10: her own form through a form link (FORMS-B), one question per step. D232 (W1, W2a, W5, W6a): the first page
+// is the first question, with who asks, how long it takes, the privacy line and the language above it (no separate
+// intro); each step asks one question with its part ("Part 2 of 3 · Her heading"), the progress and whether it is
+// required; a signature opens its own full screen (SignatureScreen). The review ("Check your answers", grouped by part)
+// shows only when her form has more than one part; a shorter form sends from its last question. "Send" seals the
+// answers in this browser with her inbox key (docs/06 section 3) and only the envelope leaves.
 //
 // The answers live in this component's state only: no storage, no URL, no console, no error report. The browser's Back
 // goes to the step before, and leaving with answers written asks first (app/formHistory.ts). Her words (title, text,
@@ -27,19 +29,23 @@ import { whatsAppUrl } from '../../lib/whatsapp';
 import { answerText, customLines } from './answerLines';
 import { Answer } from './CustomAnswer';
 import {
-  INTRO,
+  FIRST,
   buildFormPayload,
   detailsKey,
   firstProblem,
   hasDrafts,
+  hasReview,
   headingsOf,
   isRequest,
   minutesFor,
   nextStep,
+  partOf,
+  partsOf,
   previousStep,
   problemOf,
   requestProblem,
   sameStep,
+  sendsHere,
   signatureProblem,
   stepQuestions,
   textHashOf,
@@ -50,7 +56,10 @@ import {
 } from './customForm';
 import { inkLength, MIN_INK } from './consent/consentRules';
 import { signaturePng, typedSignaturePng } from './consent/signatureImage';
-import { EMPTY_SIGN, SignatureStep, type SignDraft } from './SignatureStep';
+import { SignatureScreen } from './consent/SignatureScreen';
+import { EMPTY_SIGN, SignatureStep, signMissing as lackOf, type SignDraft } from './SignatureStep';
+import { LanguageSelect } from '../../components/LanguageSelect';
+import { OfflineLine } from './OfflineLine';
 import { AuthorizationBox } from './requests/AuthorizationBox';
 import { FileStep } from './requests/FileStep';
 import { fileRequestOf, firstRequestProblem, photoRequestOf, pickedCount } from './requests/formRequests';
@@ -75,6 +84,8 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
   // One step per question she answers; her section headings show above the questions under them (C1).
   const form = stepQuestions(whole);
   const total = form.questions.length;
+  const parts = partsOf(whole);
+  const review = hasReview(whole);
   const [drafts, setDrafts] = useState<Drafts>({});
   // C5: what she filled in on each signature step, and the signatures made from it when she continued.
   const [signDrafts, setSignDrafts] = useState<Readonly<Record<string, SignDraft>>>({});
@@ -104,7 +115,7 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
   // The key the answers are sealed to: the link's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(link.inboxKey);
   const steps = useFormHistory<Step>({
-    first: INTRO,
+    first: FIRST,
     same: sameStep,
     hasAnswers: hasDrafts(drafts) || hasItems || Object.keys(signDrafts).length > 0,
     onLeave: () => {
@@ -116,12 +127,12 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     },
   });
   const { step } = steps;
-  useStepFocus(ended !== null ? 'ended' : step.kind === 'question' ? `q${String(step.index)}` : step.kind);
+  useStepFocus(ended !== null ? 'ended' : step.kind === 'review' ? 'review' : `${step.kind}${String(step.index)}`);
   // Back at the review, by its button or the browser's: the change is over.
   useEffect(() => {
     if (step.kind === 'review') setReturning(false);
   }, [step]);
-  useDocumentTitle(done || answered || ended !== null ? null : step.kind === 'review' ? t('cl10.review.title') : form.title);
+  useDocumentTitle(done || answered || ended !== null || step.kind === 'sign' ? null : step.kind === 'review' ? t('cl10.review.title') : form.title);
 
   if (answered) return <LinkAnswered professional={pro} />;
   if (done) return <LinkDone professional={pro} kind="form" />;
@@ -136,9 +147,11 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     );
   }
 
+  const first = step.kind === 'question' && step.index === 0 && !returning;
   const top = (
     <header class="topbar">
       <ProHeader professional={pro} />
+      {first ? <LanguageSelect offered={pro.locales} /> : null}
     </header>
   );
 
@@ -148,22 +161,27 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     steps.move(next);
   };
 
-  /** A signature step: the drawing (or the typed name) as a PNG and the words' hash, kept when she continues. */
-  const sign = async (question: PublicFormQuestion): Promise<boolean> => {
+  /**
+   * A signature step: the drawing (or the typed name) as a PNG and the words' hash, kept when she continues. Returns
+   * every signature with this one (null when it stops her), so a send right after it does not wait for a render.
+   */
+  const sign = async (question: PublicFormQuestion): Promise<Signatures | null> => {
     const draft = signDrafts[question.id] ?? EMPTY_SIGN;
     const name = draft.name.trim();
     const png = draft.typed ? (name === '' ? null : typedSignaturePng(name)) : inkLength(draft.strokes) >= MIN_INK ? signaturePng(draft.strokes) : null;
     envelope.current = null;
     if (name === '' || png === null) {
-      setSignatures((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== question.id)));
-      if (!question.isRequired && name === '' && draft.strokes.length === 0) return true;
+      const without = Object.fromEntries(Object.entries(signatures).filter(([id]) => id !== question.id));
+      setSignatures(without);
+      if (!question.isRequired && name === '' && draft.strokes.length === 0) return without;
       setSignMissing(name === '' ? 'name' : 'signature');
       setProblemAt(step.kind === 'question' ? step.index : null);
-      return false;
+      return null;
     }
     const textHash = await textHashOf(question.text);
-    setSignatures((current) => ({ ...current, [question.id]: { name, png, textHash } }));
-    return true;
+    const all = { ...signatures, [question.id]: { name, png, textHash } };
+    setSignatures(all);
+    return all;
   };
 
   const setDraft = (id: string, value: string | readonly string[]): void => {
@@ -172,16 +190,24 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     setDrafts((current) => ({ ...current, [id]: value }));
   };
 
+  /** "Continue", or "Send" on the last question of a form with no review. */
   const proceed = async (): Promise<void> => {
     if (step.kind === 'question') {
       const question = form.questions[step.index];
+      let signed: Signatures | undefined;
       if (question?.kind === 'signature') {
-        if (await sign(question)) go(nextStep(step, total, returning));
-        return;
+        const all = await sign(question);
+        if (all === null) return;
+        signed = all;
+      } else {
+        const stopped = question === undefined ? false : isRequest(question) ? requestProblem(question, pickedCount(question, items.picked)) !== null : problemOf(question, drafts[question.id], locale) !== null;
+        if (question !== undefined && stopped) {
+          setProblemAt(step.index);
+          return;
+        }
       }
-      const stopped = question === undefined ? false : isRequest(question) ? requestProblem(question, pickedCount(question, items.picked)) !== null : problemOf(question, drafts[question.id], locale) !== null;
-      if (question !== undefined && stopped) {
-        setProblemAt(step.index);
+      if (sendsHere(step, total, review)) {
+        void send(undefined, signed);
         return;
       }
     }
@@ -225,11 +251,14 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     }
   };
 
-  /** "Send", or "Try again" on one photo or file (`only`): the items not sent yet go first, one by one, then the answer. */
-  const send = async (only?: readonly string[]): Promise<void> => {
-    const blocked = firstProblem(form, drafts, locale, signatures) ?? firstRequestProblem(form, items.picked);
+  /**
+   * "Send", or "Try again" on one photo or file (`only`): the items not sent yet go first, one by one, then the answer.
+   * `signed`: the signatures as they are after a signature step that sends at once (no render in between).
+   */
+  const send = async (only?: readonly string[], signed: Signatures = signatures): Promise<void> => {
+    const blocked = firstProblem(form, drafts, locale, signed) ?? firstRequestProblem(form, items.picked);
     if (blocked !== null) {
-      setReturning(true);
+      setReturning(review);
       go({ kind: 'question', index: blocked });
       setProblemAt(blocked);
       return;
@@ -256,7 +285,7 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
         token,
         link: 'form',
         kind: 'form',
-        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date(), items: refs, signatures, ...(authorizedAt === null || refs.length === 0 ? {} : { authorizedAt }) }),
+        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date(), items: refs, signatures: signed, ...(authorizedAt === null || refs.length === 0 ? {} : { authorizedAt }) }),
         inboxKey,
         sealed: envelope.current,
         freshKey: () => currentInboxKey(pro.slug),
@@ -303,22 +332,72 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
     </StatusLine>
   );
 
-  if (step.kind === 'intro') {
+  // What comes with "Send", on the review or on the last question when there is none: the permission for photos and
+  // files, each one's sending, the privacy line and what went wrong.
+  const sending = (
+    <>
+      {hasItems && Object.keys(items.uploads).length === 0 ? (
+        <AuthorizationBox
+          name={pro.firstName}
+          checked={authorizedAt !== null}
+          onChange={(checked) => {
+            envelope.current = null;
+            setAuthorizedAt(checked ? new Date() : null);
+          }}
+          showError={authTried}
+        />
+      ) : null}
+      {Object.keys(items.uploads).length === 0 ? null : (
+        <UploadList
+          rows={items.entries.map((entry) => ({ id: entry.id, label: entry.kind === 'photo' ? t('cl10.req.photo.alt', { number: entry.index + 1 }) : entry.file.name, thumb: entry.kind === 'photo' ? entry.photo.dataUrl : entry.file.dataUrl }))}
+          uploads={items.uploads}
+          onRetry={(id) => {
+            void send([id]);
+          }}
+          name={pro.firstName}
+          busy={busy}
+        />
+      )}
+      {sealFailed ? (
+        <div class="stack-sm" ref={problemRef}>
+          <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
+      {refused ? (
+        <div class="stack-sm" ref={problemRef}>
+          <Notice kind="warning" icon="alert" live="assertive" testId="send-refused">{t('cl10.err.refused', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
+      {failure === null ? null : (
+        <div class="stack-sm" ref={problemRef}>
+          <ErrorNotice error={failure} />
+          <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>
+        </div>
+      )}
+    </>
+  );
+
+  if (step.kind === 'sign') {
+    const question = form.questions[step.index];
+    const draft = question === undefined ? EMPTY_SIGN : (signDrafts[question.id] ?? EMPTY_SIGN);
+    const toQuestion = (): void => {
+      go({ kind: 'question', index: step.index });
+    };
     return (
       <>
-      <Screen mist top={top} bar={<Button onClick={() => { void proceed(); }} testId="cl10-start">{t('cl10.start')}</Button>} footer>
-        <div data-testid="cl10-intro">
-          <Title><bdi dir="auto">{form.title}</bdi></Title>
-          {form.details.trim() === '' ? null : <p class="lead pre-line"><bdi dir="auto">{form.details}</bdi></p>}
-          <p class="meta mt-sm" data-testid="cl10-length">
-            {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(whole) })}
-          </p>
-        </div>
-        <VisitLine startsAt={link.visit?.startsAt} timeZone={link.visit?.timeZone} />
-        {sealedNote}
-        <p class="meta">{t('cl10.justYou')}</p>
-      </Screen>
-      {leaving}
+        <SignatureScreen
+          value={{ strokes: draft.strokes, typed: draft.typed }}
+          name={draft.name}
+          onCancel={toQuestion}
+          onDone={(value) => {
+            envelope.current = null;
+            if (question !== undefined) setSignDrafts((current) => ({ ...current, [question.id]: { ...draft, strokes: value.strokes, typed: value.typed } }));
+            toQuestion();
+          }}
+        />
+        {leaving}
       </>
     );
   }
@@ -336,63 +415,38 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
         }
         footer
       >
+        <OfflineLine />
         <Title>{t('cl10.review.title')}</Title>
-        <ul class="card card-flush list" data-testid="cl10-review">
-          {form.questions.map((question, index) => (
-            <li key={question.id} class="list-row">
-              <div class="grow">
-                <span class="review-question"><bdi dir="auto">{question.text}</bdi></span>
-                {/* Her answer may be in another script than the page (Portuguese typed on an Arabic page): auto keeps its punctuation where she typed it. */}
-                <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{reviewText(question)}</b>
-              </div>
-              <Button variant="link" disabled={busy} onClick={() => { change(index); }} testId={`cl10-change-${String(index)}`}>
-                {t('cl10.change')}
-                <span class="sr-only"> <bdi dir="auto">{question.text}</bdi></span>
-              </Button>
-            </li>
+        <div class="stack" data-testid="cl10-review">
+          {parts.map((part, at) => (
+            <section key={part.indexes[0]} class="stack-sm" aria-labelledby={`cl10-part-${String(at)}`} data-testid={`cl10-review-part-${String(at)}`}>
+              <h2 class="section" id={`cl10-part-${String(at)}`}>
+                {part.title === undefined ? t('cl10.part', { current: at + 1, total: parts.length }) : <bdi dir="auto">{part.title}</bdi>}
+              </h2>
+              <ul class="card card-flush list">
+                {part.indexes.map((index) => {
+                  const question = form.questions[index];
+                  if (question === undefined) return null;
+                  return (
+                    <li key={question.id} class="list-row">
+                      <div class="grow">
+                        <span class="review-question"><bdi dir="auto">{question.text}</bdi></span>
+                        {/* Her answer may be in another script than the page (Portuguese typed on an Arabic page): auto keeps its punctuation where she typed it. */}
+                        <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{reviewText(question)}</b>
+                      </div>
+                      <Button variant="link" disabled={busy} onClick={() => { change(index); }} testId={`cl10-change-${String(index)}`}>
+                        {t('cl10.change')}
+                        <span class="sr-only"> <bdi dir="auto">{question.text}</bdi></span>
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
-        </ul>
-        {hasItems && Object.keys(items.uploads).length === 0 ? (
-          <AuthorizationBox
-            name={pro.firstName}
-            checked={authorizedAt !== null}
-            onChange={(checked) => {
-              envelope.current = null;
-              setAuthorizedAt(checked ? new Date() : null);
-            }}
-            showError={authTried}
-          />
-        ) : null}
-        {Object.keys(items.uploads).length === 0 ? null : (
-          <UploadList
-            rows={items.entries.map((entry) => ({ id: entry.id, label: entry.kind === 'photo' ? t('cl10.req.photo.alt', { number: entry.index + 1 }) : entry.file.name, thumb: entry.kind === 'photo' ? entry.photo.dataUrl : entry.file.dataUrl }))}
-            uploads={items.uploads}
-            onRetry={(id) => {
-              void send([id]);
-            }}
-            name={pro.firstName}
-            busy={busy}
-          />
-        )}
+        </div>
+        {sending}
         {sealedNote}
-        {sealFailed ? (
-          <div class="stack-sm" ref={problemRef}>
-            <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
-            <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
-          </div>
-        ) : null}
-        {refused ? (
-          <div class="stack-sm" ref={problemRef}>
-            <Notice kind="warning" icon="alert" live="assertive" testId="send-refused">{t('cl10.err.refused', { name: pro.firstName })}</Notice>
-            <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
-          </div>
-        ) : null}
-        {failure === null ? null : (
-          <div class="stack-sm" ref={problemRef}>
-            <ErrorNotice error={failure} />
-            <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>
-          </div>
-        )}
       </Screen>
       {leaving}
       </>
@@ -404,28 +458,70 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
   const draft = drafts[question.id];
   const problem = problemAt === step.index ? (problemOf(question, draft, locale) ?? signatureProblem(question, signatures[question.id])) : null;
   const headings = headingsOf(whole, question.id);
+  const part = partOf(parts, step.index);
   const signing = question.kind === 'signature';
+  const sendNow = sendsHere(step, total, review) && !returning;
+  // W5: a required signature dims "Continue" until the name and the signature are there, and one line says which.
+  const signDraft = signDrafts[question.id] ?? EMPTY_SIGN;
+  const signLack = signing && question.isRequired ? lackOf(signDraft) : null;
+  const lackText = signLack === null ? null : t('cl11.missing', { list: t(signLack === 'name' ? 'cl11.missing.name' : 'cl11.missing.signature') });
   return (
     <>
     <Screen
       top={top}
+      mist={first}
       bar={
         <>
-          <Button onClick={() => { void proceed(); }} testId="cl10-continue">{t('common.continue')}</Button>
-          <Button variant="tertiary" onClick={back} testId="cl10-back">{t('common.back')}</Button>
+          <Button
+            busy={sendNow && busy}
+            disabled={lackText !== null}
+            onDisabledPress={() => {
+              setSignMissing(signLack);
+              setProblemAt(step.index);
+              window.requestAnimationFrame(focusFirstInvalid);
+            }}
+            onClick={() => { void proceed(); }}
+            describedBy={lackText === null ? undefined : 'cl10-missing'}
+            testId={sendNow ? 'cl10-send' : 'cl10-continue'}
+          >
+            {sendNow ? t('cl10.send') : t('common.continue')}
+          </Button>
+          {lackText === null ? null : <p class="bar-note" id="cl10-missing" data-testid="cl10-missing">{lackText}</p>}
+          {step.index > 0 || returning ? <Button variant="tertiary" disabled={busy} onClick={back} testId="cl10-back">{t('common.back')}</Button> : null}
         </>
       }
+      footer={first || sendNow}
     >
+      <OfflineLine />
+      {first ? (
+        <div class="stack-sm" data-testid="cl10-intro">
+          <p class="section"><bdi dir="auto">{form.title}</bdi></p>
+          {form.details.trim() === '' ? null : <p class="lead pre-line"><bdi dir="auto">{form.details}</bdi></p>}
+          <p class="meta" data-testid="cl10-length">
+            {t('cl10.minutes', { count: minutesFor(whole) })} · {parts.length > 1 ? t('cl10.parts', { count: parts.length }) : t('cl10.questions', { count: total })}
+          </p>
+          <VisitLine startsAt={link.visit?.startsAt} timeZone={link.visit?.timeZone} />
+          {sealedNote}
+        </div>
+      ) : null}
       <div>
         <div class="progress" aria-hidden="true" data-testid="cl10-progress">
           {form.questions.map((item, index) => (
             <i key={item.id} class={index <= step.index ? 'on' : ''} />
           ))}
         </div>
-        <p class="meta mt-md" data-testid="cl10-step">
+        {part === null ? null : (
+          <p class="eyebrow mt-md" data-testid="cl10-part">
+            {t('cl10.part', { current: part.number, total: part.total })}
+            {part.title === undefined ? null : <> · <bdi dir="auto">{part.title}</bdi></>}
+          </p>
+        )}
+        <p class={part === null ? 'meta mt-md' : 'meta'} data-testid="cl10-step">
           {t('cl10.step', { current: step.index + 1, total })} · {question.isRequired ? t('cl10.required') : t('cl10.optional')}
         </p>
-        {headings.section === undefined ? null : (
+        {part !== null || headings.section === undefined ? (part !== null && headings.subsection !== undefined ? (
+          <p class="eyebrow" data-testid="cl10-section"><bdi dir="auto">{headings.subsection}</bdi></p>
+        ) : null) : (
           <p class="eyebrow" data-testid="cl10-section">
             <bdi dir="auto">{headings.section}</bdi>
             {headings.subsection === undefined ? null : <> · <bdi dir="auto">{headings.subsection}</bdi></>}
@@ -441,10 +537,15 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
         <SignatureStep
           key={question.id}
           text={question.text}
-          draft={signDrafts[question.id] ?? EMPTY_SIGN}
+          draft={signDraft}
           onDraft={(next) => {
             envelope.current = null;
             setSignDrafts((current) => ({ ...current, [question.id]: next }));
+          }}
+          onSign={() => {
+            setProblemAt(null);
+            setSignMissing(null);
+            steps.move({ kind: 'sign', index: step.index });
           }}
           missing={problemAt === step.index ? signMissing : null}
         />
@@ -464,6 +565,8 @@ export function CustomFormPage({ token, link, form: whole }: Props): JSX.Element
           }}
         />
       )}
+      {sendNow ? sending : null}
+      {sendNow && !first ? sealedNote : null}
     </Screen>
     {leaving}
     </>

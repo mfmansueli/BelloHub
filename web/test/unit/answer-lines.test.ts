@@ -82,6 +82,6 @@ describe('what counts as written', () => {
   it('two steps are the same by kind and question', () => {
     expect(sameStep({ kind: 'question', index: 1 }, { kind: 'question', index: 1 })).toBe(true);
     expect(sameStep({ kind: 'question', index: 1 }, { kind: 'question', index: 2 })).toBe(false);
-    expect(sameStep({ kind: 'intro' }, { kind: 'review' })).toBe(false);
+    expect(sameStep({ kind: 'question', index: 0 }, { kind: 'review' })).toBe(false);
   });
 });

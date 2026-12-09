@@ -28,7 +28,7 @@ export function FormLinkPage({ token }: { token: string }): JSX.Element {
 }
 
 function FormLink({ token, link }: { token: string; link: FormLinkContext }): JSX.Element {
-  if (link.answered) return <LinkAnswered professional={link.professional} />;
+  if (link.answered) return <LinkAnswered professional={link.professional} kind={link.content.kind === 'consent' ? 'consent' : 'form'} />;
   const content = link.content;
   if (content.kind === 'custom') return <CustomFormPage token={token} link={link} form={content.form} />;
   if (content.kind === 'consent') return <ConsentLinkPage token={token} link={link} consent={content.consent} />;
