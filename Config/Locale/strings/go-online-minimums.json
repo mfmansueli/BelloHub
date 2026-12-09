@@ -98,10 +98,10 @@
    "goOnline.add.services",
    "Inserted into bookingSettings.completePage: no switched-on service has both a duration and a price (or 'price on request').",
    "add a service with its time and price",
-   "adicione um serviço com tempo e preço",
-   "adicione um serviço com tempo e preço",
-   "agrega un servicio con tiempo y precio",
-   "añade un servicio con tiempo y precio",
+   "adicione um serviço com duração e preço",
+   "adicione um serviço com duração e preço",
+   "agrega un servicio con duración y precio",
+   "añade un servicio con duración y precio",
    "aggiungi un servizio con durata e prezzo",
    "ajoutez une prestation avec sa durée et son prix",
    "füge eine Leistung mit Dauer und Preis hinzu",
@@ -134,13 +134,13 @@
    "indique onde atende",
    "indica dónde atiendes",
    "indica dónde atiendes",
-   "indica dove ricevi i clienti",
-   "indiquez où vous recevez vos clients",
-   "gib an, wo du deine Kundschaft empfängst",
+   "indica dove incontri i clienti",
+   "indiquez où vous exercez",
+   "gib an, wo deine Termine stattfinden",
    "nerede hizmet verdiğinizi belirtin",
    "tentukan tempat kamu melayani klien",
    "बताएँ कि आप क्लाइंट से कहाँ मिलते हैं",
-   "تحديد مكان استقبال العملاء"
+   "تحديد مكان تقديم الخدمة"
   ],
   [
    "publish.error.incomplete",
@@ -156,7 +156,7 @@
    "Sayfanızı yayına almak için Zorunlu olarak işaretlenenleri tamamlayın.",
    "Lengkapi yang bertanda Wajib agar halamanmu bisa online.",
    "पेज ऑनलाइन करने के लिए “ज़रूरी” वाले काम पूरे करें।",
-   "يلزم إكمال ما عليه علامة «مطلوب» لتفعيل صفحتك."
+   "يلزم إكمال ما عليه علامة «مطلوب» لنشر صفحتك."
   ]
  ]
 }

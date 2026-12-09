@@ -299,7 +299,7 @@
   "cl10.sealedNote": "تُختم إجاباتك على هذا الجهاز قبل إرسالها. لا يستطيع قراءتها سوى {name}.",
   "cl10.send": "إرسال الإجابات",
   "cl10.step": "السؤال {current} من {total}",
-  "cl10.details": "تفاصيل",
+  "cl10.details": "التفاصيل",
   "cl10.sign.title": "القراءة والتوقيع",
   "cl10.signed": "التوقيع: {name}",
   "cl2.after": "بعد {service} · {date}",

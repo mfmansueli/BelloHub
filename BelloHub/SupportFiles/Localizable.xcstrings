@@ -452,7 +452,7 @@
       }
     },
     "account.delete.confirm.devices" : {
-      "comment" : "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account. %lld is that count (always 2 or more). Deleting erases the account on every one of them. A fact before the irreversible tap.",
+      "comment" : "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account, this one included. %lld is that count (always 2 or more, so the one form never shows). Same voice as otherDevices (\"That includes…\"): deleting the account reaches every one of those devices. A fact before the irreversible tap.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -461,37 +461,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld أجهزة."
+                  "value" : "ويشمل ذلك %lld أجهزة سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهازًا."
+                  "value" : "ويشمل ذلك %lld جهازًا سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من جهاز واحد."
+                  "value" : "ويشمل ذلك الجهاز الذي سُجِّل الدخول فيه بهذا الحساب."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهاز."
+                  "value" : "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من جهازين."
+                  "value" : "ويشمل ذلك الجهازين اللذين سُجِّل الدخول فيهما بهذا الحساب."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "سيُمحى الحساب من %lld جهاز."
+                  "value" : "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب."
                 }
               }
             }
@@ -503,13 +503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Das Konto wird auf %lld Gerät gelöscht."
+                  "value" : "Das gilt für %lld Gerät, das mit diesem Konto angemeldet ist."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Das Konto wird auf %lld Geräten gelöscht."
+                  "value" : "Das gilt für die %lld Geräte, die mit diesem Konto angemeldet sind."
                 }
               }
             }
@@ -521,13 +521,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This erases the account on %lld device."
+                  "value" : "That includes the %lld device signed in to this account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This erases the account on %lld devices."
+                  "value" : "That includes the %lld devices signed in to this account."
                 }
               }
             }
@@ -539,13 +539,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "This erases the account on %lld device."
+                  "value" : "That includes the %lld device signed in to this account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "This erases the account on %lld devices."
+                  "value" : "That includes the %lld devices signed in to this account."
                 }
               }
             }
@@ -557,13 +557,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -575,13 +575,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -593,13 +593,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivo."
+                  "value" : "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Esto borra la cuenta en %lld dispositivos."
+                  "value" : "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
                 }
               }
             }
@@ -611,13 +611,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Le compte sera effacé sur %lld appareil."
+                  "value" : "Cela vaut pour %lld appareil connecté à ce compte."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Le compte sera effacé sur %lld appareils."
+                  "value" : "Cela vaut pour les %lld appareils connectés à ce compte."
                 }
               }
             }
@@ -629,13 +629,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+                  "value" : "यह इस खाते से साइन इन %lld डिवाइस पर लागू होता है।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+                  "value" : "यह इस खाते से साइन इन सभी %lld डिवाइस पर लागू होता है।"
                 }
               }
             }
@@ -647,7 +647,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ini menghapus akun di %lld perangkat."
+                  "value" : "Ini berlaku di %lld perangkat yang masuk ke akun ini."
                 }
               }
             }
@@ -659,13 +659,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "L'account verrà cancellato su %lld dispositivo."
+                  "value" : "Vale per il %lld dispositivo collegato a questo account."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "L'account verrà cancellato su %lld dispositivi."
+                  "value" : "Vale per i %lld dispositivi collegati a questo account."
                 }
               }
             }
@@ -677,19 +677,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelho."
+                  "value" : "Isso vale para o %lld aparelho conectado a esta conta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelhos."
+                  "value" : "Isso vale para os %lld aparelhos conectados a esta conta."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isso apaga a conta em %lld aparelhos."
+                  "value" : "Isso vale para os %lld aparelhos conectados a esta conta."
                 }
               }
             }
@@ -701,13 +701,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isto apaga a conta em %lld dispositivo."
+                  "value" : "Isto inclui o %lld dispositivo com sessão iniciada nesta conta."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isto apaga a conta em %lld dispositivos."
+                  "value" : "Isto inclui os %lld dispositivos com sessão iniciada nesta conta."
                 }
               }
             }
@@ -719,13 +719,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu işlem hesabı %lld cihazda siler."
+                  "value" : "Bu hesapla oturum açılmış %lld cihaz buna dahildir."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Bu işlem hesabı %lld cihazda siler."
+                  "value" : "Bu hesapla oturum açılmış %lld cihazın tümü buna dahildir."
                 }
               }
             }
@@ -14948,7 +14948,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "J'ai compris"
+            "value" : "J’ai compris"
           }
         },
         "hi" : {
@@ -18326,13 +18326,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة من صفحة الحجز. رقم الهاتف وحده هو المتطابق."
+            "value" : "صورة وصلت عبر صفحة الحجز. يتطابق رقم الهاتف فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Foto über deine Buchungsseite. Nur die Telefonnummer stimmt überein."
+            "value" : "Foto über deine Buchungsseite erhalten. Nur die Telefonnummer stimmt überein."
           }
         },
         "en" : {
@@ -18350,19 +18350,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto desde tu página de reservas. Solo coincide el número de teléfono."
+            "value" : "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono."
           }
         },
         "fr" : {
@@ -18386,19 +18386,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una foto dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono."
+            "value" : "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma foto da sua página de agendamento. Só o número de telefone coincide."
+            "value" : "Uma foto enviada pela sua página de agendamento. Só o número de telefone coincide."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma fotografia da sua página de marcações. Só o número de telefone coincide."
+            "value" : "Uma fotografia enviada pela sua página de marcações. Só o número de telefone coincide."
           }
         },
         "tr" : {
@@ -18416,7 +18416,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل %@ صورة جديدة من صفحة الحجز."
+            "value" : "وصلتك صورة جديدة من %@ عبر صفحة الحجز."
           }
         },
         "de" : {
@@ -119618,7 +119618,7 @@
       }
     },
     "deletedElsewhere.done" : {
-      "comment" : "The one button of the 'Erased on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, like OK.",
+      "comment" : "The one button of the 'Account deleted on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, the same words as alerts.mailbox.imported.done.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -119666,7 +119666,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "J'ai compris"
+            "value" : "J’ai compris"
           }
         },
         "hi" : {
@@ -119708,181 +119708,181 @@
       }
     },
     "deletedElsewhere.message" : {
-      "comment" : "Under deletedElsewhere.title: what happened, in one line. Her account was deleted on another device; what was left of it on this iPhone is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in).",
+      "comment" : "Under deletedElsewhere.title: the consequence on this iPhone, in one line. What was left of the account here (clients, records) is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in). Erase is the local-wipe verb of otherWorkspace.erase.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُذف حسابك على جهاز آخر، لذا سيُمحى من هنا أيضًا."
+            "value" : "تُمسح بيانات عملائك وسجلاتهم من هذا الـ iPhone أيضًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Konto wurde auf einem anderen Gerät gelöscht, deshalb wird es auch hier gelöscht."
+            "value" : "Auch deine Kundschaft und alle Akten werden von diesem iPhone gelöscht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your account was deleted on another device, so it's erased here too."
+            "value" : "Your clients and their records are erased from this iPhone too."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your account was deleted on another device, so it's erased here too."
+            "value" : "Your clients and their records are erased from this iPhone too."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu cuenta se borró en otro dispositivo, así que también se borra aquí."
+            "value" : "Tus clientes y sus fichas también se borran de este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre compte a été supprimé sur un autre appareil, il est donc effacé ici aussi."
+            "value" : "Vos clients et leurs dossiers sont aussi effacés de cet iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका खाता दूसरे डिवाइस पर मिटा दिया गया है, इसलिए यहाँ से भी मिट जाएगा।"
+            "value" : "आपके क्लाइंट और उनके रिकॉर्ड इस iPhone से भी मिट जाएँगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akunmu dihapus di perangkat lain, jadi di sini juga dihapus."
+            "value" : "Semua klien dan berkasnya juga dihapus dari iPhone ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo account è stato cancellato su un altro dispositivo, quindi viene cancellato anche qui."
+            "value" : "Anche i tuoi clienti e le loro schede vengono cancellati da questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua conta foi apagada em outro aparelho, então ela também sai deste."
+            "value" : "Seus clientes e fichas também são apagados deste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua conta foi apagada noutro dispositivo, por isso também sai deste."
+            "value" : "Os seus clientes e fichas também são apagados deste iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hesabınız başka bir cihazda silindi, bu yüzden burada da siliniyor."
+            "value" : "Müşteri dosyalarınız bu iPhone’dan da silinir."
           }
         }
       }
     },
     "deletedElsewhere.title" : {
-      "comment" : "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted on another of her devices, so this device can no longer open it. Title, short.",
+      "comment" : "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted (Delete account) on another of her devices, so this device can no longer open it. Title, short. The verb is the glossary's delete, as on the Delete account button.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُحي على جهاز آخر"
+            "value" : "تم حذف الحساب من جهاز آخر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf einem anderen Gerät gelöscht"
+            "value" : "Konto auf einem anderen Gerät gelöscht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erased on another device"
+            "value" : "Account deleted on another device"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erased on another device"
+            "value" : "Account deleted on another device"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se borró en otro dispositivo"
+            "value" : "Cuenta eliminada en otro dispositivo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Effacé sur un autre appareil"
+            "value" : "Compte supprimé sur un autre appareil"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरे डिवाइस पर मिटाया गया"
+            "value" : "खाता दूसरे डिवाइस पर हटा दिया गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dihapus di perangkat lain"
+            "value" : "Akun dihapus di perangkat lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancellato su un altro dispositivo"
+            "value" : "Account eliminato su un altro dispositivo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagada em outro aparelho"
+            "value" : "Conta excluída em outro aparelho"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagada noutro dispositivo"
+            "value" : "Conta eliminada noutro dispositivo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir cihazda silindi"
+            "value" : "Hesap başka bir cihazda silindi"
           }
         }
       }
@@ -135440,7 +135440,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este campo foi excluído em outro dispositivo."
+            "value" : "Este campo foi excluído em outro aparelho."
           }
         },
         "pt-PT" : {
@@ -148208,7 +148208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lesen gestoppt. Wähle das Formular wieder aus, wann du willst."
+            "value" : "Lesen abgebrochen. Du kannst das Formular jederzeit erneut auswählen."
           }
         },
         "en" : {
@@ -152162,7 +152162,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كلمات للعميل قبل الأسئلة"
+            "value" : "كلمة للعميل قبل الأسئلة"
           }
         },
         "de" : {
@@ -152204,25 +152204,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mots pour le client avant les questions"
+            "value" : "Quelques mots au client avant les questions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सवालों से पहले क्लाइंट के लिए शब्द"
+            "value" : "सवालों से पहले क्लाइंट के लिए कुछ शब्द"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kata-kata untuk klien sebelum pertanyaan"
+            "value" : "Kata pengantar untuk klien sebelum pertanyaan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parole per il cliente prima delle domande"
+            "value" : "Due parole per il cliente prima delle domande"
           }
         },
         "pt-BR" : {
@@ -152942,13 +152942,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।"
+            "value" : "फ़ॉर्म में नहीं लिखा कि एक जवाब चुनना है या कई। अभी के लिए कई।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir tidak menyebut apakah satu atau beberapa jawaban. Untuk sekarang, beberapa."
+            "value" : "Formulir tidak menyebut apakah jawabannya satu atau beberapa. Untuk sekarang, beberapa."
           }
         },
         "it" : {
@@ -152990,7 +152990,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und bittet um ein Foto."
+            "value" : "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt schriftlich und bittet um ein Foto."
           }
         },
         "en" : {
@@ -153026,7 +153026,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le papier avait un dessin à marquer. Le lien pose la question par écrit et demande une photo."
+            "value" : "Le formulaire papier avait un schéma à annoter. Le lien pose la question par écrit et demande une photo."
           }
         },
         "hi" : {
@@ -153044,7 +153044,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede a parole e chiede una foto."
+            "value" : "Sulla carta c’era un disegno da segnare. Il link lo chiede per iscritto e richiede una foto."
           }
         },
         "pt-BR" : {
@@ -166364,13 +166364,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حتى %lld حرف. يمكن تقسيمه إلى سؤالين."
+            "value" : "حتى %lld حرف. يمكن تقسيم السؤال إلى سؤالين."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bis zu %lld Zeichen. Teile sie in zwei Fragen."
+            "value" : "Bis zu %lld Zeichen. Teile sie in zwei Fragen auf."
           }
         },
         "en" : {
@@ -166406,7 +166406,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jusqu'à %lld caractères. Divisez-la en deux questions."
+            "value" : "Jusqu’à %lld caractères. Divisez-la en deux questions."
           }
         },
         "hi" : {
@@ -179228,13 +179228,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما يطلب النموذج تعبئته من جهتك. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
+            "value" : "ما يطلب منك النموذج تعبئته. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was das Formular dich ausfüllen lässt. Nur du siehst es; es geht nie an die Kundschaft."
+            "value" : "Was du laut Formular selbst ausfüllst. Nur du siehst es; es geht nie an die Kundschaft."
           }
         },
         "en" : {
@@ -179258,13 +179258,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que el formulario te pide completar. Solo tú lo ves; nunca se envía al cliente."
+            "value" : "Lo que el formulario te pide llenar. Solo tú lo ves; nunca se envía al cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que el formulario te pide completar. Solo tú lo ves; nunca se envía al cliente."
+            "value" : "Lo que el formulario te pide llenar. Solo tú lo ves; nunca se envía al cliente."
           }
         },
         "fr" : {
@@ -179276,7 +179276,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।"
+            "value" : "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप इसे देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।"
           }
         },
         "id" : {
@@ -179288,7 +179288,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quello che il modulo chiede di compilare a te. Lo vedi solo tu; non viene mai inviato al cliente."
+            "value" : "Quello che il modulo ti chiede di compilare. Lo vedi solo tu; non viene mai inviato al cliente."
           }
         },
         "pt-BR" : {
@@ -183212,7 +183212,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في النماذج لمعرفة ما يلزم تغييره."
+            "value" : "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في «النماذج» لمعرفة ما يلزم تغييره."
           }
         },
         "de" : {
@@ -183254,13 +183254,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce formulaire doit être modifié avant l'envoi. Ouvrez-le dans Formulaires pour voir quoi changer."
+            "value" : "Ce formulaire doit être modifié avant l’envoi. Ouvrez-le dans Formulaires pour voir quoi changer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे फ़ॉर्म में खोलें।"
+            "value" : "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे “फ़ॉर्म” में खोलें।"
           }
         },
         "id" : {
@@ -183290,7 +183290,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin değişeceğini görmek için Formlar'da açın."
+            "value" : "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin düzeltileceğini görmek için Formlar’da açın."
           }
         }
       }
@@ -183662,7 +183662,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في النماذج ومراجعة الأسئلة ثم إرساله مرة أخرى."
+            "value" : "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في «النماذج» ومراجعة الأسئلة ثم إرساله مرة أخرى."
           }
         },
         "de" : {
@@ -183710,7 +183710,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस फ़ॉर्म का लिंक नहीं बन सका। इसे फ़ॉर्म में खोलें, सवाल जाँचें और फिर से भेजें।"
+            "value" : "इस फ़ॉर्म का लिंक नहीं बन सका। इसे “फ़ॉर्म” में खोलें, सवाल जाँचें और फिर से भेजें।"
           }
         },
         "id" : {
@@ -183740,7 +183740,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu form için bağlantı oluşturulamadı. Formlar'da açın, soruları kontrol edin ve yeniden gönderin."
+            "value" : "Bu form için bağlantı oluşturulamadı. Formlar’da açın, soruları kontrol edin ve yeniden gönderin."
           }
         }
       }
@@ -202310,13 +202310,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد مكان استقبال العملاء"
+            "value" : "تحديد مكان تقديم الخدمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "gib an, wo du deine Kundschaft empfängst"
+            "value" : "gib an, wo deine Termine stattfinden"
           }
         },
         "en" : {
@@ -202352,7 +202352,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "indiquez où vous recevez vos clients"
+            "value" : "indiquez où vous exercez"
           }
         },
         "hi" : {
@@ -202370,7 +202370,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "indica dove ricevi i clienti"
+            "value" : "indica dove incontri i clienti"
           }
         },
         "pt-BR" : {
@@ -202424,19 +202424,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "añade un servicio con tiempo y precio"
+            "value" : "añade un servicio con duración y precio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "agrega un servicio con tiempo y precio"
+            "value" : "agrega un servicio con duración y precio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "agrega un servicio con tiempo y precio"
+            "value" : "agrega un servicio con duración y precio"
           }
         },
         "fr" : {
@@ -202466,13 +202466,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "adicione um serviço com tempo e preço"
+            "value" : "adicione um serviço com duração e preço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "adicione um serviço com tempo e preço"
+            "value" : "adicione um serviço com duração e preço"
           }
         },
         "tr" : {
@@ -223376,7 +223376,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub وفتحه مجددًا للتحقق من المفتاح مرة أخرى."
+            "value" : "لا يحمل هذا الـ iPhone المفتاح الذي يحمي عملاءك، لذا لم يُستورد أحد. يُرجى إغلاق Bello Hub ثم فتحه من جديد لإعادة التحقق من المفتاح."
           }
         },
         "de" : {
@@ -223424,13 +223424,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए कोई इम्पोर्ट नहीं हुआ। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।"
+            "value" : "इस iPhone पर वह कुंजी नहीं है जो आपके क्लाइंट को सुरक्षित रखती है, इसलिए किसी को इम्पोर्ट नहीं किया गया। कुंजी फिर से जाँचने के लिए Bello Hub बंद करके दोबारा खोलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa kuncinya lagi."
+            "value" : "iPhone ini tidak punya kunci yang melindungi klienmu, jadi tidak ada yang diimpor. Tutup lalu buka lagi Bello Hub untuk memeriksa ulang kuncinya."
           }
         },
         "it" : {
@@ -238370,7 +238370,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten mit dem anderen Schlüssel bleiben versiegelt auf diesem iPhone, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone."
+            "value" : "Akten, die mit dem anderen Schlüssel geschützt sind, bleiben auf diesem iPhone versiegelt, lassen sich hier aber nicht öffnen. Nichts wird gelöscht. Alles Neue nutzt den Schlüssel dieses iPhone."
           }
         },
         "en" : {
@@ -308864,7 +308864,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم إكمال ما عليه علامة «مطلوب» لتفعيل صفحتك."
+            "value" : "يلزم إكمال ما عليه علامة «مطلوب» لنشر صفحتك."
           }
         },
         "de" : {
@@ -359114,7 +359114,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete wechseln zu ihr. Einträge bleiben, wie sie sind."
+            "value" : "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete werden ihr zugeordnet. Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
@@ -359132,19 +359132,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
+            "value" : "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están."
           }
         },
         "fr" : {
@@ -359174,13 +359174,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão."
+            "value" : "Fica a primeira cópia de cada serviço, com o preço e a duração dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão."
+            "value" : "Fica a primeira cópia de cada serviço, com o seu preço e duração. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão."
           }
         },
         "tr" : {
@@ -378398,19 +378398,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta."
+            "value" : "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta."
           }
         },
         "fr" : {
@@ -414242,7 +414242,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifié sur deux appareils"
+            "value" : "Modifications sur deux appareils"
           }
         },
         "hi" : {

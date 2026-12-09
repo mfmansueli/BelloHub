@@ -5,8 +5,8 @@
 
 import XCTest
 
-/// L3 (docs/plans/multi-device-2026-12.md): when her account was deleted on another device, this one shows "Erased on
-/// another device" instead of the app, and Got it goes to the start.
+/// L3 (docs/plans/multi-device-2026-12.md): when her account was deleted on another device, this one shows "Account
+/// deleted on another device" instead of the app, and Got it goes to the start.
 @MainActor
 final class DeletedElsewhereUITests: XCTestCase {
     override func setUp() async throws {

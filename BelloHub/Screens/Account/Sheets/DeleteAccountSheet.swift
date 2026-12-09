@@ -161,7 +161,8 @@ struct DeleteAccountSheet: View {
     private var otherDevicesLine: some View {
         if let count = AccountRules.devicesToErase(viewModel.signedInDevices) {
             Text(LocalizedStringResource(
-                "account.delete.confirm.devices", defaultValue: "This erases the account on \(count) devices."
+                "account.delete.confirm.devices",
+                defaultValue: "That includes the \(count) devices signed in to this account."
             ))
             .font(Typography.body).foregroundStyle(Palette.ink)
             .accessibilityIdentifier("deleteAccount.deviceCount")

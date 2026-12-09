@@ -267,7 +267,7 @@
   "cl10.sealedNote": "Ihre Antworten werden auf diesem Gerät versiegelt, bevor sie es verlassen. Nur {name} kann sie lesen.",
   "cl10.send": "Antworten senden",
   "cl10.step": "Frage {current} von {total}",
-  "cl10.details": "Details",
+  "cl10.details": "Nähere Angaben",
   "cl10.sign.title": "Lesen und unterschreiben",
   "cl10.signed": "Unterschrieben von {name}",
   "cl2.after": "Nach Ihrer Behandlung ({service}) · {date}",

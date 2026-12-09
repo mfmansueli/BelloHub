@@ -135,12 +135,12 @@
    "Hasta %lld caracteres. Divídela en dos preguntas.",
    "Hasta %lld caracteres. Divídela en dos preguntas.",
    "Fino a %lld caratteri. Dividila in due domande.",
-   "Jusqu'à %lld caractères. Divisez-la en deux questions.",
-   "Bis zu %lld Zeichen. Teile sie in zwei Fragen.",
+   "Jusqu’à %lld caractères. Divisez-la en deux questions.",
+   "Bis zu %lld Zeichen. Teile sie in zwei Fragen auf.",
    "En fazla %lld karakter. İki soruya bölün.",
    "Maksimal %lld karakter. Bagi menjadi dua pertanyaan.",
    "ज़्यादा से ज़्यादा %lld अक्षर। इसे दो सवालों में बाँटें।",
-   "حتى %lld حرف. يمكن تقسيمه إلى سؤالين."
+   "حتى %lld حرف. يمكن تقسيم السؤال إلى سؤالين."
   ],
   [
    "formQuestion.issue.optionTooLong",
@@ -167,12 +167,12 @@
    "Este formulario necesita un cambio antes de enviarse. Ábrelo en Formularios para ver qué cambiar.",
    "Este formulario necesita un cambio antes de enviarse. Ábrelo en Formularios para ver qué cambiar.",
    "Questo modulo va modificato prima di inviarlo. Aprilo in Moduli per vedere cosa cambiare.",
-   "Ce formulaire doit être modifié avant l'envoi. Ouvrez-le dans Formulaires pour voir quoi changer.",
+   "Ce formulaire doit être modifié avant l’envoi. Ouvrez-le dans Formulaires pour voir quoi changer.",
    "Dieses Formular braucht vor dem Senden eine Änderung. Öffne es unter Formulare, um zu sehen, was zu ändern ist.",
-   "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin değişeceğini görmek için Formlar'da açın.",
+   "Bu formun gönderilmeden önce düzeltilmesi gerekiyor. Neyin düzeltileceğini görmek için Formlar’da açın.",
    "Formulir ini perlu diubah sebelum dikirim. Buka di Formulir untuk melihat yang perlu diperbaiki.",
-   "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे फ़ॉर्म में खोलें।",
-   "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في النماذج لمعرفة ما يلزم تغييره."
+   "भेजने से पहले इस फ़ॉर्म में बदलाव चाहिए। क्या ठीक करना है, देखने के लिए इसे “फ़ॉर्म” में खोलें।",
+   "يحتاج هذا النموذج إلى تعديل قبل إرساله. يمكن فتحه في «النماذج» لمعرفة ما يلزم تغييره."
   ],
   [
    "formSend.error.refused",
@@ -185,10 +185,10 @@
    "Non è stato possibile creare il link di questo modulo. Aprilo in Moduli, controlla le domande e invialo di nuovo.",
    "Impossible de créer le lien de ce formulaire. Ouvrez-le dans Formulaires, vérifiez les questions et renvoyez-le.",
    "Der Link für dieses Formular konnte nicht erstellt werden. Öffne es unter Formulare, prüfe die Fragen und sende es erneut.",
-   "Bu form için bağlantı oluşturulamadı. Formlar'da açın, soruları kontrol edin ve yeniden gönderin.",
+   "Bu form için bağlantı oluşturulamadı. Formlar’da açın, soruları kontrol edin ve yeniden gönderin.",
    "Tautan untuk formulir ini tidak bisa dibuat. Buka di Formulir, periksa pertanyaannya, lalu kirim lagi.",
-   "इस फ़ॉर्म का लिंक नहीं बन सका। इसे फ़ॉर्म में खोलें, सवाल जाँचें और फिर से भेजें।",
-   "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في النماذج ومراجعة الأسئلة ثم إرساله مرة أخرى."
+   "इस फ़ॉर्म का लिंक नहीं बन सका। इसे “फ़ॉर्म” में खोलें, सवाल जाँचें और फिर से भेजें।",
+   "تعذّر إنشاء رابط لهذا النموذج. يُرجى فتحه في «النماذج» ومراجعة الأسئلة ثم إرساله مرة أخرى."
   ],
   [
    "formImport.error.cancelled",
@@ -200,7 +200,7 @@
    "Se ha detenido la lectura. Elige el formulario otra vez cuando quieras.",
    "Lettura interrotta. Scegli di nuovo il modulo quando vuoi.",
    "Lecture arrêtée. Choisissez à nouveau le formulaire quand vous voulez.",
-   "Lesen gestoppt. Wähle das Formular wieder aus, wann du willst.",
+   "Lesen abgebrochen. Du kannst das Formular jederzeit erneut auswählen.",
    "Okuma durduruldu. Formu istediğiniz zaman yeniden seçin.",
    "Pembacaan dihentikan. Pilih formulirnya lagi kapan saja.",
    "पढ़ना रोक दिया गया। जब चाहें फ़ॉर्म दोबारा चुनें।",
@@ -378,8 +378,8 @@
    "Le formulaire ne dit pas s’il faut une ou plusieurs réponses. Plusieurs pour l’instant.",
    "Das Formular sagt nicht, ob eine oder mehrere Antworten möglich sind. Vorerst mehrere.",
    "Formda tek mi birden fazla mı yanıt olduğu yazmıyor. Şimdilik birden fazla.",
-   "Formulir tidak menyebut apakah satu atau beberapa jawaban. Untuk sekarang, beberapa.",
-   "फ़ॉर्म में नहीं लिखा कि एक जवाब या कई। अभी के लिए कई।",
+   "Formulir tidak menyebut apakah jawabannya satu atau beberapa. Untuk sekarang, beberapa.",
+   "फ़ॉर्म में नहीं लिखा कि एक जवाब चुनना है या कई। अभी के लिए कई।",
    "لا يذكر النموذج إن كانت إجابة واحدة أو عدة إجابات. عدة إجابات حاليًا."
   ],
   [
@@ -390,9 +390,9 @@
    "O papel tinha um desenho para marcar. O link pergunta por escrito e pede uma fotografia.",
    "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
    "El papel tenía un dibujo para marcar. El enlace pregunta por escrito y pide una foto.",
-   "Sulla carta c’era un disegno da segnare. Il link lo chiede a parole e chiede una foto.",
-   "Le papier avait un dessin à marquer. Le lien pose la question par écrit et demande une photo.",
-   "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt in Worten und bittet um ein Foto.",
+   "Sulla carta c’era un disegno da segnare. Il link lo chiede per iscritto e richiede una foto.",
+   "Le formulaire papier avait un schéma à annoter. Le lien pose la question par écrit et demande une photo.",
+   "Auf dem Papier war eine Zeichnung zum Markieren. Der Link fragt schriftlich und bittet um ein Foto.",
    "Kâğıtta işaretlenecek bir çizim vardı. Bağlantı yazıyla soruyor ve fotoğraf istiyor.",
    "Di kertas ada gambar untuk ditandai. Tautan bertanya lewat tulisan dan meminta foto.",
    "काग़ज़ पर निशान लगाने के लिए चित्र था। लिंक शब्दों में पूछता है और फ़ोटो माँगता है।",
@@ -635,13 +635,13 @@
    "Palavras para o cliente antes das perguntas",
    "Palabras para el cliente antes de las preguntas",
    "Palabras para el cliente antes de las preguntas",
-   "Parole per il cliente prima delle domande",
-   "Mots pour le client avant les questions",
+   "Due parole per il cliente prima delle domande",
+   "Quelques mots au client avant les questions",
    "Worte an die Kundschaft vor den Fragen",
    "Sorulardan önce müşteriye söylenecekler",
-   "Kata-kata untuk klien sebelum pertanyaan",
-   "सवालों से पहले क्लाइंट के लिए शब्द",
-   "كلمات للعميل قبل الأسئلة"
+   "Kata pengantar untuk klien sebelum pertanyaan",
+   "सवालों से पहले क्लाइंट के लिए कुछ शब्द",
+   "كلمة للعميل قبل الأسئلة"
   ],
   [
    "formReview.office.title",
@@ -665,15 +665,15 @@
    "What the form asks you to fill in. Only you see it; it's never sent to the client.",
    "O que o formulário pede para você preencher. Só você vê; nunca é enviado ao cliente.",
    "O que o formulário lhe pede para preencher. Só é visível para si; nunca é enviado ao cliente.",
-   "Lo que el formulario te pide completar. Solo tú lo ves; nunca se envía al cliente.",
+   "Lo que el formulario te pide llenar. Solo tú lo ves; nunca se envía al cliente.",
    "Lo que el formulario te pide rellenar. Solo lo ves tú; nunca se envía al cliente.",
-   "Quello che il modulo chiede di compilare a te. Lo vedi solo tu; non viene mai inviato al cliente.",
+   "Quello che il modulo ti chiede di compilare. Lo vedi solo tu; non viene mai inviato al cliente.",
    "Ce que le formulaire vous demande de remplir. Visible par vous uniquement ; jamais envoyé au client.",
-   "Was das Formular dich ausfüllen lässt. Nur du siehst es; es geht nie an die Kundschaft.",
+   "Was du laut Formular selbst ausfüllst. Nur du siehst es; es geht nie an die Kundschaft.",
    "Formun sizin doldurmanızı istediği kısım. Yalnızca siz görürsünüz; müşteriye asla gönderilmez.",
    "Yang diminta formulir untuk kamu isi. Hanya kamu yang melihatnya; tidak pernah dikirim ke klien.",
-   "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।",
-   "ما يطلب النموذج تعبئته من جهتك. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
+   "फ़ॉर्म में जो आपको भरना है। सिर्फ़ आप इसे देखते हैं; यह क्लाइंट को कभी नहीं भेजा जाता।",
+   "ما يطلب منك النموذج تعبئته. لا يراه سواك، ولا يُرسَل إلى العميل أبدًا."
   ],
   [
    "formReview.office.none",

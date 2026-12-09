@@ -23,7 +23,7 @@
    "Cambios en dos dispositivos",
    "Cambios en dos dispositivos",
    "Modifiche da due dispositivi",
-   "Modifié sur deux appareils",
+   "Modifications sur deux appareils",
    "Auf zwei Geräten geändert",
    "İki cihazda değiştirildi",
    "Diubah di dua perangkat",
@@ -130,13 +130,13 @@
    "services.duplicates.message",
    "Services list, the question after tapping services.duplicates.line (title duplicates.confirm.title): what merging does. The copy that stays is the first switched-on one in her list.",
    "The first copy of each stays, with its price and time. Visits, bookings and packages move to it. Records stay as written.",
-   "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão.",
-   "Fica a primeira cópia de cada serviço, com o preço e o tempo dela. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão.",
-   "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están.",
-   "Se conserva la primera copia de cada servicio, con su precio y tiempo. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están.",
+   "Fica a primeira cópia de cada serviço, com o preço e a duração dela. Atendimentos, agendamentos e pacotes passam para ela. Os registros continuam como estão.",
+   "Fica a primeira cópia de cada serviço, com o seu preço e duração. Atendimentos, marcações e pacotes passam para ela. Os registos continuam como estão.",
+   "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y paquetes pasan a esa copia. Los registros siguen como están.",
+   "Se conserva la primera copia de cada servicio, con su precio y duración. Las visitas, citas y bonos pasan a esa copia. Los registros siguen como están.",
    "Resta la prima copia di ogni servizio, con prezzo e durata. Visite, appuntamenti e pacchetti passano a quella copia. Le schede trattamento restano com’erano.",
    "La première copie de chaque prestation est conservée, avec son prix et sa durée. Visites, rendez-vous et forfaits y sont rattachés. Les fiches de soin restent telles quelles.",
-   "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete wechseln zu ihr. Einträge bleiben, wie sie sind.",
+   "Von jeder Leistung bleibt die erste Kopie, mit Preis und Dauer. Besuche, Termine und Pakete werden ihr zugeordnet. Einträge bleiben, wie sie sind.",
    "Her hizmetin ilk kopyası fiyatı ve süresiyle kalır. Ziyaretler, randevular ve paketler ona geçer. Uygulama kayıtları olduğu gibi kalır.",
    "Salinan pertama tiap layanan tetap ada, dengan harga dan durasinya. Kunjungan, janji temu, dan paket perawatan pindah ke salinan itu. Catatan perawatan tetap seperti semula.",
    "हर सेवा की पहली कॉपी अपनी कीमत और अवधि के साथ रहती है। विज़िट, अपॉइंटमेंट और पैकेज उसी पर आ जाते हैं। ट्रीटमेंट रिकॉर्ड जैसे लिखे हैं, वैसे ही रहते हैं।",
@@ -164,8 +164,8 @@
    "The first copy of each stays, with its color. Clients tagged with any copy keep the tag.",
    "Fica a primeira cópia de cada etiqueta, com a cor dela. Quem tinha qualquer cópia continua com a etiqueta.",
    "Fica a primeira cópia de cada etiqueta, com a sua cor. Quem tinha qualquer cópia mantém a etiqueta.",
-   "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta.",
-   "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquier copia mantiene la etiqueta.",
+   "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta.",
+   "Se conserva la primera copia de cada etiqueta, con su color. Quien tenía cualquiera de las copias mantiene la etiqueta.",
    "Resta la prima copia di ogni etichetta, con il suo colore. Chi aveva una delle copie mantiene l’etichetta.",
    "La première copie de chaque étiquette est conservée, avec sa couleur. Les clients qui avaient l’une des copies gardent l’étiquette.",
    "Von jeder Markierung bleibt die erste Kopie, mit ihrer Farbe. Wer eine der Kopien hatte, behält die Markierung.",
@@ -268,23 +268,23 @@
    "%@ randevu sayfanızdan yeni bir fotoğraf gönderdi.",
    "%@ mengirim foto baru lewat halaman pemesananmu.",
    "%@ ने आपके बुकिंग पेज से नई फ़ोटो भेजी है।",
-   "أرسل %@ صورة جديدة من صفحة الحجز."
+   "وصلتك صورة جديدة من %@ عبر صفحة الحجز."
   ],
   [
    "alerts.photo.likely",
    "Alerts, \"From your clients\", message of a row titled alerts.identity.title (\"Is this %@?\") (2026-12-08, D206): someone sent a photo of themselves from the booking page, and only the phone number links it to this client, so nothing is saved until the professional says yes. Buttons: alerts.identity.yes (\"Yes, it's %@\") and clientRecord.photoOffer.notNow.",
    "A photo from your booking page. Only the phone number matches.",
-   "Uma foto da sua página de agendamento. Só o número de telefone coincide.",
-   "Uma fotografia da sua página de marcações. Só o número de telefone coincide.",
-   "Una foto desde tu página de reservas. Solo coincide el número de teléfono.",
-   "Una foto desde tu página de reservas. Solo coincide el número de teléfono.",
-   "Una foto dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono.",
+   "Uma foto enviada pela sua página de agendamento. Só o número de telefone coincide.",
+   "Uma fotografia enviada pela sua página de marcações. Só o número de telefone coincide.",
+   "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono.",
+   "Una foto enviada desde tu página de reservas. Solo coincide el número de teléfono.",
+   "Una foto inviata dalla tua pagina di prenotazione. Corrisponde solo il numero di telefono.",
    "Une photo envoyée depuis votre page de réservation. Seul le numéro de téléphone correspond.",
-   "Ein Foto über deine Buchungsseite. Nur die Telefonnummer stimmt überein.",
+   "Foto über deine Buchungsseite erhalten. Nur die Telefonnummer stimmt überein.",
    "Randevu sayfanızdan gelen bir fotoğraf. Yalnızca telefon numarası eşleşiyor.",
    "Foto dari halaman pemesananmu. Hanya nomor teleponnya yang cocok.",
    "आपके बुकिंग पेज से आई फ़ोटो। सिर्फ़ फ़ोन नंबर मेल खाता है।",
-   "صورة من صفحة الحجز. رقم الهاتف وحده هو المتطابق."
+   "صورة وصلت عبر صفحة الحجز. يتطابق رقم الهاتف فقط."
   ],
   [
    "clients.doubled.line",
@@ -352,101 +352,101 @@
   ],
   [
    "account.delete.confirm.devices",
-   "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account. %lld is that count (always 2 or more). Deleting erases the account on every one of them. A fact before the irreversible tap.",
+   "Delete account, confirmation step, under account.delete.confirm.message (2026-12-08, L3, D217): replaces account.delete.confirm.otherDevices when the server counts two or more devices signed in to her account, this one included. %lld is that count (always 2 or more, so the one form never shows). Same voice as otherDevices (\"That includes…\"): deleting the account reaches every one of those devices. A fact before the irreversible tap.",
    {
-    "one": "This erases the account on %lld device.",
-    "other": "This erases the account on %lld devices."
+    "one": "That includes the %lld device signed in to this account.",
+    "other": "That includes the %lld devices signed in to this account."
    },
    {
-    "one": "Isso apaga a conta em %lld aparelho.",
-    "other": "Isso apaga a conta em %lld aparelhos."
+    "one": "Isso vale para o %lld aparelho conectado a esta conta.",
+    "other": "Isso vale para os %lld aparelhos conectados a esta conta."
    },
    {
-    "one": "Isto apaga a conta em %lld dispositivo.",
-    "other": "Isto apaga a conta em %lld dispositivos."
+    "one": "Isto inclui o %lld dispositivo com sessão iniciada nesta conta.",
+    "other": "Isto inclui os %lld dispositivos com sessão iniciada nesta conta."
    },
    {
-    "one": "Esto borra la cuenta en %lld dispositivo.",
-    "other": "Esto borra la cuenta en %lld dispositivos."
+    "one": "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta.",
+    "other": "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
    },
    {
-    "one": "Esto borra la cuenta en %lld dispositivo.",
-    "other": "Esto borra la cuenta en %lld dispositivos."
+    "one": "Esto incluye el %lld dispositivo con sesión iniciada en esta cuenta.",
+    "other": "Esto incluye los %lld dispositivos con sesión iniciada en esta cuenta."
    },
    {
-    "one": "L'account verrà cancellato su %lld dispositivo.",
-    "other": "L'account verrà cancellato su %lld dispositivi."
+    "one": "Vale per il %lld dispositivo collegato a questo account.",
+    "other": "Vale per i %lld dispositivi collegati a questo account."
    },
    {
-    "one": "Le compte sera effacé sur %lld appareil.",
-    "other": "Le compte sera effacé sur %lld appareils."
+    "one": "Cela vaut pour %lld appareil connecté à ce compte.",
+    "other": "Cela vaut pour les %lld appareils connectés à ce compte."
    },
    {
-    "one": "Das Konto wird auf %lld Gerät gelöscht.",
-    "other": "Das Konto wird auf %lld Geräten gelöscht."
+    "one": "Das gilt für %lld Gerät, das mit diesem Konto angemeldet ist.",
+    "other": "Das gilt für die %lld Geräte, die mit diesem Konto angemeldet sind."
    },
    {
-    "one": "Bu işlem hesabı %lld cihazda siler.",
-    "other": "Bu işlem hesabı %lld cihazda siler."
+    "one": "Bu hesapla oturum açılmış %lld cihaz buna dahildir.",
+    "other": "Bu hesapla oturum açılmış %lld cihazın tümü buna dahildir."
    },
    {
-    "other": "Ini menghapus akun di %lld perangkat."
+    "other": "Ini berlaku di %lld perangkat yang masuk ke akun ini."
    },
    {
-    "one": "इससे खाता %lld डिवाइस पर मिट जाएगा।",
-    "other": "इससे खाता %lld डिवाइस पर मिट जाएगा।"
+    "one": "यह इस खाते से साइन इन %lld डिवाइस पर लागू होता है।",
+    "other": "यह इस खाते से साइन इन सभी %lld डिवाइस पर लागू होता है।"
    },
    {
-    "zero": "سيُمحى الحساب من %lld جهاز.",
-    "one": "سيُمحى الحساب من جهاز واحد.",
-    "two": "سيُمحى الحساب من جهازين.",
-    "few": "سيُمحى الحساب من %lld أجهزة.",
-    "many": "سيُمحى الحساب من %lld جهازًا.",
-    "other": "سيُمحى الحساب من %lld جهاز."
+    "zero": "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب.",
+    "one": "ويشمل ذلك الجهاز الذي سُجِّل الدخول فيه بهذا الحساب.",
+    "two": "ويشمل ذلك الجهازين اللذين سُجِّل الدخول فيهما بهذا الحساب.",
+    "few": "ويشمل ذلك %lld أجهزة سُجِّل الدخول فيها بهذا الحساب.",
+    "many": "ويشمل ذلك %lld جهازًا سُجِّل الدخول فيها بهذا الحساب.",
+    "other": "ويشمل ذلك %lld جهاز سُجِّل الدخول فيها بهذا الحساب."
    }
   ],
   [
    "deletedElsewhere.title",
-   "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted on another of her devices, so this device can no longer open it. Title, short.",
-   "Erased on another device",
-   "Apagada em outro aparelho",
-   "Apagada noutro dispositivo",
-   "Se borró en otro dispositivo",
-   "Se borró en otro dispositivo",
-   "Cancellato su un altro dispositivo",
-   "Effacé sur un autre appareil",
-   "Auf einem anderen Gerät gelöscht",
-   "Başka bir cihazda silindi",
-   "Dihapus di perangkat lain",
-   "दूसरे डिवाइस पर मिटाया गया",
-   "مُحي على جهاز آخر"
+   "Full screen shown instead of the app (2026-12-08, L3, D217): her account was deleted (Delete account) on another of her devices, so this device can no longer open it. Title, short. The verb is the glossary's delete, as on the Delete account button.",
+   "Account deleted on another device",
+   "Conta excluída em outro aparelho",
+   "Conta eliminada noutro dispositivo",
+   "Cuenta eliminada en otro dispositivo",
+   "Cuenta eliminada en otro dispositivo",
+   "Account eliminato su un altro dispositivo",
+   "Compte supprimé sur un autre appareil",
+   "Konto auf einem anderen Gerät gelöscht",
+   "Hesap başka bir cihazda silindi",
+   "Akun dihapus di perangkat lain",
+   "खाता दूसरे डिवाइस पर हटा दिया गया",
+   "تم حذف الحساب من جهاز آخر"
   ],
   [
    "deletedElsewhere.message",
-   "Under deletedElsewhere.title: what happened, in one line. Her account was deleted on another device; what was left of it on this iPhone is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in).",
-   "Your account was deleted on another device, so it's erased here too.",
-   "Sua conta foi apagada em outro aparelho, então ela também sai deste.",
-   "A sua conta foi apagada noutro dispositivo, por isso também sai deste.",
-   "Tu cuenta se borró en otro dispositivo, así que también se borra aquí.",
-   "Tu cuenta se borró en otro dispositivo, así que también se borra aquí.",
-   "Il tuo account è stato cancellato su un altro dispositivo, quindi viene cancellato anche qui.",
-   "Votre compte a été supprimé sur un autre appareil, il est donc effacé ici aussi.",
-   "Dein Konto wurde auf einem anderen Gerät gelöscht, deshalb wird es auch hier gelöscht.",
-   "Hesabınız başka bir cihazda silindi, bu yüzden burada da siliniyor.",
-   "Akunmu dihapus di perangkat lain, jadi di sini juga dihapus.",
-   "आपका खाता दूसरे डिवाइस पर मिटा दिया गया है, इसलिए यहाँ से भी मिट जाएगा।",
-   "حُذف حسابك على جهاز آخر، لذا سيُمحى من هنا أيضًا."
+   "Under deletedElsewhere.title: the consequence on this iPhone, in one line. What was left of the account here (clients, records) is erased when she taps deletedElsewhere.done, then she is back at the start (sign up or sign in). Erase is the local-wipe verb of otherWorkspace.erase.",
+   "Your clients and their records are erased from this iPhone too.",
+   "Seus clientes e fichas também são apagados deste iPhone.",
+   "Os seus clientes e fichas também são apagados deste iPhone.",
+   "Tus clientes y sus fichas también se borran de este iPhone.",
+   "Tus clientes y sus fichas también se borran de este iPhone.",
+   "Anche i tuoi clienti e le loro schede vengono cancellati da questo iPhone.",
+   "Vos clients et leurs dossiers sont aussi effacés de cet iPhone.",
+   "Auch deine Kundschaft und alle Akten werden von diesem iPhone gelöscht.",
+   "Müşteri dosyalarınız bu iPhone’dan da silinir.",
+   "Semua klien dan berkasnya juga dihapus dari iPhone ini.",
+   "आपके क्लाइंट और उनके रिकॉर्ड इस iPhone से भी मिट जाएँगे।",
+   "تُمسح بيانات عملائك وسجلاتهم من هذا الـ iPhone أيضًا."
   ],
   [
    "deletedElsewhere.done",
-   "The one button of the 'Erased on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, like OK.",
+   "The one button of the 'Account deleted on another device' screen: she read it; erases what is left on this device and goes to the start. Acknowledgement, the same words as alerts.mailbox.imported.done.",
    "Got it",
    "Entendi",
    "Entendido",
    "Entendido",
    "Entendido",
    "Ho capito",
-   "J'ai compris",
+   "J’ai compris",
    "Verstanden",
    "Anladım",
    "Mengerti",

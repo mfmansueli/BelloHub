@@ -1329,6 +1329,54 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
   fotografare*, *Comment photographier*, *Wie fotografiert werden soll*, *Nasıl çekilecek*, *Cara memotret*, *फ़ोटो कैसे लेनी
   है*, *طريقة التصوير*).
 
+### 4.21 Her two devices and the copies (LANG-52, translator, decided 2026-12-09)
+
+The words of D206, D208, D209, D211, D215 and D217 (multi-device.json, fix-import-key.json, go-online-minimums.json), as
+shipped. English master first; these are the localizations' calls.
+
+- **Device** (glossary row "device"): pt-BR *aparelho* in the app, the everyday word for her iPhone or iPad (*Seu outro
+  aparelho*, *Conta excluída em outro aparelho*); the booking pages' *Esquecer este dispositivo* (the browser idiom a
+  client knows) and the legal texts keep *dispositivo*. pt-PT, es, it *dispositivo*, fr *appareil*, de *Gerät*, tr
+  *cihaz*, id *perangkat*, hi *डिवाइस*, ar *جهاز* (this iPhone: *هذا الـ iPhone*). The other device's version of a visit
+  (D209) is each language's *version* (*versão, versión, versione, version, Version, sürüm, versi, संस्करण*), except ar
+  *نسخة*: *الإصدار* (glossary "version") is a form's numbered release, and a visit saved twice is a copy.
+- **Merge (D208, D211) is the client merge screen's verb**, letter for letter (clientMerge.title, glossary row
+  "merge"): pt-BR *Mesclar*, pt-PT *Juntar*, es *Combinar*, it *Unisci*, fr *Fusionner*, de *Zusammenführen*, tr
+  *Birleştir*, id *Gabungkan*, hi *मिलाएँ*, ar *دمج*: the copies of a service or tag and a client on her list twice say
+  the same word, and clients.doubled.message quotes the button. Where the imperative would read as the sentence's own
+  verb, the label is quoted in the language's marks (it «Unisci», tr, id, hi “ ”, ar «دمج»); pt, es, fr and de read
+  the bare infinitive as the subject (*Mesclar mostra os dois antes*). Toasts take its participle (*Cópias mescladas*,
+  pt-PT *Cópias juntadas* as *Perfis juntados*, *Copie unite*, *Kopien zusammengeführt*).
+- **Keep both agrees with "copies"** (duplicates.confirm.title), also when the question is about a doubled client: pt
+  *Manter as duas*, es *Conservar las dos*, it *Tienile entrambe*, ar *الإبقاء على النسختين*; fr *Garder les deux*, de
+  *Beide behalten*, hi *दोनों रखें*, id *Pertahankan keduanya* have no gender. tr keep-choices in a dialog are the
+  jussive *kalsın* (*İkisi de kalsın*, *Bu sürüm kalsın*), as *Eskisi kalsın* and *Böyle kalsın* already are.
+- **A service's time is its duration.** A text that names what a service has uses the field's word (*Duração,
+  Duración, Durata, Durée, Dauer, Süre, Durasi, अवधि, المدة*), never pt/es *tempo/tiempo*, though the English master
+  says "time".
+- **Where she sees clients** (goOnline.add.place) uses the words of its Booking page row (readiness.place): it *dove
+  incontri i clienti*, fr *où vous exercez*, de *wo deine Termine stattfinden*, ar *مكان تقديم الخدمة*; never a verb of
+  receiving (*ricevi, recevez, empfängst, استقبال*), which leaves out home visits. ar puts a page online with *نشر*.
+- **ar: a client's name is never the subject right after a verb.** A verb before `%@` or `{name}` must agree with
+  that person (*أرسلت سارة*), and the app cannot know it, so the thing becomes the subject and she the receiver:
+  *وصلتك صورة جديدة من %@ عبر صفحة الحجز.* (as *تصلك رسالة من {name}*, §4.5). Older keys that still put a masculine
+  verb before the name (bookingRequest.subtitle, rescheduleRequest.subtitle, alerts.activity.bookedAtLimit,
+  alerts.overlap.message, waitlist.chooseTime.message) change when they are next touched.
+- **Screen names in running text**: hi and ar quote them (*इसे “फ़ॉर्म” में खोलें*, *في «النماذج»*), as
+  forms.saved.where does; bare, hi *फ़ॉर्म में* reads "in the form". tr writes the typographic apostrophe after a name
+  (*Formlar’da*, *iPhone’dan*); new fr and it keys follow LANG-16 and LANG-21 (*J’ai compris*, *Jusqu’à*), and
+  deletedElsewhere.done keeps the words of alerts.mailbox.imported.done.
+- **The client's Details label** on her own question (web `cl10.details`, D198) is the noun of *If yes, ask for
+  details* and of `cl4.details` (LANG-51): fr *Précisions*, de *Nähere Angaben*, id *Keterangan*, ar *التفاصيل*.
+- **Smaller calls.** es-MX *llenar* (not *completar*) a form, also in her own block's line; de *schriftlich*, not *in
+  Worten*; fr a scanned form is *le formulaire papier* with *un schéma à annoter*; the opening words of a form are it
+  *Due parole*, fr *Quelques mots*, id *Kata pengantar*, ar *كلمة*.
+
+`LANG-52` rules in scripts/check-strings.py fail on pt-BR *dispositivo* in the app, on a duplicates.keep that does not
+agree with the copies (pt, es, it, ar), on a clientMerge.title or clients.doubled.message without the verb of
+duplicates.merge (`SAME_VERB`), and on a deletedElsewhere.done that differs from alerts.mailbox.imported.done
+(`SAME_WORDS`).
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
