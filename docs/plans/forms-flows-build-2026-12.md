@@ -1,0 +1,311 @@
+# Forms, consents and documents: build plan (2026-12)
+
+The owner approved the canvas on 2026-12-08: `design/prototype/formularios-fluxos-2026-12/index.html` (branch `design/forms-flows-canvas`).
+This plan is enough to build it without re-reading every artboard. Artboard ids (F1, W7-assinar, ...) point into the canvas.
+Build the **simplified flow** (group 0 and the map). Ignore the screens in the canvas appendix "Removidas na simplificação"
+(F2a, F2b, I1, F3a, A26, I5, I6, I7, F8b, F9a, F9g, W1a, W1b, W7a, W7b, W7c, A19b, A23b-espera): they are kept there only to show what was cut and why.
+
+Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-link-contract.md, docs/plans/forms-contract.md.
+Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
+the canvas is a draft.
+
+## P1 progress (flow/forms-p1, w37-forms-p1)
+
+Resume from the first unticked line. Each line is one commit. D-rows: D217 was taken by L3 (multi-device), so P1's rows are D218 (More row, F1), D219 (one detail), D220 (send to WhatsApp), D221 (gallery), D222 (FilterMenu only where long); the other phases' numbers in section 4 shift by one too (take the next free number when you add them).
+
+- [x] 0. Plan copied into this worktree with this list.
+- [ ] 1. IntelligenceButton: the `apple.intelligence` symbol beside the name, IntelligencePalette gradient, only when available.
+- [ ] 2. More row "Forms and consents" + subtitle (M1); F1 inline title, two create buttons + AI door, sections (health, forms, consents, drafts, archived collapsed), toolbar search, empty state F1e (`FormsLibrarySections`).
+- [ ] 3. Gallery (A20a): New form / New consent open it with Blank first; FilterMenu by profession; NewFormSheet removed.
+- [ ] 4. Detail (F6): Send as the main action, usage counts, Edit, See as the client sees it; the health detail (A19-detalhe) gets its usage line. "Fill in here" waits for P4 (no in-person mode yet).
+- [ ] 5. Send: from Forms "Who is it for?" picks the client and opens her chat at once; from the record no "To"/"Change" row; the sheet closes once her chat opened (F6-para, F8a).
+- [ ] 6. Record Documents (A23a): check the two parts and the Kept filter against the canvas.
+- [ ] 7. Strings (forms-p1.json, 14 localizations drafted), D-rows, DESIGN.md, docs/flows, PROGRESS (copywriter + translator marks).
+- [ ] 8. Unit tests + UI tests (FormsUITests, FormsCreateUITests, FormPageUITests, FormsSendUITests, FormSendUITests, FormTemplatesUITests, DocumentsKeptFilterUITests); fast + only; zero warnings.
+
+Left for later phases or a follow-up: F8a multi-select ("O quê" with the health form and the service's consent ticked), consent templates (A20b) content, Versões and "Sugerido nos serviços" on F6 (P3/P8), "Preencher aqui" (P4).
+
+## 1. Approved decisions
+
+1. **More › "Formulários e consentimentos".** In More, the row uses the forms area icon with the subtitle "Perguntas e termos para o cliente".
+   The same name is F1's title. It is an inline title, because the large title would wrap (German is the longest: "Formulare und Einwilligungen"). (M1, F1)
+2. **F1 layout.**
+   - Two half-width buttons, "Novo formulário" and "Novo consentimento", with the Apple Intelligence door full width below them.
+   - Sections: Ficha de saúde, Formulários, Consentimentos, Rascunhos, Arquivados (collapsed at the end).
+   - Search is a toolbar button that opens the native search field. There is no "···" button.
+   - Empty state F1e. (F1, F1s, F1e)
+3. **Creating opens the gallery directly.** Both buttons open the gallery (A20a) with "Em branco" first, then the models of her profession.
+   The FilterMenu picks the profession. The "Em branco or model" chooser is gone. (A20a, A20c-filtro, A20b)
+4. **One detail for every form and consent (F6).**
+   - Enviar and Preencher aqui; usage counts; Editar; Versões (consents only); Sugerido nos serviços (consents); Ver como o cliente vê.
+   - The ··· menu has Arquivar, Duplicar and Apagar. Apagar removes only the template: signed or answered documents stay on the record. (F6, A25)
+5. **The health form opens the same kind of detail (A19-detalhe), with Enviar.**
+   - Its setup becomes "Perguntas que você pede" (A19a, today's topic switches), with the help line "Ligue os assuntos que todo cliente novo responde."
+   - There is no versions page for the health form: answers record their version internally. "Perguntar de novo a cada" stays. (A19-detalhe, A19a)
+6. **Sending goes straight to WhatsApp.**
+   - From F1/F6, Enviar asks "Para quem?" in the app's client picker (F6-para).
+   - From a client's record, F8a shows only "O quê", with the health form and the service's suggested consent already ticked.
+   - Both open that client's WhatsApp chat with the text ready, with SMS as the fallback. There is no "link ready" screen. (F6-para, F8a)
+7. **Apple Intelligence path.**
+   - The AI door opens a native Menu with Escanear, Fotos and Arquivos (F1-ia; the same door is in F7). Then the native scanner (A21a) and reading with progress (F3b).
+   - **The review is the editor (F3c).**
+     - At the top, "Tipo: Formulário ▾" is already set to the suggestion. The Pro labels sit in that menu (D197).
+     - Each item shows the paper snippet it came from. Fields for the professional only are marked, and every unused line is listed as "Não usado".
+     - The review ends with an "Adicionar" row that opens a Menu: Pergunta, Seção, Fotos, Arquivos, Assinatura.
+   - Salvar leads to the detail (F6).
+   - The `apple.intelligence` symbol shows only when the iPhone has Apple Intelligence; without it, the same steps run by rules.
+   - Nothing leaves the iPhone. (F1-ia, A21a, F3b, F3c, F3c-tipo, F3c-mais, "O que o Apple Intelligence faz aqui" note)
+8. **A consent read from paper (F5c).**
+   - The wording is OCR text, kept verbatim and never rewritten by AI. Low-confidence words are highlighted, and signature, initials and date lines become switches.
+   - AI only suggests the kind. The text hash (ConsentTextHash) is taken from the text she saves.
+   - F5a offers "Escanear papel" and "De um arquivo". F5b is the attached-document mode, with initials on every page. (F5a, F5b, F5c)
+9. **Consent editor rules.**
+   - Name and signature are always asked. Selfie, the separate image-use tick and initials are her choices.
+   - Saving a sent consent with other words makes a new version. She sees who signed which version first. (F5a, A24a, A24b, F15b)
+10. **The signature always has its own screen and is never inside a scroll.**
+    - **Web.** Landscape is the main layout (W7-assinar).
+      - In portrait, a short hint shows a rotating-phone icon ("Vire o celular para ter mais espaço"). The icon stays still under Reduce Motion.
+      - Turning the phone keeps the strokes, scaled. A website can suggest rotation but not force it.
+    - **App.** The app turns the screen to landscape by itself for this screen only, and back after "Pronto" (F9e-assinar).
+    - **The rest of the sequence.** "Pronto" goes straight to the front camera when a selfie is asked (W7-selfie, F9e-selfie). It comes back with both thumbnails, and each has its own "Refazer".
+    - **Assinar.** It stays disabled until everything is done. A one-line hint says what is missing.
+    - This applies to W5 (signature at the end of a form) too. (W7, W7-assinar, W7-assinar-retrato, W7-selfie, W7-feito, W5, F9e, F9e-assinar, F9e-selfie)
+11. **In-person client mode.**
+    - It opens directly, with no start screen, under the header "Para Ana · Devolver no fim". There are no tabs and no way back to the record.
+    - The questions, photos and files use the same pieces as the web.
+    - Face ID appears at Devolver. After 2 minutes idle the mode locks and keeps a draft. (F9b–F9f, F9h)
+12. **Web, for any phone and any browser.**
+    - **First page (W1).** It shows who sent it, how long it takes, the privacy line and the native language select, with the first question right below.
+    - **Questions.** One question per page, with the part label (W2a, W2b).
+    - **Photos and files.** They go through the browser's file input, which needs no permission (W3a, W3b, W4).
+    - **Review before sending.** W6a shows only for forms with more than one part; W6b is the confirmation.
+    - **Consent.** It is one page for reading and choosing (W7). The selfie camera is a sheet (W7d). After signing come W7f and the client's copy (W7g).
+    - **Camera help by browser.**
+      - W7e-1 to W7e-4 cover iPhone Safari, iPhone with another browser, Android, and unknown or desktop.
+      - Every variant has "Tentar de novo" and "Usar o app da câmera" (a file input with `capture="user"`).
+    - **Link states.** Expired (W8a), already answered (W8b), cancelled (W8c), offline draft (W8d). W9 is the health form with the previous answers filled in.
+    - The page never assumes a device or a browser.
+13. **Link statuses: 4 chips.**
+    - Esperando, whose line reads "enviado ontem · aberto hoje 9:12 · 3 de 8"; Para revisar; Guardado ("Respondido or Assinado · aqui or por link"); Vencido, with Reenviar, which opens WhatsApp.
+    - Cancelado leaves the list.
+    - A chip shows only when it adds something: inside "Esperando" only Vencido has one, and inside "Guardados" none does.
+    - The server records "opened". A link lasts 30 days, as today (FORM_LINK_DAYS; the canvas's 7 was not chosen by the owner), and "Lembrar" goes to "Para enviar" after 2 days. (A23a, A23b-filtro, A28, lifecycle table, W8a)
+14. **Reviewing.**
+    - Opening the answers (F16) marks them reviewed and clears the Alert. There is no "Marcar como revisado".
+    - The push has generic text and opens F16 directly (A27). Alerts has a "Respostas para revisar" section (F12).
+15. **Filters.** The app's FilterMenu is used only where a list can pass about 6 items: Guardados (A23a, above 5 documents of 2 kinds) and the gallery (A20a).
+    There is none on F1, F12, A28 or "Esperando".
+16. **Documents on the record.**
+    - A23a has two parts, Esperando and Guardados.
+    - F7 › Adicionar has the AI door and two blocks: "Enviar para o celular do cliente" and "Fazer agora no seu iPhone". The second opens client mode directly.
+    - It also covers: a file (A22a); an allergy test with a 24, 48 or 72 h reminder (A22b); a signed paper (A21b); the details A23c to A23f; the PDF (F17).
+17. **The booking page never asks for a signature.** This replaces D200 (W10a, W10c).
+    Accepting a new client, or saving one in the app, suggests "Enviar ficha de saúde" (A30).
+18. **Care moments.**
+    - **Antes de começar (F13).** It shows the health form and the service's consent. There are no chips, and what is missing has its button.
+    - **Depois da visita (F14).** Aftercare text, and follow-up photos in N days by link.
+    - **Returning client.** The health form older than 6 months suggests an update, with the previous answers filled in (F15a, W9); a changed consent shows "Nova versão" (F15b).
+    - **Service (F18).** "Sugerido" holds only a consent and an aftercare text. There is no suggested form.
+19. **Empty, loading and error states.** These are F1e, A29a (skeleton, no spinner), A29b (sending queued offline, nothing lost) and A29c.
+20. **The UI test hooks and the 44 pt targets stay as they are.** Every new element gets an accessibility id (`<screen>.<element>`) and VoiceOver labels.
+
+## 2. Phases (in build order; each ships and tests on its own)
+
+Size: S ≈ 1 agent-day, M ≈ 2–3, L ≈ 4–6. Each phase ends with `scripts/test.sh fast` + the listed UI classes (`only`), zero warnings,
+DESIGN.md and the `docs/flows/` rows updated, the copy through the copywriter then the translator, and a commit before long test runs.
+
+### P0. Bugs (S). Ship first, alone.
+1. **The health row opens its detail.** `BelloHub/Screens/Forms/Rows/FormsHealthRow.swift` calls `route = .health` from
+   `FormsLibraryList.swift:19` and `FormsLibraryContentView.swift:125`. In `Support/FormsRoute.swift` + `FormsHostPresenter.swift` (`.health` → `FormTemplatesView`):
+   - Add a `.healthDetail` route to a new `Screens/Forms/Health/HealthFormDetailView.swift` (+ ViewModel) with Enviar, Preencher aqui, usage, and
+     "Perguntas que você pede" → the existing `Screens/Health/FormTemplates/FormTemplatesView`.
+   - Retitle that screen (`forms.health.title` → new key `formTemplates.askTitle`) and add the help line (`formTemplates.askHelp`).
+   - P0 ships the detail with Enviar through the existing `Shared/FormLink/FormSendSheet`. P1 swaps that for the direct WhatsApp path.
+2. **"Em branco" in Pedir assinatura opens the consent editor.**
+   - The blank entry in the consent request (`Shared/FormLink/FormSendNewFormView.swift`, `FormSendFormList.swift`, key
+     `formsNew.blank` / `formsStart.blank`) must present `Forms/Consent/ConsentEditorSheet`, not the form builder.
+   - Check `Forms/Sheets/NewFormSheet.swift` and `Cards/FormsNewCard.swift` for the same mix-up.
+3. **iCloud files are downloaded before they are read.** Today no file importer uses `NSFileCoordinator`.
+   - Add one helper, `Managers/Documents/CoordinatedFileReading.swift` (behind a protocol), that coordinates the read and triggers the download (`startDownloadingUbiquitousItem`).
+   - Use it in `Managers/Documents/FormTextReader.swift`, `SystemConsentDocumentReader.swift`, `Managers/Import/SystemImportFileReader.swift`,
+     `Screens/Health/Sheets/PaperSourcePicker.swift`, `Screens/Forms/Import/FormImportContentView.swift` and `Screens/Clients/Import/ImportClientsViewModel.swift`.
+   - Show a "Baixando do iCloud…" state.
+- **Tests.**
+  - Unit: `FormsHostTests` (route), a new `HealthFormDetailViewModelTests`, and `CoordinatedFileReadingTests` (fake coordinator).
+  - UI: `FormTemplatesUITests`, `FormSendUITests`, `FormImportUITests`.
+- **Risk.** Low. iCloud can't be faked in the simulator, so the iCloud check is in the owner session.
+
+### P1. Organization (M).
+- **Screens:** M1, F1, F1s, F1e, A20a, A20c-filtro, F6, F6-para, F8a, A23a (sections, chips stay until P6), A25, A19-detalhe, A19a.
+- **App.**
+  - `Screens/More/MoreView.swift` (row `more.row.forms` → new name + subtitle key `more.row.forms.subtitle`).
+  - `Screens/Forms/FormsLibraryContentView.swift`, `FormsLibraryList.swift`, `FormsLibraryViewModel.swift`: sections, the two create buttons, the AI door slot, the inline title and the toolbar search.
+  - The empty state: `Cards/FormsNewCard.swift`.
+  - **Gallery.** `Sheets/NewFormSheet.swift` is replaced: the create buttons open the gallery with "Em branco" first.
+    - Use `Components/FormTemplateStrip.swift`, `Sheets/FormTemplatePreviewSheet.swift` and `DesignSystem/Components/FilterMenu.swift` (profession only).
+  - **Detail.** `Forms/Page/FormPageContentView.swift` / `FormPageViewModel.swift` become the F6 pattern (Enviar, Preencher aqui, usage, Versões for consents).
+  - **Send.** The new `Shared/FormLink/FormSendClientPicker` reuses `Shared/ClientRecord/ClientPickerSheet.swift`.
+    - The record flow `FormSendSheet` / `FormSendContentView` / `FormSendViewModel*` drops the "Para", "Trocar" and "Como" parts.
+    - Sending goes through `Managers/Messaging/MessageService.swift` + `SystemMessageSender.swift` (direct WhatsApp, SMS fallback).
+  - **Record.** The two parts of the documents list: `Screens/Clients/Profile/Documents/ClientDocumentsSection.swift`, `ClientProfileView+Documents.swift`.
+- **Server:** none.
+- **Strings (draft keys):** `more.row.forms` (new value), `more.row.forms.subtitle`, `forms.create.form`, `forms.create.consent`, `forms.gallery.blank`,
+  `forms.detail.send`, `forms.detail.fillHere`, `forms.detail.usage.*`, `formSend.who.title` ("Para quem?").
+- **Tests.**
+  - Unit: `FormsLibraryViewModelTests` (sections, search), `FormPageViewModelTests`, `FormSendViewModel` tests (record context = what only), and snapshot tests for the F1 rows and F6 (`FormsSnapshotTests`).
+  - UI: `FormsUITests`, `FormsCreateUITests`, `FormPageUITests`, `FormsSendUITests`, `ClientWhatsAppUITests`, `DocumentsKeptFilterUITests`.
+- **Docs.** DESIGN.md (screen inventory, More row) and `docs/flows/clients.md` (forms rows).
+- **Risk.** Medium. Many screens share `FormSend*`, so keep the record path and the forms path in one ViewModel with a context enum.
+
+### P2. Apple Intelligence (L). Coordinate with `flow/form-import-fidelity`, which owns the reading and drafting of imports.
+- **Screens:** F1-ia, A21a, F3b, F3c, F3c-tipo, F3c-mais, F5c (the scan-to-text side), symbol notes.
+- **App.**
+  - The menu on `DesignSystem/Components/IntelligenceButton.swift` (add `Image(systemName: "apple.intelligence")` with the IntelligencePalette gradient, shown only when the model is available) in F1 and in F7.
+  - Import: `Screens/Forms/Import/FormImportView.swift`, `FormImportContentView.swift`, `FormImportViewModel.swift`, `FormImportReviewView.swift`, `FormImportHealthReviewView.swift`.
+  - **Kind picker.** `FormImportKindView.swift` stops being a step and becomes the Tipo menu in the review, with the D197 Pro labels.
+  - **"Adicionar".** The row at the end of the review reuses the builder's add menu (`Forms/Builder/FormBuilderAddTiles.swift` items as a Menu).
+  - **Salvar** routes to the detail (P1).
+  - Reading: `Managers/Documents/*` (`FormTextReader`, `VisionDocumentScanning`, `DocumentScannerSheet`, `AppleIntelligenceFormDraftModel`, `UnavailableFormDraftModel`, `WordDocumentRenderer`).
+  - **F5c.** OCR only, the text goes into `Forms/Consent/ConsentEditorView`, low-confidence ranges are kept from Vision's confidence, signature, initials and date lines become switches, and the hash is taken from the saved text.
+- **Server:** none.
+- **Strings:** `formImport.kind.label` ("Tipo"), `formImport.add`, `formImport.unused` ("Não usado"), `consentScan.check` ("Confira o texto: foi lido do papel."), `ai.menu.scan/photos/files`.
+- **Tests.**
+  - Unit: `BelloHubTests/Screens/Forms/Import/*` (kind picker, unused lines kept, every line accounted for) and the F5c rules (`ConsentEditorRules`, verbatim text, highlight ranges) with `ScriptedFormTextReader`.
+  - UI: `FormImportUITests` (scripted scanner and model).
+- **Risk.** High. This touches the import branch's files: merge `flow/form-import-fidelity` first, or agree on file ownership before starting.
+
+### P3. Consent editor (M).
+- **Screens:** F5a, F5b, A24a, A24b, F15b.
+- **App:** `Screens/Forms/Consent/ConsentEditorView.swift`, `ConsentEditorViewModel.swift`, `Support/ConsentEditorRules.swift`, `ConsentEditorSheet.swift`.
+  - Text or attached document (`Managers/Documents/ConsentDocumentReading.swift`, `SystemConsentDocumentReader.swift`), initials per page, the separate image-use tick.
+  - Versions and who signed which: `Models/Record/ConsentRecord.swift`, `ConsentSignature.swift`, `Models/Forms/PublicConsent.swift`, `Managers/Forms/FormVersionProviding.swift`.
+- **Server/contract.** If the attached document and initials are new fields, update `firebase/functions/src/contracts/forms.ts` (published consent) and `limits.ts` (document bytes) together with `docs/plans/forms-link-contract.md`.
+  - The sealed envelope carries the initials, the image-use tick and the text version: `Models/Inbox/ConsentSignaturePayload.swift` ↔ `web/src/routes/form/consent/types.ts`.
+- **Strings:** `consentEditor.imageUse`, `consentEditor.initials`, `consentEditor.newVersion.*`, `consentVersions.whoSigned`.
+- **Tests.**
+  - Unit: `BelloHubTests/Screens/Forms/Consent/*` (new version only when sent text changes), the payload round-trip, and `firebase/functions/test/unit/formLinks.test.ts` and `web/test/unit/form-link.test.ts` for the contract.
+  - UI: `ConsentByLinkUITests`.
+- **Risk.** Medium. Contract changes must ship server first, then the page, then the app.
+
+### P4. In-person client mode (L). Needs P3.
+- **Screens:** F9b, F9c, F9d, F9e, F9e-assinar, F9e-selfie, F9f, F9h; the record entry F7 "Fazer agora" and F6 "Preencher aqui".
+- **App.**
+  - New `Screens/ClientMode/`: View, ViewModel, `Support/ClientModeRules.swift` for idle time (2 min, injected `now`), the draft, and Devolver.
+  - The signature screen in `Screens/ClientMode/Signature/`, landscape-only through `Managers/Device/OrientationLock.swift` + `SupportFiles/AppDelegate.swift`.
+  - The selfie sheet reuses the camera from the client photo flow.
+  - Face ID at Devolver through `Managers/Lock/AppLockService.swift` / `LocalAuthenticationBiometrics.swift`.
+  - Saving to the record through `MailboxService+Consents.swift` patterns (same `ConsentRecord`).
+- **Server:** none. Everything stays on the iPhone vault.
+- **Strings:** `clientMode.header` ("Para {name} · Devolver no fim"), `clientMode.return`, `clientMode.locked`, `signature.title`, `signature.clear`, `signature.done`, `signature.typeName`, `selfie.now`, `sign.missing.*`.
+- **Tests.**
+  - Unit: `ClientModeRulesTests` (idle lock, missing items, Assinar enabled).
+  - UI: a new `ClientModeUITests` (`-uiTesting` hook that fakes biometrics and orientation), `TreatmentFlowUITests` (Assinar aqui from F13).
+- **Risk.** Medium–high: orientation and Face ID differ on device, so this is in the owner session.
+
+### P5. Web (L). Can run in parallel with P1.
+- **Screens:** W1, W2a, W2b, W3a, W3b, W4, W5, W6a, W6b, W7, W7-assinar, W7-assinar-retrato, W7-selfie, W7-feito, W7d, W7e-1..4, W7f, W7g, W8a–W8d, W9.
+- **Web.**
+  - `web/src/routes/form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `IntakePage.tsx` (first page merged, native language `<select>`), `QuestionCard.tsx`, `useStepFocus.ts`.
+  - Photos and files: `requests/PhotoStep.tsx`, `FileStep.tsx`, `uploadQueue.ts` (file input, no permission).
+  - Consent: `consent/ConsentLinkPage.tsx`, `ConsentPage.tsx` (one page), `SignaturePad.tsx` (own screen, landscape layout, scaled strokes on rotation), `signature.ts`, `signatureImage.ts`, `SelfieCamera.tsx`.
+  - Camera help: `device.ts` (per-browser steps from the user agent and platform, a generic line when unknown), `PhoneHandoff.tsx` (QR).
+  - Link states: `LinkStates.tsx`, `LinkEnded.tsx`.
+  - Strings in `web/src/i18n/*.json` (all 14).
+- **Server:** none beyond P6, but the 7-day expiry text must match P6.
+- **Tests.**
+  - Unit: `web/test/unit/form-link.test.ts`, `form-requests.test.ts`, and a new `device.test.ts` (user-agent table → steps).
+  - E2E: `form-link.spec.ts`, `form-requests.spec.ts`, `photo.spec.ts`, `rtl.spec.ts`, `languages.spec.ts`, and a new `consent-sign.spec.ts` (portrait hint, rotation keeps strokes, Assinar disabled until done, Android viewport).
+- **Risk.** Medium. Test on a real Android and on Chrome for iPhone (owner session).
+
+### P6. Statuses and Alerts (M). Needs P1.
+- **Screens:** A23a chips, A28, F12, F16, A27, lifecycle table, W8a.
+- **App.**
+  - Chips: `Models/Forms/FormReviewRules.swift`, `Models/Messages/MessageDeliveryState.swift`, `Screens/Clients/Profile/Documents/ClientDocumentRow.swift`, `Shared/FormLink/FormLinkStatusView.swift`, `Screens/More/Support/StatusChip.swift` (or a shared chip).
+  - Opening marks reviewed: `Forms/Review/FormResponseReviewViewModel.swift`, `Models/Forms/FormResponse.swift`.
+  - Alerts: `Screens/Alerts/AlertsContentView.swift` + a "Respostas para revisar" section.
+  - Reminders: `Managers/SendQueue/SendQueueService.swift`, `Screens/SendQueue/*`.
+  - Push: `Managers/Push/NotificationTapService.swift` opens F16.
+- **Server.**
+  - `firebase/functions/src/public/getFormLinkContext.ts` records "opened" (`lib/formLinks.ts`, `lib/docs.ts`).
+  - The app reads it through `contracts/forms.ts`.
+  - `config/limits.ts` `FORM_LINK_DAYS` goes from 30 to 7 (this is a mailbox-life decision, so check `FORM_LINK_PURGE_DAYS`).
+  - `owner/cancelFormLink.ts` is unchanged.
+- **Strings:** `linkStatus.waiting`, `linkStatus.toReview`, `linkStatus.kept`, `linkStatus.expired`, `linkStatus.line` ("enviado {sent} · aberto {opened} · {done} de {total}").
+- **Tests.**
+  - Unit: `FormReviewRules` and status mapping tests, and `firebase/functions/test/unit/formLinks.test.ts` (opened).
+  - UI: `FormsReviewUITests`, `FormAnswerReviewUITests`, `MailboxAlertsUITests`, `SendQueueUITests`.
+- **Risk.** Medium. The server deploy goes first; the app must accept links without "opened".
+
+### P7. Booking page (S–M).
+- **Screens:** W10a (removed step), W10c, A30.
+- **Web:** `web/src/routes/form/consent/BookingConsentStep.tsx` (remove), `IntakePage.tsx`, `web/src/routes/booking/ConfirmedStep.tsx`.
+- **App.**
+  - `Managers/Booking/VaultPublishingSource.swift`, `Models/Booking/Publishing/PublishPayloads.swift`, `PublishInputs.swift`: stop publishing the booking consent.
+  - The accept flow suggests "Enviar ficha de saúde": `Screens/Alerts/Rows/BookingRequestAlertRow.swift` and the client save in `Screens/Clients/Form/*`.
+- **Server:** `publishPortal`/`publishProfile` contract field removal in `contracts/owner.ts`. Old pages ignore the missing field (no users yet: no back-compat needed).
+- **Tests.**
+  - Web: `booking.spec.ts`, `sealed.spec.ts`.
+  - App: `BookingStatusUITests`, `BookingPageReviewUITests`.
+  - Unit: publish payload tests.
+- **Risk.** Low.
+
+### P8. Care moments (M). Needs P1 + P6.
+- **Screens:** F13, F14, F15a, F15b, F18, F17.
+- **App.**
+  - `Screens/Treatment/TreatmentFlowViewModel+BeforeVisit.swift` (F13 without chips), `TreatmentFlowViewModel+Closing.swift` / `+FollowUp.swift` (F14).
+  - The returning client: `Screens/Health/ClientHealthViewModel.swift`, `Support/ClientHealthStart.swift`.
+  - The service "Sugerido" (consent and aftercare only): `Screens/Services/*` and `Managers/Forms/FormsService.swift`.
+  - The PDF: `Managers/Print/*`.
+- **Server:** none.
+- **Strings:** `beforeVisit.*`, `afterVisit.aftercare`, `afterVisit.followUpPhotos`, `service.suggested.consent`, `service.suggested.aftercare`, `health.update.suggest`.
+- **Tests.**
+  - Unit: `TreatmentFlowViewModel` before-visit and closing tests, and the health update rule (more than 6 months, injected `now`).
+  - UI: `BeforeVisitUITests`, `TreatmentFlowUITests`, `HealthUITests`.
+- **Risk.** Low–medium.
+
+## 3. Estimates, parallel runs, owner session
+
+| Phase | Size | Can run with |
+|---|---|---|
+| P0 Bugs | S | alone, first |
+| P1 Organization | M | P5 |
+| P5 Web | L | P1 |
+| P2 Apple Intelligence | L | P3 (after flow/form-import-fidelity merges) |
+| P3 Consent editor | M | P2 |
+| P4 Client mode | L | P6 |
+| P6 Statuses and Alerts | M | P4 |
+| P7 Booking page | S–M | P8 |
+| P8 Care moments | M | P7 |
+
+Waves (max 2 agents): P0 → (P1 ∥ P5) → (P2 ∥ P3) → (P4 ∥ P6) → (P7 ∥ P8). Total ≈ 25–35 agent-days; run `full` at each wave end and `audit` once at the end.
+
+**Owner session (one, booked, after P6; about 45 min).** On his iPhone and on one Android phone:
+1. A PDF from iCloud Drive, not downloaded, imports (P0).
+2. Scan a real paper form and a real consent: review, Tipo, Não usado, Salvar (P2).
+3. "Preencher aqui": the screen turns sideways for the signature, the selfie follows, Face ID at Devolver, the idle lock (P4).
+4. Enviar opens his WhatsApp chat with the text ready (P1).
+5. As a client, on an Android with Chrome and on an iPhone with Chrome:
+   - Open a link and send a photo with the file input.
+   - Deny the camera and follow the help.
+   - Sign in portrait and in landscape (P5).
+6. "Aberto" shows on the link line; open the answers and see the Alert clear (P6).
+
+## 4. D-rows to add (next free number: D217; D216 and below are taken on other branches)
+
+| D | Decision | Artboards |
+|---|---|---|
+| D217 | More row and F1 title are "Formulários e consentimentos" (inline title); F1 = two create buttons + one AI door + sections; search is a toolbar button | M1, F1, F1s |
+| D218 | Every form and consent, the health form included, opens one detail with Enviar and Preencher aqui | F6, A19-detalhe |
+| D219 | Sending opens the client's WhatsApp with the text ready; from Forms it asks "Para quem?"; from the record only "O quê" | F6-para, F8a |
+| D220 | Creating opens the gallery with "Em branco" first; no separate chooser | A20a |
+| D221 | Apple Intelligence path: native menu; the review is the editor (Tipo picker, "Não usado", "Adicionar"); Salvar → detail | F1-ia, F3c, F3c-tipo, F3c-mais |
+| D222 | A consent from paper is OCR text, verbatim, with low-confidence highlights; AI only suggests the kind | F5c |
+| D223 | The signature always has its own screen, landscape first (web suggests, app turns), selfie right after; Assinar disabled with a hint | W7-assinar, F9e-assinar |
+| D224 | In-person client mode opens directly; Face ID at Devolver; 2-minute idle lock keeps a draft | F9b, F9f, F9h |
+| D225 | Four link statuses (Esperando, Para revisar, Guardado, Vencido); "opened" recorded by the server; links last 30 days (unchanged); Lembrar after 2 days | A23a, A28 |
+| D226 | Opening the answers marks them reviewed; the push opens the review | F16, A27 |
+| D227 | The health form has no visible versions; versions are for consents only | A19a, A24a |
+| D228 | The booking page never asks for a signature (replaces D200); a new client gets "Enviar ficha de saúde" | W10c, A30 |
+| D229 | A service suggests a consent and an aftercare text only | F18 |
+| D230 | The client page never assumes a phone or browser: per-browser camera help, the file input fallback, first page merged, W6a only with parts, consent on one page | W1, W7, W7e-1..4 |
+| D231 | FilterMenu only where a list can pass ~6 items (Guardados, gallery) | A23a, A20a |
