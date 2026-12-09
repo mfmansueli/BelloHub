@@ -670,7 +670,8 @@
     "other": "{count} files"
   },
   "cl11.text.label": "Consent text from {name}",
-  "cl11.original": "See the original (PDF)",
+  "cl11.page": "Page {n} of {total}",
+  "cl11.initial": "Initial this page",
   "cl11.who.legend": "Who is this for?",
   "cl11.who.me": "Me",
   "cl11.who.minor": "Someone under 18",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "the checkbox",
   "cl11.missing.signature": "the signature",
   "cl11.missing.selfie": "the selfie",
+  "cl11.missing.initials": "your initials on every page",
   "cl11.redo": "Redo",
   "cl11.sign.row": "Signature",
   "cl11.sign.rowHint": "Tap to sign",

@@ -670,7 +670,8 @@
     "other": "{count} fichiers"
   },
   "cl11.text.label": "Texte du consentement de {name}",
-  "cl11.original": "Voir l’original (PDF)",
+  "cl11.page": "Page {n} sur {total}",
+  "cl11.initial": "Parapher cette page",
   "cl11.who.legend": "Pour qui est-ce ?",
   "cl11.who.me": "Pour moi",
   "cl11.who.minor": "Une personne de moins de 18 ans",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "la case cochée",
   "cl11.missing.signature": "la signature",
   "cl11.missing.selfie": "le selfie",
+  "cl11.missing.initials": "votre paraphe sur chaque page",
   "cl11.redo": "Refaire",
   "cl11.sign.row": "Signature",
   "cl11.sign.rowHint": "Touchez pour signer",

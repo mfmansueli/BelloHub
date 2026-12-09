@@ -670,7 +670,8 @@
     "other": "{count} Dateien"
   },
   "cl11.text.label": "Text der Einwilligung von {name}",
-  "cl11.original": "Original ansehen (PDF)",
+  "cl11.page": "Seite {n} von {total}",
+  "cl11.initial": "Seite abzeichnen",
   "cl11.who.legend": "Für wen ist das?",
   "cl11.who.me": "Für mich",
   "cl11.who.minor": "Für eine Person unter 18",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "das Häkchen",
   "cl11.missing.signature": "die Unterschrift",
   "cl11.missing.selfie": "das Selfie",
+  "cl11.missing.initials": "Ihr Kürzel auf jeder Seite",
   "cl11.redo": "Wiederholen",
   "cl11.sign.row": "Unterschrift",
   "cl11.sign.rowHint": "Zum Unterschreiben tippen",

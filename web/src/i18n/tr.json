@@ -670,7 +670,8 @@
     "other": "{count} dosya"
   },
   "cl11.text.label": "{name} kişisinin onam metni",
-  "cl11.original": "Orijinali gör (PDF)",
+  "cl11.page": "Sayfa {n}/{total}",
+  "cl11.initial": "Bu sayfayı paraf et",
   "cl11.who.legend": "Kimin için?",
   "cl11.who.me": "Kendim için",
   "cl11.who.minor": "18 yaşından küçük biri için",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "onay işareti",
   "cl11.missing.signature": "imza",
   "cl11.missing.selfie": "selfie",
+  "cl11.missing.initials": "her sayfada parafınız",
   "cl11.redo": "Yeniden yap",
   "cl11.sign.row": "İmza",
   "cl11.sign.rowHint": "İmzalamak için dokunun",

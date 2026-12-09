@@ -131,7 +131,7 @@ export class Mock {
   seedFormLink(
     slug: string,
     kind: 'custom' | 'health' | 'requests' | 'consent' | 'signed',
-    state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean } = {},
+    state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean; document?: boolean } = {},
   ): Promise<{ token: string; linkId: string }> {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }

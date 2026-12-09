@@ -31,4 +31,8 @@ export interface ConsentDraft {
   readonly typedSignature: boolean;
   /** The selfie as a JPEG (base64), when the consent asks for one. */
   readonly selfie: string | null;
+  /** D227: the pages of her document she initialled (page 0 first), with when (ISO). */
+  readonly initials: Readonly<Record<number, string>>;
+  /** D227: the separate image-use tick, unticked at the start; she may sign without it. */
+  readonly imageUse: boolean;
 }

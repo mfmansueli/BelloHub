@@ -490,9 +490,23 @@ export interface PublicConsent {
   readonly consentID: string;
   readonly version: number;
   readonly title: string;
+  /** Her words; empty when her document (`document`) is what she asks the client to read (D227). */
   readonly text: string;
+  /** The hash of everything signed (the text, the image-use words and the pages, D228): echoed, never computed here. */
   readonly textHash: string;
   readonly asksSelfie: boolean;
+  /** D227: her own words for a separate image-use tick; the client may sign without it. */
+  readonly imageUse?: string;
+  /** D227: the client initials every page of the document. */
+  readonly asksInitials?: boolean;
+  /** D227: her own document, as pictures of its pages (`getConsentPage` serves each one). */
+  readonly document?: ConsentDocument;
+}
+
+/** D227: her document as the app drew it: each page a JPEG of at most 1600 px, in order. */
+export interface ConsentDocument {
+  readonly fileName?: string;
+  readonly pages: readonly { readonly sha256: string; readonly width: number; readonly height: number }[];
 }
 
 /** D188 (D): the visit a link was sent for, so the page says which appointment it is about. */

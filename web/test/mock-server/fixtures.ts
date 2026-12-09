@@ -128,6 +128,19 @@ export const CONSENT = {
   text: 'I understand that microneedling can leave the skin red for two days.\n\nI will tell Maria about any medicine I take.',
 } as const;
 
+/**
+ * D227: the same consent as her own document: two pages (the smallest JPEG there is, twice under different names),
+ * initials on every page, and a separate image-use tick in her words.
+ */
+export const CONSENT_DOCUMENT = {
+  fileName: 'termo-peeling.pdf',
+  imageUse: 'I allow Maria to use photos of my treatment on her page.',
+  pages: [
+    '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+    '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+  ],
+} as const;
+
 export interface Scenario {
   readonly slug: string;
   readonly profile: (inboxKey: InboxKey) => WireProfile;

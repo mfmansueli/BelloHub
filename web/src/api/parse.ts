@@ -22,6 +22,7 @@ import type {
   PhotoPurpose,
   TextInput,
   ProfessionalLite,
+  ConsentDocument,
   PublicConsent,
   PublicForm,
   PublicFormQuestion,
@@ -566,7 +567,10 @@ export function parsePublicConsent(raw: unknown): PublicConsent {
   const value = record(raw);
   const words = value['text'];
   const hash = value['textHash'];
-  if (typeof words !== 'string' || words === '' || typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) bad();
+  const document = value['document'] === undefined ? undefined : parseConsentDocument(value['document']);
+  if (typeof words !== 'string' || (words === '' && document === undefined) || typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) bad();
+  const imageUse = value['imageUse'];
+  if (imageUse !== undefined && (typeof imageUse !== 'string' || imageUse === '')) bad();
   return {
     consentID: text(value['consentID']),
     version: whole(value['version']),
@@ -574,6 +578,35 @@ export function parsePublicConsent(raw: unknown): PublicConsent {
     text: words,
     textHash: hash,
     asksSelfie: value['asksSelfie'] === true,
+    ...(imageUse === undefined ? {} : { imageUse }),
+    // Initials ride only on a document (D227): without pages there is nothing to initial.
+    ...(document !== undefined && value['asksInitials'] === true ? { asksInitials: true } : {}),
+    ...(document === undefined ? {} : { document }),
+  };
+}
+
+/** D227: one page of her document, a JPEG as base64; anything that is not one is a server error, never shown. */
+export function parseConsentPage(raw: unknown): string {
+  const value = record(raw);
+  const data = value['data'];
+  if (value['contentType'] !== 'image/jpeg' || typeof data !== 'string' || !data.startsWith('/9j/')) bad();
+  return data;
+}
+
+/** D227: her document's pages, in order: each with the hash and the size the app drew it at. */
+function parseConsentDocument(raw: unknown): ConsentDocument {
+  const value = record(raw);
+  const pages = value['pages'];
+  if (!Array.isArray(pages) || pages.length === 0) bad();
+  const fileName = value['fileName'];
+  return {
+    ...(typeof fileName === 'string' && fileName !== '' ? { fileName } : {}),
+    pages: pages.map((item) => {
+      const page = record(item);
+      const sha256 = page['sha256'];
+      if (typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256)) bad();
+      return { sha256, width: whole(page['width']), height: whole(page['height']) };
+    }),
   };
 }
 

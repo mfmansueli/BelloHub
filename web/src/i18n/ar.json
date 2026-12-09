@@ -758,7 +758,8 @@
     "other": "{count} ملف"
   },
   "cl11.text.label": "نص الموافقة من {name}",
-  "cl11.original": "عرض النسخة الأصلية (PDF)",
+  "cl11.page": "الصفحة {n} من {total}",
+  "cl11.initial": "وقّع بالأحرف الأولى",
   "cl11.who.legend": "لمن هذه الموافقة؟",
   "cl11.who.me": "لي",
   "cl11.who.minor": "لشخص دون 18 عامًا",
@@ -821,6 +822,7 @@
   "cl11.missing.agree": "علامة الموافقة",
   "cl11.missing.signature": "التوقيع",
   "cl11.missing.selfie": "صورة السيلفي",
+  "cl11.missing.initials": "أحرفك الأولى في كل صفحة",
   "cl11.redo": "إعادة",
   "cl11.sign.row": "التوقيع",
   "cl11.sign.rowHint": "يُرجى اللمس للتوقيع",

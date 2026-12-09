@@ -4,7 +4,7 @@
 // professional's own text, signed on its own page; its rules and its `consentSignature` payload are at the end.
 
 import type { FormContext, FormLinkContext, FormQuestion, PublicConsent } from '../../api/types';
-import type { AnswerValue, ConsentSignaturePayload, IntakePayload } from '../../crypto/envelope';
+import type { AnswerValue, ConsentInitial, ConsentSignaturePayload, IntakePayload } from '../../crypto/envelope';
 
 export interface IntakeState {
   readonly answers: Readonly<Record<string, AnswerValue>>;
@@ -102,6 +102,10 @@ export interface ConsentState {
   readonly signaturePng?: string;
   /** The front-camera photo as a JPEG, base64; asked only when the consent says so. */
   readonly selfieJpeg?: string;
+  /** D227: the pages of her document she initialled, when the consent asks for initials. */
+  readonly initials?: readonly ConsentInitial[];
+  /** D227: the separate image-use tick (her professional's own words); signing without it is allowed. */
+  readonly imageUse?: boolean;
 }
 
 export const EMPTY_CONSENT: ConsentState = { agreed: false, signedName: '', isForMinor: false };
@@ -109,7 +113,20 @@ export const EMPTY_CONSENT: ConsentState = { agreed: false, signedName: '', isFo
 /** The limits the app (`ConsentSignature`, `ConsentGuardian`) and the server (`CONSENT`) hold, in decoded bytes. */
 export const CONSENT_LIMITS = { nameChars: 120, signatureBytes: 64 * 1024, selfieBytes: 400 * 1024, selfieSide: 1024 } as const;
 
-export type ConsentProblem = 'agree' | 'name' | 'relation' | 'signature' | 'selfie';
+export type ConsentProblem = 'initials' | 'agree' | 'name' | 'relation' | 'signature' | 'selfie';
+
+/** D227: the consent asks for initials on every page of its document; how many pages that is (0: none asked). */
+export function initialsAsked(consent: PublicConsent): number {
+  return consent.asksInitials === true ? (consent.document?.pages.length ?? 0) : 0;
+}
+
+/** Every page of the document has her initials, once each, when the consent asks for them. */
+export function hasEveryInitial(initials: readonly ConsentInitial[] | undefined, consent: PublicConsent): boolean {
+  const pages = initialsAsked(consent);
+  if (pages === 0) return true;
+  const done = new Set((initials ?? []).filter((initial) => initial.page >= 0 && initial.page < pages).map((initial) => initial.page));
+  return done.size === pages;
+}
 
 /** The decoded size of a base64 string (standard alphabet, with or without padding). */
 export function base64Bytes(base64: string): number {
@@ -118,11 +135,12 @@ export function base64Bytes(base64: string): number {
 }
 
 /**
- * What stands between her and "Sign", in the page's order: the box, a full name (two words at least, like a signature
+ * What stands between her and "Sign", in the page's order: her initials on every page when asked (D227), the box, a full name (two words at least, like a signature
  * on paper), for a minor the guardian's relation, the drawing, and the selfie when the consent asks for one.
  */
 export function consentProblems(state: ConsentState, consent: PublicConsent): ConsentProblem[] {
   const problems: ConsentProblem[] = [];
+  if (!hasEveryInitial(state.initials, consent)) problems.push('initials');
   if (!state.agreed) problems.push('agree');
   const name = state.signedName.trim();
   if (name.split(/\s+/u).filter((word) => word !== '').length < 2 || name.length > CONSENT_LIMITS.nameChars) problems.push('name');
@@ -164,6 +182,8 @@ export function buildConsentSignaturePayload(state: ConsentState, consent: Publi
     ...(state.isForMinor ? { guardian: { name, relation: state.relation ?? 'otherGuardian' } } : {}),
     signaturePng: state.signaturePng,
     ...(consent.asksSelfie && state.selfieJpeg !== undefined ? { selfieJpeg: state.selfieJpeg } : {}),
+    ...(initialsAsked(consent) > 0 ? { initials: [...(state.initials ?? [])].filter((initial) => initial.page < initialsAsked(consent)).sort((a, b) => a.page - b.page) } : {}),
+    ...(consent.imageUse === undefined ? {} : { imageUse: state.imageUse === true }),
     agreedAt: (state.agreedAt ?? input.now).toISOString(),
     submittedAt: input.now.toISOString(),
   };

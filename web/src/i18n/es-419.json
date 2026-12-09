@@ -670,7 +670,8 @@
     "other": "{count} archivos"
   },
   "cl11.text.label": "Texto del consentimiento de {name}",
-  "cl11.original": "Ver el original (PDF)",
+  "cl11.page": "Página {n} de {total}",
+  "cl11.initial": "Poner mis iniciales",
   "cl11.who.legend": "¿Para quién es?",
   "cl11.who.me": "Para mí",
   "cl11.who.minor": "Alguien menor de 18 años",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "la casilla",
   "cl11.missing.signature": "la firma",
   "cl11.missing.selfie": "la selfie",
+  "cl11.missing.initials": "tus iniciales en cada página",
   "cl11.redo": "Rehacer",
   "cl11.sign.row": "Firma",
   "cl11.sign.rowHint": "Toca para firmar",

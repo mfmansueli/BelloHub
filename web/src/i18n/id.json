@@ -648,7 +648,8 @@
     "other": "{count} file"
   },
   "cl11.text.label": "Teks persetujuan dari {name}",
-  "cl11.original": "Lihat aslinya (PDF)",
+  "cl11.page": "Halaman {n} dari {total}",
+  "cl11.initial": "Paraf halaman ini",
   "cl11.who.legend": "Untuk siapa?",
   "cl11.who.me": "Untuk saya",
   "cl11.who.minor": "Seseorang di bawah 18 tahun",
@@ -706,6 +707,7 @@
   "cl11.missing.agree": "centang",
   "cl11.missing.signature": "tanda tangan",
   "cl11.missing.selfie": "swafoto",
+  "cl11.missing.initials": "paraf Anda di setiap halaman",
   "cl11.redo": "Ulangi",
   "cl11.sign.row": "Tanda tangan",
   "cl11.sign.rowHint": "Ketuk untuk tanda tangan",

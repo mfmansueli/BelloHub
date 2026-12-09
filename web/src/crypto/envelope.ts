@@ -230,6 +230,12 @@ export interface FormItemPayload {
  * Kind `consentSignature` (D188 G4, D191): she read the consent (`version`, `textHash` of the words shown), agreed,
  * typed her full name (a guardian's for a minor) and drew her signature; a selfie when the consent asks for one.
  */
+/** D227: one page she initialled: its place in the document and when (ISO). */
+export interface ConsentInitial {
+  readonly page: number;
+  readonly at: string;
+}
+
 export interface ConsentSignaturePayload {
   readonly schema: 1;
   /** The consent link it was signed on; absent when a booking's page asked for it (G7, D200: then `bookingId`). */
@@ -245,6 +251,10 @@ export interface ConsentSignaturePayload {
   readonly signaturePng: string;
   /** The front-camera photo as a JPEG, base64 (no location). */
   readonly selfieJpeg?: string;
+  /** D227: when she initialled each page of the document (page 0 first), when the consent asks for initials. */
+  readonly initials?: readonly ConsentInitial[];
+  /** D227: the separate image-use tick, only when the consent has one: true = she allowed it, false = she did not. */
+  readonly imageUse?: boolean;
   readonly agreedAt: string;
   readonly submittedAt: string;
 }

@@ -4,8 +4,9 @@
 // form link's own.
 
 import type { JSX } from 'preact';
-import { useRef, useState } from 'preact/hooks';
+import { useCallback, useRef, useState } from 'preact/hooks';
 
+import { api } from '../../../api/client';
 import type { ApiError } from '../../../api/errors';
 import type { FormLinkContext, InboxKey, PublicConsent, SealedEnvelope } from '../../../api/types';
 import { useFormHistory } from '../../../app/formHistory';
@@ -57,6 +58,8 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
       setRound((value) => value + 1);
     },
   });
+  // D227: her document's pages, through this link only; one function for the page's life, so a page loads once.
+  const loadPage = useCallback((page: number) => api.getConsentPage(token, page), [token]);
   const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
 
   if (answered) return <LinkAnswered professional={pro} kind="consent" />;
@@ -148,6 +151,7 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
         key={round}
         professional={pro}
         consent={consent}
+        loadPage={loadPage}
         visit={link.visit}
         step={steps.step}
         onStep={steps.move}

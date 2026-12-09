@@ -670,7 +670,8 @@
     "other": "{count} फ़ाइलें"
   },
   "cl11.text.label": "{name} का सहमति टेक्स्ट",
-  "cl11.original": "मूल दस्तावेज़ देखें (PDF)",
+  "cl11.page": "पेज {n}/{total}",
+  "cl11.initial": "पेज पर इनिशियल करें",
   "cl11.who.legend": "यह किसके लिए है?",
   "cl11.who.me": "मेरे लिए",
   "cl11.who.minor": "18 साल से कम उम्र के किसी व्यक्ति के लिए",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "टिक",
   "cl11.missing.signature": "हस्ताक्षर",
   "cl11.missing.selfie": "सेल्फ़ी",
+  "cl11.missing.initials": "हर पेज पर इनिशियल",
   "cl11.redo": "फिर से करें",
   "cl11.sign.row": "हस्ताक्षर",
   "cl11.sign.rowHint": "हस्ताक्षर के लिए टैप करें",

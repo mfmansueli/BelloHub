@@ -659,6 +659,67 @@ test.describe('a consent by link (D223: one page, the signature on its own scree
   });
 });
 
+test.describe('a consent as her own document (D227: pages, initials, image use)', () => {
+  test('the pages show as pictures, each page is initialled, the image use is a separate tick, and both are sealed @core', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const link = await mock.seedFormLink(slug, 'consent', { document: true });
+    await open(page, `/f/${link.token}`);
+    await expect(page.getByTestId('cl11-text')).toHaveCount(0);
+    await expect(page.getByTestId('cl11-page-0').locator('img')).toHaveAttribute('alt', words('cl11.page', { n: 1, total: 2 }));
+    await expect(page.getByTestId('cl11-page-1').locator('img')).toBeVisible();
+    await expect(page.getByTestId('cl11-image-use')).not.toBeChecked();
+
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await tap(page, 'cl11-agree');
+    await signOnScreen(page);
+    // The initials are still missing: "Sign" stays dimmed and says so; a press takes her to the first page left.
+    await expect(page.getByTestId('cl11-missing')).toContainText(words('cl11.missing.initials'));
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('cl11-initial-0')).toBeFocused();
+
+    await page.getByTestId('cl11-initial-0').click();
+    await expect(page.getByTestId('cl11-initial-0')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('cl11-initial-1').click();
+    await expect(page.getByTestId('cl11-missing')).toHaveCount(0);
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+
+    const sealed = await signature(mock, slug);
+    expect(sealed['initials']).toEqual([expect.objectContaining({ page: 0 }), expect.objectContaining({ page: 1 })]);
+    // She signed without the image use: it travels as "no", never left out.
+    expect(sealed['imageUse']).toBe(false);
+  });
+
+  test('a page that did not load offers Try again on its own, and the image-use tick travels as yes', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    let failFirst = true;
+    await page.route('**/api/getConsentPage', async (route, request) => {
+      const body = JSON.parse(request.postData() ?? '{}') as { data?: { page?: number } };
+      if (failFirst && body.data?.page === 1) {
+        failFirst = false;
+        await route.abort();
+        return;
+      }
+      await route.continue();
+    });
+    const link = await mock.seedFormLink(slug, 'consent', { document: true });
+    await open(page, `/f/${link.token}`);
+    await expect(page.getByTestId('cl11-page-0').locator('img')).toBeVisible();
+    await page.getByTestId('cl11-page-retry-1').click();
+    await expect(page.getByTestId('cl11-page-1').locator('img')).toBeVisible();
+
+    await page.getByTestId('cl11-initial-0').click();
+    await page.getByTestId('cl11-initial-1').click();
+    await tap(page, 'cl11-image-use');
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await tap(page, 'cl11-agree');
+    await signOnScreen(page, 'typed');
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+    expect((await signature(mock, slug))['imageUse']).toBe(true);
+  });
+});
+
 test.describe('the signature screen', () => {
   test.skip(({ lowEnd }) => lowEnd, 'the page is the same');
 

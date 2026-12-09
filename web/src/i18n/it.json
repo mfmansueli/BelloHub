@@ -670,7 +670,8 @@
     "other": "{count} file"
   },
   "cl11.text.label": "Testo del consenso di {name}",
-  "cl11.original": "Vedi l’originale (PDF)",
+  "cl11.page": "Pagina {n} di {total}",
+  "cl11.initial": "Sigla questa pagina",
   "cl11.who.legend": "Per chi è?",
   "cl11.who.me": "Per me",
   "cl11.who.minor": "Una persona con meno di 18 anni",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "la spunta",
   "cl11.missing.signature": "la firma",
   "cl11.missing.selfie": "il selfie",
+  "cl11.missing.initials": "la tua sigla su ogni pagina",
   "cl11.redo": "Rifai",
   "cl11.sign.row": "Firma",
   "cl11.sign.rowHint": "Tocca per firmare",

@@ -381,6 +381,12 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 
 /* F3, the consent: her text as she wrote it (line breaks kept), the finger signature and the selfie (D191). */
 .consent-text p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+/* D227 (F5b): her own document, page by page as pictures, each ending with its number and "Initial this page". */
+.consent-page { margin: 0; overflow: hidden; }
+.consent-page img, .consent-page-gap { display: block; inline-size: 100%; block-size: auto; background: var(--surface); }
+.consent-page-gap { display: flex; align-items: center; justify-content: center; border-radius: 0; }
+.consent-page-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-block-start: 1px solid var(--hairline); }
+.initial-button[aria-invalid='true'] { border-color: var(--coral-text); }
 .sig-pad { position: relative; inline-size: 100%; aspect-ratio: 3; border-radius: var(--radius-input); border: 1.5px solid var(--field-border); background: var(--surface); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
 .sig-pad svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 .sig-ink { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }

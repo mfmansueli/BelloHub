@@ -670,7 +670,8 @@
     "other": "{count} ficheiros"
   },
   "cl11.text.label": "Texto do consentimento de {name}",
-  "cl11.original": "Ver o original (PDF)",
+  "cl11.page": "Página {n} de {total}",
+  "cl11.initial": "Rubricar esta página",
   "cl11.who.legend": "Para quem é?",
   "cl11.who.me": "Para mim",
   "cl11.who.minor": "Alguém com menos de 18 anos",
@@ -729,6 +730,7 @@
   "cl11.missing.agree": "a caixa marcada",
   "cl11.missing.signature": "a assinatura",
   "cl11.missing.selfie": "a selfie",
+  "cl11.missing.initials": "a sua rubrica em cada página",
   "cl11.redo": "Refazer",
   "cl11.sign.row": "Assinatura",
   "cl11.sign.rowHint": "Toque para assinar",

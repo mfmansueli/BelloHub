@@ -12,6 +12,7 @@ import {
   formLinkView,
   parseBookingOutcome,
   parseCancelled,
+  parseConsentPage,
   parseConfirmed,
   parseFound,
   parseGate,
@@ -95,6 +96,8 @@ export interface Api {
   getFormLinkContext(token: string): Promise<FormLinkContext>;
   /** `link: 'form'` when the token is a form link's; a booking's token sends no `link` (the server's default). */
   submitSealed(token: string, envelope: SealedEnvelope, link?: 'booking' | 'form'): Promise<void>;
+  /** D227: one page of a consent link's document, a JPEG as base64. */
+  getConsentPage(token: string, page: number): Promise<string>;
 }
 
 export function createApi(transport: Transport): Api {
@@ -174,6 +177,10 @@ export function createApi(transport: Transport): Api {
 
     submitSealed: async (token, envelope, link) => {
       await transport.call('submitSealed', { token, envelope, ...(link === 'form' ? { link } : {}) });
+    },
+
+    getConsentPage: async (token, page) => {
+      return parseConsentPage(await transport.call('getConsentPage', { token, page }));
     },
   };
 }

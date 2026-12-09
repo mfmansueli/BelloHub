@@ -14,7 +14,7 @@ import { useEffect, useState } from 'preact/hooks';
 
 import type { LinkVisit, ProfessionalLite, PublicConsent } from '../../../api/types';
 import { useFormatter } from '../../../app/context';
-import { Button, ExternalLink } from '../../../components/Button';
+import { Button } from '../../../components/Button';
 import { Segmented } from '../../../components/Choices';
 import { StatusLine } from '../../../components/Feedback';
 import { TextField } from '../../../components/Field';
@@ -28,7 +28,8 @@ import { focusFirstInvalid } from '../../../lib/focusInvalid';
 import { OfflineLine } from '../OfflineLine';
 import { VisitLine } from '../VisitLine';
 import { useStepFocus } from '../useStepFocus';
-import { EMPTY_CONSENT, MAX_NAME, afterSignature, consentProblems, hasConsentDraft, hasSignature, signedConsent, type ConsentProblem } from './consentRules';
+import { ConsentDocumentPages } from './ConsentDocumentPages';
+import { EMPTY_CONSENT, MAX_NAME, afterSignature, consentProblems, hasConsentDraft, hasSignature, signedConsent, togglingInitial, type ConsentProblem } from './consentRules';
 import { SelfieCamera } from './SelfieCamera';
 import { signaturePng, typedSignaturePng } from './signatureImage';
 import { SignatureScreen, SignatureThumb } from './SignatureScreen';
@@ -37,8 +38,8 @@ import type { ConsentDraft, ConsentStep, GuardianRelation } from './types';
 interface Props {
   readonly professional: ProfessionalLite;
   readonly consent: PublicConsent;
-  /** Her original file (a PDF), when she shared it with the consent. */
-  readonly originalUrl?: string | undefined;
+  /** D227: one page of her document, a JPEG as base64 (the link's `getConsentPage`). */
+  readonly loadPage?: (page: number) => Promise<string>;
   /** The visit the link was sent for (plan D1). */
   readonly visit?: LinkVisit | undefined;
   /** The step shown and the ways to another: the browser's history holds them (formHistory). */
@@ -67,6 +68,7 @@ const RELATION_KEYS: Readonly<Record<GuardianRelation, string>> = {
   otherGuardian: 'cl11.relation.guardian',
 };
 const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
+  initials: 'cl11.missing.initials',
   relation: 'cl11.err.relation',
   signerName: 'cl11.err.name',
   agree: 'cl11.err.agree',
@@ -75,6 +77,7 @@ const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
 };
 /** The words of each missing thing in the one-line hint ("Still needed: your full name and the signature."). */
 const MISSING_KEYS: Readonly<Record<ConsentProblem, string>> = {
+  initials: 'cl11.missing.initials',
   relation: 'cl11.missing.relation',
   signerName: 'cl11.missing.name',
   agree: 'cl11.missing.agree',
@@ -82,7 +85,7 @@ const MISSING_KEYS: Readonly<Record<ConsentProblem, string>> = {
   selfie: 'cl11.missing.selfie',
 };
 
-export function ConsentPage({ professional, consent, originalUrl, visit, step, onStep, onReplace, busy, problem, lead, languages = false, onSign, onDraft }: Props): JSX.Element {
+export function ConsentPage({ professional, consent, loadPage, visit, step, onStep, onReplace, busy, problem, lead, languages = false, onSign, onDraft }: Props): JSX.Element {
   const { t } = useI18n();
   const format = useFormatter();
   const [draft, setDraft] = useState<ConsentDraft>(EMPTY_CONSENT);
@@ -206,14 +209,25 @@ export function ConsentPage({ professional, consent, originalUrl, visit, step, o
         </Title>
       </div>
       <VisitLine startsAt={visit?.startsAt} timeZone={visit?.timeZone} />
-      <section class="card consent-text" aria-label={t('cl11.text.label', { name })} data-testid="cl11-text">
-        {/* Her words, exactly as she wrote them: line breaks kept, her language's direction. */}
-        <p dir="auto">{consent.text}</p>
-      </section>
-      {originalUrl === undefined ? null : (
-        <ExternalLink href={originalUrl} class="link-button" testId="cl11-original">
-          {t('cl11.original')}
-        </ExternalLink>
+      {consent.text === '' ? null : (
+        <section class="card consent-text" aria-label={t('cl11.text.label', { name })} data-testid="cl11-text">
+          {/* Her words, exactly as she wrote them: line breaks kept, her language's direction. */}
+          <p dir="auto">{consent.text}</p>
+        </section>
+      )}
+      {consent.document === undefined || loadPage === undefined ? null : (
+        <section aria-label={t('cl11.text.label', { name })}>
+          <ConsentDocumentPages
+            document={consent.document}
+            asksInitials={consent.asksInitials === true}
+            initials={draft.initials}
+            onInitial={(page) => {
+              setDraft((current) => togglingInitial(current, page, new Date()));
+            }}
+            showMissing={tried && problems.includes('initials')}
+            loadPage={loadPage}
+          />
+        </section>
       )}
       <div class="stack">
         <p class="legend" id="cl11-who-label">
@@ -244,6 +258,19 @@ export function ConsentPage({ professional, consent, originalUrl, visit, step, o
         >
           {draft.forMinor ? t('cl11.agreeGuardian') : t('cl11.agree')}
         </TickBox>
+        {consent.imageUse === undefined ? null : (
+          // D227: a separate tick in her professional's own words; signing without it is allowed.
+          <TickBox
+            checked={draft.imageUse}
+            onChange={(imageUse) => {
+              set({ imageUse });
+            }}
+            id="cl11-image-use"
+            testId="cl11-image-use"
+          >
+            <bdi dir="auto">{consent.imageUse}</bdi> <span class="meta">({t('common.optional')})</span>
+          </TickBox>
+        )}
         {draft.forMinor ? (
           <>
             <TextField label={t('cl11.guardianName')} id="cl11-signer-name" autoComplete="name" value={draft.signerName} onInput={(signerName) => { set({ signerName }); }} maxLength={MAX_NAME} sensitive error={shown('signerName')} testId="cl11-signer-name" />
