@@ -62,8 +62,8 @@ enum AccountRules {
     }
 
     /// The device count the delete confirmation says (L3, "That includes the 2 devices signed in to this account"):
-    /// only a known number of two or more. One (this iPhone alone), none (no push token yet) or a server that could not say keeps the
-    /// sentence without a number, which is true either way.
+    /// only a known number of two or more. One (this iPhone alone), none (no push token yet) or a server that could
+    /// not say keeps the sentence without a number, which is true either way.
     static func devicesToErase(_ signedIn: Int?) -> Int? {
         guard let signedIn, signedIn >= 2 else { return nil }
         return signedIn
