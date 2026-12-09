@@ -19,6 +19,7 @@ struct FormsHostPresenter: ViewModifier {
                 case .archived: ArchivedFormsView()
                 case .healthDetail: HealthFormDetailView()
                 case .health: FormTemplatesView()
+                case .consentVersions(let formID): ConsentVersionsView(formID: formID)
                 }
             }
             .belloSheet(item: $host.builder, onDismiss: host.builderDismissed) { route in

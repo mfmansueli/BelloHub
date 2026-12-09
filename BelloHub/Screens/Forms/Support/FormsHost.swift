@@ -156,6 +156,11 @@ final class FormsHost {
 
     // MARK: - Consents (D188 G)
 
+    /// A24b: who signed which version.
+    func showVersions(_ form: CustomForm) {
+        route = .consentVersions(formID: form.formID)
+    }
+
     /// A blank form in the builder, a blank consent in its editor, or her copy of a template.
     private func make(_ choice: GalleryChoice) {
         switch choice {

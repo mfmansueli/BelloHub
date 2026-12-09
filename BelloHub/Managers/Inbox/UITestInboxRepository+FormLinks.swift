@@ -9,6 +9,12 @@ import Foundation
 /// D132 in UI tests: a fixed 22-character token per form link, so a test can find the exact link; cancelling always
 /// works, unless the test asks for no connection (`-uiFormFailure offline`).
 extension UITestInboxRepository {
+    /// Every page is taken at once, so a document consent sends like any other.
+    func putConsentPages(_ pages: [ConsentPageUpload]) async throws -> [String] {
+        if FormUITestFailure.offline.isAsked { throw BookingRepositoryError.unreachable }
+        return []
+    }
+
     func createFormLink(
         linkId: String, content: FormLinkContent, visit: FormLinkVisit?
     ) async throws -> FormLinkAddress {

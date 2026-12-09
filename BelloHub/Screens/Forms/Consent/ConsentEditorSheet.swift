@@ -17,6 +17,7 @@ struct ConsentEditorSheet: View {
 
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile: ProfileService?
+    @Environment(FormLinkService.self) private var links: FormLinkService?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -25,7 +26,7 @@ struct ConsentEditorSheet: View {
                 viewModel: ConsentEditorViewModel(
                     form: form ?? start(now: Date()), rule: rule, forms: forms,
                     paper: imported.map { ConsentPaperRules.reading(of: $0.layout) },
-                    reader: form == nil ? FormImportView.reader() : nil
+                    reader: form == nil ? FormImportView.reader() : nil, links: links
                 ),
                 onSaved: onSaved
             )

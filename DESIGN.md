@@ -2075,6 +2075,17 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   words around it, the word in `coralText`, and a native menu of the other readings and "Keep as it is"
   (`consentEditor.check.<id>`); "Found on the paper, not copied" lists the signature, initials, date and name lines
   with what the signing does instead (`consentEditor.mark.<kind>`).
+  D227 (F5a, F5b): a `SegmentedChoiceRow` above chooses "Write the text" or "Attach a document" (`consentEditor.mode`).
+  A document is a PDF or a photo from Files, drawn on the iPhone into at most 10 JPEG pages (`ConsentPageRules`); its
+  row shows the file's name, "3 pages · 240 KB" and View / Replace (`consentEditor.document.<choose, file, view,
+  replace>`); View opens `ConsentPagesSheet`, the pages as the client sees them. "How the client signs" lists Full
+  name and Signature (Always), Initials on every page (document only), the selfie and Image use; Image use opens a
+  field for her own words (`consentEditor.imageUseField`; empty says so in `coralText`). D228 (A24a): saving a new
+  version of a consent somebody signed asks first in `ConsentNewVersionSheet` ("Save version N?", how many signed an
+  earlier one, "Ask them for the new version" on, the one primary button). A24b: a consent's page (F6) has a Versions
+  row (`formPage.versions`) to `ConsentVersionsView`: a native inset list, a section per version (newest first,
+  "Current · date" or "date · N signatures"), each signer with "date · by link" and a `StatusChip` "Signed"
+  (`completed`) or "New version" (`pending`).
   A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All

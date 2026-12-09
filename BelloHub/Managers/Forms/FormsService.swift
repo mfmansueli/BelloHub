@@ -300,6 +300,9 @@ final class FormsService {
         return repository
     }
 
+    /// The vault now, or nil when it could not be opened (the consent pages' extension reads it).
+    var vaultRepository: (any CustomFormRepository)? { source() }
+
     private func requireRepository() throws -> any CustomFormRepository {
         guard let repository = source() else { throw FormsServiceError.unavailable }
         return repository

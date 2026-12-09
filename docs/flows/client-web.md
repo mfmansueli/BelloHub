@@ -308,7 +308,9 @@ Next step shown: one page (read, who signs, tick, full name) → "Signature" row
 | Signature row | `SignatureScreen`, no scroll, landscape first with a turn hint standing up | yes | 🔧 P5 | Turning keeps the strokes, scaled; "type my name" for anyone who cannot draw; Cancel keeps what was there |
 | Done | the selfie step when one is asked (replaces the screen: Back returns to the page), else the page | yes | 🔧 P5 | |
 | Selfie step | front camera; blocked → `CameraHelp` for the detected browser, Try again, Use the camera app | yes | 🔧 P5 | iPhone Safari, iPhone apps (Chrome, Firefox, Edge, Google, Instagram, Facebook…), Android browsers, generic; a computer also gets the QR (D224) |
-| Sign | sealed `consentSignature` → done | yes | 🔧 P5 | Dimmed with "Missing: …" (`cl11-missing`); a tap marks the fields and focuses the first |
+| Her document (D227) | the pages as pictures, one after the other (`getConsentPage`), "Initial this page" under each when asked, Try again per page | yes | 🔧 P3 | No PDF viewer needed on any phone (D224); the initials and when travel sealed |
+| Image use (D227) | a separate tick in her words, "(optional)" | yes | 🔧 P3 | Sealed as yes or no; signing never needs it |
+| Sign | sealed `consentSignature` → done | yes | 🔧 P5 | Dimmed with "Missing: …" (`cl11-missing`); a tap marks the fields and focuses the first; P3 adds the missing initials |
 | Browser Back | the step before; leaving with something written or drawn asks first | yes | ✅ | |
 States: already signed ("already signed", `cl11.answered.*`) ✅ · expired, gone ✅ · offline line ✅ · a failed send keeps the same sealed signature ✅ · the signed date (W8b) waits for the server (P6) 🟡.
 

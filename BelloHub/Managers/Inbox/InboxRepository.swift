@@ -64,6 +64,10 @@ protocol InboxRepository: Sendable {
     /// and answers' words), one version of her consent (D188 G) or the health form. `visit` names the appointment it
     /// is for (its start and her time zone only). Asking again with the same id gives the same address.
     func createFormLink(linkId: String, content: FormLinkContent, visit: FormLinkVisit?) async throws -> FormLinkAddress
+    /// D229: the pages of her consent document (`putConsentPages`), each kept once by the server by its SHA-256. A
+    /// page without `data` only asks; at most `ConsentPageRules.pagesPerCall` carry data. Returns the hashes the
+    /// server still lacks.
+    func putConsentPages(_ pages: [ConsentPageUpload]) async throws -> [String]
     /// D132: she cancelled the link (`cancelFormLink`); the page then says it no longer works. Idempotent.
     func cancelFormLink(linkId: String) async throws
     func removeWaitlistEntry(id: String) async throws

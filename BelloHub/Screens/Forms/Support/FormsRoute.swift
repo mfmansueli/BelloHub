@@ -15,4 +15,6 @@ enum FormsRoute: Hashable, Sendable {
     case healthDetail
     /// "Questions you ask" (A19a): the topics with their switches, her own questions and how often to ask again.
     case health
+    /// A24b (D228): who signed which version of one of her consents.
+    case consentVersions(formID: UUID)
 }

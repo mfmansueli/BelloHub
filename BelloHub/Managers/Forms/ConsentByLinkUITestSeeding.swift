@@ -9,7 +9,8 @@ import UIKit
 
 /// What `-uiConsentByLink` adds to the vault for `ConsentByLinkUITests` (D188 G, F6): one of her consents by link,
 /// already sent once, and the client Ana Costa's signature of it, filed as the mailbox files one (source link, the
-/// version and hash of the words she saw, her name and her drawing). Run it with `-uiSeed clientWithHealth`. Kept apart
+/// version and hash of the words she saw, her name and her drawing), with the answered link it came through, so the
+/// consent's Versions page lists her (A24b, D228). Run it with `-uiSeed clientWithHealth`. Kept apart
 /// from `-uiDocuments`, whose Kept counts other tests read. Fictional data. DEBUG only.
 enum ConsentByLinkUITestSeeding {
     static let argument = "-uiConsentByLink"
@@ -41,6 +42,12 @@ enum ConsentByLinkUITestSeeding {
             signedAt: signedAt, createdAt: signedAt, label: title, source: .link, consentFormID: consentFormID,
             textVersion: 1, textHash: words.hash, signedName: "Ana Costa", guardian: nil,
             signature: ConsentSignature(drawing: drawing(), selfie: nil)
+        ))
+        try? await repository.save(FormLink(
+            id: signedConsentID, clientID: UITestSeeding.healthClientID,
+            target: .custom(formID: consentFormID, version: 1), title: title, questionCount: 0,
+            createdAt: signedAt.addingTimeInterval(-3_600), expiresAt: signedAt.addingTimeInterval(29 * 86_400),
+            answeredAt: signedAt, formKind: .consent
         ))
     }
 

@@ -1,0 +1,754 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "consentEditor.signature",
+   "Consent editor, 'How the client signs': the row for the finger signature, beside 'Always'. The full name now has its own row (consentEditor.name).",
+   "Signature",
+   "Assinatura",
+   "Assinatura",
+   "Firma",
+   "Firma",
+   "Firma",
+   "Signature",
+   "Unterschrift",
+   "İmza",
+   "Tanda tangan",
+   "हस्ताक्षर",
+   "التوقيع"
+  ],
+  [
+   "consentEditor.name",
+   "Consent editor, 'How the client signs': the row for the client's full name, beside 'Always'.",
+   "Full name",
+   "Nome completo",
+   "Nome completo",
+   "Nombre completo",
+   "Nombre completo",
+   "Nome completo",
+   "Nom complet",
+   "Vollständiger Name",
+   "Ad soyad",
+   "Nama lengkap",
+   "पूरा नाम",
+   "الاسم الكامل"
+  ],
+  [
+   "consentEditor.mode",
+   "Consent editor: what the two-option switch chooses (read by VoiceOver): whether the client reads her typed words or her attached document.",
+   "What the client reads",
+   "O que o cliente lê",
+   "O que o cliente lê",
+   "Qué lee el cliente",
+   "Qué lee el cliente",
+   "Cosa legge il cliente",
+   "Ce que lit le client",
+   "Was die Person liest",
+   "Müşterinin okuyacağı",
+   "Yang dibaca klien",
+   "क्लाइंट क्या पढ़ेगा",
+   "ما يقرؤه العميل"
+  ],
+  [
+   "consentEditor.mode.text",
+   "Consent editor switch, option 1: the consent is words she types or pastes. Very short (one segment of two).",
+   "Write the text",
+   "Escrever o texto",
+   "Escrever o texto",
+   "Escribir el texto",
+   "Escribir el texto",
+   "Scrivi il testo",
+   "Écrire le texte",
+   "Text schreiben",
+   "Metni yaz",
+   "Tulis teks",
+   "टेक्स्ट लिखें",
+   "كتابة النص"
+  ],
+  [
+   "consentEditor.mode.document",
+   "Consent editor switch, option 2: the consent is her own PDF or photo, shown to the client as it is. Very short (one segment of two).",
+   "Attach a document",
+   "Anexar documento",
+   "Anexar documento",
+   "Adjuntar documento",
+   "Adjuntar documento",
+   "Allega documento",
+   "Joindre un document",
+   "Dokument anhängen",
+   "Belge ekle",
+   "Lampirkan dokumen",
+   "दस्तावेज़ जोड़ें",
+   "إرفاق مستند"
+  ],
+  [
+   "consentEditor.document.title",
+   "Consent editor: heading over her attached document.",
+   "Your document",
+   "Seu documento",
+   "O seu documento",
+   "Tu documento",
+   "Tu documento",
+   "Il tuo documento",
+   "Votre document",
+   "Dein Dokument",
+   "Belgeniz",
+   "Dokumenmu",
+   "आपका दस्तावेज़",
+   "مستندك"
+  ],
+  [
+   "consentEditor.document.choose",
+   "Consent editor: button that opens Files to pick the PDF or photo that is the consent.",
+   "Choose a PDF or photo",
+   "Escolher PDF ou foto",
+   "Escolher PDF ou foto",
+   "Elegir PDF o foto",
+   "Elegir PDF o foto",
+   "Scegli PDF o foto",
+   "Choisir un PDF ou une photo",
+   "PDF oder Foto wählen",
+   "PDF veya fotoğraf seçin",
+   "Pilih PDF atau foto",
+   "PDF या फ़ोटो चुनें",
+   "اختيار PDF أو صورة"
+  ],
+  [
+   "consentEditor.document.drawing",
+   "Consent editor: progress line while the iPhone turns her document into pages.",
+   "Preparing the pages…",
+   "Preparando as páginas…",
+   "A preparar as páginas…",
+   "Preparando las páginas…",
+   "Preparando las páginas…",
+   "Preparazione delle pagine…",
+   "Préparation des pages…",
+   "Seiten werden vorbereitet …",
+   "Sayfalar hazırlanıyor…",
+   "Menyiapkan halaman…",
+   "पेज तैयार हो रहे हैं…",
+   "جارٍ تجهيز الصفحات…"
+  ],
+  [
+   "consentEditor.document.view",
+   "Button under her attached document: shows its pages as the client will see them. Also the title of that screen.",
+   "View",
+   "Ver",
+   "Ver",
+   "Ver",
+   "Ver",
+   "Vedi",
+   "Voir",
+   "Ansehen",
+   "Görüntüle",
+   "Lihat",
+   "देखें",
+   "عرض"
+  ],
+  [
+   "consentEditor.document.replace",
+   "Button under her attached document: choose another file instead.",
+   "Replace",
+   "Trocar",
+   "Substituir",
+   "Cambiar",
+   "Cambiar",
+   "Sostituisci",
+   "Remplacer",
+   "Ersetzen",
+   "Değiştir",
+   "Ganti",
+   "बदलें",
+   "استبدال"
+  ],
+  [
+   "consentEditor.document.pages",
+   "Under the document's file name: how many pages it has; then ' · ' and its size ('3 pages · 240 KB').",
+   {
+    "one": "%lld page",
+    "other": "%lld pages"
+   },
+   {
+    "one": "%lld página",
+    "other": "%lld páginas"
+   },
+   {
+    "one": "%lld página",
+    "other": "%lld páginas"
+   },
+   {
+    "one": "%lld página",
+    "other": "%lld páginas"
+   },
+   {
+    "one": "%lld página",
+    "other": "%lld páginas"
+   },
+   {
+    "one": "%lld pagina",
+    "other": "%lld pagine"
+   },
+   {
+    "one": "%lld page",
+    "other": "%lld pages"
+   },
+   {
+    "one": "%lld Seite",
+    "other": "%lld Seiten"
+   },
+   {
+    "*": "%lld sayfa"
+   },
+   {
+    "*": "%lld halaman"
+   },
+   {
+    "*": "%lld पेज"
+   },
+   {
+    "*": "الصفحات: %lld"
+   }
+  ],
+  [
+   "consentEditor.document.hint",
+   "Footer under her document: what the client sees.",
+   "Your client sees it exactly as it is, page by page, and signs at the end.",
+   "O cliente vê o documento exatamente como ele é, página por página, e assina no fim.",
+   "O cliente vê o documento exatamente como está, página a página, e assina no fim.",
+   "El cliente lo ve tal cual, página por página, y firma al final.",
+   "El cliente lo ve tal cual, página a página, y firma al final.",
+   "Il cliente lo vede così com'è, pagina per pagina, e firma alla fine.",
+   "Votre client le voit tel quel, page par page, et signe à la fin.",
+   "Die Person sieht es genau so, Seite für Seite, und unterschreibt am Ende.",
+   "Müşteriniz belgeyi olduğu gibi, sayfa sayfa görür ve sonunda imzalar.",
+   "Klienmu melihatnya apa adanya, halaman demi halaman, lalu tanda tangan di akhir.",
+   "क्लाइंट इसे जैसा है वैसा, पेज दर पेज देखता है और अंत में हस्ताक्षर करता है।",
+   "يراه العميل كما هو، صفحة بصفحة، ويوقّع في النهاية."
+  ],
+  [
+   "consentEditor.document.missing",
+   "Error under the document part when she tries to save with no document chosen.",
+   "Choose the document your client signs.",
+   "Escolha o documento que o cliente assina.",
+   "Escolha o documento que o cliente assina.",
+   "Elige el documento que firma el cliente.",
+   "Elige el documento que firma el cliente.",
+   "Scegli il documento che il cliente firma.",
+   "Choisissez le document que votre client signe.",
+   "Wähle das Dokument, das die Person unterschreibt.",
+   "Müşterinizin imzalayacağı belgeyi seçin.",
+   "Pilih dokumen yang ditandatangani klienmu.",
+   "वह दस्तावेज़ चुनें जिस पर क्लाइंट हस्ताक्षर करेगा।",
+   "اختر المستند الذي يوقّعه العميل."
+  ],
+  [
+   "consentEditor.document.error.unreadable",
+   "Error: the chosen file could not be opened as a PDF or a picture.",
+   "This file couldn't be opened. Try a PDF or a photo.",
+   "Não deu para abrir este arquivo. Tente um PDF ou uma foto.",
+   "Não foi possível abrir este ficheiro. Experimente um PDF ou uma foto.",
+   "No se pudo abrir este archivo. Prueba con un PDF o una foto.",
+   "No se ha podido abrir este archivo. Prueba con un PDF o una foto.",
+   "Impossibile aprire questo file. Prova con un PDF o una foto.",
+   "Impossible d'ouvrir ce fichier. Essayez un PDF ou une photo.",
+   "Diese Datei lässt sich nicht öffnen. Versuch es mit einem PDF oder Foto.",
+   "Bu dosya açılamadı. PDF veya fotoğraf deneyin.",
+   "File ini tidak bisa dibuka. Coba PDF atau foto.",
+   "यह फ़ाइल नहीं खुली। PDF या फ़ोटो आज़माएँ।",
+   "تعذّر فتح هذا الملف. جرّب ملف PDF أو صورة."
+  ],
+  [
+   "consentEditor.document.error.tooLarge",
+   "Error: the chosen file is over 10 MB.",
+   "This file is over 10 MB. Choose a smaller one.",
+   "Este arquivo passa de 10 MB. Escolha um menor.",
+   "Este ficheiro tem mais de 10 MB. Escolha um mais pequeno.",
+   "Este archivo pasa de 10 MB. Elige uno más pequeño.",
+   "Este archivo supera los 10 MB. Elige uno más pequeño.",
+   "Questo file supera i 10 MB. Scegline uno più piccolo.",
+   "Ce fichier dépasse 10 Mo. Choisissez-en un plus léger.",
+   "Diese Datei ist größer als 10 MB. Wähle eine kleinere.",
+   "Bu dosya 10 MB'tan büyük. Daha küçük bir dosya seçin.",
+   "File ini lebih dari 10 MB. Pilih yang lebih kecil.",
+   "यह फ़ाइल 10 MB से बड़ी है। छोटी फ़ाइल चुनें।",
+   "حجم هذا الملف أكبر من 10 ميغابايت. اختر ملفًا أصغر."
+  ],
+  [
+   "consentEditor.document.error.tooManyPages",
+   "Error: the document has more than 10 pages.",
+   "Up to 10 pages. Choose a shorter document.",
+   "No máximo 10 páginas. Escolha um documento mais curto.",
+   "No máximo 10 páginas. Escolha um documento mais curto.",
+   "Hasta 10 páginas. Elige un documento más corto.",
+   "Hasta 10 páginas. Elige un documento más corto.",
+   "Massimo 10 pagine. Scegli un documento più breve.",
+   "10 pages au maximum. Choisissez un document plus court.",
+   "Höchstens 10 Seiten. Wähle ein kürzeres Dokument.",
+   "En fazla 10 sayfa. Daha kısa bir belge seçin.",
+   "Maksimal 10 halaman. Pilih dokumen yang lebih pendek.",
+   "अधिकतम 10 पेज। छोटा दस्तावेज़ चुनें।",
+   "10 صفحات كحد أقصى. اختر مستندًا أقصر."
+  ],
+  [
+   "consentEditor.initials",
+   "Consent editor switch (document only): the client initials every page.",
+   "Initials on every page",
+   "Rubrica em cada página",
+   "Rubrica em cada página",
+   "Iniciales en cada página",
+   "Iniciales en cada página",
+   "Sigla su ogni pagina",
+   "Paraphe sur chaque page",
+   "Kürzel auf jeder Seite",
+   "Her sayfaya paraf",
+   "Paraf di setiap halaman",
+   "हर पेज पर इनिशियल",
+   "الأحرف الأولى في كل صفحة"
+  ],
+  [
+   "consentEditor.initials.hint",
+   "Under the initials switch: how the client does it on the web page (the button there says 'Initial this page').",
+   "They tap “Initial this page” under each page",
+   "O cliente toca em “Rubricar esta página” em cada página",
+   "O cliente toca em “Rubricar esta página” em cada página",
+   "Toca “Poner mis iniciales” debajo de cada página",
+   "Toca “Poner mis iniciales” debajo de cada página",
+   "Tocca “Sigla questa pagina” sotto ogni pagina",
+   "Il touche « Parapher cette page » sous chaque page",
+   "Die Person tippt unter jeder Seite auf „Seite abzeichnen“",
+   "Her sayfanın altında “Bu sayfayı paraf et”e dokunur",
+   "Klien mengetuk “Paraf halaman ini” di bawah tiap halaman",
+   "हर पेज के नीचे “पेज पर इनिशियल करें” टैप करता है",
+   "يضغط العميل «وقّع بالأحرف الأولى» أسفل كل صفحة"
+  ],
+  [
+   "consentEditor.imageUse",
+   "Consent editor switch: a separate tick for the use of the client's image (photos), in her own words.",
+   "Image use",
+   "Uso de imagem",
+   "Utilização de imagem",
+   "Uso de imagen",
+   "Uso de imagen",
+   "Uso dell'immagine",
+   "Droit à l'image",
+   "Bildnutzung",
+   "Görüntü kullanımı",
+   "Penggunaan foto",
+   "फ़ोटो का उपयोग",
+   "استخدام الصور"
+  ],
+  [
+   "consentEditor.imageUse.hint",
+   "Under the image use switch.",
+   "A separate tick: they can say no and still sign the rest",
+   "Uma caixa separada: o cliente pode recusar e assinar o resto",
+   "Uma caixa separada: o cliente pode recusar e assinar o resto",
+   "Una casilla aparte: puede decir que no y firmar lo demás",
+   "Una casilla aparte: puede decir que no y firmar el resto",
+   "Una casella a parte: può rifiutare e firmare il resto",
+   "Une case à part : il peut refuser et signer le reste",
+   "Ein eigenes Kästchen: Die Person kann ablehnen und den Rest unterschreiben",
+   "Ayrı bir kutu: reddedip gerisini imzalayabilir",
+   "Kotak terpisah: klien bisa menolak dan tetap tanda tangan",
+   "अलग बॉक्स: मना करके बाकी पर हस्ताक्षर कर सकते हैं",
+   "مربع منفصل: يمكنه الرفض وتوقيع الباقي"
+  ],
+  [
+   "consentEditor.imageUse.field",
+   "VoiceOver name of the field where she writes her own image-use words.",
+   "Your image-use words",
+   "Seu texto de uso de imagem",
+   "O seu texto de utilização de imagem",
+   "Tu texto de uso de imagen",
+   "Tu texto de uso de imagen",
+   "Il tuo testo sull'uso dell'immagine",
+   "Votre texte sur le droit à l'image",
+   "Dein Text zur Bildnutzung",
+   "Görüntü kullanımı metniniz",
+   "Teks penggunaan fotomu",
+   "फ़ोटो उपयोग का आपका टेक्स्ट",
+   "نص استخدام الصور الخاص بك"
+  ],
+  [
+   "consentEditor.imageUse.prompt",
+   "Placeholder in that field. Bello Hub writes no consent text: ask for her words, do not suggest any.",
+   "Write what they allow, in your words",
+   "Escreva o que o cliente autoriza, com suas palavras",
+   "Escreva o que o cliente autoriza, por palavras suas",
+   "Escribe lo que autoriza, con tus palabras",
+   "Escribe lo que autoriza, con tus palabras",
+   "Scrivi cosa autorizza, con parole tue",
+   "Écrivez ce qu'il autorise, avec vos mots",
+   "Schreib in deinen Worten, was die Person erlaubt",
+   "Neye izin verdiğini kendi sözlerinizle yazın",
+   "Tulis apa yang diizinkan, dengan kata-katamu",
+   "वे क्या अनुमति देते हैं, अपने शब्दों में लिखें",
+   "اكتب ما يوافق عليه بكلماتك"
+  ],
+  [
+   "consentEditor.imageUse.missing",
+   "Error when image use is on with no words.",
+   "Write your image-use words, or turn it off.",
+   "Escreva o texto de uso de imagem ou desligue a opção.",
+   "Escreva o texto de utilização de imagem ou desligue a opção.",
+   "Escribe tu texto de uso de imagen o desactívalo.",
+   "Escribe tu texto de uso de imagen o desactívalo.",
+   "Scrivi il testo sull'uso dell'immagine o disattivalo.",
+   "Écrivez votre texte sur le droit à l'image, ou désactivez-le.",
+   "Schreib deinen Text zur Bildnutzung oder schalte sie aus.",
+   "Görüntü kullanımı metninizi yazın veya kapatın.",
+   "Tulis teks penggunaan foto, atau matikan.",
+   "फ़ोटो उपयोग का टेक्स्ट लिखें या इसे बंद करें।",
+   "اكتب نص استخدام الصور أو أوقفه."
+  ],
+  [
+   "consentNewVersion.title",
+   "Title of the sheet before saving a new version of a consent somebody signed. %lld is the new version number.",
+   "Save version %lld?",
+   "Salvar a versão %lld?",
+   "Guardar a versão %lld?",
+   "¿Guardar la versión %lld?",
+   "¿Guardar la versión %lld?",
+   "Salvare la versione %lld?",
+   "Enregistrer la version %lld ?",
+   "Version %lld speichern?",
+   "Sürüm %lld kaydedilsin mi?",
+   "Simpan versi %lld?",
+   "संस्करण %lld सहेजें?",
+   "حفظ الإصدار %lld؟"
+  ],
+  [
+   "consentNewVersion.signed",
+   "That sheet's first line: what is signed changed, and how many clients signed an earlier version.",
+   {
+    "one": "What they sign changed. %lld client signed an earlier version.",
+    "other": "What they sign changed. %lld clients signed an earlier version."
+   },
+   {
+    "one": "O que o cliente assina mudou. %lld cliente assinou uma versão anterior.",
+    "other": "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+   },
+   {
+    "one": "O que o cliente assina mudou. %lld cliente assinou uma versão anterior.",
+    "other": "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+   },
+   {
+    "one": "Cambió lo que se firma. %lld cliente firmó una versión anterior.",
+    "other": "Cambió lo que se firma. %lld clientes firmaron una versión anterior."
+   },
+   {
+    "one": "Ha cambiado lo que se firma. %lld cliente firmó una versión anterior.",
+    "other": "Ha cambiado lo que se firma. %lld clientes firmaron una versión anterior."
+   },
+   {
+    "one": "Ciò che si firma è cambiato. %lld cliente ha firmato una versione precedente.",
+    "other": "Ciò che si firma è cambiato. %lld clienti hanno firmato una versione precedente."
+   },
+   {
+    "one": "Ce qui est signé a changé. %lld client a signé une version précédente.",
+    "other": "Ce qui est signé a changé. %lld clients ont signé une version précédente."
+   },
+   {
+    "one": "Was unterschrieben wird, hat sich geändert. %lld Person hat eine frühere Version unterschrieben.",
+    "other": "Was unterschrieben wird, hat sich geändert. %lld Personen haben eine frühere Version unterschrieben."
+   },
+   {
+    "*": "İmzalanan içerik değişti. Önceki bir sürümü imzalayan müşteri: %lld."
+   },
+   {
+    "*": "Isi yang ditandatangani berubah. %lld klien menandatangani versi sebelumnya."
+   },
+   {
+    "*": "हस्ताक्षर वाला हिस्सा बदला। पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
+   },
+   {
+    "*": "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+   }
+  ],
+  [
+   "consentNewVersion.askAgain",
+   "Switch on that sheet: ask the clients who signed before to sign the new version.",
+   "Ask them for the new version",
+   "Pedir a nova versão a eles",
+   "Pedir a nova versão a esses clientes",
+   "Pedirles la nueva versión",
+   "Pedirles la nueva versión",
+   "Chiedi loro la nuova versione",
+   "Leur demander la nouvelle version",
+   "Um die neue Version bitten",
+   "Yeni sürümü onlardan iste",
+   "Minta mereka tanda tangan versi baru",
+   "उनसे नया संस्करण माँगें",
+   "طلب الإصدار الجديد منهم"
+  ],
+  [
+   "consentNewVersion.askAgain.hint",
+   "Under that switch: where she will see it.",
+   "“New version” shows on their card before the visit",
+   "“Nova versão” aparece no card de cada um antes da visita",
+   "“Nova versão” aparece no cartão de cada um antes da visita",
+   "“Nueva versión” aparece en su tarjeta antes de la cita",
+   "“Nueva versión” aparece en su tarjeta antes de la cita",
+   "“Nuova versione” compare sulla loro scheda prima dell'appuntamento",
+   "« Nouvelle version » s'affiche sur leur fiche avant le rendez-vous",
+   "„Neue Version“ erscheint vor dem Termin auf ihrer Karte",
+   "Randevudan önce kartlarında “Yeni sürüm” görünür",
+   "“Versi baru” muncul di kartu mereka sebelum kunjungan",
+   "विज़िट से पहले उनके कार्ड पर “नया संस्करण” दिखेगा",
+   "تظهر «إصدار جديد» في بطاقتهم قبل الموعد"
+  ],
+  [
+   "consentNewVersion.kept",
+   "Footer on that sheet: earlier signatures stay as they were.",
+   "Their old signatures stay kept with the text they read.",
+   "As assinaturas antigas ficam guardadas com o texto que eles leram.",
+   "As assinaturas antigas ficam guardadas com o texto que leram.",
+   "Las firmas anteriores se guardan con el texto que leyeron.",
+   "Las firmas anteriores se guardan con el texto que leyeron.",
+   "Le firme precedenti restano salvate con il testo che hanno letto.",
+   "Les anciennes signatures restent gardées avec le texte lu.",
+   "Alte Unterschriften bleiben mit dem gelesenen Text gespeichert.",
+   "Eski imzalar okudukları metinle birlikte saklanır.",
+   "Tanda tangan lama tetap tersimpan dengan teks yang mereka baca.",
+   "पुराने हस्ताक्षर उसी टेक्स्ट के साथ रखे रहते हैं जो पढ़ा गया था।",
+   "تبقى التوقيعات القديمة محفوظة مع النص الذي قرؤوه."
+  ],
+  [
+   "consentNewVersion.save",
+   "The sheet's button. %lld is the new version number.",
+   "Save version %lld",
+   "Salvar a versão %lld",
+   "Guardar a versão %lld",
+   "Guardar la versión %lld",
+   "Guardar la versión %lld",
+   "Salva la versione %lld",
+   "Enregistrer la version %lld",
+   "Version %lld speichern",
+   "Sürüm %lld'i kaydet",
+   "Simpan versi %lld",
+   "संस्करण %lld सहेजें",
+   "حفظ الإصدار %lld"
+  ],
+  [
+   "consentPages.page",
+   "Under (and VoiceOver name of) one page of her document: its number of the total.",
+   "Page %1$lld of %2$lld",
+   "Página %1$lld de %2$lld",
+   "Página %1$lld de %2$lld",
+   "Página %1$lld de %2$lld",
+   "Página %1$lld de %2$lld",
+   "Pagina %1$lld di %2$lld",
+   "Page %1$lld sur %2$lld",
+   "Seite %1$lld von %2$lld",
+   "Sayfa %1$lld/%2$lld",
+   "Halaman %1$lld dari %2$lld",
+   "पेज %1$lld/%2$lld",
+   "الصفحة %1$lld من %2$lld"
+  ],
+  [
+   "consentVersions.title",
+   "Row on a consent's page and title of the screen listing every version and who signed it.",
+   "Versions",
+   "Versões",
+   "Versões",
+   "Versiones",
+   "Versiones",
+   "Versioni",
+   "Versions",
+   "Versionen",
+   "Sürümler",
+   "Versi",
+   "संस्करण",
+   "الإصدارات"
+  ],
+  [
+   "consentVersions.hint",
+   "VoiceOver hint of that row.",
+   "Shows who signed which version.",
+   "Mostra quem assinou qual versão.",
+   "Mostra quem assinou cada versão.",
+   "Muestra quién firmó cada versión.",
+   "Muestra quién firmó cada versión.",
+   "Mostra chi ha firmato ogni versione.",
+   "Montre qui a signé chaque version.",
+   "Zeigt, wer welche Version unterschrieben hat.",
+   "Hangi sürümü kimin imzaladığını gösterir.",
+   "Menampilkan siapa menandatangani versi mana.",
+   "कौन-सा संस्करण किसने साइन किया, दिखाता है।",
+   "يعرض من وقّع كل إصدار."
+  ],
+  [
+   "consentVersions.error",
+   "Notice when the signatures could not be read (with Try again).",
+   "The signatures couldn't be loaded.",
+   "Não deu para carregar as assinaturas.",
+   "Não foi possível carregar as assinaturas.",
+   "No se pudieron cargar las firmas.",
+   "No se han podido cargar las firmas.",
+   "Impossibile caricare le firme.",
+   "Impossible de charger les signatures.",
+   "Die Unterschriften konnten nicht geladen werden.",
+   "İmzalar yüklenemedi.",
+   "Tanda tangan tidak bisa dimuat.",
+   "हस्ताक्षर लोड नहीं हुए।",
+   "تعذّر تحميل التوقيعات."
+  ],
+  [
+   "consentVersions.none",
+   "Under a version nobody signed by link.",
+   "Nobody signed this version by link yet.",
+   "Ninguém assinou esta versão por link ainda.",
+   "Ainda ninguém assinou esta versão por link.",
+   "Nadie ha firmado esta versión por enlace aún.",
+   "Nadie ha firmado aún esta versión por enlace.",
+   "Nessuno ha ancora firmato questa versione tramite link.",
+   "Personne n'a encore signé cette version par lien.",
+   "Diese Version hat noch niemand per Link unterschrieben.",
+   "Bu sürümü henüz kimse bağlantıyla imzalamadı.",
+   "Belum ada yang menandatangani versi ini lewat tautan.",
+   "अभी किसी ने लिंक से यह संस्करण साइन नहीं किया।",
+   "لم يوقّع أحد هذا الإصدار عبر الرابط بعد."
+  ],
+  [
+   "consentVersions.version",
+   "Section heading on the versions screen. %lld is the version number.",
+   "Version %lld",
+   "Versão %lld",
+   "Versão %lld",
+   "Versión %lld",
+   "Versión %lld",
+   "Versione %lld",
+   "Version %lld",
+   "Version %lld",
+   "Sürüm %lld",
+   "Versi %lld",
+   "संस्करण %lld",
+   "الإصدار %lld"
+  ],
+  [
+   "consentVersions.current",
+   "Under the newest version's heading: it is the current one, and since when (%@ is a short date, '9 Dec').",
+   "Current · %@",
+   "Atual · %@",
+   "Atual · %@",
+   "Actual · %@",
+   "Actual · %@",
+   "Attuale · %@",
+   "Actuelle · %@",
+   "Aktuell · %@",
+   "Güncel · %@",
+   "Terbaru · %@",
+   "मौजूदा · %@",
+   "الحالي · %@"
+  ],
+  [
+   "consentVersions.signatures",
+   "Under an older version's heading, after its date and ' · ': how many signed it.",
+   {
+    "one": "%lld signature",
+    "other": "%lld signatures"
+   },
+   {
+    "one": "%lld assinatura",
+    "other": "%lld assinaturas"
+   },
+   {
+    "one": "%lld assinatura",
+    "other": "%lld assinaturas"
+   },
+   {
+    "one": "%lld firma",
+    "other": "%lld firmas"
+   },
+   {
+    "one": "%lld firma",
+    "other": "%lld firmas"
+   },
+   {
+    "one": "%lld firma",
+    "other": "%lld firme"
+   },
+   {
+    "one": "%lld signature",
+    "other": "%lld signatures"
+   },
+   {
+    "one": "%lld Unterschrift",
+    "other": "%lld Unterschriften"
+   },
+   {
+    "*": "%lld imza"
+   },
+   {
+    "*": "%lld tanda tangan"
+   },
+   {
+    "*": "%lld हस्ताक्षर"
+   },
+   {
+    "*": "التوقيعات: %lld"
+   }
+  ],
+  [
+   "consentVersions.byLink",
+   "Under a client on the versions screen: when they signed (%@, a short date) and how.",
+   "%@ · by link",
+   "%@ · por link",
+   "%@ · por link",
+   "%@ · por enlace",
+   "%@ · por enlace",
+   "%@ · tramite link",
+   "%@ · par lien",
+   "%@ · per Link",
+   "%@ · bağlantıyla",
+   "%@ · lewat tautan",
+   "%@ · लिंक से",
+   "%@ · عبر الرابط"
+  ],
+  [
+   "consentVersions.signed",
+   "Chip beside a client who signed the current version.",
+   "Signed",
+   "Assinado",
+   "Assinado",
+   "Firmado",
+   "Firmado",
+   "Firmato",
+   "Signé",
+   "Unterschrieben",
+   "İmzalandı",
+   "Ditandatangani",
+   "साइन किया",
+   "موقّع"
+  ],
+  [
+   "consentVersions.newVersion",
+   "Chip beside a client asked to sign a newer version.",
+   "New version",
+   "Nova versão",
+   "Nova versão",
+   "Nueva versión",
+   "Nueva versión",
+   "Nuova versione",
+   "Nouvelle version",
+   "Neue Version",
+   "Yeni sürüm",
+   "Versi baru",
+   "नया संस्करण",
+   "إصدار جديد"
+  ]
+ ]
+}

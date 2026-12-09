@@ -16,4 +16,6 @@ struct RefusingFormDrafts: CustomFormRepository {
     func save(_ draft: CustomFormDraft) async throws { throw Refused() }
     func deleteCustomFormDraft(formID: UUID) async throws { throw Refused() }
     func deleteCustomForm(formID: UUID) async throws { throw Refused() }
+    func consentPage(sha256: String) async throws -> ConsentPageImage? { nil }
+    func save(_ page: ConsentPageImage) async throws { throw Refused() }
 }

@@ -7,7 +7,8 @@ import Foundation
 
 /// Her own forms (Pro, D121), every version of each. They live only in the vault, like the health form templates.
 /// Composed into `ClientRecordRepository` like the other focused protocols.
-protocol CustomFormRepository: Sendable {
+/// The pages of her consent documents (D227) are hers too (`ConsentPageRepository`).
+protocol CustomFormRepository: ConsentPageRepository {
     /// Every stored version of every form, by form and then version.
     func customForms() async throws -> [CustomForm]
 

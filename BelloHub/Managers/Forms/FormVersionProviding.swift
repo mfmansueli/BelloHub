@@ -17,4 +17,6 @@ protocol FormVersionProviding: AnyObject {
     /// Locks the version once the server has its first link (`CustomForm.usedAt`).
     @discardableResult
     func markUsed(formID: UUID, version: Int) async throws -> CustomForm
+    /// D227: one page of her consent document from the vault, to send before the link; nil when not on this iPhone.
+    func consentPage(sha256: String) async throws -> ConsentPageImage?
 }

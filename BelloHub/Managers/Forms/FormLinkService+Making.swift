@@ -132,6 +132,7 @@ extension FormLinkService {
     }
 
     func publish(_ link: FormLink, content: FormLinkContent) async throws(FormLinkError) -> FormLinkAddress {
+        try await sendPages(of: content)
         do {
             return try await inbox.createFormLink(linkId: link.wireID, content: content, visit: link.visit)
         } catch {

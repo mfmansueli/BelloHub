@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// One of her consents by link (D188 G; canvas formularios-refino items 9 and 13): its name, her words exactly as she
-/// has them (no AI, Bello Hub writes none), and how the client signs: her full name and a signature with the finger,
-/// always, and a selfie at that moment as her profession allows (D191). A new one brings its words from paper with
-/// "Scan paper" or "From a file" (F5a); read from paper, the words to check and the lines not copied follow the text
-/// (F5c, D226). A native inset list, like a question.
+/// One of her consents by link (D188 G; canvas formularios-refino items 9 and 13, F5a, F5b): its name, her words
+/// exactly as she has them (no AI, Bello Hub writes none) or her own document shown page by page (D227), and how the
+/// client signs (`ConsentSigningSection`). A new one brings its words from paper with "Scan paper" or "From a file"
+/// (F5a); read from paper, the words to check and the lines not copied follow the text (F5c, D226). Saving a new
+/// version of a signed consent asks first (A24a, D228). A native inset list, like a question.
 struct ConsentEditorView: View {
     @State private var viewModel: ConsentEditorViewModel
     @State private var asksDiscard = false
@@ -30,10 +30,15 @@ struct ConsentEditorView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(Self.clearInsets)
             }
-            ConsentPaperSourceSection(viewModel: viewModel, start: $paperStart)
-            textSection
-            ConsentPaperFindingsSection(viewModel: viewModel)
-            signingSection
+            modeSection
+            if viewModel.mode == .text {
+                ConsentPaperSourceSection(viewModel: viewModel, start: $paperStart)
+                textSection
+                ConsentPaperFindingsSection(viewModel: viewModel)
+            } else {
+                ConsentDocumentSection(viewModel: viewModel)
+            }
+            ConsentSigningSection(viewModel: viewModel)
             if let version = viewModel.versionCode { versionSection(version) }
         }
         .listStyle(.insetGrouped)
@@ -48,6 +53,23 @@ struct ConsentEditorView: View {
         .interactiveDismissDisabled(viewModel.hasChanges)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
         .formImportSourcePicker(start: $paperStart, onPick: viewModel.readPaper)
+        .fileImporter(
+            isPresented: $viewModel.showsFileImporter, allowedContentTypes: viewModel.documentTypes,
+            onCompletion: viewModel.attach
+        )
+        .belloSheet(isPresented: $viewModel.showsPages) {
+            ConsentPagesSheet(pages: viewModel.attachment?.pages ?? [], load: viewModel.pageData)
+        }
+        .belloSheet(item: $viewModel.newVersionAsk) { ask in
+            ConsentNewVersionSheet(ask: ask) { again in
+                Task {
+                    guard let saved = await viewModel.saveAsync(asksSignedAgain: again) else { return }
+                    onSaved?(saved)
+                    dismiss()
+                }
+            }
+        }
+        .task { await viewModel.load() }
         .accessibilityIdentifier("consentEditor.list")
     }
 
@@ -88,53 +110,15 @@ struct ConsentEditorView: View {
         }
     }
 
-    /// How the client signs (D191): the name and the finger signature always, the selfie by her profession's rule.
-    private var signingSection: some View {
+    /// Her words or her document (F5a, F5b, D227).
+    private var modeSection: some View {
         Section {
-            HStack(spacing: Spacing.row) {
-                Text("consentEditor.signature")
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text("consentEditor.signature.always")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(minHeight: 52)
-            .padding(.horizontal, Spacing.md)
-            .listRowBackground(Palette.surface)
-            .listRowInsets(EdgeInsets())
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("consentEditor.signature")
-            ToggleRow(
-                title: String(interface: LocalizedStringResource("consentEditor.selfie")),
-                subtitle: String(interface: LocalizedStringResource("consentEditor.selfie.hint")),
-                isOn: $viewModel.asksSelfie, identifier: "consentEditor.selfie"
+            SegmentedChoiceRow(
+                title: "consentEditor.mode", selection: $viewModel.mode, options: ConsentContentMode.allCases,
+                label: { String(interface: $0.title) }, identifier: "consentEditor.mode", titleStyle: .menuOnly
             )
-            .disabled(viewModel.isSelfieLocked)
-            .listRowBackground(Palette.surface)
+            .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
-        } header: {
-            FieldHeader("consentEditor.signing.title")
-                .textCase(nil)
-                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
-        } footer: {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                if viewModel.isSelfieLocked {
-                    footnote(Text("consentEditor.selfie.locked"))
-                        .accessibilityIdentifier("consentEditor.selfieLocked")
-                }
-                footnote(Text("consentEditor.selfie.sealed"))
-                if viewModel.makesNewVersion {
-                    footnote(Text("consentEditor.newVersion"))
-                        .accessibilityIdentifier("consentEditor.newVersion")
-                }
-                if let message = viewModel.errorMessage {
-                    footnote(Text(verbatim: message), color: Palette.coralText)
-                        .accessibilityIdentifier("consentEditor.error")
-                }
-            }
         }
     }
 

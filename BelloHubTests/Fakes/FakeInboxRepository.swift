@@ -27,6 +27,10 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
     private(set) var publishedForms: [String: PublicForm?] = [:]
+    /// D229: the consent pages the server keeps, by hash, and each `putConsentPages` call as it came
+    /// (`FakeInboxRepository+ConsentPages`).
+    var storedPages: [String: Data] = [:]
+    var pageCalls: [[ConsentPageUpload]] = []
     private(set) var publishedVisits: [String: FormLinkVisit?] = [:]
     /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
     private(set) var formLinkNow = TestClock.now
@@ -45,9 +49,7 @@ actor FakeInboxRepository: InboxRepository {
     /// Holds every `createFormLink` answer, so a test can act while the server is being asked.
     private var formLinkGate: Gate?
 
-    init(
-        bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []
-    ) {
+    init(bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []) {
         self.bookings = bookings
         self.requests = requests
         self.waitlist = waitlist

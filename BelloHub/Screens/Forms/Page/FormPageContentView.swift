@@ -101,7 +101,7 @@ struct FormPageContentView: View {
     @ViewBuilder
     private func moreRows(_ form: CustomForm) -> some View {
         let edits = !form.isArchived && !viewModel.isLocked
-        if edits || form.kind == .questions {
+        if edits || form.kind == .questions || form.kind == .consent {
             ListCard {
                 if edits {
                     Button { viewModel.host.edit(form) } label: {
@@ -112,6 +112,16 @@ struct FormPageContentView: View {
                     .buttonStyle(.belloRow)
                     .accessibilityHint(Text("forms.page.edit.hint"))
                     .accessibilityIdentifier("formPage.edit")
+                }
+                if form.kind == .consent {
+                    Button { viewModel.host.showVersions(form) } label: {
+                        SettingsRow(
+                            icon: .history, area: .forms, title: Text("consentVersions.title"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("consentVersions.hint"))
+                    .accessibilityIdentifier("formPage.versions")
                 }
                 if form.kind == .questions {
                     Button { viewModel.host.test(form) } label: {

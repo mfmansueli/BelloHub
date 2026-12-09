@@ -7,7 +7,8 @@ import XCTest
 
 /// Consents by link (D188 G, D191, F6): "Ask for a signature" in Documents' Add sheet opens the send sheet on her
 /// consents only; a consent the client signed by link is kept, marked Signed, and opens its signed copy as a PDF; a
-/// new consent in Forms is her own words, saved and opened on its page.
+/// new consent in Forms is her own words, saved and opened on its page. P3 (D227, D228): the image-use tick needs her
+/// words, "Attach a document" asks for a file and adds initials, and a consent's Versions page lists who signed.
 @MainActor
 final class ConsentByLinkUITests: XCTestCase {
     private let consentFormID = "C0FFEE00-0000-4000-8000-0000000C0001"
@@ -89,5 +90,62 @@ final class ConsentByLinkUITests: XCTestCase {
         XCTAssertTrue(app.element("consentEditor.list").waitToVanish(timeout: 15), "the editor did not close")
         let title = app.staticTexts["UI Laser consent"].firstMatch
         XCTAssertTrue(title.waitToExist(timeout: 15), "the new consent's page did not open")
+    }
+
+    func testImageUseNeedsHerWordsAndADocumentAddsInitials() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiPlan", "active"]
+        )
+        app.openSettingsRow("more.formsRow")
+        let newConsent = app.buttons["forms.create.consent"].firstMatch
+        XCTAssertTrue(newConsent.waitToExist(timeout: 10) || app.scrollUntilExists(newConsent), "no New consent")
+        app.scrollUntilHittable(newConsent)
+        newConsent.tap()
+        XCTAssertTrue(app.element("consentEditor.titleField").waitToExist(timeout: 10), "no consent editor")
+        XCTAssertFalse(app.element("consentEditor.initials").exists, "initials are only for a document")
+
+        app.selectSegment(1, in: "consentEditor.mode")
+        let choose = app.buttons["consentEditor.document.choose"].firstMatch
+        XCTAssertTrue(choose.waitToExist(timeout: 5), "no Choose a PDF or photo")
+        let initials = app.element("consentEditor.initials")
+        XCTAssertTrue(initials.waitToExist(timeout: 5) || app.scrollUntilExists(initials), "no initials switch")
+        app.selectSegment(0, in: "consentEditor.mode")
+        XCTAssertTrue(app.textViews["consentEditor.textField"].waitToExist(timeout: 5), "the words did not come back")
+
+        app.type("UI Photos consent", intoField: "consentEditor.titleField")
+        let text = app.textViews["consentEditor.textField"]
+        text.tap()
+        text.typeText("I agree to the session explained to me.")
+        app.dismissKeyboard()
+        app.setSwitch("consentEditor.imageUse", on: true)
+        app.tapButton("consentEditor.save")
+        let issue = app.element("consentEditor.imageUseIssue")
+        XCTAssertTrue(issue.waitToExist(timeout: 5) || app.scrollUntilExists(issue), "empty image use not said")
+        let field = app.descendants(matching: .any)["consentEditor.imageUseField"].firstMatch
+        XCTAssertTrue(field.waitToExist(timeout: 5) || app.scrollUntilExists(field), "no field for her words")
+        field.tap()
+        field.typeText("Photos of my session on her page.")
+        app.dismissKeyboard()
+        app.tapButton("consentEditor.save")
+        XCTAssertTrue(app.element("consentEditor.list").waitToVanish(timeout: 15), "the editor did not close")
+    }
+
+    func testAConsentsVersionsListWhoSigned() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "clientWithHealth", "-uiPlan", "active", "-uiConsentByLink"]
+        )
+        app.openSettingsRow("more.formsRow")
+        let row = app.buttons["forms.form.\(consentFormID)"].firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 15) || app.scrollUntilExists(row), "the consent is not in Forms")
+        app.scrollUntilHittable(row)
+        row.tap()
+        let versions = app.buttons["formPage.versions"].firstMatch
+        XCTAssertTrue(versions.waitToExist(timeout: 10) || app.scrollUntilExists(versions), "no Versions row")
+        app.scrollUntilHittable(versions)
+        versions.tap()
+        XCTAssertTrue(app.element("consentVersions.version.1").waitToExist(timeout: 10), "no version 1")
+        let signer = app.element("consentVersions.signer.\(signedConsentID.lowercased())")
+        XCTAssertTrue(signer.waitToExist(timeout: 10), "the client who signed is not listed")
+        XCTAssertTrue(signer.label.contains("Signed"), signer.label)
     }
 }

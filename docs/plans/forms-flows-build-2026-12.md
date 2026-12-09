@@ -18,7 +18,7 @@ Design, as built:
 - **Initials per page** (document only, her choice): the client taps "Initial" under every page; the sealed signature carries the pages and when each was initialled.
 - **Image use** (her choice): a separate tick with **her own words** (D55: Bello Hub writes no consent text). The client may leave it unticked and still sign; the sealed signature carries yes or no.
 - **What is signed** = the text, the image-use words and the document's pages. One hash covers them (`ConsentTextHash.signed`, server `consentContentHash`): with neither image use nor a document it is the text's hash, as before.
-- **Versions (A24a, A24b).** A new version only when what is signed changes; the selfie, initials and image-use switches change the current version in place. Saving a new version of a consent somebody signed asks first ("Save version 3?", who signed, "Ask them for the new version"). F6 gets "Versions": each version with who signed it (by link), and "New version" beside those who signed an older one when she asked them again (F15b's rule; F13's before-visit card is P8's).
+- **Versions (A24a, A24b).** A new version only when what is signed changes (the words, her image-use words, the pages); the selfie and initials switches change the current version in place. Saving a new version of a consent somebody signed asks first ("Save version 3?", who signed, "Ask them for the new version"). F6 gets "Versions": each version with who signed it (by link), and "New version" beside those who signed an older one when she asked them again (F15b's rule; F13's before-visit card is P8's).
 - **Contract** (forms-link-contract.md 7.6): `PublicConsent` gains `imageUse`, `asksInitials`, `document.pages`; `putConsentPages` (owner) stores the pages, `getConsentPage` (token) serves one; `createFormLink` refuses a document whose pages it does not have (`NOT_FOUND`). `consentSignature` gains `initials` and `imageUse` (still schema 1). Release order: **server, then the page, then the app** (an older page shows no pages and is never sent a document consent until the app ships; an older app never sends one). FORM_LINK_DAYS stays 30.
 
 - [x] 0. Plan: this list, the design, D227-D229.
@@ -28,10 +28,12 @@ Design, as built:
   - Done: `scripts/test-web.sh quick` green (hi 15352 of 15360 bytes: `cl11.original`, never shown, removed); e2e below.
 - [x] 3. App models: `FormConsentText` (document, image use, initials, ask again), the signed hash, versions only for the signed words, `PublicConsent`, `ConsentSignaturePayload`, `ConsentRecord` + filing, the vault's `consentPage`; unit tests.
   - Done: targeted unit run 112/113 (the one failure was `ConsentTextTests/versions` expecting the old D191 rule, updated); `ConsentDocumentTests`, `ConsentSignatureDocumentTests`, the repository and schema tests pass.
-- [ ] 4. App editor (F5a, F5b): mode picker, attach / view / replace a document, full name and signature always, initials, image use with her words.
-- [ ] 5. A24a (save a new version sheet), A24b (Versions from F6), the "New version" rule (F15b).
-- [ ] 6. Sending: the pages go up before the link (`FormLinkService`).
-- [ ] 7. Strings (forms-p3.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
+- Left for P8: F13's "Before you start" card shows "New version" with Sign here / Send for a client whose last signature is older than a version that asks again (F15b); the rule is `ConsentVersionRules.asksNewSignature`, ready.
+- [x] 4. App editor (F5a, F5b): mode picker, attach / view / replace a document, full name and signature always, initials, image use with her words.
+- [x] 5. A24a (save a new version sheet), A24b (Versions from F6), the "New version" rule (F15b).
+- [x] 6. Sending: the pages go up before the link (`FormLinkService`).
+- [x] 7. Strings (forms-p3.json, English first, 14 localizations drafted, hi short), D-rows, DESIGN.md, docs/flows.
+  - Done: unit run of the 20 touched suites 150/150 (models, editor, versions, sending, repository, schema).
 - [ ] 8. Tests: unit (rules, payload round-trip), UI (ConsentByLinkUITests), firebase unit, web quick + e2e; check-warnings.
 
 ## P2 progress (flow/forms-p2, w39-forms-p2)
