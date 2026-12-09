@@ -34,7 +34,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
-| Forms (166) | 6.14 Forms library: answers to see, her forms (health form first) and drafts, templates, + menu; a form's own page (Send, Test, Edit, one line of answers and links with a filter, Duplicate, Archive with Undo); Share makes the link and opens the share sheet | yes | 🔧 wave 8, D163 | Create / Use / Edit / Send open the Pro sheet without a plan and come back to the same place (D121) |
+| Forms and consents (166) | 6.14 Forms and consents (D218): New form / New consent (gallery, D221), the paper door, answers to see, sections health form, forms, consents, drafts, archive; search in the bar; a form's detail (D219: Send, Usage, Edit, See it as your client does, answers and links) | yes | 🔧 P1 D218 | Subtitle "Questions and terms for your clients"; create / use / edit / send open the Pro sheet without a plan (D121) |
 | Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
@@ -319,16 +319,17 @@ Next step shown: Add in each list's header (D167); changes save at once - ✅
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
 ### 6.14 Forms library and a form's page  (Forms/, D163)
-Reached from: More, Forms.
-Purpose: her forms in one place; make one, send one, see who answered.
+Reached from: More, Forms and consents.
+Purpose: her forms and consents in one place; make one, send one, see who answered.
 Next step shown: the faces of who answered, under "To see" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | To see: faces (`Components/FormsToSeeSection.swift`) | that answer's review | yes | 🔧 D163 | |
-| Your forms: health form first, hers, drafts (`FormsLibraryList.swift`) | the health form below, or the form's page | yes | 🔧 D163 | |
-| Templates of her profession (`FormTemplateStrip.swift`) and + | the builder, full screen | yes | 🔧 D163 | Pro (D121) |
+| Sections: health form, forms, consents, drafts (`FormsLibraryList.swift`, `FormsLibrarySections`) | the health detail (A19-detalhe) or the form's detail (F6) | yes | 🔧 P1 D218 | Search is the bar's button |
+| New form / New consent (`FormsCreateButtons`, empty state `FormsNewCard`) | the gallery (`FormGallerySheet`): Blank first, templates by profession, preview, Use | yes | 🔧 P1 D221 | No consent template yet: New consent opens its editor at once. Pro (D121) |
+| From your own paper (`IntelligenceButton`) | the import (F5) | yes | 🔧 P1 D218 | Apple Intelligence symbol only where available |
 | Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
-| A form's page: Send, Test, Edit, one line of answers and links with Filter (`Page/FormPageLine.swift`) | send sheet, test, builder, answer, link status | yes | 🔧 D163 | D144-15 changed |
+| A form's detail (F6): Send, Usage, Edit, See it as your client does, one line of answers and links with Filter (`Page/FormPageLine.swift`) | "Who is it for?" then her chat (D220), builder, test, answer, link status | yes | 🔧 P1 D219 | "Fill in here" waits for P4 |
 States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).
 
 ### 6.14a The health form's questions  (Health/FormTemplates/)
