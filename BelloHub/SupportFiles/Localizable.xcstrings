@@ -113312,7 +113312,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجم هذا الملف أكبر من 10 ميغابايت. اختر ملفًا أصغر."
+            "value" : "حجم هذا الملف أكبر من 10 ميغابايت. يُرجى اختيار ملف أصغر."
           }
         },
         "de" : {
@@ -113402,7 +113402,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "10 صفحات كحد أقصى. اختر مستندًا أقصر."
+            "value" : "10 صفحات كحد أقصى. يُرجى اختيار مستند أقصر."
           }
         },
         "de" : {
@@ -113492,7 +113492,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح هذا الملف. جرّب ملف PDF أو صورة."
+            "value" : "تعذّر فتح هذا الملف. يمكن تجربة ملف PDF أو صورة."
           }
         },
         "de" : {
@@ -113672,7 +113672,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر المستند الذي يوقّعه العميل."
+            "value" : "يُرجى اختيار المستند الذي يوقّعه العميل."
           }
         },
         "de" : {
@@ -114776,13 +114776,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A separate tick: they can say no and still sign the rest"
+            "value" : "A separate checkbox: they can say no and still sign the rest"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A separate tick: they can say no and still sign the rest"
+            "value" : "A separate checkbox: they can say no and still sign the rest"
           }
         },
         "es" : {
@@ -114854,7 +114854,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب نص استخدام الصور أو أوقفه."
+            "value" : "يُرجى كتابة نص استخدام الصور أو إيقافه."
           }
         },
         "de" : {
@@ -114944,7 +114944,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب ما يوافق عليه بكلماتك"
+            "value" : "كتابة ما يوافق عليه العميل بكلماتك"
           }
         },
         "de" : {

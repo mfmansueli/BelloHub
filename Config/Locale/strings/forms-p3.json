@@ -252,7 +252,7 @@
    "Müşterinizin imzalayacağı belgeyi seçin.",
    "Pilih dokumen yang ditandatangani klienmu.",
    "वह दस्तावेज़ चुनें जिस पर क्लाइंट हस्ताक्षर करेगा।",
-   "اختر المستند الذي يوقّعه العميل."
+   "يُرجى اختيار المستند الذي يوقّعه العميل."
   ],
   [
    "consentEditor.document.error.unreadable",
@@ -268,7 +268,7 @@
    "Bu dosya açılamadı. PDF veya fotoğraf deneyin.",
    "File ini tidak bisa dibuka. Coba PDF atau foto.",
    "यह फ़ाइल नहीं खुली। PDF या फ़ोटो आज़माएँ।",
-   "تعذّر فتح هذا الملف. جرّب ملف PDF أو صورة."
+   "تعذّر فتح هذا الملف. يمكن تجربة ملف PDF أو صورة."
   ],
   [
    "consentEditor.document.error.tooLarge",
@@ -284,7 +284,7 @@
    "Bu dosya 10 MB'tan büyük. Daha küçük bir dosya seçin.",
    "File ini lebih dari 10 MB. Pilih yang lebih kecil.",
    "यह फ़ाइल 10 MB से बड़ी है। छोटी फ़ाइल चुनें।",
-   "حجم هذا الملف أكبر من 10 ميغابايت. اختر ملفًا أصغر."
+   "حجم هذا الملف أكبر من 10 ميغابايت. يُرجى اختيار ملف أصغر."
   ],
   [
    "consentEditor.document.error.tooManyPages",
@@ -300,7 +300,7 @@
    "En fazla 10 sayfa. Daha kısa bir belge seçin.",
    "Maksimal 10 halaman. Pilih dokumen yang lebih pendek.",
    "अधिकतम 10 पेज। छोटा दस्तावेज़ चुनें।",
-   "10 صفحات كحد أقصى. اختر مستندًا أقصر."
+   "10 صفحات كحد أقصى. يُرجى اختيار مستند أقصر."
   ],
   [
    "consentEditor.initials",
@@ -353,7 +353,7 @@
   [
    "consentEditor.imageUse.hint",
    "Under the image use switch.",
-   "A separate tick: they can say no and still sign the rest",
+   "A separate checkbox: they can say no and still sign the rest",
    "Uma caixa separada: o cliente pode recusar e assinar o resto",
    "Uma caixa separada: o cliente pode recusar e assinar o resto",
    "Una casilla aparte: puede decir que no y firmar lo demás",
@@ -396,7 +396,7 @@
    "Neye izin verdiğini kendi sözlerinizle yazın",
    "Tulis apa yang diizinkan, dengan kata-katamu",
    "वे क्या अनुमति देते हैं, अपने शब्दों में लिखें",
-   "اكتب ما يوافق عليه بكلماتك"
+   "كتابة ما يوافق عليه العميل بكلماتك"
   ],
   [
    "consentEditor.imageUse.missing",
@@ -412,7 +412,7 @@
    "Görüntü kullanımı metninizi yazın veya kapatın.",
    "Tulis teks penggunaan foto, atau matikan.",
    "फ़ोटो उपयोग का टेक्स्ट लिखें या इसे बंद करें।",
-   "اكتب نص استخدام الصور أو أوقفه."
+   "يُرجى كتابة نص استخدام الصور أو إيقافه."
   ],
   [
    "consentNewVersion.title",

@@ -121,7 +121,8 @@ struct FormsEncryptionTests {
         #expect(PatchTest.sensitiveKeys == ["product", "area", "result", "notes"])
         #expect(HealthFormTemplate.sensitiveKeys.isEmpty, "which questions she asks is not clinical")
         #expect(HealthForm.sensitiveKeys == ["answers", "minorName", "details"])
-        #expect(ConsentRecord.sensitiveKeys == ["label", "note", "document", "signedName", "guardian", "signature"])
+        #expect(ConsentRecord.sensitiveKeys == ["label", "note", "document", "signedName", "guardian", "signature",
+                                                "initials", "allowsImageUse"])
     }
 
     @Test("The clear JSON of a patch test holds none of its sensitive keys")

@@ -42,7 +42,7 @@ struct NavigationTitleFitTests {
         "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",
         "formRemember.title", "formRemember.about", "formReview.points.title", "formReview.compare.sheetTitle",
         "plan.included.title", "consentEditor.title.new", "consentEditor.title.edit",
-        "consentCopy.navTitle",
+        "consentCopy.navTitle", "consentEditor.document.view", "consentNewVersion.title", "consentVersions.title",
         "visitForm.service", "visitForm.plan.title", "visitForm.dictate", "visitForm.navTitle",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",
