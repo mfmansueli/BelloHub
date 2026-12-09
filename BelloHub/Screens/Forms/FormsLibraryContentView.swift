@@ -95,7 +95,8 @@ struct FormsLibraryContentView: View {
     private var createButtons: some View {
         FormsCreateButtons(
             needsPro: !viewModel.access.canCreate, showsIntelligence: showsIntelligence,
-            onForm: viewModel.createForm, onConsent: viewModel.createConsent, onPaper: viewModel.host.importOwnForm
+            onForm: viewModel.createForm, onConsent: viewModel.createConsent, canScan: canScan,
+            onPaper: viewModel.host.importOwnForm
         )
     }
 
@@ -103,9 +104,12 @@ struct FormsLibraryContentView: View {
     private var newCard: some View {
         FormsNewCard(
             needsPro: !viewModel.access.canCreate, showsIntelligence: showsIntelligence,
-            onForm: viewModel.createForm, onConsent: viewModel.createConsent, onPaper: viewModel.host.importOwnForm
+            onForm: viewModel.createForm, onConsent: viewModel.createConsent, canScan: canScan,
+            onPaper: viewModel.host.importOwnForm
         )
     }
+
+    private var canScan: Bool { FormImportSourcePicker.canScan() }
 
     private var showsIntelligence: Bool {
         AppleIntelligenceFormDraftModel.make().availability(for: locale).showsIntelligence

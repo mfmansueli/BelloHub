@@ -37,9 +37,10 @@ final class FormTextReader: FormTextReading {
         self.files = files
     }
 
-    var allowedContentTypes: [UTType] {
-        [.pdf, .image] + Self.wordTypes
-    }
+    var allowedContentTypes: [UTType] { Self.contentTypes }
+
+    /// PDF, pictures and Word: what the file importer offers, here and in the pickers of the paper door.
+    nonisolated static var contentTypes: [UTType] { [.pdf, .image] + wordTypes }
 
     /// .docx, .doc and .rtf: what Word and Pages export and what WhatsApp passes on.
     nonisolated static let wordTypes: [UTType] = [

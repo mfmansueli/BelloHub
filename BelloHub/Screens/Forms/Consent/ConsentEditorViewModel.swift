@@ -8,7 +8,9 @@ import Observation
 
 /// One of her consents by link (D188 G, D191): her title, her words exactly as she has them, and whether the client
 /// takes a selfie when she signs, as her profession allows. Saving a sent version with other words or another selfie
-/// choice makes a new version (said before she saves); a signed copy keeps the words it signed.
+/// choice makes a new version (said before she saves); a signed copy keeps the words it signed. A new one can bring
+/// its words from paper (F5a, F5c, D226): scanned or from a file, read on the iPhone, as printed, with the words Vision
+/// was unsure of to check and the signature, initials and date lines left to the signing.
 @MainActor
 @Observable
 final class ConsentEditorViewModel {
@@ -26,6 +28,17 @@ final class ConsentEditorViewModel {
     /// The version as saved, once she saved.
     private(set) var saved: CustomForm?
 
+    // MARK: - From paper (F5c)
+
+    /// What was read from her paper: the check line, the words to check and the lines not copied.
+    private(set) var paper: ConsentPaperText?
+    private var uncertain: [ConsentUncertainWord] = []
+    /// The words she fixed or kept.
+    private var settled: Set<Int> = []
+    private(set) var isReadingPaper = false
+    private(set) var paperError: FormTextReadError?
+    private let reader: (any FormTextReading)?
+
     /// The version she opened (nil for a new consent).
     let stored: CustomForm?
     private let base: CustomForm
@@ -33,7 +46,10 @@ final class ConsentEditorViewModel {
     private let initial: CustomForm
     private let forms: FormsService
 
-    init(form: CustomForm, rule: ConsentSelfieRule, forms: FormsService) {
+    init(
+        form: CustomForm, rule: ConsentSelfieRule, forms: FormsService, paper: ConsentPaperText? = nil,
+        reader: (any FormTextReading)? = nil
+    ) {
         let stored = forms.form(form.formID)
         self.stored = stored
         let base = stored ?? form
@@ -47,6 +63,9 @@ final class ConsentEditorViewModel {
         initial = ConsentEditorRules.applying(
             title: base.title, text: base.consent?.text ?? "", asksSelfie: shown, rule: rule, to: base
         )
+        self.paper = paper
+        uncertain = paper?.uncertain ?? []
+        self.reader = reader
     }
 
     // MARK: - Derived
@@ -76,6 +95,62 @@ final class ConsentEditorViewModel {
     var versionCode: (version: Int, code: String)? {
         guard let stored, let consent = stored.consent else { return nil }
         return (stored.version, ConsentTextHash.code(of: consent.hash))
+    }
+
+    // MARK: - Paper
+
+    /// "Scan paper" and "From a file" (F5a): for a new consent with no words yet, so nothing she wrote is replaced.
+    var canReadPaper: Bool {
+        reader != nil && isNew && !isReadingPaper && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// The words Vision was unsure of that she has not fixed or kept, still where they were.
+    var wordsToCheck: [ConsentUncertainWord] {
+        ConsentPaperWords.pending(uncertain, in: text, settled: settled)
+    }
+
+    /// A fix she chose: only that word changes, where the paper had it.
+    func fix(_ word: ConsentUncertainWord, with replacement: String) {
+        text = ConsentPaperWords.fixing(word, with: replacement, in: text)
+        uncertain = ConsentPaperWords.shifted(uncertain, afterFixing: word)
+        settled.insert(word.id)
+    }
+
+    /// "Keep as it is": the word stays as read.
+    func keep(_ word: ConsentUncertainWord) {
+        settled.insert(word.id)
+    }
+
+    /// What she picked: read it, or say why it could not be opened.
+    func readPaper(_ pick: Result<FormImportSource, FormTextReadError>) {
+        Task { await readPaperAsync(pick) }
+    }
+
+    func readPaperAsync(_ pick: Result<FormImportSource, FormTextReadError>) async {
+        guard let reader, !isReadingPaper else { return }
+        let source: FormImportSource
+        switch pick {
+        case .success(let picked): source = picked
+        case .failure(let error):
+            paperError = error
+            return
+        }
+        isReadingPaper = true
+        paperError = nil
+        defer { isReadingPaper = false }
+        do {
+            let read = try await reader.read(source)
+            let reading = ConsentPaperRules.reading(of: read.layout)
+            paper = reading
+            uncertain = reading.uncertain
+            settled = []
+            text = reading.text
+            if title.trimmingCharacters(in: .whitespaces).isEmpty {
+                title = ConsentPaperRules.title(of: reading, fileName: read.fileName) ?? ""
+            }
+        } catch {
+            paperError = error == .cancelled ? nil : error
+        }
     }
 
     // MARK: - Saving

@@ -3,12 +3,8 @@
 //  BelloHub
 //
 
-/// The screens of the import after "Where from?", pushed in its own stack.
+/// The screens of the import after the read, pushed in its own stack.
 enum FormImportRoute: Hashable, Sendable {
-    /// "What is it?"
-    case kind
-    /// Her questions, to check before saving a form.
-    case questions
-    /// The health form match (12.1), to check before saving.
-    case health
+    /// The review, which is the editor (F3c): her questions or her health form, as the Tipo picker says.
+    case review
 }

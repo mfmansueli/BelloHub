@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// One item read from her form in the review: its words, and under them how it is answered ("Yes or no", "One
-/// choice: dry, oily, combination"), or that it is a section heading. When the import was not sure of something it
-/// says so with a "Check this" badge and why (C7); a block only she fills says "Only you" (C6); a photo request the
-/// import added says "Added". Tapping it opens the editor. Reads as one element.
+/// One item read from her form in the review: its words, and under them how it is answered ("Yes or no", "One choice:
+/// dry, oily, combination"), or that it is a section heading, and the paper's words it came from (F3c). When the import
+/// was not sure of something it says so with a "Check this" badge and why (C7); a block only she fills says "Only you"
+/// (C6); a photo request the import added says "Added". Tapping it opens the editor. Reads as one element.
 struct FormImportQuestionRow: View {
     let item: FormImportQuestion
     let identifier: String
@@ -25,6 +25,9 @@ struct FormImportQuestionRow: View {
                 accessories: [.chevron]
             ) {
                 Text(verbatim: FormImportWording.questionDetail(question, locale: locale))
+                if let source = FormImportWording.paperSource(item) {
+                    Text(source)
+                }
                 if let review = item.review {
                     Text(FormImportWording.reviewReason(review))
                 }

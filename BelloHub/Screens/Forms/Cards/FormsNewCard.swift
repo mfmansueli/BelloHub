@@ -15,7 +15,8 @@ struct FormsNewCard: View {
     var showsIntelligence = false
     let onForm: () -> Void
     let onConsent: () -> Void
-    let onPaper: () -> Void
+    var canScan = true
+    let onPaper: (FormImportStart) -> Void
 
     @Environment(\.locale) private var locale
 
@@ -45,8 +46,10 @@ struct FormsNewCard: View {
             .environment(\.isOnMist, false)
             IntelligenceButton(
                 title: LocalizedStringResource("formsStart.ownForm").resolved(in: locale),
-                showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm", action: onPaper
-            )
+                showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm"
+            ) {
+                FormImportSourceMenuItems(canScan: canScan, onPick: onPaper)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)

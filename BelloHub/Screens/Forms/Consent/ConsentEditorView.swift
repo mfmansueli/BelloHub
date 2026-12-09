@@ -7,10 +7,13 @@ import SwiftUI
 
 /// One of her consents by link (D188 G; canvas formularios-refino items 9 and 13): its name, her words exactly as she
 /// has them (no AI, Bello Hub writes none), and how the client signs: her full name and a signature with the finger,
-/// always, and a selfie at that moment as her profession allows (D191). A native inset list, like a question.
+/// always, and a selfie at that moment as her profession allows (D191). A new one brings its words from paper with
+/// "Scan paper" or "From a file" (F5a); read from paper, the words to check and the lines not copied follow the text
+/// (F5c, D226). A native inset list, like a question.
 struct ConsentEditorView: View {
     @State private var viewModel: ConsentEditorViewModel
     @State private var asksDiscard = false
+    @State private var paperStart: FormImportStart?
     @Environment(\.dismiss) private var dismiss
     /// Called with the saved version before the sheet closes (the send sheet comes back with it chosen).
     private let onSaved: ((CustomForm) -> Void)?
@@ -27,7 +30,9 @@ struct ConsentEditorView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(Self.clearInsets)
             }
+            ConsentPaperSourceSection(viewModel: viewModel, start: $paperStart)
             textSection
+            ConsentPaperFindingsSection(viewModel: viewModel)
             signingSection
             if let version = viewModel.versionCode { versionSection(version) }
         }
@@ -42,6 +47,7 @@ struct ConsentEditorView: View {
         .toolbar { toolbar }
         .interactiveDismissDisabled(viewModel.hasChanges)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
+        .formImportSourcePicker(start: $paperStart, onPick: viewModel.readPaper)
         .accessibilityIdentifier("consentEditor.list")
     }
 

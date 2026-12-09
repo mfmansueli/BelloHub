@@ -6,16 +6,17 @@
 import SwiftUI
 
 /// The top of Forms and consents (F1, D218): "New form" and "New consent" side by side, each opening the gallery
-/// (A20a), and under them, full width, the one door to her own paper (F5, `IntelligenceButton`, with Apple
-/// Intelligence where the iPhone has it). Without Pro the two buttons show a lock and still open the gallery, which
-/// is free to look at; making one opens the Pro sheet (D121).
+/// (A20a), and under them, full width, the one door to her own paper (F5, `IntelligenceButton`, with Apple Intelligence
+/// where the iPhone has it), a native menu of where the paper comes from (F1-ia, D225). Without Pro the two buttons
+/// show a lock and still open the gallery, which is free to look at; making one opens the Pro sheet (D121).
 struct FormsCreateButtons: View {
     let needsPro: Bool
     /// The paper door names Apple Intelligence where this iPhone can use it for the import (D189).
     let showsIntelligence: Bool
     let onForm: () -> Void
     let onConsent: () -> Void
-    let onPaper: () -> Void
+    var canScan = true
+    let onPaper: (FormImportStart) -> Void
 
     @Environment(\.locale) private var locale
 
@@ -29,8 +30,10 @@ struct FormsCreateButtons: View {
             }
             IntelligenceButton(
                 title: LocalizedStringResource("formsStart.ownForm").resolved(in: locale),
-                showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm", action: onPaper
-            )
+                showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm"
+            ) {
+                FormImportSourceMenuItems(canScan: canScan, onPick: onPaper)
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("forms.create")

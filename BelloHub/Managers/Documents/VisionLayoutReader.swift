@@ -97,9 +97,13 @@ nonisolated struct VisionLayoutReader {
     private static func run(
         of observation: RecognizedTextObservation, pageSize: CGSize, band: Band = .whole
     ) -> FormLayout.Run? {
-        guard let candidate = observation.topCandidates(1).first else { return nil }
+        let candidates = observation.topCandidates(Self.candidates)
+        guard let candidate = candidates.first else { return nil }
         let text = candidate.string.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return nil }
+        let alternatives = candidates.dropFirst()
+            .map { $0.string.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty && $0 != text }
         let box = observation.boundingBox.cgRect
         let span = band.bottom - band.top
         let frame = CGRect(
@@ -107,8 +111,13 @@ nonisolated struct VisionLayoutReader {
             width: box.width * pageSize.width, height: box.height * span * pageSize.height
         )
         guard band.keeps(middle: frame.midY / pageSize.height) else { return nil }
-        return FormLayout.Run(text: text, frame: frame, confidence: Double(candidate.confidence))
+        return FormLayout.Run(
+            text: text, frame: frame, confidence: Double(candidate.confidence), alternatives: alternatives
+        )
     }
+
+    /// Vision's readings kept per line: the first is the text; the others are the fixes a consent offers (F5c).
+    static let candidates = 3
 
     // MARK: - Pure
 

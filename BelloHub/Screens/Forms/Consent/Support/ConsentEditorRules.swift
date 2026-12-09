@@ -26,11 +26,13 @@ enum ConsentEditorRules {
         return form
     }
 
-    /// A consent from what the import read (F5, 12.1 "A consent"): the lines joined in reading order, exactly as read
-    /// (no AI), and the file's name without its extension as the title; a scan or a photo has none, so she names it.
+    /// A consent from what the import read (F5c, D226): the paper's words as printed, its paragraphs kept and its
+    /// signature, initials, date and name lines left to the signing (`ConsentPaperRules`, no AI); the paper's title or
+    /// the file's name as the title; a scan with no title has none, so she names it.
     static func imported(_ read: FormReadText, now: Date, rule: ConsentSelfieRule) -> CustomForm {
-        let title = read.fileName.map { ($0 as NSString).deletingPathExtension } ?? ""
-        return imported(title: title, text: read.lines.joined(separator: "\n"), now: now, rule: rule)
+        let reading = ConsentPaperRules.reading(of: read.layout)
+        let title = ConsentPaperRules.title(of: reading, fileName: read.fileName) ?? ""
+        return imported(title: title, text: reading.text, now: now, rule: rule)
     }
 
     /// The selfie choice that is kept: an injector's consent always asks, whatever the switch said.

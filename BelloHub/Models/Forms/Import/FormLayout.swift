@@ -26,6 +26,9 @@ struct FormLayout: Hashable, Sendable {
         var frame: CGRect
         /// Vision's confidence in the words, 0...1; 1 for text a PDF or a Word file holds as text.
         var confidence: Double = 1
+        /// Vision's other readings of the run, when they differ from `text`: a consent read from paper offers them as
+        /// the fixes of the words to check (F5c, D226). Empty for text a PDF or a Word file holds as text.
+        var alternatives: [String] = []
     }
 
     /// Under this, Vision was not sure of a line's words (it says 0.3 or 0.5 for those, 1 for a clear line): the line

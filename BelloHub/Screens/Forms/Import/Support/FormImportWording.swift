@@ -65,18 +65,24 @@ enum FormImportWording {
         return parts.map { $0.resolved(in: locale) }.joined(separator: " · ")
     }
 
-    /// "2 pages · 14 lines read".
-    static func readSummary(_ read: FormReadText, locale: Locale) -> String {
-        [
-            LocalizedStringResource("formImport.read.pages", defaultValue: "\(read.pageCount) pages"),
-            LocalizedStringResource("formImport.read.lines", defaultValue: "\(read.lines.count) lines read")
-        ].map { $0.resolved(in: locale) }.joined(separator: " · ")
-    }
-
     /// "From line 2: “Do you have any allergies?”".
     static func fromLine(_ line: Int, source: String) -> LocalizedStringResource {
         LocalizedStringResource("formImport.health.fromLine", defaultValue: "From line \(line): “\(source)”")
     }
+
+    /// The paper's words an item came from (F3c): "Page 1 · “Allergies? ( ) yes ( ) no”", cut after about 80
+    /// characters; nil for what she added herself.
+    static func paperSource(_ item: FormImportQuestion) -> LocalizedStringResource? {
+        let words = item.source.trimmingCharacters(in: .whitespaces)
+        guard !words.isEmpty else { return nil }
+        let shown = words.count > sourceLength ? String(words.prefix(sourceLength)) + "…" : words
+        guard let page = item.page else {
+            return LocalizedStringResource("formImport.review.source", defaultValue: "On paper: “\(shown)”")
+        }
+        return LocalizedStringResource("formImport.review.sourcePage", defaultValue: "Page \(page) · “\(shown)”")
+    }
+
+    static let sourceLength = 80
 
     /// The line under a question: its kind, and its choices when it has its own.
     static func questionDetail(_ question: CustomFormQuestion, locale: Locale) -> String {

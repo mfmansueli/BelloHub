@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// "Check the questions" (canvas formularios-refino 8): what was read, how much of it (C7), each question already
-/// with its kind and what to check, which she changes, deletes or reorders before saving. Then it is a form like the
-/// others: link, test, answers.
+/// "Check the questions" (canvas formularios-refino 8; forms plan F3c, D225), the review that is the editor: the Tipo
+/// picker on what the paper looks like, what was read and how much of it (C7), each item with its kind, the paper's
+/// words it came from and what to check, which she changes, deletes or reorders; the lines not used, each one tap from
+/// being an item; and "Add" for what the paper lacks. Saved, it is a form like the others and its detail opens (F6).
 struct FormImportReviewView: View {
     @Bindable var viewModel: FormImportViewModel
     @State private var editing: CustomFormQuestion?
@@ -15,6 +16,7 @@ struct FormImportReviewView: View {
 
     var body: some View {
         List {
+            FormImportKindSection(viewModel: viewModel)
             Section {
                 Text(intro)
                     .font(Typography.callout)
@@ -64,9 +66,10 @@ struct FormImportReviewView: View {
             } header: {
                 Text("formImport.review.questions")
             }
-            if !viewModel.leftOut.isEmpty {
-                FormImportLeftOutSection(leftOut: viewModel.leftOut)
+            if !viewModel.unused.isEmpty {
+                FormImportLeftOutSection(leftOut: viewModel.unused) { editing = viewModel.use($0) }
             }
+            FormImportAddRow(viewModel: viewModel) { editing = $0 }
             Section {
                 FooterNote(text: "formImport.privacy")
                     .accessibilityIdentifier("formImport.review.privacy")

@@ -47,6 +47,13 @@ final class FormsHost {
         var id: String { kind.rawValue }
     }
 
+    /// What she picked behind the paper door (F1-ia): the import opens on it and reads it at once (F3b), or says why
+    /// it could not be opened.
+    struct ImportRoute: Identifiable {
+        let pick: Result<FormImportSource, FormTextReadError>
+        let id = UUID()
+    }
+
     /// What she chose in the gallery: it opens once the gallery has gone, so two sheets are never on screen at once.
     enum GalleryChoice: Hashable {
         case blank(CustomFormKind)
@@ -56,8 +63,10 @@ final class FormsHost {
     var route: FormsRoute?
     var builder: BuilderRoute?
     var gallery: GalleryRoute?
-    /// "From your own form": the import's door (F5).
-    var importsOwnForm = false
+    /// The paper door's menu item (F1-ia, D225): its system picker opens over the screen (`FormImportSourcePicker`).
+    var paperStart: FormImportStart?
+    /// "From your own form" with what she picked: the import sheet (F3b, F3c).
+    var importing: ImportRoute?
     var sending: SendRoute?
     var consent: ConsentRoute?
     var tested: CustomForm?
@@ -110,14 +119,22 @@ final class FormsHost {
         if let galleryChoice { make(galleryChoice) }
     }
 
-    func importOwnForm() {
-        importsOwnForm = true
+    /// A menu item of the paper door: the picker opens; cancelling it leaves her where she was.
+    func importOwnForm(_ start: FormImportStart) {
+        paperStart = start
     }
 
-    /// Her imported form is a form like the others: its page opens (link, test, answers). Her health form stays here.
+    /// What she picked: the import opens on it.
+    func picked(_ pick: Result<FormImportSource, FormTextReadError>) {
+        importing = ImportRoute(pick: pick)
+    }
+
+    /// Saving lands on what she saved (F3c, D225): a form on its detail (F6), the health form on its own (A19-detalhe).
     func imported(_ saved: FormImportSaved) {
-        guard case .form(let form) = saved else { return }
-        route = .page(formID: form.formID)
+        switch saved {
+        case .form(let form): route = .page(formID: form.formID)
+        case .health: route = .healthDetail
+        }
     }
 
     /// What she left half-done. Opening it never needs the plan: what she wrote is hers.

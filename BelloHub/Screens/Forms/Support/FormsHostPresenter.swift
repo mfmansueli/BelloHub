@@ -34,9 +34,11 @@ struct FormsHostPresenter: ViewModifier {
                     onUse: { host.choose(.template($0)) }
                 )
             }
-            .belloSheet(isPresented: $host.importsOwnForm, onDismiss: host.importDismissed) {
+            .formImportSourcePicker(start: $host.paperStart, onPick: host.picked)
+            .belloSheet(item: $host.importing, onDismiss: host.importDismissed) { route in
                 FormImportView(
-                    onSaved: host.imported, onConsent: host.makeConsent, lacksPro: !host.access.canCreate
+                    pick: route.pick, onSaved: host.imported, onConsent: host.makeConsent,
+                    lacksPro: !host.access.canCreate
                 )
             }
             .belloSheet(item: $host.sending) { route in

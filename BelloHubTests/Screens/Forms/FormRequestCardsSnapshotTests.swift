@@ -50,16 +50,16 @@ struct FormRequestCardsSnapshotTests {
         await ComponentSnapshot("FormDoors")
             .state("create buttons, needs Pro") { _ in
                 FormsCreateButtons(
-                    needsPro: true, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: {}
+                    needsPro: true, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: { _ in }
                 )
             }
             .state("create buttons") { _ in
                 FormsCreateButtons(
-                    needsPro: false, showsIntelligence: false, onForm: {}, onConsent: {}, onPaper: {}
+                    needsPro: false, showsIntelligence: false, onForm: {}, onConsent: {}, onPaper: { _ in }
                 )
             }
             .state("empty state") { _ in
-                FormsNewCard(needsPro: false, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: {})
+                FormsNewCard(needsPro: false, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: { _ in })
             }
             .state("detail send") { _ in
                 FormDetailSendButton(title: "consentSend.short", identifier: "snapshot.send") {}

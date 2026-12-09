@@ -47,6 +47,7 @@ struct FormQuestionEditorSheet: View {
     private var hasChanges: Bool { CustomFormRules.cleaned(question) != CustomFormRules.cleaned(original) }
     private var problem: FormIssue.QuestionProblem? { showsIssue ? CustomFormRules.issue(of: question) : nil }
     private var title: Text {
+        guard choosesKind else { return Text(FormItemKind(question.kind).title) }
         guard let number else { return Text("formQuestion.title.new") }
         return Text(LocalizedStringResource("formQuestion.title.edit", defaultValue: "Question \(number)"))
     }
@@ -59,9 +60,11 @@ struct FormQuestionEditorSheet: View {
                         .listRowBackground(Color.clear)
                         .listRowInsets(Self.clearInsets)
                 }
-                Section {
-                    kindChoice
-                    required
+                if choosesKind {
+                    Section {
+                        kindChoice
+                        required
+                    }
                 }
                 answers
                 Section {
@@ -320,4 +323,11 @@ extension FormQuestionEditorSheet {
         }
         onNext?(CustomFormRules.cleaned(question))
     }
+}
+
+// MARK: - Item kind
+
+private extension FormQuestionEditorSheet {
+    /// A section heading and a signature (D225) have only their words: no answer type, never optional to the client.
+    var choosesKind: Bool { FormItemKind(question.kind) == .question }
 }
