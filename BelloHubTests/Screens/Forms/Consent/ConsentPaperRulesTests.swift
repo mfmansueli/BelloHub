@@ -113,6 +113,7 @@ struct ConsentPaperRulesTests {
     }
 
     @Test("What the import read becomes a consent with the paper's words and title")
+    @MainActor
     func imported() {
         let read = FormReadText(layout: ScriptedFormTextReader.consentLayout, pageCount: 1)
         let form = ConsentEditorRules.imported(read, now: formsNow, rule: .off)

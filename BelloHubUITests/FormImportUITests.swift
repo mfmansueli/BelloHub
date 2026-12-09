@@ -145,8 +145,10 @@ final class FormImportUITests: XCTestCase {
         app.tapButton("consentEditor.check.fix")
         XCTAssertTrue(word.waitToVanish(timeout: 5), "the fixed word is still to check")
         XCTAssertTrue((text.value as? String)?.contains("passing redness.") == true, "the fix did not land")
-        XCTAssertTrue(element(app, "consentEditor.mark.signature").exists, "the signature line is not listed")
-        XCTAssertTrue(element(app, "consentEditor.mark.date").exists, "the date line is not listed")
+        let signature = element(app, "consentEditor.mark.signature")
+        XCTAssertTrue(signature.exists || app.scrollUntilExists(signature), "the signature line is not listed")
+        let date = element(app, "consentEditor.mark.date")
+        XCTAssertTrue(date.exists || app.scrollUntilExists(date), "the date line is not listed")
         shot("consent-paper")
     }
 
