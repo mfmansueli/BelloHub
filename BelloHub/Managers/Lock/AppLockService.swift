@@ -145,6 +145,22 @@ final class AppLockService {
         }
     }
 
+    /// "Hand back" and "Continue" in client mode (P4, D240): she proves it is her with Face ID or the passcode before her
+    /// iPhone leaves the client's form. The app stays open either way (the vault keys are not touched); only a yes lets
+    /// her back. An iPhone with no passcode cannot ask, so it lets her back, as the lock itself does.
+    func confirmOwner() async -> Bool {
+        guard !isAuthenticating else { return false }
+        isAuthenticating = true
+        defer { isAuthenticating = false }
+        let reason = String(interface: LocalizedStringResource(
+            "clientMode.handBack.reason", defaultValue: "Go back to your records."
+        ))
+        switch await biometrics.authenticate(reason: reason) {
+        case .success, .unavailable: return true
+        case .cancelled, .failed: return false
+        }
+    }
+
     func lockNow() {
         keyManager.lock()
         failure = nil

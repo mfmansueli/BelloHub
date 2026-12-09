@@ -32,8 +32,10 @@ enum RecordSheet: Hashable, Identifiable, Sendable {
     case sendForm(clientID: UUID, linkID: UUID? = nil)
     /// "Ask for a signature" (D188 H2.3): the same sheet, listing her consents by link.
     case askSignature(clientID: UUID)
-    /// The signed copy of a consent by link (D188 12.4), as a PDF.
+    /// The signed copy of a consent by link or in person (D188 12.4), as a PDF.
     case consentCopy(clientID: UUID, consentID: UUID)
+    /// "Fill in a form" / "Sign a consent" on her iPhone (F7, P4): pick one, then client mode opens for this client.
+    case fillHere(clientID: UUID, clientName: String, kind: CustomFormKind)
 
     var id: Self { self }
 }

@@ -74,6 +74,8 @@ struct LaunchOptions: Equatable {
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
+    /// `-uiClientModeIdle 3`: client mode locks after these seconds without a touch instead of two minutes (F9h).
+    var uiClientModeIdle: TimeInterval?
     /// The hooks of her own form's import (`-uiNoAI`, `-uiFormModel`, `-uiFormImport`).
     var formImport = FormImportHooks()
     /// What the scripted camera pretends, comma-separated (`ScriptedCameraState`): `tilted`, `lowLight`, `shaky`,
@@ -212,6 +214,7 @@ struct LaunchOptions: Equatable {
         uiPlan = Self.value(after: "-uiPlan", in: arguments)
         uiVoice = Self.value(after: "-uiVoice", in: arguments)
         uiCamera = Self.value(after: "-uiCamera", in: arguments)
+        uiClientModeIdle = Self.value(after: "-uiClientModeIdle", in: arguments).flatMap(TimeInterval.init)
         uiCameraState = Self.value(after: "-uiCameraState", in: arguments)
         uiOnline = Self.value(after: "-uiOnline", in: arguments)
         uiInbox = Self.value(after: "-uiInbox", in: arguments)

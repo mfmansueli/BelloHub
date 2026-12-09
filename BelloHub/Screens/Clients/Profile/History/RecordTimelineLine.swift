@@ -60,7 +60,8 @@ struct RecordTimelineLine: View {
         case .consentSigned(let consent):
             event(
                 date: consent.effectiveDate, title: consent.displayLabel(kindTitle: words(consent.kind.title)),
-                detail: words("clientRecord.timeline.consentSigned"),
+                detail: words(consent.source == .inPerson
+                    ? "clientRecord.timeline.consentSignedHere" : "clientRecord.timeline.consentSigned"),
                 identifier: "clientRecord.timeline.consentSigned.\(consent.id.uuidString)", onOpen: nil
             )
         case .change(let change, let firstName):

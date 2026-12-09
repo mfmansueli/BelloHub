@@ -200,7 +200,21 @@ struct ClientDocumentsSection: View {
                 picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: askSignature
             ))
         }
-        let here = [
+        var here: [AddChoice] = []
+        if let fillHere = actions.fillHere {
+            // F7 (P4): done now, on her iPhone, in client mode; first in "On your iPhone".
+            here.append(AddChoice(
+                id: "clientRecord.documents.fillForm", title: Text("clientRecord.documents.fillForm"),
+                detail: Text("clientRecord.documents.add.fillForm.detail"),
+                picture: .init(icon: ClientDocumentKind.form.icon, area: .forms), perform: { fillHere(.questions) }
+            ))
+            here.append(AddChoice(
+                id: "clientRecord.documents.signConsent", title: Text("clientRecord.documents.signConsent"),
+                detail: Text("clientRecord.documents.add.signConsent.detail"),
+                picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: { fillHere(.consent) }
+            ))
+        }
+        here += [
             AddChoice(
                 id: "clientRecord.documents.addConsent", title: Text("clientRecord.documents.signedPaper"),
                 detail: Text("clientRecord.documents.add.signedPaper.detail"),
@@ -230,7 +244,7 @@ struct ClientDocumentsSection: View {
         case .healthForm(let form): actions.openForm(form.id)
         case .answer(let answer): actions.openAnswer(answer.id)
         case .consent(let consent):
-            if consent.source == .link, let openCopy = actions.openConsentCopy { openCopy(consent.id) } else {
+            if consent.source.isSignedByClient, let openCopy = actions.openConsentCopy { openCopy(consent.id) } else {
                 health.open(consent)
             }
         case .patchTest(let test): health.open(test)

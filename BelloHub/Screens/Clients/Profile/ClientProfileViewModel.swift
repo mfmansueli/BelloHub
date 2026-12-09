@@ -149,7 +149,7 @@ final class ClientProfileViewModel {
             clientSent: ClientSentLines.make(
                 photos: timeline.photos, files: snapshot?.files ?? [], calendar: calendar
             ),
-            signedConsents: (snapshot?.consents ?? []).filter { $0.source == .link && $0.isSigned }
+            signedConsents: (snapshot?.consents ?? []).filter { $0.source.isSignedByClient && $0.isSigned }
         ))
     }
 
