@@ -9,6 +9,33 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
+## P4 progress (flow/forms-p4, w42-forms-p4)
+
+Resume from the first unticked line. Built on flow/forms-copy (P0 to P3, P5, P6). D-rows: D240 to D243 (P6 took D230, D231; P7 D235 to D237).
+The strings (`Config/Locale/strings/forms-p4.json`, 95 keys, 12 authored + 2 derived) are **drafts by the implementation agent**: this run could not call agents, so `bellohub-copywriter` and `bellohub-translator` still owe their pass on them.
+
+Design, as built:
+- **Client mode** (`Screens/ClientMode/`, D240): a full-screen cover over everything, header "For Ana · Hand back at the end" and Hand back; nothing else of the app is reachable. A form goes one question per screen (F9b), with photo (F9c), file (F9d) and signature steps; a consent shows her words or document pages with Initial per page, I agree, her image-use tick, the full name, and "Signature and selfie" (F9e). "Sign" stays dimmed with "Missing: …" (`ClientModeRules.missing`).
+- **The signature** has its own screen, landscape-only (`OrientationLock.lockLandscape`, D241), with Clear, Done, Cancel and "I can't draw: type my name"; the selfie is its own step right after (F9e-selfie, front camera).
+- **Filing** at Sign or the last question, before Hand back: a `ConsentRecord` with `source: .inPerson` (version, hash, name, drawing, selfie, initials, image use), or a `FormResponse` with no link and source `inPerson.<id>` that waits in "To review", its photos (from the client, with the request's purpose) and files. Only the vault; no server. The version is locked (`markUsed`).
+- **Hand back** asks for her Face ID or passcode (`AppLockService.confirmOwner`); before the end it asks first and keeps nothing. **Two minutes idle** lock it (F9h): "Continue with Face ID" keeps the draft, "Start over" clears it.
+- **Entries:** F6 "Fill in here" beside Send (`FormDetailActions` → "Who is it for?"); F7 Documents › Add › On your iPhone: "Fill in a form", "Sign a consent" (`ClientModeChooserSheet`); F13 "Not signed yet" in Register visit (`VisitSignHereCard`, D243). All follow Send's plan rule (D242).
+
+- [x] 0. Plan: this list, D240 to D243.
+- [x] 1. App: model (`ConsentSource.inPerson`), rules, filing, saver, view model, screens (F9b to F9h), orientation lock, Face ID check, entries (F6, F7, F13), strings (forms-p4.json).
+- [ ] 2. Tests: unit (ClientModeRules, ClientModeFiling, ClientModeViewModel, SignatureStrokes), UI (ClientModeUITests, FormPageUITests Fill in here, TreatmentFlowUITests Sign here), fast, check-warnings.
+- [x] 3. DESIGN.md, docs/flows.
+
+Left for later: the health form's "Fill in here" (A19-detalhe: `HealthForm` has its own answer model, so its detail keeps Send alone); a guardian signing for a minor in person; W6a's review step before Finish; the copywriter and translator passes on forms-p4.json.
+
+**Owner device session (P4):** on his iPhone, with a form and a consent that asks for a selfie, initials and image use:
+1. The signature turns the screen to landscape by itself and back to portrait after Done (and after Cancel); rotating the phone by hand on that screen keeps it landscape.
+2. The selfie opens the front camera; Redo on each thumbnail.
+3. Hand back asks for his Face ID; a wrong face, then the passcode.
+4. Leave it 2 minutes: it locks; "Continue with Face ID" comes back where it was; "Start over" clears.
+5. A photo request (the system camera) and a file request ("Choose a file" from iCloud Drive).
+6. After Hand back: "Kept in Ana's record"; the consent shows "Signed here" and opens its signed copy; the form waits in "To review".
+
 ## P6 progress (flow/forms-copy, w40-forms-copy)
 
 Resume from the first unticked line. D-rows: D230, D231 (D229 was the last taken).
@@ -380,6 +407,7 @@ Waves (max 2 agents): P0 → (P1 ∥ P5) → (P2 ∥ P3) → (P4 ∥ P6) → (P7
 | D220 | Creating opens the gallery with "Em branco" first; no separate chooser | A20a |
 | D221 | Apple Intelligence path: native menu; the review is the editor (Tipo picker, "Não usado", "Adicionar"); Salvar → detail | F1-ia, F3c, F3c-tipo, F3c-mais |
 | D222 | A consent from paper is OCR text, verbatim, with low-confidence highlights; AI only suggests the kind | F5c |
+| (built) | P4 took D240 (client mode), D241 (landscape signature), D242 (Fill in here follows Send's plan rule), D243 (Sign here in the visit) in docs/02-DECISIONS.md | F9b–F9h |
 | D223 | The signature always has its own screen, landscape first (web suggests, app turns), selfie right after; Assinar disabled with a hint | W7-assinar, F9e-assinar |
 | D224 | In-person client mode opens directly; Face ID at Devolver; 2-minute idle lock keeps a draft | F9b, F9f, F9h |
 | D225 | Four link statuses (Esperando, Para revisar, Guardado, Vencido); "opened" recorded by the server; links last 30 days (unchanged); Lembrar after 2 days | A23a, A28 |
