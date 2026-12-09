@@ -10,7 +10,14 @@ import SwiftUI
 /// panel of its own; while the task can be stopped, that button is the Stop (one primary action per screen), so the
 /// bar has no button. A spinner says nothing about time; this says how much is left. Under Reduce Motion the bar jumps
 /// to each value instead of sliding. Spoken as one element: the step, then the percent.
+///
+/// Its words and bar keep `cornerInset` from the sides: in the floating dock (`FloatingDock`, 36 pt corners, 8 pt
+/// padding) the first letter and the percent of the top line stood in the dock's rounded corner, so the percent looked
+/// outside the bar (owner, 2026-12-09). The bar keeps the same inset, so the percent ends where the bar ends.
 struct TaskProgressBar: View {
+    /// Enough for the top line to clear a dock's rounded corner (`TaskProgressBarTests` measures it).
+    static let cornerInset = Spacing.md
+
     let label: Text
     /// 0...1; clamped, and never shown as 100% before it is done.
     let fraction: Double
@@ -37,11 +44,15 @@ struct TaskProgressBar: View {
                     .font(Typography.footnote)
                     .monospacedDigit()
                     .foregroundStyle(Palette.ink)
+                    .fixedSize()
+                    .layoutPriority(1)
             }
             ProgressView(value: clamped)
                 .tint(Palette.accent)
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: clamped)
         }
+        .padding(.horizontal, Self.cornerInset)
+        .padding(.top, Spacing.xs)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityValue(Text(verbatim: percent))

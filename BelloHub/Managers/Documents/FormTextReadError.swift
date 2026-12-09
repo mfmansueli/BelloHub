@@ -10,6 +10,9 @@ enum FormTextReadError: Error, Equatable, Sendable {
     case unreadable
     /// The file is in iCloud, not on this iPhone, and could not be downloaded (offline, or too slow).
     case needsInternet
+    /// iCloud lists the file, but this iPhone does not have it yet (still syncing, or her iCloud is full): duplicating
+    /// it in Files makes a copy that opens.
+    case notOnThisIPhone
     /// The file is not a picture, a PDF or a Word document.
     case unsupportedType
     /// The file is larger than `FormTextReader.maximumBytes`.

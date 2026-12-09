@@ -11,6 +11,7 @@ enum FormImportWording {
         switch error {
         case .unreadable: LocalizedStringResource("formImport.error.unreadable")
         case .needsInternet: LocalizedStringResource("formImport.error.needsInternet")
+        case .notOnThisIPhone: LocalizedStringResource("formImport.error.notOnThisIPhone")
         case .unsupportedType: LocalizedStringResource("formImport.error.unsupported")
         case .tooLarge: LocalizedStringResource("formImport.error.tooLarge")
         case .noText: LocalizedStringResource("formImport.error.noText")

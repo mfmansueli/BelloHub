@@ -119,6 +119,8 @@ final class FormTextReader: FormTextReading {
             throw error
         } catch CoordinatedFileError.needsDownload {
             throw .needsInternet
+        } catch CoordinatedFileError.notOnThisIPhone {
+            throw .notOnThisIPhone
         } catch {
             throw Task.isCancelled ? .cancelled : .unreadable
         }
