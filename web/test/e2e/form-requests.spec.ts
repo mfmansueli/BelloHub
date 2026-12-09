@@ -674,7 +674,7 @@ test.describe('a consent as her own document (D227: pages, initials, image use)'
     await signOnScreen(page);
     // The initials are still missing: "Sign" stays dimmed and says so; a press takes her to the first page left.
     await expect(page.getByTestId('cl11-missing')).toContainText(words('cl11.missing.initials'));
-    await page.getByTestId('cl11-sign').click();
+    await page.getByTestId('cl11-sign').click({ force: true });
     await expect(page.getByTestId('cl11-initial-0')).toBeFocused();
 
     await page.getByTestId('cl11-initial-0').click();
