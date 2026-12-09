@@ -1,0 +1,16 @@
+{
+  "addr.title": "Tu dirección",
+  "addr.street": "Calle y número",
+  "addr.extra": "Departamento, piso",
+  "addr.area": "Colonia",
+  "addr.city": "Ciudad",
+  "addr.postal": "Código postal",
+  "addr.required": "Completa este campo.",
+  "addr.postalInvalid": "Revisa el código postal.",
+  "addr.sealed": "Tu dirección va sellada: solo {name} puede leerla.",
+  "addr.outside": "Puede que esté fuera de la zona de {name}. {name} te avisará.",
+  "addr.notSent": "Tu dirección no le llegó a {name}.",
+  "addr.change": "Cambiar la dirección",
+  "addr.notes": "Cómo llegar",
+  "addr.remember": "Recordar en este dispositivo"
+}

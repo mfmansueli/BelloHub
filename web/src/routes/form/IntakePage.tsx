@@ -8,9 +8,9 @@
 //  - Autofill and spellcheck are off on every field that can hold a health answer.
 //  - On submit the answers become one JSON payload, sealed with the professional's public key by hpke-js (a lazy
 //    chunk), and the only thing that leaves the browser is the envelope.
-//  - Bello Hub writes no consent text (D55). G7 (D200): when her booking asks for a consent and she has one by link,
-//    the page shows HER words right after the health form is sent (BookingConsentStep), signed and sealed the same
-//    way as a consent link. A visit for someone under 18 only switches the questions and asks the young person's name.
+//  - Bello Hub writes no consent text (D55), and the booking's form never asks for a signature (D235): she sends a
+//    consent by its own link or has it signed on the day. A visit for someone under 18 only switches the questions
+//    and asks the young person's name.
 
 import type { JSX } from 'preact';
 import { useRef, useState } from 'preact/hooks';
@@ -36,7 +36,6 @@ import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { intakeLines } from './answerLines';
-import { BookingConsentStep } from './consent/BookingConsentStep';
 import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
 import { EMPTY_INTAKE, buildIntakePayload, hasIntakeAnswers, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
@@ -89,8 +88,6 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
   // FORMS-B: the link took another answer meanwhile (one per link).
   const [answered, setAnswered] = useState(false);
   const [ended, setEnded] = useState<LinkEnd | null>(null);
-  // G7: her consent, signed after the health form (or left for later with Back to my appointment).
-  const [consentDone, setConsentDone] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answers are sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
@@ -103,10 +100,9 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
       envelope.current = null;
     },
   });
-  const signConsent = done && target.link === 'booking' && !consentDone ? context.consent : undefined;
   useStepFocus(ended === null ? 'form' : 'ended');
-  // The form link's own end pages and the consent step name the tab themselves.
-  useDocumentTitle(answered || ended !== null || signConsent !== undefined || (done && target.link === 'form') ? null : done ? t('cl4.thanks') : t('cl4.title'));
+  // The form link's own end pages name the tab themselves.
+  useDocumentTitle(answered || ended !== null || (done && target.link === 'form') ? null : done ? t('cl4.thanks') : t('cl4.title'));
 
   const questions = context.intake.questions;
   const problems = intakeProblems(state, questions);
@@ -135,10 +131,6 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
         {leaving}
       </>
     );
-  }
-
-  if (signConsent !== undefined) {
-    return <BookingConsentStep token={token} context={context} consent={signConsent} inboxKey={inboxKey ?? context.inboxKey} onDone={() => { setConsentDone(true); }} />;
   }
 
   if (done) {

@@ -26,6 +26,7 @@ import { Avatar, Footer, Screen, Title, useDocumentTitle } from '../../component
 import { Seal, StatusLine } from '../../components/Feedback';
 import { PersonalLink } from '../../components/PersonalLink';
 import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
+import { HomeAddressSend } from './HomeAddressSend';
 import { PhotoOffer } from './PhotoOffer';
 import { useI18n } from '../../i18n';
 import { linkBase, pageUrl } from '../../lib/config';
@@ -131,7 +132,13 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
         </div>
       </section>
 
-      {home ? <HomeVisitCard professional={profile} /> : place === undefined ? null : <PlaceCard location={place} />}
+      {home ? (
+        <HomeVisitCard>
+          <HomeAddressSend slug={profile.slug} firstName={profile.firstName} country={profile.regionCode} inboxKey={profile.inboxKey} manageToken={manageToken} bookingId={result.bookingId} address={draft.address} />
+        </HomeVisitCard>
+      ) : place === undefined ? null : (
+        <PlaceCard location={place} />
+      )}
 
       <PhotoOffer slug={profile.slug} firstName={profile.firstName} inboxKey={profile.inboxKey} manageToken={manageToken} bookingId={result.bookingId} />
 
@@ -163,6 +170,10 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
         <PersonalLink url={link} />
         <StatusLine icon="info">
           {t('bk8.noShow', { name: profile.firstName })}
+        </StatusLine>
+        {/* D235 (W10c): the booking never asks for a signature; she sends a consent herself when she needs one. */}
+        <StatusLine icon="info" testId="sign-later">
+          {t('bk8.signLater', { name: profile.firstName })}
         </StatusLine>
       </section>
 

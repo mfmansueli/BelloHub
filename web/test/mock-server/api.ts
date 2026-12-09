@@ -1053,7 +1053,6 @@ export class MockApi {
       inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
       checkIn: { available: (booking.status === 'confirmed' || booking.status === 'completed') && now >= booking.endsAt },
-      ...(scenario.asksConsent === true ? { consent: { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: false } } : {}),
     };
   }
 
@@ -1065,9 +1064,12 @@ export class MockApi {
     const booking = this.bookingByToken(input['token'], now);
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    // As the server does (G7): a consent signature through a booking only when her booking asks for her consent.
-    if (envelope.kind === 'consentSignature' && this.scenario(booking.slug).asksConsent !== true) throw new MockError('KIND_MISMATCH');
-    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest' && envelope.kind !== 'avatar' && envelope.kind !== 'consentSignature') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
+    // As the server does: a consent never travels through a booking (D235), only through its own link.
+    if (envelope.kind === 'consentSignature' || envelope.kind === 'form' || envelope.kind === 'formPhoto' || envelope.kind === 'formFile') throw new MockError('KIND_MISMATCH');
+    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest' && envelope.kind !== 'avatar' && envelope.kind !== 'address') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
+    // D236: the address only for a home visit that is still ahead (a request or a confirmed booking).
+    if (envelope.kind === 'address' && booking.atClientHome !== true) throw new MockError('KIND_MISMATCH');
+    if (envelope.kind === 'address' && booking.status !== 'confirmed' && booking.status !== 'pendingApproval') throw new MockError('BOOKING_NOT_ACTIVE');
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     // As the server does: a form for a visit that was cancelled or declined is refused, a data request is not.
     if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.status)) throw new MockError('BOOKING_NOT_ACTIVE');

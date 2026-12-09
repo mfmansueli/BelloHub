@@ -18,7 +18,10 @@ import { takeCategoryFocus } from '../../app/booking/categoryFocus';
 import { optionsReady } from '../../app/booking/serviceOptions';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
-import { homeNoteKey, mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
+import { mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
+import { addressProblems, isEmptyAddress, needsAddress, ADDRESS_FIELDS } from '../../app/booking/homeAddress';
+import { keepAddress, rememberedAddress } from '../../lib/rememberedAddress';
+import { addressFieldId, HomeAddressFields } from './HomeAddressFields';
 import { Button } from '../../components/Button';
 import { Option, OptionList, Segmented } from '../../components/Choices';
 import { TextField } from '../../components/Field';
@@ -35,6 +38,8 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
   const [missing, setMissing] = useState(false);
   const [optionMissing, setOptionMissing] = useState(false);
   const [query, setQuery] = useState('');
+  // D236: the address's problems show once she tried to continue, and update as she fixes them.
+  const [addressChecked, setAddressChecked] = useState(false);
   const [focusKey] = useState(() => takeCategoryFocus(profile.slug));
   // A long catalog gets a search field, as the app's lists do from eight options (D108); the chosen service stays chosen.
   const searchable = profile.services.length >= SEARCH_THRESHOLD;
@@ -51,6 +56,16 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
   const summary = chosen?.totals ?? null;
   const ready = service !== undefined && optionsReady(service, draft.optionIds);
   const maxGuests = profile.booking.maxGuests;
+  const asksAddress = needsAddress(profile, draft.atClientHome);
+  const problems = asksAddress ? addressProblems(draft.address, profile.regionCode) : {};
+  const shownProblems = addressChecked ? problems : {};
+
+  // D236: an address she asked this device to remember fills the fields of a page with home visits.
+  useEffect(() => {
+    if (!mentionsHomeVisits(profile) || !isEmptyAddress(draft.address)) return;
+    const remembered = rememberedAddress();
+    if (remembered !== null) dispatch({ type: 'setAddress', address: remembered, remember: true });
+  }, []);
 
   // Ask for the next screen's free times now, while she reads the add-ons: a cold server takes seconds to answer, and
   // the month should not wait for it (slotsPrefetch.ts). A change of options, add-ons or guests asks for its own answer.
@@ -67,6 +82,18 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
     service?.kind === 'package' && service.package !== undefined
       ? [t('bk2.package.firstOf', { count: service.package.sessions }), format.minutes(summary?.totalMinutes ?? 0)]
       : [format.minutes(summary?.totalMinutes ?? 0), priceText(summary?.price ?? null, format, t)];
+
+  const addressFields = (
+    <HomeAddressFields
+      profile={profile}
+      address={draft.address}
+      remember={draft.rememberAddress}
+      problems={shownProblems}
+      onChange={(address, remember) => {
+        dispatch({ type: 'setAddress', address, remember });
+      }}
+    />
+  );
 
   const bar = (
     <>
@@ -96,6 +123,15 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
           if (!ready) {
             setOptionMissing(true);
             return;
+          }
+          if (asksAddress) {
+            const first = ADDRESS_FIELDS.find((field) => problems[field] !== undefined);
+            if (first !== undefined) {
+              setAddressChecked(true);
+              document.getElementById(addressFieldId(first))?.focus();
+              return;
+            }
+            keepAddress(draft.address, draft.rememberAddress);
           }
           dispatch({ type: 'chooseService', serviceId: service.id, optionIds: chosenOptionIds, addOnIds: chosenIds });
           navigate(slugRoute(profile.slug, 'time'));
@@ -161,7 +197,8 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
           </StatusLine>
         ))(service?.patchTestHoursBefore)}
 
-      {/* D116: "Where?" only on a page that offers both; a home-visits-only page just says how the address is asked. */}
+      {/* D116: "Where?" only on a page that offers both; a home-visits-only page says the visit is at her home. D236: the
+          address of a home visit is asked here, sealed and sent once the booking exists. */}
       {offersWhereChoice(profile) ? (
         <section aria-labelledby="where-title" data-testid="where-choice">
           <h2 id="where-title" class="section">
@@ -172,7 +209,6 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
               name="where"
               legend={t('where.title')}
               labelledBy="where-title"
-              describedBy="where-note"
               value={draft.atClientHome ? 'home' : 'studio'}
               options={[
                 { value: 'studio', label: t('where.studio') },
@@ -184,16 +220,20 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
               testId="where"
             />
           </div>
-          <div class="mt-sm">
-            <StatusLine icon="info" testId="where-note" id="where-note">
-              {t(homeNoteKey(profile), { name: profile.firstName })}
-            </StatusLine>
-          </div>
+          {asksAddress ? <div class="mt-md">{addressFields}</div> : null}
         </section>
       ) : mentionsHomeVisits(profile) ? (
-        <StatusLine icon="house" testId="where-note">
-          {t(homeNoteKey(profile), { name: profile.firstName })}
-        </StatusLine>
+        <section aria-labelledby="where-title" data-testid="where-home-only">
+          <h2 id="where-title" class="section">
+            {t('where.title')}
+          </h2>
+          <div class="mt-sm">
+            <StatusLine icon="house" testId="where-note">
+              {t('where.home')}
+            </StatusLine>
+          </div>
+          <div class="mt-md">{addressFields}</div>
+        </section>
       ) : null}
 
       {offeredAddOns.length === 0 ? null : (

@@ -376,7 +376,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </section>
       ) : null}
 
-      {gone ? null : home ? <HomeVisitCard professional={pro} /> : booking.location === undefined ? null : <PlaceCard location={booking.location} />}
+      {gone ? null : home ? <HomeVisitCard /> : booking.location === undefined ? null : <PlaceCard location={booking.location} />}
 
       {booking.status === 'pendingApproval' ? (
         <StatusLine tone="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">

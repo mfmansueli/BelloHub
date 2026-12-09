@@ -155,8 +155,6 @@ export interface Scenario {
   readonly whatsAppAutomation?: boolean;
   /** Whether she published a health form. */
   readonly intakeAvailable?: boolean;
-  /** G7 (D200): her booking asks for her consent (`CONSENT`) right after the health form. */
-  readonly asksConsent?: boolean;
   /** Where she works and who may see it (API.md 6.2): `confirmed` only through a confirmed booking, `public` also on the page. */
   readonly place?: { readonly location: PublicLocation; readonly visibility: 'confirmed' | 'public' };
 }
@@ -283,7 +281,6 @@ export function scenarios(): Scenario[] {
     { slug: 'maria-blocks2', profile: (key) => base('maria-blocks2', key, catalog(2)), knownClients: known, noShow: {} },
     { slug: 'maria-blocks4', profile: (key) => base('maria-blocks4', key, catalog(4)), knownClients: known, noShow: {} },
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
-    { slug: 'maria-consent', profile: (key) => base('maria-consent', key), knownClients: known, noShow: {}, asksConsent: true },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
     { slug: 'maria-photo', profile: (key) => base('maria-photo', key, { photo: PHOTO }), knownClients: known, noShow: {} },
     // D119: the header order with and without a business name, and with long names that must wrap.

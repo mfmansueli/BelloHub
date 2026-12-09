@@ -4,6 +4,7 @@
 
 import type { Page } from '@playwright/test';
 
+import { chooseSlot, confirmFirstVisit, fillYou, verify } from './flows';
 import { expect, open, tap, test, type Guard, type InboxItem } from './support';
 
 const SECRET = 'SECRET-ANSWER-7f3a91';
@@ -72,6 +73,33 @@ function onlyItem(items: InboxItem[]): InboxItem {
   expect(items).toHaveLength(1);
   return items[0] as InboxItem;
 }
+
+test.describe('the address of a home visit (D236)', () => {
+  test('leaves the browser only sealed, after the booking, padded, and no storage keeps it once booked', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria-both');
+    const street = 'SECRET-STREET-4410';
+    await open(page, `/${slug}`);
+    await page.getByTestId('service-glow').click();
+    await tap(page, 'where-home');
+    await page.getByTestId('address-street').fill(street);
+    await page.getByTestId('address-city').fill('São Paulo');
+    await page.getByTestId('address-postal').fill('01310-100');
+    await page.getByTestId('continue').click();
+    await chooseSlot(page);
+    await fillYou(page);
+    await verify(page);
+    await confirmFirstVisit(page);
+    await expect(page.getByTestId('address-sent')).toBeVisible();
+
+    expect(envelopes(guard).filter((envelope) => envelope.kind === 'address')).toHaveLength(1);
+    expectNoClearText(guard, [street, '01310-100', '"street"', '"postal"']);
+    await expectNotStored(page, [street]);
+    const item = onlyItem((await mock.inbox(slug)).filter((entry) => entry.kind === 'address'));
+    expect(item.payload).toMatchObject({ schema: 1, address: { country: 'BR', street, city: 'São Paulo', postal: '01310-100' } });
+    expect(Object.keys(item.payload).sort()).toEqual(['_pad', 'address', 'bookingId', 'schema', 'submittedAt']);
+    expect((item.sizeBytes - 16) % 1024).toBe(0);
+  });
+});
 
 test.describe('no consent on the web (D55)', () => {
   test('the form shows the questions only: no consent text, no agreement, no tick box, no signature, for an adult or a minor', async ({ page, mock, slugFor }) => {

@@ -1,0 +1,16 @@
+{
+  "addr.title": "عنوانك",
+  "addr.street": "الشارع ورقم المبنى",
+  "addr.extra": "الشقة، الطابق",
+  "addr.area": "الحي",
+  "addr.city": "المدينة",
+  "addr.postal": "الرمز البريدي",
+  "addr.required": "يرجى ملء هذا الحقل.",
+  "addr.postalInvalid": "يرجى التحقق من الرمز البريدي.",
+  "addr.sealed": "عنوانك مختوم: لا يقرؤه سوى {name}.",
+  "addr.outside": "قد يكون هذا خارج منطقة {name}. ستصلك إفادة من {name}.",
+  "addr.notSent": "لم يصل عنوانك إلى {name}.",
+  "addr.change": "تغيير العنوان",
+  "addr.notes": "كيفية الوصول",
+  "addr.remember": "تذكُّر العنوان على هذا الجهاز"
+}
