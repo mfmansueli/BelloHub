@@ -73,7 +73,7 @@ const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
   signature: 'cl11.err.signature',
   selfie: 'cl11.err.selfie',
 };
-/** The words of each missing thing in the one-line hint ("Missing: your full name and the signature."). */
+/** The words of each missing thing in the one-line hint ("Still needed: your full name and the signature."). */
 const MISSING_KEYS: Readonly<Record<ConsentProblem, string>> = {
   relation: 'cl11.missing.relation',
   signerName: 'cl11.missing.name',
