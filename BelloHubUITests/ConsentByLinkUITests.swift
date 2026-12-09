@@ -71,7 +71,7 @@ final class ConsentByLinkUITests: XCTestCase {
         )
         app.openSettingsRow("more.formsRow")
         XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
-        let newConsent = app.buttons["forms.newConsent"].firstMatch
+        let newConsent = app.buttons["forms.create.consent"].firstMatch
         XCTAssertTrue(newConsent.waitToExist(timeout: 10) || app.scrollUntilExists(newConsent), "no New consent")
         app.scrollUntilHittable(newConsent)
         newConsent.tap()

@@ -17,7 +17,7 @@ final class FormsCreateUITests: XCTestCase {
 
     func testBlankWritesQuestionsInARowAndAsksForPhotos() {
         let app = launchedOnForms()
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         XCTAssertFalse(app.element("formBuilder.noQuestions").exists, "a blank form opened with a warning")
         for tile in ["formBuilder.addQuestion", "formBuilder.addPhotos", "formBuilder.addFiles"] {
@@ -53,7 +53,7 @@ final class FormsCreateUITests: XCTestCase {
 
     func testSavingAnEmptyFormSaysWhatIsMissing() {
         let app = launchedOnForms()
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Empty", intoField: "formBuilder.titleField")
         app.dismissKeyboard()
@@ -65,7 +65,7 @@ final class FormsCreateUITests: XCTestCase {
 
     func testATemplateIsSeenBeforeItsCopyOpens() {
         let app = launchedOnForms()
-        app.tapButton("forms.new.template")
+        app.tapButton("forms.create.form")
         XCTAssertTrue(app.element("formTemplate.list").waitToExist(timeout: 10), "no templates")
         let row = app.button(withPrefix: "formTemplate.row.")
         XCTAssertTrue(row.waitToExist(timeout: 5), "no template row")
@@ -81,7 +81,7 @@ final class FormsCreateUITests: XCTestCase {
 
     func testTheTestLooksLikeTheClientsPage() {
         let app = launchedOnForms()
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Photo check", intoField: "formBuilder.titleField")
         app.dismissKeyboard()

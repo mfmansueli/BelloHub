@@ -38,7 +38,7 @@ final class FormsReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, plan: "active")
                 save(app, "library-\(mode)-\(locale)")
-                app.tapButton("forms.new.template")
+                app.tapButton("forms.create.form")
                 _ = app.element("formTemplate.list").waitToExist(timeout: 5)
                 saveOnePage(app, "new-form-\(mode)-\(locale)")
                 app.tapButton("formTemplate.close")
@@ -62,7 +62,7 @@ final class FormsReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, plan: nil)
                 save(app, "library-free-\(mode)-\(locale)")
-                app.tapButton("forms.new.blank")
+                app.startBlankForm()
                 _ = app.buttons["paywall.closeButton"].waitToExist(timeout: 5)
                 saveOnePage(app, "pro-sheet-\(mode)-\(locale)")
                 app.terminate()
@@ -154,7 +154,7 @@ final class FormsReviewUITests: XCTestCase {
         if let plan { arguments += ["-uiPlan", plan] }
         let app = XCUIApplication.launchedForUITests(locale: locale, arguments: arguments)
         app.openSettingsRow("more.formsRow")
-        _ = app.buttons["forms.new.blank"].waitToExist(timeout: 10)
+        _ = app.buttons["forms.create.form"].waitToExist(timeout: 10)
         return app
     }
 

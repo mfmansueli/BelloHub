@@ -61,6 +61,6 @@ final class FormTemplatesUITests: XCTestCase {
         app.tapButton("healthFormDetail.send")
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the send sheet did not ask who")
         app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
-        XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the health form is not chosen")
+        app.expectFormLinkSent()
     }
 }

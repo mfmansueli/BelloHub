@@ -71,6 +71,28 @@ struct FormSendDirectTests {
         #expect(await Wait.untilMain { viewModel.link?.sharedVia == .whatsApp })
         #expect(viewModel.steps.contains { $0.kind == .shared(.whatsApp) })
         #expect(memory.channel(for: phone.id) == .whatsapp, "the app she used with her is remembered")
+        #expect(await Wait.untilMain { viewModel.hasSent }, "the chat opened: the sheet closes, no link-ready screen")
+        #expect(viewModel.context == .record)
+    }
+
+    @Test("From Forms, picking who it is for makes the link and opens her chat at once (F6-para, D220)")
+    func whoIsItFor() async throws {
+        let rig = try await makeRig()
+        defer { rig.clean() }
+        let phone = Client(id: makeID(503), name: "Bia Lima", phoneE164: "+5511981234410", createdAt: formsNow)
+        _ = try await #require(rig.vault.repository).save(phone)
+        let chat = FakeMessageSender()
+        let memory = SendQueueService(vault: rig.vault)
+        let viewModel = FormSendViewModel(
+            clientID: nil, formID: makeID(1), links: rig.links, vault: rig.vault, forms: rig.forms,
+            locale: Locale(identifier: "en"), clipboard: FakeClipboard(), sender: makeSender(chat, memory),
+            now: { formsNow }
+        )
+        await viewModel.loadAsync()
+        #expect(viewModel.context == .forms && viewModel.phase == .choosingClient)
+        viewModel.pick(phone)
+        #expect(await Wait.untilMain { chat.opened.first != nil }, "her chat opens without a second button")
+        #expect(await Wait.untilMain { viewModel.hasSent })
     }
 
     @Test("No WhatsApp: Messages opens instead, the link says SMS, and SMS comes first next time")
@@ -98,6 +120,7 @@ struct FormSendDirectTests {
         await viewModel.loadAsync()
         await viewModel.createLinkAsync()
         #expect(viewModel.sender.shareText != nil)
+        #expect(!viewModel.hasSent, "the share sheet is up: the sheet stays")
         viewModel.sender.shareFinished(.copied)
         #expect(await Wait.untilMain { viewModel.linkState == .copied })
         let text = try #require(viewModel.message?.text)

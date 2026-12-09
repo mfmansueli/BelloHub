@@ -100,18 +100,14 @@ struct FormsSnapshotTests {
         )
     }
 
-    @Test("To see and the templates fit in every language, theme, text size and width")
+    @Test("To see fits in every language, theme, text size and width")
     func strips() async {
-        let templates = [FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm())]
         await ComponentSnapshot("FormStrips")
             .state("a face with points") { context in
                 FormWaitingFace(row: Self.waiting(points: 6), formatters: context.formatters, now: formsNow)
             }
             .state("a face with no points") { context in
                 FormWaitingFace(row: Self.waiting(points: nil), formatters: context.formatters, now: formsNow)
-            }
-            .state("a template, needs Pro") { _ in
-                FormTemplateCard(template: templates[0], needsPro: true)
             }
             .sweep()
     }

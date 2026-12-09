@@ -45,19 +45,27 @@ struct FormRequestCardsSnapshotTests {
             .sweep()
     }
 
-    @Test("The New form card and a template card fit in every language, theme, text size and width")
+    @Test("The create buttons, the empty state and a detail's Send and usage fit in every language, theme, size, width")
     func doors() async {
         await ComponentSnapshot("FormDoors")
-            .state("new form") { _ in
-                FormsNewCard(isFirst: false, needsPro: true, onBlank: {}, onTemplate: {}, onOwnForm: {})
-            }
-            .state("first form") { _ in
-                FormsNewCard(isFirst: true, needsPro: false, onBlank: {}, onTemplate: {}, onOwnForm: {})
-            }
-            .state("template with its first questions") { _ in
-                FormTemplateCard(
-                    template: FormTemplate(key: "skinFollowUp", professions: [], form: makeSkinForm()), needsPro: true
+            .state("create buttons, needs Pro") { _ in
+                FormsCreateButtons(
+                    needsPro: true, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: {}
                 )
+            }
+            .state("create buttons") { _ in
+                FormsCreateButtons(
+                    needsPro: false, showsIntelligence: false, onForm: {}, onConsent: {}, onPaper: {}
+                )
+            }
+            .state("empty state") { _ in
+                FormsNewCard(needsPro: false, showsIntelligence: true, onForm: {}, onConsent: {}, onPaper: {})
+            }
+            .state("detail send") { _ in
+                FormDetailSendButton(title: "consentSend.short", identifier: "snapshot.send") {}
+            }
+            .state("detail usage") { _ in
+                FormUsageSection(usage: FormUsage(done: 1_204, waiting: 12, expired: 3), isConsent: true)
             }
             .sweep()
     }

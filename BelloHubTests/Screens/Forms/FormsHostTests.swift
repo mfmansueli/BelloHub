@@ -90,25 +90,38 @@ struct FormsHostTests {
         #expect(host.route == .page(formID: makeID(1)))
     }
 
-    @Test("Looking at templates is free; using one opens the builder once the preview is gone, or Pro without it")
-    func templates() {
+    @Test("The gallery is free to look at; a choice opens once it is gone, or Pro without it (A20a)")
+    func gallery() {
         let template = FormTemplate(key: "skinFollowUp", professions: [], form: makeSkinForm())
         let host = makeHost(hasPro: false)
-        host.preview([template])
-        #expect(host.templates?.start == nil && host.templates?.templates == [template] && host.proReason == nil)
-        host.preview([template], start: template)
-        #expect(host.templates?.start == template)
-        host.use(template)
+        host.openGallery(kind: .questions, templates: [template], professions: [.esthetician])
+        #expect(host.gallery?.templates == [template] && host.gallery?.kind == .questions && host.proReason == nil)
+        host.choose(.template(template))
         #expect(host.builder == nil)
-        host.templatesDismissed()
+        host.galleryDismissed()
         #expect(host.proReason == .create && host.builder == nil)
         let withPro = makeHost()
-        withPro.use(template)
-        withPro.templatesDismissed()
+        withPro.choose(.template(template))
+        withPro.galleryDismissed()
         #expect(withPro.builder?.draft.templateKey == "skinFollowUp")
         withPro.builder = nil
-        withPro.templatesDismissed()
-        #expect(withPro.builder == nil)
+        withPro.galleryDismissed()
+        #expect(withPro.builder == nil, "a choice opens once")
+        withPro.choose(.blank(.questions))
+        withPro.galleryDismissed()
+        #expect(withPro.builder?.draft.questions.isEmpty == true)
+        withPro.choose(.blank(.consent))
+        withPro.galleryDismissed()
+        #expect(withPro.consent?.isNew == true && withPro.consent?.form == nil)
+    }
+
+    @Test("With no template of that kind, Blank opens at once instead of an empty gallery")
+    func galleryWithoutTemplates() {
+        let host = makeHost()
+        host.openGallery(kind: .consent, templates: [], professions: [])
+        #expect(host.gallery == nil && host.consent?.isNew == true)
+        host.openGallery(kind: .questions, templates: [], professions: [])
+        #expect(host.gallery == nil && host.builder != nil)
     }
 
     @Test("A consent from the import opens its editor once the import has gone, once; without Pro, the plan")
@@ -128,12 +141,10 @@ struct FormsHostTests {
         #expect(withoutPro.consent == nil && withoutPro.proReason == .create)
     }
 
-    @Test("Her own form opens its door on any plan; no templates opens nothing")
+    @Test("Her own form opens its door on any plan")
     func ownForm() {
         let host = makeHost(hasPro: false)
         host.importOwnForm()
         #expect(host.importsOwnForm)
-        host.preview([])
-        #expect(host.templates == nil)
     }
 }

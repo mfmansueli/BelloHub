@@ -11,17 +11,19 @@ extension PrototypeShotsUITests {
     func walkFormLibrary() {
         walk(Self.home) { screen in
             screen.settings("more.formsRow")
-            screen.shot("FO-01", "forms.new.blank")
-            screen.tap("forms.new.blank")
+            screen.shot("FO-01", "forms.create.form")
+            screen.tap("forms.create.form")
+            screen.tap("formTemplate.blank")
             screen.shot("FO-03", "paywall.closeButton")
         }
         walk(Self.home + ["-uiPlan", "active"]) { screen in
             screen.settings("more.formsRow")
-            screen.shot("FO-02", "forms.new.blank")
-            screen.tap("forms.new.template")
+            screen.shot("FO-02", "forms.create.form")
+            screen.tap("forms.create.form")
             screen.shot("FO-04", "formTemplate.list")
             screen.tap("formTemplate.close")
-            screen.tap("forms.new.blank")
+            screen.tap("forms.create.form")
+            screen.tap("formTemplate.blank")
             screen.shot("FO-05", "formBuilder.addQuestion")
         }
         walk(Self.more + ["-uiRoute", "formTemplates"]) { screen in
