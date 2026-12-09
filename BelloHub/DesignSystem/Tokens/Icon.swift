@@ -47,6 +47,8 @@ enum Icon: String, CaseIterable {
     case expand = "arrow.up.left.and.arrow.down.right"
     /// Scanning a paper with the document camera.
     case scan = "doc.viewfinder"
+    /// The system's Apple Intelligence symbol, beside its name on the doors that use it (`IntelligenceButton`).
+    case appleIntelligence = "apple.intelligence"
     case mic = "mic"
     case link = "link"
     case phone = "phone"
