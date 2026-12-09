@@ -149,15 +149,20 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
     /// What a client's answers are read against: everything but the title and the description. Two versions with the
     /// same content score every answer the same way.
     var content: Content {
-        Content(questions: questions, scoresPoints: scoresPoints, indicators: indicators, kind: kind, consent: consent)
+        Content(
+            questions: questions, scoresPoints: scoresPoints, indicators: indicators, kind: kind,
+            consentHash: consent?.hash
+        )
     }
 
-    /// For a consent the content is its words and the selfie choice: changing either on a used version makes a new one.
+    /// For a consent the content is what the client signs (D228): its words, her image-use words and her document's
+    /// pages, all in one hash. Changing any on a used version makes a new one; the selfie, initials and "ask again"
+    /// choices are not signed, so they change the version in place.
     struct Content: Hashable, Sendable {
         let questions: [CustomFormQuestion]
         let scoresPoints: Bool
         let indicators: [FormIndicator]
         let kind: CustomFormKind
-        let consent: FormConsentText?
+        let consentHash: String?
     }
 }

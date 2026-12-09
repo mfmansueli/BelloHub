@@ -26,7 +26,8 @@ Design, as built:
   - Done: `scripts/test-firebase.sh static` + `unit` green (1209 unit tests); emulator run of `consentPages`, `formItems`, `formLinks` 39/39.
 - [x] 2. Web: types, parse, client; the consent page shows the pages, "Initial" per page and the image-use tick; payload; strings in 14 localizations (hi short); unit + e2e.
   - Done: `scripts/test-web.sh quick` green (hi 15352 of 15360 bytes: `cl11.original`, never shown, removed); e2e below.
-- [ ] 3. App models: `FormConsentText` (document, image use, initials, ask again), the signed hash, versions only for the signed words, `PublicConsent`, `ConsentSignaturePayload`, `ConsentRecord` + filing, the vault's `consentPage`; unit tests.
+- [x] 3. App models: `FormConsentText` (document, image use, initials, ask again), the signed hash, versions only for the signed words, `PublicConsent`, `ConsentSignaturePayload`, `ConsentRecord` + filing, the vault's `consentPage`; unit tests.
+  - Done: targeted unit run 112/113 (the one failure was `ConsentTextTests/versions` expecting the old D191 rule, updated); `ConsentDocumentTests`, `ConsentSignatureDocumentTests`, the repository and schema tests pass.
 - [ ] 4. App editor (F5a, F5b): mode picker, attach / view / replace a document, full name and signature always, initials, image use with her words.
 - [ ] 5. A24a (save a new version sheet), A24b (Versions from F6), the "New version" rule (F15b).
 - [ ] 6. Sending: the pages go up before the link (`FormLinkService`).

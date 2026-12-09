@@ -12,6 +12,8 @@ struct FormLinkMemory: Sendable {
     var responsesByID: [UUID: FormResponse] = [:]
     /// The client's files (D188): most arrive through a link, so they live with the links' tables.
     var filesByID: [UUID: ClientFile] = [:]
+    /// The pages of her consent documents (D227), by hash: hers, not a client's, so no client removes them.
+    var pagesBySHA: [String: ConsentPageImage] = [:]
 
     mutating func removeClient(_ clientID: UUID) {
         linksByID = linksByID.filter { $0.value.clientID != clientID }

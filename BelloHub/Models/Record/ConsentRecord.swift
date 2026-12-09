@@ -9,8 +9,8 @@ import Foundation
 /// not yet signed) a paper handled in person, with, if she wants, a photo or a file of the signed sheet; and **link**,
 /// the client read her consent text on her phone, agreed, wrote her full name (a guardian's for a minor) and drew her
 /// signature (D191), sealed back to the app. The app writes no consent text either way: the text and its validity are
-/// hers. A link record keeps the version and the hash of the exact words signed. Names, label, note, document and
-/// signature are encrypted at rest.
+/// hers. A link record keeps the version and the hash of exactly what was signed (D228). Names, label, note, document,
+/// signature, initials and the image-use answer are encrypted at rest.
 ///
 /// The vault kind stays `consent`, so a record written before D55 (which carried a text version, a language and a
 /// typed signature) is still read: it was signed, on its date, and the fields that no longer exist are ignored.
@@ -45,6 +45,10 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
     var guardian: ConsentGuardian?
     /// Link only: the drawn signature and the optional selfie (D191).
     var signature: ConsentSignature?
+    /// Link only (D227): the pages of her document the client initialled, and when.
+    var initials: [ConsentInitial]?
+    /// Link only (D227): the client's answer to her image-use tick; nil when the consent did not ask.
+    var allowsImageUse: Bool?
 
     init(
         id: UUID,
@@ -63,7 +67,9 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         textHash: String? = nil,
         signedName: String? = nil,
         guardian: ConsentGuardian? = nil,
-        signature: ConsentSignature? = nil
+        signature: ConsentSignature? = nil,
+        initials: [ConsentInitial]? = nil,
+        allowsImageUse: Bool? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -82,11 +88,13 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         self.signedName = signedName
         self.guardian = guardian
         self.signature = signature
+        self.initials = initials
+        self.allowsImageUse = allowsImageUse
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, clientID, kind, isSigned, signedAt, createdAt, recordID, label, note, document
-        case source, consentFormID, textVersion, textHash, signedName, guardian, signature
+        case source, consentFormID, textVersion, textHash, signedName, guardian, signature, initials, allowsImageUse
     }
 
     /// Reads the D188 shape, the D55 shape (no source: paper) and the shape before it. A record from before D55 has a
@@ -112,6 +120,8 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         signedName = try container.decodeIfPresent(String.self, forKey: .signedName)
         guardian = try container.decodeIfPresent(ConsentGuardian.self, forKey: .guardian)
         signature = try container.decodeIfPresent(ConsentSignature.self, forKey: .signature)
+        initials = try container.decodeIfPresent([ConsentInitial].self, forKey: .initials)
+        allowsImageUse = try container.decodeIfPresent(Bool.self, forKey: .allowsImageUse)
     }
 
     /// The moment the record stands for: the day it was signed, or the day she made the note.

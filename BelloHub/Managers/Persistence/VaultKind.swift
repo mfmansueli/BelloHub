@@ -71,4 +71,6 @@ enum VaultKind: String, CaseIterable, Sendable {
     case recordConflict
     /// One small shared value (`SharedEntry`, D210): a queue decision, a chat app per client. Key and value sealed.
     case sharedEntry
+    /// One page of her consent document (D227), a JPEG named by its SHA-256 (`ConsentPageItem`), sealed in `blob`.
+    case consentPage
 }

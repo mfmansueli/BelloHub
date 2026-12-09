@@ -71,7 +71,8 @@ struct ConsentTextTests {
 
         var noSelfie = used
         noSelfie.consent?.asksSelfie = false
-        #expect(CustomFormRules.edited(used, to: noSelfie, now: formsNow).version == 2, "the selfie rule is content")
+        let switched = CustomFormRules.edited(used, to: noSelfie, now: formsNow)
+        #expect(switched.version == 1 && switched.consent?.asksSelfie == false, "D228: the selfie is not signed words")
     }
 
     @Test("A consent needs words and has no questions; the page gets only title, words, version, hash and selfie")

@@ -59,7 +59,7 @@ struct ConsentEditorRulesTests {
         #expect(ConsentEditorRules.issues(scan).contains(.noTitle))
     }
 
-    @Test("Changing the words or the selfie of a sent consent makes a new version with a new hash; titles do not")
+    @Test("Changing a sent consent's words makes a new version with a new hash; selfie and title do not (D228)")
     func versions() {
         let sent = makeConsentForm(usedAt: formsNow)
         let newWords = ConsentEditorRules.applying(
@@ -71,7 +71,7 @@ struct ConsentEditorRulesTests {
         let noSelfie = ConsentEditorRules.applying(
             title: sent.title, text: sent.consent?.text ?? "", asksSelfie: false, rule: .off, to: sent
         )
-        #expect(ConsentEditorRules.makesNewVersion(from: sent, to: noSelfie))
+        #expect(!ConsentEditorRules.makesNewVersion(from: sent, to: noSelfie), "the selfie is not signed words")
         let renamed = ConsentEditorRules.applying(
             title: "Renamed", text: sent.consent?.text ?? "", asksSelfie: true, rule: .off, to: sent
         )

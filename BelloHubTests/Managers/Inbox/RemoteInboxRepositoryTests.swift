@@ -264,4 +264,29 @@ struct RemoteInboxRepositoryTests {
         let second = try #require(calls.last?.object)
         #expect(second["visit"] == nil && second["form"] == nil && second["consent"] == nil)
     }
+
+    @Test("A consent as her document, with initials and image use, matches the server's schema (D227)")
+    func formLinkWithDocumentConsent() async throws {
+        let rig = Rig()
+        rig.client.answer(
+            "createFormLink",
+            with: #"{"url":"https://bellohub.app/f/Formabcdefghijklmnopqr","expiresAt":"2027-01-09T12:00:00.000Z"}"#
+        )
+        let page = ConsentAttachmentPage(sha256: String(repeating: "c", count: 64), width: 1131, height: 1600,
+                                         byteCount: 90_000)
+        var form = makeConsentForm()
+        form.consent = FormConsentText(
+            text: "", imageUse: "Photos of my treatment on my page.",
+            attachment: ConsentAttachment(fileName: "termo.pdf", pages: [page, page]), asksInitials: true
+        )
+        let consent = try #require(PublicConsent(form))
+        _ = try await rig.repository.createFormLink(
+            linkId: makeID(803).uuidString.lowercased(), content: .consent(consent), visit: nil
+        )
+        let call = try #require(rig.client.calls.first)
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        let sent = try #require(call.object["consent"] as? [String: Any])
+        #expect(sent["asksInitials"] as? Bool == true && sent["text"] as? String == "")
+        #expect((sent["document"] as? [String: Any])?["pages"] is [Any])
+    }
 }

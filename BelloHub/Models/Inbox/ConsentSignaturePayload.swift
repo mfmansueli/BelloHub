@@ -30,6 +30,10 @@ struct ConsentSignaturePayload: Equatable, Sendable {
     let selfieJPEG: Data?
     let agreedAt: Date?
     let submittedAt: Date?
+    /// D227: the pages of her document the client initialled, in order; empty when none were asked.
+    var initials: [ConsentInitial] = []
+    /// D227: her image-use tick, yes or no; nil when the consent did not ask.
+    var imageUse: Bool?
 
     enum Failure: Error, Equatable {
         case notAnObject
@@ -40,6 +44,7 @@ struct ConsentSignaturePayload: Equatable, Sendable {
         case badGuardian
         case noSignature
         case tooBig
+        case badInitials
     }
 
     /// Reads schema 1. Throws `Failure` when the JSON is not a signature, or a part is missing or too big.
@@ -66,8 +71,25 @@ struct ConsentSignaturePayload: Equatable, Sendable {
             origin: origin, consentID: consentID, version: version, textHash: hash,
             localeID: object["localeId"] as? String, signedName: name, guardian: guardian, signaturePNG: drawing,
             selfieJPEG: selfie, agreedAt: (object["agreedAt"] as? String).flatMap(PayloadInstant.parse),
-            submittedAt: (object["submittedAt"] as? String).flatMap(PayloadInstant.parse)
+            submittedAt: (object["submittedAt"] as? String).flatMap(PayloadInstant.parse),
+            initials: try initials(object["initials"]), imageUse: object["imageUse"] as? Bool
         )
+    }
+
+    /// The most pages a document has (`ConsentPageRules.maxPages`); more initials than that are not a signature's.
+    private static func initials(_ value: Any?) throws(Failure) -> [ConsentInitial] {
+        guard let value, !(value is NSNull) else { return [] }
+        guard let list = value as? [[String: Any]], list.count <= ConsentPageRules.maxPages else { throw .badInitials }
+        var seen = Set<Int>()
+        var initials: [ConsentInitial] = []
+        for entry in list {
+            guard let page = entry["page"] as? Int, (0..<ConsentPageRules.maxPages).contains(page),
+                  seen.insert(page).inserted,
+                  let at = (entry["at"] as? String).flatMap(PayloadInstant.parse)
+            else { throw .badInitials }
+            initials.append(ConsentInitial(page: page, at: at))
+        }
+        return initials.sorted { $0.page < $1.page }
     }
 
     /// What the consent record keeps of it (sealed): the drawing and the selfie, together.

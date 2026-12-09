@@ -26,6 +26,17 @@ enum ConsentTextHash {
         SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
+    /// D228: the hash of everything the client signs: her text, her image-use words and her document's pages. With
+    /// neither image use nor pages it is the text's own hash (D188, unchanged); otherwise the text, "image-use" and her
+    /// words, then "page" and each page's SHA-256 in order, joined by U+001E and hashed once. The server's
+    /// `consentContentHash` (contracts/forms.ts) is the same rule.
+    static func signed(text: String, imageUse: String?, pageHashes: [String]) -> String {
+        var parts = [text]
+        if let imageUse { parts += ["image-use", imageUse] }
+        for page in pageHashes { parts += ["page", page] }
+        return parts.count == 1 ? hash(of: text) : hash(of: parts.joined(separator: "\u{1E}"))
+    }
+
     /// The short "text code" her copy prints (12.4): the hash's first eight digits, upper case, in two groups of four
     /// ("3F9A 21C7"), enough to tell versions apart at a glance; the full hash is in the record.
     static func code(of hash: String) -> String {

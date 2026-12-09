@@ -206,6 +206,11 @@ describe('a published consent with her document, initials and image use (D227, D
   const page = (fill: string) => ({ sha256: fill.repeat(64), width: 1240, height: 1600 });
   const base = { consentID: FORM_ID, version: 3, title: 'Chemical peel', asksSelfie: false };
 
+  it('gives the same hash as the app (the vector pinned in BelloHubTests ConsentDocumentTests)', () => {
+    const hash = consentContentHash({ text: 'Words.', imageUse: 'Photos of my treatment.', document: { pages: [page('a'), page('b')] } });
+    expect(hash).toBe('37df5d33fa915a32bb954ac97bc929667d84435642905c73f6c2840bccd505a1');
+  });
+
   it('keeps the text hash for words alone, and covers the image-use words and every page otherwise', () => {
     expect(consentContentHash({ text: 'Her words.' })).toBe(consentTextHash('Her words.'));
     const withImage = consentContentHash({ text: 'Her words.', imageUse: 'Photos for her page.' });
