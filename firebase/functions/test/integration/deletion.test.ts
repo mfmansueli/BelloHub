@@ -49,7 +49,8 @@ const sealedEnvelope = (kind: 'intake' | 'checkin', bytes: number) => ({
 /** Gives the professional a footprint in every collection and in Storage and Auth. */
 async function fillAccount(): Promise<{ aBooking: string; aToken: string; large: string }> {
   await publishProfileWithIntake(env, pro);
-  await env.deps.auth.createUser({ uid: pro.uid, phoneNumber: '+5511900000000' });
+  // SEC-18: the test env signed the uid up with its first call; the sign-in gets her phone.
+  await env.deps.auth.updateUser(pro.uid, { phoneNumber: '+5511900000000' });
   await env.call(registerDevice, { fcmToken: `fcm-${'a'.repeat(60)}`, platform: 'ios' }, ownerContext(pro.uid));
   await env.call(reserveRegistration, { clientId: randomUUID(), phone: '+5511911110000' }, ownerContext(pro.uid));
 
