@@ -38,20 +38,21 @@ enum OnboardingBuilder {
     // MARK: - Parts
 
     /// The chosen rows in their order. Her own service keeps the id it had in the setup; a suggestion gets its own, and
-    /// so does each of its options. Ready asks it too, so its services row reads the services as they will be saved.
+    /// so does each of its options. None has a value yet: "Show" with none keeps it off her page until she sets one in
+    /// Services (D256, D259). Ready asks it too, so its services row reads the services as they will be saved.
     static func services(draft: OnboardingDraft, catalog: SetupCatalog, makeID: () -> UUID) -> [Service] {
         catalog.list(for: draft).chosen.enumerated().map { index, row in
             let item = row.service
             let options = (item.options ?? []).enumerated().map { position, option in
                 ServiceOption(
                     id: makeID(), name: OnboardingRules.cleaned(option.name), minutes: option.minutes,
-                    priceAmount: option.priceAmount, position: position
+                    priceAmount: nil, position: position
                 )
             }
             return Service(
                 id: row.key == nil ? item.id : makeID(), name: OnboardingRules.cleaned(item.name),
                 category: OnboardingRules.cleaned(item.category), durationMinutes: item.minutes,
-                priceAmount: item.priceAmount, followUpWeeks: item.followUpWeeks,
+                priceAmount: nil, priceDisplay: .show, followUpWeeks: item.followUpWeeks,
                 remindBeforeAfterPhotos: item.remindsPhotos,
                 // An empty text means "send aftercare, the words come later" (docs/05-DATA-MODEL.md, Service).
                 aftercareTemplate: item.sharesAftercare ? "" : nil, position: index,

@@ -92,7 +92,7 @@ struct OnboardingToastTests {
         model.toggle(.hair)
         let row = try #require(model.serviceList.row(.suggestion("hair.cut")))
         var edited = row.service
-        edited.priceAmount = 90
+        edited.minutes = 90
         #expect(model.saveService(edited, for: row))
         model.toggleService(try #require(model.serviceList.row(.suggestion("hair.cut"))))
 
@@ -101,7 +101,7 @@ struct OnboardingToastTests {
         model.setBusinessName("Studio M")
         toasts.service.performAction()
         let back = try #require(model.serviceList.row(.suggestion("hair.cut")))
-        #expect(back.service.priceAmount == 90 && !back.isChosen, "as she left it, not as it starts")
+        #expect(back.service.minutes == 90 && !back.isChosen, "as she left it, not as it starts")
         #expect(model.draft.businessName == "Studio M")
     }
 
@@ -157,27 +157,6 @@ struct OnboardingToastTests {
         model.setRegion(try #require(regions.preset(for: "ES")))
         model.servicesShown()
         #expect(model.draft.droppedServiceNames == ["Chemical Peel", "Consultation"])
-        #expect(toasts.current == nil)
-    }
-
-    @Test("Prices lost to another currency are said once, on the Services step")
-    func countryChangedWithoutPrices() throws {
-        let toasts = ToastRig()
-        let model = makeModel(toasts: toasts)
-        let regions = try RegionCatalog.loadBundled()
-        model.toggle(.esthetician)
-        model.setRegion(try #require(regions.preset(for: "PT")))
-        model.servicesShown()
-        var priced = makeService()
-        priced.priceAmount = 100
-        #expect(model.addCustomService(priced))
-
-        model.setRegion(try #require(regions.preset(for: "BR")))
-        model.servicesShown()
-        #expect(toasts.message == OnboardingFeedback.suggestionsUpdatedWithoutPrices.text)
-        #expect(model.draft.clearedPrices == nil)
-        toasts.service.dismiss()
-        model.servicesShown()
         #expect(toasts.current == nil)
     }
 

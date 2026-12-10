@@ -72,7 +72,7 @@ struct ServiceCatalogOptionsTests {
         #expect(service.category == "Waxing")
     }
 
-    @Test("Editing a suggestion's price keeps its options; going back to the suggestion is no edit")
+    @Test("Editing a suggestion's time keeps its options; going back to the suggestion is no edit")
     func editsKeepOptions() throws {
         let catalog = SetupCatalog(
             professions: try ProfessionCatalog.loadBundled(localization: .en), services: try Self.shipped()
@@ -82,11 +82,11 @@ struct ServiceCatalogOptionsTests {
         draft.selectedServiceKeys = ["hair.cut"]
         let row = try #require(catalog.list(for: draft).row(.suggestion("hair.cut")))
         var edited = row.service
-        edited.priceAmount = 50
+        edited.minutes = row.service.minutes + 15
         draft.store(edited, for: row)
         let now = try #require(catalog.list(for: draft).row(.suggestion("hair.cut")))
-        #expect(now.service.options?.count == 3 && now.service.priceAmount == 50)
-        edited.priceAmount = nil
+        #expect(now.service.options?.count == 3 && now.service.minutes == row.service.minutes + 15)
+        edited.minutes = row.service.minutes
         draft.store(edited, for: now)
         #expect(draft.edits["hair.cut"] == nil)
     }

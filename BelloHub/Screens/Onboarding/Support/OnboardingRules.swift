@@ -58,7 +58,6 @@ enum OnboardingRules {
         case .tooLong: found.append(.nameTooLong)
         case .duplicate: found.append(.nameTaken)
         }
-        if let price = service.priceAmount, price < 0 { found.append(.priceNegative) }
         return found
     }
 

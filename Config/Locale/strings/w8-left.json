@@ -493,22 +493,6 @@
    "بدلًا من %@"
   ],
   [
-   "toast.onboarding.suggestionsUpdatedWithoutPrices",
-   "Setup toast on Services after a new country with another currency cleared prices she typed. No text argument",
-   "Suggestions updated. New currency: set your prices again.",
-   "Sugestões atualizadas. A moeda mudou: defina seus preços de novo.",
-   "Sugestões atualizadas. A moeda mudou: indique os seus preços de novo.",
-   "Sugerencias actualizadas. Cambió la moneda: pon tus precios de nuevo.",
-   "Sugerencias actualizadas. Ha cambiado la moneda: pon tus precios de nuevo.",
-   "Suggerimenti aggiornati. La valuta è cambiata: reimposta i tuoi prezzi.",
-   "Suggestions mises à jour. La devise a changé : indiquez à nouveau vos prix.",
-   "Vorschläge aktualisiert. Neue Währung: Gib deine Preise neu ein.",
-   "Öneriler güncellendi. Para birimi değişti: Fiyatlarınızı yeniden girin.",
-   "Saran diperbarui. Mata uang berubah: isi lagi hargamu.",
-   "सुझाव बदल गए। मुद्रा बदल गई: अपनी कीमतें फिर से डालें।",
-   "تم تحديث الاقتراحات. تغيّرت العملة: يلزم إدخال الأسعار من جديد."
-  ],
-  [
    "formReview.noPoints",
    "Answer of a client: quiet line under the result area when the form's version adds up no points. Short; the button Set up points follows",
    "This form doesn't add up points. If you set them up, they count the next time you send it.",

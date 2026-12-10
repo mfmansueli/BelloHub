@@ -19,15 +19,9 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// In the order she chose them; the first one names the workspace.
     var professions: [ProfessionID] = []
     var selectedServiceKeys: Set<String> = []
-    /// The service a setup started before the list of services began with; it is still saved first. Never set any more.
-    var firstServiceKey: String?
-    /// Durations and prices of a setup started before the list, by key; read once (`OnboardingServiceMigration`).
-    var serviceMinutes: [String: Int] = [:]
-    var servicePrices: [String: Decimal] = [:]
     /// The services she created, newest first.
     var customServices: [DraftService] = []
-    /// What she changed in suggested services, by key. Nil only in progress saved before the list of services. This and
-    /// the two fields after it are optional, so that progress still reads.
+    /// What she changed in suggested services, by key (read through `edits`).
     var serviceEdits: [String: SuggestionEdit]?
     /// Her own services she switched off without removing them.
     var switchedOffOwnServices: Set<UUID>?
@@ -35,8 +29,6 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     var servicesRegionCode: String?
     /// The picks her new country does not suggest; nil when there is none.
     var droppedPicks: [DroppedPick]?
-    /// A price she typed went with the old country's currency, and she was not told yet.
-    var clearedPrices: Bool?
     var clientTerm: ClientTerm = .client
     /// She picked the word herself on the profession step, so it no longer follows her professions
     /// (`ClientTermSuggestion`). Optional, so progress saved before the suggestion still reads.

@@ -8,7 +8,7 @@ import SwiftUI
 import Testing
 
 /// The rows of the setup's service list in every snapshot cell (`ComponentSnapshot`): a chosen and an unchosen
-/// suggestion, an edited one with a price, one of hers, and the longest names of the catalog.
+/// suggestion, one with options, one of hers, and the longest names of the catalog.
 @MainActor
 @Suite("ServiceChoiceRow snapshots")
 struct ServiceChoiceRowSnapshotTests {
@@ -21,12 +21,11 @@ struct ServiceChoiceRowSnapshotTests {
                     Self.row(Self.suggestion("esthetician.deep", context), chosen: false, context)
                 }
             }
-            .state("edited, with a price") { context in
-                Self.row(Self.suggestion("hair.fullHighlights", context), chosen: true, price: 1250, context)
+            .state("with options") { context in
+                Self.row(Self.suggestion("hair.fullHighlights", context), chosen: true, options: 6, context)
             }
             .state("hers") { context in
-                Self.row(Self.suggestion("massage.backNeckShoulders", context), chosen: true, price: 120, hers: true,
-                         context)
+                Self.row(Self.suggestion("massage.backNeckShoulders", context), chosen: true, hers: true, context)
             }
             .state("the longest name of the language") { context in
                 Self.row(Self.longest(context), chosen: true, context)
@@ -54,11 +53,13 @@ struct ServiceChoiceRowSnapshotTests {
     }
 
     private static func row(
-        _ suggestion: SuggestedService, chosen: Bool, price: Decimal? = nil, hers: Bool = false,
+        _ suggestion: SuggestedService, chosen: Bool, options: Int = 0, hers: Bool = false,
         _ context: SnapshotContext
     ) -> some View {
         var service = DraftService(suggestion)
-        service.priceAmount = price
+        if options > 0 {
+            service.options = (1...options).map { DraftOption(name: "\($0)", minutes: 30) }
+        }
         return ServiceChoiceRow(
             row: OnboardingServiceRow(
                 source: hers ? .kept(suggestion.key) : .suggestion(suggestion.key), service: service,

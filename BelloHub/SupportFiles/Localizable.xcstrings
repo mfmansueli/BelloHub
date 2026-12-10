@@ -284527,6 +284527,96 @@
         }
       }
     },
+    "onb.service.laterNote" : {
+      "comment" : "Setup, the service sheet (add or edit a service, canvas O3, D259): one footnote under name, duration and category. Price, recommended follow-up, before-and-after photos and aftercare are not asked here; she adjusts them later on the Services screen ('Services' is that screen's title). Neutral tone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن ضبط السعر والمتابعة والصور والعناية اللاحقة لاحقًا من الخدمات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preis, Folgetermin, Fotos und Nachsorge kannst du später unter Leistungen anpassen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can adjust the price, follow-up, photos and aftercare later, in Services."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You can adjust the price, follow-up, photos and aftercare later, in Services."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El precio, el seguimiento, las fotos y los cuidados los ajustas después, en Servicios."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El precio, el seguimiento, las fotos y los cuidados los ajustas después, en Servicios."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El precio, el seguimiento, las fotos y los cuidados los ajustas después, en Servicios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous pourrez ajuster le prix, le suivi, les photos et les conseils après-soin plus tard, dans Prestations."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क़ीमत, फ़ॉलो-अप, तस्वीरें और बाद की देखभाल आप बाद में सेवाएँ में बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Harga, tindak lanjut, foto, dan perawatan lanjutan bisa kamu atur nanti, di Layanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezzo, richiamo, foto e indicazioni post-trattamento li sistemi dopo, in Servizi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valor, retorno, fotos e cuidados você ajusta depois, em Serviços."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pode ajustar o preço, o seguimento, as fotografias e os cuidados depois, em Serviços."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fiyatı, kontrolü, fotoğrafları ve bakım sonrasını daha sonra Hizmetler'de ayarlayabilirsiniz."
+          }
+        }
+      }
+    },
     "onb.service.name" : {
       "comment" : "Custom service field.",
       "extractionState" : "manual",
@@ -285795,6 +285885,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Düzenle: %@"
+          }
+        }
+      }
+    },
+    "onb.services.laterNote" : {
+      "comment" : "Setup, Services step (canvas O1, D259): one calm footnote at the end of the list, above Continue. The setup asks no price; she sets prices and the rest of each service later on the Services screen of the app ('Services' is that screen's title). Not a warning: neutral tone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن ضبط الأسعار والتفاصيل لاحقًا من الخدمات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preise und Details kannst du später unter Leistungen anpassen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can adjust prices and details later, in Services."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You can adjust prices and details later, in Services."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los precios y los detalles los ajustas después, en Servicios."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los precios y detalles los ajustas después, en Servicios."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los precios y detalles los ajustas después, en Servicios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous pourrez ajuster les prix et les détails plus tard, dans Prestations."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क़ीमतें और बाकी जानकारी आप बाद में सेवाएँ में बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Harga dan detail bisa kamu atur nanti, di Layanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prezzi e dettagli li sistemi dopo, in Servizi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Valores e detalhes você ajusta depois, em Serviços."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pode ajustar preços e detalhes depois, em Serviços."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fiyatları ve ayrıntıları daha sonra Hizmetler'de ayarlayabilirsiniz."
           }
         }
       }
@@ -414315,96 +414495,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Öneriler güncellendi. Eklediğiniz veya düzenlediğiniz hizmetler kalır."
-          }
-        }
-      }
-    },
-    "toast.onboarding.suggestionsUpdatedWithoutPrices" : {
-      "comment" : "Setup toast on Services after a new country with another currency cleared prices she typed. No text argument",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تم تحديث الاقتراحات. تغيّرت العملة: يلزم إدخال الأسعار من جديد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vorschläge aktualisiert. Neue Währung: Gib deine Preise neu ein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggestions updated. New currency: set your prices again."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggestions updated. New currency: set your prices again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Ha cambiado la moneda: pon tus precios de nuevo."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Cambió la moneda: pon tus precios de nuevo."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Cambió la moneda: pon tus precios de nuevo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggestions mises à jour. La devise a changé : indiquez à nouveau vos prix."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सुझाव बदल गए। मुद्रा बदल गई: अपनी कीमतें फिर से डालें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saran diperbarui. Mata uang berubah: isi lagi hargamu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggerimenti aggiornati. La valuta è cambiata: reimposta i tuoi prezzi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugestões atualizadas. A moeda mudou: defina seus preços de novo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sugestões atualizadas. A moeda mudou: indique os seus preços de novo."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Öneriler güncellendi. Para birimi değişti: Fiyatlarınızı yeniden girin."
           }
         }
       }

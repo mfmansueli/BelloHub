@@ -7,8 +7,9 @@ import SwiftUI
 
 /// 1.4 Onb-3, "Your services". The suggestions of each profession usual in her business country, some already chosen,
 /// under the ready-made categories they land in (canvas servicos-2026-12, "Seus serviços, no começo"): a tap chooses,
-/// the pencil edits name, time and price, and her own service is one sheet away (1.5). At least one is needed. Her own
-/// and the ones she edited that left the list come first, as hers.
+/// the pencil edits name, time and category, and her own service is one sheet away (1.5). At least one is needed. Her
+/// own and the ones she edited that left the list come first, as hers. No value is asked and nothing warns about one
+/// (canvas O1, D259): one calm line at the end says where prices and details are set later.
 struct ServicesStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @State private var sheet: ServiceSheetMode?
@@ -31,6 +32,8 @@ struct ServicesStepView: View {
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("onboarding.services.addCustomButton")
+                FooterNote(text: "onb.services.laterNote", icon: nil)
+                    .accessibilityIdentifier("onboarding.services.laterNote")
             }
         }
         .belloSheet(item: $sheet) { mode in

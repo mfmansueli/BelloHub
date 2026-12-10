@@ -31,10 +31,10 @@ enum OnboardingServiceChanges {
         return changed
     }
 
-    /// The draft moved to another country. Her own and edited services keep their name and time; their prices go only
-    /// when the currency changes (a price in one currency is not a price in the other). Untouched suggestions become
-    /// the new country's; picks she made stay while the country suggests them, and the rest are remembered: named on
-    /// the Services step, and chosen again in a country that has them (a country tapped by mistake loses nothing).
+    /// The draft moved to another country. Her own and edited services keep their name and time (the setup holds no
+    /// price, so a new currency takes nothing from her). Untouched suggestions become the new country's; picks she made
+    /// stay while the country suggests them, and the rest are remembered: named on the Services step, and chosen again
+    /// in a country that has them (a country tapped by mistake loses nothing).
     static func changingRegion(
         in draft: OnboardingDraft, to preset: RegionPreset, deviceTimeZoneID: String, catalog: SetupCatalog
     ) -> OnboardingDraft {
@@ -42,21 +42,11 @@ enum OnboardingServiceChanges {
         var changed = draft
         changed.edits = pinned(in: draft, catalog: catalog)
         changed.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
-        if changed.currencyCode != draft.currencyCode {
-            let hers = changed.customServices + changed.edits.values.map(\.service)
-            if hers.contains(where: { $0.priceAmount != nil }) { changed.clearedPrices = true }
-            changed.customServices = changed.customServices.map(withoutPrice)
-            changed.edits = changed.edits.mapValues { edit in
-                SuggestionEdit(
-                    service: withoutPrice(edit.service), keepsName: edit.keepsName, keepsCategory: edit.keepsCategory
-                )
-            }
-        }
         let new = catalog.menu(for: changed)
         let chosenEdits = Set(draft.edits.keys).intersection(draft.selectedServiceKeys)
         changed.edits = changed.edits.filter { key, edit in
-            // Without its price, or in a country with her minutes, it may be the suggestion again. One that was already
-            // hers stays even while it is off, as her own services do.
+            // In a country with her minutes it may be the suggestion again. One that was already hers stays even
+            // while it is off, as her own services do.
             guard let suggestion = new.service(key) else { return chosenEdits.contains(key) || old.service(key) == nil }
             return !edit.service.hasSameValues(as: DraftService(suggestion))
         }
@@ -117,11 +107,4 @@ enum OnboardingServiceChanges {
 
     private static func hersNames(in draft: OnboardingDraft, catalog: SetupCatalog) -> [String] {
         catalog.list(for: draft).rows.filter(\.isHers).map(\.service.name)
-    }
-
-    private static func withoutPrice(_ service: DraftService) -> DraftService {
-        var changed = service
-        changed.priceAmount = nil
-        return changed
-    }
-}
+    }}

@@ -98,8 +98,7 @@ final class OnboardingViewModel {
         onFinished: @escaping @MainActor () -> Void
     ) {
         let saved = progress?.load()
-        self.draft = saved.map { OnboardingServiceMigration.migrated($0.draft, step: $0.step, catalog: catalog) }
-            ?? draft
+        self.draft = saved?.draft ?? draft
         self.step = saved?.step ?? .about
         self.catalog = catalog
         self.profile = profile

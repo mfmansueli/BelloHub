@@ -8,10 +8,8 @@
 /// Ready's count and the saved services always agree.
 struct OnboardingServiceList: Equatable, Sendable {
     let groups: [OnboardingServiceGroup]
-    private let firstKey: String?
 
     init(draft: OnboardingDraft, menu: ServiceMenu, services: ServiceCatalog) {
-        firstKey = draft.firstServiceKey
         let own = draft.customServices.map { service in
             OnboardingServiceRow(
                 source: .own(service.id), service: service, suggestion: nil,
@@ -53,12 +51,17 @@ struct OnboardingServiceList: Equatable, Sendable {
         rows.first { $0.source == source }
     }
 
-    /// The services the workspace starts with, in their saved order: the order on screen, except that a setup started
-    /// before the list still has its first service first.
-    var chosen: [OnboardingServiceRow] {
-        let chosen = rows.filter(\.isChosen)
-        guard let firstKey else { return chosen }
-        return chosen.filter { $0.key == firstKey } + chosen.filter { $0.key != firstKey }
+    /// The services the workspace starts with, in their saved order: the order on screen.
+    var chosen: [OnboardingServiceRow] { rows.filter(\.isChosen) }
+
+    /// The categories the sheet's category list offers (canvas O3): those of every row on the list, her own services'
+    /// and the suggestions', in the order on screen, then `current` when it is none of them. Cleaned, without empty
+    /// ones, and each once ignoring case and accents, as the service editor's list (`ServiceRules.categories`).
+    func categories(including current: String = "") -> [String] {
+        var seen: Set<String> = []
+        return (rows.map(\.service.category) + [current])
+            .map(OnboardingRules.cleaned)
+            .filter { !$0.isEmpty && seen.insert(OnboardingRules.comparisonKey($0)).inserted }
     }
 
     /// The names the other rows use, for the sheet's "is this name taken?".
