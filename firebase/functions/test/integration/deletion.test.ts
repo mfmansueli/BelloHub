@@ -57,7 +57,8 @@ async function fillAccount(): Promise<{ aBooking: string; aToken: string; large:
   const first = asBooked(await book(env, pro, { startsAt: START }));
   asBooked(await book(env, pro, { client: BIA, startsAt: LATER }));
   const small = sealedEnvelope('intake', 800);
-  const large = sealedEnvelope('checkin', 220 * 1024);
+  // Large enough for Cloud Storage. An intake: a check-in waits for the visit to end (SEC-09).
+  const large = sealedEnvelope('intake', 220 * 1024);
   await env.call(submitSealed, { token: first.manageToken, envelope: small });
   await env.call(submitSealed, { token: first.manageToken, envelope: large });
   await env.call(holdSlot, { slug: pro.slug, serviceId: SERVICE.glowFacial, startsAt: '2026-10-03T19:00:00.000Z', holdKey: 'hold-key-0123456789abcdef' });

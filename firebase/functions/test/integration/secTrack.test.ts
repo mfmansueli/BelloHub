@@ -62,7 +62,7 @@ const wrong = (code: string): string => String((Number(code) + 1) % 1_000_000).p
 describe('SEC-09: the mailbox of an unproven request, the check-in window, one ring per burst', () => {
   it('takes no health form or check-in for a WhatsApp request until she approves it, and offers none', async () => {
     await publishProfileWithIntake(env, pro);
-    const request = asBooked(await book(env, pro, { client: ANA, verification: { method: 'whatsapp' } }));
+    const request = asBooked(await book(env, pro, { client: { ...ANA, email: EMAIL }, verification: { method: 'whatsapp' } }));
     const view = (await env.call(getBooking, { token: request.manageToken })) as { intakeRequired: boolean };
     expect(view.intakeRequired).toBe(false);
     expect(await codeOf(env.call(submitSealed, { token: request.manageToken, envelope: envelope('intake') }))).toBe('BOOKING_NOT_ACTIVE');
@@ -118,11 +118,12 @@ describe('SEC-10, SEC-27: the e-mail code and its proof', () => {
 
   it('locks the address for the day after ten wrong guesses, whatever the number of codes', async () => {
     for (let round = 0; round < 2; round += 1) {
-      env.clock.advance(31_000);
+      // An hour apart: the per-hour limit on tries is not what is tested here.
+      env.clock.advance(61 * 60_000);
       await send();
       for (let n = 0; n < 5; n += 1) await codeOf(verify(wrong(lastCode())));
     }
-    env.clock.advance(31_000);
+    env.clock.advance(61 * 60_000);
     await send();
     expect(await codeOf(verify(lastCode()))).toBe('INVALID_CODE');
     env.clock.advance(86_400_000);
@@ -154,12 +155,14 @@ describe('SEC-17, SEC-19: registerManualBooking', () => {
 
   it('answers NOT_FOUND for another professional\'s booking and rewrites only a live one', async () => {
     const other = await seedProfessional(env, { uid: 'pro-other', slug: 'outra' });
-    const theirs = asBooked(await book(env, other));
-    expect(await codeOf(manual(theirs.bookingId))).toBe('NOT_FOUND');
+    const theirs = randomUUID();
+    await manual(theirs, ownerContext(other.uid));
+    expect(await codeOf(manual(theirs))).toBe('NOT_FOUND');
 
-    const mine = asBooked(await book(env, pro, { startsAt: '2026-10-05T13:00:00.000Z' }));
-    await env.call(cancelBookingByOwner, { bookingId: mine.bookingId }, owner());
-    expect(await codeOf(manual(mine.bookingId))).toBe('BOOKING_NOT_ACTIVE');
+    const mine = randomUUID();
+    await manual(mine);
+    await env.call(cancelBookingByOwner, { bookingId: mine.toLowerCase() }, owner());
+    expect(await codeOf(manual(mine))).toBe('BOOKING_NOT_ACTIVE');
   });
 
   it('stores the timing like a new booking and records the handed-out links as audit kinds only', async () => {

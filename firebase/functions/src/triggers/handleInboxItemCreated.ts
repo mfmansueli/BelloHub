@@ -18,5 +18,7 @@ import { MAILBOX_RING_MINUTES } from '../config/limits.js';
  */
 export async function handleInboxItemCreated(deps: Deps, ownerUid: string, itemId: string, kind?: InboxItemDoc['kind']): Promise<void> {
   const message: PushMessage = { kind: 'mailbox', id: itemId, ...(kind === 'consentSignature' ? { mailboxEvent: 'signed' as const } : {}) };
-  await notifyOwner(deps, ownerUid, message, kind ? { mailboxKind: kind } : {}, { scope: 'mailbox', minutes: MAILBOX_RING_MINUTES });
+  // A data request starts a legal deadline (D71): it always rings, never folded into an earlier alert.
+  const coalesce = kind === 'datarequest' ? undefined : { scope: 'mailbox' as const, minutes: MAILBOX_RING_MINUTES };
+  await notifyOwner(deps, ownerUid, message, kind ? { mailboxKind: kind } : {}, coalesce);
 }
