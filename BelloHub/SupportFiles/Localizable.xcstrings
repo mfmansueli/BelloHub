@@ -327548,91 +327548,91 @@
       }
     },
     "publish.status.cantBook" : {
-      "comment" : "The status line on the link card and Share your link for a live page that takes no bookings because no service can be booked (switched off or waiting for a price). Short: the reason and the way out are on the line or notice next to it, so it never claims which.",
+      "comment" : "The status line on the link card (Booking page, Quick access) for a live page that takes no bookings because no service can be booked (switched off or waiting for a price). Quick access shows no other line, so it keeps the reason, in words true of both causes.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز بعد."
+            "value" : "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز بعد: لا توجد خدمة مفعّلة لها سعر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber deine Kundschaft kann noch nicht buchen."
+            "value" : "Online, aber deine Kundschaft kann noch nicht buchen: Keine eingeschaltete Leistung hat einen Preis."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but clients can't book yet."
+            "value" : "Online, but clients can't book yet: no service is switched on with a price."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but clients can't book yet."
+            "value" : "Online, but clients can't book yet: no service is switched on with a price."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes aún no pueden reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar: ningún servicio activo tiene precio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes aún no pueden reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar: ningún servicio activo tiene precio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes aún no pueden reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar: ningún servicio activo tiene precio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais vos clients ne peuvent pas encore réserver."
+            "value" : "En ligne, mais vos clients ne peuvent pas encore réserver : aucune prestation active n’a de prix."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर क्लाइंट अभी बुक नहीं कर सकते।"
+            "value" : "ऑनलाइन है, पर क्लाइंट अभी बुक नहीं कर सकते: किसी चालू सेवा की कीमत तय नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi klien belum bisa memesan."
+            "value" : "Online, tapi klien belum bisa memesan: belum ada layanan aktif yang punya harga."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma i clienti non possono ancora prenotare."
+            "value" : "Online, ma i clienti non possono ancora prenotare: nessun servizio attivo ha un prezzo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas os clientes ainda não conseguem agendar."
+            "value" : "No ar, mas os clientes ainda não conseguem agendar: nenhum serviço ativo tem valor."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas os clientes ainda não conseguem marcar."
+            "value" : "Online, mas os clientes ainda não conseguem marcar: nenhum serviço ativo tem preço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak müşteriler henüz randevu alamıyor."
+            "value" : "Yayında, ancak müşteriler henüz randevu alamıyor: açık ve fiyatı olan hizmet yok."
           }
         }
       }

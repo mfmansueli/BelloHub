@@ -1596,8 +1596,9 @@ which is how the es times and the ar hint were caught. No native person has revi
   *dein Link*); id *tautanmu*; hi hours *आपके काम के घंटे*; ar *منطقة الخدمة* (no second-person imperfect).
 - **A count of missing items is steps where *element* sounds technical**: es *paso(s)*, it *passaggio/passaggi*, fr
   *étape(s)*; ar avoids number agreement with *العناصر الناقصة: %lld*.
-- **A live page that takes no bookings**: the link card says only *Online, but clients can't book yet*; the line under
-  it says who can't book and the one way out (*Clients can't book until you switch on a service*), never "Online" twice.
+- **A live page that takes no bookings**: the link card keeps a reason true of both causes (*Online, but clients can't
+  book yet: no service is switched on with a price*), because Quick access shows nothing else; on Booking page the line
+  under it gives the one way out (*Clients can't book until you switch on a service*) without saying "Online" again.
 - **A switched-off service is *Desativado / ativar*** in pt-BR (never *desligado*), and ar *غير مفعّلة* (§4.7) in the
   row, the badge and the readiness lines. hi duration is *अवधि* (LANG-50) and the price *कीमत* without nukta; the amber
   chip is *कीमत बाकी*. de imperatives keep the -e (*Lege … fest*, *passe … an*); de saved is *gespeichert*.

@@ -78,7 +78,8 @@ enum PublishStatusText {
             )
         case .blocked:
             LocalizedStringResource(
-                "publish.status.cantBook", defaultValue: "Online, but clients can't book yet."
+                "publish.status.cantBook",
+                defaultValue: "Online, but clients can't book yet: no service is switched on with a price."
             )
         case .notOnline, .error(_, wasOnline: false):
             LocalizedStringResource(
