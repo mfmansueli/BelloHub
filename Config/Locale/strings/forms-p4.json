@@ -1487,38 +1487,6 @@
    "يعبّئه العميل على هذا الـiPhone، بعد اختيار اسمه أولًا."
   ],
   [
-   "visitForm.signHere.header",
-   "Register visit: section of the professional's consents this client has not signed yet.",
-   "Not signed yet",
-   "Ainda sem assinatura",
-   "Ainda sem assinatura",
-   "Sin firmar aún",
-   "Sin firmar todavía",
-   "Non ancora firmati",
-   "Pas encore signés",
-   "Noch nicht unterschrieben",
-   "Henüz imzalanmadı",
-   "Belum ditandatangani",
-   "अभी हस्ताक्षर नहीं हुए",
-   "لم تُوقَّع بعد"
-  ],
-  [
-   "visitForm.signHere.detail",
-   "Register visit: under a consent not signed yet.",
-   "Sign here, on your iPhone",
-   "Assinar aqui, no seu iPhone",
-   "Assinar aqui, no seu iPhone",
-   "Firmar aquí, en tu iPhone",
-   "Firmar aquí, en tu iPhone",
-   "Firma qui, sul tuo iPhone",
-   "Signer ici, sur votre iPhone",
-   "Hier unterschreiben, auf deinem iPhone",
-   "Burada, iPhone’unuzda imzalat",
-   "Tanda tangani di sini, di iPhone kamu",
-   "यहीं, आपके iPhone पर हस्ताक्षर",
-   "التوقيع هنا، على iPhone لديك"
-  ],
-  [
    "visitForm.signHere.hint",
    "VoiceOver hint on a consent row in Register visit.",
    "Hands the iPhone to the client to sign.",

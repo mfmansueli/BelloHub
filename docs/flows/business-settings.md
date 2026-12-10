@@ -111,6 +111,7 @@ Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:12
 | Contraindications picker (ServiceContraindicationsSection, ContraindicationPickerView) | pre-visit check | partly | 🟡 | Lines show in Before you start as text only (WORK-15) |
 | Remind me to take photos (ServiceRemindersSection.swift) | status line in the appointment's Before you start | yes | 🔧 b39df6d8 | Shows as a photo reminder in Before you start, where the photos are taken (BS-05, WORK-17) |
 | Share aftercare + template (23, 35) | the Aftercare message (`{aftercare}`) | yes | 🔧 ded76e96 | The Aftercare reply carries the service's text, and Saved offers Send aftercare (BS-06, WORK-04) |
+| Suggested: Consent menu (`ServiceSuggestedSection.swift`, F18) | "Before you start" in the visit and the appointment puts this consent first while the client has not signed it | yes | 🔧 P8 D247 | the aftercare switch and text moved here from reminders; app-only (never on the booking page) |
 | Requires patch test + hours (27, 48) | pre-visit check in the app; information on the booking page | yes | 🔧 9d0f432 | Published with the service: the page tells new clients about the patch test and never blocks (BS-11, SET-10, D62-12) |
 | Delete (121) | confirm, delete | yes | 🔧 f4e29450 | Same dialog as swipe delete; 🔧 5a9f92b did the count of upcoming appointments (SET-14), f4e29450 the waitlist count (wave 5 FT-09) |
 | Cancel (61) | dismiss | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" and swipe-down is off (`discardChangesDialog`, SET-14) |

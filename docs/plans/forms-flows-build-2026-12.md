@@ -9,6 +9,25 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
+## P8 progress (flow/forms-p8, w43-forms-p8)
+
+Resume from the first unticked line. Built on flow/forms-copy with P4 merged. D-rows: D246 to D249.
+The strings (`Config/Locale/strings/forms-p8.json`, 30 keys, 12 authored + 2 derived) are **drafts by the implementation agent**: this run could not call agents, so `bellohub-copywriter` and `bellohub-translator` still owe their pass on them. P4's `visitForm.signHere.header`/`.detail` were removed (the card has the title "Before you start" now).
+
+Design, as built:
+- **Rules.** `HealthFormTemplateRules.suggestsUpdate` (D246: after "Ask again every", 6 months by default, injected `now`). `BeforeVisitCare` (Models/Forms; D247): the health state (missing, current, update) and the consents: the service's suggested consent first in any state, then the others only when they need action (never signed, or a newer version that asks again: `ConsentVersionRules.asksNewSignature`). Read by `PreVisitChecklist.care` (appointment) and `TreatmentFlowViewModel.care` (Register visit). `ClientModeEntryRules` moved to Models/Forms (used by both).
+- **F13, F15a, F15b.** `Screens/Shared/BeforeVisit/BeforeVisitCareCard`: rows with Sign here (client mode) and Send / Ask by link (the form's send sheet, her WhatsApp); Pro rule (D242). Register visit: `VisitSignHereCard` wraps it under "Before you start". Appointment: under the timeline, without the health row; the old "Consent signed" line hides while the service's consent is missing (`AppointmentDetailRules.showsSignedConsent`).
+- **F18.** `Service.suggestedConsentID` (app-only); `ServiceSuggestedSection`: Consent menu, the aftercare switch and text moved there.
+- **F14.** `FollowUpPhotoPlan` / `FollowUpPhotoRules` (Models/SendQueue), kind `followUpPhotos` in the planner (`SendQueuePlanner+FollowUpPhotos`), plans sealed in `SendQueueService` ("sendQueue.photoPlan"); What now's step with the day dialog; To send's row opens `SendQueueFormLinkSheet`.
+- **F17.** `ConsentCopyPDFRenderer` in Managers/Print; Print (`DocumentPrinting.printPDF`); choices (image use, initials), image-use words, the in-person footer. Fix: `ConsentCopyRules.signedText` checks `isIntact` (a consent with image-use words showed "not on this iPhone").
+
+- [x] 0. Plan: this list, D246 to D249.
+- [x] 1. App: rules, F13/F15a/F15b card (visit and appointment), F18 Suggested, F14 follow-up photos (planner, queue, Saved step, To send row), F17 print and choices, strings (forms-p8.json), UI-test seed `-uiCareMoments`.
+- [ ] 2. Tests: unit (BeforeVisitCare, TreatmentFlowCare, SendQueueFollowUpPhotos, ConsentCopyChoices, health 6-month boundary), UI (BeforeVisitUITests, TreatmentFlowUITests, HealthUITests), fast, check-warnings.
+- [x] 3. DESIGN.md, docs/flows (daily-work, business-settings, clients).
+
+Left for later: W9 (previous answers filled in: needs a sealed prefill and the web), "Update here" for the health form (it has no client mode, P4), F8a multi-select, F6 "Suggested in services"; the copywriter and translator passes on forms-p8.json.
+
 ## P4 progress (flow/forms-p4, w42-forms-p4)
 
 Resume from the first unticked line. Built on flow/forms-copy (P0 to P3, P5, P6). D-rows: D240 to D243 (P6 took D230, D231; P7 D235 to D237).
@@ -360,7 +379,7 @@ DESIGN.md and the `docs/flows/` rows updated, the copy through the copywriter th
   - Unit: publish payload tests.
 - **Risk.** Low.
 
-### P8. Care moments (M). Needs P1 + P6.
+### P8. Care moments (M). Needs P1 + P6. Built 2026-12-10 (flow/forms-p8): D246 to D249, see "P8 progress".
 - **Screens:** F13, F14, F15a, F15b, F18, F17.
 - **App.**
   - `Screens/Treatment/TreatmentFlowViewModel+BeforeVisit.swift` (F13 without chips), `TreatmentFlowViewModel+Closing.swift` / `+FollowUp.swift` (F14).

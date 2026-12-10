@@ -105,6 +105,7 @@ enum UITestSeeding {
         await DocumentsUITestSeeding.seedIfRequested(dependencies)
         await ConsentByLinkUITestSeeding.seedIfRequested(dependencies)
         await ClientModeUITestSeeding.seedIfRequested(dependencies)
+        await CareMomentsUITestSeeding.seedIfRequested(dependencies)
         await PerformanceUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)

@@ -1479,10 +1479,36 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **Entries.** F6: `FormDetailActions`, Send and "Fill in here" side by side (stacked when the words do not fit),
   then "Who is it for?" (`ClientModeWhoSheet`, `ClientPickerList`). F7: Documents › Add › On your iPhone: "Fill in a
   form" and "Sign a consent" first (`ClientModeChooserSheet`, her forms or consents in a `ListCard`). F13: Register
-  visit, under the photos, "Not signed yet" with one row per unsigned consent ("Sign here, on your iPhone",
-  `VisitSignHereCard`). Without Pro each opens the plan (D242).
+  visit, under the photos, "Before you start" with Sign here on each consent that is missing (`VisitSignHereCard`,
+  P8's card below). Without Pro each opens the plan (D242).
 - **Kept.** A consent signed here reads "Signed here · date" on its row, "Signed here" in the history, "Signed here:
   Ana Costa" on its detail and "Signed in person" on the signed copy, which opens like one by link.
+
+### Care moments (forms P8, D246 to D249; canvas F13, F14, F15a, F15b, F17, F18)
+
+- **Before you start (F13, F15a, F15b).** One card, `Screens/Shared/BeforeVisit/BeforeVisitCareCard`, from one rule
+  (`BeforeVisitCare`, Models/Forms): in Register visit under the photos, titled "Before you start" (container
+  `visitForm.signHere`, rows `visitForm.care.*`), and in the appointment under its timeline (`appointment.care.*`,
+  without the health row, which the appointment already has). Rows are `ListRowContent` with an `IconTile` (shield
+  for health, signature for consents) and, under it, `.belloCompactSecondary` buttons in a `FittingRow`: the service's
+  consent first ("Suggested for this service. Not signed yet."), then her consents never signed, then those signed in an
+  older version when the newer one asks again ("Signed version 1 on {date}. The text changed."); each with "Sign here"
+  (client mode, `visitForm.signHere.<formID>`) and "Send" (her WhatsApp with the link). The health form row says "Not
+  answered yet." or "Answered on {date}. Time to ask for an update." (after "Ask again every", 6 months by default,
+  D246) with "Ask by link". A `FooterNote`: "Only a suggestion: you can start the visit anyway." No chips; what is done
+  leaves the card, and the card goes when nothing is missing. Without Pro, Sign here and Send open the plan (D242).
+- **Service editor, "Suggested" (F18).** Between options and reminders: a `MenuRow` "Consent" (None or one of her
+  current consents, `serviceEditor.suggestedConsentMenu`), the aftercare switch and text (moved from reminders, ids
+  kept) and the footnote "Shown before each visit of this service while it is missing. Nothing is blocked."
+- **After the visit (F14).** "What now" adds "Ask for follow-up photos" after Send aftercare when she has a form that
+  asks for photos (`treatmentFlow.saved.followUpPhotos`). A tap asks the day in a `confirmationDialog` whose buttons
+  are dates (3, 7, 14, 30 days; `treatmentFlow.saved.followUpPhotos.<days>`); done, it reads "Planned" and "{form} · in
+  To send on {day}", with the toast "Follow-up photos planned". On that day To send shows "Follow-up photos · {service}"
+  (alone, never in Send one by one); its row opens the form's send sheet (`SendQueueFormLinkSheet`).
+- **Signed copy (F17).** Print beside Share in the toolbar (`consentCopy.print`, `DocumentPrinting.printPDF`). The PDF
+  lists her image-use answer and the pages she initialled under "Ticked “I have read and agree”", prints her image-use
+  words after the text, and a consent signed in person ends with "Signed in person on {name}'s iPhone, handed back with
+  Face ID or the passcode".
 
 ### Send queue on Alerts (D176, canvas design/prototype/fila-envio-2026-12)
 
@@ -2161,7 +2187,7 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   row (`formPage.versions`) to `ConsentVersionsView`: a native inset list, a section per version (newest first,
   "Current · date" or "date · N signatures"), each signer with "date · by link" and a `StatusChip` "Signed"
   (`completed`) or "New version" (`pending`).
-  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
+  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share, print>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word
@@ -2327,7 +2353,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   Still shows as booked", with the small "Completed" button of Home and Alerts at its end (`SavedBookingCard` on `RowWithEnd` + `.belloCompactSecondary`, board 24; VoiceOver
   hears "Mark as completed") and its failure with Try again; one line to remember (`RememberAlwaysCard`); "What's next" as a line of
   steps (`SavedStepsLine`, `SavedStepRow`; order and current step from `SavedNextSteps`, done from `SavedProgress`): Book
-  return, Send aftercare, Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
+  return, Send aftercare, Ask for follow-up photos (P8), Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
   check and what the app knows ("Booked", "Chat opened", "Saved"); a step that does not apply is not shown. The recap is
   folded (`SavedRecap`). The floating bar has Open and Done. An optional evening notification says only a count.
 - **Client knowledge (4.4), "About <client>"** (the prototype's editor, owner 2026-11-30, IMG_7885; the note left it

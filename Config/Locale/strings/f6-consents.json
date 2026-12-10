@@ -447,22 +447,6 @@
    "التوقيع وصورة السيلفي مختومان: لا يراهما غيرك."
   ],
   [
-   "consentEditor.signature",
-   "Row on the consent editor: the client always types their full name and signs. Never \"finger signature\": the page also lets someone who cannot draw sign with the typed name.",
-   "Full name and signature",
-   "Nome completo e assinatura",
-   "Nome completo e assinatura",
-   "Nombre completo y firma",
-   "Nombre completo y firma",
-   "Nome completo e firma",
-   "Nom complet et signature",
-   "Vollständiger Name und Unterschrift",
-   "Ad soyad ve imza",
-   "Nama lengkap dan tanda tangan",
-   "पूरा नाम और हस्ताक्षर",
-   "الاسم الكامل والتوقيع"
-  ],
-  [
    "consentEditor.signature.always",
    "Trailing value on the signature row: this part is always asked.",
    "Always",
