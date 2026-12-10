@@ -28,20 +28,18 @@ struct ServicesContentView: View {
     @State private var query = ""
     @State private var editMode = EditMode.inactive
     @State private var asksCategoryName = false
+    /// "Set prices" of the invitation (L3): every missing value on one screen (`SetPricesView`, V1).
+    @State private var showsSetPrices = false
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let profile: ProfileService
-    /// "Set prices" of the invitation (L3): every missing value on one screen. Without it (a preview, a test) the
-    /// button opens the first service that waits, on its value, so it always leads somewhere.
-    private let onSetPrices: (() -> Void)?
 
     init(
         repository: (any ServicesRepository)?, catalog: (any CatalogRepository)?, profile: ProfileService,
         locale: Locale, waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }, toasts: ToastService? = nil,
-        merger: (any DuplicateMergeRepository)? = nil, onSetPrices: (() -> Void)? = nil
+        merger: (any DuplicateMergeRepository)? = nil
     ) {
         self.profile = profile
-        self.onSetPrices = onSetPrices
         _viewModel = State(initialValue: ServicesViewModel(
             repository: repository, locale: locale, categoryStore: profile, waitlist: waitlist, toasts: toasts,
             merger: merger
@@ -66,6 +64,7 @@ struct ServicesContentView: View {
                 async let extras: Void = addOns.loadAsync()
                 _ = await (services, extras)
             }
+            .belloSheet(isPresented: $showsSetPrices) { SetPricesView { viewModel.load() } }
             .belloSheet(item: $editor) { mode in
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
@@ -281,13 +280,9 @@ struct ServicesContentView: View {
         withAnimation(reduceMotion ? nil : .default) { editMode = .active }
     }
 
-    /// Set prices (L3), or, until it is wired, the first service that waits for its value, on its value.
+    /// Set prices (L3, V1): every missing value on one screen.
     private func setPrices() {
-        if let onSetPrices {
-            onSetPrices()
-        } else if let first = ServiceValue.waiting(viewModel.services).first {
-            open(first)
-        }
+        showsSetPrices = true
     }
 
     private func title(of service: Service) -> String {
