@@ -45,13 +45,6 @@ struct SavedStepsLine: View {
             }
             if let queue { viewModel.readPhotoPlan(in: queue) }
         }
-        .confirmationDialog(Text("visitForm.next.followUpPhotos.when"), isPresented: $asksPhotoDay,
-                            titleVisibility: .visible) {
-            ForEach(FollowUpPhotoRules.dayOptions, id: \.self) { days in
-                Button { planPhotos(days) } label: { Text(verbatim: dayText(viewModel.photosDueDay(days: days))) }
-                    .accessibilityIdentifier("treatmentFlow.saved.followUpPhotos.\(days)")
-            }
-        }
     }
 
     // MARK: - Rows
@@ -70,6 +63,14 @@ struct SavedStepsLine: View {
         case .followUpPhotos:
             SavedStepRow(title: word("visitForm.next.followUpPhotos"), subtitle: photosDetail, state: state,
                          isLast: isLast, identifier: "treatmentFlow.saved.followUpPhotos") { asksPhotoDay = true }
+                .anchoredConfirmation(Text("visitForm.next.followUpPhotos.when"), isPresented: $asksPhotoDay) {
+                    ForEach(FollowUpPhotoRules.dayOptions, id: \.self) { days in
+                        Button { planPhotos(days) } label: {
+                            Text(verbatim: dayText(viewModel.photosDueDay(days: days)))
+                        }
+                        .accessibilityIdentifier("treatmentFlow.saved.followUpPhotos.\(days)")
+                    }
+                }
         case .logReaction:
             SavedStepRow(title: word("alerts.mailbox.checkin.logReaction"),
                          subtitle: word("visitForm.next.reaction.detail"), state: state, isLast: isLast,
