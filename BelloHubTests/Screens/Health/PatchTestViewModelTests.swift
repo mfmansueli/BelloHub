@@ -33,7 +33,7 @@ struct PatchTestViewModelTests {
         model.draft.product = "Glycolic acid 10%"
         model.draft.area = "Inner arm"
         model.draft.observedHours = 48
-        model.draft.result = .mildReaction
+        model.draft.choice = .mildReaction
         model.draft.notes = "A little redness"
 
         await model.saveAsync()
@@ -50,7 +50,7 @@ struct PatchTestViewModelTests {
         let clientID = UUID()
         let model = makeModel(repository, clientID: clientID)
         model.draft.product = "Serum"
-        model.draft.result = .noReaction
+        model.draft.choice = .noReaction
         await repository.fail(.patchTest)
 
         await model.saveAsync()
@@ -77,7 +77,7 @@ struct PatchTestViewModelTests {
         #expect(model.isEditing && model.draft.result == .mildReaction)
         #expect(!model.canSave, "nothing changed yet")
 
-        model.draft.result = .noReaction
+        model.draft.choice = .noReaction
         model.draft.testedAt = TestClock.now.addingTimeInterval(-86_400)
         model.draft.notes = "Read after 48 hours"
         await model.saveAsync()
@@ -101,7 +101,7 @@ struct PatchTestViewModelTests {
         )
         #expect(!model.hasChanges)
         model.draft.product = "Calming serum"
-        model.draft.result = .noReaction
+        model.draft.choice = .noReaction
         #expect(model.hasChanges)
 
         await model.saveAsync()
