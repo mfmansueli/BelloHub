@@ -181,10 +181,11 @@ describe('sealed mailbox: races and volume', () => {
   it('caps the envelopes one booking can leave unacknowledged', async () => {
     const { token } = await bookingToken();
     for (let n = 0; n < 20; n += 1) {
-      if (n > 0 && n % 5 === 0) env.clock.advance(3_600_000);
+      // Two hours: with the sliding window (SEC-27) the hour before still counts in part.
+      if (n > 0 && n % 5 === 0) env.clock.advance(2 * 3_600_000);
       expect(await submit(token, envelope({ kind: 'datarequest' }, 100))).toEqual({ ok: true });
     }
-    env.clock.advance(3_600_000);
+    env.clock.advance(2 * 3_600_000);
 
     const outcome = await submit(token, envelope({ kind: 'datarequest' }, 100)).catch((caught: unknown) => caught);
 

@@ -15,7 +15,8 @@ export const RATE = {
   slotsIp: perMinute(60),
   holdIp: perHour(20),
   emailCodeEmail: perHour(5),
-  emailCodeIp: perHour(10),
+  /** SEC-27 (D268): one carrier NAT address can stand for many real clients in Brazil; the address's own limit stays tight. */
+  emailCodeIp: perHour(20),
   /** SEC-01: under the project's daily e-mail budget (D77), so one page cannot spend every professional's codes. */
   emailCodeOwnerDay: perDay(40),
   emailCodeVerifyEmail: perHour(10),
@@ -24,8 +25,12 @@ export const RATE = {
   createBookingIp: perHour(10),
   createBookingPhone: perHour(5),
   createBookingOwnerDay: perDay(300),
-  /** "I didn't get the code": unverified requests confirmed on WhatsApp (no proof, so tighter than createBooking). */
-  unverifiedIp: perDay(5),
+  /**
+ * "I didn't get the code": unverified requests confirmed on WhatsApp (no proof, so tighter than createBooking). SEC-27
+ * (D268): 10 a day per caller address (was 5) for carrier NAT; the professional's 10 a day and one waiting per address
+ * (SEC-06) still bound what one address can hold.
+ */
+  unverifiedIp: perDay(10),
   unverifiedEmail: perDay(3),
   unverifiedPhone: perDay(3),
   /** SEC-06: each one holds her time and sends a push, so about ten a day (was 50). */

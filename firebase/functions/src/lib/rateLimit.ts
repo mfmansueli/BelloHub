@@ -40,22 +40,29 @@ function rateWindow(deps: Deps, scope: string, subject: string, rate: RateLimit,
   };
 }
 
-/** The calls that count now: this window's, plus the previous window's weighed by how much of it is still in reach. */
+/**
+ * The calls that count now: this window's, plus the previous window's weighed by how much of it is still in reach. A
+ * call fits while it, counted too, stays within the limit (`fits`).
+ */
 function weighed(window: RateWindow, current: number, previous: number, now: number): number {
   const stillInReach = 1 - (now - window.windowStart) / window.windowMs;
   return current + previous * stillInReach;
 }
 
+function fits(window: RateWindow, limit: number, current: number, previous: number, now: number): boolean {
+  return weighed(window, current, previous, now) + 1 <= limit;
+}
+
 /** Seconds until one more call fits, if nobody calls meanwhile. */
 function secondsUntilRoom(window: RateWindow, limit: number, current: number, previous: number, now: number): number {
   let wait = window.windowEnd - now;
-  if (current < limit && previous > 0) {
-    // weighed(t) < limit once the previous window's share drops below what is left of the limit.
-    const fraction = 1 - (limit - current) / previous;
+  if (current + 1 <= limit && previous > 0) {
+    // It fits once the previous window's share drops to what is left of the limit after this window's calls.
+    const fraction = 1 - (limit - 1 - current) / previous;
     wait = Math.min(wait, window.windowStart + fraction * window.windowMs - now);
-  } else if (current >= limit) {
-    // From the next window, this window is the previous one: room once its share drops below the limit.
-    wait = window.windowEnd + (1 - limit / current) * window.windowMs - now;
+  } else if (current + 1 > limit) {
+    // From the next window on, this window is the previous one: room once its share drops to the limit less one.
+    wait = window.windowEnd + (1 - (limit - 1) / current) * window.windowMs - now;
   }
   return Math.max(1, Math.ceil(wait / 1000));
 }
@@ -68,7 +75,7 @@ export async function rateSpent(deps: Deps, scope: string, subject: string, rate
   const now = deps.now();
   const window = rateWindow(deps, scope, subject, rate, now);
   const [current, previous] = await deps.db.getAll(window.ref, window.previousRef);
-  return weighed(window, countOf(current), countOf(previous), now) >= rate.limit;
+  return !fits(window, rate.limit, countOf(current), countOf(previous), now);
 }
 
 function countOf(snapshot: DocumentSnapshot | undefined): number {
@@ -93,7 +100,7 @@ export async function consumeRatesTogether(
     const counts = windows.map((_, index) => ({ current: countOf(snapshots[2 * index]), previous: countOf(snapshots[2 * index + 1]) }));
     windows.forEach((window, index) => {
       const { current, previous } = counts[index] ?? { current: 0, previous: 0 };
-      if (weighed(window, current, previous, now) >= window.rate.limit) {
+      if (!fits(window, window.rate.limit, current, previous, now)) {
         onRefused?.(window.scope);
         throw new AppError('RATE_LIMITED', { retryAfterSeconds: secondsUntilRoom(window, window.rate.limit, current, previous, now) });
       }

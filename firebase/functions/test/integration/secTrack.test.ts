@@ -6,6 +6,7 @@ import { RATE } from '../../src/config/limits.js';
 import { invokeUseCase } from '../../src/http/invoke.js';
 import { base64url } from '../../src/lib/crypto.js';
 import type { BookingDoc } from '../../src/lib/docs.js';
+import { consumeRate } from '../../src/lib/rateLimit.js';
 import { refs, ts } from '../../src/lib/store.js';
 import { cancelBookingByOwner } from '../../src/owner/cancelBookingByOwner.js';
 import { deleteClientServerData } from '../../src/owner/deleteClientServerData.js';
@@ -143,6 +144,22 @@ describe('SEC-10, SEC-27: the e-mail code and its proof', () => {
       verification: { method: 'email', proof: findProof }, idempotencyKey: randomUUID()
     });
     expect(await codeOf(outcome)).toBe('VERIFICATION_FAILED');
+  });
+});
+
+describe('SEC-27: sliding windows', () => {
+  it('lets no more than the limit through around the edge of a window, and frees room as the last window fades', async () => {
+    const rate = { limit: 4, windowSeconds: 3600 };
+    const windowStart = Math.ceil(env.clock.now() / 3_600_000) * 3_600_000;
+    env.clock.set(windowStart - 60_000);
+    for (let n = 0; n < 4; n += 1) await consumeRate(env.deps, 'probe', 'subject', rate);
+    // A fixed window let four more through a minute later; the sliding window lets none.
+    env.clock.set(windowStart + 60_000);
+    expect(await codeOf(consumeRate(env.deps, 'probe', 'subject', rate))).toBe('RATE_LIMITED');
+    // A quarter into the new window the old one counts just under three: one more fits, a second does not.
+    env.clock.set(windowStart + 15 * 60_000 + 1000);
+    await consumeRate(env.deps, 'probe', 'subject', rate);
+    expect(await codeOf(consumeRate(env.deps, 'probe', 'subject', rate))).toBe('RATE_LIMITED');
   });
 });
 
