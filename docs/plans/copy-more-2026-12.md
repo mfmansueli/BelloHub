@@ -270,9 +270,10 @@ How to read it:
 | MR-O4 | Step question | How do clients reach you? | Como os clientes falam com você? |  |
 | MR-O11 | Profession step: live line | Your records will ask for: {items} and more, in your profession's words. Change it anytime in More › What to record. | Suas fichas vão pedir: {items} e mais, com as palavras da sua profissão. Mude quando quiser em Mais › O que anotar. | "Na sua ficha" read as her own record. |
 
-## Needs the owner (not written)
+## Owner decisions
 
 1. **Privacy and security, "Where your data is" (MR-F3).** The draft says Bello Hub's servers keep "only bookings: name, phone, day and time", then "Nowhere else." Both are legal privacy claims. Check them against docs/06 before writing: what a booking stores (service? the first-visit note?) and whether e-mail and push providers count. Recommended: one line, "On Bello Hub's servers: your page and your bookings." / "Nos servidores do Bello Hub: sua página e seus agendamentos.", once docs/06 confirms it, and drop "Nowhere else."
+   **Decided by the owner, 2026-12-10:** the recommended line, "On Bello Hub's servers: your page and your bookings." / "Nos servidores do Bello Hub: sua página e seus agendamentos.", and "Nowhere else." is dropped. The build checks the line against docs/06 before merge (what a booking stores, e-mail and push providers); if docs/06 says more is kept, the line names it rather than hiding it.
 
 ## Left to the translator
 

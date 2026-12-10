@@ -247,9 +247,10 @@ How to read it:
 | CV-NT13 | Request card line | When you accept: it goes to Before you start, marked "written by the client". | Ao aceitar: vai para Antes de começar, marcada "escrita pelo cliente". | Decision 8. |
 | CV-NT15 | PDF header | Record exported by {business} · {date} | Ficha exportada por {business} · {date} |  |
 
-## Needs the owner (not written)
+## Owner decisions
 
 1. **The client's data page, "Download a copy" (CV-LK2).** The draft promises an instant download. The client's data lives on the professional's iPhone, so the page can only send her a request; the rows keep today's "Ask {name} for a copy of my data". A real download would be a new feature and a new privacy promise.
+   **Decided by the owner, 2026-12-10:** keep "Ask {name} for a copy of my data" / "Pedir a {name} uma cópia dos meus dados". No instant download.
 
 ## Left to the translator
 
