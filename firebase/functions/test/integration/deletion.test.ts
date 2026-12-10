@@ -49,14 +49,16 @@ const sealedEnvelope = (kind: 'intake' | 'checkin', bytes: number) => ({
 /** Gives the professional a footprint in every collection and in Storage and Auth. */
 async function fillAccount(): Promise<{ aBooking: string; aToken: string; large: string }> {
   await publishProfileWithIntake(env, pro);
-  await env.deps.auth.createUser({ uid: pro.uid, phoneNumber: '+5511900000000' });
+  // SEC-18: the test env signed the uid up with its first call; the sign-in gets her phone.
+  await env.deps.auth.updateUser(pro.uid, { phoneNumber: '+5511900000000' });
   await env.call(registerDevice, { fcmToken: `fcm-${'a'.repeat(60)}`, platform: 'ios' }, ownerContext(pro.uid));
   await env.call(reserveRegistration, { clientId: randomUUID(), phone: '+5511911110000' }, ownerContext(pro.uid));
 
   const first = asBooked(await book(env, pro, { startsAt: START }));
   asBooked(await book(env, pro, { client: BIA, startsAt: LATER }));
   const small = sealedEnvelope('intake', 800);
-  const large = sealedEnvelope('checkin', 220 * 1024);
+  // Large enough for Cloud Storage. An intake: a check-in waits for the visit to end (SEC-09).
+  const large = sealedEnvelope('intake', 220 * 1024);
   await env.call(submitSealed, { token: first.manageToken, envelope: small });
   await env.call(submitSealed, { token: first.manageToken, envelope: large });
   await env.call(holdSlot, { slug: pro.slug, serviceId: SERVICE.glowFacial, startsAt: '2026-10-03T19:00:00.000Z', holdKey: 'hold-key-0123456789abcdef' });

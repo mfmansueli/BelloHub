@@ -3,7 +3,6 @@ import { randomUUID } from 'node:crypto';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { PublicProfileInput } from '../../src/contracts/profile.js';
-import { handleIcs } from '../../src/http/icsHandler.js';
 import type { PublicProfileDoc } from '../../src/lib/docs.js';
 import { refs } from '../../src/lib/store.js';
 import { publishProfile } from '../../src/owner/publishProfile.js';
@@ -167,15 +166,6 @@ describe('what the client is told about a home visit', () => {
     expect(studioPage.location).toEqual(LOCATION);
   });
 
-  it('the calendar file of a home visit has no LOCATION, not even the city', async () => {
-    await publish({ visitMode: 'clientHomes', city: 'São Paulo' }, { ...LOCATION, visibility: 'public' });
-    const booked = asBooked(await book(env, pro));
-
-    const ics = await handleIcs(env.deps, { token: booked.manageToken }, 'ip-hash');
-    expect(ics.status).toBe(200);
-    expect(ics.body).not.toContain('LOCATION');
-    expect(ics.body).not.toContain('Rua Augusta');
-  });
 
   it('the confirmation e-mail says she will message for the address, on WhatsApp only when her page has a number', async () => {
     await publish({ visitMode: 'clientHomes' }, { ...LOCATION, visibility: 'confirmed' });

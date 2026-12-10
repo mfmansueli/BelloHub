@@ -30,7 +30,8 @@ import type * as TokenPagesModule from './tokenPages';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
-import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } from './router';
+import { prefetchRebook } from './rebookSource';
+import { navigate, offerKeyFromLocation, slugRoute, useRoute, type Route, type SlugStep } from './router';
 import { SlugLayout } from './pageData';
 import { TokenLayout } from './TokenLayout';
 
@@ -50,7 +51,7 @@ function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugSte
       // One professional in v1 (D5): the screen exists in the design and sends her on.
       return <Redirect to={slugRoute(profile.slug, 'service')} />;
     case 'time': {
-      const offer = offerKeyOf(window.location.search);
+      const offer = offerKeyFromLocation();
       return offer === null ? <TimeStep profile={profile} /> : <OfferStep profile={profile} holdKey={offer} />;
     }
     case 'you':
@@ -154,6 +155,8 @@ function RouteView({ route }: { route: Route }): JSX.Element {
         case 'cancel':
           return <ManageView token={route.token} step={route.step} />;
         case 'rebook':
+          // The page's data starts now, beside its chunk (app/rebookSource.ts).
+          prefetchRebook(route.token, 'manage');
           return <LazyPage key="rebook" load={loadTokenPages}>{({ RebookPage }) => <RebookPage token={route.token} kind="manage" />}</LazyPage>;
         case 'form':
           return <LazyPage key="form" load={loadIntake}>{({ IntakePage }) => <IntakePage token={route.token} />}</LazyPage>;
@@ -164,6 +167,7 @@ function RouteView({ route }: { route: Route }): JSX.Element {
       }
       break;
     case 'portal':
+      if (route.step !== 'home') prefetchRebook(route.token, 'portal');
       return route.step === 'home' ? <PortalView token={route.token} /> : <LazyPage key="rebook" load={loadTokenPages}>{({ RebookPage }) => <RebookPage token={route.token} kind="portal" />}</LazyPage>;
     case 'formLink':
       return <LazyPage key="formLink" load={loadFormLink}>{({ FormLinkPage }) => <FormLinkPage token={route.token} />}</LazyPage>;

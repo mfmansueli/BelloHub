@@ -55,7 +55,7 @@ A function that has several normal outcomes (booked, needs approval, time taken,
 `status` field of a **successful** response, not as an error. Errors are for things the caller cannot expect.
 
 ### Same-origin option (what the web app uses)
-`firebase/firebase.json` (`hosting.rewrites`) exposes every public and token function, plus `getIcs`, under
+`firebase/firebase.json` (`hosting.rewrites`) exposes every public and token function under
 `/api/<name>` of the web origin: no CORS, and the page's CSP stays `connect-src 'self'`. Owner functions have no
 rewrite (the iPhone calls them through the Functions SDK). The function names and payloads do not change; the same
 list is mirrored in `web/hosting.json` (the mock server and the Playwright suite read it) and a unit test keeps the
@@ -91,7 +91,7 @@ A Hosting site whose id does not start with `bellohub` or `bello-hub` is refused
 | `public` | App Check token | no login, no token in the input |
 | `token` | App Check token + a secret token in the input | the client's manage link or portal link |
 | `owner` | App Check token + Firebase Auth ID token of the professional (Sign in with Apple, or phone; **no phone number is required on the token**, D44) | everything under section 6 |
-| `http` | none (see each) | `getIcs`, `appStoreNotifications` |
+| `http` | none (see each) | `appStoreNotifications` |
 
 App Check enforcement is a deploy-time parameter (`ENFORCE_APP_CHECK`, default `false`; a human turns it on after
 staging passes, H5). With it off, a missing token is accepted and the call is still rate limited. **The browser sends no
@@ -364,17 +364,19 @@ res: { resendAfterSeconds: 30; expiresInSeconds: 1800 }
 With `purpose: "booking"` and the browser's `holdKey`, a live soft hold under that key is extended to
 10 minutes (the code itself lasts 30; never shortened, never revived once expired, offer holds untouched), so waiting for the e-mail does not
 lose the time.
-Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; 40/day per professional; the e-mail
-budget of section 2, SEC-01),
+Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 20/hour per IP (SEC-27: carrier NAT); 40/day per
+professional; the e-mail budget of section 2, SEC-01),
 `NOT_CONFIGURED` (no email provider in this environment: show SMS only). The response is identical whether or not the
-email is known. In the emulator the code is the fixed `123456`.
+email is known. In the emulator the code is the fixed `123456`. SEC-10 (D268): one code per address, page and purpose; a
+new code keeps the wrong guesses of the live one.
 
 ### 5.6 `verifyEmailCode`  (public)
 ```ts
-req: { email: string; code: string }
-res: { proof: string; expiresInSeconds: 1800 }       // single use
+req: { slug: Slug; email: string; code: string; purpose: "booking" | "find" }   // SEC-10, SEC-27: the page and purpose of the code
+res: { proof: string; expiresInSeconds: 1800 }       // single use, for that page and purpose only
 ```
-Errors: `INVALID_CODE`, `RATE_LIMITED`.
+Errors: `INVALID_CODE` (also once 10 wrong codes in a day locked the address for that page and purpose, D268),
+`RATE_LIMITED` (10/hour per IP and address). A `booking` proof never finds bookings and a `find` proof never books.
 
 ### 5.7 Verifying a phone  (**not used by the web page**, D46)
 The server still accepts `verification: { method: "phone", idToken }` on `createBooking` / `findBookings`: a Firebase Auth
@@ -467,7 +469,7 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   at the professional's place); `studio` or no mode refuses `atClientHome: true` with `INVALID_ARGUMENT`
   (`fields: ["atClientHome"]`). A home visit is stored with `atClientHome: true` (section 8) and answered with it.
   **No client address is sent, accepted or stored anywhere**: the professional messages the client for it. Her own
-  address is never shown for a home visit (`getBooking.location`, the e-mails, `getIcs`); the e-mails say instead,
+  address is never shown for a home visit (`getBooking.location`, the e-mails, the calendar file the page builds); the e-mails say instead,
   under "Where", that she will message the client for the address (on WhatsApp when her page has a number). Book again
   (5.13) repeats an earlier home visit while the page still offers it and drops the choice when it no longer does.
   The idempotency fingerprint includes `atClientHome: true`, so a retry that changes the place is `CONFLICT`.
@@ -491,7 +493,9 @@ Limits: 10/hour per IP, 5/hour per phone.
 req: { slug: Slug; serviceId?: Uuid; name: string; phone: NewPhone; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
 res: { ok: true }
 ```
-Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day per phone, 100 waiting per professional.
+Same person, service and range twice is one entry. `dayTo` at most her `maxDaysAhead` from today (SEC-11, else
+`INVALID_ARGUMENT`). Limits: 5/hour per IP, 3/day per phone, 20 new entries a day and 100 waiting per professional. One
+waiting-list alert an hour reaches her; the entries after it only wake the app (D267).
 
 ### 5.11 `getBooking`  (token)  -> Bk-9
 ```ts
@@ -524,7 +528,7 @@ res: {
   };
   clientConfirmedAt?: Instant; lateByMinutes?: number; rescheduleCount: number;
   pendingReschedule?: { requestedStart: Instant; status: "pending" | "declined" };
-  intakeRequired: boolean;            // first visit, or the last sealed form is older than 12 months
+  intakeRequired: boolean;            // first visit, or the last sealed form is older than 12 months; never for an unanswered WhatsApp request (SEC-09)
   location?: PublicLocation;          // where she works: a confirmed booking, or any booking when she made it public (6.2); never a home visit
   atClientHome?: true;                // D116: a home visit; she messages the client for the address (none is stored)
   tokenExpiresAt: Instant;            // visit end + 7 days
@@ -597,7 +601,10 @@ Storage. `keyId` must be the professional's current key or one retired less than
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
 purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kind`, `sizeBytes`, `createdAt`, `expiresAt` = +30 days) and
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
-mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form`, `formPhoto` and
+mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). SEC-09 (D267): a
+WhatsApp request she has not answered takes no `intake` or `checkin` (`BOOKING_NOT_ACTIVE`), and a `checkin` is taken
+only while `getFormContext.checkIn.available`; one mailbox alert per 10 minutes reaches her, the items after it only
+wake the app (a `datarequest` always rings). `form`, `formPhoto` and
 `formFile` and `consentSignature` never travel through a booking link (`KIND_MISMATCH`): the booking page never asks for a
 signature (D235).
 
@@ -638,13 +645,10 @@ res: {
 ```
 Errors: `NOT_FOUND`, `TOKEN_EXPIRED` (a revoked or idle portal; once the cleanup job has removed a revoked one it is `NOT_FOUND`, so treat both as "this link no longer works"). Only what the professional published is returned.
 
-### 5.17 `getIcs`  (http GET)
-`GET <base>/getIcs?token=<manageToken>&locale=<LocaleId>` -> `200 text/calendar; charset=utf-8`, `Content-Disposition: attachment; filename="appointment.ics"`,
-`Cache-Control: no-store`, `Referrer-Policy: no-referrer`. One `VEVENT` in UTC, `UID` stable per booking,
-`SUMMARY`/`DESCRIPTION` in the client's locale (bidi isolates in Arabic), reminder 24 h before. `URL` and the
-description carry her public booking page, never the manage link (D50); `LOCATION` is her address on one line (and the
-description adds its Google Maps link) when the booking may see it (6.2), else the page's city; a home visit (D116) has no `LOCATION` and no map link. Errors are plain
-`404`/`410`/`429` with an empty body.
+### 5.17 (removed: `getIcs`)
+SEC-13 (D266): the calendar file is built in the browser from `getBooking` (`web/src/lib/ics.ts`). The old
+`GET getIcs?token=` carried the manage token in a query string (docs/06 section 5) and nothing called it, so the
+function and its `/api/getIcs` rewrite are gone.
 
 ### 5.18 `forgetDevice`  (public)
 "Forget this device" on the management page: the browser sends its trusted-device token (5.8) and the server deletes it.
@@ -661,7 +665,7 @@ for that client by hand. Only that client is answered (the token's phone hash), 
 cannot test phones. D82: and only when the token's address is one proven for that client (`contacts.emailHashes`);
 otherwise `{ paused: false }`. A page paused for everyone is already on `getPublicPage` and is not repeated here.
 ```ts
-req: { slug: Slug, device: { token: Token, email: Email } }
+req: { slug: Slug, device: { token: Token, email?: Email } }   // SEC-21: the page sends the token alone; an e-mail, when sent, must be the token's
 res: { paused: boolean, cause?: "noShows" }   // cause only when the no-show limit is the reason (as 5.8 paused)
                                               // an unknown, expired or other-page token answers { paused: false }
 ```
@@ -772,7 +776,7 @@ location?: PublicLocation & { visibility: "confirmed" | "public" }   // "confirm
 The address always goes to the function-only `businessLocations/{uid}` (no client rule); with `public` a copy without
 `visibility` also goes into `publicProfiles/{slug}.location`. A publish without `location` removes both. **Who sees it**
 (`lib/location.ts`, one rule): with `public` everybody; with `confirmed` only a booking whose status is `confirmed`
-(`getBooking.location`, the confirmation, approval and change e-mails, `getIcs`), so a request still waiting for her
+(`getBooking.location`, the confirmation, approval and change e-mails), so a request still waiting for her
 never reveals what may be her home. Account deletion removes it. A home visit (D116) never shows it.
 
 She must have claimed a slug. The server validates and size-limits everything (whole document <= 700 KB), strips
@@ -924,7 +928,8 @@ registerManualBooking: req { appointmentId: UUID; serviceName: string /* <= 400 
                        res { bookingId: string; url: string; expiresAt: Instant }
 ```
 Registers an appointment created by the professional in the iPhone app, creating or updating an active `BookingDoc`
-with origin `manual`, contact hashes and a client manage token. Returns the client's exclusive manage link (`/m/<token>`).
+(SEC-17: another professional's id is `NOT_FOUND`; a booking that is no longer pending or confirmed is
+`BOOKING_NOT_ACTIVE`; timing is stored as on a new booking) with origin `manual`, contact hashes and a client manage token. Returns the client's exclusive manage link (`/m/<token>`).
 The optional offer fields support older app versions. When present, `serviceMinutes × (1 + guestCount) + add-on minutes`
 must equal the booked interval; the service, add-ons, guests and timing are snapshotted, so later catalog edits do not
 change this visit's occupancy.
@@ -1016,7 +1021,7 @@ would cancel, and `devices` (L3), how many of her devices are signed in, one per
 e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
-`deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
+`deleteClientServerData` (60 calls an hour per professional, SEC-08): removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
 entries, portal, a note of a paused try (`bookingAttempts`, 8) and the stored contact row for the phone (her no-show
 marks, last form date, "stopped" flag). Before that, the client is e-mailed about each visit that disappears with the
 data while it is still ahead (J4 step 6): a confirmed visit gets `bookingCancelled`, a request still waiting for her
@@ -1158,7 +1163,7 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`

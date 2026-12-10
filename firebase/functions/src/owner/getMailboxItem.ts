@@ -1,6 +1,7 @@
 import { defineUseCase, ownerUid } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import { iso } from '../contracts/common.js';
+import { EnvelopeSchema } from '../contracts/common.js';
 import type { Envelope } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
 import type { InboxItemDoc } from '../lib/docs.js';
@@ -22,13 +23,24 @@ export const getMailboxItem = defineUseCase({
     const item = dataOf<InboxItemDoc>(await refs(deps.db).inboxItem(uid, input.itemId).get());
     if (!item) throw new AppError('NOT_FOUND');
 
-    let envelope: Envelope | undefined = item.envelope as Envelope | undefined;
-    if (!envelope && item.storagePath) {
+    let stored: unknown = item.envelope;
+    if (stored === undefined && item.storagePath) {
       const bytes = await deps.blobs.get(item.storagePath);
       if (!bytes) throw new AppError('NOT_FOUND');
-      envelope = JSON.parse(bytes.toString('utf8')) as Envelope;
+      try {
+        stored = JSON.parse(bytes.toString('utf8'));
+      } catch {
+        stored = undefined;
+      }
     }
-    if (!envelope) throw new AppError('NOT_FOUND');
+    // SEC-20: what comes back is checked against the envelope schema in production too (not only by the test-time
+    // output check): a damaged or foreign object is NOT_FOUND, never handed to the app as an envelope.
+    const parsed = EnvelopeSchema.safeParse(stored);
+    if (!parsed.success) {
+      if (stored !== undefined) deps.log.warn('mailbox.envelopeInvalid', { itemId: input.itemId });
+      throw new AppError('NOT_FOUND');
+    }
+    const envelope: Envelope = parsed.data;
     return {
       itemId: input.itemId,
       kind: item.kind,

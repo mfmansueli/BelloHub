@@ -48,7 +48,7 @@ describe('logs contain no personal data', () => {
     await env.call(sendEmailCode, { slug: pro.slug, email: SECRET_EMAIL, locale: 'pt-BR', purpose: 'booking' });
     const code = /\b(\d{6})\b/.exec(env.mail.sent.at(-1)?.text ?? '')?.[1] ?? '';
     secrets.push(code);
-    const proof = ((await env.call(verifyEmailCode, { email: SECRET_EMAIL, code })) as { proof: string }).proof;
+    const proof = ((await env.call(verifyEmailCode, { slug: pro.slug, email: SECRET_EMAIL, code, purpose: 'booking' })) as { proof: string }).proof;
     secrets.push(proof);
     const booked = asBooked(await book(env, pro, { client, startsAt: START, note: SECRET_NOTE, verification: { method: 'email', proof } }));
     secrets.push(booked.manageToken);

@@ -85,9 +85,8 @@ describe('CORS allow-list (only our own Hosting sites, not every Firebase site)'
       'https://bellohub.app',
       'https://www.bellohub.app',
       'https://bello-hub.web.app',
-      'https://bellohub.web.app',
       'https://bello-hub--pr-12-abc123.web.app',
-      'https://bellohub-staging.firebaseapp.com'
+      'https://bello-hub.firebaseapp.com'
     ]) {
       expect(allowed(origin), origin).toBe(true);
     }
@@ -98,6 +97,12 @@ describe('CORS allow-list (only our own Hosting sites, not every Firebase site)'
       'https://evil.web.app',
       'https://notbellohub.web.app',
       'https://anything.firebaseapp.com',
+      // SEC-26: site ids that only start like ours belong to whoever created them.
+      'https://bellohub.web.app',
+      'https://bellohub-staging.firebaseapp.com',
+      'https://bello-hubx.web.app',
+      'https://bello-hub-evil.web.app',
+      'https://bello-hub--x.firebaseapp.com.evil.com',
       'http://bellohub.app',
       'https://bellohub.app.attacker.com',
       'https://xbellohub.app'

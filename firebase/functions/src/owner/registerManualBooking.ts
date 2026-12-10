@@ -1,3 +1,5 @@
+import { FieldValue } from 'firebase-admin/firestore';
+
 import { defineUseCase, ownerUid } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import { instantMs, iso } from '../contracts/common.js';
@@ -10,6 +12,16 @@ import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import type { AccountDoc, BookingDoc, PublicProfileDoc } from '../lib/docs.js';
+import type { VisitTiming } from '../lib/freeSlots.js';
+import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
+import { recordAudit } from '../lib/audit.js';
+
+/** `timingFields` for an update: the fields it leaves out (a zero step) are deleted, so an older value cannot stay. */
+function storedTiming(timing: VisitTiming): Record<string, number | FieldValue> {
+  const kept = timingFields(timing) as Record<string, number>;
+  const all = ['prepMinutes', 'cleanupMinutes', 'processingStartMinutes', 'processingMinutes'];
+  return Object.fromEntries(all.map((key) => [key, kept[key] ?? FieldValue.delete()]));
+}
 
 /**
  * Registers an appointment created by the professional in the iPhone app, creating or updating an active `BookingDoc`
@@ -65,7 +77,12 @@ export const registerManualBooking = defineUseCase({
       const reader = txReader(tx);
       const bookingRef = r.booking(bookingId);
       const existing = dataOf<BookingDoc>(await reader.doc(bookingRef));
-      if (existing && existing.ownerUid !== uid) throw new AppError('FORBIDDEN');
+      // SEC-17: another professional's booking is NOT_FOUND, as everywhere else, and only a live one is rewritten: a
+      // cancelled, declined, closed or missed visit keeps its contact, links and purge date.
+      if (existing && existing.ownerUid !== uid) throw new AppError('NOT_FOUND');
+      if (existing && !ACTIVE_BOOKING_STATUSES.includes(existing.status)) {
+        throw new AppError('BOOKING_NOT_ACTIVE', { status: existing.status });
+      }
       const calendar = await loadCalendar(reader, deps.db, slugName);
       if (calendar?.ownerUid !== uid) throw new AppError('NOT_FOUND');
       await readCalendarLock(tx, deps.db, uid);
@@ -90,7 +107,8 @@ export const registerManualBooking = defineUseCase({
           // D183: the options she booked; a re-sync without them (an older app) leaves the ones the server has.
           ...(input.serviceOptions ? { serviceOptions: input.serviceOptions } : {}),
           guestCount: input.guestCount ?? existing.guestCount,
-          ...(input.timing ?? {}),
+          // SEC-17: the same stored shape as a new booking (`timingFields`); a step she set back to zero is removed.
+          ...(input.timing ? storedTiming(input.timing) : {}),
           timeZoneID: input.timeZoneID,
           'client.name': input.client.name,
           'client.phone': input.client.phone,
@@ -147,6 +165,8 @@ export const registerManualBooking = defineUseCase({
       bumpCalendarLock(tx, deps.db, uid);
     });
 
+    // SEC-19: a client link was handed out; the kind only, never the booking or the client.
+    await recordAudit(deps, { kind: 'manualBookingRegistered', uid });
     deps.log.info('manualBooking.registered', { uid, bookingId });
     return {
       bookingId,

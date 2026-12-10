@@ -6,7 +6,7 @@ import { defineUseCase } from '../app/UseCase.js';
 import { MAX_AVATARS_PER_BOOKING, MAX_SEALED_PER_BOOKING, RATE, SIZE } from '../config/limits.js';
 import type { Envelope } from '../contracts/common.js';
 import * as contract from '../contracts/public.js';
-import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
+import { checkInAvailable, findBookingByToken, tokenHash, unproven } from '../lib/bookingAccess.js';
 import { writeContact } from '../lib/contacts.js';
 import { base64urlByteLength, sha256Hex } from '../lib/crypto.js';
 import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc } from '../lib/docs.js';
@@ -64,6 +64,16 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
     if ((data.avatarItems ?? 0) >= MAX_AVATARS_PER_BOOKING) throw new AppError('RATE_LIMITED', { maxItems: MAX_AVATARS_PER_BOOKING });
   };
   if (avatar) checkAvatar(booking.data);
+  // SEC-09: a request nobody proved (WhatsApp, D58) takes no health form or check-in until she approves it, so a
+  // made-up request cannot fill her mailbox; its address and photo stay (they are capped and only wake the app).
+  if ((envelope.kind === 'intake' || envelope.kind === 'checkin') && unproven(booking.data)) {
+    throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
+  }
+  // SEC-09: a check-in is taken only while its page is open (after the visit, until its links lapse), as
+  // `getFormContext.checkIn.available` tells the page.
+  if (envelope.kind === 'checkin' && !checkInAvailable(booking.data, now)) {
+    throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
+  }
   // D236: the address goes only with a home visit that is still ahead of her (a request or a confirmed booking): the
   // first one with the booking, a new one when the client moves the visit and changes it.
   if (envelope.kind === 'address') {

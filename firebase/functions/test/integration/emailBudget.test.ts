@@ -146,9 +146,9 @@ describe('the code counters in one transaction (WEB-2)', () => {
       env.clock.advance(31_000);
     }
     await expect(code('same@example.com', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
-    // The refused one did not count against the caller: five more addresses still reach her ten an hour.
-    for (let index = 0; index < 5; index += 1) await code(`other${index}@example.com`, ip);
-    await expect(code('eleventh@example.com', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    // The refused one did not count against the caller: fifteen more addresses still reach her twenty an hour (SEC-27).
+    for (let index = 0; index < 15; index += 1) await code(`other${index}@example.com`, ip);
+    await expect(code('twenty-first@example.com', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
   });
 
   it('says the project day is used up when that is what refused the code', async () => {

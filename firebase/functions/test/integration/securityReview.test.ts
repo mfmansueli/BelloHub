@@ -48,10 +48,10 @@ beforeEach(async () => {
 });
 
 /** A proof of `email`, obtained the way the browser does it. */
-async function proofFor(email: string): Promise<string> {
-  await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose: 'booking' });
+async function proofFor(email: string, purpose: 'booking' | 'find' = 'booking'): Promise<string> {
+  await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose });
   const code = /\b(\d{6})\b/.exec(env.mail.sent.at(-1)?.text ?? '')?.[1] ?? '';
-  return ((await env.call(verifyEmailCode, { email, code })) as { proof: string }).proof;
+  return ((await env.call(verifyEmailCode, { slug: pro.slug, email, code, purpose })) as { proof: string }).proof;
 }
 
 function envelope(overrides: Record<string, unknown> = {}, ctBytes = 600) {
@@ -120,7 +120,7 @@ describe('rate limits: a caller without a credential cannot spend someone else a
       expect(codeOf(outcome)).toBe('VERIFICATION_FAILED');
     }
 
-    const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof: await proofFor(EMAIL) } }, { ip: '198.51.100.99' })) as { bookings: unknown[] };
+    const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof: await proofFor(EMAIL, 'find') } }, { ip: '198.51.100.99' })) as { bookings: unknown[] };
     expect(found.bookings).toHaveLength(1);
   });
 
@@ -181,10 +181,11 @@ describe('sealed mailbox: races and volume', () => {
   it('caps the envelopes one booking can leave unacknowledged', async () => {
     const { token } = await bookingToken();
     for (let n = 0; n < 20; n += 1) {
-      if (n > 0 && n % 5 === 0) env.clock.advance(3_600_000);
+      // Two hours: with the sliding window (SEC-27) the hour before still counts in part.
+      if (n > 0 && n % 5 === 0) env.clock.advance(2 * 3_600_000);
       expect(await submit(token, envelope({ kind: 'datarequest' }, 100))).toEqual({ ok: true });
     }
-    env.clock.advance(3_600_000);
+    env.clock.advance(2 * 3_600_000);
 
     const outcome = await submit(token, envelope({ kind: 'datarequest' }, 100)).catch((caught: unknown) => caught);
 

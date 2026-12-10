@@ -13,13 +13,15 @@ import type { ErrorCode, ErrorDetails } from '../lib/errors.js';
 import { invokeUseCase } from './invoke.js';
 
 /**
- * Hosting domains of the web app and the previews of OUR projects (site ids start with `bellohub` or `bello-hub`, preview
- * channels append `--<channel>-<hash>`); not every Firebase site on earth. The emulator accepts any origin.
+ * SEC-26: our own domain and the ONE Hosting site of our one project (`bello-hub`, D106: the default site of the project,
+ * `firebase/firebase.json` names no other), with its preview channels (`bello-hub--<channel>-<hash>.web.app`). Exact ids,
+ * not a prefix: any Firebase customer can create `bellohub-x.web.app`. Not an auth boundary (the callable checks the
+ * token and the ID token), only who may call from a browser. The emulator accepts any origin.
  */
 export const ALLOWED_ORIGINS: (string | RegExp)[] = [
   /^https:\/\/([a-z0-9-]+\.)*bellohub\.app$/,
-  /^https:\/\/bello-?hub[a-z0-9-]*\.web\.app$/,
-  /^https:\/\/bello-?hub[a-z0-9-]*\.firebaseapp\.com$/
+  /^https:\/\/bello-hub(--[a-z0-9-]+)?\.web\.app$/,
+  'https://bello-hub.firebaseapp.com'
 ];
 
 export function toHttpsError(error: unknown): HttpsError {

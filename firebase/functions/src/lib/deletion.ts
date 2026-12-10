@@ -16,6 +16,8 @@ import { C } from './docs.js';
 import { dataOf, refs, ts } from './store.js';
 
 const BATCH = 400;
+/** SEC-08: documents read in one `getAll` (and bookings handled together) by a client deletion. */
+const READ_BATCH = 100;
 
 export async function deleteRefs(deps: Deps, targets: readonly DocumentReference[]): Promise<number> {
   for (let start = 0; start < targets.length; start += BATCH) {
@@ -70,12 +72,16 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
       if (data.emailHash) emailHashes.add(data.emailHash);
     });
   }
-  for (const id of target.bookingIds ?? []) {
-    const doc = await r.booking(id).get();
-    const data = doc.data() as BookingDoc | undefined;
-    if (doc.exists && data?.ownerUid === ownerUid) {
-      bookings.set(id, data);
-      if (data.emailHash) emailHashes.add(data.emailHash);
+  // SEC-08: the named bookings in one read per 100 ids, not one round trip each.
+  const named = [...new Set(target.bookingIds ?? [])];
+  for (let start = 0; start < named.length; start += READ_BATCH) {
+    const docs = await deps.db.getAll(...named.slice(start, start + READ_BATCH).map((id) => r.booking(id)));
+    for (const doc of docs) {
+      const data = doc.data() as BookingDoc | undefined;
+      if (doc.exists && data?.ownerUid === ownerUid) {
+        bookings.set(doc.id, data);
+        if (data.emailHash) emailHashes.add(data.emailHash);
+      }
     }
   }
   await tellClientOfDeletedVisits(deps, [...bookings.values()]);
@@ -86,22 +92,25 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
   }
   if (target.phoneHash) await deleteRefs(deps, await refsOf(devices.where('phoneHash', '==', target.phoneHash)));
 
-  for (const id of bookingIds) {
-    const items = await r.inboxItems(ownerUid).where('bookingId', '==', id).get();
-    for (const item of items.docs) {
-      const data = item.data() as InboxItemDoc;
-      if (data.storagePath) await deps.blobs.delete(data.storagePath);
-      await item.ref.delete();
-      counts.mailboxItems += 1;
-    }
-    const request = await r.rescheduleRequest(id).get();
-    if (request.exists) {
-      await request.ref.delete();
-      counts.requests += 1;
-    }
-    await deleteRefs(deps, await refsOf(deps.db.collection(C.idempotency).where('bookingId', '==', id)));
-    await r.booking(id).delete();
-    counts.bookings += 1;
+  // SEC-08: per group of bookings, every read at once (items, reschedule requests, idempotency rows), then the
+  // Storage objects and one batched delete. The booking goes in the same batch as what hangs on it.
+  const ids = [...bookingIds];
+  for (let start = 0; start < ids.length; start += READ_BATCH) {
+    const group = ids.slice(start, start + READ_BATCH);
+    const [itemSets, requests, idempotencySets] = await Promise.all([
+      Promise.all(group.map((id) => r.inboxItems(ownerUid).where('bookingId', '==', id).get())),
+      deps.db.getAll(...group.map((id) => r.rescheduleRequest(id))),
+      Promise.all(group.map((id) => refsOf(deps.db.collection(C.idempotency).where('bookingId', '==', id))))
+    ]);
+    const items = itemSets.flatMap((set) => set.docs);
+    await Promise.all(
+      items.map((item) => (item.data() as InboxItemDoc).storagePath).filter((path): path is string => !!path).map((path) => deps.blobs.delete(path))
+    );
+    const existingRequests = requests.filter((request) => request.exists).map((request) => request.ref);
+    await deleteRefs(deps, [...items.map((item) => item.ref), ...existingRequests, ...idempotencySets.flat(), ...group.map((id) => r.booking(id))]);
+    counts.mailboxItems += items.length;
+    counts.requests += existingRequests.length;
+    counts.bookings += group.length;
   }
 
   if (target.phoneHash) {

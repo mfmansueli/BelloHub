@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { DEFAULTS } from './flows';
+import { DEFAULTS, deviceEntry } from './flows';
 import { expect, open, test } from './support';
 
 // JOURNEY-08 (SV-02): a returning browser (its trusted device, API.md 5.19) learns on Bk-1, before a time and the
@@ -8,7 +8,7 @@ import { expect, open, test } from './support';
 async function rememberDevice(page: Page, slug: string, device: { token: string; expiresAt: string }): Promise<void> {
   await page.context().addInitScript(
     ([key, value]) => { window.localStorage.setItem(key ?? '', value ?? ''); },
-    [`bh.device.${slug}`, JSON.stringify({ v: 1, email: DEFAULTS.email, token: device.token, expiresAt: device.expiresAt })],
+    [`bh.device.${slug}`, deviceEntry(slug, device)],
   );
 }
 

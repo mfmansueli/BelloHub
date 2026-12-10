@@ -108,7 +108,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
   const proof = request.proof;
   const email = request.client.email ?? '';
   if (proof.kind === 'email') {
-    await peekEmailProof(deps.db, deps.pepper, proof.proof, email, now);
+    await peekEmailProof(deps.db, deps.pepper, proof.proof, email, { slug: request.slug, purpose: 'booking' }, now);
   } else if (proof.kind === 'device') {
     await peekTrustedDevice(deps.db, deps.pepper, proof.token, request.slug, email, now);
   } else if (proof.kind === 'whatsapp') {
@@ -157,7 +157,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
 
     const releaseProof =
       proof.kind === 'email'
-        ? await useEmailProof(tx, deps.db, deps.pepper, proof.proof, email, now)
+        ? await useEmailProof(tx, deps.db, deps.pepper, proof.proof, email, { slug: request.slug, purpose: 'booking' }, now)
         : proof.kind === 'device'
           ? await useTrustedDevice(tx, deps.db, deps.pepper, proof.token, request.slug, email, now)
           : undefined;
@@ -443,7 +443,7 @@ async function replay(
   if ((proof.kind === 'whatsapp') !== (booking.verification === 'whatsapp')) throw new AppError('VERIFICATION_FAILED');
   const releaseProof =
     proof.kind === 'email' && proofHash(proof.proof) !== idem.proofHash
-      ? await useEmailProof(tx, deps.db, deps.pepper, proof.proof, email, now)
+      ? await useEmailProof(tx, deps.db, deps.pepper, proof.proof, email, { slug: request.slug, purpose: 'booking' }, now)
       : proof.kind === 'device'
         ? await useTrustedDevice(tx, deps.db, deps.pepper, proof.token, request.slug, email, now)
         : undefined;

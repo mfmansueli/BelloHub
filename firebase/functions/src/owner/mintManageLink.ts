@@ -3,6 +3,7 @@ import { MANAGE_LINK_REUSE_MINUTES, RATE } from '../config/limits.js';
 import { iso } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
 import { canMintLink, ownerLinkToken, tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
+import { recordAudit } from '../lib/audit.js';
 import { AppError } from '../lib/errors.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
@@ -50,6 +51,8 @@ export const mintManageLink = defineUseCase({
       return { token, purgeAt, reused: false };
     });
 
+    // SEC-19: a new client link went out (a reused one was already recorded). The kind only, never which booking.
+    if (!outcome.reused) await recordAudit(deps, { kind: 'manageLinkMinted', uid });
     deps.log.info('manageLink.minted', { uid, bookingId: input.bookingId, status: outcome.reused ? 'reused' : 'new' });
     return { url: `${deps.settings.webBaseUrl}/m/${outcome.token}`, expiresAt: iso(outcome.purgeAt) };
   }
