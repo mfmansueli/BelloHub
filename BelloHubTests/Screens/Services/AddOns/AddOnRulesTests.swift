@@ -79,11 +79,19 @@ struct AddOnRulesTests {
         #expect(rebuilt == original)
     }
 
-    @Test("Clients are offered only the add-ons that are switched on, in her order")
-    func offered() {
+    @Test("The list keeps her order")
+    func ordered() {
         let list = [addOn("C", position: 2), addOn("A", position: 0, offered: false), addOn("B", position: 1)]
-        #expect(AddOnRules.offered(list).map(\.name) == ["B", "C"])
         #expect(AddOnRules.ordered(list).map(\.name) == ["A", "B", "C"])
+    }
+
+    @Test("Shows with names the categories first, then the services she ticked, in her order")
+    func showsWithNames() {
+        let brows = Service(name: "Brows", durationMinutes: 30)
+        let lips = Service(name: "Lips", durationMinutes: 30)
+        #expect(AddOnRules.showsWithNames(categories: ["Face"], serviceIDs: [lips.id], among: [brows, lips])
+            == ["Face", "Lips"])
+        #expect(AddOnRules.showsWithNames(categories: [], serviceIDs: [], among: [brows]).isEmpty)
     }
 
     @Test("The extra-time menu keeps an old value that is not on the list")

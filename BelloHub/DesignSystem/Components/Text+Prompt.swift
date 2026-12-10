@@ -11,4 +11,9 @@ extension Text {
     static func prompt(_ key: LocalizedStringKey) -> Text {
         Text(key).foregroundStyle(Palette.ink2)
     }
+
+    /// The same placeholder for words that are not in the catalog, such as an amount in her currency ("R$ 0").
+    static func prompt(verbatim words: String) -> Text {
+        Text(verbatim: words).foregroundStyle(Palette.ink2)
+    }
 }

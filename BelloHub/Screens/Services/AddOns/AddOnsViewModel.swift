@@ -6,7 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of the Add-ons screen (6.3): the list, add, edit, switch on or off, delete and reorder. Every
+/// State and actions of her add-ons (6.3, D262): the Add-ons block of Services, its form, and the add-on lists pushed
+/// from a visit: the list, add, edit, switch on or off, delete and reorder. Every
 /// change is written to the vault first and shown after it confirms (CLAUDE.md section 2); a failed write leaves the
 /// list as it was and says so, except a drag, which moves at once and moves back if the write fails.
 @MainActor
@@ -46,10 +47,7 @@ final class AddOnsViewModel {
     /// Whether to draw placeholder rows: the first read is running and there is nothing to show yet.
     var showsSkeleton: Bool { isLoading && !hasLoaded && addOns.isEmpty }
 
-    /// The add-ons clients can tick, for the "What clients see" card.
-    var offered: [AddOn] { AddOnRules.offered(addOns) }
-
-    /// More add-ons switched on than a page offers: the screen says only the first ones show (SET-15).
+    /// More add-ons switched on than a page offers: the block says only the first ones show (SET-15).
     var leavesAddOnsOut: Bool { PublishPayloads.leavesAddOnsOut(addOns) }
 
     func draft(for addOn: AddOn?) -> AddOnDraft {

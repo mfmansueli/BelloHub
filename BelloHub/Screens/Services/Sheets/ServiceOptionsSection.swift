@@ -8,14 +8,17 @@ import SwiftUI
 /// "Options" in the service form (D183): the choices inside one service, such as a body area, a hair length or a
 /// massage length, each with its own time and price. A row opens the option; "Add option" opens a new one. With two or
 /// more options she sets whether the client picks one or one or more (then times and prices add up). While a service
-/// has options its own length and price rows hide (`ServiceBasicsSection`): the options' are what count. Everything
-/// else in the form (follow-up, photos, aftercare, patch test) applies to every option.
+/// has options its own length row hides and the price card reads "From" the lowest option (E7). An option without a
+/// value while the page shows values carries the "No price yet" chip (`ServiceValue`, D258). The section is drawn
+/// once she added it through "Add to service" (E11); "Remove" at its end takes the options away again. Everything else
+/// in the form (follow-up, photos, aftercare, patch test) applies to every option.
 ///
 /// Identifiers: `serviceEditor.options`, rows `serviceEditor.option.<index>`, `serviceEditor.options.more`,
-/// `serviceEditor.addOptionButton`, `serviceEditor.optionChoiceMenu`.
+/// `serviceEditor.addOptionButton`, `serviceEditor.optionChoiceMenu`, `serviceEditor.options.remove`.
 struct ServiceOptionsSection: View {
     @Binding var draft: ServiceDraft
     let formatters: Formatters
+    let onRemove: () -> Void
 
     @State private var editing: ServiceOptionEditorMode?
     @State private var showsAll = false
@@ -31,11 +34,19 @@ struct ServiceOptionsSection: View {
             // `.contain` keeps each row's own identifier: on a plain container this one would replace them.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("serviceEditor.options")
-            if let hint { Text(verbatim: hint).font(Typography.footnote).foregroundStyle(Palette.ink2) }
+            if draft.options.isEmpty {
+                Text("services.options.emptyHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            }
             if draft.options.count > 1 { choice }
+            Button(role: .destructive, action: onRemove) { Text("common.remove") }
+                .buttonStyle(.belloLink)
+                .accessibilityLabel(Text("services.options.remove"))
+                .accessibilityIdentifier("serviceEditor.options.remove")
         }
         .belloSheet(item: $editing) { mode in
-            ServiceOptionSheet(mode: mode, options: draft.options, formatters: formatters) { options in
+            ServiceOptionSheet(
+                mode: mode, options: draft.options, display: draft.priceDisplay, formatters: formatters
+            ) { options in
                 draft.options = options
                 draft = ServiceRules.fittingOptions(draft)
             }
@@ -71,7 +82,10 @@ struct ServiceOptionsSection: View {
         // The shared pair (check-ui-patterns rule 10). The option's name leads in ink and its time and price follow in
         // ink2, as drawn (canvas I), so each text sets its own color.
         LabeledValueRow(label: Text(verbatim: option.name).foregroundStyle(Palette.ink)) {
-            Text(verbatim: details(of: option)).foregroundStyle(Palette.ink2)
+            VStack(alignment: .trailing, spacing: Spacing.xs) {
+                Text(verbatim: details(of: option)).foregroundStyle(Palette.ink2)
+                if ServiceValue.isMissing(option, display: draft.priceDisplay) { ValueMissingChip() }
+            }
         }
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .contentShape(Rectangle())
@@ -111,18 +125,5 @@ struct ServiceOptionsSection: View {
     private func details(of option: ServiceOption) -> String {
         ([formatters.minutes(option.minutes)] + [option.priceAmount.map(formatters.money)].compactMap { $0 })
             .joined(separator: " · ")
-    }
-
-    /// What options are for, before she has any; after, what her page will show (nothing when it shows no price:
-    /// the rows already say each option's time and price).
-    private var hint: String? {
-        guard !draft.options.isEmpty else {
-            return LocalizedStringResource("services.options.emptyHint").resolved(in: locale)
-        }
-        let showsPrice = draft.priceDisplay == .show || draft.priceDisplay == .startingFrom
-        guard showsPrice, let lowest = draft.options.compactMap(\.priceAmount).min() else { return nil }
-        return LocalizedStringResource(
-            "services.options.hintFrom", defaultValue: "Your booking page shows “From \(formatters.money(lowest))”."
-        ).resolved(in: locale)
     }
 }

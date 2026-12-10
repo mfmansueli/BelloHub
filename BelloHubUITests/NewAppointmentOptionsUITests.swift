@@ -19,6 +19,11 @@ final class NewAppointmentOptionsUITests: XCTestCase {
         app.tapButton("services.addButton")
         app.tapButton("services.add.service")
         app.type("Laser", intoField: "serviceEditor.nameField")
+        XCTAssertTrue(app.scrollUntilVisible(app.buttons["serviceEditor.addToMenu"]))
+        app.chooseMenuItem(
+            "serviceEditor.addTo.options", englishLabel: "Options", from: "serviceEditor.addToMenu",
+            opens: app.buttons["serviceEditor.addOptionButton"]
+        )
         for name in ["Underarm", "Upper lip"] {
             app.scrollToAndTap("serviceEditor.addOptionButton")
             app.type(name, intoField: "serviceOption.nameField")

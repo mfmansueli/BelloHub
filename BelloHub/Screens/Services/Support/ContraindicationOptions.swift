@@ -49,6 +49,12 @@ enum ContraindicationOptions {
         return known.filter { chosen.contains($0) } + unknown
     }
 
+    /// What the form's Contraindications row shows (E10): the first two names and how many more; nil for none.
+    static func rowValue(_ names: [String], showing count: Int = 2) -> (names: [String], more: Int)? {
+        guard !names.isEmpty else { return nil }
+        return (Array(names.prefix(count)), max(names.count - count, 0))
+    }
+
     /// `token` ticked or unticked.
     static func toggling(_ token: String, in selected: [String]) -> [String] {
         selected.contains(token) ? selected.filter { $0 != token } : selected + [token]

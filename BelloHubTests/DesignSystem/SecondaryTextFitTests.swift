@@ -24,7 +24,7 @@ struct SecondaryTextFitTests {
     static let fallbackScriptLocalizations: Set<AppLocalization> = [.ar, .hi]
 
     static let oneLineKeys = [
-        "addOns.subtitle", "serviceCategories.intro", "availability.subtitle", "blockTime.intro",
+        "availability.subtitle", "blockTime.intro",
         "bookingSettings.preview.subtitle",
         "cancelPolicy.free.subtitle", "cancelPolicy.grace.subtitle", "clientMerge.conflicts.intro",
         "clientMessage.subtitle.noNumber", "credentials.subtitle", "export.delivery.subtitle", "exportRecord.intro",

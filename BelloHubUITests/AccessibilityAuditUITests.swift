@@ -205,12 +205,9 @@ final class AccessibilityAuditUITests: XCTestCase {
     }
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`, whose filter was
-    /// born here). Also left: "partially unsupported" Dynamic Type on the last row of Services
-    /// (`services.productsLink`): its text is `Typography.bodyStrong`/`meta` like every other row and the row grows
-    /// with the text; the check flags only this one.
+    /// born here).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         var options = AuditOptions()
-        options.exceptions.dynamicType = ["services.productsLink"]
         // The week grid's visit blocks answer in 24 pt, with the 44 pt week list one tap away, as in
         // CalendarAuditUITests (`ReachSize.grid`, F1-02): two overlapping visits split a 48 pt column in two.
         options.reachByPrefix = ["calendar.visit.": .grid]

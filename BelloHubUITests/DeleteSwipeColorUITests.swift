@@ -31,12 +31,14 @@ final class DeleteSwipeColorUITests: XCTestCase {
     func testAddOnsDeleteIsRedInDarkMode() {
         let app = launchedInDark()
         app.openBusinessScreen(row: "more.servicesRow")
-        app.tapButton("services.addOnsLink")
-        app.tapAdd(in: "addOns")
+        app.chooseMenuItem(
+            "services.add.addOn", englishLabel: "New add-on", from: "services.addButton",
+            opens: app.textFields["addOnEditor.nameField"]
+        )
         app.type("Hand massage", intoField: "addOnEditor.nameField")
         app.tapButton("addOnEditor.saveButton")
         let row = app.button(prefix: "addOns.row.", containing: "Hand massage")
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the add-on was not saved")
+        XCTAssertTrue(app.scrollUntilVisible(row), "the add-on was not saved")
         row.swipeLeft()
         assertRedDelete(app.button(withPrefix: "addOns.deleteAction."), in: app, list: "addOns")
     }

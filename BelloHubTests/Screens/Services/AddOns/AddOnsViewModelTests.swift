@@ -79,18 +79,18 @@ struct AddOnsViewModelTests {
         #expect(model.issues(in: draft("led light"), editing: nil) == [.nameTaken])
     }
 
-    @Test("The switch offers or withdraws an add-on at once and the preview follows")
+    @Test("Switching an add-on off or on is written at once")
     func toggle() async {
         let repository = FakeCatalogRepository()
         let list = addOns("A", "B")
         await repository.seed(addOns: list)
         let model = makeModel(repository)
         await model.loadAsync()
-        #expect(model.offered.map(\.name) == ["A", "B"])
+        #expect(model.addOns.filter(\.isOffered).map(\.name) == ["A", "B"])
 
         await model.setOfferedAsync(false, for: list[0])
 
-        #expect(model.offered.map(\.name) == ["B"])
+        #expect(model.addOns.filter(\.isOffered).map(\.name) == ["B"])
         #expect(await repository.storedAddOns().first?.isOffered == false)
     }
 
@@ -104,7 +104,7 @@ struct AddOnsViewModelTests {
         await repository.setFailsWrites(true)
 
         await model.setOfferedAsync(false, for: list[0])
-        #expect(model.offered.count == 1 && model.saveErrorMessage != nil)
+        #expect(model.addOns.filter(\.isOffered).count == 1 && model.saveErrorMessage != nil)
 
         let saved = await model.save(draft("New"), editing: nil)
         #expect(!saved && model.addOns.count == 1)

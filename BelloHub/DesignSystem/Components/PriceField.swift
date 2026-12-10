@@ -18,6 +18,11 @@ struct PriceField: View {
         self.init(text: text, label: Text(label), prompt: .prompt(prompt), isInvalid: isInvalid)
     }
 
+    /// A key for the label and a prompt that is not in the catalog: an amount in her currency ("R$ 0", the price card).
+    init(text: Binding<String>, label: LocalizedStringKey, prompt: Text, isInvalid: Bool = false) {
+        self.init(text: text, label: Text(label), prompt: prompt, isInvalid: isInvalid)
+    }
+
     /// With words that are not a key: the service's name as the label, "R$ 0" in her currency as the prompt.
     init(text: Binding<String>, label: Text, prompt: Text, isInvalid: Bool = false) {
         _text = text

@@ -5,8 +5,16 @@
 
 import SwiftUI
 
-/// The sheet for one add-on: "New add-on" (name, extra time, optional price) or an existing one (change it or delete
-/// it). The name and the price are checked while she types by the same rule that decides on save (`AddOnRules`).
+/// The sheet for one add-on (canvas A1): "New add-on" (name, extra price, extra time, what it shows with) or an
+/// existing one (change it or delete it), opened from the Add-ons block of Services or from Add › New add-on. An add-on
+/// has a free extra price and no ways of showing it, so it keeps one optional field instead of the price card; under
+/// the card one line says how it reads on her page ("On your page: Henna · +15 min · +$25 · with Brows"), the same
+/// words as its row in the list. Save in the corner, over the mist. The name and the price are checked while she types
+/// by the same rule that decides on save (`AddOnRules`).
+///
+/// Identifiers: `addOnEditor.nameField`, `.priceField`, `.minutesMenu`, `.showsWithRow`, `.onPage`, `.nameError`,
+/// `.priceError`, `.cancelButton`, `.discardButton`, `.saveButton`, `.deleteButton`, `.deleteConfirmButton`,
+/// `.saveError`.
 struct AddOnEditorSheet: View {
     let mode: AddOnEditorMode
     let viewModel: AddOnsViewModel
@@ -39,29 +47,24 @@ struct AddOnEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("addOnEditor.saveError")
                     }
                     fields
-                    showsWith
-                    Text("addOns.editor.nameHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        showsWith
+                        Text(verbatim: onPage).font(Typography.meta).foregroundStyle(Palette.ink2)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.updatesFrequently)
+                            .accessibilityIdentifier("addOnEditor.onPage")
+                    }
                     if let addOn = mode.addOn { deleteButton(for: addOn) }
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
-            .background(Palette.bg)
+            .environment(\.isOnMist, true)
+            .background { MistBackdrop() }
             .navigationTitle(Text(mode.addOn == nil ? "addOns.editor.addTitle" : "addOns.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: cancel)
-                        .accessibilityIdentifier("addOnEditor.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "addOnEditor.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .toolbar { toolbar }
             .onSubmit { if canSave { save() } }
             .onAppear { isFocused = mode.addOn == nil }
             .onDisappear { viewModel.dismissSaveError() }
@@ -83,12 +86,13 @@ struct AddOnEditorSheet: View {
         .belloCard(cornerRadius: Radius.tile)
     }
 
+    private var names: [String] {
+        AddOnRules.showsWithNames(categories: draft.categories, serviceIDs: draft.serviceIDs, among: viewModel.services)
+    }
+
     /// "Every service", or the names she ticked ("Face, Waxing, Brow tint").
     private var showsWithSummary: String {
-        let names = draft.categories + viewModel.services.filter { draft.serviceIDs.contains($0.id) }.map(\.name)
-        guard !names.isEmpty else {
-            return LocalizedStringResource("addOns.showsWith.every").resolved(in: locale)
-        }
+        guard !names.isEmpty else { return LocalizedStringResource("addOns.showsWith.every").resolved(in: locale) }
         return names.formatted(.list(type: .and).locale(locale))
     }
 
@@ -102,10 +106,10 @@ struct AddOnEditorSheet: View {
                     .focused($isFocused)
                     .accessibilityIdentifier("addOnEditor.nameField")
                 }
-                LabeledFieldRow(label: "onb.service.price") {
+                LabeledFieldRow(label: "addOns.editor.price") {
                     PriceField(
-                        text: $draft.priceText, label: "onb.service.price", prompt: "onb.service.pricePrompt",
-                        isInvalid: isPriceInvalid
+                        text: $draft.priceText, label: "addOns.editor.price",
+                        prompt: Text.prompt(verbatim: formatters.moneyTotal(0)), isInvalid: isPriceInvalid
                     )
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
@@ -141,17 +145,21 @@ struct AddOnEditorSheet: View {
             .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
     }
 
-    private var saveButton: some View {
-        Button(action: save) {
-            Text(mode.addOn == nil ? "addOns.editor.add" : "addOns.editor.save")
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .cancel, action: cancel)
+                .accessibilityIdentifier("addOnEditor.cancelButton")
+                .keyboardShortcut(.cancelAction)
+                .discardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "addOnEditor.discardButton", onDiscard: { dismiss() }
+                )
         }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .disabled(!canSave)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("addOnEditor.saveButton")
+        ToolbarItem(placement: .confirmationAction) {
+            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
+                .disabled(!canSave || isSaving)
+                .accessibilityIdentifier("addOnEditor.saveButton")
+        }
     }
 
     // MARK: - Rules
@@ -169,10 +177,22 @@ struct AddOnEditorSheet: View {
         return nil
     }
 
+    // MARK: - Text
+
     private func extra(_ minutes: Int) -> String {
         String(localized: LocalizedStringResource(
             "addOns.row.extra", defaultValue: "+\(formatters.minutes(minutes))"
         ).localized(in: locale))
+    }
+
+    /// "On your page: Henna · +15 min · +$25 · with Brows" (A1), the row's words with the name she is typing.
+    private var onPage: String {
+        let words = AddOnLine.words(
+            name: draft.name.trimmingCharacters(in: .whitespacesAndNewlines), minutes: draft.minutes,
+            price: PriceInput(draft.priceText, locale: locale).amount, showsWith: names, formatters: formatters
+        )
+        return LocalizedStringResource("addOns.editor.onPage", defaultValue: "On your page: \(words)")
+            .resolved(in: locale)
     }
 
     // MARK: - Actions
