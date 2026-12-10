@@ -1,5 +1,7 @@
 # More in the new design language (canvas, approved 2026-12-10)
 
+> **Approved by the owner, 2026-12-10 (second pass):** items 19 to 27 as recommended, including Booking page proposal B (MR-BB1 to MR-BB19).
+
 Canvas: `design/prototype/mais-2026-12/index.html` (branch `design/more-refine-canvas`). Nothing is built.
 
 > **Approved by the owner on 2026-12-10**, with every recommendation (items 1 to 18 of "To decide"), and one change from
@@ -52,7 +54,7 @@ the end (`#fim`). No board was removed. URL options for checks: `?only=s-<key>`,
 | Regras | Regras que valem para todas | Muda · 11 telas | 11 | MR-R1, MR-R2, MR-R3, MR-R4, MR-R5, MR-R6, MR-R7, MR-R8, MR-R9, MR-R10, MR-R11 |
 | Mais | A tela Mais | Muda · 7 telas | 8 | MR-M1h, MR-M1, MR-M2, MR-M2b, MR-M6, MR-M7, MR-X5, MR-X8 |
 | Início | Acesso rápido | Muda · 1 tela | 3 | MR-K6, MR-M4h, MR-M5 |
-| Negócio | Página de agendamento | Muda · 12 telas | 16 | MR-B1h, MR-B4, MR-B2, MR-B3, MR-B10, MR-B3b, MR-B5, MR-B6, MR-B7, MR-B8h, MR-B9, MR-X2, MR-X4, MR-X7, MR-O6, MR-O7 |
+| Negócio | Página de agendamento | Muda · 36 telas · 2 propostas | 41 | A: MR-B1h, MR-B4, MR-B2, MR-B3, MR-B10, MR-B3b, MR-B3c, MR-B3d, MR-B11, MR-B12, MR-B5, MR-B6, MR-B7, MR-B8h, MR-B9, MR-X2, MR-X4, MR-X7, MR-O6, MR-O7. B: MR-BB1–BB9, MR-BB6b, MR-BB10, MR-BB11, MR-BB11b, MR-BB12–BB18, MR-BB19 (comparison) |
 | Negócio | Cancelamentos e faltas | Junta: 2 telas em 1 | 5 | MR-P0h, MR-P0h2, MR-P1, MR-P2, MR-P3 |
 | Negócio | Formação e certificados | Junta com Página | 3 | MR-T0h, MR-T1, MR-T2 |
 | Negócio | Serviços | Muda · canvas próprio | 1 | MR-K1 |
@@ -78,14 +80,15 @@ the end (`#fim`). No board was removed. URL options for checks: `?only=s-<key>`,
 | Fora de Mais | Começo (onboarding) | Muda · 6 telas | 6 | MR-O1, MR-O2, MR-O3, MR-O4, MR-O5, MR-O11 |
 | Fora de Mais | Estados de várias telas | Muda · 1 tela | 1 | MR-X1 |
 
-## Boards by original series (110, of which 8 are pointers)
+## Boards by original series (135 since 2026-12-10, of which 8 are pointers and 1 is a comparison)
 
 | Section | Count | Boards |
 |---|---|---|
 | R · As regras | 11 | MR-R1 Fundo: a névoa em toda tela de Mais (muda); MR-R2 Salvar num editor: apagado até mudar (muda); MR-R3 Salvar num editor: depois de mudar (muda); MR-R4 Ajuste salva na hora (muda); MR-R5 Adicionar: uma palavra no canto (muda); MR-R6 Ligar e desligar (muda); MR-R7 Escolhas: lista com check (muda); MR-R8 Erros: no campo, e um aviso só (muda); MR-R9 Vazio: a arte da marca (muda); MR-R10 Prévia: a linha viva (muda); MR-R11 Um ajuste, uma casa (muda) |
 | K · Já aprovado: um ponteiro para cada canvas | 8 | MR-K1 Serviços e "Entrar no ar" (aprovado); MR-K2 Formulários e consentimentos (aprovado); MR-K3 Aparelhos e chave (aprovado); MR-K4 Seu plano (aprovado); MR-K5 Aparência (aprovado); MR-K6 Início e Acesso rápido (aprovado); MR-K7 A ficha e o atendimento (aprovado); MR-K8 Para enviar (fila) (aprovado) |
 | M · O índice de Mais | 9 | MR-M1h Mais hoje (hoje); MR-M1 Mais: começo (muda); MR-M2 Mais: meio (muda); MR-M2b Mais: fim (muda); MR-M3 O cartão do perfil: um toque, uma ação (muda); MR-M4h Acesso rápido hoje (hoje); MR-M5 Acesso rápido (muda); MR-M6 Mais em árabe (direita para a esquerda) (muda); MR-M7 Mais no claro (muda) |
-| B · Sua página (Página de agendamento) | 11 | MR-B1h Página de agendamento hoje (meio) (hoje); MR-B2 Página: topo (muda); MR-B3 Página: Sua página (continua) (muda); MR-B3b Página: regras e prévia (muda); MR-B4 Página: carregando (novo); MR-B5 Pausar agendamentos (muda); MR-B6 Compartilhe seu link (muda); MR-B7 Seu link (folha) (muda); MR-B8h Onde você atende hoje (hoje); MR-B9 Onde você atende (muda); MR-B10 WhatsApp: editando no lugar (muda) |
+| B · Sua página (Página de agendamento) | 15 | MR-B1h Página de agendamento hoje (meio) (hoje); MR-B2 Página: topo (muda); MR-B3 Página: Sua página (continua) (muda); MR-B3b Página: regras e prévia (muda); MR-B4 Página: carregando (novo); MR-B5 Pausar agendamentos (muda); MR-B6 Compartilhe seu link (muda); MR-B7 Seu link (folha) (muda); MR-B8h Onde você atende hoje (hoje); MR-B9 Onde você atende (muda); MR-B10 WhatsApp: editando no lugar (muda); MR-B3c Página: regras, todas à vista (muda); MR-B3d Página: sugestão da profissão (muda); MR-B11 Página: O que os clientes veem (muda); MR-B12 Página: a prévia sem horários (muda) |
+| BB · Página de agendamento, proposta B | 21 | MR-BB1 a página primeiro; MR-BB2 para onde cada parte leva; MR-BB3 O que a cliente vê; MR-BB4 WhatsApp aberto no lugar; MR-BB5 Como a cliente agenda; MR-BB6 Seus horários; MR-BB7 O que os clientes veem; MR-BB8 ao vivo, início a cada 30 min; MR-BB9 ao vivo, dia compacto desligado; MR-BB6b sugestão da profissão; MR-BB10 sem horários; MR-BB11 Ver a página inteira; MR-BB11b página inteira, escolher o serviço; MR-BB12 página inteira, escolher o horário; MR-BB13 no ar; MR-BB14 em pausa; MR-BB15 carregando; MR-BB16 sem conexão; MR-BB17 texto grande; MR-BB18 no claro; MR-BB19 A ou B (all novo except BB4 muda; tag "proposta B") |
 | T · Formação e certificados | 3 | MR-T0h Formação e certificados hoje (hoje); MR-T1 Formação e certificados (dentro da Página) (muda); MR-T2 Nova formação (folha) (muda) |
 | P · Cancelamentos e faltas | 5 | MR-P0h Cancelamentos e alterações hoje (hoje); MR-P0h2 Proteção contra faltas hoje (hoje); MR-P1 Cancelamentos e faltas: começo (muda); MR-P2 Cancelamentos e faltas: faltas (muda); MR-P3 Cancelamentos e faltas: fim (muda) |
 | H · Disponibilidade | 8 | MR-H0h Disponibilidade hoje (hoje); MR-H1 Disponibilidade (muda); MR-H1b Disponibilidade: pausas e folgas (muda); MR-H2 Quarta (folha do dia) (muda); MR-H3 Nova pausa (folha) (muda); MR-H4 Folga ou férias (folha) (muda); MR-H5 Já agendados (muda); MR-H6 Disponibilidade: primeira vez (muda) |
@@ -117,7 +120,7 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 
 ## To decide (with recommendation)
 
-Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, see below). Items 19 to 26: new, waiting for the owner.
+Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, see below). Items 19 to 26: new, waiting for the owner. Item 27 (Booking page, proposal A or B; added 2026-12-10): waiting for the owner.
 
 1. **The mist on every More screen (R1)** *Approved.* Reopens D166 / more-map.md, which kept ~30 screens plain. Recommended: Yes: the background stops switching on and off as she taps; Plain (D174) still means plain everywhere.
 2. **"Salvar" written in the corner, dimmed until something changed (R2, R3)** *Approved.* Partly reopens D107 (the system ✓ in sheets and Account). Recommended: Yes: a word is easier to see than a ✓ for someone new to apps, and the services canvas already uses it (E1, E8). One word, no object.
@@ -145,6 +148,7 @@ Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, s
 24. **New words in a visit: "Salvar nas sugestões" under the word, once (C16)** Today every new word asks "Use only this time / Save to reuse". Alternative: always save, with Undo. Recommended: The link, once: no extra step for her when she does not want it, one tap when she does; never saved on its own (a sentence about one client should not become a suggestion for all).
 25. **"Ajustar esta ficha", a quiet link in Register visit and on the client record (O9, O10)** Today only her own fields have Edit in a visit; the client record has no way there. Recommended: Yes, as a link at the end (not a toolbar button); in a visit, a long press on a field opens that thing's sheet.
 26. **Adicionar in What to record without a menu: it adds to the moment chosen in the segmented control** Exception to rule 4 (a menu when more than one thing can be added). Recommended: Yes: the segmented control already said where; a menu would repeat the choice.
+27. **Booking page: proposal A or B (MR-BB19)** Waiting for the owner. A reorganizes today's blocks (B2–B12). B starts with her own page as a live thumbnail: the amber chip sits on the exact part that needs attention, and tapping a part opens that part's editor. Then come "O que a cliente vê" (the parts, in page order, each with its state), "Como a cliente agenda" (accepting/pause, confirm new clients, companions, minimum and maximum notice, cancellations and no-shows), "Seus horários" (availability, start times, buffer, compact day) and, right below them, "O que os clientes veem", which updates as she changes a rule (BB8, BB9). "Ver a página inteira" opens the real page in preview mode in a sheet, through picking a service and a time (BB11, BB11b, BB12). Both proposals now hold every part and every rule, with nothing behind a disclosure. Recommended: B. The owner's criterion (2026-12-10) is completeness and how naturally she finds and understands each setting, not length. Completeness is equal. B is easier to understand: she sees the result before the setting's name, finds what is missing on the part itself, and watches each time rule change the times right below it. B costs more to build: a native thumbnail built from her data, plus the real page in preview mode. If the cost weighs, the next best is A with what B taught: every rule open (B3c) and the time rules right above the preview.
 
 ## Gaps against the standard (fixed in the drawing)
 
@@ -177,6 +181,9 @@ Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, s
 27. Only her own fields had Edit in Register visit; no way from the client record to what she notes (O9, O10).
 28. The earlier C3 showed a field marked "before the first visit": no thing goes to the booking page (it asks only for a note, D45); "Antes do primeiro atendimento" (health history, consents, patch test log) stays at the end of "Sobre a cliente" (C3b).
 
+29. The Booking page did not draw all of what "Booking rules" and "What clients see" hold in code (BookingRulesSection, SlotPreviewSection). Missing were availability in the rules group, the start-time and buffer examples, the two notice rules (hidden behind "Mais opções"), the profession suggestion card, and, in the preview, the service picker, the sample visit, "also bookable", the footnote and both empty states. Added in A (B3c, B3d, B11, B12) and in B (BB5–BB10, BB6b). Under the owner's rule of 2026-12-10, "Mais opções" stops being a closed disclosure.
+30. B3b's times did not match its live line or the app's calculation; they are now computed with the sample rules (break 12:00–13:00, buffer 15 min, sample visit at 10:00).
+31. Pause: B5 quotes a line the page does not use; the page says bk1.paused ("Maria não está aceitando novos agendamentos agora. Maria volta em 5 de janeiro…"). For the copywriter (BB14).
 ## Merges: nothing lost
 
 | Merge | What she can do today | Where it lives |
@@ -227,6 +234,96 @@ Important to know; `Product` stays the richer list (brand, type) and is the sugg
 profession's product words as products with only a name. No migration and no back-compatibility: the app has no users yet.
 Records keep the words they were written with.
 
+## Booking page, proposal B (2026-12-10)
+
+The owner asked for a new version of the Booking page built around the page itself, for someone new to apps. Proposal A stays; the B boards carry the tag "proposta B" (`.tg.b`) and come after A in `#s-pagina`, behind a divider.
+
+- **Top (BB1):** the approved status card. "Entrar no ar" never changes and validates in place; "Ver o que falta"; Copiar, Compartilhar.
+- **Live thumbnail of her page:** drawn like the client's page (O6), with photo or initials, name, profession, where, training, services with prices, "Agendar horário" and "Falar com Maria no WhatsApp". It is built on the iPhone from her data, so it works offline (BB16). A part that needs attention carries the amber chip and an outline on the thumbnail. A small pencil marks each part as tappable.
+- **Where each part leads (BB2):**
+  - photo → Sua foto;
+  - name → Conta;
+  - address → Onde você atende (B9);
+  - training → T1;
+  - services → Serviços / Definir valores;
+  - "Agendar" → Disponibilidade;
+  - WhatsApp → the field opens in its row (BB4, as B10);
+  - the address bar → Seu link (B7).
+
+  These are the same destinations the rows open; nothing new.
+- **"Ver a página inteira" (BB11, BB11b, BB12):** the real web page in preview mode in a sheet, with Fechar. Every part has a small "Editar". "Agendar horário" walks the client's real steps (bk2, bk4) through the times. Nothing is booked.
+- **Groups with plain headers, in the order she thinks:**
+  - "O que a cliente vê" (BB3): the parts in thumbnail order, each with its state, then "Mais formas de compartilhar" as one row.
+  - "Como a cliente agenda" (BB5): accepting/pause, confirm new clients, companions, minimum notice, maximum notice, cancellations and no-shows.
+  - "Seus horários" (BB6): availability, start times with the live line, buffer (lives in Availability), compact day.
+  - "O que os clientes veem" right below (BB7). Every rule shows its example line (today's strings).
+- **Live result (BB8, BB9):**
+  - Start times 15 → 30 min: 15 times shown first become 9, and "also bookable" becomes 13:30 and 16:30.
+  - Compact day off: all 11 times shown first, and the "also bookable" line goes.
+
+  A short "Atualizado" line confirms each change. Minimum and maximum notice never move the preview, on purpose (the footnote says so).
+- **Profession suggestion (BB6b, A: B3d):** it appears only when her values differ, as in code.
+- **States:**
+  - not online yet (BB1);
+  - online (BB13);
+  - paused: the thumbnail shows the page's pause notice and only the WhatsApp button (BB14);
+  - loading: skeleton thumbnail (BB15);
+  - offline (BB16);
+  - large text: the thumbnail becomes a "Ver como a cliente vê" row (BB17);
+  - light (BB18).
+
+  Dark is the canvas default (BB1).
+
+Sample data, computed with the app's own rule (FreeSlotsCalculator):
+- hours Mon–Fri 9:00–18:00, break 12:00–13:00, buffer 15 min;
+- previewed service Limpeza de pele, 60 min;
+- sample visit Design de sobrancelhas at 10:00.
+
+Results:
+- Every 15 min, compact: shown first 10:45, 11:00, 13:00, 13:45, 14:00, 14:15, 14:30, 14:45, 15:00, 15:15, 15:30, 15:45, 16:00, 16:15, 17:00; also 13:15, 13:30, 16:30, 16:45.
+- Every 30 min, compact: 10:45, 11:00, 13:00, 14:00, 14:30, 15:00, 15:30, 16:00, 17:00; also 13:30, 16:30.
+- Every 30 min, not compact: 10:45, 11:00, 13:00, 13:30, 14:00, 14:30, 15:00, 15:30, 16:00, 16:30, 17:00.
+
+The comparison board (BB19) and item 27 judge A and B by the owner's criterion: completeness and how naturally she finds and understands each setting, not length.
+
+## Connections (2026-12-10)
+
+Each connection is marked "muda" (a board changes), "alinha" (it only aligns; a line here) or "canvas da visita". The canvas shows them as a "Conexões" block in the headers of `#s-pagina` and `#s-oquenotar`.
+
+**Booking rules and What clients see**
+
+1. *One rule, two owners (build requirement, no UI change).*
+   - The preview computes on the iPhone: SlotPreviewBuilder, AvailabilitySettings+Slots and OpenTimes, all on FreeSlotsCalculator.
+   - The client's page computes on the server, in `firebase/functions/src/lib/freeSlots.ts`, over what `publishAvailability` stores.
+   - A contract fixture already exists for the calculator: `firebase/scripts/rules-fixtures` compiles the real Swift sources and writes `firebase/functions/test/fixtures/rules.fixture.json`, which `test/unit/contracts.test.ts` reads.
+   - Requirement:
+     - Add the preview's sample-day cases to that fixture (the next working day; notice and days off left out; the sample visit; compact on/off; 15/30 min).
+     - Have the Swift tests read the same file.
+     - Add a test that every field the preview uses (buffer, breaks, slot step, compact day) is published. publishAvailability already sends them.
+   - What this guarantees: the same request gives the same times on both sides. The preview stays a sample by design (no notice, no days off or blocks, a sample visit, and offline it may hold changes not yet published), so it cannot show exactly what the page offers on a given day; the exact offer is the full-page preview (BB12).
+2. *Availability* (muda): hours, breaks and buffer (H1, H1b, H6). The buffer lives there (R11). The Availability and Buffer rows link to it (B3c, BB6).
+3. *Onboarding* (alinha): there is no hours step today (steps: About, Profession, Services, Workplace, Ready). Onboarding saves the starting agenda values, with the buffer set by where she works (TimeBetweenClients, the same rule the profession suggestion uses). She first sees her hours in Availability (H6).
+4. *Web booking page, reschedule and cancel* (alinha): O6 and O7 stay. The same calculation applies, and the rules text comes from P3. The in-app full-page preview is BB11/BB12.
+5. *Waitlist* (alinha): the offered time is checked on the server against the same calendar as the page (offerWaitlistSlot → lib/calendar.ts).
+6. *Calendar blocks and days off* (alinha): the page and New appointment count them. The preview leaves them out on purpose (a sample). BB12 shows the real page with them.
+7. *Time-zone notice* (alinha): the preview and the page speak in the business time zone. bk4.zone shows on the page only when the client's device is elsewhere (BB12).
+8. *Home "page not online" card* (alinha): same words as the status card and the same "Entrar no ar" (servicos-editor H2, K1).
+9. *New appointment by hand* (OpenTimes; canvas da visita): same start times and compact day, without minimum and maximum notice. The client-visit canvas (branch `design/client-visit-canvas`) draws it.
+10. *Pause* (alinha): sheet B5 and the page notice (BB14) share the return date. B5's quoted line is to be aligned with bk1.paused.
+
+**The unified record setup (What to record)**
+
+1. *Register visit* (muda: C16, O9): same items and suggestions. The rest is in the client-visit canvas.
+2. *Dictation review "Confira o que entendi"* (Tx-4; canvas da visita): fills the same items with the same names and suggestions. A new word there follows C16.
+3. *Client record About and Important to know* (muda: O10, C3, C3b, C5): Allergies are always in Important to know.
+4. *New client* (alinha): today's form asks no record items (ClientFormFields: name, contact, birthday, tags); "About the client" items are filled later on the record (O10). If it ever asks, they come from the same list.
+5. *New appointment note* (canvas da visita): today's New appointment has no note; if the client-visit canvas adds one, it stays free text and creates no record item.
+6. *Before you start* (alinha): reads Important to know and the items marked to show there.
+7. *Record export (PDF)* (alinha): prints the items with the What to record names.
+8. *Client mode and web health form answers* (alinha): answers fill the same items (FormFieldDraft); nothing changes on the web.
+9. *Onboarding profession defaults* (muda: O11).
+10. Record-side boards (visit, record, dictation) are in the client-visit canvas: branch `design/client-visit-canvas`, inventory in `docs/plans/client-visit-inventory-2026-12.md`.
+
 ## Impacts outside More
 
 - **Onboarding (7 shared components):** WorkplaceModeCards, WorkplaceAddressRow and ServiceAreaField (O1: the cards become the
@@ -267,10 +364,15 @@ Cancelamentos e faltas, Proteger minha agenda, Mensagens de falta; Volta em, Pau
 "Horários sugeridos. Mude o que precisar."; "se quiser" (instead of the borrowed "Opcional"); Mudar foto; Trocar a chave das
 respostas; every new status line of the More index (with plurals); the Arabic lines of M6 and X6 (translator).
 
+- Proposal B headers: "O que a cliente vê", "Como a cliente agenda", "Seus horários", "O que os clientes veem" (today's title). Two near-identical headers sit on one screen; pick words that cannot be confused, and the gender.
+- "Ver a página inteira", "Ver como a cliente vê", "Prévia: daqui nada é agendado.", "Editar", "Fechar", "Atualizado: …".
+- Compact day hint: today's "Os horários que não deixam buracos aparecem primeiro." vs B3b's "Mostra primeiro os horários colados aos agendados"; pick one.
+- Pause notice: B5's quote vs the page's bk1.paused.
 ## Not settled here
 
 - Lock now: bottom of More (recommended) or inside Privacy.
 - Items 19 to 26 (one place for the record) wait for the owner.
+- Item 27 (Booking page, proposal A or B) waits for the owner; recommended B.
 - Empty blocks inside a longer screen (Availability's breaks and days off, Training's registration): rule 13 is read as
   "brand-art empty state for a whole empty screen or list"; an empty block inside a longer screen is not drawn and Adicionar
   offers it ("only what exists"). Overrule if every empty block should get the art.
