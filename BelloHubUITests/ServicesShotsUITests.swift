@@ -148,8 +148,10 @@ final class ServicesShotsUITests: XCTestCase {
             saveScreen(app, "\(prefix)-L12-end-of-list")
             addOn.tap()
             if app.textFields["addOnEditor.nameField"].waitToExist(timeout: 5) {
-                save(app, "\(prefix)-A1-add-on")
-                app.tapButton("addOnEditor.cancelButton")
+                saveScreen(app, "\(prefix)-A1-add-on")
+                let cancel = app.buttons["addOnEditor.cancelButton"]
+                if cancel.exists { cancel.tap() } else { app.swipeDown(velocity: .fast) }
+                _ = app.waitUntilGone(app.textFields["addOnEditor.nameField"], timeout: 5)
             }
         }
     }
