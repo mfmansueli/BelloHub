@@ -43,3 +43,11 @@ extension FormSendViewModel {
         }
     }
 }
+
+extension FormSendViewModel {
+    /// Back from fixing what was missing (her booking page, the health form): she can try again.
+    func problemMayBeFixed() {
+        problem = nil
+        Task { await reloadChoices(preferredID: selectedID) }
+    }
+}

@@ -12,32 +12,6 @@ import Observation
 @MainActor
 @Observable
 final class FormSendViewModel {
-    enum Phase: Equatable {
-        case loading
-        /// Choosing who it is for.
-        case choosingClient
-        /// Choosing the form.
-        case choosing
-        /// The link's status: created, copied, shared, answered, expired, ending or ended.
-        case link(UUID)
-        /// The client is gone (their data was deleted).
-        case missing
-        /// The client could not be read: an error with Try again, never "gone".
-        case failed
-    }
-
-    /// Why the link was not made, as a notice with what to do next.
-    enum Problem: Equatable {
-        /// No connection: nothing was sent, and trying again asks for the same link.
-        case offline
-        /// The links open on her booking page, which is not online yet.
-        case pageNotOnline
-        /// She has no health form to send yet.
-        case noHealthForm
-        /// Anything else, in words.
-        case other(String)
-    }
-
     private(set) var clientID: UUID?
     private(set) var phase = Phase.loading
     private(set) var client: Client?
@@ -51,7 +25,7 @@ final class FormSendViewModel {
     var isWorking = false
     /// What she is looking for among the forms.
     var query = ""
-    private(set) var problem: Problem?
+    var problem: Problem?
     /// What went wrong on a link's status, shown in place (never a client's name).
     var errorMessage: String?
     /// The link's address, asked of the server when the status shows (never stored).
@@ -83,6 +57,20 @@ final class FormSendViewModel {
     var visits: [Appointment] = []
     /// The visit the link goes to; nil for none. Starts on the next one.
     var visitID: UUID?
+    /// From the record with nothing chosen: she ticks several and one message takes them all (F8a, D250).
+    let isBatch: Bool
+    /// What she ticked, by choice id (`FormSendBatchRules`).
+    var ticked: Set<String> = []
+    /// "Other" opened the rest of the list.
+    var showsEveryChoice = false
+    /// What "Before you start" would ask for, which decides the first ticks; nil until read.
+    var batchCare: BeforeVisitCare?
+    /// She changed the ticks: a later read (another visit) never undoes them.
+    var ticksChanged = false
+    /// The links the last batch message carried, marked shared once her chat opened.
+    var batchLinks: [FormLink] = []
+    /// Reads what decides the first ticks: the client's health forms and consents, her forms and the service.
+    let careReader: @MainActor (VaultService, UUID, UUID?) async -> BeforeVisitCare?
 
     /// The form she tapped that needs Pro: chosen for her when Pro comes back (12E).
     private var wantedID: String?
@@ -118,10 +106,17 @@ final class FormSendViewModel {
         visitsReader: @escaping @MainActor (VaultService, UUID) async throws -> [Appointment] = { vault, id in
             guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             return try await repository.appointments(for: id)
+        },
+        careReader: @escaping @MainActor (VaultService, UUID, UUID?) async -> BeforeVisitCare? = { vault, id, service in
+            await FormSendViewModel.readCare(vault: vault, clientID: id, serviceID: service, now: Date())
         }
     ) {
         self.purpose = purpose
         context = FormSendContext.make(clientID: clientID, linkID: linkID)
+        isBatch = FormSendBatchRules.isBatch(
+            context: context, purpose: purpose, linkID: linkID, formID: formID, healthChosen: healthChosen
+        )
+        self.careReader = careReader
         self.visitsReader = visitsReader
         timeZoneID = profile?.timeZoneID ?? TimeZone.current.identifier
         self.clientID = clientID
@@ -183,7 +178,13 @@ final class FormSendViewModel {
             phase = .failed
             return
         }
+        await finishLoading(of: clientID)
+    }
+
+    /// Her visits, the first ticks (F8a) and the status's address, once she is read.
+    private func finishLoading(of clientID: UUID) async {
         await loadVisits(of: clientID)
+        if isBatch { await loadTicks() }
         if phase == .loading { phase = .choosing }
         if case .link = phase { await loadAddressAsync() }
     }
@@ -266,12 +267,6 @@ final class FormSendViewModel {
         showsOnlySelected = true
     }
 
-    /// Back from fixing what was missing (her booking page, the health form): she can try again.
-    func problemMayBeFixed() {
-        problem = nil
-        Task { await reloadChoices(preferredID: selectedID) }
-    }
-
     // MARK: - Creating the link
 
     func createLink() {
@@ -335,12 +330,12 @@ final class FormSendViewModel {
         await reloadChoices(preferredID: selectedID)
     }
 
-    private func reloadChoices(preferredID: String?) async {
+    func reloadChoices(preferredID: String?) async {
         let health = await links.currentHealthTemplate(professions: professions, localization: localization)
         choices = FormSendChoices.make(
             health: health, forms: forms?.forms ?? [],
             access: forms?.currentAccess ?? FormsAccess(hasPro: false), newFormID: newFormID,
-            lastSent: FormSendChoices.lastSent(links.links), purpose: purpose
+            lastSent: FormSendChoices.lastSent(links.links), purpose: purpose, includesConsents: isBatch
         )
         let wanted = preferredID ?? unofferedID
         selectedID = FormSendChoices.preselected(in: choices, preferredID: wanted)?.id

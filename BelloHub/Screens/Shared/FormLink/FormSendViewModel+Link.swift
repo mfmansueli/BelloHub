@@ -68,6 +68,10 @@ extension FormSendViewModel {
     /// Her chat opened with the link, or she shared or copied it from the share sheet: kept on the link, so its status
     /// says "Shared on WhatsApp", "Shared by SMS", shared or copied (D132). Closing the share sheet records nothing.
     func didSend(_ sent: ClientSendChannel) {
+        if !batchLinks.isEmpty {
+            batchDidSend(sent)
+            return
+        }
         guard let link else { return }
         Task {
             await recordShare(of: link, via: FormLinkChannel(sent))

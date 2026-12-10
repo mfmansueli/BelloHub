@@ -10,10 +10,11 @@ enum FormSendChoices {
     /// The form she just made first, then the health form (when she has one published), then her own forms in the
     /// library's order. A form with no questions cannot be sent and an archived one is not offered.
     /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Recently sent". "Ask for a signature" lists only
-    /// her consents with words (D188 G), never the health form or a form of questions.
+    /// her consents with words (D188 G), never the health form or a form of questions. `includesConsents` adds her
+    /// consents after her forms (the record's Send of several, F8a, D250).
     static func make(
         health: HealthFormTemplate?, forms: [CustomForm], access: FormsAccess, newFormID: UUID? = nil,
-        lastSent: [String: Date] = [:], purpose: FormSendPurpose = .forms
+        lastSent: [String: Date] = [:], purpose: FormSendPurpose = .forms, includesConsents: Bool = false
     ) -> [FormSendChoice] {
         if purpose == .signature {
             return order(consents(forms, access: access, newFormID: newFormID, lastSent: lastSent))
@@ -33,6 +34,9 @@ enum FormSendChoices {
                 needsPro: FormLinkRules.needsPro(target, access: access), isNew: form.formID == newFormID,
                 lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
+        }
+        if includesConsents {
+            choices += consents(forms, access: access, newFormID: newFormID, lastSent: lastSent)
         }
         return order(choices)
     }

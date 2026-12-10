@@ -37,7 +37,7 @@ struct FormSendContentView<NewForm: View>: View {
         NavigationStack {
             content
                 .onClientMist(viewModel.clientID)
-                .navigationTitle(Text(title))
+                .navigationTitle(titleText)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
                 .navigationDestination(item: $viewModel.answer) { answer in
@@ -77,6 +77,21 @@ struct FormSendContentView<NewForm: View>: View {
         }
         .onChange(of: subscription?.hasActivePlan) { viewModel.accessChanged() }
         .onChange(of: viewModel.hasSent) { _, sent in if sent { dismiss() } }
+        .onChange(of: viewModel.visitID) { if viewModel.isBatch { viewModel.visitChanged() } }
+        .systemSheet(isPresented: batchSharing) {
+            if let shareText = viewModel.sender.shareText {
+                MessageShareSheet(text: shareText) { viewModel.sender.shareFinished($0) }
+                    .presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    /// The record's Send of several shares from here; one link shares from its status (`ClientSendControls`).
+    private var batchSharing: Binding<Bool> {
+        Binding(
+            get: { viewModel.isBatch && viewModel.sender.shareText != nil },
+            set: { if !$0 { viewModel.sender.shareFinished(nil) } }
+        )
     }
 
     @ToolbarContentBuilder
@@ -98,9 +113,14 @@ struct FormSendContentView<NewForm: View>: View {
         }
     }
 
-    private var title: LocalizedStringKey {
-        if viewModel.phase == .choosingClient { return "formSend.who.title" }
-        return viewModel.purpose == .signature ? "consentSend.title" : "formSend.title"
+    private var titleText: Text {
+        if viewModel.phase == .choosingClient { return Text("formSend.who.title") }
+        if viewModel.isBatch, viewModel.phase == .choosing, let client = viewModel.client {
+            // F8a: "Send to Ana".
+            let name = client.name.split(separator: " ").first.map(String.init) ?? client.name
+            return Text(LocalizedStringResource("formSend.batch.title", defaultValue: "Send to \(name)"))
+        }
+        return Text(viewModel.purpose == .signature ? "consentSend.title" : "formSend.title")
     }
 
     // MARK: - States
@@ -139,103 +159,103 @@ struct FormSendContentView<NewForm: View>: View {
 
     private var choosing: some View {
         ScrollView {
-            StaggeredStack(spacing: 0) {
-                FormSendTargetCard(viewModel: viewModel)
-                    .padding(.top, Spacing.sm)
-                if !viewModel.visits.isEmpty {
-                    FormSendVisitRow(viewModel: viewModel)
-                        .padding(.top, Spacing.sm)
-                }
-                if viewModel.purpose == .signature, viewModel.isMinorClient {
-                    // 12.3: for someone under 18 the guardian reads, signs and takes the selfie on the page.
-                    StatusLine(text: Text("consentSend.minor"), icon: .info)
-                        .padding(.top, Spacing.sm)
-                        .accessibilityIdentifier("formSend.minor")
-                }
-                if (!viewModel.showsOnlySelected || viewModel.selected == nil) && viewModel.recentChoices.isEmpty {
-                    SectionHeader(title: viewModel.purpose == .signature ? "consentSend.list" : "formSend.form")
-                }
-                formsNotice
-                FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
-                    .disabled(viewModel.isWorking)
-                if let problem = viewModel.problem {
-                    FormSendProblemNotice(problem: problem) { fix = $0 }
-                        .padding(.top, Spacing.row)
-                }
-                if let sentence = viewModel.messageSentence { message(sentence) }
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    if !viewModel.showsOnlySelected, viewModel.canCreateForms {
-                        Text("formSend.notListed")
-                            .font(Typography.footnote)
-                            .foregroundStyle(Palette.ink2)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("formSend.notListed")
-                    }
-                    // Level 1 (D125): it only informs, so a line with no box.
-                    StatusLine(text: Text("formSend.notice.message"), icon: .lock)
-                        .accessibilityIdentifier("formSend.notice")
-                }
-                .padding(.top, Spacing.lg)
-            }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.md)
+            if viewModel.isBatch { batch } else { single }
         }
         .accessibilityIdentifier("formSend.choose")
-        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
+        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch && !viewModel.isBatch)
         .safeAreaInset(edge: .bottom) { createButton }
     }
 
-    /// Why the form she came with is not chosen: her forms could not be read, or it is not offered any more.
-    @ViewBuilder
-    private var formsNotice: some View {
-        if viewModel.formsFailed {
-            ErrorNotice(
-                message: words("formSend.error.load"), actionTitle: "formSend.tryAgain", action: viewModel.load
-            )
-            .padding(.bottom, Spacing.sm)
-            .accessibilityIdentifier("formSend.formsError")
-        } else if viewModel.isFormNotOffered {
-            InlineNotice(style: .warning, title: "formSend.notOffered.title", message: "formSend.notOffered.message")
-                .padding(.bottom, Spacing.sm)
-                .accessibilityIdentifier("formSend.notOffered")
+    /// F8a (D250): "What" only, several at once, one message.
+    private var batch: some View {
+        StaggeredStack(spacing: 0) {
+            if !viewModel.visits.isEmpty {
+                FormSendVisitRow(viewModel: viewModel)
+                    .padding(.top, Spacing.sm)
+            }
+            FormSendFormsNotice(viewModel: viewModel)
+                .padding(.top, Spacing.sm)
+            FormSendBatchList(viewModel: viewModel)
+                .disabled(viewModel.isWorking)
+            if let problem = viewModel.problem {
+                FormSendProblemNotice(problem: problem) { fix = $0 }
+                    .padding(.top, Spacing.row)
+            }
+            if let preview = viewModel.batchPreview { FormSendMessagePreview(sentence: preview) }
+            StatusLine(text: Text("formSend.notice.message"), icon: .lock)
+                .padding(.top, Spacing.lg)
+                .accessibilityIdentifier("formSend.notice")
         }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.bottom, Spacing.md)
     }
 
-    /// The message before its link: the address shows only after it exists.
-    private func message(_ sentence: String) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "formSend.message")
-            MessageBubble {
-                Text(verbatim: sentence)
-                    .font(Typography.callout)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("formSend.message")
-            }
-            Text("formLink.footnote.lifetime")
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
+    private var single: some View {
+        StaggeredStack(spacing: 0) {
+            FormSendTargetCard(viewModel: viewModel)
                 .padding(.top, Spacing.sm)
-                .accessibilityIdentifier("formSend.lifetime")
+            if !viewModel.visits.isEmpty {
+                FormSendVisitRow(viewModel: viewModel)
+                    .padding(.top, Spacing.sm)
+            }
+            if viewModel.purpose == .signature, viewModel.isMinorClient {
+                // 12.3: for someone under 18 the guardian reads, signs and takes the selfie on the page.
+                StatusLine(text: Text("consentSend.minor"), icon: .info)
+                    .padding(.top, Spacing.sm)
+                    .accessibilityIdentifier("formSend.minor")
+            }
+            if (!viewModel.showsOnlySelected || viewModel.selected == nil) && viewModel.recentChoices.isEmpty {
+                SectionHeader(title: viewModel.purpose == .signature ? "consentSend.list" : "formSend.form")
+            }
+            FormSendFormsNotice(viewModel: viewModel)
+            FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
+                .disabled(viewModel.isWorking)
+            if let problem = viewModel.problem {
+                FormSendProblemNotice(problem: problem) { fix = $0 }
+                    .padding(.top, Spacing.row)
+            }
+            if let sentence = viewModel.messageSentence { FormSendMessagePreview(sentence: sentence) }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                if !viewModel.showsOnlySelected, viewModel.canCreateForms {
+                    Text("formSend.notListed")
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("formSend.notListed")
+                }
+                // Level 1 (D125): it only informs, so a line with no box.
+                StatusLine(text: Text("formSend.notice.message"), icon: .lock)
+                    .accessibilityIdentifier("formSend.notice")
+            }
+            .padding(.top, Spacing.lg)
         }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.bottom, Spacing.md)
     }
 
     private var createButton: some View {
         FloatingDock {
-            Button { viewModel.createLink() } label: {
-                if viewModel.problem == .offline {
-                    Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
-                } else {
-                    ClientSendLabel(
-                        main: viewModel.sender.main(for: viewModel.recipient), shareTitle: "formLink.share"
-                    )
+            VStack(spacing: Spacing.sm) {
+                if viewModel.isBatch, viewModel.sender.chatsFailed {
+                    StatusLine(text: Text("appointment.share.title"), icon: .alert, tone: .attention)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("formSend.chatsFailed")
                 }
+                Button { if viewModel.isBatch { viewModel.sendBatch() } else { viewModel.createLink() } } label: {
+                    if viewModel.problem == .offline {
+                        Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
+                    } else {
+                        ClientSendLabel(
+                            main: viewModel.sender.main(for: viewModel.recipient), shareTitle: "formLink.share"
+                        )
+                    }
+                }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isWorking)
+                .disabled(!viewModel.canPressSend && !viewModel.isWorking)
+                .accessibilityValue(viewModel.isWorking ? Text("formSend.creating") : Text(verbatim: ""))
+                .accessibilityIdentifier("formSend.createLinkButton")
             }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isWorking)
-            .disabled(!viewModel.canCreateLink && !viewModel.isWorking)
-            .accessibilityValue(viewModel.isWorking ? Text("formSend.creating") : Text(verbatim: ""))
-            .accessibilityIdentifier("formSend.createLinkButton")
         }
     }
 
