@@ -24,14 +24,53 @@ hits="$(grep -rEn '^[[:space:]]*import[[:space:]]+(SwiftData|CloudKit|CoreData)'
     | grep -v "$APP/Managers/Persistence/" || true)"
 [[ -z "$hits" ]] || fail "SwiftData, CloudKit or CoreData imported outside Managers/Persistence" "$hits"
 
-# 3. No print or NSLog outside DEBUG-only files. A file counts as DEBUG-only when it declares #if DEBUG.
+# 3. No print or NSLog outside a #if DEBUG branch. SEC-31: checked line by line (a file that has one #if DEBUG block
+#    somewhere no longer lets every print in it through). A branch counts as DEBUG when its condition names DEBUG
+#    without a "!" ("#if DEBUG", "#if DEBUG && os(iOS)"); its #else does not. Comment lines are skipped.
+DEBUG_LINES_AWK='
+function debugCond(c) { return c ~ /(^|[^!A-Za-z_])DEBUG([^A-Za-z_]|$)/ }
+FNR == 1 { depth = 0 }
+/^[[:space:]]*#if[[:space:]]/ { depth++; c = $0; sub(/^[[:space:]]*#if[[:space:]]+/, "", c); dbg[depth] = debugCond(c); next }
+/^[[:space:]]*#elseif[[:space:]]/ { c = $0; sub(/^[[:space:]]*#elseif[[:space:]]+/, "", c); dbg[depth] = debugCond(c); next }
+/^[[:space:]]*#else/ { dbg[depth] = 0; next }
+/^[[:space:]]*#endif/ { if (depth > 0) depth--; next }
+/^[[:space:]]*\/\// { next }
+/(^|[^A-Za-z_.])(print|NSLog)\(/ {
+    inside = 0
+    for (i = 1; i <= depth; i++) if (dbg[i]) inside = 1
+    if (!inside) print FILENAME ":" FNR ":" $0
+}'
+hits="$(grep -rlE '(print|NSLog)\(' "$APP" --include='*.swift' | while IFS= read -r file; do awk "$DEBUG_LINES_AWK" "$file"; done || true)"
+[[ -z "$hits" ]] || fail "print( or NSLog( outside a #if DEBUG branch" "$hits"
+
+# 3b. SEC-31: UI-test doubles (UITest*), seeding (*Seeding*, *UITestSeeding* included) and the local-development sign-in
+#     (LocalDev*) are DEBUG-only files: the first code line is #if DEBUG and the last one #endif, so Release never
+#     carries a test hook.
 hits=""
 while IFS= read -r file; do
-    grep -q '#if DEBUG' "$file" && continue
-    found="$(grep -En '(^|[^A-Za-z_.])(print|NSLog)\(' "$file" || true)"
-    [[ -z "$found" ]] || hits+="$file:"$'\n'"$found"$'\n'
-done < <(grep -rlE '(print|NSLog)\(' "$APP" --include='*.swift' || true)
-[[ -z "$hits" ]] || fail "print( or NSLog( outside a #if DEBUG file" "$hits"
+    first="$(grep -vE '^[[:space:]]*(//.*)?$' "$file" | head -1)"
+    last="$(grep -vE '^[[:space:]]*(//.*)?$' "$file" | tail -1)"
+    [[ "$first" =~ ^#if[[:space:]]+DEBUG([[:space:]]|$) && "$last" =~ ^#endif ]] || hits+="$file"$'\n'
+done < <(find "$APP" -name '*.swift' \( -name 'UITest*' -o -name '*Seeding*' -o -name 'LocalDev*' \))
+[[ -z "$hits" ]] || fail "test hook or seeding file not wrapped in #if DEBUG ... #endif" "$hits"
+
+# 3c. SEC-31: `privacy: .public` in a log line only in the files below, each reviewed: what they make public is a
+#     status code, a count, a product id, a type or kind name, an error's description of a system call, never a client's
+#     words, name, phone or record. A new file needs a review and a line here.
+PUBLIC_LOG_FILES='Managers/Clients/ClientRegistrationService.swift
+Managers/Clients/KeychainRegistrationAllowanceStore.swift
+Managers/Subscription/StoreKitSubscriptionProvider.swift
+Managers/Subscription/KeychainSubscriptionSnapshotStore.swift
+Managers/Persistence/SharedValueList.swift
+Managers/Persistence/CloudKitSchemaInitializer.swift
+Managers/Persistence/SwiftDataClientRecordRepository.swift
+Managers/Persistence/SwiftDataClientRecordRepository+Wipe.swift
+Managers/Diagnostics/DiagnosticsService.swift
+Managers/Phone/PhoneEngineMeasure.swift
+Managers/Import/ContactPickerHost.swift'
+hits="$(grep -rEn 'privacy:[[:space:]]*\.public' "$APP" --include='*.swift' | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)' \
+    | grep -vF -f <(echo "$PUBLIC_LOG_FILES" | sed "s|^|$APP/|; s|$|:|") || true)"
+[[ -z "$hits" ]] || fail "privacy: .public in a log line outside the reviewed files (scripts/check-privacy.sh 3c)" "$hits"
 
 # 4. No analytics or crash-reporting SDK: no client text may leave the phone through telemetry.
 hits="$(grep -rEn '^[[:space:]]*import[[:space:]]+(FirebaseAnalytics|FirebaseCrashlytics|FirebasePerformance|Sentry|Mixpanel|Amplitude|AppsFlyer)' \
