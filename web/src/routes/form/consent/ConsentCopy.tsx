@@ -1,4 +1,4 @@
-// P9 (W7f, W7g, D255): "Download my copy (PDF)" on the signed page. The copy is made here, on her device, from what
+// P9 (W7f, W7g, D255): "Save my copy (PDF)" on the signed page. The copy is made here, on her device, from what
 // she just signed and is still in this page's memory: the consent's words (or its pages), the boxes she ticked, her
 // name, her signature and the date. The browser's print screen turns it into a PDF ("Save as PDF"), which draws
 // every script the page can show; nothing is sent or stored, and Bello Hub never has a copy.

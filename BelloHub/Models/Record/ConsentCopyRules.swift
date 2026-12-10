@@ -58,7 +58,7 @@ enum ConsentCopyRules {
             let pages = initials.map(\.page).sorted().map { $0.formatted(.number.locale(locale)) }
                 .formatted(.list(type: .and).locale(locale))
             lines.append(words(
-                LocalizedStringResource("consentCopy.initials", defaultValue: "Initialled pages: \(pages)"), locale
+                LocalizedStringResource("consentCopy.initials", defaultValue: "Initialed pages: \(pages)"), locale
             ))
         }
         return lines

@@ -37448,7 +37448,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce n’est qu’une suggestion : vous pouvez commencer quand même."
+            "value" : "Ce n’est qu’une suggestion : vous pouvez commencer quand même."
           }
         },
         "hi" : {
@@ -38114,7 +38114,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz yanıtlanmadı."
+            "value" : "Henüz doldurulmadı."
           }
         }
       }
@@ -38132,7 +38132,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ausgefüllt am %@. Zeit, um eine Aktualisierung zu bitten."
+            "value" : "Am %@ ausgefüllt. Zeit für eine Aktualisierung."
           }
         },
         "en" : {
@@ -38204,7 +38204,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tarihinde yanıtlandı. Güncelleme isteme zamanı."
+            "value" : "%@ tarihinde dolduruldu. Güncelleme isteme zamanı."
           }
         }
       }
@@ -38264,7 +38264,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहीं अपडेट करें"
+            "value" : "यहीं अपडेट करवाएँ"
           }
         },
         "id" : {
@@ -38294,7 +38294,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada güncelle"
+            "value" : "Burada güncellet"
           }
         }
       }
@@ -39068,7 +39068,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyer : %@"
+            "value" : "Envoyer : %@"
           }
         },
         "hi" : {
@@ -39164,7 +39164,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहीं साइन करवाएँ"
+            "value" : "यहीं हस्ताक्षर करवाएँ"
           }
         },
         "id" : {
@@ -39194,7 +39194,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada imzala"
+            "value" : "Burada imzalat"
           }
         }
       }
@@ -39248,13 +39248,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signer ici : %@"
+            "value" : "Signer ici : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहीं साइन करवाएँ: %@"
+            "value" : "यहीं हस्ताक्षर करवाएँ: %@"
           }
         },
         "id" : {
@@ -39284,7 +39284,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada imzala: %@"
+            "value" : "Burada imzalat: %@"
           }
         }
       }
@@ -121772,13 +121772,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وُقّعت حضوريًا على iPhone الخاص بـ%@، وأُعيد بـFace ID أو رمز الدخول. لا يحتفظ Bello Hub بهذه الوثيقة ولا يمكنه رؤيتها."
+            "value" : "وُقّع حضوريًا على جهاز iPhone لدى %@، وأُعيد الجهاز بـ Face ID أو رمز الدخول. لا يحتفظ Bello Hub بهذا المستند ولا يمكنه الاطلاع عليه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persönlich auf dem iPhone von %@ unterschrieben, mit Face ID oder Code zurückgegeben. Bello Hub speichert dieses Dokument nicht und kann es nicht sehen."
+            "value" : "Persönlich auf dem iPhone von %@ unterschrieben, mit Face ID oder Code zurückgegeben. Bello Hub speichert dieses Dokument nicht und kann es nicht einsehen."
           }
         },
         "en" : {
@@ -121796,25 +121796,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no guarda este documento ni puede verlo."
+            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no conserva este documento y no puede verlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no guarda este documento ni puede verlo."
+            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no conserva este documento y no puede verlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no guarda este documento ni puede verlo."
+            "value" : "Firmado en persona en el iPhone de %@ y devuelto con Face ID o el código. Bello Hub no conserva este documento y no puede verlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signé en personne sur l’iPhone de %@, rendu avec Face ID ou le code. Bello Hub ne garde pas ce document et ne peut pas le voir."
+            "value" : "Signé en personne sur l’iPhone de %@, récupéré ensuite avec Face ID ou le code. Bello Hub ne conserve pas ce document et ne peut pas le consulter."
           }
         },
         "hi" : {
@@ -121826,7 +121826,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditandatangani langsung di iPhone %@, dikembalikan dengan Face ID atau kode sandi. Bello Hub tidak menyimpan dokumen ini dan tidak bisa melihatnya."
+            "value" : "Ditandatangani langsung di iPhone milik %@, dikembalikan dengan Face ID atau kode sandi. Bello Hub tidak menyimpan dokumen ini dan tidak dapat melihatnya."
           }
         },
         "it" : {
@@ -121850,7 +121850,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ adlı kişinin iPhone’unda yüz yüze imzalandı, Face ID veya parolayla geri alındı. Bello Hub bu belgeyi saklamaz ve göremez."
+            "value" : "%@ kişisinin iPhone’unda yüz yüze imzalandı, Face ID veya parolayla geri alındı. Bello Hub bu belgeyi saklamaz ve göremez."
           }
         }
       }
@@ -121994,7 +121994,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Droit à l'image"
+            "value" : "Droit à l’image"
           }
         },
         "hi" : {
@@ -122012,7 +122012,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uso dell'immagine"
+            "value" : "Uso dell’immagine"
           }
         },
         "pt-BR" : {
@@ -122042,7 +122042,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يوافق على استخدام الصور"
+            "value" : "لم تتم الموافقة على استخدام الصور"
           }
         },
         "de" : {
@@ -122084,7 +122084,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "N’a pas autorisé l'utilisation des images"
+            "value" : "N’a pas autorisé l’utilisation des images"
           }
         },
         "hi" : {
@@ -122102,7 +122102,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non ha autorizzato l'uso dell'immagine"
+            "value" : "Non ha autorizzato l’uso dell’immagine"
           }
         },
         "pt-BR" : {
@@ -122132,7 +122132,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وافق على استخدام الصور"
+            "value" : "تمت الموافقة على استخدام الصور"
           }
         },
         "de" : {
@@ -122174,7 +122174,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A autorisé l'utilisation des images"
+            "value" : "A autorisé l’utilisation des images"
           }
         },
         "hi" : {
@@ -122192,7 +122192,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ha autorizzato l'uso dell'immagine"
+            "value" : "Ha autorizzato l’uso dell’immagine"
           }
         },
         "pt-BR" : {
@@ -122234,7 +122234,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Initialled pages: %@"
+            "value" : "Initialed pages: %@"
           }
         },
         "en-GB" : {
@@ -122246,31 +122246,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Páginas rubricadas: %@"
+            "value" : "Páginas con iniciales: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Páginas rubricadas: %@"
+            "value" : "Páginas con iniciales: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Páginas rubricadas: %@"
+            "value" : "Páginas con iniciales: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pages paraphées : %@"
+            "value" : "Pages paraphées : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आद्याक्षर वाले पेज: %@"
+            "value" : "इनिशियल वाले पेज: %@"
           }
         },
         "id" : {
@@ -175670,7 +175670,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا %1$@! معك %2$@، وهذه بعض الأشياء لك. يُفتح كل منها في المتصفح دون تثبيت أي شيء، ولا يستطيع رؤية ما ترسله غيري:"
+            "value" : "مرحبًا %1$@! معك %2$@، وهذه بعض الأشياء لك. يُفتح كل منها في المتصفح دون تثبيت أي شيء، ولا يستطيع رؤية ما يصلني منك غيري:"
           }
         },
         "de" : {
@@ -179450,7 +179450,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقترح في الخدمات"
+            "value" : "مقترحة في الخدمات"
           }
         },
         "de" : {
@@ -179636,19 +179636,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deaktiviert"
+            "value" : "Ausgeschaltet"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turned off"
+            "value" : "Switched off"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turned off"
+            "value" : "Switched off"
           }
         },
         "es" : {
@@ -179678,7 +179678,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बंद है"
+            "value" : "बंद"
           }
         },
         "id" : {
@@ -196742,7 +196742,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anderes"
+            "value" : "Weitere"
           }
         },
         "en" : {
@@ -196760,25 +196760,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otro"
+            "value" : "Otros"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otro"
+            "value" : "Otros"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otro"
+            "value" : "Otros"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Autre"
+            "value" : "Autres"
           }
         },
         "hi" : {
@@ -196796,25 +196796,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Altro"
+            "value" : "Altri"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Outro"
+            "value" : "Outros"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Outro"
+            "value" : "Outros"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer"
+            "value" : "Diğerleri"
           }
         }
       }
@@ -196916,7 +196916,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقترح"
+            "value" : "مقترحة"
           }
         },
         "de" : {
@@ -363914,7 +363914,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlaufsfotos"
+            "value" : "Fotos nach dem Termin"
           }
         },
         "en" : {
@@ -363980,7 +363980,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de acompanhamento"
+            "value" : "Fotografias de seguimento"
           }
         },
         "tr" : {
@@ -365354,7 +365354,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlaufsfotos · %@"
+            "value" : "Fotos nach dem Termin · %@"
           }
         },
         "en" : {
@@ -365420,7 +365420,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de acompanhamento · %@"
+            "value" : "Fotografias de seguimento · %@"
           }
         },
         "tr" : {
@@ -366698,49 +366698,49 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! كيف حالك بعد {service}؟ سأرسل لك رابطًا لبعض الصور."
+            "value" : "مرحبًا {name}! كيف الحال بعد موعد {service}؟ سأرسل لك رابطًا لمشاركة بعض الصور معي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo {name}! Wie geht es Ihnen nach {service}? Ich schicke Ihnen einen Link für ein paar Fotos."
+            "value" : "Hallo {name}! Wie geht es Ihnen seit Ihrem Termin für {service}? Ich schicke Ihnen einen Link, über den Sie mir ein paar Fotos senden können."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi {name}! How is it going after your {service}? I'll send you a link for a few photos."
+            "value" : "Hi {name}! How are things since your {service}? I'll send you a link to share a few photos with me."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi {name}! How is it going after your {service}? I'll send you a link for a few photos."
+            "value" : "Hi {name}! How are things since your {service}? I'll send you a link to share a few photos with me."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! ¿Qué tal después de tu {service}? Te envío un enlace para unas fotos."
+            "value" : "¡Hola, {name}! ¿Qué tal después de tu cita de {service}? Te envío un enlace para que me mandes unas fotos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! ¿Cómo vas después de tu {service}? Te mando un enlace para unas fotos."
+            "value" : "¡Hola, {name}! ¿Cómo vas después de tu cita de {service}? Te mando un enlace para que me compartas unas fotos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! ¿Cómo vas después de tu {service}? Te mando un enlace para unas fotos."
+            "value" : "¡Hola, {name}! ¿Cómo vas después de tu cita de {service}? Te mando un enlace para que me compartas unas fotos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Comment ça va depuis votre {service} ? Je vous envoie un lien pour quelques photos."
+            "value" : "Bonjour {name} ! Comment allez-vous depuis votre rendez-vous pour {service} ? Je vous envoie un lien pour me transmettre quelques photos."
           }
         },
         "hi" : {
@@ -366752,31 +366752,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo {name}! Bagaimana kabarnya setelah {service}? Saya kirim tautan untuk beberapa foto."
+            "value" : "Halo {name}! Bagaimana kabarnya setelah {service}? Saya akan kirim tautan agar Anda bisa mengirim beberapa foto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao {name}! Come va dopo il tuo {service}? Ti mando un link per qualche foto."
+            "value" : "Ciao {name}! Come va dopo l’appuntamento per {service}? Ti mando un link per inviarmi qualche foto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Como está depois do seu {service}? Vou te mandar um link para algumas fotos."
+            "value" : "Oi, {name}! Como está depois do atendimento de {service}? Vou te mandar um link para você me enviar algumas fotos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, {name}! Como está depois do seu {service}? Vou enviar-lhe um link para algumas fotos."
+            "value" : "Olá, {name}! Como está depois da sessão de {service}? Vou enviar-lhe um link para me mandar algumas fotografias."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba {name}! {service} sonrası nasılsınız? Birkaç fotoğraf için size bir bağlantı göndereceğim."
+            "value" : "Merhaba {name}! {service} randevunuzdan sonra nasılsınız? Bana birkaç fotoğraf göndermeniz için size bir bağlantı göndereceğim."
           }
         }
       }
@@ -383852,85 +383852,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يظهر قبل كل موعد لهذه الخدمة ما دام ناقصًا. لا يُمنع أي شيء."
+            "value" : "تظهر الموافقة قبل كل موعد إلى أن يوقّعها العميل، دون أن تمنع الموعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erscheint vor jedem Termin dieser Leistung, solange es fehlt. Nichts wird blockiert."
+            "value" : "Bis die Person sie unterschreibt, erscheint die Einwilligung vor jedem Termin, ohne ihn zu blockieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shown before each visit of this service while it is missing. Nothing is blocked."
+            "value" : "Until the client signs it, the consent shows before each visit without blocking it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shown before each visit of this service while it is missing. Nothing is blocked."
+            "value" : "Until the client signs it, the consent shows before each visit without blocking it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece antes de cada cita de este servicio mientras falte. No se bloquea nada."
+            "value" : "Hasta que el cliente lo firme, el consentimiento aparece antes de cada cita, sin bloquearla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece antes de cada cita de este servicio mientras falte. No se bloquea nada."
+            "value" : "Hasta que el cliente lo firme, el consentimiento aparece antes de cada cita, sin bloquearla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece antes de cada cita de este servicio mientras falte. No se bloquea nada."
+            "value" : "Hasta que el cliente lo firme, el consentimiento aparece antes de cada cita, sin bloquearla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît avant chaque rendez-vous de cette prestation tant qu’il manque. Rien n’est bloqué."
+            "value" : "Tant que le client ne l’a pas signé, le consentement apparaît avant chaque rendez-vous, sans le bloquer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब तक यह बाकी है, इस सेवा की हर विज़िट से पहले दिखता है। कुछ भी रोका नहीं जाता।"
+            "value" : "जब तक क्लाइंट हस्ताक्षर नहीं करते, सहमति हर अपॉइंटमेंट से पहले दिखती है, बिना उसे रोके।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muncul sebelum setiap janji layanan ini selama masih kurang. Tidak ada yang diblokir."
+            "value" : "Sampai klien menandatanganinya, persetujuan muncul sebelum setiap janji temu tanpa memblokirnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compare prima di ogni appuntamento di questo servizio finché manca. Niente viene bloccato."
+            "value" : "Finché il cliente non lo firma, il consenso compare prima di ogni appuntamento, senza bloccarlo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece antes de cada atendimento deste serviço enquanto faltar. Nada fica bloqueado."
+            "value" : "Até o cliente assinar, o consentimento aparece antes de cada atendimento, sem bloqueá-lo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece antes de cada atendimento deste serviço enquanto faltar. Nada fica bloqueado."
+            "value" : "Até o cliente assinar, o consentimento aparece antes de cada atendimento, sem o bloquear."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eksik olduğu sürece bu hizmetin her randevusundan önce görünür. Hiçbir şey engellenmez."
+            "value" : "Müşteri imzalayana kadar onam her randevudan önce görünür ve randevuyu engellemez."
           }
         }
       }
@@ -420608,7 +420608,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlaufsfotos geplant"
+            "value" : "Fotos nach dem Termin geplant"
           }
         },
         "en" : {
@@ -420674,7 +420674,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de acompanhamento planeadas"
+            "value" : "Fotografias de seguimento planeadas"
           }
         },
         "tr" : {
@@ -438914,7 +438914,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlaufsfotos anfragen"
+            "value" : "Fotos nach dem Termin anfragen"
           }
         },
         "en" : {
@@ -438980,7 +438980,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedir fotos de acompanhamento"
+            "value" : "Pedir fotografias de seguimento"
           }
         },
         "tr" : {
@@ -439046,7 +439046,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · क्लाइंट लिंक से भेजता है"
+            "value" : "%@ · क्लाइंट लिंक से भेजते हैं"
           }
         },
         "id" : {
@@ -439088,7 +439088,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · في للإرسال يوم %2$@"
+            "value" : "%1$@ · في «للإرسال» يوم %2$@"
           }
         },
         "de" : {
@@ -439136,7 +439136,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · %2$@ को भेजने के लिए में"
+            "value" : "%1$@ · %2$@ को “भेजने के लिए” में"
           }
         },
         "id" : {
@@ -439268,85 +439268,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متى يظهر في للإرسال؟"
+            "value" : "في أي يوم يظهر في «للإرسال»؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wann soll es unter Zu senden erscheinen?"
+            "value" : "An welchem Tag soll es unter Zu senden erscheinen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When should it be in To send?"
+            "value" : "Which day should it show in To send?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "When should it be in To send?"
+            "value" : "Which day should it show in To send?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cuándo debe aparecer en Por enviar?"
+            "value" : "¿Qué día debe aparecer en Por enviar?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cuándo debe aparecer en Por enviar?"
+            "value" : "¿Qué día debe aparecer en Por enviar?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cuándo debe aparecer en Por enviar?"
+            "value" : "¿Qué día debe aparecer en Por enviar?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand doit-il apparaître dans À envoyer ?"
+            "value" : "Quel jour l’afficher dans À envoyer ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजने के लिए में यह कब दिखे?"
+            "value" : "यह किस दिन “भेजने के लिए” में दिखे?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kapan muncul di Perlu dikirim?"
+            "value" : "Hari apa muncul di Perlu dikirim?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando deve comparire in Da inviare?"
+            "value" : "In che giorno deve comparire in Da inviare?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando deve entrar em Para enviar?"
+            "value" : "Em que dia deve aparecer em Para enviar?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando deve entrar em Para enviar?"
+            "value" : "Em que dia deve aparecer em Para enviar?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gönderilecekler’de ne zaman görünsün?"
+            "value" : "Gönderilecekler’de hangi gün görünsün?"
           }
         }
       }

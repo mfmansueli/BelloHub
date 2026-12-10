@@ -1511,7 +1511,7 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   health form opens empty.
 - **Booking web, a link already answered (W8b, D254):** under "Already answered", "Maria received it on December 8 at
   9:30" (`form-link-answered-when`), in the reader's time zone; nothing without the time.
-- **Booking web, the client's copy (W7f, W7g, D255):** the signed consent page offers "Download my copy (PDF)"
+- **Booking web, the client's copy (W7f, W7g, D255):** the signed consent page offers "Save my copy (PDF)"
   (`consent-copy-save`, secondary) with "On the next screen, choose Save as PDF." The copy (the consent's words or
   pages, the ticks, the signature, "Signed by … on … at …", "Made on this device. Bello Hub keeps no copy.") is a
   hidden child of `<body>` that only print shows; the browser makes the PDF, so every script and right to left draw.

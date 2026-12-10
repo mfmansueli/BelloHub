@@ -17,6 +17,7 @@
  "clientMode.initialled": "Initialled",
  "clientMode.initialled.page": "Page %lld initialled",
  "clientRecord.unlinked.organize": "Organise photos",
+ "consentCopy.initials": "Initialled pages: %@",
  "exportRecord.audience.doctorHint": "For a health professional the client authorises. Choose carefully what to include.",
  "exportRecord.footer": "Share only with the client or a health professional they authorise.",
  "fieldEditor.required": "Needed to finalise",

@@ -314,7 +314,7 @@ Next step shown: one page (read, who signs, tick, full name) → "Signature" row
 | Selfie step | front camera; blocked → `CameraHelp` for the detected browser, Try again, Use the camera app | yes | 🔧 P5 | iPhone Safari, iPhone apps (Chrome, Firefox, Edge, Google, Instagram, Facebook…), Android browsers, generic; a computer also gets the QR (D224) |
 | Her document (D227) | the pages as pictures, one after the other (`getConsentPage`), "Initial this page" under each when asked, Try again per page | yes | 🔧 P3 | No PDF viewer needed on any phone (D224); the initials and when travel sealed |
 | Image use (D227) | a separate tick in her words, "(optional)" | yes | 🔧 P3 | Sealed as yes or no; signing never needs it |
-| Done: "Download my copy (PDF)" (P9, W7f, W7g, D255) | the browser's print screen with her copy (words or pages, ticks, signature, name, date); nothing sent or stored | yes | 🔧 P9 | `ConsentCopy.tsx`, print CSS in components.css |
+| Done: "Save my copy (PDF)" (P9, W7f, W7g, D255) | the browser's print screen with her copy (words or pages, ticks, signature, name, date); nothing sent or stored | yes | 🔧 P9 | `ConsentCopy.tsx`, print CSS in components.css |
 | Already signed or answered: "received on … at …" (P9, W8b, D254) | the time the answer arrived, in her time zone | yes | 🔧 P9 | `answeredAt` in `getFormLinkContext` |
 | Sign | sealed `consentSignature` → done | yes | 🔧 P5 | Dimmed with "Missing: …" (`cl11-missing`); a tap marks the fields and focuses the first; P3 adds the missing initials |
 | Browser Back | the step before; leaving with something written or drawn asks first | yes | ✅ | |

@@ -1506,6 +1506,41 @@ consent page (`cl11.*`) were left word for word: a change to one is a change to 
 number suffix, ar *الـ iPhone*, the hi client verbs, pt-PT *fotografia* and *scheda / fiche* in these families. No
 native person has reviewed these texts; every one stays `needs_review`.
 
+### 4.25 Forms P8 and P9: care moments, several links, the client's copy (LANG-57, copywriter, decided 2026-12-10)
+
+The copy pass over `forms-p8.json`, `forms-p9.json` and the web part `forms` (`flink.*`). English master first.
+
+- **Follow-up photos** (the photos a client sends by link days after a visit) never take a clinical word: de *Fotos nach
+  dem Termin* (*Verlaufsfotos* breaks the glossary's ban on *Verlauf*; *Nachher-Fotos* is the camera's After kind,
+  LANG-29); pt-PT *fotografias de seguimento* (glossary follow-up *Seguimento*, LANG-56 *fotografia*). pt-BR *fotos de
+  acompanhamento*, es *fotos de seguimiento*, it *foto di controllo* (her check of the result, not a medical check-up),
+  fr *photos de suivi*, tr *takip fotoğrafları*, id *foto lanjutan*, hi *फ़ॉलो-अप फ़ोटो*, ar *صور المتابعة* stay.
+- **The To send list inside a sentence** is its title, capitalized where the language has capitals (pt *em Para
+  enviar*, fr *dans À envoyer*, id *di Perlu dikirim*); hi and ar, which have none, quote it: *“भेजने के लिए” में*,
+  *في «للإرسال»*.
+- **A client message never puts a possessive straight before `{service}`**, which may be feminine or plural: pt-BR
+  *depois do atendimento de {service}*, pt-PT *da sessão de {service}*, es *tu cita de {service}*, it *l’appuntamento per
+  {service}*, fr *votre rendez-vous pour {service}*, de *Ihrem Termin für {service}*, ar *موعد {service}* (as
+  `sendQueue.message.noShow` and `.cancelled`).
+- **Her buttons that hand the iPhone to the client** are causative where the language has one (LANG-56): tr *Burada
+  imzalat*, *Burada güncellet*; hi *यहीं हस्ताक्षर करवाएँ*, *यहीं अपडेट करवाएँ* (the app's *हस्ताक्षर*, never *साइन*).
+- **The health form is filled in** in tr (LANG-53): *Henüz doldurulmadı*, *%@ tarihinde dolduruldu*.
+- **Initials on the signed copy** are LANG-55's: en *Initialed pages* (en-GB *Initialled* by override), es and es-MX
+  *Páginas con iniciales*, hi *इनिशियल वाले पेज*.
+- **The in-person footer repeats the signed copy's promise word for word** (`consentCopy.footer`): es *no conserva …
+  y no puede verlo*, fr *ne peut pas le consulter*, de *nicht einsehen*, id *tidak dapat melihatnya*, ar *بهذا المستند
+  ولا يمكنه الاطلاع عليه*.
+- **ar never genders the client by a verb on the copy or in a message**: *تمت الموافقة / لم تتم الموافقة على استخدام
+  الصور*, *ما يصلني منك*; a consent is feminine (*مقترحة*).
+- **A service that is off** reads as on the Services list (`services.badge.inactive`): *Switched off*, de
+  *Ausgeschaltet*.
+- **The client's copy on the web is saved, not downloaded**, and the hint names no browser's button (D230: Safari on
+  iPhone has no *Save as PDF*): *Save my copy (PDF)*, *On the next screen, choose to save it as a PDF.*
+- fr and it write the typographic apostrophe and fr the no-break space before *: ? !* in every app key of these two
+  files (LANG-38, LANG-56).
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

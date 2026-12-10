@@ -82,7 +82,7 @@ enum SendQueueMessage {
             // Its row sends her form's link from the send sheet, with the link's own sentence; this is only the words
             // for a chat opened without it.
             return LocalizedStringResource("sendQueue.message.followUpPhotos", defaultValue: """
-                Hi {name}! How is it going after your {service}? I'll send you a link for a few photos.
+                Hi {name}! How are things since your {service}? I'll send you a link to share a few photos with me.
                 """).resolved(in: locale)
         }
         // The link is already in her chat with the client, above this message: the reminder only points to it.

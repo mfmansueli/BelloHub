@@ -1,6 +1,6 @@
 {
   "flink.answeredWhen": "استلمه {name} في {date} الساعة {time}.",
-  "flink.copy.save": "تنزيل نسختي (PDF)",
+  "flink.copy.save": "حفظ نسختي (PDF)",
   "flink.copy.hint": "في الشاشة التالية، اختر الحفظ بصيغة PDF.",
   "flink.copy.initials": "الأحرف الأولى على كل صفحة",
   "flink.copy.signedBy": "وقّعه {name} في {date} الساعة {time}.",

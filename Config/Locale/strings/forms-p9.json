@@ -50,14 +50,14 @@
    "formSend.batch.other",
    "Row at the end of the ticked list that shows every other form and consent (F8a).",
    "Other",
-   "Outro",
-   "Outro",
-   "Otro",
-   "Otro",
-   "Altro",
-   "Autre",
-   "Anderes",
-   "Diğer",
+   "Outros",
+   "Outros",
+   "Otros",
+   "Otros",
+   "Altri",
+   "Autres",
+   "Weitere",
+   "Diğerleri",
    "Lainnya",
    "अन्य",
    "غير ذلك"
@@ -92,7 +92,7 @@
    "Önerilen",
    "Disarankan",
    "सुझाया गया",
-   "مقترح"
+   "مقترحة"
   ],
   [
    "formSend.batch.suggestedLine",
@@ -124,7 +124,7 @@
    "Merhaba %1$@! Ben %2$@, size birkaç şey gönderiyorum. Her biri tarayıcıda açılır, bir şey yüklemeniz gerekmez ve gönderdiklerinizi yalnızca ben görebilirim:",
    "Halo %1$@! Saya %2$@ dan ini beberapa hal untuk Anda. Semuanya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa melihat yang Anda kirim:",
    "नमस्ते %1$@! %2$@ की ओर से आपके लिए कुछ चीज़ें हैं। हर एक ब्राउज़र में खुलती है, कुछ इंस्टॉल नहीं करना पड़ता और आप जो भेजते हैं, वह सिर्फ़ मुझे दिखता है:",
-   "مرحبًا %1$@! معك %2$@، وهذه بعض الأشياء لك. يُفتح كل منها في المتصفح دون تثبيت أي شيء، ولا يستطيع رؤية ما ترسله غيري:"
+   "مرحبًا %1$@! معك %2$@، وهذه بعض الأشياء لك. يُفتح كل منها في المتصفح دون تثبيت أي شيء، ولا يستطيع رؤية ما يصلني منك غيري:"
   ],
   [
    "formLink.message.item.health",
@@ -188,22 +188,22 @@
    "Hizmetlerde önerilen",
    "Disarankan di layanan",
    "सेवाओं में सुझाया गया",
-   "مقترح في الخدمات"
+   "مقترحة في الخدمات"
   ],
   [
    "formPage.suggestedIn.off",
    "Subtitle under a service in 'Suggested in services' (F6) when the service is turned off.",
-   "Turned off",
+   "Switched off",
    "Desativado",
    "Desativado",
    "Desactivado",
    "Desactivado",
    "Disattivato",
    "Désactivée",
-   "Deaktiviert",
+   "Ausgeschaltet",
    "Kapalı",
    "Nonaktif",
-   "बंद है",
+   "बंद",
    "متوقفة"
   ],
   [
@@ -233,9 +233,9 @@
    "Aggiorna qui",
    "Mettre à jour ici",
    "Hier aktualisieren",
-   "Burada güncelle",
+   "Burada güncellet",
    "Perbarui di sini",
-   "यहीं अपडेट करें",
+   "यहीं अपडेट करवाएँ",
    "التحديث هنا"
   ]
  ]
