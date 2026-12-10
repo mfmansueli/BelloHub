@@ -18,7 +18,7 @@ struct ConsentNewVersionSheet: View {
         let count = ask.signedEarlier
         return LocalizedStringResource(
             "consentNewVersion.signed",
-            defaultValue: "What they sign changed. \(count) clients signed an earlier version."
+            defaultValue: "\(count) clients signed an earlier version."
         )
     }
 

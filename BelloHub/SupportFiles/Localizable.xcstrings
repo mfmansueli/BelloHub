@@ -28676,25 +28676,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فتح في الخرائط"
+            "value" : "عرض على الخريطة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In Karten öffnen"
+            "value" : "Auf der Karte zeigen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open in Maps"
+            "value" : "Show on map"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open in Maps"
+            "value" : "Show on map"
           }
         },
         "es" : {
@@ -28718,7 +28718,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvrir dans Plans"
+            "value" : "Voir sur la carte"
           }
         },
         "hi" : {
@@ -28736,7 +28736,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apri nelle mappe"
+            "value" : "Mostra sulla mappa"
           }
         },
         "pt-BR" : {
@@ -81632,7 +81632,7 @@
       }
     },
     "clientMode.agree" : {
-      "comment" : "Client mode, consent: the tick the client must tick.",
+      "comment" : "Client mode, consent: the tick the client must tick. Same words as the consent page's cl11.agree (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -81662,19 +81662,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "He leído y estoy de acuerdo"
+            "value" : "He leído y acepto"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leí y estoy de acuerdo"
+            "value" : "He leído y acepto"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leí y estoy de acuerdo"
+            "value" : "He leído y acepto"
           }
         },
         "fr" : {
@@ -81686,7 +81686,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मैंने पढ़ लिया है और सहमत हूँ"
+            "value" : "मैंने पढ़ लिया है और मैं सहमत हूँ"
           }
         },
         "id" : {
@@ -82268,85 +82268,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن إنشاء واحد في تبويب النماذج، ثم العودة إلى هنا."
+            "value" : "يلزم أولًا إنشاء واحد من المزيد › النماذج والموافقات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erstelle eins im Tab „Formulare“ und komm dann hierher zurück."
+            "value" : "Erstelle zuerst eins unter Mehr › Formulare und Einwilligungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Make one in the Forms tab, then come back here."
+            "value" : "Make one first in More › Forms and consents."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Make one in the Forms tab, then come back here."
+            "value" : "Make one first in More › Forms and consents."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea uno en la pestaña Formularios y vuelve aquí."
+            "value" : "Primero crea uno en Más › Formularios y consentimientos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea uno en la pestaña Formularios y vuelve aquí."
+            "value" : "Primero crea uno en Más › Formularios y consentimientos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea uno en la pestaña Formularios y vuelve aquí."
+            "value" : "Primero crea uno en Más › Formularios y consentimientos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créez-en un dans l’onglet Formulaires, puis revenez ici."
+            "value" : "Créez-en d’abord un dans Plus › Formulaires et consentements."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म टैब में एक बनाएँ, फिर यहाँ लौटें।"
+            "value" : "पहले और › फ़ॉर्म और सहमतियाँ में एक बनाएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buat di tab Formulir, lalu kembali ke sini."
+            "value" : "Buat dulu di Lainnya › Formulir dan persetujuan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Creane uno nella sezione Moduli, poi torna qui."
+            "value" : "Prima creane uno in Altro › Moduli e consensi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crie um na aba Formulários e volte aqui."
+            "value" : "Crie um primeiro em Mais › Formulários e consentimentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crie um no separador Formulários e volte aqui."
+            "value" : "Crie um primeiro em Mais › Formulários e consentimentos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formlar sekmesinde bir tane oluşturup buraya dönün."
+            "value" : "Önce Daha fazla › Formlar ve onamlar bölümünde bir tane oluşturun."
           }
         }
       }
@@ -82454,19 +82454,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Antworten sind gespeichert."
+            "value" : "Ihre Antworten sind gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your answers are kept."
+            "value" : "Your answers are saved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your answers are kept."
+            "value" : "Your answers are saved."
           }
         },
         "es" : {
@@ -82502,7 +82502,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jawaban kamu sudah tersimpan."
+            "value" : "Jawaban Anda sudah tersimpan."
           }
         },
         "it" : {
@@ -82634,7 +82634,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib das iPhone an %@ zurück."
+            "value" : "Bitte geben Sie das iPhone an %@ zurück."
           }
         },
         "en" : {
@@ -82724,19 +82724,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Unterschrift ist gespeichert."
+            "value" : "Ihre Unterschrift ist gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your signature is kept."
+            "value" : "Your signature is saved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your signature is kept."
+            "value" : "Your signature is saved."
           }
         },
         "es" : {
@@ -82772,7 +82772,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangan kamu sudah tersimpan."
+            "value" : "Tanda tangan Anda sudah tersimpan."
           }
         },
         "it" : {
@@ -84170,13 +84170,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What %@ did is not kept."
+            "value" : "What %@ did so far won't be saved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What %@ did is not kept."
+            "value" : "What %@ did so far won't be saved."
           }
         },
         "es" : {
@@ -84548,19 +84548,19 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volver a tus registros."
+            "value" : "Volver a tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volver a tus registros."
+            "value" : "Volver a tus fichas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revenir à vos fiches."
+            "value" : "Revenir à vos dossiers."
           }
         },
         "hi" : {
@@ -84572,7 +84572,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kembali ke catatan kamu."
+            "value" : "Kembali ke berkas klien kamu."
           }
         },
         "it" : {
@@ -84590,13 +84590,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voltar aos seus registos."
+            "value" : "Voltar às suas fichas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınıza geri dönün."
+            "value" : "Müşteri dosyalarınıza geri dönün."
           }
         }
       }
@@ -84812,19 +84812,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar"
+            "value" : "Poner iniciales"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar"
+            "value" : "Poner iniciales"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar"
+            "value" : "Poner iniciales"
           }
         },
         "fr" : {
@@ -84836,7 +84836,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आद्याक्षर करें"
+            "value" : "इनिशियल करें"
           }
         },
         "id" : {
@@ -84902,19 +84902,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar la página %lld"
+            "value" : "Poner iniciales en la página %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar la página %lld"
+            "value" : "Poner iniciales en la página %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricar la página %lld"
+            "value" : "Poner iniciales en la página %lld"
           }
         },
         "fr" : {
@@ -84926,7 +84926,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पृष्ठ %lld पर आद्याक्षर करें"
+            "value" : "पेज %lld पर इनिशियल करें"
           }
         },
         "id" : {
@@ -84980,7 +84980,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Initialled"
+            "value" : "Initialed"
           }
         },
         "en-GB" : {
@@ -84992,19 +84992,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricada"
+            "value" : "Con iniciales"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricada"
+            "value" : "Con iniciales"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rubricada"
+            "value" : "Con iniciales"
           }
         },
         "fr" : {
@@ -85016,7 +85016,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आद्याक्षर किए"
+            "value" : "इनिशियल हो गया"
           }
         },
         "id" : {
@@ -85070,7 +85070,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Page %lld initialled"
+            "value" : "Page %lld initialed"
           }
         },
         "en-GB" : {
@@ -85082,19 +85082,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página %lld rubricada"
+            "value" : "Página %lld con iniciales"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página %lld rubricada"
+            "value" : "Página %lld con iniciales"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página %lld rubricada"
+            "value" : "Página %lld con iniciales"
           }
         },
         "fr" : {
@@ -85106,7 +85106,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पृष्ठ %lld पर आद्याक्षर किए"
+            "value" : "पेज %lld पर इनिशियल हो गया"
           }
         },
         "id" : {
@@ -85154,19 +85154,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das hat nicht geklappt. Versuch es noch mal."
+            "value" : "Das hat nicht geklappt. Bitte noch einmal versuchen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It did not work. Try again."
+            "value" : "That didn't work. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It did not work. Try again."
+            "value" : "That didn't work. Try again."
           }
         },
         "es" : {
@@ -85430,13 +85430,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It was idle for 2 minutes. What was done is kept until the iPhone is unlocked."
+            "value" : "Idle for 2 minutes. What was filled in so far is kept."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It was idle for 2 minutes. What was done is kept until the iPhone is unlocked."
+            "value" : "Idle for 2 minutes. What was filled in so far is kept."
           }
         },
         "es" : {
@@ -85484,7 +85484,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficou parado por 2 minutos. O que foi feito fica guardado até o iPhone ser desbloqueado."
+            "value" : "Ficou parado por 2 minutos. O que foi preenchido até aqui está guardado."
           }
         },
         "pt-PT" : {
@@ -85592,31 +85592,31 @@
       }
     },
     "clientMode.missing" : {
-      "comment" : "Client mode, consent: what is still missing before Sign. %@ = a list like \"your full name and your signature\".",
+      "comment" : "Client mode, consent: what is still missing before Sign. %@ = a list like \"your full name and your signature\". Same words as the consent page's cl11.missing (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينقص: %@."
+            "value" : "ما زال مطلوبًا: %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es fehlt: %@."
+            "value" : "Noch offen: %@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missing: %@."
+            "value" : "Still needed: %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Missing: %@."
+            "value" : "Still needed: %@."
           }
         },
         "es" : {
@@ -85640,13 +85640,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il manque : %@."
+            "value" : "Il manque : %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बाकी: %@।"
+            "value" : "बाकी है: %@।"
           }
         },
         "id" : {
@@ -85658,7 +85658,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manca: %@."
+            "value" : "Da completare: %@."
           }
         },
         "pt-BR" : {
@@ -85682,7 +85682,7 @@
       }
     },
     "clientMode.missing.agreement" : {
-      "comment" : "Item in \"Missing: …\": the \"I have read and agree\" tick.",
+      "comment" : "Item in \"Missing: …\": the \"I have read and agree\" tick. Same words as the consent page's cl11.missing.agree (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -85694,73 +85694,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "das Häkchen zum Einverständnis"
+            "value" : "das Häkchen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "the “I have read and agree” box"
+            "value" : "the checkbox"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "the “I have read and agree” box"
+            "value" : "the checkbox"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la casilla de conformidad"
+            "value" : "la casilla"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la casilla de acuerdo"
+            "value" : "la casilla"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la casilla de acuerdo"
+            "value" : "la casilla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la case d’accord"
+            "value" : "la case cochée"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहमति का निशान"
+            "value" : "टिक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "centang setuju"
+            "value" : "centang"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la spunta di accettazione"
+            "value" : "la spunta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "o aceite"
+            "value" : "a caixa marcada"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a marcação de concordância"
+            "value" : "a caixa marcada"
           }
         },
         "tr" : {
@@ -85772,97 +85772,97 @@
       }
     },
     "clientMode.missing.initials" : {
-      "comment" : "Item in \"Missing: …\".",
+      "comment" : "Item in \"Missing: …\". Same words as the consent page's cl11.missing.initials (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الأحرف الأولى في كل صفحة"
+            "value" : "أحرفك الأولى في كل صفحة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "das Kürzel auf jeder Seite"
+            "value" : "Ihr Kürzel auf jeder Seite"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "initials on every page"
+            "value" : "your initials on every page"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "initials on every page"
+            "value" : "your initials on every page"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la rúbrica en cada página"
+            "value" : "tus iniciales en cada página"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la rúbrica en cada página"
+            "value" : "tus iniciales en cada página"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la rúbrica en cada página"
+            "value" : "tus iniciales en cada página"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "le paraphe de chaque page"
+            "value" : "votre paraphe sur chaque page"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर पृष्ठ पर आद्याक्षर"
+            "value" : "हर पेज पर इनिशियल"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "paraf di setiap halaman"
+            "value" : "paraf Anda di setiap halaman"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la sigla su ogni pagina"
+            "value" : "la tua sigla su ogni pagina"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a rubrica em cada página"
+            "value" : "sua rubrica em cada página"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a rubrica em cada página"
+            "value" : "a sua rubrica em cada página"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "her sayfadaki paraf"
+            "value" : "her sayfada parafınız"
           }
         }
       }
     },
     "clientMode.missing.name" : {
-      "comment" : "Item in \"Missing: …\".",
+      "comment" : "Item in \"Missing: …\". Same words as the consent page's cl11.missing.name (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -85874,7 +85874,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "dein vollständiger Name"
+            "value" : "Ihr vollständiger Name"
           }
         },
         "en" : {
@@ -85922,7 +85922,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "nama lengkap kamu"
+            "value" : "nama lengkap Anda"
           }
         },
         "it" : {
@@ -85952,7 +85952,7 @@
       }
     },
     "clientMode.missing.selfie" : {
-      "comment" : "Item in \"Missing: …\".",
+      "comment" : "Item in \"Missing: …\". Same words as the consent page's cl11.missing.selfie (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -85982,7 +85982,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "el selfi"
+            "value" : "el selfie"
           }
         },
         "es-419" : {
@@ -86042,91 +86042,91 @@
       }
     },
     "clientMode.missing.signature" : {
-      "comment" : "Item in \"Missing: …\".",
+      "comment" : "Item in \"Missing: …\". Same words as the consent page's cl11.missing.signature (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "توقيعك"
+            "value" : "التوقيع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "deine Unterschrift"
+            "value" : "die Unterschrift"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "your signature"
+            "value" : "the signature"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "your signature"
+            "value" : "the signature"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "tu firma"
+            "value" : "la firma"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "tu firma"
+            "value" : "la firma"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "tu firma"
+            "value" : "la firma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "votre signature"
+            "value" : "la signature"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके हस्ताक्षर"
+            "value" : "हस्ताक्षर"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "tanda tangan kamu"
+            "value" : "tanda tangan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la tua firma"
+            "value" : "la firma"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "sua assinatura"
+            "value" : "a assinatura"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a sua assinatura"
+            "value" : "a assinatura"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "imzanız"
+            "value" : "imza"
           }
         }
       }
@@ -86414,7 +86414,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schreib deinen vollständigen Namen und unterschreib."
+            "value" : "Bitte geben Sie Ihren vollständigen Namen ein und unterschreiben Sie."
           }
         },
         "en" : {
@@ -86462,7 +86462,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tulis nama lengkap kamu dan tanda tangani."
+            "value" : "Tulis nama lengkap Anda, lalu tanda tangani."
           }
         },
         "it" : {
@@ -86492,7 +86492,7 @@
       }
     },
     "clientMode.redo" : {
-      "comment" : "Client mode: take a photo or signature again.",
+      "comment" : "Client mode: take a photo or signature again. Same words as the consent page's cl11.redo (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -86702,7 +86702,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volver a hacer el selfi"
+            "value" : "Volver a hacer el selfie"
           }
         },
         "es-419" : {
@@ -86864,19 +86864,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht gespeichert. Versuch es noch mal."
+            "value" : "Speichern fehlgeschlagen. Bitte noch einmal versuchen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It was not kept. Try again."
+            "value" : "It couldn't be saved. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It was not kept. Try again."
+            "value" : "It couldn't be saved. Try again."
           }
         },
         "es" : {
@@ -87032,13 +87032,13 @@
       }
     },
     "clientMode.selfie.take" : {
-      "comment" : "Client mode: opens the front camera for the selfie.",
+      "comment" : "Client mode: opens the front camera for the selfie. Same words as the consent page's cl11.selfie.take (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التقاط صورة سيلفي"
+            "value" : "التقاط السيلفي"
           }
         },
         "de" : {
@@ -87050,37 +87050,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take selfie"
+            "value" : "Take the selfie"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Take selfie"
+            "value" : "Take the selfie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hacerme un selfi"
+            "value" : "Hacer el selfie"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tomar selfie"
+            "value" : "Tomar la selfie"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tomar selfie"
+            "value" : "Tomar la selfie"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prendre un selfie"
+            "value" : "Prendre le selfie"
           }
         },
         "hi" : {
@@ -87098,19 +87098,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scatta selfie"
+            "value" : "Scatta il selfie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tirar selfie"
+            "value" : "Tirar a selfie"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tirar selfie"
+            "value" : "Tirar a selfie"
           }
         },
         "tr" : {
@@ -87122,19 +87122,19 @@
       }
     },
     "clientMode.selfie.thumbnail" : {
-      "comment" : "VoiceOver label of the selfie thumbnail.",
+      "comment" : "VoiceOver label of the selfie thumbnail. Same words as the consent page's cl11.selfie.alt (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورتك السيلفي"
+            "value" : "صورة السيلفي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Selfie"
+            "value" : "Ihr Selfie"
           }
         },
         "en" : {
@@ -87152,7 +87152,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu selfi"
+            "value" : "Tu selfie"
           }
         },
         "es-419" : {
@@ -87182,7 +87182,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Swafoto kamu"
+            "value" : "Swafoto Anda"
           }
         },
         "it" : {
@@ -87242,7 +87242,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora un selfi"
+            "value" : "Ahora un selfie"
           }
         },
         "es-419" : {
@@ -87302,19 +87302,19 @@
       }
     },
     "clientMode.selfie.why" : {
-      "comment" : "Client mode, selfie step. %@ = the professional's first name.",
+      "comment" : "Client mode, selfie step. %@ = the professional's first name. Same words as the consent page's cl11.selfie.why (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ليعرف %@ أنك من وقّع."
+            "value" : "ليتضح لـ %@ أن التوقيع لك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Damit %@ weiß, dass du unterschrieben hast."
+            "value" : "Damit %@ weiß, dass Sie selbst unterschrieben haben."
           }
         },
         "en" : {
@@ -87332,19 +87332,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Así %@ sabe que has sido tú quien ha firmado."
+            "value" : "Para que %@ sepa que has sido tú quien ha firmado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Así %@ sabe que fuiste tú quien firmó."
+            "value" : "Para que %@ sepa que fuiste tú quien firmó."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Así %@ sabe que fuiste tú quien firmó."
+            "value" : "Para que %@ sepa que fuiste tú quien firmó."
           }
         },
         "fr" : {
@@ -87356,19 +87356,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ताकि %@ को पता रहे कि हस्ताक्षर आपने किए।"
+            "value" : "ताकि %@ जान सकें कि हस्ताक्षर आपने ही किए हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agar %@ tahu bahwa kamu yang menandatangani."
+            "value" : "Agar %@ tahu bahwa Anda sendiri yang menandatangani."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Così %@ sa che hai firmato tu."
+            "value" : "Così %@ sa che la firma è tua."
           }
         },
         "pt-BR" : {
@@ -87380,13 +87380,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para %@ confirmar quem assinou."
+            "value" : "Para que %@ saiba que a assinatura é sua."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ imzalayanın siz olduğunuzu bilsin diye."
+            "value" : "%@ imzayı sizin attığınızı bilsin diye."
           }
         }
       }
@@ -87482,97 +87482,97 @@
       }
     },
     "clientMode.signature.cantDraw" : {
-      "comment" : "Client mode, signature screen: for a client who cannot draw; she types her name instead.",
+      "comment" : "Client mode, signature screen: for a client who cannot draw; she types her name instead. Same words as the consent page's cl11.sign.typed (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا أستطيع الرسم: كتابة اسمي"
+            "value" : "لا يمكنني الرسم: التوقيع بكتابة اسمي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ich kann nicht zeichnen: Namen tippen"
+            "value" : "Ich kann nicht zeichnen: mit getipptem Namen unterschreiben"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I can't draw: type my name"
+            "value" : "I cannot draw: sign with my typed name"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I can't draw: type my name"
+            "value" : "I cannot draw: sign with my typed name"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No puedo dibujar: escribir mi nombre"
+            "value" : "No puedo dibujar: firmar con mi nombre escrito"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No puedo dibujar: escribir mi nombre"
+            "value" : "No puedo dibujar: firmar con mi nombre escrito"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No puedo dibujar: escribir mi nombre"
+            "value" : "No puedo dibujar: firmar con mi nombre escrito"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Je ne peux pas dessiner : taper mon nom"
+            "value" : "Je ne peux pas dessiner : signer en tapant mon nom"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मैं बना नहीं सकता: नाम टाइप करूँ"
+            "value" : "ड्रॉ करना संभव नहीं: टाइप किए गए नाम से हस्ताक्षर करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saya tidak bisa menggambar: ketik nama"
+            "value" : "Saya tidak bisa menggambar: tanda tangani dengan nama yang diketik"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non riesco a disegnare: scrivo il nome"
+            "value" : "Non riesco a disegnare: firmo scrivendo il mio nome"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não consigo desenhar: digitar meu nome"
+            "value" : "Não consigo desenhar: assinar digitando meu nome"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não consigo desenhar: escrever o meu nome"
+            "value" : "Não consigo desenhar: assinar com o meu nome escrito"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çizemiyorum: adımı yazayım"
+            "value" : "Çizemiyorum: adımı yazarak imzalayacağım"
           }
         }
       }
     },
     "clientMode.signature.clear" : {
-      "comment" : "Client mode, signature screen: erases the drawing.",
+      "comment" : "Client mode, signature screen: erases the drawing. Same words as the consent page's cl11.sign.clear (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -87644,13 +87644,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar"
+            "value" : "Limpar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar"
+            "value" : "Limpar"
           }
         },
         "tr" : {
@@ -87662,7 +87662,7 @@
       }
     },
     "clientMode.signature.done" : {
-      "comment" : "Client mode, signature screen: keeps the signature and goes on.",
+      "comment" : "Client mode, signature screen: keeps the signature and goes on. Same words as the consent page's cl11.sign.done (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -87710,7 +87710,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "OK"
+            "value" : "Terminé"
           }
         },
         "hi" : {
@@ -87752,91 +87752,91 @@
       }
     },
     "clientMode.signature.draw" : {
-      "comment" : "Client mode, signature screen: back to drawing after typing the name.",
+      "comment" : "Client mode, signature screen: back to drawing after typing the name. Same words as the consent page's cl11.sign.draw (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الرسم بدلًا من ذلك"
+            "value" : "رسم التوقيع بدلًا من ذلك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Doch zeichnen"
+            "value" : "Unterschrift doch zeichnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draw instead"
+            "value" : "Draw my signature instead"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Draw instead"
+            "value" : "Draw my signature instead"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibujar"
+            "value" : "Dibujar mi firma"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibujar"
+            "value" : "Dibujar mi firma"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibujar"
+            "value" : "Dibujar mi firma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dessiner"
+            "value" : "Dessiner ma signature"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बनाकर करें"
+            "value" : "इसके बजाय हस्ताक्षर ड्रॉ करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gambar saja"
+            "value" : "Gambar tanda tangan saja"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disegna"
+            "value" : "Preferisco disegnare la firma"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desenhar"
+            "value" : "Desenhar minha assinatura"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desenhar"
+            "value" : "Desenhar a minha assinatura"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çizerek imzala"
+            "value" : "İmzamı çizerek atacağım"
           }
         }
       }
@@ -87848,175 +87848,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يتّسع التوقيع. امسحه ووقّع من جديد."
+            "value" : "تعذّر حفظ التوقيع. يُرجى المسح والتوقيع من جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Unterschrift passt nicht. Lösche sie und unterschreib neu."
+            "value" : "Die Unterschrift konnte nicht gespeichert werden. Bitte löschen und neu unterschreiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signature did not fit. Clear and sign again."
+            "value" : "The signature couldn't be saved. Clear it and sign again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature did not fit. Clear and sign again."
+            "value" : "The signature couldn't be saved. Clear it and sign again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma no ha cabido. Borra y vuelve a firmar."
+            "value" : "No se ha podido guardar la firma. Borra y vuelve a firmar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma no cupo. Borra y firma de nuevo."
+            "value" : "No se pudo guardar la firma. Borra y firma de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma no cupo. Borra y firma de nuevo."
+            "value" : "No se pudo guardar la firma. Borra y firma de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La signature ne tient pas. Effacez et signez à nouveau."
+            "value" : "La signature n’a pas pu être enregistrée. Effacez et signez à nouveau."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हस्ताक्षर फ़िट नहीं हुए। मिटाएँ और फिर से करें।"
+            "value" : "हस्ताक्षर सहेजे नहीं जा सके। मिटाएँ और फिर से हस्ताक्षर करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangan tidak muat. Hapus dan tanda tangani lagi."
+            "value" : "Tanda tangan tidak dapat disimpan. Hapus, lalu tanda tangani lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La firma non ci sta. Cancella e firma di nuovo."
+            "value" : "Non è stato possibile salvare la firma. Cancella e firma di nuovo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A assinatura não coube. Apague e assine de novo."
+            "value" : "Não deu para guardar a assinatura. Limpe e assine de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A assinatura não coube. Apague e assine novamente."
+            "value" : "Não foi possível guardar a assinatura. Limpe e assine novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmza sığmadı. Temizleyip yeniden imzalayın."
+            "value" : "İmza kaydedilemedi. Temizleyip yeniden imzalayın."
           }
         }
       }
     },
     "clientMode.signature.hint" : {
-      "comment" : "Client mode, signature pad: placeholder on the empty pad.",
+      "comment" : "Client mode, signature pad: placeholder on the empty pad. Same words as the consent page's cl11.sign.label (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التوقيع هنا بالإصبع"
+            "value" : "التوقيع بالإصبع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hier mit dem Finger unterschreiben"
+            "value" : "Mit dem Finger unterschreiben"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign here with your finger"
+            "value" : "Sign with your finger"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign here with your finger"
+            "value" : "Sign with your finger"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma aquí con el dedo"
+            "value" : "Firma con el dedo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma aquí con el dedo"
+            "value" : "Firma con el dedo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma aquí con el dedo"
+            "value" : "Firma con el dedo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signez ici avec le doigt"
+            "value" : "Signez avec le doigt"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ उंगली से हस्ताक्षर करें"
+            "value" : "उँगली से हस्ताक्षर करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangan di sini dengan jari"
+            "value" : "Tanda tangani dengan jari"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma qui con il dito"
+            "value" : "Firma con il dito"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assine aqui com o dedo"
+            "value" : "Assine com o dedo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assine aqui com o dedo"
+            "value" : "Assine com o dedo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parmağınızla buraya imzalayın"
+            "value" : "Parmağınızla imzalayın"
           }
         }
       }
@@ -88208,85 +88208,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن رسم التوقيع بإصبع واحد، أو اختيار «لا أستطيع الرسم»."
+            "value" : "يمكن رسم التوقيع بإصبع واحد، أو التوقيع بكتابة الاسم."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zeichne deine Unterschrift mit einem Finger oder nutze „Ich kann nicht zeichnen“."
+            "value" : "Zeichnen Sie Ihre Unterschrift mit einem Finger oder unterschreiben Sie mit getipptem Namen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draw your signature with one finger, or use \"I can't draw\"."
+            "value" : "Draw your signature with one finger, or sign with your typed name."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Draw your signature with one finger, or use \"I can't draw\"."
+            "value" : "Draw your signature with one finger, or sign with your typed name."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibuja tu firma con un dedo o usa \"No puedo dibujar\"."
+            "value" : "Dibuja tu firma con un dedo o firma con tu nombre escrito."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibuja tu firma con un dedo o usa \"No puedo dibujar\"."
+            "value" : "Dibuja tu firma con un dedo o firma con tu nombre escrito."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibuja tu firma con un dedo o usa \"No puedo dibujar\"."
+            "value" : "Dibuja tu firma con un dedo o firma con tu nombre escrito."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dessinez votre signature avec un doigt ou utilisez « Je ne peux pas dessiner »."
+            "value" : "Dessinez votre signature avec un doigt ou signez en tapant votre nom."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक उंगली से हस्ताक्षर बनाएँ, या \"मैं बना नहीं सकता\" चुनें।"
+            "value" : "एक उँगली से हस्ताक्षर ड्रॉ करें, या टाइप किए गए नाम से हस्ताक्षर करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gambar tanda tangan dengan satu jari, atau pakai \"Saya tidak bisa menggambar\"."
+            "value" : "Gambar tanda tangan Anda dengan satu jari, atau tanda tangani dengan nama yang diketik."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disegna la firma con un dito o usa \"Non riesco a disegnare\"."
+            "value" : "Disegna la firma con un dito o firma scrivendo il tuo nome."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desenhe sua assinatura com um dedo ou use \"Não consigo desenhar\"."
+            "value" : "Desenhe sua assinatura com um dedo ou assine digitando seu nome."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desenhe a sua assinatura com um dedo ou use \"Não consigo desenhar\"."
+            "value" : "Desenhe a sua assinatura com um dedo ou assine com o seu nome escrito."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmzanızı tek parmakla çizin veya \"Çizemiyorum\"u kullanın."
+            "value" : "İmzanızı tek parmakla çizin veya adınızı yazarak imzalayın."
           }
         }
       }
@@ -88382,19 +88382,19 @@
       }
     },
     "clientMode.signature.tap" : {
-      "comment" : "Under \"Signature\".",
+      "comment" : "Under \"Signature\". Same words as the consent page's cl11.sign.rowHint (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الضغط للتوقيع"
+            "value" : "يُرجى اللمس للتوقيع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippen zum Unterschreiben"
+            "value" : "Zum Unterschreiben tippen"
           }
         },
         "en" : {
@@ -88502,7 +88502,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca para firmar y luego hazte un selfi"
+            "value" : "Toca para firmar y luego hazte un selfie"
           }
         },
         "es-419" : {
@@ -88574,7 +88574,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Unterschrift"
+            "value" : "Ihre Unterschrift"
           }
         },
         "en" : {
@@ -88622,7 +88622,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangan kamu"
+            "value" : "Tanda tangan Anda"
           }
         },
         "it" : {
@@ -88652,7 +88652,7 @@
       }
     },
     "clientMode.signature.title" : {
-      "comment" : "Client mode: the row that opens the signature.",
+      "comment" : "Client mode: the row that opens the signature. Same words as the consent page's cl11.sign.row (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -88802,7 +88802,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ketik nama lengkap kamu"
+            "value" : "Ketik nama lengkap Anda"
           }
         },
         "it" : {
@@ -88832,7 +88832,7 @@
       }
     },
     "clientMode.signature.withSelfie" : {
-      "comment" : "Client mode, consent: the row that opens the signature (and then the selfie).",
+      "comment" : "Client mode, consent: the row that opens the signature (and then the selfie). Same words as the consent page's cl11.sign.rowSelfie (LANG-55).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -88862,7 +88862,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma y selfi"
+            "value" : "Firma y selfie"
           }
         },
         "es-419" : {
@@ -88958,19 +88958,19 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado en el registro de %@"
+            "value" : "Guardado en la ficha de %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado en el registro de %@"
+            "value" : "Guardado en la ficha de %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistré dans la fiche de %@"
+            "value" : "Enregistré dans le dossier de %@"
           }
         },
         "hi" : {
@@ -88982,7 +88982,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tersimpan di catatan %@"
+            "value" : "Tersimpan di berkas klien %@"
           }
         },
         "it" : {
@@ -89000,13 +89000,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado no registo de %@"
+            "value" : "Guardado na ficha de %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ kaydına eklendi"
+            "value" : "%@ adlı müşterinin dosyasına kaydedildi"
           }
         }
       }
@@ -123764,7 +123764,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يضغط العميل «وقّع بالأحرف الأولى» أسفل كل صفحة"
+            "value" : "يضغط العميل «توقيع هذه الصفحة بالأحرف الأولى» أسفل كل صفحة"
           }
         },
         "de" : {
@@ -125396,13 +125396,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask them for the new version"
+            "value" : "Ask them to sign the new version"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask them for the new version"
+            "value" : "Ask them to sign the new version"
           }
         },
         "es" : {
@@ -125576,13 +125576,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Their old signatures stay kept with the text they read."
+            "value" : "Earlier signatures stay with the text that was signed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Their old signatures stay kept with the text they read."
+            "value" : "Earlier signatures stay with the text that was signed."
           }
         },
         "es" : {
@@ -125747,37 +125747,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+                  "value" : "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
                 }
               }
             }
@@ -125789,13 +125789,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Was unterschrieben wird, hat sich geändert. %lld Person hat eine frühere Version unterschrieben."
+                  "value" : "%lld Person hat eine frühere Version unterschrieben."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Was unterschrieben wird, hat sich geändert. %lld Personen haben eine frühere Version unterschrieben."
+                  "value" : "%lld Personen haben eine frühere Version unterschrieben."
                 }
               }
             }
@@ -125807,13 +125807,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "What they sign changed. %lld client signed an earlier version."
+                  "value" : "%lld client signed an earlier version."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "What they sign changed. %lld clients signed an earlier version."
+                  "value" : "%lld clients signed an earlier version."
                 }
               }
             }
@@ -125825,13 +125825,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "What they sign changed. %lld client signed an earlier version."
+                  "value" : "%lld client signed an earlier version."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "What they sign changed. %lld clients signed an earlier version."
+                  "value" : "%lld clients signed an earlier version."
                 }
               }
             }
@@ -125843,13 +125843,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ha cambiado lo que se firma. %lld cliente firmó una versión anterior."
+                  "value" : "%lld cliente firmó una versión anterior."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ha cambiado lo que se firma. %lld clientes firmaron una versión anterior."
+                  "value" : "%lld clientes firmaron una versión anterior."
                 }
               }
             }
@@ -125861,13 +125861,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Cambió lo que se firma. %lld cliente firmó una versión anterior."
+                  "value" : "%lld cliente firmó una versión anterior."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Cambió lo que se firma. %lld clientes firmaron una versión anterior."
+                  "value" : "%lld clientes firmaron una versión anterior."
                 }
               }
             }
@@ -125879,13 +125879,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Cambió lo que se firma. %lld cliente firmó una versión anterior."
+                  "value" : "%lld cliente firmó una versión anterior."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Cambió lo que se firma. %lld clientes firmaron una versión anterior."
+                  "value" : "%lld clientes firmaron una versión anterior."
                 }
               }
             }
@@ -125897,13 +125897,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ce qui est signé a changé. %lld client a signé une version précédente."
+                  "value" : "%lld client a signé une version précédente."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ce qui est signé a changé. %lld clients ont signé une version précédente."
+                  "value" : "%lld clients ont signé une version précédente."
                 }
               }
             }
@@ -125915,13 +125915,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "हस्ताक्षर वाला हिस्सा बदला। पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
+                  "value" : "पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "हस्ताक्षर वाला हिस्सा बदला। पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
+                  "value" : "पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
                 }
               }
             }
@@ -125933,7 +125933,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Isi yang ditandatangani berubah. %lld klien menandatangani versi sebelumnya."
+                  "value" : "%lld klien menandatangani versi sebelumnya."
                 }
               }
             }
@@ -125945,13 +125945,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ciò che si firma è cambiato. %lld cliente ha firmato una versione precedente."
+                  "value" : "%lld cliente ha firmato una versione precedente."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ciò che si firma è cambiato. %lld clienti hanno firmato una versione precedente."
+                  "value" : "%lld clienti hanno firmato una versione precedente."
                 }
               }
             }
@@ -125963,19 +125963,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "O que o cliente assina mudou. %lld cliente assinou uma versão anterior."
+                  "value" : "%lld cliente assinou uma versão anterior."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+                  "value" : "%lld clientes assinaram uma versão anterior."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+                  "value" : "%lld clientes assinaram uma versão anterior."
                 }
               }
             }
@@ -125987,13 +125987,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "O que o cliente assina mudou. %lld cliente assinou uma versão anterior."
+                  "value" : "%lld cliente assinou uma versão anterior."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+                  "value" : "%lld clientes assinaram uma versão anterior."
                 }
               }
             }
@@ -126005,13 +126005,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "İmzalanan içerik değişti. Önceki bir sürümü imzalayan müşteri: %lld."
+                  "value" : "Önceki bir sürümü imzalayan müşteri: %lld."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "İmzalanan içerik değişti. Önceki bir sürümü imzalayan müşteri: %lld."
+                  "value" : "Önceki bir sürümü imzalayan müşteri: %lld."
                 }
               }
             }
@@ -161390,13 +161390,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file hasn’t finished syncing with iCloud, so it can’t open yet. If your iCloud is full, free up space, or duplicate the file in Files and try again."
+            "value" : "This file is still syncing with iCloud: if your iCloud is full, free up space, or duplicate the file in Files and try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file hasn’t finished syncing with iCloud, so it can’t open yet. If your iCloud is full, free up space, or duplicate the file in Files and try again."
+            "value" : "This file is still syncing with iCloud: if your iCloud is full, free up space, or duplicate the file in Files and try again."
           }
         },
         "es" : {
@@ -161444,7 +161444,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este arquivo ainda não terminou de sincronizar com o iCloud, então ainda não abre. Se o seu iCloud estiver cheio, libere espaço, ou duplique o arquivo no app Arquivos e tente de novo."
+            "value" : "Este arquivo ainda está sincronizando com o iCloud: se o seu iCloud estiver cheio, libere espaço ou duplique o arquivo no app Arquivos e tente de novo."
           }
         },
         "pt-PT" : {
@@ -250730,7 +250730,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "منتهي"
+            "value" : "منتهي الصلاحية"
           }
         },
         "de" : {
@@ -250778,7 +250778,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समय खत्म"
+            "value" : "समाप्त"
           }
         },
         "id" : {
@@ -250796,7 +250796,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vencido"
+            "value" : "Expirado"
           }
         },
         "pt-PT" : {
@@ -250820,7 +250820,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "انتهى %@"
+            "value" : "انتهت الصلاحية %@"
           }
         },
         "de" : {
@@ -250868,7 +250868,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समय खत्म: %@"
+            "value" : "समाप्त: %@"
           }
         },
         "id" : {
@@ -250886,7 +250886,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Venceu %@"
+            "value" : "Expirou %@"
           }
         },
         "pt-PT" : {
@@ -251360,13 +251360,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بانتظار الرد"
+            "value" : "قيد الانتظار"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wartet"
+            "value" : "Ausstehend"
           }
         },
         "en" : {
@@ -251384,19 +251384,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendiente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendiente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En espera"
+            "value" : "Pendiente"
           }
         },
         "fr" : {
@@ -251426,7 +251426,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esperando"
+            "value" : "Aguardando"
           }
         },
         "pt-PT" : {
@@ -363614,7 +363614,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Passando para lembrar do termo que te enviei para ler e assinar."
+            "value" : "Oi, {name}! Passando para lembrar do termo de consentimento que te enviei para ler e assinar."
           }
         },
         "pt-PT" : {
@@ -439550,85 +439550,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التوقيع هنا، على iPhone لديك"
+            "value" : "يوقّع العميل على iPhone لديك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hier unterschreiben, auf deinem iPhone"
+            "value" : "Die Person unterschreibt auf deinem iPhone"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign here, on your iPhone"
+            "value" : "The client signs on your iPhone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign here, on your iPhone"
+            "value" : "The client signs on your iPhone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmar aquí, en tu iPhone"
+            "value" : "El cliente firma en tu iPhone"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmar aquí, en tu iPhone"
+            "value" : "El cliente firma en tu iPhone"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firmar aquí, en tu iPhone"
+            "value" : "El cliente firma en tu iPhone"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signer ici, sur votre iPhone"
+            "value" : "Le client signe sur votre iPhone"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहीं, आपके iPhone पर हस्ताक्षर"
+            "value" : "क्लाइंट आपके iPhone पर हस्ताक्षर करता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda tangani di sini, di iPhone kamu"
+            "value" : "Klien menandatangani di iPhone kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Firma qui, sul tuo iPhone"
+            "value" : "Il cliente firma sul tuo iPhone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assinar aqui, no seu iPhone"
+            "value" : "O cliente assina no seu iPhone"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assinar aqui, no seu iPhone"
+            "value" : "O cliente assina no seu iPhone"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada, iPhone’unuzda imzalat"
+            "value" : "Müşteri iPhone’unuzda imzalar"
           }
         }
       }

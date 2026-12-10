@@ -33,18 +33,18 @@
   [
    "appointment.visitAddress.openMaps",
    "A home visit's detail: button that opens a menu of map apps on the client's address",
-   "Open in Maps",
+   "Show on map",
    "Abrir no mapa",
    "Abrir no mapa",
    "Abrir en el mapa",
    "Abrir en el mapa",
-   "Apri nelle mappe",
-   "Ouvrir dans Plans",
-   "In Karten öffnen",
+   "Mostra sulla mappa",
+   "Voir sur la carte",
+   "Auf der Karte zeigen",
    "Haritada aç",
    "Buka di peta",
    "मैप में खोलें",
-   "فتح في الخرائط"
+   "عرض على الخريطة"
   ],
   [
    "maps.app.apple",

@@ -128,11 +128,11 @@ struct ClientModeConsentView: View {
         Binding { viewModel.consentState.name } set: { viewModel.setName($0) }
     }
 
-    /// "Missing: the signature and the selfie."
+    /// "Still needed: the signature and the selfie."
     private var missingLine: String {
         let items = viewModel.missing.map { $0.words.resolved(in: locale) }
         return LocalizedStringResource(
-            "clientMode.missing", defaultValue: "Missing: \(items.formatted(.list(type: .and).locale(locale)))."
+            "clientMode.missing", defaultValue: "Still needed: \(items.formatted(.list(type: .and).locale(locale)))."
         ).resolved(in: locale)
     }
 }

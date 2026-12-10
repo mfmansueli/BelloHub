@@ -52,7 +52,7 @@ struct ClientModeConsentPage: View {
                 .foregroundStyle(Palette.sageText)
                 .frame(minHeight: Spacing.touchTarget)
                 .accessibilityLabel(Text(LocalizedStringResource(
-                    "clientMode.initialled.page", defaultValue: "Page \(index + 1) initialled"
+                    "clientMode.initialled.page", defaultValue: "Page \(index + 1) initialed"
                 )))
                 .accessibilityIdentifier("clientMode.initialled.\(index)")
         } else {

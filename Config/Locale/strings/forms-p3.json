@@ -332,7 +332,7 @@
    "Her sayfanın altında “Bu sayfayı paraf et”e dokunur",
    "Klien mengetuk “Paraf halaman ini” di bawah tiap halaman",
    "हर पेज के नीचे “पेज पर इनिशियल करें” टैप करता है",
-   "يضغط العميل «وقّع بالأحرف الأولى» أسفل كل صفحة"
+   "يضغط العميل «توقيع هذه الصفحة بالأحرف الأولى» أسفل كل صفحة"
   ],
   [
    "consentEditor.imageUse",
@@ -434,54 +434,54 @@
    "consentNewVersion.signed",
    "That sheet's first line: what is signed changed, and how many clients signed an earlier version.",
    {
-    "one": "What they sign changed. %lld client signed an earlier version.",
-    "other": "What they sign changed. %lld clients signed an earlier version."
+    "one": "%lld client signed an earlier version.",
+    "other": "%lld clients signed an earlier version."
    },
    {
-    "one": "O que o cliente assina mudou. %lld cliente assinou uma versão anterior.",
-    "other": "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+    "one": "%lld cliente assinou uma versão anterior.",
+    "other": "%lld clientes assinaram uma versão anterior."
    },
    {
-    "one": "O que o cliente assina mudou. %lld cliente assinou uma versão anterior.",
-    "other": "O que o cliente assina mudou. %lld clientes assinaram uma versão anterior."
+    "one": "%lld cliente assinou uma versão anterior.",
+    "other": "%lld clientes assinaram uma versão anterior."
    },
    {
-    "one": "Cambió lo que se firma. %lld cliente firmó una versión anterior.",
-    "other": "Cambió lo que se firma. %lld clientes firmaron una versión anterior."
+    "one": "%lld cliente firmó una versión anterior.",
+    "other": "%lld clientes firmaron una versión anterior."
    },
    {
-    "one": "Ha cambiado lo que se firma. %lld cliente firmó una versión anterior.",
-    "other": "Ha cambiado lo que se firma. %lld clientes firmaron una versión anterior."
+    "one": "%lld cliente firmó una versión anterior.",
+    "other": "%lld clientes firmaron una versión anterior."
    },
    {
-    "one": "Ciò che si firma è cambiato. %lld cliente ha firmato una versione precedente.",
-    "other": "Ciò che si firma è cambiato. %lld clienti hanno firmato una versione precedente."
+    "one": "%lld cliente ha firmato una versione precedente.",
+    "other": "%lld clienti hanno firmato una versione precedente."
    },
    {
-    "one": "Ce qui est signé a changé. %lld client a signé une version précédente.",
-    "other": "Ce qui est signé a changé. %lld clients ont signé une version précédente."
+    "one": "%lld client a signé une version précédente.",
+    "other": "%lld clients ont signé une version précédente."
    },
    {
-    "one": "Was unterschrieben wird, hat sich geändert. %lld Person hat eine frühere Version unterschrieben.",
-    "other": "Was unterschrieben wird, hat sich geändert. %lld Personen haben eine frühere Version unterschrieben."
+    "one": "%lld Person hat eine frühere Version unterschrieben.",
+    "other": "%lld Personen haben eine frühere Version unterschrieben."
    },
    {
-    "*": "İmzalanan içerik değişti. Önceki bir sürümü imzalayan müşteri: %lld."
+    "*": "Önceki bir sürümü imzalayan müşteri: %lld."
    },
    {
-    "*": "Isi yang ditandatangani berubah. %lld klien menandatangani versi sebelumnya."
+    "*": "%lld klien menandatangani versi sebelumnya."
    },
    {
-    "*": "हस्ताक्षर वाला हिस्सा बदला। पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
+    "*": "पुराने संस्करण पर हस्ताक्षर: %lld क्लाइंट।"
    },
    {
-    "*": "تغيّر ما يُوقَّع عليه. عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
+    "*": "عدد العملاء الذين وقّعوا إصدارًا سابقًا: %lld."
    }
   ],
   [
    "consentNewVersion.askAgain",
    "Switch on that sheet: ask the clients who signed before to sign the new version.",
-   "Ask them for the new version",
+   "Ask them to sign the new version",
    "Pedir a nova versão a eles",
    "Pedir a nova versão a esses clientes",
    "Pedirles la nueva versión",
@@ -513,7 +513,7 @@
   [
    "consentNewVersion.kept",
    "Footer on that sheet: earlier signatures stay as they were.",
-   "Their old signatures stay kept with the text they read.",
+   "Earlier signatures stay with the text that was signed.",
    "As assinaturas antigas ficam guardadas com o texto que eles leram.",
    "As assinaturas antigas ficam guardadas com o texto que leram.",
    "Las firmas anteriores se guardan con el texto que leyeron.",

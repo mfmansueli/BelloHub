@@ -39,7 +39,16 @@ CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\
                            r"waitlist\.offerMessage$|formLink\.message\.|bookingRequest\.suggest\.shareMessage$|clientText\.|"
                            r"sendQueue\.message\.(noShow|cancelled|birthdayBelated|formReminder|consentReminder)$|"
                            # The welcome loop's sample booking page and her follow-up quote what a client reads (D194).
-                           r"onb\.welcome\.loop\.sample\.(chooseTime|question|signHint|followUpMessage)$)")
+                           r"onb\.welcome\.loop\.sample\.(chooseTime|question|signHint|followUpMessage)$|"
+                           # Client mode (forms P4): the screens the client holds on her iPhone; her own (chooser, Hand back,
+                           # Face ID, locked, toast) stay informal (LANG-55).
+                           r"clientMode\.(finish|continue|saveFailed|part|problem\.signature|item\.failed|camera\.unavailable|"
+                           r"selfie\.(signatureReady|title|why|take|thumbnail)|photo\.(preparing|number)|"
+                           r"signature\.(hint|pad|pad\.(signed|empty|hint)|failed|typeName|draw|cantDraw|clear|done|withSelfie|"
+                           r"title|tapWithSelfie|tap|thumbnail)|fullName(\.prompt)?|file\.(photo|choose|types|preparing|number|"
+                           r"remove|removeNamed)|redo(\.(photo|signature|selfie))?|header|agree|imageUse|sign|"
+                           r"missing(\.(agreement|initials|name|signature|selfie))?|initial(led)?(\.page)?|"
+                           r"done\.(title|signed|answered|handBack|faceID))$)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
 COPY_PENDING: set[str] = set()
