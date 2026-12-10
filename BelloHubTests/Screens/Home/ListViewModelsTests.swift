@@ -36,8 +36,10 @@ struct ListViewModelsTests {
 
     private func makeQueue(_ world: CalendarWorld) -> (FollowUpQueueService, String) {
         let suite = "queue-vm-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite) ?? .standard
-        let queue = FollowUpQueueService(defaults: defaults, vault: world.vault, now: { TestClock.now })
+        let queue = FollowUpQueueService(
+            vault: world.vault, sendQueue: SendQueueService(vault: world.vault, now: { TestClock.now }),
+            now: { TestClock.now }
+        )
         queue.start(userID: "user-1")
         return (queue, suite)
     }

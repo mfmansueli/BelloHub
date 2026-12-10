@@ -28,13 +28,15 @@ struct FormResponseReviewViewModelTests {
     }
 
     private func makeRig(
-        _ answer: FormResponse? = nil, earlier: [FormResponse] = [], responses: FormResponseService? = nil
+        _ answer: FormResponse? = nil, earlier: [FormResponse] = [], responses: FormResponseService? = nil,
+        forms extra: [CustomForm] = []
     ) async throws -> Rig {
         var ana = makeClient(id: makeID(500), name: "Ana Costa")
         ana.fieldEntries = [makeFieldEntry(fieldKey, value: "Soap")]
         _ = try await repository.save(ana)
         try await repository.save(makeSkinForm())
         try await repository.save(makeSkinFormV2())
+        for form in extra { try await repository.save(form) }
         await repository.save(RecordTemplate(
             fields: [RecordFieldSetting(
                 profession: .esthetician, key: fieldKey, customName: "Home routine", isOn: true, place: .client
@@ -65,7 +67,7 @@ struct FormResponseReviewViewModelTests {
     func opens() async throws {
         let rig = try await makeRig()
         #expect(rig.viewModel.form?.version == 1 && rig.viewModel.client?.name == "Ana Costa")
-        #expect(rig.viewModel.isNew && rig.viewModel.errorMessage == nil)
+        #expect(!rig.viewModel.isNew && rig.viewModel.errorMessage == nil, "opening it reviewed it (P6, D231)")
         #expect(rig.viewModel.answeredQuestions.map(\.id) == [10, 20, 30].map(makeID))
         #expect(rig.viewModel.fieldRows.map(\.key) == [fieldKey])
         #expect(rig.viewModel.comparisonGap == .firstAnswer)
@@ -104,11 +106,13 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.keptQuestionIDs == [makeID(10)])
     }
 
-    @Test("Opening an answer does not mark it as reviewed")
-    func openingChangesNothing() async throws {
+    @Test("Opening an answer reviews it: it leaves what waits everywhere, in memory and in the vault (P6, D231)")
+    func openingReviews() async throws {
         let rig = try await makeRig()
-        #expect(rig.responses.newResponses.map(\.id) == [rig.answer.id])
-        #expect(await repository.newFormResponses().count == 1)
+        #expect(rig.responses.newResponses.isEmpty)
+        #expect(await repository.newFormResponses().isEmpty)
+        let stored = await repository.formResponses(for: makeID(500)).first { $0.id == rig.answer.id }
+        #expect(stored?.reviewedAt == formsNow)
     }
 
     @Test("Finishing keeps the note, stays on the answer, and takes it out of what waits everywhere")
@@ -120,6 +124,32 @@ struct FormResponseReviewViewModelTests {
         #expect(!rig.viewModel.isNew && rig.viewModel.note == "Ask about sun" && !rig.viewModel.hasUnsavedNote)
         #expect(rig.responses.newResponses.isEmpty)
         #expect(await repository.formResponses(for: makeID(500)).first?.note == "Ask about sun")
+    }
+
+    @Test("Her block is filled in on the answer and kept with the review in her record; the answers stay the client's")
+    func officeBlock() async throws {
+        let rig = try await makeRig(makeAnswer(reviewedAnswers, version: 3), forms: [makeOfficeForm()])
+        #expect(rig.viewModel.officeQuestions.map(\.id) == [70, 80, 90].map(makeID))
+        #expect(!rig.viewModel.hasUnsavedChanges)
+        rig.viewModel.office[makeID(70)] = .text(" Cheeks, mild ")
+        rig.viewModel.office[makeID(80)] = .choices([FormOption.yesID])
+        #expect(rig.viewModel.hasUnsavedOffice && rig.viewModel.hasUnsavedChanges)
+        await rig.viewModel.finishAsync()
+        #expect(!rig.viewModel.hasUnsavedChanges && !rig.viewModel.isNew)
+        let stored = try #require(await repository.formResponses(for: makeID(500)).first)
+        #expect(stored.officeAnswers == [
+            FormAnswer(questionID: makeID(70), value: .text("Cheeks, mild")),
+            FormAnswer(questionID: makeID(80), value: .choices([FormOption.yesID]))
+        ])
+        #expect(stored.answers == reviewedAnswers)
+    }
+
+    @Test("A form without her block offers none and stores none")
+    func noOfficeBlock() async throws {
+        let rig = try await makeRig()
+        #expect(rig.viewModel.officeQuestions.isEmpty)
+        await rig.viewModel.finishAsync()
+        #expect(await repository.formResponses(for: makeID(500)).first?.officeAnswers == nil)
     }
 
     @Test("Saving a note later says it was saved until she writes again")
@@ -140,7 +170,6 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.remembered?.value == "Soap; Gel")
         #expect(rig.viewModel.fieldUpdates.map(\.after.value) == ["Soap; Gel"])
         #expect(await repository.client(id: makeID(500))?.fieldEntries?.first?.value == "Soap; Gel")
-        #expect(rig.viewModel.isNew, "keeping an answer does not finish the review")
     }
 
     @Test("A field that changed meanwhile is never overwritten: the new value shows, to check again")

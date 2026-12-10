@@ -60,6 +60,8 @@ struct LaunchOptions: Equatable {
     var uiRegisteredClients: Int?
     /// `-uiUpcomingBookings 2`: the online visits a deletion would cancel (ENTRY-04), for the delete offer step.
     var uiUpcomingBookings: Int?
+    /// `-uiSignedInDevices 2`: the devices signed in to the account (L3), for the delete confirmation.
+    var uiSignedInDevices: Int?
     /// `-uiStorageUnavailable`: the vault fails to open at launch and opens on Try again (ENTRY-08).
     var storageUnavailable = false
     /// Shows one screen directly instead of the tab bar, for UI tests of a screen another stage has not wired in yet:
@@ -72,6 +74,8 @@ struct LaunchOptions: Equatable {
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
+    /// `-uiClientModeIdle 3`: client mode locks after these seconds without a touch instead of two minutes (F9h).
+    var uiClientModeIdle: TimeInterval?
     /// The hooks of her own form's import (`-uiNoAI`, `-uiFormModel`, `-uiFormImport`).
     var formImport = FormImportHooks()
     /// What the scripted camera pretends, comma-separated (`ScriptedCameraState`): `tilted`, `lowLight`, `shaky`,
@@ -98,6 +102,9 @@ struct LaunchOptions: Equatable {
     /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
     /// provider never expires by itself).
     var expiresSession = false
+    /// `-uiDeletedElsewhere` starts as if her account had been deleted on another device (L3), so "Erased on another
+    /// device" shows (the dev provider never loses its user).
+    var deletedElsewhere = false
     /// `-uiSlowAuth`: every sign-in step and the last server call of a sign-out take `slowAuthDelay`, as Firebase and a
     /// cold function do on a slow network, so a UI test sees the busy states and that sign-out never waits for them.
     var slowsAuth = false
@@ -191,11 +198,9 @@ struct LaunchOptions: Equatable {
         catalogSection = Self.value(after: "-catalogSection", in: arguments)
         catalogTextSize = Self.value(after: "-catalogTextSize", in: arguments)
         catalogDark = arguments.contains("-catalogDark")
-        uiDark = arguments.contains("-uiDark")
-        uiIncreaseContrast = arguments.contains("-uiIncreaseContrast")
+        (uiDark, uiIncreaseContrast) = (arguments.contains("-uiDark"), arguments.contains("-uiIncreaseContrast"))
         uiReduceMotion = arguments.contains("-uiReduceMotion")
-        keepsAnimations = arguments.contains("-uiAnimate")
-        showsOpening = arguments.contains("-uiOpening")
+        (keepsAnimations, showsOpening) = (arguments.contains("-uiAnimate"), arguments.contains("-uiOpening"))
         keepsState = arguments.contains("-uiKeepState")
         seed = Self.value(after: "-uiSeed", in: arguments)
         biometricsMode = Self.value(after: "-uiBiometrics", in: arguments)
@@ -203,11 +208,13 @@ struct LaunchOptions: Equatable {
         uiSpreadsheet = Self.value(after: "-uiSpreadsheet", in: arguments)
         uiRegisteredClients = Self.value(after: "-uiRegisteredClients", in: arguments).flatMap(Int.init)
         uiUpcomingBookings = Self.value(after: "-uiUpcomingBookings", in: arguments).flatMap(Int.init)
+        uiSignedInDevices = Self.value(after: "-uiSignedInDevices", in: arguments).flatMap(Int.init)
         storageUnavailable = arguments.contains("-uiStorageUnavailable")
         route = Self.value(after: "-uiRoute", in: arguments)
         uiPlan = Self.value(after: "-uiPlan", in: arguments)
         uiVoice = Self.value(after: "-uiVoice", in: arguments)
         uiCamera = Self.value(after: "-uiCamera", in: arguments)
+        uiClientModeIdle = Self.value(after: "-uiClientModeIdle", in: arguments).flatMap(TimeInterval.init)
         uiCameraState = Self.value(after: "-uiCameraState", in: arguments)
         uiOnline = Self.value(after: "-uiOnline", in: arguments)
         uiInbox = Self.value(after: "-uiInbox", in: arguments)
@@ -215,8 +222,8 @@ struct LaunchOptions: Equatable {
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
         notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
         expiresSession = arguments.contains("-uiSessionExpired")
-        slowsAuth = arguments.contains("-uiSlowAuth")
-        uiToastHold = arguments.contains("-uiToastHold")
+        deletedElsewhere = arguments.contains("-uiDeletedElsewhere")
+        (slowsAuth, uiToastHold) = (arguments.contains("-uiSlowAuth"), arguments.contains("-uiToastHold"))
         uiBoldText = arguments.contains("-uiBoldText")
         uiButtonShapes = arguments.contains("-uiButtonShapes")
         uiCrossFade = arguments.contains("-uiCrossFade")

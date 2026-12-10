@@ -1,0 +1,49 @@
+{
+ "file": "scales-pt.pdf",
+ "source": "textPDF",
+ "title": "Avaliação de sintomas",
+ "items": [
+  {
+   "kind": "single",
+   "text": "De 0 a 10, quanto a dor incomoda você hoje?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "Como você classifica a coceira?",
+   "options": [
+    "Leve",
+    "Moderada",
+    "Intensa"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "De 1 a 5, qual o seu nível de satisfação com a sua pele?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "O que piora os sintomas?",
+   "input": "long"
+  }
+ ]
+}

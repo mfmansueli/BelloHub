@@ -55,7 +55,8 @@ struct PublishingServiceTests {
         rig.service.start(userID: userID)
         await rig.service.goOnlineAsync()
         #expect(rig.service.state == .error(.needsAddress, wasOnline: false))
-        #expect(await rig.repository.calls.isEmpty)
+        // Only her account is read, at start (D205).
+        #expect(await rig.repository.calls.allSatisfy { $0.hasPrefix("ensureAccount") })
     }
 
     @Test("Without an active service the page cannot go online")
@@ -65,7 +66,8 @@ struct PublishingServiceTests {
         rig.service.start(userID: userID)
         await rig.service.goOnlineAsync()
         #expect(rig.service.state == .error(.needsService, wasOnline: false))
-        #expect(await rig.repository.calls.isEmpty)
+        // Only her account is read, at start (D205).
+        #expect(await rig.repository.calls.allSatisfy { $0.hasPrefix("ensureAccount") })
     }
 
     @Test("Once she chose to go online, picking the missing address publishes by itself")
@@ -138,7 +140,8 @@ struct PublishingServiceTests {
         #expect(await Wait.untilMain { rig.source.subscriptions == 1 })
         rig.source.fireChange()
         try? await Task.sleep(for: .milliseconds(100))
-        #expect(await rig.repository.calls.isEmpty)
+        // Only her account is read, at start (D205).
+        #expect(await rig.repository.calls.allSatisfy { $0.hasPrefix("ensureAccount") })
         #expect(rig.service.state == .notOnline)
     }
 
@@ -170,6 +173,8 @@ struct PublishingServiceTests {
         rig.service.start(userID: userID)
         await rig.service.goOnlineAsync()
         rig.source.update { $0.setup.slug = "maria-silva" }
+        // Her own choice on this device (Share your link): only that is claimed over the server's address (D205).
+        rig.service.chooseAddress("maria-silva")
         await rig.service.retryAsync()
         #expect(await rig.repository.claimedSlugs == ["maria", "maria-silva"])
         let calls = await rig.repository.calls

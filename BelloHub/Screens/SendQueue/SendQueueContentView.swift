@@ -13,6 +13,8 @@ struct SendQueueContentView: View {
     @State private var viewModel: SendQueueViewModel
     @State private var oneByOne: SendQueueRun?
     @State private var showsLeftBehind = false
+    /// A "Follow-up photos" row: its form's send sheet (P8).
+    @State private var formLinkItem: SendQueueItem?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
 
@@ -52,6 +54,7 @@ struct SendQueueContentView: View {
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .sendOneByOne(item: $oneByOne)
+        .sendQueueFormLink($formLinkItem)
     }
 
     // MARK: - Sections
@@ -140,6 +143,14 @@ struct SendQueueContentView: View {
     }
 
     private func act(on item: SendQueueItem, style: SendQueueRow.Style) {
+        if item.kind.opensFormLink, item.hasPhone {
+            switch style {
+            case .waiting, .leftBehind:
+                formLinkItem = item
+                return
+            case .later, .done: break
+            }
+        }
         switch style {
         case .waiting:
             if item.hasPhone {

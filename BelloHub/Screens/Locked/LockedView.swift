@@ -13,7 +13,6 @@ struct LockedView: View {
     let onSignOut: () -> Void
 
     @Environment(AppLockService.self) private var lock
-    @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isLaunchOpening) private var isLaunchOpening
@@ -21,8 +20,8 @@ struct LockedView: View {
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
-    @State private var showsRestore = false
     @State private var showsWayOut = false
+    @State private var confirmsOtherKey = false
 
     var body: some View {
         // A scroll view with a minimum height of the screen: the spacers still push the button to the bottom, and
@@ -34,14 +33,6 @@ struct LockedView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .background(Palette.bg)
-        .belloSheet(isPresented: $showsRestore) {
-            if let recoveryKey {
-                RestoreKeySheet(service: recoveryKey) {
-                    showsRestore = false
-                    Task { await lock.unlock() }
-                }
-            }
-        }
         .task(id: canPrompt) {
             guard canPrompt, !didAutoPrompt else { return }
             didAutoPrompt = true
@@ -66,15 +57,13 @@ struct LockedView: View {
                     .multilineTextAlignment(.center)
             }
             if let failure = lock.failure { failureNotice(failure) }
-            if lock.failure == .keyMissing, recoveryKey != nil {
-                // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
-                // main action; the 12 words of 7.9 are the secondary way for an iPhone that cannot get it from there.
+            if lock.failure?.needsKey == true {
+                // Her key arrives with iCloud Keychain (D63), so Unlock, which reads it again, is the way in. No words
+                // to type any more (D203).
                 FooterNote(text: "locked.noWords", icon: .lock)
                     .accessibilityIdentifier("locked.noWords")
-                Button { showsRestore = true } label: { Text("locked.restoreKey") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("locked.restoreKeyButton")
             }
+            if lock.failure == .keyMismatch { continueWithThisKey }
             Spacer(minLength: Spacing.xl)
             actions
         }
@@ -83,6 +72,24 @@ struct LockedView: View {
     }
 
     // MARK: - Parts
+
+    /// D201: the way on when her other key never arrives, so a lost key never shuts her out of a working iPhone. Its
+    /// records stay sealed in the vault (nothing is erased); a native confirmation says what that means first.
+    private var continueWithThisKey: some View {
+        Button { confirmsOtherKey = true } label: { Text("locked.keyMismatch.continue") }
+            .buttonStyle(.belloTertiary)
+            .disabled(lock.isAuthenticating)
+            .accessibilityIdentifier("locked.keyMismatch.continueButton")
+            .anchoredConfirmation(Text("locked.keyMismatch.confirm.title"), isPresented: $confirmsOtherKey) {
+                Button { Task { await lock.openKeepingSealedRecords() } } label: {
+                    Text("locked.keyMismatch.confirm.action")
+                }
+                .accessibilityIdentifier("locked.keyMismatch.confirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("locked.keyMismatch.confirm.message")
+            }
+    }
 
     private var lockSeal: some View {
         Image(icon: .lock)
@@ -175,15 +182,22 @@ struct LockedView: View {
         toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
-    /// A missing key blocks the way in (a card); a face not recognized only asks her to try again (a line, D125).
+    /// A missing or wrong key blocks the way in (a card); a face not recognized only asks her to try again (a line,
+    /// D125).
     @ViewBuilder
     private func failureNotice(_ failure: UnlockFailure) -> some View {
-        if failure == .keyMissing {
+        switch failure {
+        case .keyMissing:
             InlineNotice(
                 style: .warning, title: "locked.error.keyMissing.title", message: "locked.error.keyMissing.message"
             )
             .accessibilityIdentifier("locked.error")
-        } else {
+        case .keyMismatch:
+            InlineNotice(
+                style: .warning, title: "locked.error.keyMismatch.title", message: "locked.error.keyMismatch.message"
+            )
+            .accessibilityIdentifier("locked.error.keyMismatch")
+        case .notRecognized:
             StatusLine(
                 title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
                 icon: .info
@@ -197,6 +211,5 @@ struct LockedView: View {
     let keys = KeyManager()
     LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
-        .environment(RecoveryKeyService(keyManager: keys))
         .environment(ToastService())
 }

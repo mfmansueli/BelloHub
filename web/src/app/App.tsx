@@ -8,11 +8,6 @@ import { api } from '../api/client';
 import type { PublicProfile } from '../api/types';
 import { FullState } from '../components/Feedback';
 import { Footer, Screen, Title, useDocumentTitle } from '../components/Layout';
-import { ManagePage } from '../routes/manage/ManagePage';
-import { ReschedulePage } from '../routes/manage/ReschedulePage';
-import { CancelPage } from '../routes/manage/CancelPage';
-import { PortalPage } from '../routes/portal/PortalPage';
-import { RebookPage } from '../routes/portal/RebookPage';
 import { BookingHome } from '../routes/booking/BookingHome';
 import { ConfirmedStep } from '../routes/booking/ConfirmedStep';
 import { FindPage } from '../routes/booking/FindPage';
@@ -31,6 +26,7 @@ import type * as IntakeModule from '../routes/form/IntakePage';
 import type * as CheckInModule from '../routes/checkin/CheckInPage';
 import type * as MyDataModule from '../routes/data/MyDataPage';
 import type * as FormLinkModule from '../routes/form/FormLinkPage';
+import type * as TokenPagesModule from './tokenPages';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
@@ -42,6 +38,7 @@ const loadIntake = (): Promise<typeof IntakeModule> => import('../routes/form/In
 const loadCheckIn = (): Promise<typeof CheckInModule> => import('../routes/checkin/CheckInPage');
 const loadMyData = (): Promise<typeof MyDataModule> => import('../routes/data/MyDataPage');
 const loadFormLink = (): Promise<typeof FormLinkModule> => import('../routes/form/FormLinkPage');
+const loadTokenPages = (): Promise<typeof TokenPagesModule> => import('./tokenPages');
 
 function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugStep }): JSX.Element {
   switch (step) {
@@ -101,15 +98,20 @@ function NotFound(): JSX.Element {
 
 function ManageView({ token, step }: { token: string; step: 'manage' | 'reschedule' | 'cancel' }): JSX.Element {
   return (
-    <TokenLayout load={() => api.getBooking(token)} deps={[token, step]} professionalOf={(booking) => booking.professional}>
-      {(booking, _update, reload) => {
+    // The pages' code arrives beside the booking, behind the same skeleton (src/app/tokenPages.ts).
+    <TokenLayout
+      load={() => Promise.all([api.getBooking(token), loadTokenPages()]).then(([booking, pages]) => ({ booking, pages }))}
+      deps={[token, step]}
+      professionalOf={({ booking }) => booking.professional}
+    >
+      {({ booking, pages }, _update, reload) => {
         switch (step) {
           case 'manage':
-            return <ManagePage token={token} booking={booking} reload={reload} />;
+            return <pages.ManagePage token={token} booking={booking} reload={reload} />;
           case 'reschedule':
-            return <ReschedulePage token={token} booking={booking} />;
+            return <pages.ReschedulePage token={token} booking={booking} />;
           case 'cancel':
-            return <CancelPage token={token} booking={booking} />;
+            return <pages.CancelPage token={token} booking={booking} />;
         }
       }}
     </TokenLayout>
@@ -118,8 +120,12 @@ function ManageView({ token, step }: { token: string; step: 'manage' | 'reschedu
 
 function PortalView({ token }: { token: string }): JSX.Element {
   return (
-    <TokenLayout load={() => api.getPortal(token)} deps={[token]} professionalOf={(portal) => portal.professional}>
-      {(portal) => <PortalPage token={token} portal={portal} />}
+    <TokenLayout
+      load={() => Promise.all([api.getPortal(token), loadTokenPages()]).then(([portal, pages]) => ({ portal, pages }))}
+      deps={[token]}
+      professionalOf={({ portal }) => portal.professional}
+    >
+      {({ portal, pages }) => <pages.PortalPage token={token} portal={portal} />}
     </TokenLayout>
   );
 }
@@ -148,7 +154,7 @@ function RouteView({ route }: { route: Route }): JSX.Element {
         case 'cancel':
           return <ManageView token={route.token} step={route.step} />;
         case 'rebook':
-          return <RebookPage token={route.token} kind="manage" />;
+          return <LazyPage key="rebook" load={loadTokenPages}>{({ RebookPage }) => <RebookPage token={route.token} kind="manage" />}</LazyPage>;
         case 'form':
           return <LazyPage key="form" load={loadIntake}>{({ IntakePage }) => <IntakePage token={route.token} />}</LazyPage>;
         case 'checkin':
@@ -158,7 +164,7 @@ function RouteView({ route }: { route: Route }): JSX.Element {
       }
       break;
     case 'portal':
-      return route.step === 'home' ? <PortalView token={route.token} /> : <RebookPage token={route.token} kind="portal" />;
+      return route.step === 'home' ? <PortalView token={route.token} /> : <LazyPage key="rebook" load={loadTokenPages}>{({ RebookPage }) => <RebookPage token={route.token} kind="portal" />}</LazyPage>;
     case 'formLink':
       return <LazyPage key="formLink" load={loadFormLink}>{({ FormLinkPage }) => <FormLinkPage token={route.token} />}</LazyPage>;
   }

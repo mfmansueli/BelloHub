@@ -10,6 +10,7 @@ import type { Deps } from '../app/Deps.js';
 import { recordAudit } from './audit.js';
 import { clearAttempt } from './bookingAttempts.js';
 import { sendBookingEmail } from './bookingEmails.js';
+import { consentPagesPrefix } from './consentPages.js';
 import type { AccountDoc, BookingDoc, InboxItemDoc, PublicProfileDoc } from './docs.js';
 import { C } from './docs.js';
 import { dataOf, refs, ts } from './store.js';
@@ -240,6 +241,12 @@ export async function cascadeDeleteAccount(deps: Deps, uid: string): Promise<voi
   let page: string | undefined;
   do {
     const listed = await deps.blobs.list(`inbox/${uid}/`, page);
+    for (const path of listed.paths) await deps.blobs.delete(path);
+    page = listed.next;
+  } while (page);
+  // D229: the pages of her consent documents.
+  do {
+    const listed = await deps.blobs.list(consentPagesPrefix(uid), page);
     for (const path of listed.paths) await deps.blobs.delete(path);
     page = listed.next;
   } while (page);

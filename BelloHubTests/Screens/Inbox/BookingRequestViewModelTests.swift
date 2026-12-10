@@ -192,6 +192,22 @@ struct BookingRequestViewModelTests {
         #expect(model.phase == .open)
     }
 
+    @Test("S5: an answer refused because her other device declined first shows that answer and says so")
+    func answeredOnAnotherDevice() async throws {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        var declined = try #require(model.booking)
+        declined.status = .declined
+        declined.pendingReason = nil
+        declined.updatedAt = TestClock.now
+        await rig.repository.replace(declined)
+        await rig.repository.setWriteFailure(.rejected)
+        model.approve()
+        #expect(await Wait.untilMain { model.phase == .declined })
+        #expect(model.answeredElsewhere)
+        #expect(model.errorMessage == nil, "not the old \"could not be read\" line")
+    }
+
     @Test("An unknown booking is missing once the first sync is done")
     func missing() async {
         let rig = InboxRig(repository: FakeInboxRepository())
@@ -251,4 +267,5 @@ struct BookingRequestViewModelTests {
         #expect(model.unverifiedBadge == nil)
         #expect(model.showsReason)
     }
+
 }

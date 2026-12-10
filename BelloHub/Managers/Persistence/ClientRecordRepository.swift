@@ -9,4 +9,9 @@ protocol ClientRecordRepository: ClientRepository, AgendaRepository, TreatmentRe
                                  FormTemplateRepository, CatalogRepository, BookingSetupRepository,
                                  TimeBlockRepository, MessageLogRepository, VaultWipingRepository,
                                  OptionRepository, CheckinRepository, AvatarPhotoRepository,
-                                 FormLinkRepository, CustomFormRepository, ClientFileRepository {}
+                                 FormLinkRepository, CustomFormRepository, ClientFileRepository,
+                                 SharedEntryRepository, DuplicateMergeRepository {
+    /// Returns once every write already asked of the repository has run (the app is leaving the foreground:
+    /// `VaultService.keepPendingWritesAlive`).
+    func drainWrites() async
+}

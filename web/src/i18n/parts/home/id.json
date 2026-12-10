@@ -1,0 +1,16 @@
+{
+  "addr.title": "Alamat Anda",
+  "addr.street": "Jalan dan nomor",
+  "addr.extra": "Unit, lantai",
+  "addr.area": "Kelurahan",
+  "addr.city": "Kota",
+  "addr.postal": "Kode pos",
+  "addr.required": "Isi kolom ini.",
+  "addr.postalInvalid": "Periksa kode pos.",
+  "addr.sealed": "Alamat Anda disegel: hanya {name} yang bisa membacanya.",
+  "addr.outside": "Mungkin di luar area {name}. {name} akan memberi tahu Anda.",
+  "addr.notSent": "Alamat Anda tidak sampai ke {name}.",
+  "addr.change": "Ubah alamat",
+  "addr.notes": "Petunjuk arah",
+  "addr.remember": "Ingat di perangkat ini"
+}

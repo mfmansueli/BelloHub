@@ -17,6 +17,14 @@ extension ClientProfileView {
         )
     }
 
+    /// Documents' "Waiting" (P6, A23a): the waiting links, then the ones that expired lately with nothing back.
+    var documentLinks: [ClientFormLinkStatus] {
+        ClientFormAnswers.documentLinks(
+            formLinkService?.links ?? [], clientID: viewModel.clientID, now: Date(),
+            title: { FormLinkWords.title(of: $0, locale: locale) }
+        )
+    }
+
     /// One line per answer to her forms, with her result once reviewed.
     var formAnswers: [ClientFormAnswerLine] {
         ClientFormAnswers.lines(
@@ -43,5 +51,22 @@ extension ClientProfileView {
             return
         }
         onRecordSheet(.sendForm(clientID: viewModel.clientID, linkID: link?.id))
+    }
+
+    /// A30 (D237): "Send health form" for a client she just saved, on her record's first screen.
+    @ViewBuilder
+    func healthFormStep(_ snapshot: ClientProfileSnapshot) -> some View {
+        if let onHealthFormStep {
+            HealthFormNextStepCard(
+                firstName: snapshot.client.firstName, identifierPrefix: "clientProfile",
+                onSend: {
+                    onAgendaSheet(.clientMessage(ClientMessageRequest(
+                        clientID: viewModel.clientID, kind: .healthForm(appointmentID: nil)
+                    )))
+                    onHealthFormStep()
+                },
+                onLater: onHealthFormStep
+            )
+        }
     }
 }

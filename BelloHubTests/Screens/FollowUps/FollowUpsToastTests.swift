@@ -34,7 +34,8 @@ struct FollowUpsToastTests {
         await Wait.untilMain { !digest.isLoading && digest.clients.count == 2 && !digest.services.isEmpty }
         let suite = "queue-toast-\(UUID().uuidString)"
         let queue = FollowUpQueueService(
-            defaults: UserDefaults(suiteName: suite) ?? .standard, vault: world.vault, now: { TestClock.now }
+            vault: world.vault, sendQueue: SendQueueService(vault: world.vault, now: { TestClock.now }),
+            now: { TestClock.now }
         )
         queue.start(userID: "user-1")
         let toasts = ToastRig()

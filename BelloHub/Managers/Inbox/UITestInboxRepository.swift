@@ -17,7 +17,9 @@ import UIKit
 /// one made without the e-mail code ("Confirm on WhatsApp", verify-fallback). `-uiInbox linkVisit` serves only Bianca's
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
-/// `-uiInbox homeVisit` serves only Bianca's booking, as a home visit (D116).
+/// `-uiInbox clientMovesOnTheWeb` moves it to the next day while the app stays open (D202).
+/// `-uiInbox homeVisit` serves only Bianca's booking, as a home visit (D116); `-uiInbox homeVisitAddress` adds the
+/// address she sent sealed (D236).
 /// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
 /// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
 /// (flow-mailbox); `-uiInbox mailboxRefusesDeletion` is the same, and refuses the first client-data deletion for good
@@ -26,30 +28,6 @@ import UIKit
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
-    enum Scenario: String {
-        case fixtures
-        case newClientHeld
-        case unverified
-        case linkVisit
-        case clientOnTheWeb
-        case refusesMove
-        /// Only Bianca's booking, a home visit (D116).
-        case homeVisit
-        /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
-        /// to delete her data and a health form no booking on the phone matches.
-        case mailbox
-        /// `mailbox`, with the first `deleteClientServerData` refused for good (D74).
-        case mailboxRefusesDeletion
-        /// `fixtures` plus two photos Helena sent after booking (D177): the first becomes her photo, the second waits
-        /// as an offer on her record.
-        case clientPhoto
-
-        /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
-        var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit].contains(self) }
-        /// What clients sent (flow-mailbox) is served.
-        var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }
-    }
-
     private let scenario: Scenario
     private let publicKey: @Sendable @MainActor () throws -> InboxPublicKey
     private let now: Date
@@ -61,6 +39,8 @@ actor UITestInboxRepository: InboxRepository {
     /// `mailboxRefusesDeletion`: the first deletion was refused, so the next ones go through.
     private var refusedDeletion = false
     private(set) var acknowledged: [String] = []
+    /// `clientMovesOnTheWeb`: when the app first read the bookings.
+    private var firstBookingsRead: Date?
     private(set) var devices: [String] = []
     /// What the app last sent with `setHoldNewClients` (D61).
     private(set) var holdsNewClients: Bool?
@@ -76,7 +56,7 @@ actor UITestInboxRepository: InboxRepository {
         self.now = now
         if scenario.isLinkVisitOnly {
             var visit = UITestInboxFixtures.linkVisit(now: now)
-            visit.atClientHome = scenario == .homeVisit
+            visit.atClientHome = [.homeVisit, .homeVisitAddress].contains(scenario)
             bookings = [visit]
             requests = []
             waitlist = []
@@ -108,7 +88,12 @@ actor UITestInboxRepository: InboxRepository {
     // MARK: - Reads
 
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking] {
-        bookings.filter { $0.startsAt >= since }
+        if scenario == .clientMovesOnTheWeb {
+            let first = firstBookingsRead ?? Date()
+            firstBookingsRead = first
+            bookings = UITestInboxFixtures.movedWhileTheAppIsOpen(bookings, firstRead: first, now: Date())
+        }
+        return bookings.filter { $0.startsAt >= since }
     }
 
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { requests }
@@ -122,21 +107,11 @@ actor UITestInboxRepository: InboxRepository {
     }
 
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
-        if !sealed, !scenario.isLinkVisitOnly {
+        if !sealed, scenario == .homeVisitAddress || !scenario.isLinkVisitOnly {
             sealed = true
             if let published = try? await publicKey(), let raw = Data(base64URL: published.pub),
                let key = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: raw) {
-                let form = UITestInboxFixtures.SealedFixture(
-                    id: UITestInboxFixtures.intakeItemID, kind: .intake, bookingID: UITestInboxFixtures.helenaBookingID,
-                    minutesAgo: 10, plaintext: UITestInboxFixtures.intakePlaintext(now: now)
-                )
-                seal(form, to: key)
-                if scenario.servesMailbox {
-                    for item in UITestInboxFixtures.mailboxItems(now: now) { seal(item, to: key) }
-                }
-                if scenario == .clientPhoto {
-                    for item in UITestClientPhotoFixtures.items(now: now) { seal(item, to: key) }
-                }
+                for fixture in sealedFixtures() { seal(fixture, to: key) }
             }
         }
         return items
@@ -162,6 +137,13 @@ actor UITestInboxRepository: InboxRepository {
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        if scenario == .answeredElsewhere {
+            // Her other device declined first; the server takes only the first answer.
+            bookings[index].status = .declined
+            bookings[index].pendingReason = nil
+            bookings[index].updatedAt = Date()
+            throw BookingRepositoryError.rejected
+        }
         bookings[index].status = approve ? .confirmed : .declined
         bookings[index].pendingReason = nil
         bookings[index].updatedAt = Date()
@@ -331,6 +313,21 @@ actor UITestInboxRepository: InboxRepository {
 
     func unregisterDevice(fcmToken: String) async throws {
         devices.removeAll { $0 == fcmToken }
+    }
+}
+
+extension UITestInboxRepository {
+    /// What the scenario's clients sealed: Helena's health form (and the mailbox items or her photos when asked), or
+    /// only Bianca's address for `homeVisitAddress`.
+    private func sealedFixtures() -> [UITestInboxFixtures.SealedFixture] {
+        if scenario == .homeVisitAddress { return [UITestInboxFixtures.homeVisitAddress(now: now)] }
+        var fixtures = [UITestInboxFixtures.SealedFixture(
+            id: UITestInboxFixtures.intakeItemID, kind: .intake, bookingID: UITestInboxFixtures.helenaBookingID,
+            minutesAgo: 10, plaintext: UITestInboxFixtures.intakePlaintext(now: now)
+        )]
+        if scenario.servesMailbox { fixtures += UITestInboxFixtures.mailboxItems(now: now) }
+        if scenario == .clientPhoto { fixtures += UITestClientPhotoFixtures.items(now: now) }
+        return fixtures
     }
 }
 #endif

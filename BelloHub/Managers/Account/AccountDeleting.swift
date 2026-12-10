@@ -9,7 +9,7 @@
 /// device half (vault, key, session) is `AccountService`'s and runs only after this answered without throwing.
 protocol AccountDeleting: Sendable {
     func deleteAccount(_ request: AccountDeletionRequest) async throws -> AccountDeletionOutcome
-    /// The confirmed online visits still to come that deleting would cancel, each client told by e-mail
-    /// (`previewAccountDeletion`, ENTRY-04). Read-only on the server.
-    func upcomingBookingsToCancel() async throws -> Int
+    /// The confirmed online visits still to come that deleting would cancel, each client told by e-mail (ENTRY-04), and
+    /// how many of her devices are signed in (L3): `previewAccountDeletion`. Read-only on the server.
+    func deletionPreview() async throws -> AccountDeletionPreview
 }

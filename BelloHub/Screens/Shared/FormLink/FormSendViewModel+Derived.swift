@@ -7,9 +7,10 @@ import Foundation
 
 /// What the send sheet reads from its state: the link on the status, whether a link can be made, and what is said.
 extension FormSendViewModel {
-    /// The link on the status, as the service has it now (shared, answered).
+    /// The link on the status, as the service has it now (shared, answered); or the one on its way to her chat, whose
+    /// message, address and share it is while the list stays on screen (D220).
     var link: FormLink? {
-        guard case .link(let id) = phase else { return nil }
+        guard case .link(let id) = phase else { return sendingLinkID.flatMap(links.link(id:)) }
         return links.link(id: id)
     }
 

@@ -129,7 +129,7 @@ struct RecordExportDocumentBuilder {
     }
 
     private func linkProof(_ consent: ConsentRecord) -> [RecordExportDocument.Item] {
-        guard consent.source == .link else { return [] }
+        guard consent.source.isSignedByClient else { return [] }
         var items: [RecordExportDocument.Item] = []
         if let name = consent.signedName {
             items.append(.line(label: resolve("exportRecord.doc.signedBy"), value: name))

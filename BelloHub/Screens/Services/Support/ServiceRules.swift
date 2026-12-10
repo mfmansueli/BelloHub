@@ -83,6 +83,7 @@ enum ServiceRules {
             followUpWeeks: draft.followUpWeeks,
             remindBeforeAfterPhotos: draft.remindsPhotos,
             aftercareTemplate: draft.sharesAftercare ? aftercare : nil,
+            suggestedConsentID: draft.suggestedConsentID,
             isActive: draft.isActive,
             position: existing?.position ?? PositionRules.next(after: services),
             contraindications: unique(draft.contraindications),

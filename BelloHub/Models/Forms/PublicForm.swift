@@ -29,6 +29,12 @@ struct PublicForm: Hashable, Codable, Sendable {
         let photo: FormPhotoRequest?
         /// Only on a file request: how many.
         let file: FormFileRequest?
+        /// Only on a section heading: its level (form import fidelity, C1).
+        let section: FormSectionHeading?
+        /// Only on a text question: long, date, phone or e-mail (C3).
+        let input: FormTextInput?
+        /// Only on a choice that takes a few words of details (C3); absent rather than false.
+        let asksDetails: Bool?
     }
 
     let formID: UUID
@@ -42,12 +48,15 @@ struct PublicForm: Hashable, Codable, Sendable {
         version = form.version
         title = form.title
         details = form.details
-        questions = form.questions.map { original in
+        // Her own fields ("For office use", C6) never reach the client's page.
+        questions = form.questions.filter { !$0.isForProfessional }.map { original in
             let question = FormRequestRules.normalized(original)
             return Question(
-                id: question.id, text: question.text, kind: question.kind, isRequired: question.isRequired,
+                id: question.id, text: question.text, kind: question.kind,
+                isRequired: question.kind.isSection ? false : question.isRequired,
                 options: question.kind.hasOptions ? question.options.map { Option(id: $0.id, text: $0.text) } : [],
-                photo: question.photo, file: question.file
+                photo: question.photo, file: question.file, section: question.section,
+                input: question.input, asksDetails: question.asksDetails ? true : nil
             )
         }
     }

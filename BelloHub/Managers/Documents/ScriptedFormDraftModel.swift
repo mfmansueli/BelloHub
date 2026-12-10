@@ -6,17 +6,15 @@
 #if DEBUG
 import Foundation
 
-/// `-uiFormModel scripted`: an "Apple Intelligence" that is available and turns every line ending in "?" into a
-/// question, the skin-type line into one choice, so a UI test can walk the AI path on a simulator. DEBUG only.
+/// `-uiFormModel scripted`: an "Apple Intelligence" that is available and decides every flagged item the same way
+/// (one answer; a line is a question), so a UI test can walk the model's path on a simulator. DEBUG only.
 struct ScriptedFormDraftModel: FormDraftModel {
     func availability(for locale: Locale) -> FormDraftModelAvailability { .available }
 
-    func questions(from lines: [String], locale: Locale) async throws -> [CustomFormQuestion] {
-        FormImportRules.draft(from: lines).questions.map { item in
-            var question = item.question
-            // What the model adds over the rule: a text answer that lists choices becomes several choices.
-            if question.kind == .singleChoice { question.kind = .multipleChoice }
-            return question
+    func decide(_ checks: [FormDraftCheck], locale: Locale) async throws -> [FormDraftVerdict] {
+        try? await Task.sleep(for: .milliseconds(300))
+        return checks.map { check in
+            FormDraftVerdict(index: check.index, choice: check.question == .oneOrSeveral ? .one : .question)
         }
     }
 }

@@ -165,7 +165,7 @@ struct MailboxAlertsTests {
         #expect(AlertsFocus.recordsOwed.anchor != AlertsFocus.mailboxItem(id: "ck-1").anchor)
     }
 
-    @Test("Handling a card acknowledges it on the server: messages are handled, unopened items dismissed")
+    @Test("Handling a card: a message is acknowledged on the server; an unopened item leaves the list only (D201)")
     func resolveAcknowledges() async throws {
         let rig = try await MailboxRig.make()
         defer { rig.cleanUp() }
@@ -188,10 +188,8 @@ struct MailboxAlertsTests {
 
         #expect(viewModel.mailboxAlerts.isEmpty)
         let repository = rig.repository
-        #expect(await Wait.until {
-            let writes = await repository.writes
-            return writes.contains("acknowledgeMailboxItem:dr-1") && writes.contains("acknowledgeMailboxItem:u-1")
-        })
+        #expect(await Wait.until { await repository.writes.contains("acknowledgeMailboxItem:dr-1") })
+        #expect(!(await repository.writes.contains("acknowledgeMailboxItem:u-1")), "her other iPhone may open it")
     }
 
     @Test("Keeping a check-in puts the note and the photo in the record, then acknowledges it (FT-10)")

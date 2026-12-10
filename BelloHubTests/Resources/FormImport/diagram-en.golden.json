@@ -1,0 +1,29 @@
+{
+ "file": "diagram-en.pdf",
+ "source": "textPDF",
+ "title": "Body treatment intake",
+ "items": [
+  {
+   "kind": "text",
+   "text": "Which area would you like to treat?"
+  },
+  {
+   "kind": "text",
+   "text": "Mark on the diagram where you feel tension or pain.",
+   "input": "long",
+   "review": "diagram"
+  },
+  {
+   "kind": "photo",
+   "text": "Mark on the diagram where you feel tension or pain.",
+   "count": 1,
+   "required": false,
+   "addition": true,
+   "review": "diagram"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Have you had a massage in the last month?"
+  }
+ ]
+}

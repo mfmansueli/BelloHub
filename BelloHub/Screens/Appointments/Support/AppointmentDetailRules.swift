@@ -26,6 +26,12 @@ enum AppointmentDetailRules {
         !clientHasPhoto && (appointment.status.holdsTime || appointment.status == .completed)
     }
 
+    /// "Consent · Signed" says a consent of hers is signed; while the one her service suggests still waits for a
+    /// signature (P8, F13) that line would read as if it were, so the card's row for it speaks alone.
+    static func showsSignedConsent(_ checklist: PreVisitChecklist) -> Bool {
+        !checklist.care.actionable.contains(where: \.isSuggested)
+    }
+
     /// "{service} does not ask for a patch test" is a fact of her catalog with nothing to do: no line (D125, D127).
     static func showsPatchTestLine(_ status: PatchTestStatus) -> Bool {
         if case .notRequired = status { return false }

@@ -31,6 +31,7 @@ import { HomeVisitCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
 import { linkBase } from '../../lib/config';
 import { whatsAppUrl } from '../../lib/whatsapp';
+import { HomeAddressSend } from './HomeAddressSend';
 import { PhotoOffer } from './PhotoOffer';
 import { draftChoice } from '../../app/booking/choice';
 
@@ -140,7 +141,11 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="meta tn">{`${format.longDate(result.startsAt)} · ${format.time(result.startsAt)}`}</p>
         </section>
 
-        {isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
+        {isHomeVisit(result) ? (
+          <HomeVisitCard>
+          <HomeAddressSend slug={profile.slug} firstName={profile.firstName} country={profile.regionCode} inboxKey={profile.inboxKey} manageToken={result.manageToken} bookingId={result.bookingId} address={draft.address} />
+        </HomeVisitCard>
+        ) : null}
 
         {result.requestExpiresAt === undefined ? null : (
           <StatusLine icon="clock" testId="request-expires">
@@ -177,7 +182,11 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
       )}
 
       {/* D116: the server's answer says it is a home visit (on a home-visits-only page the draft never chose it). */}
-      {result.status === 'pendingApproval' && isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
+      {result.status === 'pendingApproval' && isHomeVisit(result) ? (
+        <HomeVisitCard>
+          <HomeAddressSend slug={profile.slug} firstName={profile.firstName} country={profile.regionCode} inboxKey={profile.inboxKey} manageToken={result.manageToken} bookingId={result.bookingId} address={draft.address} />
+        </HomeVisitCard>
+      ) : null}
 
       <StatusLine tone="success" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}

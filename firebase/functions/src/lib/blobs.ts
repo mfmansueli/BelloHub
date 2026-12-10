@@ -5,6 +5,8 @@ import { getStorage } from 'firebase-admin/storage';
 export interface BlobStore {
   put(path: string, data: Buffer, contentType: string): Promise<void>;
   get(path: string): Promise<Buffer | null>;
+  /** Whether an object is there, without reading it. */
+  exists(path: string): Promise<boolean>;
   /** Idempotent: a missing object is not an error. */
   delete(path: string): Promise<void>;
   /** One page of object paths under `prefix`. */
@@ -34,6 +36,11 @@ export class GcsBlobStore implements BlobStore {
     if (!exists) return null;
     const [contents] = await file.download();
     return contents;
+  }
+
+  async exists(path: string): Promise<boolean> {
+    const [exists] = await this.bucket().file(path).exists();
+    return exists;
   }
 
   async delete(path: string): Promise<void> {

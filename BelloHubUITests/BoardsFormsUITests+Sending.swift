@@ -64,7 +64,7 @@ extension BoardsFormsUITests {
         let app = launch(plan: "none")
         openForms(app)
         shot(app, "12B", "forms.ended")
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         shot(app, "12A", "paywall.closeButton")
         app.tapButton("paywall.closeButton")
         _ = app.buttons["paywall.closeButton"].waitToVanish(timeout: 5)

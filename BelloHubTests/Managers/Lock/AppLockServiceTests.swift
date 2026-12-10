@@ -10,7 +10,7 @@ import Testing
 @MainActor
 @Suite("AppLockService")
 struct AppLockServiceTests {
-    private struct Rig {
+    struct Rig {
         let lock: AppLockService
         let keys: KeyManager
         let biometrics: FakeBiometrics
@@ -19,38 +19,41 @@ struct AppLockServiceTests {
         let suite: String
     }
 
-    private func makeRig(
-        _ results: [BiometricResult] = [.success], seed: Data? = Data(repeating: 9, count: 16)
+    func makeRig(
+        _ results: [BiometricResult] = [.success], seed: Data? = Data(repeating: 9, count: 16),
+        keyCheck: FakeVaultKeyCheck? = nil
     ) -> Rig {
         let suite = "test.lock.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let keys = KeyManager(store: InMemoryKeyStore(seed: seed))
         let biometrics = FakeBiometrics(results)
         let clock = MutableClock()
-        let lock = AppLockService(keyManager: keys, biometrics: biometrics, defaults: defaults) { clock.now }
+        let lock = AppLockService(keyManager: keys, keyCheck: keyCheck, biometrics: biometrics, defaults: defaults) {
+            clock.now
+        }
         return Rig(lock: lock, keys: keys, biometrics: biometrics, clock: clock, defaults: defaults, suite: suite)
     }
 
     @Test("A cold launch of a set-up workspace is locked and has no keys in memory")
-    func coldLaunch() throws {
+    func coldLaunch() async throws {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         try rig.keys.prepare(createIfMissing: false)
         #expect(rig.keys.status == .unlocked)
 
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
 
         #expect(rig.lock.isLocked)
         #expect(rig.keys.status == .locked)
     }
 
     @Test("A cold launch with the lock turned off opens straight away")
-    func coldLaunchDisabled() {
+    func coldLaunchDisabled() async {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         rig.defaults.set(false, forKey: DefaultsKey.lockEnabled)
 
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
 
         #expect(!rig.lock.isLocked)
         #expect(rig.keys.status == .unlocked)
@@ -61,7 +64,7 @@ struct AppLockServiceTests {
     func unlockSuccess() async {
         let rig = makeRig([.success])
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
 
         await rig.lock.unlock()
 
@@ -74,7 +77,7 @@ struct AppLockServiceTests {
     func unlockFailure() async {
         let rig = makeRig([.failed, .cancelled, .success])
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
 
         await rig.lock.unlock()
         #expect(rig.lock.isLocked)
@@ -93,7 +96,7 @@ struct AppLockServiceTests {
     func unavailable() async {
         let rig = makeRig([.unavailable])
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         await rig.lock.unlock()
         #expect(!rig.lock.isLocked)
     }
@@ -102,7 +105,7 @@ struct AppLockServiceTests {
     func keyMissing() async {
         let rig = makeRig([.success], seed: nil)
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
 
         await rig.lock.unlock()
 
@@ -116,7 +119,7 @@ struct AppLockServiceTests {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         rig.defaults.set(60, forKey: DefaultsKey.lockGraceSeconds)
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         await rig.lock.unlock()
         #expect(!rig.lock.isLocked)
 
@@ -133,7 +136,7 @@ struct AppLockServiceTests {
     }
 
     @Test("The default grace is five minutes, a stored choice is kept, and a bad stored value is ignored")
-    func graceSetting() {
+    func graceSetting() async {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         #expect(rig.lock.graceSeconds == 300)
@@ -149,7 +152,7 @@ struct AppLockServiceTests {
     func defaultGraceIsFiveMinutes() async {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         await rig.lock.unlock()
 
         rig.lock.sceneDidLeave()
@@ -172,16 +175,16 @@ struct AppLockServiceTests {
         rig.lock.lockNow()
         #expect(rig.lock.isLocked)
 
-        rig.lock.openAfterSignIn()
+        await rig.lock.openAfterSignIn()
         #expect(!rig.lock.isLocked)
         #expect(rig.biometrics.calls == 0)
     }
 
     @Test("Leaving while already locked changes nothing")
-    func leaveWhileLocked() {
+    func leaveWhileLocked() async {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         rig.lock.sceneDidLeave()
         rig.clock.advance(by: 9_999)
         rig.lock.sceneDidReturn()
@@ -192,7 +195,7 @@ struct AppLockServiceTests {
     func sheetWithoutBackground() async {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         await rig.lock.unlock()
         #expect(!rig.lock.isLocked)
 
@@ -207,7 +210,7 @@ struct AppLockServiceTests {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         rig.defaults.set(60, forKey: DefaultsKey.lockGraceSeconds)
-        rig.lock.prepareForLaunch()
+        await rig.lock.prepareForLaunch()
         await rig.lock.unlock()
 
         rig.lock.sceneDidLeave()

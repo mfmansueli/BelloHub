@@ -1,0 +1,16 @@
+{
+  "addr.title": "Il tuo indirizzo",
+  "addr.street": "Via e numero civico",
+  "addr.extra": "Interno, piano",
+  "addr.area": "Quartiere",
+  "addr.city": "Città",
+  "addr.postal": "CAP",
+  "addr.required": "Compila questo campo.",
+  "addr.postalInvalid": "Controlla il CAP.",
+  "addr.sealed": "Il tuo indirizzo è sigillato: solo {name} può leggerlo.",
+  "addr.outside": "Potrebbe essere fuori dalla zona di {name}. {name} ti farà sapere.",
+  "addr.notSent": "Il tuo indirizzo non è arrivato a {name}.",
+  "addr.change": "Cambia indirizzo",
+  "addr.notes": "Come arrivare",
+  "addr.remember": "Ricorda su questo dispositivo"
+}

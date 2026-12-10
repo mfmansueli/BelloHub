@@ -15,7 +15,7 @@ struct FollowUpQueuePlanTests {
 
     private func queue(
         _ visits: [Appointment], clients: [Client], plans: [SessionPlan],
-        decisions: [String: FollowUpDecision] = [:]
+        decisions: [String: SendQueueDecision] = [:]
     ) -> FollowUpQueue {
         let digest = AgendaDigest.make(
             AgendaDigest.Input(
@@ -90,11 +90,11 @@ struct FollowUpQueuePlanTests {
     func setAside() {
         let world = world()
         let (ana, plan, visits) = (world.ana, world.plan, world.visits)
-        let decisions = ["planSession:\(plan.id):3": FollowUpDecision(snoozedUntil: TestClock.days(7))]
+        let decisions = ["planSession:\(plan.id):3": SendQueueDecision(snoozedUntil: TestClock.days(7))]
 
         #expect(queue(visits, clients: [ana], plans: [plan], decisions: decisions).rows.isEmpty)
         #expect(queue(visits, clients: [ana], plans: [plan], decisions: [
-            "planSession:\(plan.id):2": FollowUpDecision(snoozedUntil: TestClock.days(7))
+            "planSession:\(plan.id):2": SendQueueDecision(snoozedUntil: TestClock.days(7))
         ]).rows.count == 1)
     }
 

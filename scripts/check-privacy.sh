@@ -73,7 +73,9 @@ if [[ ! -f "$MANIFEST" ]]; then
 else
     grep -A1 '<key>NSPrivacyTracking</key>' "$MANIFEST" | grep -q '<false/>' \
         || fail "privacy manifest must declare NSPrivacyTracking false" "$MANIFEST"
-    # category|pattern of the APIs Apple lists for it (code only; comments may name them)
+    # category|pattern of the APIs Apple lists for it (code only; comments may name them). A file's creation date
+    # is matched by its keys (creationDateKey, [.creationDate], FileAttributeKey.creationDate), not by a bare
+    # "creationDate": EventKit's EKCalendarItem.creationDate (W4's oldest calendar) is not a required-reason API.
     while IFS='|' read -r category pattern; do
         hits="$(grep -rEn "$pattern" "$APP" --include='*.swift' | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)' || true)"
         if [[ -n "$hits" ]] && ! grep -q "$category" "$MANIFEST"; then
@@ -81,7 +83,7 @@ else
         fi
     done <<'EOF'
 NSPrivacyAccessedAPICategoryUserDefaults|UserDefaults|@AppStorage
-NSPrivacyAccessedAPICategoryFileTimestamp|creationDate|modificationDate|ModificationDate|attributesOfItem|getattrlist|fstat\(|lstat\(|[^a-z]stat\(
+NSPrivacyAccessedAPICategoryFileTimestamp|creationDateKey|\[\.creationDate|FileAttributeKey\.creationDate|modificationDate|ModificationDate|attributesOfItem|getattrlist|fstat\(|lstat\(|[^a-z]stat\(
 NSPrivacyAccessedAPICategoryDiskSpace|volumeAvailableCapacity|volumeTotalCapacity|systemFreeSize|systemSize|statfs|statvfs
 NSPrivacyAccessedAPICategorySystemBootTime|systemUptime|mach_absolute_time
 NSPrivacyAccessedAPICategoryActiveKeyboards|activeInputModes

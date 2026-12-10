@@ -29,6 +29,27 @@ final class BookingStatusUITests: XCTestCase {
         waitForExpectations(timeout: 20)
     }
 
+    /// D202 (the owner's iPhone 18 Pro Max, 2026-12-07): the client moves her visit on the web while the app stays
+    /// open, with no notification. Choosing the Agenda reads the server when its copy is stale, and pulling down reads
+    /// it now; either way the visit leaves today's page for its new day, with no trip to the background.
+    func testAMoveTheClientMadeOnTheWebReachesTheAgendaWithoutLeavingTheApp() throws {
+        let app = try launchedWithBiancaNext(scenario: "clientMovesOnTheWeb")
+        app.openCalendarTab()
+        let visit = app.firstCalendarVisitOnScreen
+        XCTAssertTrue(visit.waitToExist(timeout: 10), "Bianca's visit is not on today's page")
+
+        // The server serves the move from eight seconds after the first read: pull until a read brings it. The visit's
+        // new day is the next page, drawn off screen, so the check is on the page shown.
+        var moved = false
+        for _ in 0..<6 where !moved {
+            pullToRefresh(app)
+            let empty = NSPredicate { _, _ in MainActor.assumeIsolated { app.calendarVisitsOnScreen.isEmpty } }
+            moved = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: empty, object: nil)], timeout: 5)
+                == .completed
+        }
+        XCTAssertTrue(moved, "the visit the client moved is still at its old time")
+    }
+
     /// She cancelled the visit in the app; the foreground sync after WhatsApp must not bring "Confirmed" back.
     func testAVisitSheCancelledStaysCancelledAfterTheAppComesBack() throws {
         let app = try launchedWithBiancaNext(scenario: "linkVisit")
@@ -121,6 +142,12 @@ final class BookingStatusUITests: XCTestCase {
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         XCTAssertTrue(next.label.contains("Bianca"), "the next visit is \(next.label)")
         return app
+    }
+
+    /// Pulls today's page down from its top, as her thumb does.
+    private func pullToRefresh(_ app: XCUIApplication) {
+        let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+        top.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
     }
 
     /// Home button, then the app again: the foreground sync runs (and the lock, if any, opens with the test's Face ID).

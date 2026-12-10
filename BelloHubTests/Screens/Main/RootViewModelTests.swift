@@ -10,7 +10,7 @@ import Testing
 @MainActor
 @Suite("RootViewModel")
 struct RootViewModelTests {
-    private struct Rig {
+    struct Rig {
         let model: RootViewModel
         let session: SessionService
         let provider: FakeAuthProvider
@@ -24,19 +24,21 @@ struct RootViewModelTests {
         func cleanUp() { defaults.removePersistentDomain(forName: suite) }
     }
 
-    private static let seed = Data(repeating: 7, count: 16)
+    static let seed = Data(repeating: 7, count: 16)
 
     /// A phone whose saved session is `userID`. The key store is **not** read before `start()`: nothing is installed
     /// in memory, as after a cold launch.
-    private func makeRig(
-        userID: String? = "pro-a", seed: Data? = Self.seed,
+    func makeRig(
+        userID: String? = "pro-a", seed: Data? = Self.seed, keyCheck: FakeVaultKeyCheck? = nil,
         farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil }
     ) -> Rig {
         let suite = "test.root.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let store = InMemoryKeyStore(seed: seed)
         let keys = KeyManager(store: store)
-        let lock = AppLockService(keyManager: keys, biometrics: FakeBiometrics([.success]), defaults: defaults)
+        let lock = AppLockService(
+            keyManager: keys, keyCheck: keyCheck, biometrics: FakeBiometrics([.success]), defaults: defaults
+        )
         let provider = FakeAuthProvider(user: userID.map { AuthUser(id: $0, method: .apple) })
         let session = SessionService(provider: provider, defaults: defaults)
         let repository = InMemoryClientRecordRepository()
@@ -114,7 +116,7 @@ struct RootViewModelTests {
         defer { rig.cleanUp() }
         rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
         await rig.model.start()
-        rig.model.didFinishSetup()
+        await rig.model.didFinishSetup()
         #expect(rig.model.stage == .app)
 
         rig.model.sceneDidLeave()

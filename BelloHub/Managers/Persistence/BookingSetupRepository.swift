@@ -22,5 +22,8 @@ protocol BookingSetupRepository: Sendable {
     func save(_ reply: QuickReply) async throws
     /// Stores several replies **together**: a reorder or the first set of defaults must not leave half of them behind.
     func save(_ replies: [QuickReply]) async throws
+    /// The first set of built-in replies, written by the app on a device that has none yet. Together, like `save`;
+    /// a reply already stored is left as it is, and in iCloud any copy she changed wins over these (D207).
+    func saveStarters(_ replies: [QuickReply]) async throws
     func deleteQuickReply(id: UUID) async throws
 }

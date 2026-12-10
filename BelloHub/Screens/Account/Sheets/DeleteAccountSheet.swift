@@ -137,6 +137,8 @@ struct DeleteAccountSheet: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("deleteAccount.confirmTitle")
             Text("account.delete.confirm.message").font(Typography.body).foregroundStyle(Palette.ink)
+            // L3 (docs/plans/multi-device-2026-12.md): the synced zone goes, so her other devices lose it too.
+            otherDevicesLine
             if let message = viewModel.deletionErrorMessage {
                 ErrorNotice(message: message).accessibilityIdentifier("deleteAccount.error")
             }
@@ -151,6 +153,22 @@ struct DeleteAccountSheet: View {
                 .buttonLoading(viewModel.isDeleting)
                 .accessibilityIdentifier("deleteAccount.confirmButton")
             }
+        }
+    }
+
+    /// With the server's count of her devices, the number; without it, the same sentence with no number (L3).
+    @ViewBuilder
+    private var otherDevicesLine: some View {
+        if let count = AccountRules.devicesToErase(viewModel.signedInDevices) {
+            Text(LocalizedStringResource(
+                "account.delete.confirm.devices",
+                defaultValue: "That includes the \(count) devices signed in to this account."
+            ))
+            .font(Typography.body).foregroundStyle(Palette.ink)
+            .accessibilityIdentifier("deleteAccount.deviceCount")
+        } else {
+            Text("account.delete.confirm.otherDevices").font(Typography.body).foregroundStyle(Palette.ink)
+                .accessibilityIdentifier("deleteAccount.otherDevices")
         }
     }
 

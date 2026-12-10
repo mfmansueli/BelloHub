@@ -17,7 +17,9 @@ struct FormsHostPresenter: ViewModifier {
                 case .review(let clientID, let responseID):
                     FormResponseReviewView(clientID: clientID, responseID: responseID)
                 case .archived: ArchivedFormsView()
+                case .healthDetail: HealthFormDetailView()
                 case .health: FormTemplatesView()
+                case .consentVersions(let formID): ConsentVersionsView(formID: formID)
                 }
             }
             .belloSheet(item: $host.builder, onDismiss: host.builderDismissed) { route in
@@ -26,19 +28,24 @@ struct FormsHostPresenter: ViewModifier {
                 }
                 .presentationDetents([.large])
             }
-            .belloSheet(item: $host.templates, onDismiss: host.templatesDismissed) { route in
-                FormTemplatePreviewSheet(
-                    templates: route.templates, start: route.start, needsPro: !host.access.canCreate, onUse: host.use
+            .belloSheet(item: $host.gallery, onDismiss: host.galleryDismissed) { route in
+                FormGallerySheet(
+                    kind: route.kind, templates: route.templates, professions: route.professions,
+                    needsPro: !host.access.canCreate, onBlank: { host.choose(.blank(route.kind)) },
+                    onUse: { host.choose(.template($0)) }
                 )
             }
-            .belloSheet(isPresented: $host.importsOwnForm, onDismiss: host.importDismissed) {
+            .formImportSourcePicker(start: $host.paperStart, onPick: host.picked)
+            .belloSheet(item: $host.importing, onDismiss: host.importDismissed) { route in
                 FormImportView(
-                    onSaved: host.imported, onConsent: host.makeConsent, lacksPro: !host.access.canCreate
+                    pick: route.pick, onSaved: host.imported, onConsent: host.makeConsent,
+                    lacksPro: !host.access.canCreate
                 )
             }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(
-                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose
+                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose,
+                    healthChosen: route.formID == nil
                 ) { name, start, onSaved in
                     FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
                 }
@@ -49,6 +56,7 @@ struct FormsHostPresenter: ViewModifier {
                 }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }
+            .belloSheet(item: $host.fillingHere) { form in ClientModeWhoSheet(form: form) }
             .belloSheet(item: $host.proReason) { _ in FormsProSheet() }
     }
 }

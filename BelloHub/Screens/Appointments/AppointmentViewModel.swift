@@ -41,6 +41,7 @@ final class AppointmentViewModel {
     private let catalogProvider: any HealthFormCatalogProviding
     private let toasts: ToastService
     private let phone: any PhoneLaunching
+    private let mapApps: any MapAppsOpening
     let now: @Sendable () -> Date
     private let listener = TaskBag()
     private var isReloading = false
@@ -50,9 +51,10 @@ final class AppointmentViewModel {
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
         setup: BookingSetupService, catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         toasts: ToastService = ToastService(), phone: any PhoneLaunching = PhoneLauncher(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        mapApps: any MapAppsOpening = MapAppsManager(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.phone = phone
+        self.mapApps = mapApps
         self.appointmentID = appointmentID
         self.appointments = appointments
         self.vault = vault
@@ -335,5 +337,18 @@ extension AppointmentViewModel {
     func callClient() {
         guard let number = visit?.client.phoneE164 else { return }
         Task { _ = await phone.call(number) }
+    }
+
+    // MARK: - Home visit address (D236)
+
+    /// The map apps "Open in Maps" offers: Apple Maps, then Google Maps and Waze when they are on this iPhone.
+    var mapChoices: [MapApp] {
+        MapApp.offered { mapApps.isInstalled($0) }
+    }
+
+    /// Opens `app` on the visit's address; nothing to say when it did not open (the menu offers only what is here).
+    func openMap(_ app: MapApp, address: VisitAddress) {
+        guard let url = app.url(for: address.mapQuery) else { return }
+        Task { _ = await mapApps.open(url) }
     }
 }

@@ -102,7 +102,12 @@ describe('deleteAccount (D30)', () => {
     asBooked(await book(env, pro, { client: BIA, startsAt: LATER }));
     const past = asBooked(await book(env, pro, { client: { ...BIA, phone: '+5511933330000', email: 'old@example.com' }, startsAt: '2026-10-02T13:00:00.000Z' }));
     env.clock.set(Date.parse(past.endsAt) + HOUR);
-    expect(await env.call(previewAccountDeletion, {}, ownerContext(pro.uid))).toEqual({ upcomingBookings: 2 });
+    expect(await env.call(previewAccountDeletion, {}, ownerContext(pro.uid))).toEqual({ upcomingBookings: 2, devices: 0 });
+    // L3: one device per push token, for "That includes the 2 devices signed in to this account".
+    for (const device of ['b', 'c']) {
+      await env.call(registerDevice, { fcmToken: `fcm-${device.repeat(60)}`, platform: 'ios' }, ownerContext(pro.uid));
+    }
+    expect(await env.call(previewAccountDeletion, {}, ownerContext(pro.uid))).toEqual({ upcomingBookings: 2, devices: 2 });
     env.mail.sent.length = 0;
 
     const outcome = (await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))) as { cancelledBookings: number };

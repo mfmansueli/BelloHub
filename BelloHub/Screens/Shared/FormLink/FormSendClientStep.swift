@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// Who the form is for: the clients she sees now first, then all of them, with the last visit or the link still open.
+/// "Who is it for?" (F6-para): the clients she sees now first, then all of them, with the last visit or the link still
+/// open. Picking her opens her chat with the link ready (D220); the line at the bottom says so.
 struct FormSendClientStep: View {
     let viewModel: FormSendViewModel
 
@@ -15,6 +16,14 @@ struct FormSendClientStep: View {
 
     var body: some View {
         ClientPickerList(recentIDs: recents.map(\.clientID), detail: detail, onPick: viewModel.pick)
+            .safeAreaInset(edge: .bottom) {
+                StatusLine(text: Text("formSend.who.note"), icon: .info)
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.vertical, Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Palette.bg)
+                    .accessibilityIdentifier("formSend.who.note")
+            }
     }
 
     private var recents: [FormSendRecents.Entry] {

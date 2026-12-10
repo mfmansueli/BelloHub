@@ -66,6 +66,20 @@ struct OnboardingICloudRestoreTests {
         #expect(try await rig.repository.profile()?.displayName == "Maria Silva", "nothing was written over it")
     }
 
+    @Test("Records that arrive after About you are found at Finish: nothing is written and About you opens them (D207)")
+    func recordsArriveLater() async throws {
+        let rig = try makeRig()
+        await rig.model.checkAccountAsync()
+        try await rig.repository.save(makeProfile())
+
+        await rig.model.finishAsync()
+
+        #expect(rig.model.recordsFromICloud)
+        #expect(rig.box.finished == 0)
+        #expect(try await rig.repository.profile()?.displayName == "Maria Silva", "nothing was written over it")
+        #expect(try await rig.repository.services().isEmpty)
+    }
+
     @Test("Without sync, or for a first day, nothing waits for iCloud and Open does nothing")
     func noWaiting() async throws {
         for (returning, syncs) in [(true, false), (false, true)] {

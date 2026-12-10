@@ -111,12 +111,13 @@ struct PublishingServiceFailureTests {
     func signedOut() async {
         let rig = make()
         defer { rig.cleanUp() }
-        await rig.repository.script("ensureAccount", failures: [.unauthenticated])
+        // Her account is read once at start (D205), so the token goes bad on the publish itself.
+        await rig.repository.script("publishProfile", failures: [.unauthenticated])
         rig.service.start(userID: userID)
         await rig.service.goOnlineAsync()
         #expect(rig.service.state == .error(.signedOut, wasOnline: false))
         try? await Task.sleep(for: .milliseconds(60))
-        #expect(await rig.repository.calls.filter { $0.hasPrefix("ensureAccount") }.count == 1)
+        #expect(await rig.repository.calls.filter { $0 == "publishProfile" }.count == 1)
         rig.source.fireChange()
         #expect(await Wait.untilMain { rig.service.state == .online })
     }

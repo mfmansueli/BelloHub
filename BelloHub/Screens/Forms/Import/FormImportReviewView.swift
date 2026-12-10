@@ -5,8 +5,10 @@
 
 import SwiftUI
 
-/// "Check the questions" (canvas formularios-refino 8): what was read, each question already with its kind, which
-/// she changes, deletes or reorders before saving. Then it is a form like the others: link, test, answers.
+/// "Check the questions" (canvas formularios-refino 8; forms plan F3c, D225), the review that is the editor: the Tipo
+/// picker on what the paper looks like, what was read and how much of it (C7), each item with its kind, the paper's
+/// words it came from and what to check, which she changes, deletes or reorders; the lines not used, each one tap from
+/// being an item; and "Add" for what the paper lacks. Saved, it is a form like the others and its detail opens (F6).
 struct FormImportReviewView: View {
     @Bindable var viewModel: FormImportViewModel
     @State private var editing: CustomFormQuestion?
@@ -14,11 +16,19 @@ struct FormImportReviewView: View {
 
     var body: some View {
         List {
+            FormImportKindSection(viewModel: viewModel)
             Section {
                 Text(intro)
                     .font(Typography.callout)
                     .foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("formImport.review.intro")
+                let parts = FormImportWording.summary(summary, locale: locale)
+                if !parts.isEmpty {
+                    Text(verbatim: parts)
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("formImport.review.summary")
+                }
                 if viewModel.method == .intelligence {
                     Text("formImport.review.intelligence")
                         .font(Typography.footnote)
@@ -33,10 +43,19 @@ struct FormImportReviewView: View {
             } header: {
                 Text("formImport.review.titleHeader")
             }
+            if !viewModel.details.isEmpty {
+                Section {
+                    TextField(text: $viewModel.details, axis: .vertical) { Text("formImport.review.detailsPrompt") }
+                        .font(Typography.body)
+                        .accessibilityIdentifier("formImport.review.details")
+                } header: {
+                    Text("formImport.review.detailsHeader")
+                }
+            }
             Section {
                 ForEach(Array(viewModel.questions.enumerated()), id: \.element.id) { index, item in
                     FormImportQuestionRow(
-                        question: item.question, identifier: "formImport.review.question.\(index + 1)"
+                        item: item, identifier: "formImport.review.question.\(index + 1)"
                     ) { editing = item.question }
                     .reorderActions(index: index, count: viewModel.questions.count, move: viewModel.move)
                 }
@@ -47,9 +66,10 @@ struct FormImportReviewView: View {
             } header: {
                 Text("formImport.review.questions")
             }
-            if !viewModel.leftOut.isEmpty {
-                FormImportLeftOutSection(leftOut: viewModel.leftOut)
+            if !viewModel.unused.isEmpty {
+                FormImportLeftOutSection(leftOut: viewModel.unused) { editing = viewModel.use($0) }
             }
+            FormImportAddRow(viewModel: viewModel) { editing = $0 }
             Section {
                 FooterNote(text: "formImport.privacy")
                     .accessibilityIdentifier("formImport.review.privacy")
@@ -68,9 +88,12 @@ struct FormImportReviewView: View {
         }
     }
 
-    /// "We read 4 questions from your form…" (its full words live in the string catalog, with its plural forms).
+    private var summary: FormImportSummary { FormImportSummary(viewModel.questions) }
+
+    /// "We read 4 questions from your form…" (its full words live in the string catalog, with its plural forms): the
+    /// document's own questions, so she can compare with her paper (C7).
     private var intro: LocalizedStringResource {
-        let count = viewModel.questions.count
+        let count = summary.questions
         return LocalizedStringResource(
             "formImport.review.intro",
             defaultValue: "We read \(count) questions from your form. Change anything before saving."

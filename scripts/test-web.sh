@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Usage: scripts/test-web.sh [quick|full]   (default: full)
+#        scripts/test-web.sh e2e <spec or playwright args...>
 #   quick = install if needed, the telephone engine copies, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget
 #   full  = quick, then the Playwright suite (Chromium, WebKit and the throttled low-end project)
+#   e2e   = only the e2e build and the Playwright specs named (targeted runs while working; `quick` still gates)
 #
 # The client web app (web/) has its own toolchain (npm); this wrapper gives it the rules of the other scripts:
 # only failures and a result line are printed, the full log goes to build/logs/, one Playwright run at a time per
@@ -11,11 +13,13 @@ source "$(dirname "$0")/lib.sh"
 case "${1:-full}" in
     quick) mode="quick" ;;
     full) mode="full" ;;
+    e2e) mode="e2e" ;;
     *)
-        echo "usage: scripts/test-web.sh [quick|full]" >&2
+        echo "usage: scripts/test-web.sh [quick|full] | e2e <spec...>" >&2
         exit 2
         ;;
 esac
+shift || true
 
 WEB="$ROOT/web"
 WEB_LOCK_DIR="$ROOT/build/.playwright.lock"
@@ -77,8 +81,22 @@ if [[ ! -d "$WEB/node_modules" ]]; then
     step "npm ci" npm ci || exit 1
 fi
 # A no-op when the browsers are already in the Playwright cache.
-if [[ "$mode" == "full" ]]; then
+if [[ "$mode" == "full" || "$mode" == "e2e" ]]; then
     step "playwright browsers" npx playwright install chromium webkit || exit 1
+fi
+
+# Targeted: the e2e build, then only the specs (and Playwright options) given.
+if [[ "$mode" == "e2e" ]]; then
+    acquire_playwright_lock
+    step "e2e build" npm run build:e2e || exit 1
+    if ! step "playwright" npx playwright test "$@"; then
+        grep -E '^\s+[0-9]+\) \[' "$LOG" | tail -40 || true
+        echo "** WEB TESTS FAILED (e2e) **"
+        exit 1
+    fi
+    grep -E '^\s+[0-9]+ passed|^\s+[0-9]+ (failed|flaky|skipped)' "$LOG" | sed 's/^/  /' || true
+    echo "** WEB TESTS SUCCEEDED (e2e) **"
+    exit 0
 fi
 # The cross-implementation vectors are committed; the Python venv is only for regenerating them.
 if [[ ! -d "$WEB/.venv" ]] && command -v python3 > /dev/null 2>&1; then

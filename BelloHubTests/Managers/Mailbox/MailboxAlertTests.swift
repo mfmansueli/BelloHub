@@ -67,7 +67,7 @@ struct MailboxAlertTests {
         defer { rig.cleanUp() }
         var prefs = NotificationPrefs.standard
         prefs.clientCheckIns = false
-        try DefaultsNotificationPrefsStore(defaults: rig.inbox.defaults).save(prefs)
+        try rig.prefs.save(prefs)
         let payload: [String: Any] = ["request": "copy", "name": "Ana", "phone": "+5511981234410"]
         await rig.repository.setMailbox([MailboxRig.item(
             try rig.keys.seal(payload, kind: .datarequest, itemId: "dr-1"), kind: .datarequest, id: "dr-1"

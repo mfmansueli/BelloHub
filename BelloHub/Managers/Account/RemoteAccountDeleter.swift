@@ -27,10 +27,13 @@ struct RemoteAccountDeleter: AccountDeleting {
         return Self.outcome(appleRevocation: answer.appleRevocation, sentAppleCode: code != nil)
     }
 
-    /// `previewAccountDeletion`: the count the delete offer step shows (ENTRY-04).
-    func upcomingBookingsToCancel() async throws -> Int {
+    /// `previewAccountDeletion`: the visits the delete offer step counts (ENTRY-04) and the devices the confirmation
+    /// names (L3).
+    func deletionPreview() async throws -> AccountDeletionPreview {
         let answer: Preview = try await client.call("previewAccountDeletion", PreviewBody())
-        return max(0, answer.upcomingBookings)
+        return AccountDeletionPreview(
+            upcomingBookings: max(0, answer.upcomingBookings), signedInDevices: answer.devices.map { max(0, $0) }
+        )
     }
 
     /// `"skipped"` without a code is a phone account (nothing to revoke). With a code it means the Apple key is not
@@ -54,8 +57,11 @@ struct RemoteAccountDeleter: AccountDeleting {
     /// The strict schema takes an empty object.
     private struct PreviewBody: Encodable {}
 
+    /// `devices` is optional: a server deployed before L3 does not send it, and the confirmation then says the
+    /// sentence without a number.
     private struct Preview: Decodable {
         let upcomingBookings: Int
+        let devices: Int?
     }
 
     private struct Answer: Decodable {

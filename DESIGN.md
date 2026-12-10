@@ -87,7 +87,7 @@ answer, booking request, document), so the same kind of state always has the sam
 | Tone | `StatusPalette` | Means | Examples |
 |---|---|---|---|
 | Neutral | `completed`, `locked` (a lock in place of the dot) | Finished or locked: nothing to do, nothing wrong | Locked, Completed, Reviewed, Answered |
-| Info | `info` (slate) | Still open for a while; nothing to do yet | A form link created or copied |
+| Info | `info` (slate) | Still open for a while; nothing to do yet | A form link created or copied, "Waiting" (`FormLinkStatusChip`) |
 | Editable | `editable` (neutral) | Her own record she can still change | Editable until 16:42 tomorrow (`EditableUntilChip`, D147) |
 | Warning | `pending` (amber) | Waits for her | Draft, Booked (to confirm), To review, To see, Not signed, Running late, Link waiting |
 | Critical | `attention` (coral) | Went wrong or was lost | Cancelled, No-show, Link expired, Reaction, Counts (no-show) |
@@ -427,6 +427,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ClientSendButton` / `ClientSendControls` + `ClientSendViewModel` (`Screens/Shared/ClientMessage`, rule `ClientSendPlan` in `Models/Messages`, D179) | The one way to send something to ONE client. The primary button opens her own chat with the text and link ready, so she only taps Send: "Open in WhatsApp", or "Send by SMS" when that is the app she used with this client last (remembered in `SendQueueService`) or her region's usual one. Under it, a link-style "Another way" menu: the other chat app and the share sheet (the screen's share words, e.g. "Share link"). With no number, or when neither chat app opened, the primary button is the share sheet; a failed chat is said in place (`StatusLine` "WhatsApp and Messages are not available"), never a surprise popup. Each send reports how it left (WhatsApp, SMS, another app, copied). Ids: the caller's main id, `<screen>.otherWay`, `.otherWay.whatsApp` / `.sms` / `.share`, `<screen>.chatsFailed`. Used by the form send (choose and link status) and the suggested time; "Send one by one" uses the same words and channel rule. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
+| `TaskProgressBar` (form import fidelity, C10) | How far a long task is: what it is doing (`footnote` `ink2`), the whole percent rounded down in her digits (`footnote` `ink`, monospaced digits) and a determinate system `ProgressView` in `accent`. Words and bar keep a `Spacing.md` inset from the sides, so the first letter and the percent sit inside the dock's 36 pt corners (the percent ends where the bar ends; the percent never wraps). Directly above the screen's main button in its normal dock, never in a panel of its own; while the task can be stopped the main button itself reads Stop (same `belloPrimary` shape, one primary action, D212). Slides 0.25 s; jumps under Reduce Motion. One VoiceOver element (label, then the percent, updates frequently). Reading a form and Apple Intelligence's check in the import |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it when not; the same name in both, so it grows in place (Dynamic Type audit); the picker keeps it as its VoiceOver name; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
 | `ToggleRow` | Title, optional line, one native `Toggle` whose label is the words, tinted `sage`; at the accessibility sizes its toggle style puts the same switch under the same words (only the arrangement changes, so the words grow in place). One switch element for VoiceOver, named by the words and framed by the row it draws, at every size. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `EditedTextInput` | One-line UIKit text input whose every change goes through the value's own rules, with caret, undo and composition kept (the gaps of SwiftUI's `TextField` are in the file). Only inside a field's box (`PhoneTextBox`) |
@@ -491,7 +492,8 @@ or changes waiting; IN-10: the page offer never stands as a second notice beside
 row, else the sync line; nothing while the day's error card shows). The booking page, share link, delete account,
 booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`. The next-step card
 ("Your booking page is not online yet", "Fill this day") is the screen's next step, not a notice: it does not count
-for one notice per place and stays below the notice line (coordinator, 2026-11-30).
+for one notice per place and stays below the notice line (coordinator, 2026-11-30). The page state follows the page
+the server serves (D204): a page put online from her other iPhone reads online here too, never "not online yet".
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
@@ -813,7 +815,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
 | 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| 1.11 Locked (9G: a lock in a `peachWash` seal, title and line in the middle, Unlock and "Can't open it?" at the bottom) | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.error.keyMismatch` (2026-12-07: the key on this iPhone opens none of her records, e.g. one made here before her other iPhone's arrived; Unlock re-reads the key, and `locked.keyMismatch.continueButton` "Continue without them" asks first, D201), `locked.noWords` (where the key comes from; no words to type, D203), `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
 | Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
 | 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
@@ -825,7 +827,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients (on the brand mist in every state; "Not back" is an `ActionLine`, `clients.winBack`, D166) | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filters` (the menu), `clients.filter.<filter>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
 | 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`Cover/` (`ClientCover`, `ClientCoverWords`, `ClientCoverChips`, `ClientCoverPhoto`, `ClientCoverActions`, `ClientCoverNotices`, `ClientCoverSkeleton`), `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`, the bar's `ClientBarHeader` (`Screens/Shared/Client`); sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordTimelineRow`, `RecordEventRow`, `VisitTimelineRow`, `TimelineBookingRow`, `NextBookingRow`), `Photos/`, `Info/` (the About tab: `AboutClientCard`, `SessionPlanCard`, `HabitsCard`, `ClientNoteSheet`, `ClientFieldFillSheet`, plans), `Documents/` (one list: `ClientDocumentsSection`, `ClientDocumentRow`)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`, `ClientCoverLine`, `ClientCoverAction`, `RecordTabFold`, `RecordTimelineGroup`, `AboutClientRow`, `ClientDocumentGroups`, `ClientPhotoCounts`, `HabitsSummary`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.photoOffer[.use, .notNow]`, `clientProfile.line`, `clientProfile.photoMenu`, `clientRecord.navClient[.name]`, `clientRecord.bar.registerButton`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .message, .call, .newPlan, .sendForm, .sendLink, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filters`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.timeline.change.<key>`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filters, .filter.<id>, .latest[.<id>], .compare, .counts, .organize, .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>, .createLatestPost]`, `clientRecord.info`, `clientProfile.knowledge[.header, .<list>, .note, .field.<key>]`, `clientRecord.remember.newField`, `clientNote.<sheet, line.<id>, since.<id>, remove.<id>, writeAnother, newLine, save, cancel, discard, error>`, `clientRecord.fillField.<save, cancel, discard, error>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .review, .add[.sheet, .close], .sendForm, .addConsent, .recordPatchTest, .export]`, `clientRecord.about.add[.sheet, .close, .<row>]`, `clientProfile.habits[.toggle]` |
-| Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitCoverPhotos`, `VisitDetailHeader`, `VisitDetailActions`, `VisitAnswersLine`, `VisitPhotosCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `VisitCorrectionMarks`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
+| Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitCoverPhotos`, `VisitDetailHeader`, `VisitDetailActions`, `VisitAnswersLine`, `VisitPhotosCard`, `VisitLinksCard`, `VisitConflictCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day, conflicts; `RecordConflictRules`, `RecordCurrentValues`, `VisitReuse`, `VisitCorrectionMarks`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
 | Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostSignatureCard`, `PhotoPostHandleSheet`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.dates`, `photoPost.name`, `photoPost.handle[.addButton, .field, .saveButton, .cancelButton, .error]`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.saveButton`, `photoPost.closeButton` |
@@ -836,23 +838,24 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 HealthFormAnswer: one health form's answers (pushed from a health form on Documents or History, Alerts, the send sheet; D173 replaced the "Health and consents" folder). The patch test and record sheets open from Documents, from the answer page (guardian consent) and from the visit's "Before you start" line (`HealthStartSheets`) | `Screens/Health/Answer/` (`HealthFormAnswerView`, `HealthFormAnswerContentView`, `HealthMinorLine`), `Health/Components/HealthAnswersLine`, `Health/Sheets/`, shared header `Screens/Shared/Client/ClientAnswerHeader` | `ClientHealthViewModel` (one owner for the papers, the sheets, the review rule and one form's answers), `PatchTestViewModel`, `ConsentRecordViewModel` | `healthAnswer[.header, .minor, .minor.recordConsent, .answer.<key>, .minorName, .reportedBy, .loading, .error, .missing, .page]`, `patch.*`, `consent.*` (D55, D60, D173) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
-| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
+| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*` (`services.duplicates`, `.mergeButton`, `.keepButton`, D211), `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
 | 6.5 Availability (+ hours, break, days-off sheets) | `Screens/Availability/AvailabilityView` | `AvailabilityViewModel` | `availability.*` |
 | 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`, `ClientWhatsApp/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
-| 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
+| 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*` (`tags.duplicates`, D211), `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, From your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
+| 6.14 Forms and consents (More › Forms and consents, F1, D218): New form and New consent side by side with the paper door under them (`FormsCreateButtons`; empty state F1e `Cards/FormsNewCard`), the answers to see, then the sections health form, forms, consents, drafts and the archive row; search is the bar's button; New form / New consent open the gallery (A20a, D221, `Sheets/FormGallerySheet` + `FormTemplatePreviewPage`); a form's detail (F6, D219): Send, Usage, Edit, See it as your client does, its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), rules `FormsLibrarySections`, `FormGalleryRules`, `FormUsage`, `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
-| 6.14b Health form (FormTemplates, title "Health form", pushed from the library); "Your questions" (12.2) open `HealthOwnQuestionSheet`: the question, how it is answered, its choices, a native Required switch (`formTemplates.own.required`, the booking page waits for an answer), for a yes or no question "If yes, ask for details" (`formTemplates.own.asksDetails`: a yes opens an optional text box on the page; the record shows "Yes · details", D198) and the preview | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
+| 6.14c Health form detail (A19-detalhe, pushed from the library's health row): "Free · version N", Send (`FormDetailSendButton`; "Who is it for?" then her chat, free on every plan, D220), Usage (`FormUsageSection`, D219) and "Questions you ask" › 6.14b; "Fill in here" waits for P4 | `Screens/Forms/Health/HealthFormDetailView` | `HealthFormDetailViewModel` | `healthFormDetail.*`, `formTemplates.askTitle`, `formTemplates.askHelp` |
+| 6.14b Questions you ask (FormTemplates, A19a, title "Questions you ask" with its help line, pushed from 6.14c); "Your questions" (12.2) open `HealthOwnQuestionSheet`: the question, how it is answered, its choices, a native Required switch (`formTemplates.own.required`, the booking page waits for an answer), for a yes or no question "If yes, ask for details" (`formTemplates.own.asksDetails`: a yes opens an optional text box on the page; the record shows "Yes · details", D198) and the preview | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the main step pinned in the `FloatingDock` (`AppointmentPrimaryBar`, D127), the other actions round (`AppointmentRoundActions`, D169), the summary (`BeforeVisitCard`), "No photo yet · Take photo" while the client has no photo (`AppointmentPhotoLine`, D177), "Before you start" as a line of dots only with something to say, one card with the history, the client's Documents (D173) and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `SendQueueAlertsSection`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts`, `RecordPending` and `SendQueuePlanner` are pure) | `alerts.*`, `alerts.sendQueue[.seeAll|.more|.calm]`, `alerts.section.notices`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
 | 2.4a Send queue, See all; 2.4b Send one by one (D176) | `Screens/SendQueue/` (`SendQueueView`, `SendQueueContentView`, `OneByOne/`, `Settings/`), `Screens/Shared/SendQueue/` (`SendQueueRow`, `SendQueueSource`, `Support/SendQueueWording`) | `SendQueueViewModel`, `SendOneByOneViewModel`, `SendQueueSettingsViewModel`; `SendQueueService` | `sendQueue.*`, `sendQueueSettings.*` |
-| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
+| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming`, `RefusedAnswer` pure (S5: an answer refused because the request was answered on her other device shows the outcome with "Already answered on your other device." under it, `.outcome.answeredElsewhere`); `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Components/VisitBottomBar`, `Components/VisitRepeatCard`, `Line/VisitFieldsLine`, `Line/VisitLineRow`, `Line/VisitFieldEditor`, `Sheets/VisitWritingPage`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitPhotosSection`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Components/SavedStepsLine`) | `TreatmentFlowViewModel` (+ draft, line, photos, options, review, voice, saved; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitLine`, `VisitFieldText`, `SavedNextSteps`, `SavedProgress` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
 | 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133, wave 8) + Where the points come from, Compare and Always remember sheets | `Screens/Forms/Review/` (`FormReviewHeader`, `FormReviewResults`, `Cards/`, `Sheets/FormRememberSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
@@ -864,10 +867,10 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
 | 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
-| 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
 | 2.5 More (on the mist, her name on the dark card on top: `ProfileHeader` in `HeroCard`, with "Open account" written) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, appearance, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Appearance (D174, canvas fundo-2026-12; More, Preferences, after Plan; the row's line says what is chosen, "Mist · Same as iPhone"): "Background" with two `BackgroundChoiceTile`s (Mist, Plain) and the Reduce Motion note at the end, "Light or dark" with three `OptionCheckRow`s in a `ListCard` (Same as iPhone, Light, Dark). On the mist (plain when Plain is chosen). A choice applies at once, everywhere, no Save. A setting of this iPhone (`DefaultsKey.appearanceBackground`, `appearanceLightDark`), read at the root by `appAppearance(defaults:)`: `allowsMist` and `preferredColorScheme` (nil for Same as iPhone), also on the Locked window; the privacy cover takes the app window's light or dark. The camera and photo framing stay dark | `Screens/Appearance/` (`AppearanceView`; `Support/AppearanceRule`, `View+AppAppearance`) | none (`@AppStorage`) | `more.appearanceRow`, `appearance.background.mist`, `appearance.background.plain`, `appearance.lightDark.system`, `appearance.lightDark.light`, `appearance.lightDark.dark`; DEBUG `-uiBackground`, `-uiLightDark`, `-uiMarkMist` (`mistBackdrop.clouds`) |
+| Account deleted on another device (D217: her account was deleted on another device; one screen, then Welcome) | `Screens/Main/DeletedElsewhereView` (`RootStage.deletedElsewhere`, `RootViewModel.leaveDeletedAccount`) | `RootViewModel` | `deletedElsewhere.screen`, `deletedElsewhere.doneButton`; DEBUG `-uiDeletedElsewhere` |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
@@ -905,7 +908,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                Records to finish → visit form (fullScreenCover)
     └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
-                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
+                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Legal notice,
                      Help; S10), Account (profile card or row → Account → Language and region,
                      Delete account sheet → Export all; Sign out; S10), Lock now
 ```
@@ -1119,7 +1122,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   German pages) and the brand line, which links the accessibility statement and, on German pages, the Impressum
   (`footer-impressum`); the landing page shows the same navigation. Existing web tokens and classes only.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
-  (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
+  (only while the vault is open and her page is published: "Replace form key"; no backup key row since D203;
   `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
   VoiceOver label, then a footnote with the new key code, or an `ErrorNotice` (offline, or any other failure);
   identifiers `privacy.replaceInboxKeyRow`, `privacy.replaceInboxKeyConfirmButton`, `privacy.replaceInboxKeyDone`,
@@ -1130,16 +1133,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.
 - **7.8 Export**: D18 copy (Save to Files or share, no e-mail link, no format choice).
-- **7.9 Backup key (optional, D63)**: opened only from Privacy > Advanced ("Only needed if iCloud Keychain is off or
-  you change Apple ID"). It opens with "You don't need to do anything" (the key is in her iCloud Keychain), then the
-  real twelve words behind Face ID (two columns, one above the default text size, so an eight-letter word is never cut;
-  forced left to right, `privacySensitive`), Save to Files and Print once revealed, and "When you need it". No "I saved
-  it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
-  the key usually arrives on its own.
-- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
+- **7.9 Backup key**: removed (D203, 2026-12-07). Her key travels with iCloud Keychain; Privacy has no backup row.
+- **7.10 Help**: five questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
   mail app, `HelpNoMailNotice` above the rows gives the address and "Copy address" (`help.noMail.notice`,
   `help.noMail.copyButton`); it comes on screen, takes VoiceOver's focus and goes once copied (a toast says it).
-- Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108), `WeekClockCard`, the 12-word grid, the preview
+- Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108), `WeekClockCard`, the preview
   bubbles. No new tokens, colors or fonts.
 
 ### Visit form: specialized by niche, with its own options
@@ -1239,6 +1237,15 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Her own forms (FORMS-A, D131)
 
+**Forms and consents (forms plan P1, 2026-12-09, D218 to D222).** More's row and the screen are "Forms and consents"
+(inline title). Top: "New form" and "New consent" side by side (`FormsCreateButtons`, secondary style, a lock without
+Pro) and the paper door under them (`IntelligenceButton` with the `apple.intelligence` symbol and name in the
+IntelligencePalette gradient, only where available). Sections: health form, forms, consents, drafts, then the archive
+row; a consent row has the signature tile. No Send on the rows: every form, consent and the health form open one
+detail (F6) with Send as the one primary button, Usage (answered or signed, waiting, expired), then Edit and "See it as
+your client does" rows. Creating opens the gallery with Blank first and the profession `FilterMenu`. Sending asks
+"Who is it for?" from Forms, nothing from the record, and closes once her chat opened (D220).
+
 - **Library** (6.14; D163, F2): on the mist. "To see" is a row of faces with the points of each new answer and See all,
   which opens Clients on To see. Then "Your forms": the health form first, her forms with the count of answers to see,
   her drafts with Continue, and Archived last. The templates of her profession are cards side by side, each with its
@@ -1247,11 +1254,26 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
   Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
   "From your own form" full width under them with the sparkle (`forms.new.ownForm`, "Apple Intelligence" in text
-  only where the iPhone has it, D189). It opens "Your own form" (`FormImportView`): Scan, Photo, File ("PDF or Word,
-  from Files", the Add sheet's words), "Read on your iPhone. The photo or file never leaves it."; then "What is it?"
-  (Health form, free; Other questions; Consent; without Pro the last two carry the quiet Pro label under their words,
-  D197), "Check the questions" with "Left out (N)", and for the health form
-  "Already in your health form" (turned on) and "Your new questions". With no form yet the card says what a form is for. Each question form's row has its own Send
+  only where the iPhone has it, D189). It is a native menu (F1-ia, D225; `formImport.menu.<scan, photos, files>`, Scan
+  only where the iPhone has the document camera); the picked paper opens "Your own form" (`FormImportView`) reading it,
+  "Read on your iPhone. The photo or file never leaves it.", and then the review at once, which is the editor (F3c):
+  "Type" at the top, a `MenuRow` already on what the paper looks like (`formImport.kindMenu`: Form, Health form,
+  Consent; without Pro "Pro" under the kinds that need it, D197) with "Suggested from what we read." under it while it
+  is, then the questions, each with the paper's words it came from ("Page 2 · “…”", `FormImportWording.paperSource`),
+  "Not used (N)" (`formImport.leftOut.<line>`: a tap makes the line a question where it stood), and "Add", the
+  builder's native Add menu (`formImport.add`, `formImport.add.<question, section, photos, files, signature>`); for
+  the health form "Already in your health form" (turned on) and "Your new questions". Choosing Consent opens the
+  consent editor on the words (D226). Saving opens the item's page (the health form's detail for the health form).
+  Reading a long document and Apple Intelligence's
+  check show `TaskProgressBar` (form import fidelity, C10) above the screen's button, never a spinner instead of it:
+  "Reading page 4 of 13" and the whole percent (`formImport.reading`, `formImport.buildProgress`): one percent for the
+  whole import (reading 0 to 60%, putting in order to 70%, Apple Intelligence's check to 100%) that never goes back
+  (`FormImportProgress`), while the orange
+  button under it reads Stop (`formImport.reading.stop`, `formImport.buildProgress.stop`; D212). The review
+  says how many questions the document asks, then "9 sections · 2 photo requests · signature at the end ·
+  5 to check" (`formImport.review.summary`); a row the import kept but was unsure of carries the orange "Check this"
+  badge and why under its kind, a block only she fills "Only you", an added photo request "Added"; the form's opening
+  words are an editable field ("What the form says first"). With no form yet the card says what a form is for. Each question form's row has its own Send
   (`forms.send.<id>`): it asks who, then opens the send sheet with that form chosen. Consent forms show a Consent
   badge and no Send on the row.
 - **Template preview** (`FormTemplatePreviewSheet`, D188, A3): a sheet with the templates (`formTemplate.row.<key>`)
@@ -1281,7 +1303,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Builder start and items** (D188, B; canvas formularios-fotos-2026-12): a new blank form opens on its title, with the
   keyboard up, and no warning. The empty form shows three tiles (`FormBuilderAddTiles`): Question (pink, forms area),
   Photos (purple, clients area), Files (blue, agenda area). With items, the list header counts them and "Add" is a
-  native menu with the same three (`formBuilder.add`). Each item's row starts with its kind's `IconTile`; a request's
+  native menu with those three, Section and Signature (`formBuilder.add`, D225; two signatures at most, `FormItemRules`). Each item's row starts with its kind's `IconTile`; a request's
   detail line reads "Photos · Before · 3 photos · required". "At least one question" (`formBuilder.noQuestions`) shows
   only after she saves or tests an empty form. Form-level limits are warning notices (`formBuilder.formIssue`): more
   than 10 photos and files, a consent without its text or too long. Duplicate hides when the copy would pass the limit.
@@ -1404,6 +1426,121 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
   and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). With VoiceOver every list is whole, and what waits for an
   answer always is, so the "Waiting for you" rotor (these four lists too) and a tapped notification reach every row (the scroll's anchor is inside the row).
+
+### Form link statuses and answers to review (P6, D230, D231)
+
+- **`FormLinkStatusChip`** (`Screens/Shared/FormLink`): the one chip of a sent form, consent or health form, ids
+  `formLinkStatus.<waiting|toReview|kept|expired>`. Waiting is `info`, To review `pending`, Kept `completed`, Expired
+  `attention`; where it shows is `FormLinkStatusRules.showsChip` (under Documents' "Waiting" only Expired, under
+  "Kept" none). Used by Documents, the link's screen header, a form's page and Alerts.
+- **The line under a link** (`FormLinkLine`): "Sent yesterday · opened today, 9:12", "Not sent yet", "Expired
+  yesterday". The link's steps add "Opened by the client" between Shared and the answer.
+- **Answers to review** (`AnswersToReviewSection`, `alerts.answers`, count `alerts.answers.count`, rows
+  `alerts.answers.<responseID>`, `alerts.answers.health.<itemID>` and `alerts.answers.consent.<consentID>`): first
+  under the notices; a `PersonRow` with the form ("Health form" for one; a consent's label, or its kind's title) and
+  when it came, the "To review" chip and a chevron; a tap opens the review, the health form's answers or the consent's
+  signed copy (pushed, D231). The health forms filed by link live here, no longer in "From your clients". Opening an answer reviews it, so the review's bar offers the
+  next answer (or saves a changed note) and never says "Finish review" on arrival. History's answer rows use the
+  same chip while new and none once reviewed.
+- **A consent signed by link** (D231) is "To review" until she opens its signed copy: Documents lists it under "To
+  see" with the shared chip before "Signed", and it leaves for "Kept" once the copy was shown (from Documents, the
+  link's screen or Alerts). A paper, and a consent signed in person, are kept at once.
+- **Reminder to answer** in "To send": the row's line is "Skin check · sent Monday" or "… · opened, not answered"
+  ("not signed" for a consent).
+
+### Client mode: in person on her iPhone (P4, D240 to D243, `Screens/ClientMode/`)
+
+- **The cover.** `View.clientMode(_:onEnd:)` presents `ClientModeView` with `belloFullScreenCover`: no tab bar, no
+  record, no sheet reachable. `ClientModeHeader` on the forms wash: "For Ana · Hand back at the end"
+  (`clientMode.header`, `Text(spoken:)`) and a `belloLink` "Hand back" (`clientMode.handBack`). Before the end Hand
+  back asks first (a confirmation dialog, "What Ana did is not kept."); at the end it asks her Face ID at once. When
+  something was filed, her app comes back with the toast "Kept in Ana's record".
+- **A form** (F9b to F9d, `ClientModeQuestionView`): one question per screen, a progress bar, "Part 1 of 2 · About
+  you · Question 1 of 3 · Required" (`clientMode.position`), the question as a title, then the native answer
+  (field, options as `ChoiceRow`, photo tiles "Photo 1 · Front" with Redo, file rows with Remove and two secondary
+  buttons, or a name field plus the signature row). The floating dock holds Continue / Finish (`.belloPrimary`) and
+  Back; a missing answer says why under the question (`clientMode.problem`).
+- **A consent** (F9e, `ClientModeConsentView`): version eyebrow, title, her words in a card or her document's pages
+  with "Initial" under each (secondary, then a green "Initialled"), `TickBoxRow` "I have read and agree", her
+  image-use tick "(optional)", the full name, and `ClientModeSignatureRow` ("Signature and selfie", a row with a
+  chevron; once done, the signature on paper and the selfie as thumbnails with Redo each). "Sign" in the dock stays
+  dimmed with one footnote "Missing: your full name and your signature." (`clientMode.missing`).
+- **The signature** (F9e-assinar, `ClientModeSignatureView` + `SignaturePad`): its own screen, landscape-only
+  (`OrientationLock.lockLandscape`). The pad is always light paper (`SignaturePalette`: ivory, ink 0x141414 at 17:1,
+  a guide line and edge at 4.4:1, the caption at 8.6:1), 3:1, a line with her name under it, "Sign here with your
+  finger" while empty. Beside it: Cancel and "I can't draw: type my name" (links), Clear (secondary), Done (primary,
+  dimmed until there is ink). VoiceOver: "Signature area", value Empty/Signed, with a hint to type the name instead.
+- **The selfie** (F9e-selfie, `ClientModeSelfieView`): "Signature ready" (success), "Now a selfie", "So Marina knows
+  it was you who signed.", "Take selfie" in the dock (front camera, `CameraPhotoPicker`).
+- **The end** (F9f, `ClientModeDoneView`): `SuccessSeal`, "All set, Ana", "Your signature is kept." / "Your answers
+  are kept.", "Hand the iPhone back to Marina.", Hand back (primary) and "Marina's Face ID opens the app again.";
+  a failed check says "Not confirmed. Try again with Face ID or the passcode."
+- **Locked** (F9h, `ClientModeLockedView`): over everything after 2 minutes without a touch (none while a camera or
+  file picker is open): lock glyph, "Locked", "It was idle for 2 minutes…", "Continue with Face ID" (primary) and
+  "Start over" (secondary).
+- **Entries.** F6: `FormDetailActions`, Send and "Fill in here" side by side (stacked when the words do not fit),
+  then "Who is it for?" (`ClientModeWhoSheet`, `ClientPickerList`). F7: Documents › Add › On your iPhone: "Fill in a
+  form" and "Sign a consent" first (`ClientModeChooserSheet`, her forms or consents in a `ListCard`). F13: Register
+  visit, under the photos, "Before you start" with Sign here on each consent that is missing (`VisitSignHereCard`,
+  P8's card below). Without Pro each opens the plan (D242).
+- **Kept.** A consent signed here reads "Signed here · date" on its row, "Signed here" in the history, "Signed here:
+  Ana Costa" on its detail and "Signed in person" on the signed copy, which opens like one by link.
+
+
+### Forms P9: the canvas items left for later (D250 to D255)
+
+- **Send several from the record (F8a, D250).** From a client's record the send sheet is "Send to Ana" with one
+  section, "What" (`formSend.batch`): a native list with check marks (`ChoiceMark`, rows
+  `formSend.choice.<health|id>`, the same ids as the one-form list). The health form and the chosen service's
+  suggested consent start ticked when `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail)
+  and show alone; a row she unticks stays. "Other" (`formSend.batch.other`) opens the whole list of the one-form
+  sheet, with ticks: "Recently sent", "All", search on a long list and "Or create one now" (a form made there comes
+  back ticked). With nothing to tick at the start the whole list shows at once. The visit row, the message preview (one greeting, then one line per item with its link)
+  and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
+  Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status (an
+  open link shown instead of a second one). With several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
+  `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
+- **Suggested in services (F6, D251).** A consent's page lists, under "Suggested in services" (`formPage.suggestedIn`),
+  the services whose suggested consent it is, sorted by name, "Turned off" under a service that is off; each row opens
+  that service (`formPage.suggestedIn.<id>`). Rule `Screens/Forms/Page/Support/ConsentServiceRules`.
+- **Update here (D252).** When "Before you start" says the client's health form is due for an update, its row offers
+  "Update here" (`<prefix>.care.health.updateHere`): client mode asks her current health form one question per screen
+  with the last answers in place, and files a new health form on the iPhone. Nothing leaves it.
+  `ClientMode/Support/ClientModeHealth`, `Managers/Forms/HealthUpdateSource`.
+- **The prefill by link (W9, D253) is not built**: a proposal for the owner (forms-link-contract.md 9.1). By link the
+  health form opens empty.
+- **Booking web, a link already answered (W8b, D254):** under "Already answered", "Maria received it on December 8 at
+  9:30" (`form-link-answered-when`), in the reader's time zone; nothing without the time.
+- **Booking web, the client's copy (W7f, W7g, D255):** the signed consent page offers "Save my copy (PDF)"
+  (`consent-copy-save`, secondary) with "On the next screen, choose Save as PDF." The copy (the consent's words or
+  pages, the ticks, the signature, "Signed by … on … at …", "Made on this device. Bello Hub keeps no copy.") is a
+  hidden child of `<body>` that only print shows; the browser makes the PDF, so every script and right to left draw.
+
+### Care moments (forms P8, D246 to D249; canvas F13, F14, F15a, F15b, F17, F18)
+
+- **Before you start (F13, F15a, F15b).** One card, `Screens/Shared/BeforeVisit/BeforeVisitCareCard`, from one rule
+  (`BeforeVisitCare`, Models/Forms): in Register visit under the photos, titled "Before you start" (container
+  `visitForm.signHere`, rows `visitForm.care.*`), and in the appointment under its timeline (`appointment.care.*`,
+  without the health row, which the appointment already has). Rows are `ListRowContent` with an `IconTile` (shield
+  for health, signature for consents) and, under it, `.belloCompactSecondary` buttons in a `FittingRow`: the service's
+  consent first ("Suggested for this service. Not signed yet."), then her consents never signed, then those signed in an
+  older version when the newer one asks again ("Signed version 1 on {date}. The text changed."); each with "Sign here"
+  (client mode, `visitForm.signHere.<formID>`) and "Send" (her WhatsApp with the link). The health form row says "Not
+  answered yet." or "Answered on {date}. Time to ask for an update." (after "Ask again every", 6 months by default,
+  D246) with "Ask by link". A `FooterNote`: "Only a suggestion: you can start the visit anyway." No chips; what is done
+  leaves the card, and the card goes when nothing is missing. Without Pro, Sign here and Send open the plan (D242).
+- **Service editor, "Suggested" (F18).** Between options and reminders: a `MenuRow` "Consent" (None or one of her
+  current consents, `serviceEditor.suggestedConsentMenu`), the aftercare switch and text (moved from reminders, ids
+  kept) and the footnote "Shown before each visit of this service while it is missing. Nothing is blocked."
+- **After the visit (F14).** "What now" adds "Ask for follow-up photos" after Send aftercare when she has a form that
+  asks for photos (`treatmentFlow.saved.followUpPhotos`). A tap asks the day in a `confirmationDialog` whose buttons
+  are dates (3, 7, 14, 30 days; `treatmentFlow.saved.followUpPhotos.<days>`); done, it reads "Planned" and "{form} · in
+  To send on {day}", with the toast "Follow-up photos planned". On that day To send shows "Follow-up photos · {service}"
+  (alone, never in Send one by one); its row opens the form's send sheet (`SendQueueFormLinkSheet`).
+- **Signed copy (F17).** Print beside Share in the toolbar (`consentCopy.print`, `DocumentPrinting.printPDF`). The PDF
+  lists her image-use answer and the pages she initialled under "Ticked “I have read and agree”", prints her image-use
+  words after the text, and a consent signed in person ends with "Signed in person on {name}'s iPhone, handed back with
+  Face ID or the passcode".
 
 ### Send queue on Alerts (D176, canvas design/prototype/fila-envio-2026-12)
 
@@ -1645,16 +1782,44 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under the name lines (`hero-place`): a 16 px
   `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
   "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a
-  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and a quiet
-  info `Notice` (`where-note`) that the professional messages for the address; a home-visits-only page shows that
-  line with the `house` icon and no choice. `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
+  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and "At your home"
+  opens the address fields under it (D236, `HomeAddressFields`, the `home` i18n part loaded on demand, a skeleton until
+  then): street, apartment, neighbourhood, city, postal code (only where her country uses one) and directions, ordered
+  and checked by her business country (`homeAddress.ts`), errors under each field and the first wrong one focused on
+  Continue; a quiet `address-outside` note when the city is not in her area (never blocks), the sealed line, and
+  "Remember on this device" (off). A home-visits-only page shows the same fields under "At your home". `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
   arrows mirrored in Arabic, 44 px segments that wrap rather than cut a word, the focus ring of every choice); with
   `labelledBy` / `describedBy` a visible heading names it and the note describes it, read once. Bk-8, Bk-10 and Bk-9
-  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon and
-  "Where", "At your home", and a `meta` line "<Name> will message you (on WhatsApp) for your address"; never her
-  address. Identifiers `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`,
-  `home-visit-where`, `home-visit-next`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
+  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon,
+  "Where", "At your home"; on Bk-8 and Bk-10 `HomeAddressSend` under it sends the address sealed once and shows its
+  lines (sending, sent, "not sent" with Try again). Cl-9 of a home visit has "Change address". Bk-8 also says
+  "If {name} needs your signature, you'll get a link or sign on the day." (`sign-later`, D235). Identifiers
+  `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`, `home-visit-where`,
+  `address-fields`, `address-<field>`, `address-outside`, `address-remember`, `address-sent`, `address-retry`,
+  `change-address`, `sign-later`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
   dark, 320, 390 and 1440 px; Arabic).
+- **Forms by link, phase P5 (D223, D224, 2026-12-09; canvas formularios-fluxos-2026-12, W artboards)**:
+  - Cl-10 first page = first question: the top bar has her header and, at the end, `LanguageSelect` (a native `select`
+    with a 16 px globe, the languages by their own names, hidden with fewer than two); under it the intro block
+    (`cl10-intro`: her form's title as a `section`, details, `cl10-length` "about N minutes · N parts|questions", the visit
+    line, the sealed status line), then the part eyebrow (`cl10-part`, "Part 1 of 2 · Her heading"), the step line and
+    the question. Back shows from the second question on. The mist stands behind the first page only.
+  - The review (`cl10-review`) only with two parts or more, one `h2.section` per part (`cl10-review-part-N`); with one
+    part the authorization, upload list and "Send" sit on the last question.
+  - Cl-11 consent: one page (version eyebrow `cl11-version`, title, visit, her words in a card, who signs, the tick, the
+    full name), then a row button "Signature" / "Signature and selfie" (`.sign-row`, `sign` icon, chevron) that opens
+    `SignatureScreen` (`.sig-screen`: fixed, no scroll; title and Cancel on top; the turn hint `.sig-turn` with a phone
+    that turns, only standing up; the 3:1 pad sized by container queries; Clear and Done (44 px) beside it, in a side
+    column lying down). After Done: rows with a small picture of the signature (`SignatureThumb`) and of the selfie, each
+    with "Redo" (`cl11-signed-rows`). "Sign" is dimmed with `.bar-note` "Missing: …" under it (`cl11-missing`).
+  - Selfie step: its own screen with the camera; when the camera does not start, `CameraHelp` (`cl11-camera-help`): a
+    title, the numbered steps of the detected browser (`.camera-steps`) or the generic line, "Try again" (secondary) and
+    "Use the camera app" (opens `<input capture="user">`, with a meta note). A computer keeps the QR to the phone.
+  - Her own form's signature step: her words in a well, the full name, then the same row and screen (`cl10-signature-row`,
+    `cl10-signature-redo`); "Send" / "Continue" dimmed with `cl10-missing` until signed.
+  - States: `form-offline` (warning `Notice` at the top while offline, answers kept in memory), a signed consent link says
+    "already signed" (`cl11.answered.*`). Identifiers above; e2e `form-requests.spec.ts`, `form-link.spec.ts` (axe en, ar,
+    dark, Increase Contrast over every state, the signature screen included), `form-leave.spec.ts`.
 
 ### Smart slots (D56)
 
@@ -1687,7 +1852,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
   screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
   "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
-  "Time zone" section (native menu, `languageRegion.timeZoneMenu`; each zone by its CLDR name in her language,
+  "Time zone" section (the shared `TimeZoneChoiceRow`, `languageRegion.timeZoneMenu`; D215: only her business
+  country's zones, never the iPhone's; the setup's "Where do you see clients?" step shows the same row under the
+  country, `onboarding.workplace.timeZoneMenu`; each zone by its CLDR name in her language,
   first letter capitalized, with its CLDR city in her language after " · " only when another offered zone has the
   same name, and the catalog's own name for London, Dublin, Istanbul and Rio Branco, `TimeZoneLabel`, SEG-1) and,
   with unsaved changes, Cancel with a
@@ -1696,7 +1863,12 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   as a status line under it (`deleteAccount.subscriptionNotice`). When
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
   gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
-  nothing when there are none or the server cannot say).
+  nothing when there are none or the server cannot say). The confirmation step says, under its message, that every
+  device signed in to the account is erased too (L3, `deleteAccount.otherDevices`, body text); with the server's count
+  of two or more, "That includes the {n} devices signed in to this account." instead (D217, `deleteAccount.deviceCount`).
+- **Account deleted on another device (D217, L3)**: when this device finds its account deleted elsewhere (the Auth user is gone),
+  the gate shows `DeletedElsewhereView` before anything else: the shared `EmptyState` (trash icon, title, one line),
+  centered on the plain background, and one primary "Got it" that erases this iPhone's copy and goes to Welcome.
 - **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
   appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
   title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
@@ -1751,8 +1923,12 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   list say so under the name (`footnoteStrong`, `ink2`) and start unticked. Header: a native `Menu` "Try a small
   group" ("First 3 / 5 / 10 new", plus the free count when smaller) beside Select all. The amber partial-import box
   of S4 and its accessibility-size footer are gone; the bottom bar is the count and the button. Identifiers
-  `importClients.plan.{new,duplicates,freeLeft,now,waiting,outcome,unchecked}`, `importClients.trialMenu`,
-  `importClients.trial.<n>`.
+  `importClients.plan.{new,duplicates,freeLeft,now,waiting,outcome}`, `importClients.trialMenu`,
+  `importClients.trial.<n>`. (2026-12-07: the "Duplicates couldn't be checked yet" line and its `unchecked` id are
+  gone: Import reads her list again before saving and, when it still cannot, stops with the reason in the bottom
+  bar's `importClients.problem` notice instead. The notices name the real cause: `listUnreadable` (this iPhone's
+  key does not open her list; reopening the app brings the Locked screen's key options), `storageFull` (only a real
+  out-of-space error), `saveFailed` (try again), `unavailable` (the store is not open).)
 - **4.6 Import, result**: under "n more need a plan" a line says they were not saved and nothing was charged; after
   the paywall closes with a plan, the "See plans" button becomes "Import the rest (n)"
   (`importClients.result.importRestButton`, `.belloSecondary`).
@@ -1931,7 +2107,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   visit and language). The calendar block shows the `home` symbol after the time
   (`calendar.visit.homeVisit`) and VoiceOver reads "…, Home visit". While a home visit is ahead, the message sheet
   preselects "Ask for the address" (`AddressRequestReply`, first on the Quick replies list, not editable, never stored
-  as hers): the record keeps no client address, so asking is her next step. Never in a lock-screen push, widget or toast.
+  as hers) until the client's address arrived. Never in a lock-screen push, widget or toast.
+- **Home visit address (D236).** The address the client sent sealed from the page shows on the visit, after its
+  notices, in `AppointmentVisitAddressCard` (`belloCard`, `Radius.tile`): "Address" with the `homeVisit` icon, the
+  lines in the region's order, her directions in `ink2`, one combined element (`appointment.visitAddress`), and a
+  native `Menu` "Open in Maps" (`belloSecondary`, `appointment.visitAddress.openMaps`) with Apple Maps and, when
+  installed, Google Maps and Waze (`appointment.visitAddress.map.<app>`).
+- **Health form next step (A30, D237).** `HealthFormNextStepCard` (`Screens/Shared/FormLink`): "Next step" in
+  `metaStrong`/`ink2`, "Send the health form so {name} can answer before the visit.", then "Send health form"
+  (`belloSecondary`, `document` icon) and "Later" (`belloTertiary`) in a `FittingRow`. On 2.10 under the next steps
+  once a new client's request is accepted (`bookingRequest.healthFormNext.*`), and on a just-saved client's record
+  under the cover actions (`clientProfile.healthFormNext.*`). Send opens the message sheet's health form.
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.
@@ -2016,7 +2202,24 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
   health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "From your own form"
   offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
-  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
+  A new consent with no words offers "Scan paper" and "From a file" above the text (F5a, `consentEditor.paper.<scan,
+  file>`). Read from paper (F5c, D226) the words are exactly as printed, paragraphs kept, never rewritten; a notice
+  says to check them and how many words to check (`consentEditor.paper.check`); "Words to check" lists each with the
+  words around it, the word in `coralText`, and a native menu of the other readings and "Keep as it is"
+  (`consentEditor.check.<id>`); "Found on the paper, not copied" lists the signature, initials, date and name lines
+  with what the signing does instead (`consentEditor.mark.<kind>`).
+  D227 (F5a, F5b): a `SegmentedChoiceRow` above chooses "Write the text" or "Attach a document" (`consentEditor.mode`).
+  A document is a PDF or a photo from Files, drawn on the iPhone into at most 10 JPEG pages (`ConsentPageRules`); its
+  row shows the file's name, "3 pages · 240 KB" and View / Replace (`consentEditor.document.<choose, file, view,
+  replace>`); View opens `ConsentPagesSheet`, the pages as the client sees them. "How the client signs" lists Full
+  name and Signature (Always), Initials on every page (document only), the selfie and Image use; Image use opens a
+  field for her own words (`consentEditor.imageUseField`; empty says so in `coralText`). D228 (A24a): saving a new
+  version of a consent somebody signed asks first in `ConsentNewVersionSheet` ("Save version N?", how many signed an
+  earlier one, "Ask them for the new version" on, the one primary button). A24b: a consent's page (F6) has a Versions
+  row (`formPage.versions`) to `ConsentVersionsView`: a native inset list, a section per version (newest first,
+  "Current · date" or "date · N signatures"), each signer with "date · by link" and a `StatusChip` "Signed"
+  (`completed`) or "New version" (`pending`).
+  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share, print>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word
@@ -2028,6 +2231,12 @@ D163, F1 (canvas `formularios-r2-2026-12`). Pushed, title "Answer", on the clien
 "Finish review" while new, then the next answer to see. The tab bar is hidden.
 
 - **Header:** her photo, her name in serif, "form · day" and, when reviewed, the word. "Version N" only above version 1.
+- **Your part of the form** (D214, `FormOfficeCard`, `formReview.office`): only on a form with a block for the
+  professional ("For office use"), under the answers: a header, one line saying only she sees it and it is never sent,
+  then a card with each line of her block as native controls (a note field, a menu with "Not filled in" for one choice
+  or yes/no, a switch per option for several; `formReview.office.<n>`). Saved with the review in her record; on an
+  answer already reviewed the bar's button reads "Save" while her block has changes. The client's page never has these
+  questions.
 - **Result** (points forms only): `ScoreRing` with the range, the change since the last answer, and her note for the
   range; other scores are a line each. One look whatever the range (no color for good or bad). A tap opens "Where the
   points come from" with the whole sum, then "Added no points".
@@ -2085,6 +2294,16 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   Set the day, Link to a booking. A draft has one main action, "Continue record", in the floating bar. Add correction is
   the kit's change sheet: the field and the three reasons as lists with a check, before and after, the required reason
   (D163, V3); another field asks first when she typed in this one (`recordHistory.correction.discardField`).
+- **Changed on two devices** (D209): when her other device saved a different version of the same visit at the same time,
+  Visit details opens with `VisitConflictCard` above everything else: an amber `InlineNotice` (`visitDetail.conflict.title`),
+  a `ListCard` of what the other version says, field by field (an empty field reads `visitDetail.conflict.empty`), then
+  "Use the other version" (secondary; only while the visit is edited directly) and "Keep this version" (tertiary, or
+  secondary when it is the only choice). A locked visit's notice says to add a correction instead. Nothing is lost
+  until she chooses.
+- **Same service twice / Same tag twice** (D211): while a service or tag is on her list more than once under one name, Services and Client tags show one `ActionLine` (attention dot, action "Merge") above the list, under any problem notice and hidden while she searches. It asks "Merge the copies?" (shared `DuplicateMergeLine`, anchored on the line) with Merge, Keep both and Cancel; Merge shows the toast "Copies merged", Keep both hides the line for those copies on this iPhone.
+- **On your list twice** (D208): while two clients have the same phone number (filed on two devices, or imported twice), Clients shows one `ClientDoubledLine` over the list (the same `DuplicateMergeLine`, after the "not back" strip). Merge opens "Merge with a duplicate" (`ClientMergeSheet`) on the client she has had longest, with the copy listed first, where she chooses what to keep; Keep both hides the line for those copies on this iPhone.
+- **A client's photo in Alerts** (D206): a photo a client sent that waits for her is one `MailboxPhotoRow` in "From your clients" (`AlertRow`, photo tile in the Clients color, `MailboxButtonPair`): "Use the new photo?" with Use and Not now when she already has a photo, or "Is this {client}?" with "Yes, it's {client}" and Not now when only the phone matches. Never counted on the tab's badge.
+- **Go-online minimums** (D215): Booking page's "Before going online" list marks the place and an empty week Required; the link card's Go online opens the first missing item (Account, Share your link, Services, Hours, Where you see clients) instead of publishing; a live page that misses one shows a single `ActionLine` "Complete your page: …" (`bookingSettings.completePage`); Home's page card reads "Your page needs a few things…" with Open (`home.pageOffline.openButton`).
 - **Reaction note** (D163, V2): the form and the saved note are on the client's mist. The form is a line
   (`IncidentLineSection`): what happened, how strong, area, what she did, visit, notes, follow-up. The dot is orange on
   the next thing she must choose (`IncidentRules.next`) and filled once answered; the answers are lists with a check and
@@ -2166,7 +2385,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   Still shows as booked", with the small "Completed" button of Home and Alerts at its end (`SavedBookingCard` on `RowWithEnd` + `.belloCompactSecondary`, board 24; VoiceOver
   hears "Mark as completed") and its failure with Try again; one line to remember (`RememberAlwaysCard`); "What's next" as a line of
   steps (`SavedStepsLine`, `SavedStepRow`; order and current step from `SavedNextSteps`, done from `SavedProgress`): Book
-  return, Send aftercare, Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
+  return, Send aftercare, Ask for follow-up photos (P8), Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
   check and what the app knows ("Booked", "Chat opened", "Saved"); a step that does not apply is not shown. The recap is
   folded (`SavedRecap`). The floating bar has Open and Done. An optional evening notification says only a count.
 - **Client knowledge (4.4), "About <client>"** (the prototype's editor, owner 2026-11-30, IMG_7885; the note left it
@@ -2424,8 +2643,7 @@ of a list she may have scrolled away from. Previews and tests without a toast se
   **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
 - **Quick replies (6.9)**: Save and Reset announced; "Quick reply deleted" after the sheet. **Record fields (6.13)**:
   the autosave pattern (Try again keeps the profession it was made for); "Options saved", "Options are back",
-  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Backup key (7.9)**: "Couldn't
-  prepare the file" (the words are never in a toast). **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
+  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
   dropping typed changes. **Locked**: "Couldn't open a mail app". **Other workspace**: "Erased · you're starting fresh"
   on the setup that replaces it.
 - **Publish failures (S69, `Screens/Shared/Toast/PublishFailureToaster`)**: when a publish that carried her change
@@ -2527,6 +2745,10 @@ One screen, native skeleton, the brand on top. From top to bottom:
   VoiceOver "More actions": This week, Block time, Blocked time) and + (New appointment). The date row with its pill,
   Today and the arrows is gone.
 - **Day / Week.** The native segmented control (`SegmentedChoiceRow`), unchanged.
+- **Always current (D202).** No control of its own: the tab reads her booking server when it comes on screen (if
+  its copy is 15 s old or more) and every 30 s while it stays in front, and the system pull-to-refresh on a day or a
+  week reads it now. A visit the client moved on the web, or one her other iPhone answered, shows without a
+  notification and without leaving the app.
 - **Week strip** (day mode, `CalendarWeekStrip` + `CalendarStripDay`). A `PagedScroller` of weeks: swipe for the
   week before or after, the same weekday is shown (as the iPhone's Calendar). Under each date up to three 5 pt dots for
   how full the day is (`DayOccupancy`: share of booked against booked plus what still fits, `WeekSummary`'s
@@ -2593,6 +2815,8 @@ One screen, native skeleton, the brand on top. From top to bottom:
   names live in `service-names-*.json` `options`; the saved service gets each option with its own id and order.
 
 ### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
+
+**D220 (2026-12-09):** from Forms the sheet asks only "Who is it for?" (`FormSendClientStep`, with the line saying her chat opens) and picking her sends at once; from the record there is no "To"/"Change" row (`FormSendContext`). Once her chat opened, or she shared, the sheet closes: the link's status shows only while the share sheet is up, for a link already open, or when opened from a link.
 
 - **Entry:** the record's ⋯ menu "Send form" (`RecordSheet.sendForm`), one sheet for the health form and her own
   forms. The same `FormSendSheet(clientID:linkID:)` opens from Documents and, with `linkID`, from the line of a shared
@@ -2704,7 +2928,7 @@ state (`Skeleton`), an empty state with the next action (`EmptyState`), and an e
 errors keep what is on screen and offer "Try again". Offline
 is a normal state: a status line informs and never blocks (`SyncNoticeLine`, D125). S10: Plan (checking, none, active renews or ends,
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
-Export (idle, preparing, ready, error), Backup key (masked, revealed, not recognized, no key), Delete account
+Export (idle, preparing, ready, error), Delete account
 (offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
 connected, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
 that cannot be read or is above 10 MB shows an error in the sheet. Client records (2026-10-12): the record has empty

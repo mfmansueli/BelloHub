@@ -20,7 +20,8 @@ enum UITestSeeding {
     /// hundreds of tests look for.
     private static let services = [
         DraftService(name: "Glow Facial", category: "Facial", minutes: 60, sharesAftercare: false),
-        DraftService(name: "Deep Cleansing", category: "Facial", minutes: 75, sharesAftercare: false)
+        // Priced, so the seeded page meets the go-online minimums (D215: a service with a time and a price).
+        DraftService(name: "Deep Cleansing", category: "Facial", priceAmount: 180, minutes: 75, sharesAftercare: false)
     ]
 
     /// A signed-in professional with her workspace set up, so a test can start on the locked screen or the app.
@@ -41,7 +42,8 @@ enum UITestSeeding {
     /// The onboarded workspace (`-uiSeed onboarded` and the seeds built on it), then the single features' seeds.
     @MainActor
     private static func seedWorkspaceIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
-        let seeds = ["onboarded", "clientWithHealth", "clients", "appointments"]
+        // "onboardedNoAddress": her own place chosen, no address yet (D215's Go online routing).
+        let seeds = ["onboarded", "onboardedNoAddress", "clientWithHealth", "clients", "doubledClient", "appointments"]
         guard let seed = options.seed, seeds.contains(seed), !options.keepsState
         else { return }
         let defaults = dependencies.defaults
@@ -68,7 +70,9 @@ enum UITestSeeding {
         try? dependencies.keyManager.prepare(createIfMissing: true)
         try? await dependencies.vault.repository?.saveOnboarding(result)
         var setup = dependencies.bookingSetup.setup
-        setup.location = BusinessLocation(
+        // Her own place, chosen as in the setup, so the page meets the go-online minimums (D215).
+        setup.workplaceMode = .studio
+        setup.location = seed == "onboardedNoAddress" ? nil : BusinessLocation(
             street: "Rua Augusta 1200", postalCode: "01304-001", city: "São Paulo", countryCode: "BR"
         )
         try? await dependencies.bookingSetup.saveSetup(setup)
@@ -76,8 +80,13 @@ enum UITestSeeding {
             let client = Client(id: healthClientID, name: "Ana Costa", createdAt: Date())
             _ = try? await dependencies.vault.repository?.save(client)
         }
-        if seed == "clients", let repository = dependencies.vault.repository {
+        if seed == "clients" || seed == "doubledClient", let repository = dependencies.vault.repository {
             _ = try? await ClientsFixtures.seed(into: repository, now: Date())
+            // D208: Camila filed again on another device, with her number.
+            if seed == "doubledClient" {
+                let copy = Client(name: "Camila Rocha", phoneE164: "+5511955550003", createdAt: Date())
+                _ = try? await repository.save(copy)
+            }
         }
         if options.uiInbox == UITestInboxRepository.Scenario.newClientHeld.rawValue {
             // The service the held requests ask for, priced, so Home and Plan say what they are worth (D61).
@@ -95,6 +104,8 @@ enum UITestSeeding {
         await HealthFormUITestSeeding.seedIfRequested(dependencies)
         await DocumentsUITestSeeding.seedIfRequested(dependencies)
         await ConsentByLinkUITestSeeding.seedIfRequested(dependencies)
+        await ClientModeUITestSeeding.seedIfRequested(dependencies)
+        await CareMomentsUITestSeeding.seedIfRequested(dependencies)
         await PerformanceUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)

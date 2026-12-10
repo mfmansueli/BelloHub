@@ -17,19 +17,19 @@ struct FormRequestLimitsTests {
         CustomFormQuestion(id: makeID(id), text: "Exams", kind: .fileRequest, file: FormFileRequest(count: count))
     }
 
-    @Test("A request offers its kind's range: 1 to 4 photos, 1 to 3 files; a question none")
+    @Test("A request offers its kind's range: 1 to 6 photos, 1 to 3 files; a question none")
     func ranges() {
-        #expect(FormRequestLimits.counts(for: .photoRequest, in: []) == 1...4)
+        #expect(FormRequestLimits.counts(for: .photoRequest, in: []) == 1...6)
         #expect(FormRequestLimits.counts(for: .fileRequest, in: []) == 1...3)
         #expect(FormRequestLimits.counts(for: .text, in: []) == nil)
     }
 
-    @Test("The rest of the form caps the count at 10 items in all, the request itself not counted")
+    @Test("The rest of the form caps the count at 20 items in all, the request itself not counted")
     func capped() {
-        let form = [photos(4, id: 1), photos(4, id: 3)]
+        let form = [photos(6, id: 1), photos(6, id: 3), photos(6, id: 5)]
         #expect(FormRequestLimits.counts(for: .photoRequest, in: form) == 1...2)
         #expect(FormRequestLimits.counts(for: .fileRequest, in: form) == 1...2)
-        #expect(FormRequestLimits.counts(for: .photoRequest, in: form, editing: makeID(3)) == 1...4)
+        #expect(FormRequestLimits.counts(for: .photoRequest, in: form, editing: makeID(3)) == 1...6)
         let full = form + [files(2)]
         #expect(FormRequestLimits.counts(for: .photoRequest, in: full) == nil)
         #expect(!FormRequestLimits.canAdd(.photoRequest, to: full))
@@ -44,7 +44,8 @@ struct FormRequestLimitsTests {
         let file = try #require(FormRequestLimits.newRequest(.fileRequest, in: []))
         #expect(file.file == FormFileRequest(count: 1) && !file.isRequired && file.photo == nil)
         #expect(FormRequestLimits.newRequest(.text, in: []) == nil)
-        #expect(FormRequestLimits.newRequest(.photoRequest, in: [photos(4), photos(4, id: 3), files(2)]) == nil)
+        let full = [photos(6), photos(6, id: 3), photos(6, id: 5), files(2)]
+        #expect(FormRequestLimits.newRequest(.photoRequest, in: full) == nil)
     }
 
     @Test("A preset fills the words and its count, within what the form still allows")
@@ -53,7 +54,9 @@ struct FormRequestLimitsTests {
         let request = photos(1, id: 9)
         let alone = FormRequestLimits.applying(preset, to: request, in: [request])
         #expect(alone.text == "Your face" && alone.photo?.count == 3)
-        let crowded = FormRequestLimits.applying(preset, to: request, in: [request, photos(4, id: 1), photos(4, id: 3)])
+        let crowded = FormRequestLimits.applying(
+            preset, to: request, in: [request, photos(6, id: 1), photos(6, id: 3), photos(6, id: 5)]
+        )
         #expect(crowded.photo?.count == 2)
         let file = FormRequestLimits.applying(
             ProfessionFileSuggestion(key: "exams", title: "Recent exams", details: ""), to: files(1)

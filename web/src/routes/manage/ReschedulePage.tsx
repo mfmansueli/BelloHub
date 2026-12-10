@@ -1,6 +1,7 @@
 // Cl-9: reschedule (docs/10 section 4, API.md 5.12). Three modes, the server's verdict on her policy as it was when
 // she booked: pick a new time and it moves at once (inside the free window), ask for one and the old time stays
 // hers until the professional answers (after it), or message her (when changes are closed or the limit is reached).
+// D236: a home visit may change its address with the time; the new one is sealed and sent once the move went through.
 
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
@@ -22,6 +23,11 @@ import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../component
 import { MessageButton, MessagePro, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
+import { ADDRESS_FIELDS, EMPTY_ADDRESS, addressProblems, type HomeAddress } from '../../app/booking/homeAddress';
+import { addressFieldId, HomeAddressFields } from '../booking/HomeAddressFields';
+import { HomeAddressSend } from '../booking/HomeAddressSend';
+import { HomeVisitCard } from '../../components/PlaceCard';
+import { usePart } from '../../i18n';
 import { freeUntil, reschedulesLeft } from '../../lib/policy';
 import { whatsAppUrl } from '../../lib/whatsapp';
 
@@ -55,6 +61,12 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [done, setDone] = useState<{ kind: 'moved' | 'asked'; at: string } | null>(null);
+  // D236: "Change the address" of a home visit; null while she keeps the one she gave.
+  const home = booking.atClientHome === true;
+  const homeWords = usePart('home');
+  const [address, setAddress] = useState<HomeAddress | null>(null);
+  const [addressChecked, setAddressChecked] = useState(false);
+  const [sentAddress, setSentAddress] = useState<HomeAddress | null>(null);
 
   useEffect(() => {
     if (!editable || mode === 'message') return;
@@ -89,11 +101,21 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
 
   const confirm = async (): Promise<void> => {
     if (pick === null) return;
+    if (address !== null) {
+      const problems = addressProblems(address, pro.regionCode);
+      const first = ADDRESS_FIELDS.find((field) => problems[field] !== undefined);
+      if (first !== undefined) {
+        setAddressChecked(true);
+        document.getElementById(addressFieldId(first))?.focus();
+        return;
+      }
+    }
     setBusy(true);
     setFailure(null);
     try {
       if (mode === 'direct') await api.rescheduleBooking({ token, startsAt: pick });
       else await api.requestReschedule({ token, startsAt: pick, ...(note.trim() === '' ? {} : { note: note.trim() }) });
+      setSentAddress(address);
       setDone({ kind: mode === 'direct' ? 'moved' : 'asked', at: pick });
     } catch (error) {
       // WEB-18: the booking changed since this page read it: Bk-9 reads it again and says so.
@@ -128,6 +150,11 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           <p class="meta">{done.kind === 'asked' ? t('cl9.youAsked') : t('cl9.newTime')}</p>
           <b class="strong tn">{`${format.weekdayDate(done.at)} · ${format.time(done.at)}`}</b>
         </section>
+        {sentAddress === null ? null : (
+          <HomeVisitCard>
+            <HomeAddressSend slug={pro.slug} firstName={pro.firstName} country={pro.regionCode} inboxKey={null} manageToken={token} bookingId={booking.bookingId} address={sentAddress} sendKey={done.at} />
+          </HomeVisitCard>
+        )}
         <LinkButton to={manageRoute(token)} testId="back-to-appointment">
           {t('cl9.back2')}
         </LinkButton>
@@ -213,6 +240,21 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
             )}
           </div>
         </>
+      )}
+
+      {!home || homeWords === null ? null : address === null ? (
+        <Button variant="secondary" inline onClick={() => { setAddress(EMPTY_ADDRESS); }} testId="change-address">
+          {homeWords('addr.change')}
+        </Button>
+      ) : (
+        <HomeAddressFields
+          profile={pro}
+          address={address}
+          remember={false}
+          showRemember={false}
+          problems={addressChecked ? addressProblems(address, pro.regionCode) : {}}
+          onChange={(next) => { setAddress(next); }}
+        />
       )}
 
       {mode === 'request' ? <TextField label={t('cl9.note', { name: pro.firstName })} optional value={note} onInput={setNote} placeholder={t('cl9.notePlaceholder')} sensitive testId="note" /> : null}

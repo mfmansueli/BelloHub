@@ -1,11 +1,13 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 
-import { FORM } from '../../src/config/limits.js';
-import { NO_OPTION_ID, PublicFormSchema, YES_OPTION_ID } from '../../src/contracts/forms.js';
-import { createFormLink } from '../../src/contracts/owner.js';
-import { submitSealed } from '../../src/contracts/public.js';
-import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isSameFormLink } from '../../src/lib/formLinks.js';
+import { CONSENT, FORM } from '../../src/config/limits.js';
+import { NO_OPTION_ID, PublicConsentSchema, PublicFormSchema, YES_OPTION_ID, consentContentHash, consentTextHash } from '../../src/contracts/forms.js';
+import { FORM_LINK_OPENS_PER_CALL, createFormLink, getFormLinkOpens, putConsentPages } from '../../src/contracts/owner.js';
+import { consentPagePath, pageProblem } from '../../src/lib/consentPages.js';
+import { sha256Hex, sha256HexBytes } from '../../src/lib/crypto.js';
+import { getFormLinkContext, submitSealed } from '../../src/contracts/public.js';
+import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isFirstOpening, isSameFormLink, openedLinks } from '../../src/lib/formLinks.js';
 import { pushDelivery } from '../../src/lib/notificationPrefs.js';
 import { buildFcmMessage } from '../../src/push/fcmMessage.js';
 
@@ -128,6 +130,15 @@ describe('PublicFormWire (the published form)', () => {
   });
 });
 
+describe('the time of the answer in the link context (P9, W8b, D254)', () => {
+  it('is an optional instant', () => {
+    const answeredAt = getFormLinkContext.output.shape.answeredAt;
+    expect(answeredAt.safeParse('2026-12-08T09:30:00.000Z').success).toBe(true);
+    expect(answeredAt.safeParse(undefined).success).toBe(true);
+    expect(answeredAt.safeParse('yesterday').success).toBe(false);
+  });
+});
+
 describe('submitSealed input (FORMS-B)', () => {
   const envelope = {
     v: 1, suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305', keyId: 'abcdefghijk', kind: 'form',
@@ -197,5 +208,100 @@ describe('the push for an answer through a form link', () => {
 
     expect(message.apns?.payload?.aps).toEqual({ alert: { locKey: 'push.mailbox.new' }, sound: 'default', contentAvailable: true });
     expect(message.data).toEqual({ kind: 'mailbox', id: 'i1', alerted: '1' });
+  });
+});
+
+describe('a published consent with her document, initials and image use (D227, D228)', () => {
+  const page = (fill: string) => ({ sha256: fill.repeat(64), width: 1240, height: 1600 });
+  const base = { consentID: FORM_ID, version: 3, title: 'Chemical peel', asksSelfie: false };
+
+  it('gives the same hash as the app (the vector pinned in BelloHubTests ConsentDocumentTests)', () => {
+    const hash = consentContentHash({ text: 'Words.', imageUse: 'Photos of my treatment.', document: { pages: [page('a'), page('b')] } });
+    expect(hash).toBe('37df5d33fa915a32bb954ac97bc929667d84435642905c73f6c2840bccd505a1');
+  });
+
+  it('keeps the text hash for words alone, and covers the image-use words and every page otherwise', () => {
+    expect(consentContentHash({ text: 'Her words.' })).toBe(consentTextHash('Her words.'));
+    const withImage = consentContentHash({ text: 'Her words.', imageUse: 'Photos for her page.' });
+    expect(withImage).not.toBe(consentTextHash('Her words.'));
+    const one = consentContentHash({ text: '', document: { pages: [page('a')] } });
+    const two = consentContentHash({ text: '', document: { pages: [page('a'), page('b')] } });
+    const swapped = consentContentHash({ text: '', document: { pages: [page('b'), page('a')] } });
+    expect(new Set([one, two, swapped]).size).toBe(3);
+  });
+
+  it('matches the hash the app computes (the parts joined by U+001E)', () => {
+    expect(consentContentHash({ text: 'A', imageUse: 'B', document: { pages: [page('c')] } })).toBe(sha256Hex(['A', 'image-use', 'B', 'page', 'c'.repeat(64)].join('\x1e')));
+  });
+
+  it('accepts a document with no words, initials and image use, with the hash of all of it', () => {
+    const document = { fileName: 'termo.pdf', pages: [page('a'), page('b')] };
+    const consent = { ...base, text: '', imageUse: 'Photos for her page.', asksInitials: true, document };
+    expect(PublicConsentSchema.safeParse({ ...consent, textHash: consentContentHash(consent) }).success).toBe(true);
+    expect(PublicConsentSchema.safeParse({ ...consent, textHash: consentTextHash('') }).success).toBe(false);
+  });
+
+  it('refuses no words and no document, initials without a document, and more than ten pages', () => {
+    expect(PublicConsentSchema.safeParse({ ...base, text: '', textHash: consentTextHash('') }).success).toBe(false);
+    const initials = { ...base, text: 'Words', asksInitials: true };
+    expect(PublicConsentSchema.safeParse({ ...initials, textHash: consentContentHash(initials) }).success).toBe(false);
+    const eleven = { ...base, text: '', document: { pages: Array.from({ length: CONSENT.documentPages + 1 }, () => page('a')) } };
+    expect(PublicConsentSchema.safeParse({ ...eleven, textHash: consentContentHash(eleven) }).success).toBe(false);
+  });
+
+  it('takes at most four pages with data in one putConsentPages call, each named once', () => {
+    const named = (fill: string, data?: string) => ({ sha256: fill.repeat(64), ...(data === undefined ? {} : { data }) });
+    expect(putConsentPages.input.safeParse({ pages: [named('a', '/9j/'), named('b')] }).success).toBe(true);
+    expect(putConsentPages.input.safeParse({ pages: ['a', 'b', 'c', 'd', 'e'].map((fill) => named(fill, '/9j/')) }).success).toBe(false);
+    expect(putConsentPages.input.safeParse({ pages: [named('a'), named('a')] }).success).toBe(false);
+    expect(putConsentPages.input.safeParse({ pages: [named('a', 'not base64!')] }).success).toBe(false);
+  });
+
+  it('keeps a page only when it is a JPEG within its size and its bytes are its hash', () => {
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+    const hash = sha256HexBytes(jpeg);
+    expect(pageProblem(jpeg, hash)).toBeNull();
+    expect(pageProblem(jpeg, 'f'.repeat(64))).toBe('hashMismatch');
+    expect(pageProblem(Buffer.from([0x89, 0x50, 0x4e]), hash)).toBe('notJpeg');
+    expect(pageProblem(Buffer.alloc(CONSENT.pageBytes + 1, 0xff), hash)).toBe('tooLarge');
+    expect(consentPagePath('uid-1', hash)).toBe(`consentPages/uid-1/${hash}.jpg`);
+  });
+});
+
+describe('the opening of a form link (P6, D230)', () => {
+  const at = (ms: number) => Timestamp.fromMillis(ms);
+  const NOW = Date.UTC(2026, 11, 9, 9, 12);
+  const link = (fields: Record<string, unknown>) => ({
+    ownerUid: 'maria', tokenHash: 'h', kind: 'custom', formVersion: 1, createdAt: at(NOW - DAY), expiresAt: at(NOW + 29 * DAY),
+    purgeAt: at(NOW + 36 * DAY), ...fields
+  });
+  const snapshot = (id: string, data?: Record<string, unknown>) => ({ id, exists: data !== undefined, data: () => data });
+
+  it('keeps only the first opening, and none once the link is answered', () => {
+    expect(isFirstOpening({})).toBe(true);
+    expect(isFirstOpening({ openedAt: at(NOW) })).toBe(false);
+    expect(isFirstOpening({ answeredAt: at(NOW) })).toBe(false);
+  });
+
+  it('answers only her own opened links, with the time and nothing else', () => {
+    const opened = openedLinks([
+      snapshot('a', link({ openedAt: at(NOW - 3_600_000) })),
+      snapshot('b', link({})),
+      snapshot('c', link({ ownerUid: 'someone else', openedAt: at(NOW) })),
+      snapshot('d'),
+      snapshot('e', link({ openedAt: at(NOW - 40 * DAY), purgeAt: at(NOW - 1) }))
+    ] as never, 'maria', NOW);
+
+    expect(opened).toEqual([{ linkId: 'a', openedAt: NOW - 3_600_000 }]);
+  });
+
+  it('takes one to a hundred link ids and answers a link id and a time per opened link', () => {
+    const id = '0f0e0d0c-0b0a-4908-8706-050403020100';
+    expect(getFormLinkOpens.input.safeParse({ linkIds: [id] }).success).toBe(true);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: [] }).success).toBe(false);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: Array.from({ length: FORM_LINK_OPENS_PER_CALL + 1 }, () => id) }).success).toBe(false);
+    expect(getFormLinkOpens.input.safeParse({ linkIds: ['not-a-uuid'] }).success).toBe(false);
+    expect(getFormLinkOpens.output.safeParse({ links: [{ linkId: id, openedAt: '2026-12-09T09:12:00.000Z' }] }).success).toBe(true);
+    expect(getFormLinkOpens.output.safeParse({ links: [{ linkId: id, openedAt: '2026-12-09T09:12:00.000Z', client: 'Ana' }] }).success).toBe(false);
   });
 });

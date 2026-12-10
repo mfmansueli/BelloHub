@@ -68,8 +68,29 @@ extension FormSendViewModel {
     /// Her chat opened with the link, or she shared or copied it from the share sheet: kept on the link, so its status
     /// says "Shared on WhatsApp", "Shared by SMS", shared or copied (D132). Closing the share sheet records nothing.
     func didSend(_ sent: ClientSendChannel) {
+        if !batchLinks.isEmpty {
+            batchDidSend(sent)
+            return
+        }
         guard let link else { return }
-        Task { await recordShare(of: link, via: FormLinkChannel(sent)) }
+        Task {
+            await recordShare(of: link, via: FormLinkChannel(sent))
+            // A share that was not kept shows its status to say so; otherwise the sheet's work is done (D220).
+            if errorMessage == nil { markSent() } else { reveal(link) }
+        }
+    }
+
+    /// Her chat opens straight from the list, so no "link ready" screen flashes on the way (D220): the link's status
+    /// only shows when the chat did not open. When it opened, `didSend` keeps how it left and closes the sheet.
+    func openChat(with made: FormLink) async {
+        sendingLinkID = made.id
+        await loadAddressAsync()
+        guard let message else {
+            reveal(made)
+            return
+        }
+        await sender.sendAsync(message.text, to: recipient)
+        if sender.chatsFailed { reveal(made) }
     }
 
     /// Kept, or said: the steps under it would go on saying it was not sent.

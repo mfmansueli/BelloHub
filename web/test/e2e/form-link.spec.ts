@@ -14,8 +14,10 @@ import { expect, noHorizontalScroll, open, tap, test, type Guard, type InboxItem
 const SECRET = 'SECRET-ANSWER-5c2e81';
 const YES_ID = 'F0F00000-0000-4000-8000-000000000001';
 type Question = (typeof CUSTOM_FORM.questions)[number];
+/** The questions she answers, one per step: her form without its headings. */
+const STEPS = CUSTOM_FORM.questions.filter((item) => item.kind !== 'section');
 function question(index: number): Question {
-  const found = CUSTOM_FORM.questions[index];
+  const found = STEPS[index];
   if (found === undefined) throw new Error('CUSTOM_FORM lost a question');
   return found;
 }
@@ -86,7 +88,6 @@ async function next(page: Page): Promise<void> {
 
 /** Every kind, answered the way a client would: one option, two options, yes, a number, a sentence. */
 async function answerEverything(page: Page, number = '2.5'): Promise<void> {
-  await page.getByTestId('cl10-start').click();
   await tap(page, `cl10-option-${optionId(SINGLE, 1)}`);
   await next(page);
   await tap(page, `cl10-option-${optionId(MULTIPLE, 0)}`);
@@ -113,28 +114,33 @@ test.describe('her own form through a form link (Cl-10)', () => {
   test('every kind is answered one step at a time, reviewed, and sent as one sealed form envelope only she can open @core', async ({ page, mock, guard, slugFor }) => {
     const slug = slugFor('maria');
     const { linkId } = await openCustom(page, mock, slug);
-    // The intro: who asks (her page identity), the form, its length, and that the answers are sealed here.
+    // The first page (D224, W1): who asks (her page identity), the form, its length, that the answers are sealed here,
+    // and the first question right below, under its part.
     await expect(page.locator('.brand-head')).toContainText('Maria Beauty');
-    await expect(page.locator('h1')).toHaveText(CUSTOM_FORM.title);
-    await expect(page.getByTestId('cl10-length')).toHaveText('5 questions · about 2 minutes');
+    await expect(page.getByTestId('cl10-intro')).toContainText(CUSTOM_FORM.title);
+    await expect(page.getByTestId('cl10-length')).toHaveText('about 2 minutes · 2 parts');
     await expect(page.getByTestId('cl10-sealed-note')).toContainText('Only Maria can read them');
-
-    await page.getByTestId('cl10-start').click();
+    await expect(page.getByTestId('cl10-part')).toHaveText('Part 1 of 2 · Your skin');
     await expect(page.getByTestId('cl10-step')).toHaveText('Question 1 of 5 · required');
     await expect(page.locator('h1')).toHaveText(SINGLE.text);
-    await expect(page.locator('#page-title')).toBeFocused();
+    // Nothing comes before the first question.
+    await expect(page.getByTestId('cl10-back')).toHaveCount(0);
     await expect(page.locator('[data-testid="cl10-progress"] i.on')).toHaveCount(1);
     await tap(page, `cl10-option-${optionId(SINGLE, 1)}`);
     await next(page);
     await expect(page.getByTestId('cl10-step')).toHaveText('Question 2 of 5 · optional');
     await expect(page.locator('#page-title')).toBeFocused();
+    await expect(page.getByTestId('cl10-intro')).toHaveCount(0);
     await page.getByTestId('cl10-back').click();
-    // Back keeps what she chose.
+    // Back keeps what she chose, and the first page is the first question again.
     await expect(page.getByTestId(`cl10-option-${optionId(SINGLE, 1)}`)).toBeChecked();
-    await page.getByTestId('cl10-back').click();
     await expect(page.getByTestId('cl10-intro')).toBeVisible();
 
     await answerEverything(page);
+    // The review groups the answers under her two headings (W6a).
+    await expect(page.getByTestId('cl10-review-part-0')).toContainText('Your skin');
+    await expect(page.getByTestId('cl10-review-part-1')).toContainText('Habits');
+    await expect(page.getByTestId('cl10-review-part-1')).toContainText(SECRET);
     // The yes/no options are the page's own words, in the reader's language.
     await expect(page.getByTestId('cl10-review-answer-2')).toHaveText('Yes');
     await expect(page.getByTestId('cl10-review-answer-1')).toHaveText('Forehead, Around the mouth');
@@ -176,7 +182,6 @@ test.describe('her own form through a form link (Cl-10)', () => {
   test('a required question says what is missing before it moves on; an optional one can stay blank; a number must be one', async ({ page, mock, guard, slugFor }) => {
     const slug = slugFor('maria');
     await openCustom(page, mock, slug);
-    await page.getByTestId('cl10-start').click();
     await next(page);
     const alert = page.getByRole('alert');
     await expect(alert).toHaveText('Answer this question to continue.');
@@ -216,7 +221,6 @@ test.describe('her own form through a form link (Cl-10)', () => {
 
   test('targets are 44 px and the options are native radios and checkboxes', async ({ page, mock, slugFor }) => {
     await openCustom(page, mock, slugFor('maria'));
-    await page.getByTestId('cl10-start').click();
     await expect(page.getByRole('radiogroup')).toHaveAccessibleName(SINGLE.text);
     for (const option of SINGLE.options) {
       const box = await page.locator('label.option', { has: page.getByTestId(`cl10-option-${option.id}`) }).boundingBox();
@@ -300,11 +304,16 @@ test.describe('the ends of a form link', () => {
     const expired = await mock.seedFormLink(slug, 'custom', { expired: true });
     await open(page, `/f/${expired.token}`);
     await expect(page.getByTestId('form-link-expired')).toContainText('This link has expired.');
+    // W8a (P6): the server names her page, so the expired link says who sent it and asks her on WhatsApp.
+    await expect(page.locator('header.topbar')).toContainText('Maria');
+    await expect(page.getByTestId('form-link-expired-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511912345678/);
     await open(page, '/f/AAAAAAAAAAAAAAAAAAAAAA');
     await expect(page.getByTestId('form-link-gone')).toContainText('This link no longer works.');
     const answered = await mock.seedFormLink(slug, 'custom', { answered: true });
     await open(page, `/f/${answered.token}`);
     await expect(page.getByTestId('form-link-answered')).toContainText('Maria already has your answers');
+    // W8b (P9, D254): when it arrived, a time only.
+    await expect(page.getByTestId('form-link-answered-when')).toContainText('Maria received it on');
     const health = await mock.seedFormLink(slug, 'health', { answered: true });
     await open(page, `/f/${health.token}`);
     await expect(page.getByTestId('form-link-answered')).toBeVisible();
@@ -320,7 +329,6 @@ test.describe('Arabic, right to left', () => {
     await openCustom(page, mock, slug);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await noHorizontalScroll(page);
-    await page.getByTestId('cl10-start').click();
     // An option's check sits at the end edge: the left in Arabic.
     const card = page.locator('label.option').first();
     const cardBox = await card.boundingBox();
@@ -355,9 +363,7 @@ async function scan(page: Page, label: string): Promise<void> {
 /** Every state of the page, scanned as it stands. */
 async function scanEveryState(page: Page, mock: Mock, slug: string, prefix: string): Promise<void> {
   await openCustom(page, mock, slug);
-  await scan(page, `${prefix} intro`);
-  await page.getByTestId('cl10-start').click();
-  await scan(page, `${prefix} single choice`);
+  await scan(page, `${prefix} first page, single choice`);
   await next(page);
   await expect(page.getByRole('alert')).toBeVisible();
   await scan(page, `${prefix} required error`);
@@ -392,6 +398,35 @@ async function scanEveryState(page: Page, mock: Mock, slug: string, prefix: stri
   await open(page, `/f/${health.token}`);
   await expect(page.getByTestId('submit-intake')).toBeVisible();
   await scan(page, `${prefix} health form`);
+  // D223: the consent on one page, what is missing, the signature's own screen, and the page once signed.
+  const consent = await mock.seedFormLink(slug, 'consent', { selfie: true });
+  await open(page, `/f/${consent.token}`);
+  await expect(page.getByTestId('cl11-text')).toBeVisible();
+  await scan(page, `${prefix} consent`);
+  // Dimmed but focusable: Playwright clicks it as a finger would.
+  await page.getByTestId('cl11-sign').click({ force: true });
+  await expect(page.getByTestId('cl11-signature-row')).toHaveAttribute('aria-invalid', 'true');
+  await scan(page, `${prefix} consent, what is missing`);
+  await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+  await page.getByTestId('cl11-signature-row').click();
+  await expect(page.getByTestId('cl11-signature-screen')).toBeVisible();
+  await scan(page, `${prefix} signature screen`);
+  await page.getByTestId('cl11-signature-mode').click();
+  await page.getByTestId('cl11-signature-done').click();
+  await expect(page.getByTestId('cl11-selfie')).toBeVisible();
+  await scan(page, `${prefix} selfie step`);
+  await page.goBack();
+  await expect(page.getByTestId('cl11-signed-rows')).toBeVisible();
+  await scan(page, `${prefix} consent, signed, selfie left`);
+  const signed = await mock.seedFormLink(slug, 'consent', { answered: true });
+  await open(page, `/f/${signed.token}`);
+  await expect(page.getByTestId('form-link-answered')).toContainText(catalogText(prefix, 'cl11.answered.title'));
+  await scan(page, `${prefix} consent already signed`);
+}
+
+/** A string of the page's catalog for the scan's language. */
+function catalogText(prefix: string, key: string): string {
+  return String(catalog(prefix === 'ar' ? 'ar' : 'en')[key]);
 }
 
 test.describe('axe, no violations, every state of a form link', () => {

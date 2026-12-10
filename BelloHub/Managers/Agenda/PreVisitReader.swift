@@ -36,6 +36,8 @@ struct PreVisitReader {
             for: clientID, among: (try? await repository.formLinks()) ?? [], now: now
         )
         input.patchTests = try await repository.patchTests(for: clientID)
+        // Her forms only add the consents before the visit: a list that cannot be read never hides the checklist.
+        input.customForms = (try? await repository.customForms()) ?? []
         input.plans = try await repository.sessionPlans(for: clientID)
         input.appointments = try await repository.appointments(for: clientID)
         input.marks = try await repository.recordMarks().filter { $0.clientID == clientID }

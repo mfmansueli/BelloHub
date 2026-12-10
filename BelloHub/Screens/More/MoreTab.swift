@@ -66,7 +66,7 @@ struct MoreTab: View {
         case .formTemplates: FormsLibraryView()
         case .personalization: PersonalizationView()
         case .savedAnswerList(let list): PersonalizationView(list: list)
-        default: TagsView(profile: profile, clients: vault?.repository)
+        default: TagsView(profile: profile, clients: vault?.repository, merger: vault?.repository)
         }
     }
 
@@ -79,7 +79,6 @@ struct MoreTab: View {
         case .aiSettings: AISettingsView()
         case .integrations: IntegrationsView()
         case .exportAll: ExportAllView()
-        case .recoveryKey: RecoveryKeyView()
         case .help: HelpView()
         default: PrivacyView()
         }
@@ -105,7 +104,6 @@ struct MoreTab: View {
         .environment(AppLockService(keyManager: keys))
         .environment(BookingSetupService(vault: vault))
         .environment(SubscriptionService.preview())
-        .environment(RecoveryKeyService(keyManager: keys))
         .environment(PublishingService.preview)
         .environment(MainNavigation())
 }

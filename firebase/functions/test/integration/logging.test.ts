@@ -113,7 +113,7 @@ describe('logs contain no personal data', () => {
     for (const entry of env.logs.entries) {
       expect(entry.event).toMatch(/^[A-Za-z0-9_.:-]{1,60}$/);
       for (const [key, value] of Object.entries(entry.fields)) {
-        expect(['uid', 'ownerUid', 'bookingId', 'itemId', 'requestId', 'waitlistId', 'holdId', 'accountId', 'scope', 'kind', 'status', 'decision', 'code', 'function', 'reason', 'phase', 'job', 'platform', 'suite', 'provider', 'template', 'count', 'sizeBytes', 'durationMs', 'attempt', 'deleted', 'expired', 'bookings', 'holds', 'envelopes', 'codes', 'portals', 'waitlist', 'requests', 'rows', 'sent', 'failed', 'registrations', 'httpStatus', 'ok', 'dropped']).toContain(key);
+        expect(['uid', 'ownerUid', 'bookingId', 'itemId', 'requestId', 'waitlistId', 'holdId', 'accountId', 'scope', 'kind', 'status', 'decision', 'code', 'function', 'reason', 'phase', 'job', 'platform', 'suite', 'provider', 'template', 'count', 'sizeBytes', 'durationMs', 'attempt', 'deleted', 'expired', 'bookings', 'holds', 'envelopes', 'codes', 'portals', 'waitlist', 'requests', 'rows', 'sent', 'failed', 'registrations', 'httpStatus', 'ok', 'dropped', 'field']).toContain(key);
         if (typeof value === 'string') expect(value).toMatch(/^[A-Za-z0-9_.:-]{1,64}$|^\[redacted\]$|^unknown-field$/);
       }
     }
@@ -122,6 +122,6 @@ describe('logs contain no personal data', () => {
   it('logs failures by code and function only', () => {
     const failures = env.logs.entries.filter((entry) => entry.event === 'call.rejected' || entry.event === 'call.failed');
     expect(failures.length).toBeGreaterThan(0);
-    for (const failure of failures) expect(Object.keys(failure.fields).sort()).toSatisfy((keys: string[]) => keys.every((key) => ['code', 'durationMs', 'function', 'reason'].includes(key)));
+    for (const failure of failures) expect(Object.keys(failure.fields).sort()).toSatisfy((keys: string[]) => keys.every((key) => ['code', 'durationMs', 'function', 'reason', 'field', 'count'].includes(key)));
   });
 });

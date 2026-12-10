@@ -25,6 +25,31 @@ struct FormReviewContentTests {
         #expect(content.answers.map(\.isOptional) == [false, true, false, true, true])
     }
 
+    @Test("Imported forms: headings are not numbered, details follow the answer, a signature counts for its words only")
+    func importedForm() {
+        let declaration = "I declare that the information above is true."
+        let imported = CustomForm(title: "Acne", questions: [
+            CustomFormQuestion(id: makeID(1), text: "A. History", kind: .section, isRequired: false,
+                               section: FormSectionHeading(level: 1)),
+            CustomFormQuestion(id: makeID(2), text: "Family acne?", kind: .yesNo, options: [.yes, .no],
+                               asksDetails: true),
+            CustomFormQuestion(id: makeID(3), text: "Anything else?", kind: .singleChoice,
+                               options: [FormOption(text: "A"), FormOption(text: "B")], asksDetails: true),
+            CustomFormQuestion(id: makeID(4), text: declaration, kind: .signature),
+            CustomFormQuestion(id: makeID(5), text: declaration + " (old words)", kind: .signature)
+        ], createdAt: TestClock.now)
+        let hash = ConsentTextHash.hash(of: declaration)
+        let signature = FormSignatureAnswer(name: "Ana Lima", png: "iVBOR", textHash: hash)
+        let content = FormReviewContent.make(response: makeAnswer([
+            FormAnswer(questionID: makeID(2), value: .choices([FormOption.yesID]), details: " my mother "),
+            FormAnswer(questionID: makeID(3), value: .choices([]), details: "not sure"),
+            FormAnswer(questionID: makeID(4), value: .signature(signature)),
+            FormAnswer(questionID: makeID(5), value: .signature(signature))
+        ]), form: imported, previous: nil, words: reviewWords)
+        #expect(content.answers.map(\.number) == [1, 2, 3, 4])
+        #expect(content.answers.map(\.answer) == ["Yes · my mother", "not sure", "Ana Lima", nil])
+    }
+
     @Test func aQuestionLeftEmptyHasNoAnswer() {
         let content = FormReviewContent.make(
             response: makeAnswer(makeAnswers([(40, .text("   ")), (20, .choices([makeID(999)]))])), form: form,

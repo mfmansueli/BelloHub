@@ -21,24 +21,34 @@ final class TagsViewModel {
     /// A change could not be saved; the screen shows it above the list and the list stays as it was.
     private(set) var saveErrorMessage: String?
     private(set) var clientCounts: [UUID: Int] = [:]
+    /// "Same tag twice" (D211): the copies she chose to keep apart, so the offer comes once.
+    private(set) var keptDuplicateKeys: Set<String> = []
 
     private let profile: ProfileService
     private let clients: (any ClientRepository)?
     /// What she just did, said once (docs/plans/toasts.md S63); nil in previews and in tests that do not look.
     private let toasts: ToastService?
     private let makeID: @Sendable () -> UUID
+    /// Where two copies of a tag become one (D211); nil where the screen does not offer it.
+    private let merger: (any DuplicateMergeRepository)?
+    private let keptDuplicates: KeptDuplicates
 
     init(
         profile: ProfileService,
         clients: (any ClientRepository)?,
         toasts: ToastService? = nil,
+        merger: (any DuplicateMergeRepository)? = nil,
+        keptDuplicates: KeptDuplicates = KeptDuplicates(),
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.profile = profile
         self.clients = clients
         self.toasts = toasts
+        self.merger = merger
+        self.keptDuplicates = keptDuplicates
         self.makeID = makeID
         self.tags = profile.tags
+        keptDuplicateKeys = keptDuplicates.keys
     }
 
     // MARK: - Reading
@@ -157,6 +167,49 @@ final class TagsViewModel {
             tags = before
             saveErrorMessage = Self.saveFailure
         }
+    }
+
+    // MARK: - Same tag twice
+
+    /// The groups to offer (D211): not while the list is loading or failed, and not the ones she kept apart.
+    var duplicateGroups: [DuplicateGroup<Tag>] {
+        guard merger != nil, hasLoaded, errorMessage == nil else { return [] }
+        return TagDuplicateRules.groups(in: tags).filter { !keptDuplicateKeys.contains($0.key) }
+    }
+
+    /// "Regular, VIP": the names the line and the dialog say.
+    var duplicateNames: String {
+        duplicateGroups.map(\.kept.name).formatted(.list(type: .and))
+    }
+
+    /// Entry point for the dialog's Merge; `mergeDuplicatesAsync` is what tests await.
+    func mergeDuplicates() {
+        Task { await mergeDuplicatesAsync() }
+    }
+
+    /// Gives every client with a copy the tag that stays, deletes the copies, then reads the list and counts again.
+    func mergeDuplicatesAsync() async {
+        guard let merger else { return }
+        let groups = duplicateGroups
+        guard !groups.isEmpty else { return }
+        saveErrorMessage = nil
+        do {
+            for group in groups {
+                for extra in group.extras { try await merger.mergeTag(extra.id, into: group.kept.id) }
+            }
+            await loadAsync()
+            toasts?.show(TagsToast.merged.message)
+        } catch {
+            await loadAsync()
+            saveErrorMessage = Self.saveFailure
+        }
+    }
+
+    /// "Keep both": the copies on screen now are not offered again.
+    func keepDuplicates() {
+        let keys = duplicateGroups.map(\.key)
+        keptDuplicates.keep(keys)
+        keptDuplicateKeys.formUnion(keys)
     }
 
     private static var saveFailure: String {

@@ -14,6 +14,8 @@ struct BookingRequestContentView: View {
     @State private var agendaSheet: AgendaSheet?
     /// The client whose no-show history the reason line opened (it is a line, not a link, since D125).
     @State private var openedHistoryClientID: UUID?
+    /// A30: "Later" put the health form step away for this visit to the screen.
+    @State private var healthFormLater = false
     let settings: CalendarSettings
     /// What she calls the people she serves, for the plan notice (`HeldClientsTexts`).
     let term: ClientTerm
@@ -36,6 +38,7 @@ struct BookingRequestContentView: View {
             // TS-04: the outcome notice shows the answer; VoiceOver hears it once it reached the server.
             .onChange(of: viewModel.phase) { old, new in viewModel.phaseChanged(from: old, to: new) }
             .task { await viewModel.loadAsync() }
+            .task(id: viewModel.nextSteps.openVisitID) { await viewModel.readAcceptedClient() }
             .belloSheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) {
                 PaywallSheet()
             }
@@ -96,6 +99,13 @@ struct BookingRequestContentView: View {
                 RequestNextStepsRow(
                     steps: viewModel.nextSteps, firstName: viewModel.clientFirstName, agendaSheet: $agendaSheet
                 )
+                // A30 (D237): a new client's first visit is booked; the health form is her next step.
+                if !healthFormLater, let request = viewModel.healthFormStep {
+                    HealthFormNextStepCard(
+                        firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest",
+                        onSend: { agendaSheet = .clientMessage(request) }, onLater: { healthFormLater = true }
+                    )
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
@@ -308,7 +318,7 @@ private extension BookingRequestContentView {
                 RequestOutcomeNotice(
                     phase: viewModel.phase, acceptedText: "bookingRequest.approved",
                     declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
-                    identifier: "bookingRequest.outcome"
+                    identifier: "bookingRequest.outcome", answeredElsewhere: viewModel.answeredElsewhere
                 )
             }
         }

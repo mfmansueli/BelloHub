@@ -27,10 +27,17 @@ enum FormImportHealthRules {
         return best?.key
     }
 
-    /// The draft of her paper split for the health form: each catalog question at most once, in the paper's order.
+    /// The draft of her paper split for the health form: each catalog question at most once, in the paper's order;
+    /// name, date and signature lines left out, headings and her own office block dropped.
     static func split(_ draft: FormImportDraft, catalog: HealthFormCatalog) -> FormHealthImport {
         var result = FormHealthImport(matches: [], own: [], leftOut: draft.leftOut)
         for item in draft.questions {
+            // The health form has its own name, date and signature, and no headings.
+            if item.question.kind == .signature {
+                result.leftOut.append(FormImportLeftOut(line: item.line, text: item.source, reason: .personalDetails))
+                continue
+            }
+            guard item.question.kind != .section, !item.question.isForProfessional else { continue }
             if let key = matchKey(for: item.source, in: catalog) {
                 guard !result.matches.contains(where: { $0.key == key }) else { continue }
                 result.matches.append(FormHealthImport.Match(key: key, line: item.line, source: item.source))
@@ -53,7 +60,7 @@ enum FormImportHealthRules {
             }
             return HealthOwnQuestion(prompt: question.text, kind: options.count >= 2 ? .choices : .text,
                                      options: options)
-        case .text, .number, .photoRequest, .fileRequest:
+        case .text, .number, .photoRequest, .fileRequest, .section, .signature:
             return HealthOwnQuestion(prompt: question.text, kind: .text)
         }
     }

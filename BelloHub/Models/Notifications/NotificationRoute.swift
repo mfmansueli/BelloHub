@@ -34,6 +34,10 @@ enum NotificationRoute: Equatable, Sendable {
     /// One item a client sent through her link ("Check-in received", or the server's "Something new from a client"), by
     /// its mailbox item id: its card in Alerts.
     case mailboxItem(id: String)
+    /// P6 (D231, F16): the review of one answer to her forms, over the client's record.
+    case formResponse(clientID: UUID, responseID: UUID)
+    /// One health form a client sent, over the client's record (D173).
+    case healthAnswer(clientID: UUID, formID: UUID)
 
     static let serverKindKey = "kind"
     static let localKindKey = "local"
@@ -41,6 +45,9 @@ enum NotificationRoute: Equatable, Sendable {
     static let eventKey = "event"
     /// The reaction note of a check-in reminder, next to the client's id.
     static let noteIDKey = "noteId"
+    /// P6: the answer (or health form) a local mailbox alert is about, next to the client's id; the alert's words stay
+    /// generic, this is only where a tap lands.
+    static let answerIDKey = "answerId"
     /// The local alert of a health form that arrived through the mailbox (`MailboxService`).
     static let healthFormKind = "healthForm"
     /// D132: the local alert of an answer to one of her forms: a tap opens the client's record ("Para ver").
@@ -56,7 +63,10 @@ enum NotificationRoute: Equatable, Sendable {
         if let raw = userInfo[Self.serverKindKey] as? String, let kind = ServerKind(rawValue: raw) {
             self = Self.server(kind, id: id, event: userInfo[Self.eventKey] as? String)
         } else if let local = userInfo[Self.localKindKey] as? String,
-                  let route = Self.local(local, id: id, noteID: userInfo[Self.noteIDKey] as? String) {
+                  let route = Self.local(
+                    local, id: id, noteID: userInfo[Self.noteIDKey] as? String,
+                    answerID: userInfo[Self.answerIDKey] as? String
+                  ) {
             self = route
         } else {
             return nil
@@ -64,9 +74,10 @@ enum NotificationRoute: Equatable, Sendable {
     }
 
     /// The payload of one of the iPhone's own notifications.
-    static func userInfo(local kind: String, id: String? = nil) -> [String: String] {
+    static func userInfo(local kind: String, id: String? = nil, answerID: String? = nil) -> [String: String] {
         var info = [localKindKey: kind]
         if let id { info[idKey] = id }
+        if let answerID { info[answerIDKey] = answerID }
         return info
     }
 
@@ -97,9 +108,15 @@ enum NotificationRoute: Equatable, Sendable {
         }
     }
 
-    private static func local(_ kind: String, id: String?, noteID: String?) -> NotificationRoute? {
+    private static func local(
+        _ kind: String, id: String?, noteID: String?, answerID: String?
+    ) -> NotificationRoute? {
         if kind == healthFormKind || kind == formAnswerKind {
-            return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
+            guard let client = id.flatMap(UUID.init(uuidString:)) else { return .alerts }
+            // P6 (F16): the answer itself when the alert names it; an older alert opens the record.
+            guard let answer = answerID.flatMap(UUID.init(uuidString:)) else { return .client(id: client) }
+            return kind == formAnswerKind
+                ? .formResponse(clientID: client, responseID: answer) : .healthAnswer(clientID: client, formID: answer)
         }
         if kind == checkInKind || kind == dataRequestKind {
             return id.map { .mailboxItem(id: $0) } ?? .alerts

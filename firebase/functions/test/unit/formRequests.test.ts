@@ -84,11 +84,19 @@ describe('photo and file requests in a published form (D188, C1-C2)', () => {
     expect(PublicFormSchema.safeParse(makeForm([photoQuestion(1, { options: [{ id: 'B0000000-0000-4000-8000-000000000001', text: 'x' }] })])).success).toBe(false);
   });
 
-  it('caps a form at ten photos and files in all', () => {
-    const ten = makeForm([photoQuestion(4), fileQuestion(3), fileQuestion(3, 'A0000000-0000-4000-8000-000000000004')]);
-    expect(PublicFormSchema.safeParse(ten).success).toBe(true);
-    const eleven = makeForm([...ten.questions, fileQuestion(1, 'A0000000-0000-4000-8000-000000000005')]);
-    expect(PublicFormSchema.safeParse(eleven).success).toBe(false);
+  it('caps a form at twenty photos and files in all (form import fidelity, C4; was ten)', () => {
+    const ids = Array.from({ length: 8 }, (_, index) => `A0000000-0000-4000-8000-00000000010${String(index)}`);
+    const full = makeForm([
+      photoQuestion(6),
+      photoQuestion(6, { id: ids[0] }),
+      photoQuestion(2, { id: ids[1] }),
+      fileQuestion(3),
+      fileQuestion(3, ids[2])
+    ]);
+    expect(REQUEST.itemsPerForm).toBe(20);
+    expect(PublicFormSchema.safeParse(full).success).toBe(true);
+    const over = makeForm([...full.questions, fileQuestion(1, ids[3])]);
+    expect(PublicFormSchema.safeParse(over).success).toBe(false);
   });
 });
 
@@ -134,9 +142,9 @@ describe('the new sealed kinds (D188)', () => {
     v: 1, suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305', keyId: 'abcdefghijk', kind, itemId: LINK, enc: 'A'.repeat(43), ct
   });
 
-  it('accepts formPhoto, formFile and consentSignature envelopes', () => {
-    expect(MAILBOX_KINDS).toEqual(['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature']);
-    for (const kind of ['formPhoto', 'formFile', 'consentSignature']) expect(EnvelopeSchema.safeParse(envelope(kind)).success).toBe(true);
+  it('accepts formPhoto, formFile, consentSignature and (D236) address envelopes', () => {
+    expect(MAILBOX_KINDS).toEqual(['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature', 'address']);
+    for (const kind of ['formPhoto', 'formFile', 'consentSignature', 'address']) expect(EnvelopeSchema.safeParse(envelope(kind)).success).toBe(true);
     expect(EnvelopeSchema.safeParse(envelope('video')).success).toBe(false);
   });
 
@@ -200,13 +208,11 @@ describe('pushes for the new kinds (D188, D67)', () => {
   });
 });
 
-describe('the consent a booking asks for (G7, D200)', () => {
+describe('the health form published for the booking page (D235)', () => {
   const template = { questions: [{ key: 'allergies' }] };
 
-  it('publishes her consent with the health form, hash checked, and keeps a form without one as before', () => {
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent() }).success).toBe(true);
+  it('takes the questions only: no consent goes with it, the booking page never asks for a signature', () => {
     expect(IntakePublishSchema.safeParse({ formVersion: 2, template }).success).toBe(true);
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent('Words', { textHash: consentTextHash('Other') }) }).success).toBe(false);
-    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: { en: { text: 'An older consent map' } } }).success).toBe(false);
+    expect(IntakePublishSchema.safeParse({ formVersion: 2, template, consent: makeConsent() }).success).toBe(false);
   });
 });

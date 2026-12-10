@@ -27,6 +27,20 @@ final class VaultService {
 
     var isAvailable: Bool { repository != nil }
 
+    /// The app is leaving the foreground: it stays awake until every write already asked of the vault committed, so a
+    /// suspend never cuts what she just did (`VaultWriteActivity`, D216).
+    func keepPendingWritesAlive() {
+        guard let repository else { return }
+        let activity = VaultWriteActivity.shared
+        activity.begin()
+        Task {
+            // A tap's own task may not have reached the repository yet: let the main actor run it first.
+            await Task.yield()
+            await repository.drainWrites()
+            activity.end()
+        }
+    }
+
     /// Tries to open the store again after it failed (ENTRY-08: a full disk freed, a locked file released). Never
     /// replaces a store that is open. True when the vault is available afterwards.
     @discardableResult

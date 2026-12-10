@@ -33,6 +33,32 @@ final class ClientPhotoUITests: XCTestCase {
         XCTAssertTrue(offer.waitToVanish(timeout: 5), "the offer stayed after Not now")
     }
 
+    /// D206: the photo that waits on her record waits in Alerts too, and Not now there lets it go from both.
+    func testTheSecondPhotoWaitsInAlertsToo() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "clientPhoto"])
+        app.openAlertsTab()
+        let row = app.element("alerts.photo.\(Self.secondItemID)")
+        XCTAssertTrue(row.waitToExist(timeout: 30), "the second photo is not in Alerts")
+        XCTAssertTrue(app.buttons["alerts.photo.\(Self.secondItemID).use"].exists, "the row has no Use")
+        let notNow = app.buttons["alerts.photo.\(Self.secondItemID).notNow"]
+        XCTAssertTrue(notNow.exists, "the row has no Not now")
+
+        app.bringIntoView(notNow)
+        notNow.tap()
+
+        XCTAssertTrue(row.waitToVanish(timeout: 5), "the row stayed after Not now")
+        app.openClientsTab()
+        let helena = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Helena")).firstMatch
+        XCTAssertTrue(helena.waitToExist(timeout: 10))
+        helena.tap()
+        XCTAssertFalse(
+            app.element("clientRecord.photoOffer").waitToExist(timeout: 2), "her record still offers the photo"
+        )
+    }
+
+    /// `UITestClientPhotoFixtures.secondItemID`, which the app target owns.
+    private static let secondItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000012"
+
     func testAClientWithNoPhotoCanHaveOneTakenAtHerVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")

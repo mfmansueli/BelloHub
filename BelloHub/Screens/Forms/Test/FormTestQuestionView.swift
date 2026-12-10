@@ -82,6 +82,14 @@ struct FormTestQuestionView: View {
             }
         case .photoRequest, .fileRequest:
             FormTestRequestCard(question: question)
+        case .signature:
+            // The test run shows the words; drawing a signature is the client's, on the link.
+            Text("formTest.signatureNote")
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .accessibilityIdentifier("formTest.signatureNote")
+        case .section:
+            EmptyView()
         }
     }
 

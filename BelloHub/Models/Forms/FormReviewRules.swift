@@ -66,14 +66,25 @@ enum FormReviewRules {
     /// The answer once she finishes (or later edits) the review: her note (trimmed; empty is none) and decision.
     /// The first review sets `reviewedAt`, which takes it out of "Para ver"; saving the note again keeps that date.
     static func reviewed(
-        _ response: FormResponse, note: String, decision: FormReviewDecision, now: Date
+        _ response: FormResponse, note: String, decision: FormReviewDecision, now: Date, office: [FormAnswer]? = nil
     ) -> FormResponse {
         var reviewed = response
         let trimmed = String(note.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxNoteLength))
         reviewed.note = trimmed.isEmpty ? nil : trimmed
         reviewed.decision = decision
         reviewed.reviewedAt = response.reviewedAt ?? now
+        if let office { reviewed.officeAnswers = office.isEmpty ? nil : office }
         return reviewed
+    }
+
+    /// Opening an answer is reviewing it (P6, D231, F16): the first opening sets `reviewedAt`, which takes it out
+    /// of "To review" everywhere and clears its Alert; her note, decision and her block stay as they are. An answer
+    /// already reviewed is returned unchanged.
+    static func opened(_ response: FormResponse, now: Date) -> FormResponse {
+        guard response.isNew else { return response }
+        var opened = response
+        opened.reviewedAt = now
+        return opened
     }
 
     /// The answer with a field update recorded: the decision becomes "update a field" and the update joins the
@@ -113,7 +124,27 @@ enum FormReviewRules {
         merged.decision = edited.decision == base.decision ? stored.decision : edited.decision
         let added = (edited.fieldUpdates ?? []).filter { !hasApplied($0, on: stored) }
         if !added.isEmpty { merged.fieldUpdates = (stored.fieldUpdates ?? []) + added }
+        merged.officeAnswers = mergedOffice(edited: edited.officeAnswers, base: base.officeAnswers,
+                                            stored: stored.officeAnswers)
         return merged
+    }
+
+    /// Her block, question by question: what she changed here (against what she opened) is written over what is
+    /// stored, and the rest stays as stored, so filling two different lines in two places keeps both.
+    private static func mergedOffice(
+        edited: [FormAnswer]?, base: [FormAnswer]?, stored: [FormAnswer]?
+    ) -> [FormAnswer]? {
+        let before = Dictionary((base ?? []).map { ($0.questionID, $0) }, uniquingKeysWith: { first, _ in first })
+        let after = Dictionary((edited ?? []).map { ($0.questionID, $0) }, uniquingKeysWith: { first, _ in first })
+        var result = stored ?? []
+        // In her order (what she has now, then what she cleared), so the stored lines follow the form.
+        var seen: Set<UUID> = []
+        let ids = ((edited ?? []) + (base ?? [])).map(\.questionID).filter { seen.insert($0).inserted }
+        for id in ids where before[id] != after[id] {
+            result.removeAll { $0.questionID == id }
+            if let changed = after[id] { result.append(changed) }
+        }
+        return result.isEmpty ? nil : result
     }
 
     static func isSame(_ first: FormFieldUpdate, _ second: FormFieldUpdate) -> Bool {

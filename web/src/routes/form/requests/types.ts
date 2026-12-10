@@ -12,11 +12,13 @@ export interface PhotoRequest {
   /** Her optional explanation ("Front and both profiles, in daylight"). */
   readonly details: string;
   readonly purpose: PhotoPurpose;
-  /** How many photos she asks for, 1 to 4. */
+  /** How many photos she asks for, 1 to 6. */
   readonly count: number;
   readonly isRequired: boolean;
   /** "Show photo tips": a line with the page's own tip under her words. */
   readonly showTips: boolean;
+  /** What each photo shows, in her form's words ("From the front", "Left side"); empty when the form names none. */
+  readonly labels: readonly string[];
 }
 
 export interface FileRequest {

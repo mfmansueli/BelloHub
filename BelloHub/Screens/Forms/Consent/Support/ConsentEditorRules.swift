@@ -8,7 +8,8 @@ import Foundation
 /// Her consent by link as she makes or edits it (D188 G, D191), with no IO. The words are hers, kept as she wrote or
 /// pasted them (only normalized once, `ConsentTextHash`); Bello Hub writes none and never rewrites them. The selfie
 /// follows her profession (`ConsentSelfieRule`): locked on for aesthetic injectables, starting on for tattoo and PMU,
-/// starting off for the rest, and she can switch it where the rule lets her.
+/// starting off for the rest, and she can switch it where the rule lets her. D227: the words can be her document
+/// instead, with initials on every page, and a separate image-use tick in her own words.
 enum ConsentEditorRules {
     /// A new consent: no words yet, the selfie as her profession starts it.
     static func blank(now: Date, rule: ConsentSelfieRule) -> CustomForm {
@@ -26,11 +27,13 @@ enum ConsentEditorRules {
         return form
     }
 
-    /// A consent from what the import read (F5, 12.1 "A consent"): the lines joined in reading order, exactly as read
-    /// (no AI), and the file's name without its extension as the title; a scan or a photo has none, so she names it.
+    /// A consent from what the import read (F5c, D226): the paper's words as printed, its paragraphs kept and its
+    /// signature, initials, date and name lines left to the signing (`ConsentPaperRules`, no AI); the paper's title or
+    /// the file's name as the title; a scan with no title has none, so she names it.
     static func imported(_ read: FormReadText, now: Date, rule: ConsentSelfieRule) -> CustomForm {
-        let title = read.fileName.map { ($0 as NSString).deletingPathExtension } ?? ""
-        return imported(title: title, text: read.lines.joined(separator: "\n"), now: now, rule: rule)
+        let reading = ConsentPaperRules.reading(of: read.layout)
+        let title = ConsentPaperRules.title(of: reading, fileName: read.fileName) ?? ""
+        return imported(title: title, text: reading.text, now: now, rule: rule)
     }
 
     /// The selfie choice that is kept: an injector's consent always asks, whatever the switch said.
@@ -44,17 +47,34 @@ enum ConsentEditorRules {
         asksSelfie(form.consent?.asksSelfie ?? rule.startsOn, rule: rule)
     }
 
-    /// The consent with her title, words and selfie choice. A consent has no questions or points.
+    /// The consent with her title, words and choices. With a document (D227) the box's words are not part of it: the
+    /// client reads the document. A consent has no questions or points.
     static func applying(
-        title: String, text: String, asksSelfie choice: Bool, rule: ConsentSelfieRule, to base: CustomForm
+        title: String, text: String, asksSelfie choice: Bool, rule: ConsentSelfieRule, to base: CustomForm,
+        options: ConsentEditorOptions = ConsentEditorOptions()
     ) -> CustomForm {
         var form = base
         form.title = title
         form.kind = .consent
         form.questions = []
         form.scoresPoints = false
-        form.consent = FormConsentText(text: text, asksSelfie: asksSelfie(choice, rule: rule))
+        form.consent = FormConsentText(
+            text: options.attachment == nil ? text : "", asksSelfie: asksSelfie(choice, rule: rule),
+            imageUse: options.imageUse, attachment: options.attachment, asksInitials: options.asksInitials,
+            asksSignedAgain: options.asksSignedAgain
+        )
         return form
+    }
+
+    /// The image-use tick is on but has none of her words yet (Bello Hub writes none, D55): saving waits for them.
+    static func lacksImageUseWords(asks: Bool, words: String) -> Bool {
+        asks && words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// A title from the document's file name ("termo-peeling.pdf" gives "termo-peeling"), for a consent with none.
+    static func title(fromFileName name: String) -> String {
+        let base = (name as NSString).deletingPathExtension.trimmingCharacters(in: .whitespacesAndNewlines)
+        return String(base.prefix(CustomFormRules.titleLimit))
     }
 
     /// Why it cannot be saved yet: no title, no words, or too many words.
@@ -62,8 +82,9 @@ enum ConsentEditorRules {
         CustomFormRules.saveIssues(CustomFormRules.cleaned(form))
     }
 
-    /// Saving makes a new version (said before she saves): the version was already sent, and its words or its selfie
-    /// choice changed. A signed copy always keeps the words that were signed (D49, G2).
+    /// Saving makes a new version (said before she saves): the version was already sent, and what the client signs
+    /// changed (D228: the words, her image-use words or the document's pages). A signed copy always keeps what was
+    /// signed (D49, G2).
     static func makesNewVersion(from stored: CustomForm?, to draft: CustomForm) -> Bool {
         guard let stored, stored.isUsed else { return false }
         return CustomFormRules.cleaned(stored).content != CustomFormRules.cleaned(draft).content

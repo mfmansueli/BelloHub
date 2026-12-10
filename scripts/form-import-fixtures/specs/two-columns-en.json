@@ -1,0 +1,69 @@
+{
+ "title": "SKIN CONSULTATION",
+ "columns": 2,
+ "items": [
+  {
+   "t": "h",
+   "text": "Lifestyle"
+  },
+  {
+   "t": "q",
+   "text": "1. How many hours do you sleep per night?",
+   "field": "line"
+  },
+  {
+   "t": "q",
+   "text": "2. Do you smoke?",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "3. What do you usually eat for breakfast?",
+   "field": "box"
+  },
+  {
+   "t": "q",
+   "text": "4. How often do you exercise?",
+   "options": [
+    "Never",
+    "Sometimes",
+    "Often"
+   ]
+  },
+  {
+   "t": "column"
+  },
+  {
+   "t": "h",
+   "text": "Skin"
+  },
+  {
+   "t": "q",
+   "text": "5. Which products do you use every day?",
+   "options": [
+    "Cleanser",
+    "Toner",
+    "Serum",
+    "Sunscreen"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "6. How would you describe your skin?",
+   "options": [
+    "Dry",
+    "Oily",
+    "Combination",
+    "Normal"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "7. What would you like to improve first?",
+   "field": "box"
+  }
+ ]
+}

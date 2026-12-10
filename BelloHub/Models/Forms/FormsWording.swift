@@ -20,12 +20,15 @@ enum FormsWording {
         case .yesNo: LocalizedStringResource("formQuestion.kind.yesNo")
         case .photoRequest: LocalizedStringResource("formQuestion.kind.photo")
         case .fileRequest: LocalizedStringResource("formQuestion.kind.file")
+        case .section: LocalizedStringResource("formQuestion.kind.section")
+        case .signature: LocalizedStringResource("formQuestion.kind.signature")
         }
     }
 
     /// "5 questions · with points".
     static func formSummary(_ form: CustomForm, locale: Locale) -> String {
-        [questions(form.questions.count), form.scoresPoints ? LocalizedStringResource("forms.row.withPoints") : nil]
+        let points = form.scoresPoints ? LocalizedStringResource("forms.row.withPoints") : nil
+        return [questions(CustomFormRules.questionCount(form.questions)), points]
             .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
     }
 
@@ -33,7 +36,7 @@ enum FormsWording {
     static func librarySummary(_ form: CustomForm, responses count: Int?, locale: Locale) -> String {
         let answered = count.flatMap { $0 > 0 ? responses($0) : nil }
         if form.kind == .consent { return consentSummary(form, locale: locale) }
-        return [questions(form.questions.count), answered]
+        return [questions(CustomFormRules.questionCount(form.questions)), answered]
             .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
     }
 
@@ -160,6 +163,16 @@ enum FormsWording {
         case .noText: LocalizedStringResource("formQuestion.issue.noText")
         case .tooFewOptions: LocalizedStringResource("formQuestion.issue.tooFewOptions")
         case .repeatedOption: LocalizedStringResource("formQuestion.issue.repeatedOption")
+        case .tooLong:
+            LocalizedStringResource(
+                "formQuestion.issue.tooLong",
+                defaultValue: "Up to \(CustomFormRules.questionLimit) characters. Split it into two questions."
+            )
+        case .optionTooLong:
+            LocalizedStringResource(
+                "formQuestion.issue.optionTooLong",
+                defaultValue: "Up to \(CustomFormRules.optionLimit) characters per answer."
+            )
         case .tooManyOptions:
             LocalizedStringResource(
                 "formQuestion.issue.tooManyOptions",
@@ -190,6 +203,9 @@ enum FormsWording {
             return trimmed.isEmpty ? nil : trimmed
         case .number(let typed):
             return number(typed)
+        case .signature(let signature):
+            let name = signature.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            return name.isEmpty ? nil : name
         case .choices(let ids):
             var seen = Set<UUID>()
             let names = ids.filter { seen.insert($0).inserted }.compactMap { id in

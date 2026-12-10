@@ -26,6 +26,12 @@ enum FormQuestionKind: String, PersistedEnum, Identifiable {
     /// Files the client sends (an exam, a report: a PDF or a photo, D188, C2); how many in `CustomFormQuestion.file`.
     /// Each file travels in its own sealed envelope and lands in Documents. Never counted.
     case fileRequest = "file"
+    /// A heading of her document (form import fidelity, C1): its words are the question's text, its level is in
+    /// `CustomFormQuestion.section`. Never answered, never required, never counted as a question.
+    case section
+    /// The client signs the words of the question, drawn on the page (form import fidelity, C5). The answer is a
+    /// `FormSignatureAnswer` sealed inside the form's answer. Never counted.
+    case signature
 
     static let fallback = FormQuestionKind.text
 
@@ -35,9 +41,15 @@ enum FormQuestionKind: String, PersistedEnum, Identifiable {
     var hasOptions: Bool {
         switch self {
         case .singleChoice, .multipleChoice, .yesNo: true
-        case .text, .number, .photoRequest, .fileRequest: false
+        case .text, .number, .photoRequest, .fileRequest, .section, .signature: false
         }
     }
+
+    /// A heading, not something the client answers.
+    var isSection: Bool { self == .section }
+
+    /// Counted as a question of the form: everything but a section heading.
+    var isQuestion: Bool { self != .section }
 
     /// The client answers with photos or files instead of words (`FormRequestRules`).
     var isRequest: Bool {

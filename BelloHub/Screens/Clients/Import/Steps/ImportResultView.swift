@@ -146,7 +146,7 @@ struct ImportResultView: View {
             Text("import.result.blocked.notSaved").font(Typography.meta).foregroundStyle(Palette.sageText)
                 .accessibilityIdentifier("importClients.result.notSaved")
             if let problem = viewModel.problem {
-                InlineNotice(style: .warning, title: problem.title, message: problem.message)
+                InlineNotice(style: .warning, title: Text(problem.title), message: Text(problem.message))
                     .accessibilityIdentifier("importClients.problem")
             }
             if viewModel.canImportRest {

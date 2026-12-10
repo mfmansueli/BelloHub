@@ -31,6 +31,9 @@ final class BookingRequestViewModel {
     private(set) var isCheckingPlan = false
     /// Her client with the request's phone, for "See history"; nil when the phone is new to her.
     private(set) var historyClientID: UUID?
+    /// A30 (D237): the client of the visit the approval made, read once it is on her calendar; the health form step
+    /// is for her.
+    private(set) var acceptedClientID: UUID?
     /// That client cancels often (`CancelsOftenLookup`): the chip next to the name.
     private(set) var cancelsOften = false
 
@@ -98,7 +101,16 @@ final class BookingRequestViewModel {
     /// The answer is saved but the server cannot be reached: it goes out once she is online.
     var isWaitingForNetwork: Bool { sync.queue.waitingOn != nil }
 
-    var errorMessage: String? { sync.lastFailure.map { BookingSyncService.text(for: $0) } }
+    var errorMessage: String? {
+        RefusedAnswer.failure(
+            phase: phase, refused: sync.refusedAnswers.contains(bookingID), lastFailure: sync.lastFailure
+        ).map { BookingSyncService.text(for: $0) }
+    }
+
+    /// S5: her answer came second; the outcome is her other device's (or the client's).
+    var answeredElsewhere: Bool {
+        RefusedAnswer.answeredElsewhere(phase: phase, refused: sync.refusedAnswers.contains(bookingID))
+    }
 
     /// Open visit and Message <name> once she answered (`RequestNextSteps`). The visit is the one the approval put on
     /// her calendar, known after the next sync.
@@ -107,6 +119,23 @@ final class BookingRequestViewModel {
         return .make(
             phase: phase, visitID: sync.visitIDs[bookingID], clientID: historyClientID, phone: booking.client.phone
         )
+    }
+
+    /// A30 (D237): after she accepted a new client (a phone she did not have), the visit on her calendar and no health
+    /// form from the page yet: send the health form. Nil otherwise.
+    var healthFormStep: ClientMessageRequest? {
+        guard let booking, phase == .accepted, historyClientID == nil, booking.intakeSubmittedAt == nil,
+              let visitID = sync.visitIDs[bookingID], let clientID = acceptedClientID
+        else { return nil }
+        return ClientMessageRequest(clientID: clientID, kind: .healthForm(appointmentID: visitID))
+    }
+
+    /// Reads whose visit the approval made (the import keeps a new client's id on the visit).
+    func readAcceptedClient() async {
+        guard let visitID = sync.visitIDs[bookingID], let repository = vault.repository,
+              let visit = try? await repository.appointment(id: visitID)
+        else { return }
+        acceptedClientID = visit.clientID
     }
 
     /// The person who asked, for the suggested time's link (D179): her chat opens on the number she typed. Her record

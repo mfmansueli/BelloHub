@@ -12,9 +12,14 @@ struct LanguageRegionContentView: View {
     @State private var viewModel: LanguageRegionViewModel
     /// "Discard your changes?" when she leaves with something not saved (SET-22).
     @State private var confirmsDiscard = false
+    /// The section scrolled to the top; set once when the time-zone notice opens this screen at the time zone (D215).
+    @State private var scrolledSection: String?
 
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+
+    private static let timeZoneAnchor = "languageRegion.timeZoneSection"
 
     init(
         profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog, toasts: ToastService? = nil
@@ -33,6 +38,7 @@ struct LanguageRegionContentView: View {
                 AppLanguageSection()
                 RegionSection(viewModel: viewModel)
                 TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
+                    .id(Self.timeZoneAnchor)
                 BusinessLanguageSection(viewModel: viewModel)
                 setsSection
                 CurrencySection(viewModel: viewModel)
@@ -44,7 +50,10 @@ struct LanguageRegionContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
+            .scrollTargetLayout()
         }
+        .scrollPosition(id: $scrolledSection, anchor: .top)
+        .onAppear(perform: showTimeZoneIfAsked)
         .background(Palette.bg)
         .navigationTitle(Text("languageRegion.title"))
         .navigationBarTitleDisplayMode(.inline)
@@ -73,6 +82,13 @@ struct LanguageRegionContentView: View {
     }
 
     // MARK: - Sections
+
+    /// The time-zone notice opened this screen to choose the business zone (D215): show that row, once.
+    private func showTimeZoneIfAsked() {
+        guard let navigation, navigation.languageRegionShowsTimeZone else { return }
+        navigation.languageRegionShowsTimeZone = false
+        scrolledSection = Self.timeZoneAnchor
+    }
 
     /// A failed save only. The "Saved." box is gone (D125): Save greys out, the haptic plays and VoiceOver hears it.
     @ViewBuilder

@@ -1,0 +1,48 @@
+{
+ "file": "grid-es.pdf",
+ "source": "textPDF",
+ "title": "Hábitos de cuidado",
+ "items": [
+  {
+   "kind": "section",
+   "text": "Rutina",
+   "level": 1
+  },
+  {
+   "kind": "section",
+   "text": "¿Con qué frecuencia hace lo siguiente?",
+   "level": 2
+  },
+  {
+   "kind": "single",
+   "text": "Uso protector solar",
+   "options": [
+    "Nunca",
+    "A veces",
+    "Siempre"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "Me desmaquillo antes de dormir",
+   "options": [
+    "Nunca",
+    "A veces",
+    "Siempre"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "Bebo dos litros de agua",
+   "options": [
+    "Nunca",
+    "A veces",
+    "Siempre"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "¿Qué producto le gustaría cambiar?"
+  }
+ ]
+}

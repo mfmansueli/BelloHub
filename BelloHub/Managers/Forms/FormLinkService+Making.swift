@@ -45,6 +45,9 @@ extension FormLinkService {
             guard let stored = forms.version(version, of: formID), FormLinkRules.canPublish(stored) else {
                 throw .formUnavailable
             }
+            // What the server would refuse is said here, with what to change, instead of a refusal that reads like
+            // a network failure (the owner's 114-question import, 2026-12-07).
+            guard CustomFormRules.saveIssues(stored).isEmpty else { throw .needsChanges }
             return Draft(
                 target: target, title: stored.title, details: stored.details, questionCount: stored.questions.count,
                 content: stored.content, changedAt: stored.updatedAt,
@@ -129,6 +132,7 @@ extension FormLinkService {
     }
 
     func publish(_ link: FormLink, content: FormLinkContent) async throws(FormLinkError) -> FormLinkAddress {
+        try await sendPages(of: content)
         do {
             return try await inbox.createFormLink(linkId: link.wireID, content: content, visit: link.visit)
         } catch {

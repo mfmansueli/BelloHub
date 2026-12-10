@@ -116,7 +116,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         )
         try walkSettingsRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
         try walkSettingsRow(
-            app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy"
+            app, row: "more.privacyRow", first: app.element("privacy.icloudRow"), tag: "\(tag) privacy"
         )
         try walkSettingsRow(
             app, row: "more.bookingPageRow", first: app.navigationBars.firstMatch, tag: "\(tag) booking page"

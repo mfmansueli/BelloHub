@@ -143,7 +143,7 @@ struct ImportClientsViewModelTests {
         #expect(rig.model.isPaywallPresented)
     }
 
-    @Test("When the vault fails the import says so, keeps the choice and stays where it was")
+    @Test("When the vault is not open the import says so, keeps the choice and stays where it was")
     func importFailure() async throws {
         let catalog = try RegionCatalogTests.bundled()
         let model = ImportClientsViewModel(
@@ -155,7 +155,7 @@ struct ImportClientsViewModelTests {
 
         await model.importSelected()
 
-        #expect(model.problem == .importFailed)
+        #expect(model.problem == .unavailable)
         #expect(model.step == .choose)
         #expect(model.selection.count == 2)
         #expect(model.result == nil)
@@ -206,7 +206,7 @@ struct ImportClientsViewModelTests {
         #expect(rig.model.plan.newClients == 1 && rig.model.plan.alreadyInList == 1, "ticked, it shows as skipped")
     }
 
-    @Test("When her list cannot be read every row counts as new and the plan says duplicates were not checked")
+    @Test("When her list cannot be read every row counts as new, and the choice says why before Import")
     func unreadableList() async throws {
         let rig = try ImportViewModelRig(contacts: [makeContact("Ana"), makeContact("Bia")])
         rig.registrar.known = nil
@@ -214,7 +214,8 @@ struct ImportClientsViewModelTests {
         await rig.model.pickContacts()
 
         #expect(rig.model.selection.count == 2)
-        #expect(!rig.model.plan.checkedDuplicates && rig.model.plan.newClients == 2)
+        #expect(rig.model.plan.newClients == 2)
+        #expect(rig.model.problem == .unavailable)
     }
 
     @Test("Trying a small group selects only the first new people, passing over the ones already in her list")

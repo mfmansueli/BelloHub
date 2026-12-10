@@ -12,7 +12,7 @@ struct UnavailableFormDraftModel: FormDraftModel {
 
     func availability(for locale: Locale) -> FormDraftModelAvailability { reason }
 
-    func questions(from lines: [String], locale: Locale) async throws -> [CustomFormQuestion] {
+    func decide(_ checks: [FormDraftCheck], locale: Locale) async throws -> [FormDraftVerdict] {
         throw CancellationError()
     }
 }

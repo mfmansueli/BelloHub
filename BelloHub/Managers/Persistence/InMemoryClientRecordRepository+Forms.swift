@@ -19,6 +19,13 @@ extension InMemoryClientRecordRepository {
         changes.notify()
     }
 
+    /// One store never holds two copies of a record, so there is nothing to rank: a stored version stays.
+    func saveStarter(_ template: HealthFormTemplate) {
+        guard healthFormTemplatesByVersion[template.version] == nil else { return }
+        healthFormTemplatesByVersion[template.version] = template
+        changes.notify()
+    }
+
     func patchTests(for clientID: UUID) -> [PatchTest] {
         patchTestsByID.values.filter { $0.clientID == clientID }
             .sorted { ($0.testedAt, $0.id.uuidString) > ($1.testedAt, $1.id.uuidString) }

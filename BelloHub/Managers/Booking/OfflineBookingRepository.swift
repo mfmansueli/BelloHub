@@ -3,6 +3,8 @@
 //  BelloHub
 //
 
+import Foundation
+
 /// The booking server connection for previews and builds without a server: no networking at all. Every call says the
 /// page
 /// is not published, so a screen can show "once you go online" and never pretends an address was checked or a page is
@@ -20,7 +22,8 @@ struct OfflineBookingRepository: BookingRepository {
         throw BookingRepositoryError.notPublishedYet
     }
 
-    func publishProfile(_ request: PublishProfileRequest) async throws {
+    @discardableResult
+    func publishProfile(_ request: PublishProfileRequest) async throws -> Date? {
         throw BookingRepositoryError.notPublishedYet
     }
 
@@ -33,6 +36,10 @@ struct OfflineBookingRepository: BookingRepository {
     }
 
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
+        throw BookingRepositoryError.notPublishedYet
+    }
+
+    func servedPage(slug: String) async throws -> ServedPage? {
         throw BookingRepositoryError.notPublishedYet
     }
 }

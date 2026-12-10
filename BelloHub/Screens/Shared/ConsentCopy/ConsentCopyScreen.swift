@@ -15,13 +15,14 @@ struct ConsentCopyScreen: View {
 
     @Environment(VaultService.self) private var vault
     @Environment(FormsService.self) private var forms: FormsService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ConsentCopyView(viewModel: ConsentCopyViewModel(
-            clientID: clientID, consentID: consentID, vault: vault, forms: forms,
+            clientID: clientID, consentID: consentID, vault: vault, forms: forms, responses: responses,
             professionalName: profile?.profile?.displayName ?? "", locale: locale,
             timeZone: profile?.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         ))

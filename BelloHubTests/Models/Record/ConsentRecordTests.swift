@@ -80,13 +80,14 @@ struct ConsentRecordTests {
             createdAt: TestClock.now, label: "Microblading", source: .link, consentFormID: UUID(), textVersion: 2,
             textHash: ConsentTextHash.hash(of: "I agree."), signedName: "Rita Souza",
             guardian: ConsentGuardian(name: "Ana Souza", relation: .mother),
-            signature: ConsentSignature(drawing: Data([0x89, 0x50]), selfie: Data([0xFF, 0xD8]))
+            signature: ConsentSignature(drawing: Data([0x89, 0x50]), selfie: Data([0xFF, 0xD8])),
+            seenAt: TestClock.now
         )
 
         let back = try JSONDecoder().decode(ConsentRecord.self, from: JSONEncoder().encode(record))
 
         #expect(back == record)
-        #expect(ConsentSource.allCases.map(\.rawValue) == ["paper", "link"])
+        #expect(ConsentSource.allCases.map(\.rawValue) == ["paper", "link", "inPerson"])
         #expect(ConsentGuardianRelation.allCases.map(\.rawValue) == ["mother", "father", "otherGuardian"])
         #expect(ConsentGuardianRelation(persisted: "aunt") == .otherGuardian)
         for relation in ConsentGuardianRelation.allCases { #expect(!String(localized: relation.title).isEmpty) }

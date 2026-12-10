@@ -1,0 +1,8 @@
+{
+  "flink.answeredWhen": "{name} menerimanya pada {date} pukul {time}.",
+  "flink.copy.save": "Simpan salinan saya (PDF)",
+  "flink.copy.hint": "Di layar berikutnya, pilih simpan sebagai PDF.",
+  "flink.copy.initials": "Paraf di setiap halaman",
+  "flink.copy.signedBy": "Ditandatangani oleh {name} pada {date} pukul {time}.",
+  "flink.copy.footer": "Dibuat di perangkat ini. Bello Hub tidak menyimpan salinannya."
+}

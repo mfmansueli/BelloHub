@@ -23,6 +23,8 @@ enum MailboxKind: String, PersistedEnum {
     case formFile
     /// A client's signature of one of her consents by link (D188, D191): name, guardian, drawing, maybe a selfie.
     case consentSignature
+    /// The address of a home visit the client typed on the booking page (D236): filed on that visit, sealed.
+    case address
 
     static let fallback = MailboxKind.intake
 }

@@ -28,7 +28,7 @@ extension FormLinkStep {
 
     func mark(isNext: Bool) -> Mark {
         switch kind {
-        case .created, .shared, .answered, .cancelRequested: .done
+        case .created, .shared, .opened, .answered, .cancelRequested: .done
         case .notSent, .waiting, .waitingToEnd: isNext ? .current : .later
         case .expired: .later
         case .ended, .closed: .stopped
@@ -39,6 +39,7 @@ extension FormLinkStep {
         switch kind {
         case .shared(let channel): Self.title(of: channel)
         case .created: "formLink.step.created"
+        case .opened: LocalizedStringResource("formLink.step.opened", defaultValue: "Opened by the client")
         case .notSent: "formLink.step.notSent"
         case .waiting: "formLink.step.waiting"
         case .answered: "formLink.step.answered"

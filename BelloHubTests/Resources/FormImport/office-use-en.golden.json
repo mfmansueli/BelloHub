@@ -1,0 +1,32 @@
+{
+ "file": "office-use-en.pdf",
+ "source": "textPDF",
+ "title": "Facial consultation",
+ "items": [
+  {
+   "kind": "text",
+   "text": "What is your main skin concern?",
+   "input": "long"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Do you wear sunscreen every day?"
+  },
+  {
+   "kind": "section",
+   "text": "FOR OFFICE USE ONLY",
+   "level": 1,
+   "professional": true
+  },
+  {
+   "kind": "text",
+   "text": "Skin type observed",
+   "professional": true
+  },
+  {
+   "kind": "text",
+   "text": "Treatment plan",
+   "professional": true
+  }
+ ]
+}

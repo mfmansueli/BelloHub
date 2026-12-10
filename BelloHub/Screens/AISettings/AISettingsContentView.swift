@@ -14,11 +14,9 @@ struct AISettingsContentView: View {
     /// previews without a vault still build.
     @Environment(VaultService.self) private var vault: VaultService?
 
-    init(profile: ProfileService, voice: any VoiceCapturing, locale: Locale) {
+    init(profile: ProfileService, store: any AIPreferencesStoring, voice: any VoiceCapturing, locale: Locale) {
         self.profile = profile
-        _viewModel = State(initialValue: AISettingsViewModel(
-            store: UserDefaultsAIPreferencesStore(), voice: voice, locale: locale
-        ))
+        _viewModel = State(initialValue: AISettingsViewModel(store: store, voice: voice, locale: locale))
     }
 
     var body: some View {

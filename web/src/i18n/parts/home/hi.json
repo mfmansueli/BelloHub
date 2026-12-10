@@ -1,0 +1,16 @@
+{
+  "addr.title": "आपका पता",
+  "addr.street": "गली और मकान नंबर",
+  "addr.extra": "फ़्लैट, मंज़िल",
+  "addr.area": "इलाका",
+  "addr.city": "शहर",
+  "addr.postal": "पिन कोड",
+  "addr.required": "यह भरें।",
+  "addr.postalInvalid": "पिन कोड जाँचें।",
+  "addr.sealed": "आपका पता सील है: सिर्फ़ {name} इसे पढ़ सकते हैं।",
+  "addr.outside": "यह शायद {name} के इलाके से बाहर है। {name} आपको बताएँगे।",
+  "addr.notSent": "आपका पता {name} तक नहीं पहुँचा।",
+  "addr.change": "पता बदलें",
+  "addr.notes": "कैसे पहुँचें",
+  "addr.remember": "इस डिवाइस पर याद रखें"
+}

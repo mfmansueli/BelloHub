@@ -29,6 +29,13 @@ struct BookingSettingsReadinessTests {
         return (model, setup)
     }
 
+    /// A service a client can book (D215: a time and a price).
+    private func pricedService() -> Service {
+        var service = makeService()
+        service.priceAmount = 250
+        return service
+    }
+
     @Test("With an address and no active service the card opens Services instead of a Go online that would fail")
     func needsService() async throws {
         var off = makeService(name: "Brow lamination")
@@ -44,9 +51,14 @@ struct BookingSettingsReadinessTests {
 
     @Test("An active service, or services that could not be read, keep Go online")
     func keepsGoOnline() async throws {
-        let (ready, _) = try await makeModel(services: [makeService()])
-        await ready.editor.apply { $0.slug = "maria-silva" }
+        let (ready, _) = try await makeModel(services: [pricedService()])
+        await ready.editor.apply {
+            $0.slug = "maria-silva"
+            $0.workplaceMode = .clientHomes
+            $0.serviceArea = "Zona Sul"
+        }
         #expect(!ready.needsServiceToGoOnline && ready.isReadyToGoOnline)
+        #expect(ready.missingMinimums.isEmpty)
 
         let (unread, _) = try await makeModel(withSource: false)
         await unread.editor.apply { $0.slug = "maria-silva" }
@@ -65,10 +77,11 @@ struct BookingSettingsReadinessTests {
 
     @Test("The checklist is the setup's: link, where she sees clients (by her mode), services and hours (D115)")
     func sharedChecklist() async throws {
-        let (model, _) = try await makeModel(services: [makeService()])
+        let (model, _) = try await makeModel(services: [pricedService()])
         #expect(model.readiness.entries.map(\.item) == [.link, .place, .services, .hours])
         #expect(model.readiness.state(of: .link) == .missing && model.readiness.state(of: .services) == .done)
-        #expect(model.readiness.state(of: .place) == .open)
+        #expect(model.readiness.state(of: .place) == .missing)
+        #expect(model.missingMinimums == [.link, .place], "Go online opens the link first")
 
         await model.editor.apply {
             $0.slug = "maria-silva"

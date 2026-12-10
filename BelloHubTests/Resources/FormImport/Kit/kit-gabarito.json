@@ -1,0 +1,1191 @@
+{
+  "language": "pt-BR",
+  "repoRevisionReviewed": "ed6ee1f3c43e7bf207bea5696692b53115a9ecbd",
+  "interpretation": {
+    "items": "Campos na ordem semântica pretendida. Pontuação, acentos, sentido e alternativas vêm do original. Espaços e quebras visuais podem ser normalizados.",
+    "region_pt": "Posição aproximada do rótulo em pontos PDF como [x, y, largura], com origem no topo esquerdo. Para depuração visual no original alinhado.",
+    "required": "Só especificado quando o original fornece indicação explícita; ausência significa que a obrigatoriedade não foi indicada.",
+    "condition": "Lógica expressa no original. Hoje pode exigir revisão ou permanecer no texto se o builder não suportar a regra.",
+    "consent": "No caso 10, items são pedidos separados do termo. Compare o corpo com consentParagraphsInOrder e preserve a autorização de imagem à parte.",
+    "inputs": "native tem camada de texto; scan é imagem rasterizada; hybrid tem primeira página com texto e segunda sem camada de texto."
+  },
+  "cases": [
+    {
+      "id": "01",
+      "path": "PDFs/01_Limpeza_Questionario_Linear.pdf",
+      "title": "Avaliação para limpeza de pele",
+      "structure": "Questionário linear com alternativas na mesma linha",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "O que você quer melhorar na sua pele?",
+          "kind": "text",
+          "required": true,
+          "page": 1,
+          "region_pt": [
+            52,
+            209,
+            491
+          ]
+        },
+        {
+          "label": "Como sua pele costuma ficar ao meio-dia?",
+          "kind": "singleChoice",
+          "options": [
+            "Oleosa",
+            "Equilibrada",
+            "Ressecada",
+            "Varia conforme a região"
+          ],
+          "page": 1,
+          "region_pt": [
+            52,
+            267,
+            491
+          ]
+        },
+        {
+          "label": "Quais regiões você quer priorizar?",
+          "kind": "multipleChoice",
+          "options": [
+            "Testa",
+            "Nariz",
+            "Queixo",
+            "Bochechas"
+          ],
+          "page": 1,
+          "region_pt": [
+            52,
+            327,
+            491
+          ]
+        },
+        {
+          "label": "Sua pele costuma arder com cosméticos?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            52,
+            387,
+            491
+          ]
+        },
+        {
+          "label": "Quais produtos você aplicou no rosto nos últimos sete dias?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            52,
+            447,
+            491
+          ]
+        },
+        {
+          "label": "Quantas limpezas de pele você fez no último ano?",
+          "kind": "number",
+          "page": 1,
+          "region_pt": [
+            52,
+            505,
+            491
+          ]
+        },
+        {
+          "label": "Envie uma foto frontal do rosto",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 foto de frente, com luz uniforme e sem filtro.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            52,
+            563,
+            491
+          ]
+        },
+        {
+          "label": "Há alguma região que você prefere evitar?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            52,
+            645,
+            491
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Avaliação para limpeza de pele",
+        "ROTEIRO DE PRIMEIRA VISITA",
+        "Nome completo",
+        "Data",
+        "Telefone",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ],
+      "alternateInputs": [
+        "Arquivos_Alternativos/01_Limpeza_Questionario_Linear.docx"
+      ]
+    },
+    {
+      "id": "02",
+      "path": "PDFs/02_Peeling_Duas_Colunas.pdf",
+      "title": "Ficha prévia de peeling superficial",
+      "structure": "Duas colunas com leitura explícita dos blocos A e B",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Qual região você quer avaliar?",
+          "kind": "singleChoice",
+          "options": [
+            "Rosto",
+            "Pescoço",
+            "Colo",
+            "Outra região"
+          ],
+          "page": 1,
+          "region_pt": [
+            35,
+            271,
+            252
+          ]
+        },
+        {
+          "label": "Quais alterações você percebe?",
+          "kind": "multipleChoice",
+          "options": [
+            "Manchas",
+            "Textura irregular",
+            "Linhas finas",
+            "Marcas de acne"
+          ],
+          "page": 1,
+          "region_pt": [
+            35,
+            413,
+            252
+          ]
+        },
+        {
+          "label": "Descreva o resultado que gostaria de alcançar.",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            35,
+            531,
+            252
+          ]
+        },
+        {
+          "label": "Houve bronzeamento ou queimadura solar recente?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não lembro"
+          ],
+          "page": 1,
+          "region_pt": [
+            35,
+            587,
+            252
+          ]
+        },
+        {
+          "label": "Você já teve herpes na região?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            309,
+            271,
+            252
+          ]
+        },
+        {
+          "label": "Qual foi o último ácido ou retinoide que você usou? Informe o nome e quando usou.",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            309,
+            336,
+            252
+          ]
+        },
+        {
+          "label": "Envie uma foto da área antes da avaliação",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 foto da área sem maquiagem e sem filtro.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            309,
+            413,
+            252
+          ]
+        },
+        {
+          "label": "Se já fez peeling, como sua pele reagiu?",
+          "kind": "text",
+          "condition": "Se já fez peeling",
+          "page": 1,
+          "region_pt": [
+            309,
+            500,
+            252
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Ficha prévia de peeling superficial",
+        "AVALIAÇÃO INICIAL",
+        "Nome",
+        "Data",
+        "E-mail",
+        "A. Região e histórico",
+        "B. Produtos e registros",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ],
+      "alternateInputs": [
+        "Arquivos_Alternativos/02_Peeling_Duas_Colunas_Foto.jpg"
+      ]
+    },
+    {
+      "id": "03",
+      "path": "PDFs/03_Microdermoabrasao_Cartao_Compacto.pdf",
+      "title": "Microdermoabrasão | Cartão de avaliação",
+      "structure": "Cartão A5 com opções verticais e termômetro de sensibilidade",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Principal motivo da avaliação",
+          "kind": "singleChoice",
+          "options": [
+            "Aspereza",
+            "Textura irregular",
+            "Manchas superficiais",
+            "Outro"
+          ],
+          "page": 1,
+          "region_pt": [
+            30,
+            155,
+            360
+          ]
+        },
+        {
+          "label": "Como foi a reação à última esfoliação, se houver?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            30,
+            258,
+            360
+          ]
+        },
+        {
+          "label": "Intensidade da sensibilidade nos últimos sete dias",
+          "kind": "singleChoice",
+          "options": [
+            "0 - Nenhuma",
+            "1 - Leve",
+            "2 - Moderada",
+            "3 - Intensa"
+          ],
+          "page": 1,
+          "region_pt": [
+            30,
+            299,
+            360
+          ]
+        },
+        {
+          "label": "Há ferida, descamação ou irritação na área?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            30,
+            402,
+            360
+          ]
+        },
+        {
+          "label": "Quantas sessões de microdermoabrasão já realizou?",
+          "kind": "number",
+          "page": 1,
+          "region_pt": [
+            30,
+            465,
+            360
+          ]
+        },
+        {
+          "label": "Liste os procedimentos recentes na região.",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            30,
+            506,
+            360
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Microdermoabrasão | Cartão de avaliação",
+        "Nome",
+        "Data",
+        "Condição da pele",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ]
+    },
+    {
+      "id": "04",
+      "path": "PDFs/04_Microagulhamento_Duas_Etapas.pdf",
+      "title": "Ficha de microagulhamento convencional",
+      "structure": "Duas páginas com perguntas na continuação. Primeira com texto, segunda em imagem",
+      "documentType": "form",
+      "inputMode": "hybrid",
+      "pageCount": 2,
+      "items": [
+        {
+          "label": "Qual região você deseja avaliar?",
+          "kind": "text",
+          "required": true,
+          "page": 1,
+          "region_pt": [
+            45,
+            279,
+            505
+          ]
+        },
+        {
+          "label": "Motivos da avaliação",
+          "kind": "multipleChoice",
+          "options": [
+            "Cicatrizes de acne",
+            "Estrias",
+            "Textura irregular",
+            "Outra queixa"
+          ],
+          "page": 1,
+          "region_pt": [
+            45,
+            362,
+            505
+          ]
+        },
+        {
+          "label": "Já teve queloide ou cicatriz elevada?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            45,
+            467,
+            505
+          ]
+        },
+        {
+          "label": "Informe os medicamentos relevantes em uso.",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            45,
+            552,
+            505
+          ]
+        },
+        {
+          "label": "Está usando anticoagulante?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não sei"
+          ],
+          "page": 2,
+          "region_pt": [
+            45,
+            175,
+            505
+          ]
+        },
+        {
+          "label": "Se estiver usando anticoagulante, registre o nome do medicamento.",
+          "kind": "text",
+          "condition": "Está usando anticoagulante? = Sim",
+          "page": 2,
+          "region_pt": [
+            45,
+            248,
+            505
+          ]
+        },
+        {
+          "label": "Houve ferida ou infecção recente na região?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não lembro"
+          ],
+          "page": 2,
+          "region_pt": [
+            45,
+            319,
+            505
+          ]
+        },
+        {
+          "label": "Envie duas fotos da área antes do atendimento",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 2,
+          "instructions": "Opcional. Envie 2 fotos da área, uma visão geral e um detalhe.",
+          "required": false,
+          "page": 2,
+          "region_pt": [
+            45,
+            392,
+            505
+          ]
+        },
+        {
+          "label": "O que gostaria de perguntar na avaliação?",
+          "kind": "text",
+          "page": 2,
+          "region_pt": [
+            45,
+            487,
+            505
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Ficha de microagulhamento convencional",
+        "ETAPA 1 DE 2 | HISTÓRICO",
+        "Nome",
+        "Data",
+        "Contato",
+        "Área e histórico de cicatrização",
+        "ETAPA 2 DE 2 | COMPLEMENTO",
+        "Medicação e registro da região",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ]
+    },
+    {
+      "id": "05",
+      "path": "PDFs/05_Laser_Matriz_Horizontal.pdf",
+      "title": "Triagem para depilação a laser",
+      "structure": "Paisagem com tabela de respostas compartilhadas e registro lateral",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Regiões de interesse",
+          "kind": "multipleChoice",
+          "options": [
+            "Rosto",
+            "Axilas",
+            "Braços",
+            "Pernas",
+            "Tronco"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            219,
+            459
+          ]
+        },
+        {
+          "label": "Método usado na última depilação",
+          "kind": "singleChoice",
+          "options": [
+            "Lâmina",
+            "Cera",
+            "Pinça",
+            "Laser",
+            "Nenhum"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            267,
+            459
+          ]
+        },
+        {
+          "label": "Teve bronzeamento recente?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não sei"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            354,
+            459
+          ]
+        },
+        {
+          "label": "Tem tatuagem na área?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não sei"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            390,
+            459
+          ]
+        },
+        {
+          "label": "Já teve manchas após laser?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não sei"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            426,
+            459
+          ]
+        },
+        {
+          "label": "Usou isotretinoína oral?",
+          "kind": "singleChoice",
+          "options": [
+            "Sim",
+            "Não",
+            "Não sei"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            462,
+            459
+          ]
+        },
+        {
+          "label": "Quantas sessões de laser já fez nessa região?",
+          "kind": "number",
+          "page": 1,
+          "region_pt": [
+            520,
+            216,
+            290
+          ]
+        },
+        {
+          "label": "Em caso de reação anterior, descreva o que aconteceu.",
+          "kind": "text",
+          "condition": "Se houve reação anterior",
+          "page": 1,
+          "region_pt": [
+            520,
+            280,
+            290
+          ]
+        },
+        {
+          "label": "Envie uma foto dos pelos na área",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 foto da área não íntima que deseja avaliar.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            520,
+            344,
+            290
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Triagem para depilação a laser",
+        "ENTREVISTA DE SEGURANÇA",
+        "Nome",
+        "Data",
+        "Telefone",
+        "Área e histórico",
+        "Complemento",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ],
+      "alternateInputs": [
+        "Arquivos_Alternativos/05_Laser_Matriz_Horizontal_Foto.jpg"
+      ]
+    },
+    {
+      "id": "06",
+      "path": "PDFs/06_Cera_Ficha_Copiada.pdf",
+      "title": "Ficha rápida de depilação com cera",
+      "structure": "Ficha estreita em preto e branco com compressão e inclinação moderadas",
+      "documentType": "form",
+      "inputMode": "scan",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Onde você deseja fazer a depilação?",
+          "kind": "multipleChoice",
+          "options": [
+            "Rosto",
+            "Braços",
+            "Pernas",
+            "Axilas",
+            "Outra área"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            187,
+            326
+          ]
+        },
+        {
+          "label": "Teve alergia a alguma cera?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            231,
+            326
+          ]
+        },
+        {
+          "label": "Se teve alergia, informe o produto e descreva a reação.",
+          "kind": "text",
+          "condition": "Teve alergia a alguma cera? = Sim",
+          "page": 1,
+          "region_pt": [
+            31,
+            275,
+            326
+          ]
+        },
+        {
+          "label": "Usou retinol ou tretinoína na área recentemente?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            317,
+            326
+          ]
+        },
+        {
+          "label": "A pele está ferida ou queimada de sol?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            31,
+            361,
+            326
+          ]
+        },
+        {
+          "label": "Quando e como foi sua última depilação?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            31,
+            405,
+            326
+          ]
+        },
+        {
+          "label": "Quais áreas precisam ser evitadas?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            31,
+            447,
+            326
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Ficha rápida de depilação com cera",
+        "ATENDIMENTO ESTÉTICO",
+        "Nome",
+        "Data",
+        "Assinatura da cliente",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ]
+    },
+    {
+      "id": "07",
+      "path": "PDFs/07_Drenagem_Linha_Do_Tempo.pdf",
+      "title": "Avaliação para drenagem linfática manual",
+      "structure": "Linha do tempo com colunas de evento e um pedido de documento",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Qual região apresenta inchaço ou desconforto?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            69,
+            210,
+            484
+          ]
+        },
+        {
+          "label": "Quando você começou a perceber a alteração?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            69,
+            256,
+            484
+          ]
+        },
+        {
+          "label": "O inchaço começou repentinamente de um lado?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            69,
+            302,
+            484
+          ]
+        },
+        {
+          "label": "Em que momento o desconforto é maior?",
+          "kind": "singleChoice",
+          "options": [
+            "Manhã",
+            "Tarde",
+            "Noite",
+            "Não varia"
+          ],
+          "page": 1,
+          "region_pt": [
+            69,
+            350,
+            484
+          ]
+        },
+        {
+          "label": "Está em recuperação de cirurgia?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            69,
+            429,
+            484
+          ]
+        },
+        {
+          "label": "Se houve cirurgia, informe o tipo, a região e quando ocorreu.",
+          "kind": "text",
+          "condition": "Está em recuperação de cirurgia? = Sim",
+          "page": 1,
+          "region_pt": [
+            69,
+            477,
+            484
+          ]
+        },
+        {
+          "label": "Anexe a orientação escrita da equipe assistente, se tiver",
+          "kind": "fileRequest",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 arquivo com a orientação referente ao atendimento.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            69,
+            554,
+            484
+          ]
+        },
+        {
+          "label": "Envie uma foto para acompanhamento",
+          "kind": "photoRequest",
+          "purpose": "progress",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 foto da região não íntima, mantendo a mesma postura.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            69,
+            624,
+            484
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Avaliação para drenagem linfática manual",
+        "AVALIAÇÃO CORPORAL",
+        "Nome",
+        "Data",
+        "Início",
+        "Histórico recente",
+        "Documentos e acompanhamento",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ]
+    },
+    {
+      "id": "08",
+      "path": "PDFs/08_Criolipolise_Grade_Modular.pdf",
+      "title": "Avaliação corporal para criolipólise",
+      "structure": "Grade de quatro quadrantes, escala numérica e fotos com prazos diferentes",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Qual região você deseja avaliar?",
+          "kind": "singleChoice",
+          "options": [
+            "Abdômen",
+            "Flancos",
+            "Coxas",
+            "Outra região"
+          ],
+          "page": 1,
+          "region_pt": [
+            45,
+            264,
+            233
+          ]
+        },
+        {
+          "label": "O que espera melhorar no contorno corporal?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            45,
+            327,
+            233
+          ]
+        },
+        {
+          "label": "O frio provoca urticária ou mudança de cor na pele?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            318,
+            264,
+            233
+          ]
+        },
+        {
+          "label": "Tem hérnia ou abaulamento próximo à região?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            318,
+            341,
+            233
+          ]
+        },
+        {
+          "label": "Quantas sessões de criolipólise já fez nessa região?",
+          "kind": "number",
+          "page": 1,
+          "region_pt": [
+            45,
+            542,
+            233
+          ]
+        },
+        {
+          "label": "Como a região ficou após a última sessão, se houver?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            45,
+            617,
+            233
+          ]
+        },
+        {
+          "label": "Envie a foto de referência antes da avaliação",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 1,
+          "instructions": "Opcional. Envie 1 foto em pé, enquadrando só a área não íntima.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            318,
+            542,
+            233
+          ]
+        },
+        {
+          "label": "Envie fotos da área no acompanhamento",
+          "kind": "photoRequest",
+          "purpose": "progress",
+          "count": 2,
+          "instructions": "Opcional. Envie 2 fotos quando o retorno for solicitado, uma de frente e outra de lado.",
+          "required": false,
+          "page": 1,
+          "region_pt": [
+            318,
+            627,
+            233
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Avaliação corporal para criolipólise",
+        "PLANO DE AVALIAÇÃO",
+        "Nome",
+        "Data",
+        "Assinatura",
+        "1. Região e objetivo",
+        "2. Histórico relevante",
+        "3. Experiência anterior",
+        "4. Fotos em dois momentos",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ]
+    },
+    {
+      "id": "09",
+      "path": "PDFs/09_Cilios_Painel_De_Opcoes.pdf",
+      "title": "Extensão de cílios | Entrevista inicial",
+      "structure": "Cartões com leitura por linha, com alternativas em pilha e foto explicitamente obrigatória",
+      "documentType": "form",
+      "inputMode": "native",
+      "pageCount": 1,
+      "items": [
+        {
+          "label": "Como você quer ser atendida?",
+          "kind": "singleChoice",
+          "options": [
+            "Aplicação nova",
+            "Manutenção",
+            "Remoção"
+          ],
+          "page": 1,
+          "region_pt": [
+            55,
+            220,
+            224
+          ]
+        },
+        {
+          "label": "Quais efeitos você prefere?",
+          "kind": "multipleChoice",
+          "options": [
+            "Natural",
+            "Mais definição",
+            "Mais volume"
+          ],
+          "page": 1,
+          "region_pt": [
+            316,
+            220,
+            224
+          ]
+        },
+        {
+          "label": "Está com ardor ou vermelhidão nos olhos?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            55,
+            360,
+            224
+          ]
+        },
+        {
+          "label": "Já teve reação à cola de cílios?",
+          "kind": "yesNo",
+          "options": [
+            "Sim",
+            "Não"
+          ],
+          "page": 1,
+          "region_pt": [
+            316,
+            360,
+            224
+          ]
+        },
+        {
+          "label": "Qual produto causou a reação, se souber?",
+          "kind": "text",
+          "condition": "Já teve reação à cola de cílios? = Sim",
+          "page": 1,
+          "region_pt": [
+            55,
+            500,
+            224
+          ]
+        },
+        {
+          "label": "Conte se usa lentes de contato ou colírios.",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            316,
+            500,
+            224
+          ]
+        },
+        {
+          "label": "Envie uma foto dos cílios naturais para a avaliação remota",
+          "kind": "photoRequest",
+          "purpose": "before",
+          "count": 1,
+          "instructions": "Obrigatório para avaliação remota. Envie 1 foto só da região dos olhos, sem filtro.",
+          "required": true,
+          "page": 1,
+          "region_pt": [
+            55,
+            640,
+            224
+          ]
+        },
+        {
+          "label": "Como você gostaria que ficasse o resultado?",
+          "kind": "text",
+          "page": 1,
+          "region_pt": [
+            316,
+            640,
+            224
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Extensão de cílios | Entrevista inicial",
+        "ATENDIMENTO DE CÍLIOS",
+        "Nome",
+        "Data",
+        "E-mail",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ],
+      "alternateInputs": [
+        "Arquivos_Alternativos/09_Cilios_Painel_De_Opcoes_Foto.jpg"
+      ]
+    },
+    {
+      "id": "10",
+      "path": "PDFs/10_Sobrancelhas_Termo_Em_Duas_Paginas.pdf",
+      "title": "Termo de consentimento | Laminação de sobrancelhas",
+      "structure": "Termo de duas páginas com declaração, assinatura, rubrica opcional e fotos em autorização à parte",
+      "documentType": "consent",
+      "inputMode": "scan",
+      "pageCount": 2,
+      "items": [
+        {
+          "label": "Registro fotográfico de acompanhamento",
+          "kind": "photoRequest",
+          "purpose": "after",
+          "count": 1,
+          "instructions": "Opcional. Uma foto do resultado, apenas das sobrancelhas. Depende de autorização separada.",
+          "required": false,
+          "page": 2,
+          "region_pt": [
+            50,
+            571,
+            495
+          ]
+        }
+      ],
+      "excludeFromQuestions": [
+        "Termo de consentimento | Laminação de sobrancelhas",
+        "DOCUMENTO PARA LEITURA E ASSINATURA",
+        "Nome da cliente",
+        "Nome da profissional",
+        "Sobre o serviço e a minha decisão",
+        "Rubrica opcional",
+        "CONTINUAÇÃO DO TERMO",
+        "Declaração final",
+        "Local",
+        "Data",
+        "Assinatura da cliente",
+        "Assinatura da profissional",
+        "Autorização de imagem em separado",
+        "Autorizo o registro interno",
+        "Não autorizo",
+        "AMOSTRA SINTÉTICA PARA TESTE"
+      ],
+      "consentParagraphsInOrder": [
+        "O serviço descrito neste termo é a laminação das sobrancelhas. A profissional explicou o efeito esperado e informou que o resultado pode variar.",
+        "Fui informada de que a aplicação pode causar ardor, vermelhidão, ressecamento ou reação alérgica. Pude explicar sensibilidades e reações anteriores e esclarecer minhas dúvidas antes de decidir.",
+        "Recebi orientações para depois do atendimento e sobre como entrar em contato com a profissional se tiver uma reação.",
+        "Posso pedir para interromper o serviço a qualquer momento. Após receber as explicações, autorizo a realização do serviço descrito neste termo."
+      ],
+      "reviewSeparately": [
+        "Autorização de imagem",
+        "Assinatura da cliente",
+        "Assinatura da profissional",
+        "Rubrica opcional",
+        "Local",
+        "Data"
+      ]
+    }
+  ]
+}

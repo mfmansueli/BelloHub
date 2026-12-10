@@ -11,9 +11,13 @@ enum PublishStatusText {
     /// The line under the More row: the page summary once the page is live, "Not online yet" before, "Offline" after
     /// she took it offline, and "Needs attention" when something only she can fix stops it (a failed first publish, a
     /// live page that takes no bookings, a refused change). A failure the app retries by itself keeps the summary: the
-    /// page is still what it says.
-    static func rowSubtitle(_ state: PublishState, pageSummary: LocalizedStringResource) -> LocalizedStringResource {
-        switch state {
+    /// page is still what it says. Nothing while the page is being read from the server at start (`confirming`, D204),
+    /// so a page put online from her other iPhone never flashes "Not online yet".
+    static func rowSubtitle(
+        _ state: PublishState, confirming: Bool, pageSummary: LocalizedStringResource
+    ) -> LocalizedStringResource? {
+        if confirming && !state.isLive { return nil }
+        return switch state {
         case .notOnline, .publishing(wasOnline: false):
             LocalizedStringResource("publish.row.notOnline", defaultValue: "Not online yet")
         case .stopped:
@@ -91,6 +95,10 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.error.needsService", defaultValue: "Add at least one active service to put your page online."
             )
+        case .incomplete:
+            LocalizedStringResource(
+                "publish.error.incomplete", defaultValue: "Finish what's marked Required to put your page online."
+            )
         case .addressTaken:
             LocalizedStringResource(
                 "publish.error.addressTaken", defaultValue: "That link is taken. Choose another one."
@@ -140,7 +148,7 @@ enum PublishStatusText {
     /// service) or sign in again.
     static func offersRetry(_ failure: PublishFailure) -> Bool {
         switch failure {
-        case .needsAddress, .needsService, .addressTaken, .signedOut: false
+        case .needsAddress, .needsService, .incomplete, .addressTaken, .signedOut: false
         case .offline, .busy, .locked, .rejected, .keyMismatch: true
         }
     }

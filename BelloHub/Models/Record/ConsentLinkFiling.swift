@@ -8,7 +8,8 @@ import Foundation
 /// How a consent signed by link becomes her record (D188 G5, D191), with no IO. The signature is filed only against
 /// the link she made and the exact version of her words the client saw: the payload's consent, version and hash must
 /// be the link's and the version's. Then the status sets itself: signed, on the day the client agreed, kept with the
-/// name, the guardian, the drawing and the selfie, sealed. Nothing for her to check, so no Alert ([[notice-levels]]).
+/// name, the guardian, the drawing, the selfie, the initials and the image-use answer, sealed. Nothing for her to
+/// check, so no Alert ([[notice-levels]]).
 enum ConsentLinkFiling {
     enum Refusal: Error, Equatable {
         /// The signature names another consent or version than the link was made for.
@@ -35,26 +36,16 @@ enum ConsentLinkFiling {
             signedAt: payload.agreedAt ?? payload.submittedAt ?? receivedAt, createdAt: receivedAt,
             label: link.title.isEmpty ? form.title : link.title, source: .link, consentFormID: form.formID,
             textVersion: form.version, textHash: consent.hash, signedName: signer.name, guardian: signer.guardian,
-            signature: payload.signature
+            signature: payload.signature, initials: initials(of: payload, consent: consent),
+            allowsImageUse: consent.imageUse == nil ? nil : payload.imageUse == true
         )
     }
 
-    /// G7 (D200): the consent her booking page asked for after the health form. The words the client saw must be this
-    /// version's (`textHash`); the id is the mailbox item's (`MailboxItemUUID`), so filing it again writes the same
-    /// record. Labelled with her consent's title, signed on the day the client agreed.
-    static func record(
-        fromBooking payload: ConsentSignaturePayload, id: UUID, clientID: UUID, form: CustomForm, receivedAt: Date
-    ) throws(Refusal) -> ConsentRecord {
-        guard form.formID == payload.consentID, form.version == payload.version else { throw .otherConsent }
-        guard form.kind == .consent, let consent = form.consent, !consent.isEmpty else { throw .notAConsent }
-        guard consent.hash == payload.textHash else { throw .textChanged }
-        let signer = signer(of: payload)
-        return ConsentRecord(
-            id: id, clientID: clientID, kind: .treatment, isSigned: true,
-            signedAt: payload.agreedAt ?? payload.submittedAt ?? receivedAt, createdAt: receivedAt,
-            label: form.title, source: .link, consentFormID: form.formID, textVersion: form.version,
-            textHash: consent.hash, signedName: signer.name, guardian: signer.guardian, signature: payload.signature
-        )
+    /// D227: the pages initialled that the document has; nil when the consent did not ask for initials. A page the
+    /// client skipped stays missing in her record (the page asks for every one; the record keeps what arrived).
+    static func initials(of payload: ConsentSignaturePayload, consent: FormConsentText) -> [ConsentInitial]? {
+        guard consent.asksInitials, let pages = consent.attachment?.pages.count else { return nil }
+        return payload.initials.filter { $0.page < pages }
     }
 
     /// Who signed (D17, D188 12.3): the client herself, or, for someone under 18, the guardian, whose name is then the

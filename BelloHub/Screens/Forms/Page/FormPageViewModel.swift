@@ -18,16 +18,23 @@ final class FormPageViewModel {
     let answers: FormAnswersViewModel
     let linkList: FormLinksViewModel
     let host: FormsHost
+    /// F6 (D251): the services that suggest this consent; empty for a form of questions.
+    private(set) var suggestingServices: [Service] = []
 
     private let forms: FormsService
     private let deletion: FormDeletion
     private let archiving: FormArchiving
+    private let services: (any AgendaRepository)?
+    private let locale: Locale
 
     init(
         formID: UUID, forms: FormsService, responses: FormResponseService?, links: FormLinkService?,
-        clients: (any ClientRepository)?, toasts: ToastService?
+        clients: (any ClientRepository)?, toasts: ToastService?, services: (any AgendaRepository)? = nil,
+        locale: Locale = .current
     ) {
         self.formID = formID
+        self.services = services
+        self.locale = locale
         self.forms = forms
         archiving = FormArchiving(forms: forms, links: links, toasts: toasts)
         deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
@@ -45,6 +52,13 @@ final class FormPageViewModel {
     var isLocked: Bool { access.hasEnded(ownsForms: true) }
     /// She changed it and has not saved: Edit says so and goes on from there.
     var hasDraft: Bool { forms.draft(for: formID) != nil }
+    /// Answered (signed), waiting and expired (F6); nil until the links were read.
+    var usage: FormUsage? {
+        guard linkList.hasLoaded else { return nil }
+        return FormUsage.make(
+            kind: form?.kind, answers: answers.count(.all), linkStates: linkList.shown.map(\.state)
+        )
+    }
 
     // MARK: - Loading
 
@@ -57,6 +71,17 @@ final class FormPageViewModel {
         }
         await linkList.load()
         await answers.load()
+        await loadServices()
+    }
+
+    /// A read that fails lists none: the page itself still works.
+    func loadServices() async {
+        guard form?.kind == .consent, let services else {
+            suggestingServices = []
+            return
+        }
+        let all = (try? await services.services()) ?? []
+        suggestingServices = ConsentServiceRules.suggesting(formID, in: all, locale: locale)
     }
 
     func reload() {

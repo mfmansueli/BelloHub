@@ -426,8 +426,6 @@ export interface WireFormContext {
   readonly intakeCompletedWithinMonths: boolean;
   /** Whether the check-in page is open (the visit took place and its links have not lapsed); absent from older servers. */
   readonly checkIn?: { readonly available: boolean };
-  /** G7 (D200): her consent to sign after the health form, while she has Pro. */
-  readonly consent?: PublicConsent;
 }
 
 /** 5.16 `getPortal`. Only what the professional published. */
@@ -448,7 +446,18 @@ export interface WirePortal {
  * The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). D188: `photo` and `file` ask the
  * client to send photos or files, each sealed in its own envelope (`customForm.ts`).
  */
-export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo' | 'photo' | 'file';
+export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo' | 'photo' | 'file' | 'section' | 'signature';
+
+/**
+ * Form import fidelity (C1, C3): a section heading's level, and how a text answer is typed. A plain one-line text has
+ * no `input`; the raw values are the wire's (Swift `FormSectionHeading`, `FormTextInput`).
+ */
+export interface SectionHeading {
+  /** 1 a section, 2 a subsection. */
+  readonly level: number;
+}
+
+export type TextInput = 'long' | 'date' | 'phone' | 'email';
 
 /** The app's three photo purposes (D189): the photo lands in the visit with it. */
 export type PhotoPurpose = 'before' | 'progress' | 'after';
@@ -462,6 +471,8 @@ export interface PhotoRequest {
   readonly showsTips: boolean;
   /** D199: how to take them, in her words, under the step's title; absent when she wrote none. */
   readonly details?: string;
+  /** Form import fidelity (C4): what each photo shows ("From the front", "Left side"), one per photo at most. */
+  readonly labels?: readonly string[];
 }
 
 /** Swift `FormFileRequest`: 1 to 3 files, each a PDF or a photo of at most 10 MB. */
@@ -477,9 +488,23 @@ export interface PublicConsent {
   readonly consentID: string;
   readonly version: number;
   readonly title: string;
+  /** Her words; empty when her document (`document`) is what she asks the client to read (D227). */
   readonly text: string;
+  /** The hash of everything signed (the text, the image-use words and the pages, D228): echoed, never computed here. */
   readonly textHash: string;
   readonly asksSelfie: boolean;
+  /** D227: her own words for a separate image-use tick; the client may sign without it. */
+  readonly imageUse?: string;
+  /** D227: the client initials every page of the document. */
+  readonly asksInitials?: boolean;
+  /** D227: her own document, as pictures of its pages (`getConsentPage` serves each one). */
+  readonly document?: ConsentDocument;
+}
+
+/** D227: her document as the app drew it: each page a JPEG of at most 1600 px, in order. */
+export interface ConsentDocument {
+  readonly fileName?: string;
+  readonly pages: readonly { readonly sha256: string; readonly width: number; readonly height: number }[];
 }
 
 /** D188 (D): the visit a link was sent for, so the page says which appointment it is about. */
@@ -508,6 +533,12 @@ export interface PublicForm {
     readonly photo?: PhotoRequest;
     /** Only on a `file` question. */
     readonly file?: FileRequest;
+    /** Only on a `section`: never answered, never counted, shown above the questions under it. */
+    readonly section?: SectionHeading;
+    /** Only on a `text` question: long, date, phone or e-mail. */
+    readonly input?: TextInput;
+    /** Only on a choice: the client may add a few words after her choice. */
+    readonly asksDetails?: boolean;
   }[];
 }
 
@@ -524,6 +555,8 @@ export interface WireFormLinkContext {
   readonly inboxKey: InboxKey;
   readonly expiresAt: string;
   readonly answered: boolean;
+  /** P9 (W8b, D254): when the one answer arrived, a time only. */
+  readonly answeredAt?: string;
   readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
@@ -536,7 +569,7 @@ export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature' | 'address';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;
@@ -675,8 +708,6 @@ export interface FormContext {
     readonly questions: readonly FormQuestion[];
   };
   readonly checkIn: { readonly available: boolean; readonly serviceName?: string };
-  /** G7 (D200): her consent, signed right after the health form; absent when her booking asks for none. */
-  readonly consent?: PublicConsent;
 }
 
 /** What a form link opens (FORMS-B): her own form, or her health form with no visit behind it. */
@@ -687,6 +718,8 @@ export interface FormLinkContext {
   readonly expiresAt: string;
   /** The server holds an answer for this link already (one answer per link). */
   readonly answered: boolean;
+  /** P9 (W8b, D254): when that answer arrived (absent from an older server). */
+  readonly answeredAt?: string;
   /** D188: the appointment the link was sent for, when it was sent for one. */
   readonly visit?: LinkVisit;
   readonly content:

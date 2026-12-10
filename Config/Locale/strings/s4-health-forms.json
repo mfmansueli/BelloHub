@@ -710,22 +710,6 @@
    "النماذج"
   ],
   [
-   "formTemplates.subtitle",
-   "Subtitle of 6.14",
-   "Clients answer these before their first visit.",
-   "Os clientes respondem antes do primeiro atendimento.",
-   "Os clientes respondem antes do primeiro atendimento.",
-   "Tus clientes las responden antes de su primera visita.",
-   "Tus clientes las responden antes de su primera visita.",
-   "I clienti rispondono prima del primo appuntamento.",
-   "Vos clients y répondent avant leur première visite.",
-   "Deine Kundschaft beantwortet sie vor dem ersten Besuch.",
-   "Müşteriler bunları ilk randevudan önce yanıtlar.",
-   "Klien menjawabnya sebelum kunjungan pertama.",
-   "क्लाइंट पहली विज़िट से पहले इनके जवाब देते हैं।",
-   "يجيب العملاء عنها قبل الزيارة الأولى."
-  ],
-  [
    "formTemplates.section.questions",
    "Section title of 6.14: which health questions are on",
    "Health form questions",
@@ -1355,6 +1339,38 @@
    "Hapus catatan persetujuan ini beserta foto atau filenya?",
    "यह सहमति रिकॉर्ड और इसके साथ रखी फ़ोटो या फ़ाइल हटाएँ?",
    "حذف سجل الموافقة هذا مع ما يرافقه من صورة أو ملف؟"
+  ],
+  [
+   "formTemplates.askTitle",
+   "Title of A19a, the health form topics screen (inline navigation title), and of its row on the health form detail (Forms > Health form). The topics she turns on are the questions every new client answers. \"Questions you ask\" in the canvas.",
+   "Questions you ask",
+   "Perguntas que você faz",
+   "Perguntas que faz",
+   "Preguntas que haces",
+   "Preguntas que haces",
+   "Domande che fai",
+   "Questions que vous posez",
+   "Fragen, die du stellst",
+   "Sorduğunuz sorular",
+   "Pertanyaan yang kamu ajukan",
+   "आप जो सवाल पूछते हैं",
+   "الأسئلة المطروحة"
+  ],
+  [
+   "formTemplates.askHelp",
+   "Screen intro of A19a under the title formTemplates.askTitle, and subtitle of its row on the health form detail. One line (SecondaryTextFitTests). Replaces formTemplates.subtitle.",
+   "Turn on the topics every new client answers.",
+   "Ative os temas que todo cliente novo responde.",
+   "Ative os temas a que cada cliente novo responde.",
+   "Activa los temas que responde cada cliente nuevo.",
+   "Activa los temas que responde cada cliente nuevo.",
+   "Attiva gli argomenti a cui risponde ogni nuovo cliente.",
+   "Activez les sujets auxquels répond chaque nouveau client.",
+   "Schalte die Themen ein, die neue Kundschaft beantwortet.",
+   "Her yeni müşterinin yanıtlayacağı konuları açın.",
+   "Aktifkan topik yang dijawab setiap klien baru.",
+   "वे विषय चालू करें जिनके जवाब हर नया क्लाइंट देता है।",
+   "تفعيل المواضيع التي يجيب عنها كل عميل جديد."
   ]
  ]
 }

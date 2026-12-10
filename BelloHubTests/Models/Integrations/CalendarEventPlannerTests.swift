@@ -95,6 +95,18 @@ struct CalendarEventPlannerTests {
         #expect(Set(changes.deletes) == ["b", "c", "z-foreign"])
     }
 
+    @Test("W4: of two copies of one visit, the oldest by creation date stays, whatever this device calls them")
+    func keepsTheOldestCopy() {
+        let visit = makeDraft(UUID())
+        var older = makeRecord("z-made-first", of: visit)
+        older.createdAt = start
+        var newer = makeRecord("a-made-second", of: visit)
+        newer.createdAt = start.addingTimeInterval(60)
+        let changes = CalendarEventPlanner.changes(drafts: [visit], existing: [newer, older])
+        #expect(changes.deletes == ["a-made-second"], "both devices must remove the same copy")
+        #expect(changes.creates.isEmpty && changes.updates.isEmpty)
+    }
+
     @Test("The event address carries the visit id and nothing else, and reads back")
     func address() throws {
         let id = UUID()

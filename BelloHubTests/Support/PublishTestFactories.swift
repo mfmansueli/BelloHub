@@ -40,6 +40,7 @@ func makePublishInputs(
     var setup = BookingSetup.starter(now: TestClock.now)
     setup.slug = slug
     setup.page = page
+    setup.workplaceMode = .studio
     setup.location = BusinessLocation(
         street: "Rua Augusta 1200", postalCode: "01304-001", city: "São Paulo", countryCode: "BR"
     )

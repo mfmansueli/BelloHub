@@ -22,6 +22,10 @@ protocol TreatmentRepository: Sendable {
     /// correction id twice is a no-op.
     func addCorrection(_ correction: RecordCorrection) async throws
     func corrections(for recordID: UUID) async throws -> [RecordCorrection]
+    /// Versions of this record that a save on another device replaced (D209), oldest first; empty almost always.
+    func recordConflicts(for recordID: UUID) async throws -> [RecordConflict]
+    /// She kept one of the two versions: the other one goes.
+    func deleteRecordConflict(id: UUID) async throws
 
     func incidents(for clientID: UUID) async throws -> [Incident]
     /// Same lock as a record: an incident past `lockedAt` throws `recordLocked`.

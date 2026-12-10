@@ -16,6 +16,9 @@ struct SavedStepsLine: View {
     @Environment(\.locale) private var locale
     @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(PermissionService.self) private var permissions: PermissionService?
+    @Environment(SendQueueService.self) private var queue: SendQueueService?
+    /// "When should the request show in To send?" (F14).
+    @State private var asksPhotoDay = false
 
     private var steps: [SavedNextSteps.Step] {
         viewModel.savedSteps(
@@ -40,6 +43,7 @@ struct SavedStepsLine: View {
             if notifications?.hasCheckInReminder(clientID: viewModel.clientID) == true {
                 viewModel.savedProgress.setReminder = true
             }
+            if let queue { viewModel.readPhotoPlan(in: queue) }
         }
     }
 
@@ -56,6 +60,17 @@ struct SavedStepsLine: View {
             SavedStepRow(title: word("visitForm.next.aftercare"), subtitle: word("visitForm.next.aftercare.detail"),
                          state: state, isLast: isLast, identifier: "treatmentFlow.saved.sendAftercare",
                          action: sendCare)
+        case .followUpPhotos:
+            SavedStepRow(title: word("visitForm.next.followUpPhotos"), subtitle: photosDetail, state: state,
+                         isLast: isLast, identifier: "treatmentFlow.saved.followUpPhotos") { asksPhotoDay = true }
+                .anchoredConfirmation(Text("visitForm.next.followUpPhotos.when"), isPresented: $asksPhotoDay) {
+                    ForEach(FollowUpPhotoRules.dayOptions, id: \.self) { days in
+                        Button { planPhotos(days) } label: {
+                            Text(verbatim: dayText(viewModel.photosDueDay(days: days)))
+                        }
+                        .accessibilityIdentifier("treatmentFlow.saved.followUpPhotos.\(days)")
+                    }
+                }
         case .logReaction:
             SavedStepRow(title: word("alerts.mailbox.checkin.logReaction"),
                          subtitle: word("visitForm.next.reaction.detail"), state: state, isLast: isLast,
@@ -88,6 +103,7 @@ struct SavedStepsLine: View {
         // The app opens the chat; it cannot know she sent it (D14).
         case .sendAftercare: "visitForm.next.aftercare.opened"
         case .createPost: "visitForm.next.createPost.saved"
+        case .followUpPhotos: "visitForm.next.followUpPhotos.planned"
         case .logReaction, .remindTomorrow: "visitForm.next.done"
         }
     }
@@ -113,6 +129,24 @@ struct SavedStepsLine: View {
             .resolved(in: locale)
     }
 
+    /// "Skin check · the client sends them by link", or the day it goes to "To send" once planned.
+    private var photosDetail: String {
+        let title = BidiIsolate.wrap(viewModel.photoForm?.title ?? "")
+        if let due = progress.photosDue {
+            let day = dayText(due)
+            return LocalizedStringResource(
+                "visitForm.next.followUpPhotos.due", defaultValue: "\(title) · in To send on \(day)"
+            ).resolved(in: locale)
+        }
+        return LocalizedStringResource(
+            "visitForm.next.followUpPhotos.detail", defaultValue: "\(title) · the client sends them by link"
+        ).resolved(in: locale)
+    }
+
+    private func dayText(_ day: Date) -> String {
+        viewModel.formatters.recentDate(day, now: viewModel.now())
+    }
+
     /// "Remind me tomorrow to talk to Marina".
     private var remindTitle: String {
         let name = BidiIsolate.wrap(viewModel.client?.firstName ?? "")
@@ -135,6 +169,12 @@ struct SavedStepsLine: View {
 
     private func sendCare() {
         if let id = viewModel.visitAppointmentID { onBook(.message(appointmentID: id, suggested: .aftercare)) }
+    }
+
+    private func planPhotos(_ days: Int) {
+        guard let queue else { return }
+        viewModel.planFollowUpPhotos(days: days, in: queue)
+        viewModel.toasts.announce(TreatmentToast.photosPlanned, haptic: true)
     }
 
     private func remind() {

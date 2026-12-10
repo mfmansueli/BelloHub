@@ -46,7 +46,7 @@ struct PublicFormTests {
     @Test("Kinds are published by their stored raw values")
     func kindRawValues() {
         #expect(FormQuestionKind.allCases.map(\.rawValue)
-                == ["text", "single", "multiple", "number", "yesNo", "photo", "file"])
+                == ["text", "single", "multiple", "number", "yesNo", "photo", "file", "section", "signature"])
         #expect(FormQuestionKind(persisted: "slider") == .text)
     }
 

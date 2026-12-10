@@ -4,8 +4,9 @@
 // form link's own.
 
 import type { JSX } from 'preact';
-import { useRef, useState } from 'preact/hooks';
+import { useCallback, useRef, useState } from 'preact/hooks';
 
+import { api } from '../../../api/client';
 import type { ApiError } from '../../../api/errors';
 import type { FormLinkContext, InboxKey, PublicConsent, SealedEnvelope } from '../../../api/types';
 import { useFormHistory } from '../../../app/formHistory';
@@ -20,7 +21,9 @@ import { LinkEnded } from '../LinkEnded';
 import { LinkAnswered, LinkDone } from '../LinkStates';
 import { buildConsentSignaturePayload, type ConsentState } from '../payload';
 import { sendOutcome, type LinkEnd } from '../sendOutcome';
+import { ConsentCopy, type SignedCopy } from './ConsentCopy';
 import { ConsentPage } from './ConsentPage';
+import type { ConsentStep } from './types';
 
 interface Props {
   readonly token: string;
@@ -36,6 +39,8 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
   const [sealFailed, setSealFailed] = useState(false);
   const [refused, setRefused] = useState(false);
   const [done, setDone] = useState(false);
+  // P9 (W7f, D255): what she signed, kept in this page's memory only for her own copy; gone when the page closes.
+  const [signed, setSigned] = useState<SignedCopy | null>(null);
   const [answered, setAnswered] = useState(false);
   const [ended, setEnded] = useState<LinkEnd | null>(null);
   const problemRef = useBringIntoView(sealFailed || refused || failure);
@@ -46,8 +51,8 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
   // anyway starts the page again, empty (a new key remounts the consent page and drops its draft).
   const [drafted, setDrafted] = useState(false);
   const [round, setRound] = useState(0);
-  const steps = useFormHistory<1 | 2>({
-    first: 1,
+  const steps = useFormHistory<ConsentStep>({
+    first: 'page',
     same: (a, b) => a === b,
     hasAnswers: drafted,
     onLeave: () => {
@@ -56,10 +61,18 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
       setRound((value) => value + 1);
     },
   });
+  // D227: her document's pages, through this link only; one function for the page's life, so a page loads once.
+  const loadPage = useCallback((page: number) => api.getConsentPage(token, page), [token]);
   const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
 
-  if (answered) return <LinkAnswered professional={pro} />;
-  if (done) return <LinkDone professional={pro} kind="consent" />;
+  if (answered) return <LinkAnswered professional={pro} kind="consent" />;
+  if (done) {
+    return (
+      <LinkDone professional={pro} kind="consent">
+        {signed === null ? null : <ConsentCopy professional={pro} consent={consent} copy={signed} loadPage={loadPage} />}
+      </LinkDone>
+    );
+  }
   if (ended !== null) {
     return (
       <>
@@ -73,6 +86,7 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
     const of = JSON.stringify(state);
     if (sealed.current?.of !== of) sealed.current = { of, envelope: null };
     const slot = sealed.current;
+    const signedAt = new Date();
     setBusy(true);
     setFailure(null);
     setSealFailed(false);
@@ -82,7 +96,7 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
         token,
         link: 'form',
         kind: 'consentSignature',
-        payload: () => buildConsentSignaturePayload(state, consent, { linkId: link.linkId, localeId: locale, now: new Date() }),
+        payload: () => buildConsentSignaturePayload(state, consent, { linkId: link.linkId, localeId: locale, now: signedAt }),
         hasPhoto: true,
         inboxKey,
         sealed: slot.envelope,
@@ -94,6 +108,7 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
       });
       sealed.current = null;
       setDrafted(false);
+      setSigned({ state, signedAt });
       setDone(true);
       steps.finish();
     } catch (error) {
@@ -147,9 +162,12 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
         key={round}
         professional={pro}
         consent={consent}
+        loadPage={loadPage}
         visit={link.visit}
         step={steps.step}
         onStep={steps.move}
+        onReplace={steps.replace}
+        languages
         busy={busy}
         problem={problem}
         onSign={(state) => {

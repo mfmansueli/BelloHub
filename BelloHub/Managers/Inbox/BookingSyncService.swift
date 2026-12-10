@@ -32,7 +32,11 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var lastFailure: BookingRepositoryError?
     /// JOURNEY-16: reschedule requests the server would not answer because they were already closed (the visit was
     /// canceled or moved first). 2.11 says so instead of an error.
-    private(set) var closedRequests: Set<String> = []
+    /// Set only here and by +RefusedAnswers.
+    var closedRequests: Set<String> = []
+    /// S5: requests whose answer from here the server refused (it takes only the first one); read via `RefusedAnswer`.
+    /// Set only here and by +RefusedAnswers.
+    var refusedAnswers: Set<String> = []
     /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
     /// +RefusedMoves.
     var refusedMoves: [Appointment] = []
@@ -49,7 +53,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
     @ObservationIgnored private let pollInterval: Duration?
-    @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
+    /// Internal for +Freshness.
+    @ObservationIgnored let sleeper: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private(set) var userID: String?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
@@ -134,6 +139,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         answering = []
         slotTaken = []
         closedRequests = []
+        refusedAnswers = []
         sentNewClientHold = nil
         sentNotificationPrefs = nil
         lastFailure = nil
@@ -273,6 +279,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Approves or declines a booking request (2.10). Decided now, sent when the server answers.
     func respond(toBooking bookingID: String, approve: Bool) {
         answering.insert(bookingID)
+        refusedAnswers.remove(bookingID)
         lastFailure = nil
         queue.enqueue(.respondBookingRequest(bookingId: bookingID, approve: approve))
     }
@@ -281,6 +288,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
     func respond(toReschedule requestID: String, accept: Bool) {
         answering.insert(requestID)
         slotTaken.remove(requestID)
+        refusedAnswers.remove(requestID)
         lastFailure = nil
         queue.enqueue(.respondRescheduleRequest(requestId: requestID, accept: accept))
     }
@@ -312,7 +320,7 @@ extension BookingSyncService {
         case (.respondBookingRequest(let id, _), .failed(let failure)),
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
-            didFailAnswer(action.kind, failure: failure)
+            lastFailure = didFailAnswer(action.kind, failure: failure) ?? lastFailure
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)
@@ -336,17 +344,6 @@ extension BookingSyncService {
         default:
             break
         }
-    }
-
-    /// BOOKING_NOT_ACTIVE on a reschedule answer: closed on the server first (JOURNEY-16); 2.11 says so, the card goes.
-    private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
-        guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
-            lastFailure = failure
-            return
-        }
-        closedRequests.insert(id)
-        update(request: id) { $0.status = .cancelled }
-        syncNow()
     }
 
     private func didAnswer(booking id: String, _ answer: BookingRequestOutcome) {
@@ -389,7 +386,7 @@ extension BookingSyncService {
         persist()
     }
 
-    private func update(request id: String, _ change: (inout RescheduleRequest) -> Void) {
+    func update(request id: String, _ change: (inout RescheduleRequest) -> Void) {
         guard let index = snapshot.rescheduleRequests.firstIndex(where: { $0.id == id }) else { return }
         change(&snapshot.rescheduleRequests[index])
         persist()

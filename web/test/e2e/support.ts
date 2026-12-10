@@ -125,12 +125,13 @@ export class Mock {
 
   /**
    * FORMS-B: a form link her app made for one client: her own form (`custom`), her form with a photo and a file request
-   * (`requests`, D188), one of her consents (`consent`, with `selfie` when it asks for one) or her health form.
+   * (`requests`, D188), one of her consents (`consent`, with `selfie` when it asks for one), her form ending in a
+   * signature step (`signed`, D223 W5) or her health form.
    */
   seedFormLink(
     slug: string,
-    kind: 'custom' | 'health' | 'requests' | 'consent',
-    state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean } = {},
+    kind: 'custom' | 'health' | 'requests' | 'consent' | 'signed',
+    state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean; document?: boolean } = {},
   ): Promise<{ token: string; linkId: string }> {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }
@@ -332,8 +333,39 @@ export async function ready(page: Page): Promise<void> {
 }
 
 export async function open(page: Page, path: string): Promise<void> {
-  await page.goto(path);
+  await goto(page, path);
   await ready(page);
+}
+
+/**
+ * WebKit on macOS sometimes refuses a navigation to the local mock with "The Internet connection appears to be offline"
+ * (NSURLErrorNotConnectedToInternet): the system's reachability flickers for a moment during a full run, before any
+ * request reaches the mock or the page. Only that error is tried again, while the browser keeps reporting it; anything
+ * else (the mock down, a bad URL, a page error) fails at once. Each retry is noted on the test, so it never hides.
+ */
+const BROWSER_OFFLINE = /The Internet connection appears to be offline|net::ERR_INTERNET_DISCONNECTED|net::ERR_NETWORK_CHANGED/;
+
+export async function goto(page: Page, path: string): Promise<void> {
+  let failure: Error | undefined;
+  await expect
+    .poll(
+      async () => {
+        try {
+          await page.goto(path);
+          return 'loaded';
+        } catch (error) {
+          if (error instanceof Error && BROWSER_OFFLINE.test(error.message)) {
+            test.info().annotations.push({ type: 'navigation retried', description: `${path}: ${error.message.split('\n')[0] ?? ''}` });
+            return 'offline';
+          }
+          failure = error instanceof Error ? error : new Error(String(error));
+          return 'failed';
+        }
+      },
+      { message: `the browser kept reporting the network offline for ${path}`, intervals: [250, 500, 1_000] },
+    )
+    .not.toBe('offline');
+  if (failure !== undefined) throw failure;
 }
 
 /** A checkbox or radio inside a styled label is visually replaced; the label is what a finger taps. */
@@ -352,6 +384,20 @@ export async function noHorizontalScroll(page: Page): Promise<void> {
 /** The visible text of the main area, for assertions that must not depend on layout. */
 export async function mainText(page: Page): Promise<string> {
   return (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+}
+
+/**
+ * Waits until Bk-4 has its free times: the calendar has drawn and is no longer busy (the page's own loaded state, set
+ * when getSlots answers, whether the answer came from the service step's prefetch or from Bk-4's own request). A slow
+ * answer is waited for; an answer that failed stops here with the page's error instead of a bare "no time found".
+ */
+export async function timesLoaded(page: Page): Promise<void> {
+  const calendar = page.getByRole('grid');
+  // A cold answer under a full run (three projects, four workers) can take longer than the 10 s default.
+  await expect(calendar, 'the Bk-4 calendar').toBeVisible({ timeout: 30_000 });
+  await expect(calendar, 'the free times of the month').not.toHaveAttribute('aria-busy', 'true', { timeout: 30_000 });
+  const error = page.getByTestId('error');
+  if (await error.isVisible()) throw new Error(`Bk-4 could not load the free times: ${(await error.innerText()).trim()}`);
 }
 
 /**

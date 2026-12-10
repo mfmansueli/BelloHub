@@ -35,6 +35,8 @@ final class VisitDetailViewModel: RecordCorrecting {
     var bookingCandidates: [Appointment] = []
     /// The treatment plan this visit is a session of, if any (`VisitDetailViewModel+Plan`, D62-9).
     var planSession: VisitPlanSession?
+    /// Versions of this visit her other device saved that a save here replaced (`+Conflicts`, D209).
+    var conflicts: [RecordConflict] = []
 
     let vault: VaultService
     let profile: ProfileService
@@ -137,6 +139,8 @@ final class VisitDetailViewModel: RecordCorrecting {
                 appointment = try await repository.appointment(id: appointmentID)
             }
             corrections = try await repository.corrections(for: recordID)
+            // A version kept from another device never keeps the visit from opening.
+            conflicts = (try? await repository.recordConflicts(for: recordID)) ?? []
             photos = try await repository.photos(for: loaded.clientID)
                 .filter { $0.recordID == recordID }
                 .sorted { $0.takenAt < $1.takenAt }

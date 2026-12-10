@@ -29,7 +29,6 @@ struct AppDependencies {
     let subscription: SubscriptionService
     /// Her own forms (FORMS-A, D121): the library and the builder; the links and the answers (FORMS-B/C) read it.
     let forms: FormsService
-    let recoveryKey: RecoveryKeyService
     let account: AccountService
     let notificationSettings: NotificationSettingsService
     let calendar: CalendarIntegrationService
@@ -80,6 +79,14 @@ struct AppDependencies {
         inbox.mailbox.forms = forms
         // D177: a photo a client sends goes through the same pipeline as one she takes.
         inbox.mailbox.avatarPhotos = avatarPhotos
+        // D216: the mailbox's alerts follow the choices her vault holds, the copy the settings write.
+        inbox.mailbox.prefs = notificationSettings.prefsStore
+        // D201: a key that opens none of her records never reaches her booking page.
+        publishing.keyOpensNone = { [weak appLock] in appLock?.keyOpensNone ?? false }
+        // D205: the address the server holds is the one her booking setup shows, on every device.
+        publishing.adoptAddress = { [weak bookingSetup] slug, timeZoneID in
+            try await bookingSetup?.adoptAddress(slug, timeZoneID: timeZoneID)
+        }
         return self
     }
 
@@ -96,10 +103,11 @@ struct AppDependencies {
         let appointments = AppointmentService(vault: vault)
         let timeBlocks = TimeBlockService(vault: vault)
         let subscription = makeLiveSubscription(defaults: defaults)
+        let stores = AppStores(defaults: defaults)
         return AppDependencies(
             session: session,
             keyManager: keyManager,
-            appLock: AppLockService(keyManager: keyManager, defaults: defaults),
+            appLock: makeAppLock(keyManager: keyManager, vault: vault, defaults: defaults),
             permissions: permissions,
             vault: vault, sync: .live(vault: vault), profile: profile,
             registration: .init(
@@ -112,20 +120,19 @@ struct AppDependencies {
             messages: MessageService(vault: vault),
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
             notifications: makeNotifications(
-                appointments: appointments, vault: vault, permissions: permissions, profile: profile, defaults: defaults
+                appointments: appointments, vault: vault, permissions: permissions, profile: profile, stores: stores
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(
                 repository: RemoteBookingRepository(client: client), vault: vault, keys: keyManager, session: session,
-                defaults: defaults
+                stores: stores
             ),
             subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
-            recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
                 defaults: defaults
             ),
-            notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
+            notificationSettings: .init(store: stores.notificationPrefs, permissions: permissions, defaults: defaults),
             calendar: CalendarIntegrationService(appointments: appointments, vault: vault, defaults: defaults),
             export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: makeLiveInbox(client: client, tokens: tokens, keys: keyManager, vault: vault,
@@ -144,22 +151,21 @@ struct AppDependencies {
                                   pushProvider: makePushProvider())
     }
 
-    /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
-    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
-    /// UserDefaults is dropped unread, since an edited backup could have set it.
-    /// The local alerts with her switches and check-in reminders in the session's defaults (R2-02): a store left on
-    /// `.standard` wrote past the UI-test suite, so one test run's choices stayed on the simulator.
+    /// The local alerts with her switches and check-in reminders, both the app's one copy of what her vault holds
+    /// (D216).
     private static func makeNotifications(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
-        defaults: UserDefaults, scheduler: any NotificationScheduling = UserNotificationScheduler()
+        stores: AppStores, scheduler: any NotificationScheduling = UserNotificationScheduler()
     ) -> NotificationService {
         NotificationService(
             appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-            prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: scheduler,
-            checkIns: DefaultsCheckInReminderStore(defaults: defaults)
+            prefs: stores.notificationPrefs, scheduler: scheduler
         )
     }
 
+    /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
+    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
+    /// UserDefaults is dropped unread, since an edited backup could have set it.
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
         defaults.removeObject(forKey: DefaultsKey.legacySubscriptionSnapshot)
         return SubscriptionService(
@@ -183,15 +189,18 @@ struct AppDependencies {
     /// see one inbox key generation. `tuning` shortens the debounce and the retries for UI-test launches.
     private static func makePublishing(
         repository: any BookingRepository, vault: VaultService, keys: KeyManager, session: SessionService,
-        defaults: UserDefaults, tuning: (debounce: Duration, retryDelays: [Duration])? = nil
+        stores: AppStores, tuning: (debounce: Duration, retryDelays: [Duration])? = nil
     ) -> PublishingService {
+        let defaults = stores.defaults
         // The same store `NotificationSettingsService` writes, so the reminder hour sent is the one she picked.
         let source = VaultPublishingSource(
             vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 },
-            prefs: DefaultsNotificationPrefsStore(defaults: defaults)
+            prefs: stores.notificationPrefs
         )
         guard let tuning else {
-            return PublishingService(repository: repository, source: source, keys: keys, defaults: defaults)
+            return PublishingService(
+                repository: repository, source: source, keys: keys, defaults: defaults, followEvery: .seconds(60)
+            )
         }
         return PublishingService(
             repository: repository, source: source, keys: keys, defaults: defaults,
@@ -230,6 +239,7 @@ struct AppDependencies {
         let timeBlocks = TimeBlockService(vault: vault)
         let biometrics = UITestBiometrics(mode: options.biometricsMode.flatMap(UITestBiometrics.Mode.init) ?? .success)
         let subscription = SubscriptionService.preview(scenario: options.uiPlan)
+        let stores = AppStores(defaults: defaults)
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
@@ -240,7 +250,7 @@ struct AppDependencies {
         return AppDependencies(
             session: session,
             keyManager: keyManager,
-            appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
+            appLock: makeAppLock(keyManager: keyManager, vault: vault, defaults: defaults, biometrics: biometrics),
             permissions: permissions,
             vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
             registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),
@@ -251,65 +261,25 @@ struct AppDependencies {
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
             notifications: makeNotifications(
                 appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                defaults: defaults, scheduler: UITestNotificationScheduler()
+                stores: stores, scheduler: UITestNotificationScheduler()
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(
                 repository: uiTestBookingServer(options: options), vault: vault, keys: keyManager, session: session,
-                defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
+                stores: stores, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
             subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore,
-                deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults
+                deleter: OfflineAccountDeleter(options: options), defaults: defaults
             ),
-            notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
+            notificationSettings: .init(store: stores.notificationPrefs, permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
             export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: inbox,
             // The UI-test defaults suite; the simulator's own language list is never written by a test launch.
             language: InterfaceLanguageService(defaults: defaults, systemDefaults: nil),
             defaults: defaults
-        )
-    }
-
-    /// Apple Calendar granted without a dialog and kept in memory, so a UI test never touches the simulator's calendar.
-    private static func uiTestCalendar(
-        appointments: AppointmentService, vault: VaultService, defaults: UserDefaults
-    ) -> CalendarIntegrationService {
-        CalendarIntegrationService(
-            provider: UITestCalendarAccess(), writer: UITestCalendarWriter(), appointments: appointments, vault: vault,
-            defaults: defaults
-        )
-    }
-
-    /// No network in a UI test: either the in-memory fake server (`-uiOnline fake`) or none at all.
-    private static func uiTestBookingServer(options: LaunchOptions) -> any BookingRepository {
-        switch options.uiOnline {
-        case "fake": UITestBookingRepository()
-        case "returning": UITestBookingRepository(slug: "maria")
-        default: OfflineBookingRepository()
-        }
-    }
-
-    /// The inbox of a UI-test launch: the in-memory inbox server when `-uiInbox` names a scenario, none otherwise.
-    private static func makeUITestInbox(
-        options: LaunchOptions, keyManager: KeyManager, vault: VaultService, appointments: AppointmentService,
-        defaults: UserDefaults
-    ) -> InboxServices {
-        let scenario = options.uiInbox.flatMap(UITestInboxRepository.Scenario.init(rawValue:))
-        let inbox: any InboxRepository = scenario.map { scenario -> any InboxRepository in
-            let server = UITestInboxRepository(
-                scenario: scenario, publicKey: { try keyManager.currentInboxPublicKey() }
-            )
-            server.actOnTheWebWhenTheAppLeaves()
-            return server
-        } ?? OfflineInboxRepository()
-        return InboxServices.make(
-            repository: inbox, keys: keyManager, vault: vault, appointments: appointments,
-            pushProvider: NoPushTokenProvider(), defaults: defaults, retryDelays: [.seconds(2)], pollInterval: nil,
-            notifier: UITestNotificationPoster()
         )
     }
     #endif

@@ -14,6 +14,8 @@ struct RequestOutcomeNotice: View {
     let declinedText: LocalizedStringKey
     let isWaitingForNetwork: Bool
     let identifier: String
+    /// S5: the outcome came from her other device (`RefusedAnswer`): the line says so under it.
+    var answeredElsewhere = false
 
     var body: some View {
         Group {
@@ -21,15 +23,24 @@ struct RequestOutcomeNotice: View {
             case .sending:
                 StatusLine(text: Text(isWaitingForNetwork ? "inbox.sending.offline" : "inbox.sending"), isBusy: true)
             case .accepted:
-                StatusLine(text: Text(acceptedText), icon: .check)
+                outcome(acceptedText, icon: .check)
             case .declined:
-                StatusLine(text: Text(declinedText), icon: .info)
+                outcome(declinedText, icon: .info)
             case .withdrawn:
                 StatusLine(text: Text("inbox.withdrawn"), icon: .info)
             default:
                 EmptyView()
             }
         }
-        .accessibilityIdentifier(identifier)
+        .accessibilityIdentifier(answeredElsewhere ? identifier + ".answeredElsewhere" : identifier)
+    }
+
+    @ViewBuilder
+    private func outcome(_ text: LocalizedStringKey, icon: Icon) -> some View {
+        if answeredElsewhere {
+            StatusLine(title: Text(text), text: Text("inbox.answeredElsewhere"), icon: icon)
+        } else {
+            StatusLine(text: Text(text), icon: icon)
+        }
     }
 }

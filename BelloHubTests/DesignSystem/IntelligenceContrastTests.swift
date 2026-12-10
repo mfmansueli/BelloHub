@@ -75,7 +75,7 @@ struct IntelligenceContrastTests {
     /// The middle of a swatch of `color` with the shine's band halfway across it, composited as the button does.
     @MainActor
     private static func renderedPeak(_ color: Color, traits: UITraitCollection) throws -> UIColor {
-        let size = CGSize(width: 200, height: IntelligenceButton.minHeight)
+        let size = CGSize(width: 200, height: IntelligenceButtonMetrics.minHeight)
         let swatch = Color(uiColor: UIColor(color).resolvedColor(with: traits))
             .frame(width: size.width, height: size.height)
             .overlay { ShineBand(progress: 0.5).blendMode(.overlay) }

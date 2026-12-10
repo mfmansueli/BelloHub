@@ -45,7 +45,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteAppointment(id: UUID) throws {
-        if let found = try item(kind: .appointment, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .appointment, id: id)
         try commit()
     }
 
@@ -59,7 +59,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteService(id: UUID) throws {
-        if let found = try item(kind: .service, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .service, id: id)
         try commit()
     }
 }

@@ -66,4 +66,11 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// A file she keeps for a client that she did not make (D188): an exam, a report, a prescription, brought in or
     /// sent through a form link. Sealed like a consent's document (`ClientFile`).
     case clientFile
+    /// A version of a treatment record that a save on another device replaced (D209), owned by the record and sealed
+    /// whole, until she keeps one of the two.
+    case recordConflict
+    /// One small shared value (`SharedEntry`, D210): a queue decision, a chat app per client. Key and value sealed.
+    case sharedEntry
+    /// One page of her consent document (D227), a JPEG named by its SHA-256 (`ConsentPageItem`), sealed in `blob`.
+    case consentPage
 }

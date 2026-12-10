@@ -10,11 +10,13 @@ import SwiftUI
 struct TagsView: View {
     let profile: ProfileService
     let clients: (any ClientRepository)?
+    /// Where "Same tag twice" merges (D211); nil hides the offer.
+    var merger: (any DuplicateMergeRepository)?
 
     @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        TagsContentView(profile: profile, clients: clients, toasts: toasts)
+        TagsContentView(profile: profile, clients: clients, toasts: toasts, merger: merger)
     }
 }
 

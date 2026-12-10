@@ -17,11 +17,21 @@ extension MailboxService {
         acknowledge(messageID, onRefused: onRefused)
     }
 
-    /// She gave up on an item that does not open: it leaves the list and the server.
+    /// She gave up on an item that does not open, or that matched nobody: it leaves the list. One that opened leaves
+    /// the server too; one that did not open stays there for her other iPhone, which may hold its key (D201), and
+    /// expires with its TTL.
     func dismissUndecryptable(id: String, onRefused: (@MainActor () -> Void)? = nil) {
+        let entry = undecryptable.first { $0.id == id }
         undecryptable.removeAll { $0.id == id }
+        guard entry?.reason.opened ?? true else { return setAsideItem(id) }
         persist()
         acknowledge(id, onRefused: onRefused)
+    }
+
+    /// Hidden on this iPhone and left on the server (D201).
+    func setAsideItem(_ itemID: String) {
+        if !setAside.contains(itemID) { setAside.append(itemID) }
+        persist()
     }
 
     private func acknowledge(_ itemID: String, onRefused: (@MainActor () -> Void)?) {

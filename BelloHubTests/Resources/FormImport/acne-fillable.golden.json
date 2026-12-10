@@ -1,0 +1,816 @@
+{
+ "file": "acne-fillable.pdf",
+ "source": "fillablePDF",
+ "title": "Ficha inteligente de avaliação da acne",
+ "items": [
+  {
+   "kind": "section",
+   "text": "Identificação e história da acne",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Qual é seu nome completo, idade, cidade e melhor contato? Data de hoje",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Qual é sua profissão e como é sua rotina? Trabalha em turnos, ao ar livre ou em ambiente quente? Usa máscara, capacete ou outro equipamento em contato com o rosto?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "O que mais incomoda hoje? (Cravos, espinhas inflamadas, dor, oleosidade, sensibilidade, manchas, poros, textura ou cicatrizes)",
+   "options": [
+    "Cravos",
+    "Espinhas inflamadas",
+    "Dor",
+    "Oleosidade",
+    "Sensibilidade",
+    "Manchas",
+    "Poros / textura",
+    "Cicatrizes"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Com que idade a acne começou? Foi na adolescência, na vida adulta ou depois de alguma mudança específica?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "Como a acne evoluiu desde então? Nunca desapareceu, vai e volta em crises ou sumiu por um período e retornou? Quanto tempo ficou sem lesões?",
+   "options": [
+    "Nunca desapareceu",
+    "Vai e volta em crises",
+    "Sumiu e retornou"
+   ],
+   "details": true,
+   "review": "choiceKind"
+  },
+  {
+   "kind": "single",
+   "text": "Quando começou a piora atual? Foi gradual ou surgiram muitas lesões de uma vez?",
+   "options": [
+    "Piora gradual",
+    "Piora de uma vez",
+    "Não houve piora"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Nos meses anteriores, houve mudança de produto, depilação no rosto, procedimento, medicamento, suplemento, anticoncepcional, alimentação, trabalho, treino, sono ou nível de estresse? Coloque os acontecimentos em ordem, se lembrar.",
+   "input": "long"
+  },
+  {
+   "kind": "single",
+   "text": "Pai, mãe ou irmãos tiveram acne intensa, persistente ou com cicatrizes? Em que idade?",
+   "options": [
+    "Sim",
+    "Não",
+    "Não sei"
+   ],
+   "details": true
+  },
+  {
+   "kind": "multiple",
+   "text": "Quais tratamentos já fez? Inclua isotretinoína (Roacutan), antibiótico oral ou tópico, anticoncepcional para acne, espironolactona, ácidos, manipulados, peeling e limpeza de pele.",
+   "options": [
+    "Isotretinoína",
+    "Antibiótico",
+    "Anticoncepcional",
+    "Espironolactona",
+    "Ácidos",
+    "Manipulados",
+    "Peeling",
+    "Limpeza de pele"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Para cada tratamento, quando começou e terminou, quanto tempo usou e quem orientou? O que melhorou? Houve ardência, descamação, piora ou outro efeito?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Se a acne voltou, quanto tempo depois do fim do tratamento isso aconteceu? Por que o tratamento foi encerrado?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Está fazendo algum tratamento agora? Fez algum nos últimos três meses? Qual foi a última aplicação, sessão ou dose?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já recebeu outro diagnóstico de pele, como rosácea, dermatite, alergia de contato ou foliculite? Alguma vez teve reação importante a produto, medicamento ou procedimento?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Como a acne interfere na sua rotina, na autoestima ou na vontade de sair, tirar fotos ou aparecer sem maquiagem? O que você gostaria de melhorar primeiro?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Tipo de pele, sensibilidade e localização das lesões",
+   "level": 1
+  },
+  {
+   "kind": "single",
+   "text": "Como sua pele acorda antes de lavar? Oleosa no rosto todo, brilhante só na testa, nariz e queixo, seca, equilibrada ou variável?",
+   "options": [
+    "Oleosa no rosto todo",
+    "Brilho só na zona T",
+    "Seca",
+    "Equilibrada",
+    "Variável"
+   ]
+  },
+  {
+   "kind": "multiple",
+   "text": "Como ela costuma ficar nos primeiros 30 minutos depois de lavar, quando passa um tempo sem aplicar nada? Repuxa, arde, fica vermelha, descama, volta a brilhar ou fica confortável?",
+   "options": [
+    "Repuxa",
+    "Arde",
+    "Fica vermelha",
+    "Descama",
+    "Volta a brilhar",
+    "Fica confortável"
+   ],
+   "review": "choiceKind"
+  },
+  {
+   "kind": "single",
+   "text": "Sua pele é oleosa, mista, seca ou equilibrada? As bochechas se comportam de forma diferente da zona T?",
+   "options": [
+    "Oleosa",
+    "Mista",
+    "Seca",
+    "Equilibrada"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Em quanto tempo depois de lavar a oleosidade aparece? Em que regiões? O óleo parece leve ou espesso? Você percebe mais brilho depois de usar produtos secativos?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Você sente a pele fina, grossa, áspera, granulada, lisa ou irregular? Onde percebe isso? É uma característica antiga ou surgiu recentemente?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Sua pele é sensível? Arde, pinica, coça, esquenta ou fica vermelha com facilidade? Quanto tempo isso dura?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Arde com água, sabonete, hidratante, protetor, maquiagem ou suor? Qual produto causa mais desconforto?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem descamação, rachaduras, sensação de pele esticada, aparência opaca ou linhas finas mais visíveis? Em que regiões?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem poros mais aparentes? Onde? Sua pele fica oleosa e repuxando ao mesmo tempo?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "Onde aparecem as lesões? Testa, linha do cabelo, têmporas, nariz, bochechas, laterais do rosto, buço, queixo, mandíbula, pescoço, colo, ombros ou costas? Um lado piora mais?",
+   "options": [
+    "Testa",
+    "Linha do cabelo",
+    "Têmporas",
+    "Nariz",
+    "Bochechas",
+    "Laterais do rosto",
+    "Buço",
+    "Queixo",
+    "Mandíbula",
+    "Pescoço",
+    "Colo",
+    "Ombros",
+    "Costas"
+   ]
+  },
+  {
+   "kind": "single",
+   "text": "O que predomina? Cravos pretos, cravos brancos, bolinhas da cor da pele, espinhas vermelhas, espinhas com pus ou caroços profundos e doloridos?",
+   "options": [
+    "Cravos pretos",
+    "Cravos brancos",
+    "Bolinhas da cor da pele",
+    "Espinhas vermelhas",
+    "Espinhas com pus",
+    "Caroços doloridos"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "As bolinhas são muito parecidas entre si? Coçam? Aparecem depois de suar, depilar, barbear ou usar algum produto?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "As lesões voltam sempre no mesmo lugar? Quanto tempo costumam durar? Alguma drena secreção, sangra ou forma crosta?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Depois da espinha, fica marca vermelha, roxa, marrom ou escura? Por quanto tempo? Ficam cicatrizes fundas, onduladas ou elevadas?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Aparecem caroços doloridos que voltam na axila, virilha, abaixo dos seios ou nos glúteos? Já houve secreção ou cicatriz nessas regiões?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Preenchimento profissional: Registrar distribuição, simetria, lesões predominantes, grau quando avaliável, intensidade da inflamação, textura, oleosidade, descamação, vermelhidão, manchas e tipos de cicatriz. No on-line, registrar o que foi possível observar pelas fotos e o que precisa de avaliação presencial.",
+   "input": "long",
+   "professional": true
+  },
+  {
+   "kind": "section",
+   "text": "Hormônios, ciclo menstrual e anticoncepcional",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Se você menstrua, qual foi o primeiro dia da última menstruação? De quantos em quantos dias costuma menstruar? Quantos dias dura o sangramento?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Seu ciclo atrasa, falha por meses, vem mais de uma vez no mês ou mudou recentemente? Desde quando?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "A acne piora nos 7 a 10 dias antes da menstruação, durante, depois ou em outra fase? As lesões ficam mais profundas ou doloridas? Em quais regiões?",
+   "options": [
+    "Antes",
+    "Durante",
+    "Depois",
+    "Outra fase",
+    "Não se aplica"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "A acne concentra-se na mandíbula, no queixo e no pescoço? Sempre foi assim?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem diagnóstico ou está em investigação para síndrome dos ovários policísticos (SOP), endometriose, alteração de tireoide ou outra condição hormonal? Quando foi avaliada e por quem?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem cólicas que atrapalham a rotina, sangramento muito intenso, dor pélvica fora da menstruação ou dor ao evacuar durante o ciclo?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa pílula combinada, minipílula, injeção, DIU hormonal ou de cobre, implante, adesivo ou anel? Qual, desde quando e por qual motivo?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Começou, trocou ou suspendeu algum método nos últimos 3 a 12 meses? A pele mudou? Quanto tempo depois? Como era a acne antes de usar o método?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Percebe pelos mais grossos ou escuros no buço, queixo, pescoço, tórax ou abaixo do umbigo? A quantidade aumentou recentemente?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Percebe queda de cabelo, afinamento no topo da cabeça ou aumento de oleosidade no couro cabeludo? Desde quando?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "Está grávida, tentando engravidar, no pós-parto ou amamentando? Se estiver no pós-parto, há quanto tempo? A pele mudou durante ou depois da gestação?",
+   "options": [
+    "Grávida",
+    "Tentando engravidar",
+    "Pós-parto",
+    "Amamentando",
+    "Não se aplica"
+   ],
+   "details": true,
+   "review": "choiceKind"
+  },
+  {
+   "kind": "text",
+   "text": "Está na transição para a menopausa ou faz reposição hormonal? Usa testosterona, DHEA, anabolizante ou outro hormônio? Informe tipo, via, dose, início e última mudança.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já fez exames hormonais ou de tireoide por orientação profissional? Qual foi a data e o motivo? Algum resultado foi comentado no atendimento?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Intestino e digestão",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Quantas vezes por dia ou por semana você evacua? Qual foi o maior intervalo sem evacuar no último mês?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "Precisa fazer força? Sente dor, urgência ou sensação de que não esvaziou completamente?",
+   "options": [
+    "Faço força",
+    "Dor",
+    "Urgência",
+    "Esvaziamento incompleto"
+   ],
+   "details": true,
+   "review": "choiceKind"
+  },
+  {
+   "kind": "single",
+   "text": "Como são suas fezes na maioria dos dias? Bolinhas duras, fezes ressecadas, formadas e macias, pastosas ou líquidas? Alterna prisão de ventre com diarreia?",
+   "options": [
+    "Bolinhas duras",
+    "Ressecadas",
+    "Formadas e macias",
+    "Pastosas",
+    "Líquidas",
+    "Alterna com diarreia"
+   ]
+  },
+  {
+   "kind": "multiple",
+   "text": "Tem gases, estufamento, barriga inchada, cólicas ou dor abdominal? Em que horário aparece e quanto tempo dura?",
+   "options": [
+    "Gases",
+    "Estufamento",
+    "Inchaço",
+    "Cólicas",
+    "Dor abdominal"
+   ],
+   "details": true,
+   "review": "choiceKind"
+  },
+  {
+   "kind": "text",
+   "text": "Tem azia, refluxo, náusea, sensação de digestão lenta ou desconforto após comer? Quais refeições parecem coincidir com isso?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Percebe sintomas após leite, queijos, whey, trigo, feijão, adoçantes ou algum outro alimento? O que sente, com qual quantidade e quanto tempo depois?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Existe diagnóstico ou investigação de intolerância à lactose, doença celíaca, síndrome do intestino irritável, doença inflamatória intestinal ou outra condição digestiva?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já fez cirurgia gastrointestinal ou bariátrica? Houve mudança no intestino desde então?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usou antibióticos para acne, garganta, infecção urinária ou outra condição? Quantos ciclos nos últimos anos? Quando foi o último? Percebeu mudança no intestino durante ou depois?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa probiótico, prebiótico, fibras, glutamina, laxante, magnésio, enzimas digestivas ou remédio para refluxo? Qual, desde quando e com que efeito percebido?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quanto de água bebe em um dia comum? Com que frequência come frutas, verduras, legumes, feijão ou outros alimentos ricos em fibras?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Teve episódios recorrentes de candidíase ou infecção urinária? Percebe língua esbranquiçada ao acordar? Se sim, há quanto tempo e já comentou em consulta?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já percebeu sangue nas fezes, fezes pretas, perda de peso sem intenção ou sintomas que acordam você à noite? Quando aconteceu e já foi avaliado?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Histórico de saúde, fígado, vesícula, medicamentos e suplementos",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Tem diagnóstico de esteatose hepática, condição no fígado ou na vesícula, colesterol ou triglicerídeos elevados? Já teve alteração em exames hepáticos?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Depois de refeições gordurosas, sente peso no estômago, má digestão, náusea, amargor na boca ou dor? Onde e com que frequência?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Acorda muito cansada mesmo nos dias em que consegue dormir o suficiente? Desde quando e em quantos dias da semana?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Consome álcool? Que bebida, quantas doses e em quantos dias da semana? Fuma ou usa vape?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Com que frequência come frituras, fast-food, embutidos ou alimentos preparados com muita gordura? Quais óleos e gorduras costuma usar no preparo?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quais medicamentos usa de forma contínua ou eventual? Inclua analgésicos, anti-inflamatórios, anticoncepcionais, corticoides, remédios para acne, tireoide, diabetes, sono ou saúde mental. Registre também o que iniciou, trocou ou suspendeu recentemente.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa corticoide em comprimido, injeção, pomada, spray nasal ou inalador? Qual, por quanto tempo e em qual região, se for tópico?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quais suplementos, vitaminas, fitoterápicos e manipulados usa? Inclua whey, proteína vegetal, hipercalórico, pré-treino, creatina, biotina, B12, complexo B, multivitamínicos, probióticos, colágeno e produtos para cabelo, emagrecimento ou ganho de massa.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Para cada produto, anote nome, marca, dose, frequência, motivo, início e última mudança. Percebeu algo na pele ou no intestino depois de iniciar, trocar a marca, aumentar a dose ou suspender?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem alergia conhecida a medicamento, cosmético, alimento, adesivo, cera ou anestésico? O que aconteceu na reação?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Tem outra condição de saúde, cirurgia, internação recente ou acompanhamento em andamento que gostaria de registrar? Tem exames recentes já avaliados por outro profissional?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Alimentação, glicemia e histórico de resistência à insulina",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Descreva um dia real da sua alimentação, do café da manhã até a hora de dormir. Inclua horários, bebidas, lanches e o que muda no fim de semana.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Costuma pular refeições, passar muitas horas sem comer ou concentrar a maior parte da alimentação à noite? Isso acontece quantas vezes por semana?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Com que frequência consome doces, chocolate, açúcar, refrigerante, suco industrializado, pão branco, biscoitos ou massas? Em que quantidade aproximada?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Consome leite integral ou desnatado, iogurte, queijos ou whey? Quais tipos, quantas vezes por semana e em que quantidade?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Com que frequência come frutas, verduras, legumes, grãos integrais e feijão? Quais são suas principais fontes de proteína?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já percebeu piora da pele depois de algum alimento, inclusive nas 24 a 48 horas seguintes? Aconteceu uma vez ou se repetiu? Houve mudança de ciclo, sono, suplemento ou produto na mesma época?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Sente sonolência, queda de energia ou irritabilidade após comer, especialmente depois do almoço? Em quais refeições acontece e quanto tempo depois?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Sente vontade intensa de doces à tarde ou à noite? Tem episódios em que sente perda de controle ao comer? Se se sentir à vontade, conte com que frequência.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Percebeu mudança de peso ou de cintura recentemente? Tem dificuldade para perder peso ou gordura abdominal que gostaria de relatar? Quando notou isso?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já recebeu diagnóstico de resistência à insulina, pré-diabetes, diabetes ou diabetes gestacional? Há casos na família? Quem?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Percebe áreas mais escuras e com textura aveludada no pescoço, axilas ou virilha? Já foram avaliadas?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já fez glicemia de jejum, hemoglobina glicada, insulina de jejum, teste de tolerância à glicose ou perfil lipídico? Se tiver resultados disponíveis, registre a data e o que foi orientado.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa metformina, insulina ou outro medicamento para glicemia ou peso? Qual e desde quando? Houve mudança no apetite, na digestão ou na pele?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Faz atividade física? Qual, quantas vezes por semana e em que horário? Começou ou intensificou o treino perto de alguma crise de acne?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Estresse, sono e histórico de avaliação do cortisol",
+   "level": 1
+  },
+  {
+   "kind": "text",
+   "text": "Que horas costuma deitar, pegar no sono e acordar? Quantas horas dorme de fato? Como isso muda nos fins de semana?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Demora para dormir, acorda várias vezes, desperta muito cedo ou trabalha à noite? Há quanto tempo?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Acorda descansada? Tem sonolência durante o dia, ronco, pausas na respiração relatadas por outra pessoa ou dor de cabeça ao acordar?",
+   "input": "long"
+  },
+  {
+   "kind": "single",
+   "text": "De 0 a 10, como está seu nível de estresse na maioria dos dias? Existe sobrecarga com trabalho, estudos, família, cuidados com bebê ou outra mudança recente?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "A oleosidade ou as espinhas pioram em semanas de tensão, prova, conflito, viagem ou sono curto? Quanto tempo depois você percebe a mudança?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "As lesões demoram a fechar ou deixam manchas persistentes? Você costuma tocar, cutucar ou espremer mais quando está ansiosa, concentrada ou cansada?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quanto café, chá com cafeína, energético ou pré-treino consome? Qual é o horário da última dose? Usou mais de três xícaras de café em dias recentes ou usa cafeína para conseguir manter o ritmo?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa medicamento ou suplemento para sono, ansiedade ou estresse? Tem acompanhamento para alguma dessas queixas?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Já houve investigação médica de alteração do cortisol ou das adrenais? Qual foi o motivo? Se fez exame, qual foi o tipo de coleta, o horário, a data e a orientação que recebeu?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Barreira cutânea, acne cosmética, depilação e procedimentos",
+   "level": 1
+  },
+  {
+   "kind": "section",
+   "text": "Rotina de manhã e à noite",
+   "level": 2
+  },
+  {
+   "kind": "text",
+   "text": "Escreva sua rotina na ordem em que aplica. Inclua sabonete ou gel, óleo de limpeza, água micelar, tônico, sérum, hidratante, reparador, secativo, protetor e maquiagem. Para cada produto, registre marca, nome, região aplicada, frequência e há quanto tempo usa.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quantas vezes lava o rosto por dia, incluindo banho e pós-treino? Usa água quente? Usa sabonete corporal, antiacne, secativo ou adstringente? A pele repuxa ou arde depois?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa tônico com álcool, lenço demaquilante, escova, esponja facial, esfoliante com grânulos ou máscara de argila? Com que frequência e como a pele reage?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa ou usou recentemente ácido salicílico, glicólico, mandélico, lático, azelaico, adapaleno, tretinoína (Vitacid), retinol, retinal, peróxido de benzoíla ou outro ativo antiacne? Qual concentração, em quais áreas, quantas vezes por semana e quando foi a última aplicação?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa mais de um ativo na mesma noite? Aplica no rosto todo ou só nas espinhas? Usa hidratante ou reparador na mesma rotina? Já reduziu ou suspendeu algum ativo por ardência, descamação ou vermelhidão?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Qual produto arde logo na aplicação? Qual parece aumentar cravos, bolinhas, vermelhidão ou oleosidade depois de alguns dias? O que aconteceu quando pausou ou retomou?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Maquiagem, protetor, cabelo e atrito",
+   "level": 2
+  },
+  {
+   "kind": "text",
+   "text": "Usa maquiagem leve ou de alta cobertura? Inclua primer, base, corretivo, pó, fixador e produtos de longa duração. Quantas horas fica com eles? Já dormiu sem retirar?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Como remove maquiagem e protetor? Com que frequência higieniza pincéis e esponjas? Compartilha aplicadores?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa óleos, bálsamos ou cremes mais espessos no rosto? Aplica camadas grossas, faz slugging ou usa adesivos sobre as lesões? Em quais áreas?",
+   "input": "long"
+  },
+  {
+   "kind": "multiple",
+   "text": "Qual protetor solar usa? Com cor ou sem cor? Mineral, orgânico ou misto, se souber? Usa todos os dias ou só quando vai se expor ao sol? Reaplica? Sente ardência, calor, peso ou percebeu mais bolinhas depois de começar a usar?",
+   "options": [
+    "Com cor",
+    "Sem cor",
+    "Uso todos os dias",
+    "Só quando me exponho",
+    "Reaplico",
+    "Não reaplico",
+    "Não uso"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Usa leave-in, óleo capilar, pomada, spray, shampoo a seco ou produto para barba? Encosta na testa, nas têmporas, na mandíbula ou no pescoço? As lesões coincidem com a área de contato?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "O suor, o calor, o sol ou a umidade parecem mudar sua pele? Depois do treino, quanto tempo fica com suor, maquiagem ou roupa úmida em contato com a pele?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Usa máscara, capacete, boné, faixa, gola, roupa de treino apertada ou equipamento que encosta nas áreas afetadas? Quantas horas por dia? Percebe piora no lado em que apoia o telefone ou dorme?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Espreme cravos e espinhas, raspa a pele ou usa extrator em casa? Com que frequência? Alguma lesão fica ferida ou marcada depois?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Depilação e tratamentos recentes",
+   "level": 2
+  },
+  {
+   "kind": "multiple",
+   "text": "Depilou ou barbeou o rosto nos últimos três meses? Informe a data da última vez, a região e o método. Foi cera quente ou fria, linha, pinça, lâmina, creme depilatório, dermaplaning, laser ou outro?",
+   "options": [
+    "Cera quente/fria",
+    "Linha",
+    "Pinça",
+    "Lâmina",
+    "Creme depilatório",
+    "Dermaplaning",
+    "Laser",
+    "Outro"
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Usou ácido, retinoide, esfoliante ou outro ativo nos dias antes ou depois da depilação? Qual produto usou antes e depois para limpar, acalmar ou proteger a área?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Depois da depilação, teve ardência, pele que soltou, vermelhidão, coceira, pelos encravados, bolinhas com pus ou manchas? Em quanto tempo apareceu e quanto durou? Aconteceu somente na região depilada?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Fez algum procedimento recente? Inclua limpeza de pele, extração, peeling, microagulhamento, laser, luz intensa pulsada, dermaplaning ou outro. Registre a data, região, profissional e produto ou equipamento, se souber.",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Como a pele reagiu nos dias seguintes ao procedimento? Teve vermelhidão prolongada, ardor, descamação, crostas, feridas, manchas ou novas espinhas? Quanto tempo levou para voltar ao habitual?",
+   "input": "long"
+  },
+  {
+   "kind": "text",
+   "text": "Quais produtos foram usados no pós-procedimento? Voltou à rotina anterior? Em que data e com quais ativos?",
+   "input": "long"
+  },
+  {
+   "kind": "section",
+   "text": "Fotos, expectativas e rotina de acompanhamento",
+   "level": 1
+  },
+  {
+   "kind": "photo",
+   "text": "Para avaliação on-line, envie três fotos atuais, uma de frente e uma de cada lateral, com luz natural indireta, sem filtro e sem maquiagem. Se houver lesões no colo, costas ou pescoço, envie imagens dessas regiões se estiver à vontade.",
+   "count": 3,
+   "labels": [
+    "De frente",
+    "Lateral esquerda",
+    "Lateral direita"
+   ]
+  },
+  {
+   "kind": "photo",
+   "text": "Se houver lesões no colo, costas ou pescoço, envie imagens dessas regiões se estiver à vontade.",
+   "count": 3,
+   "labels": [
+    "Colo",
+    "Costas",
+    "Pescoço"
+   ],
+   "required": false,
+   "addition": true
+  },
+  {
+   "kind": "text",
+   "text": "Tem fotos de antes da piora ou de quando começou um produto, medicamento, suplemento ou procedimento? Se tiver, informe as datas aproximadas.",
+   "input": "long"
+  },
+  {
+   "kind": "photo",
+   "text": "Tem fotos de antes da piora ou de quando começou um produto, medicamento, suplemento ou procedimento?",
+   "count": 3,
+   "required": false,
+   "addition": true
+  },
+  {
+   "kind": "text",
+   "text": "O que você já consegue fazer com constância na rotina? O que mais dificulta manter os cuidados, como tempo, custo, sensibilidade, acesso a produtos ou excesso de etapas?",
+   "input": "long"
+  },
+  {
+   "kind": "single",
+   "text": "Você consegue enviar fotos de acompanhamento nas datas combinadas? Qual horário ou dia da semana funciona melhor?",
+   "options": [
+    "Sim",
+    "Não",
+    "A combinar"
+   ],
+   "details": true
+  },
+  {
+   "kind": "text",
+   "text": "Existe algo importante sobre a sua pele ou saúde que esta ficha ainda não perguntou?",
+   "input": "long"
+  }
+ ]
+}

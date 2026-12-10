@@ -33,7 +33,7 @@ import { GEOGRAPHIC_CALLING_CODES } from '../../phone-engine/generated/callingCo
 import { callingCodeOf } from '../../phone-engine/src/canonical';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
-import { CONSENT, CUSTOM_FORM, REQUEST_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
+import { CONSENT, CONSENT_DOCUMENT, CUSTOM_FORM, REQUEST_FORM, SIGNED_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
 import { DEFAULT_RULES, freeSlots, isFree, type Busy, type SlotRules } from './slots';
 
 const MINUTE = 60_000;
@@ -149,16 +149,20 @@ interface FormLink {
   slug: string;
   linkId: string;
   /** D188: `requests` is her own form with a photo and a file request; `consent` one of her consents to sign. */
-  kind: 'custom' | 'health' | 'requests' | 'consent';
+  kind: 'custom' | 'health' | 'requests' | 'consent' | 'signed';
   expiresAt: number;
   /** D191: the consent asks for a selfie. */
   selfie?: boolean;
+  /** D227: the consent is her document (two pages, initials, image use). */
+  document?: boolean;
   /** D188 (D): the visit the link was sent for. */
   visit?: { startsAt: string; timeZone: string };
   /** D188: each photo or file envelope that arrived, by item id, so the same envelope again is a retry. */
   items?: Map<string, { kind: string; ct: string }>;
   /** The one answer: its item id and bytes, so the same envelope again is a retry and another one is refused. */
   answer?: { itemId: string; ct: string };
+  /** P9 (W8b): when the answer arrived. */
+  answeredAt?: number;
 }
 
 export interface InboxItem {
@@ -173,6 +177,23 @@ export interface InboxItem {
 }
 
 const token = (): string => randomBytes(16).toString('base64url');
+
+/** D227, D228: the consent as her document, with the server's hash of everything signed (the U+001E-joined parts). */
+function documentConsent(asksSelfie: boolean): Extract<WireFormLinkContext['content'], { kind: 'consent' }>['consent'] {
+  const pages = CONSENT_DOCUMENT.pages.map((data) => ({ sha256: createHash('sha256').update(Buffer.from(data, 'base64')).digest('hex'), width: 1240, height: 1754 }));
+  const parts = ['', 'image-use', CONSENT_DOCUMENT.imageUse, ...pages.flatMap((page) => ['page', page.sha256])];
+  return {
+    consentID: CONSENT.consentID,
+    version: CONSENT.version,
+    title: CONSENT.title,
+    text: '',
+    textHash: createHash('sha256').update(parts.join(String.fromCharCode(30)), 'utf8').digest('hex'),
+    asksSelfie,
+    imageUse: CONSENT_DOCUMENT.imageUse,
+    asksInitials: true,
+    document: { fileName: CONSENT_DOCUMENT.fileName, pages },
+  };
+}
 /** API.md 5.8: five characters without look-alikes (no 0/O, 1/I/L). */
 const referenceCode = (): string => [...randomBytes(5)].map((byte) => '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[byte % 31] ?? '2').join('');
 const sha = (text: string): Buffer => createHash('sha256').update(text).digest();
@@ -1034,7 +1055,6 @@ export class MockApi {
       inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
       checkIn: { available: (booking.status === 'confirmed' || booking.status === 'completed') && now >= booking.endsAt },
-      ...(scenario.asksConsent === true ? { consent: { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: false } } : {}),
     };
   }
 
@@ -1046,9 +1066,12 @@ export class MockApi {
     const booking = this.bookingByToken(input['token'], now);
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    // As the server does (G7): a consent signature through a booking only when her booking asks for her consent.
-    if (envelope.kind === 'consentSignature' && this.scenario(booking.slug).asksConsent !== true) throw new MockError('KIND_MISMATCH');
-    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest' && envelope.kind !== 'avatar' && envelope.kind !== 'consentSignature') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
+    // As the server does: a consent never travels through a booking (D235), only through its own link.
+    if (envelope.kind === 'consentSignature' || envelope.kind === 'form' || envelope.kind === 'formPhoto' || envelope.kind === 'formFile') throw new MockError('KIND_MISMATCH');
+    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest' && envelope.kind !== 'avatar' && envelope.kind !== 'address') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
+    // D236: the address only for a home visit that is still ahead (a request or a confirmed booking).
+    if (envelope.kind === 'address' && booking.atClientHome !== true) throw new MockError('KIND_MISMATCH');
+    if (envelope.kind === 'address' && booking.status !== 'confirmed' && booking.status !== 'pendingApproval') throw new MockError('BOOKING_NOT_ACTIVE');
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     // As the server does: a form for a visit that was cancelled or declined is refused, a data request is not.
     if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.status)) throw new MockError('BOOKING_NOT_ACTIVE');
@@ -1085,9 +1108,10 @@ export class MockApi {
 
   private formLink(token: unknown, now: number): FormLink {
     const link = this.formLinks.get(str(token, 'token'));
-    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED.
+    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED, naming her public address
+    // (P6, W8a), as the server does.
     if (link === undefined) throw new MockError('NOT_FOUND');
-    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED');
+    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED', { slug: link.slug });
     return link;
   }
 
@@ -1102,16 +1126,28 @@ export class MockApi {
       inboxKey: this.keyOf(link.slug).key,
       expiresAt: iso(link.expiresAt),
       answered: link.answer !== undefined,
+      ...(link.answeredAt === undefined ? {} : { answeredAt: iso(link.answeredAt) }),
       ...(link.visit === undefined ? {} : { visit: link.visit }),
       content:
         link.kind === 'custom'
           ? { kind: 'custom', form: CUSTOM_FORM }
           : link.kind === 'requests'
             ? { kind: 'custom', form: REQUEST_FORM }
+            : link.kind === 'signed'
+              ? { kind: 'custom', form: SIGNED_FORM }
             : link.kind === 'consent'
-              ? { kind: 'consent', consent: { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: link.selfie === true } }
+              ? { kind: 'consent', consent: link.document === true ? documentConsent(link.selfie === true) : { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: link.selfie === true } }
               : { kind: 'health', formVersion: 1, template: TEMPLATE },
     };
+  }
+
+  /** D227: one page of a consent link's document (`getConsentPage`), as the server serves it. */
+  getConsentPage(input: Json, now = Date.now()): Json {
+    this.maybeFail('getConsentPage');
+    const link = this.formLink(input['token'], now);
+    const page = typeof input['page'] === 'number' ? CONSENT_DOCUMENT.pages[input['page']] : undefined;
+    if (link.kind !== 'consent' || link.document !== true || page === undefined) throw new MockError('NOT_FOUND');
+    return { contentType: 'image/jpeg', data: page };
   }
 
   private async submitFormLink(input: Json, now: number): Promise<Json> {
@@ -1121,7 +1157,7 @@ export class MockApi {
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (envelope.kind === 'formPhoto' || envelope.kind === 'formFile') return this.submitFormItem(link, envelope as SealedEnvelope);
     // Her own form seals kind 'form', the health form kind 'intake' (contract section 3), a consent 'consentSignature'.
-    const expected = link.kind === 'custom' || link.kind === 'requests' ? 'form' : link.kind === 'consent' ? 'consentSignature' : 'intake';
+    const expected = link.kind === 'custom' || link.kind === 'requests' || link.kind === 'signed' ? 'form' : link.kind === 'consent' ? 'consentSignature' : 'intake';
     if (envelope.kind !== expected) throw new MockError('KIND_MISMATCH');
     const inbox = this.keyOf(link.slug);
     if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
@@ -1140,6 +1176,8 @@ export class MockApi {
       throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
     }
     link.answer = { itemId: envelope.itemId, ct: envelope.ct };
+    // P9 (W8b): the time the answer arrived.
+    link.answeredAt = now;
     this.inbox.push({ slug: link.slug, bookingId: '', formLinkId: link.linkId, kind: envelope.kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
     return { ok: true };
   }
@@ -1182,7 +1220,7 @@ export class MockApi {
 
   /** Her app made a form link (`createFormLink`); `answered` as if an answer already arrived, `expired` past its 30 days. */
   seedFormLink(
-    input: { slug: string; kind: FormLink['kind']; expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean },
+    input: { slug: string; kind: FormLink['kind']; expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean; document?: boolean },
     now = Date.now(),
   ): { token: string; linkId: string } {
     this.scenario(input.slug);
@@ -1194,8 +1232,9 @@ export class MockApi {
       kind: input.kind,
       expiresAt: input.expired === true ? now - DAY : now + 30 * DAY,
       ...(input.selfie === true ? { selfie: true } : {}),
+      ...(input.document === true ? { document: true } : {}),
       ...(input.visit === true ? { visit: { startsAt: '2026-12-10T17:00:00.000Z', timeZone: 'America/Sao_Paulo' } } : {}),
-      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
+      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' }, answeredAt: Date.parse('2026-12-08T09:30:00.000Z') } : {}),
     });
     return { token: value, linkId };
   }

@@ -143,6 +143,18 @@ struct ImportClientsViewModelSpreadsheetTests {
         #expect(!rig.model.isWorking)
     }
 
+    @Test("A list still syncing with iCloud says so, as the form import does, and stays on the sources")
+    func fileStillInICloud() async throws {
+        let rig = try ImportViewModelRig()
+        rig.files.error = CoordinatedFileError.notOnThisIPhone
+
+        await rig.model.openSpreadsheet(at: fileURL)
+
+        #expect(rig.model.problem == .fileInICloud(.notOnThisIPhone))
+        #expect(rig.model.problem?.message.key == "formImport.error.notOnThisIPhone")
+        #expect(rig.model.step == .sources)
+    }
+
     @Test("A file with no rows says so", arguments: ["", "   \n\n", "Nome;Telefone", "Nome;Telefone\n;\n;\n"])
     func emptyFile(text: String) async throws {
         let rig = try ImportViewModelRig(text: text)

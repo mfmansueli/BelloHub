@@ -43,6 +43,29 @@ enum ClientDuplicateRules {
         return (fresh, duplicates)
     }
 
+    /// The others with `client`'s phone first, each group in the order given: in "Merge with a duplicate", the same
+    /// person filed twice (on two devices, D208) is the first one offered.
+    static func samePhoneFirst(_ others: [Client], as client: Client?) -> [Client] {
+        guard let phone = normalized(client?.phoneE164) else { return others }
+        let same = others.filter { normalized($0.phoneE164) == phone }
+        return same + others.filter { normalized($0.phoneE164) != phone }
+    }
+
+    /// D208: the clients on her list more than once, by the same phone number (filed on two devices before D208, or
+    /// imported twice). The one she has had longest stays, so "Merge with a duplicate" opens on her; the others are
+    /// listed first there (`samePhoneFirst`). Groups follow her oldest client first.
+    static func doubled(in clients: [Client]) -> [DuplicateGroup<Client>] {
+        let byPhone = Dictionary(grouping: clients.filter { normalized($0.phoneE164) != nil }) {
+            normalized($0.phoneE164) ?? ""
+        }
+        return byPhone.values.filter { $0.count > 1 }
+            .map { copies in
+                let sorted = copies.sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
+                return DuplicateGroup(kept: sorted[0], extras: Array(sorted.dropFirst()))
+            }
+            .sorted { ($0.kept.createdAt, $0.kept.id.uuidString) < ($1.kept.createdAt, $1.kept.id.uuidString) }
+    }
+
     private static func normalized(_ phone: String?) -> String? {
         guard let phone = phone?.trimmingCharacters(in: .whitespaces), !phone.isEmpty else { return nil }
         return phone

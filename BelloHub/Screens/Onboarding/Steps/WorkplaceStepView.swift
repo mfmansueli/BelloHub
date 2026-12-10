@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// "Where do you see clients?" (D115): her country first (the same row as Language and region: it sets the currency,
-/// the time zone and where the address search looks), then her place, home visits or both; her place's address from
-/// the search, and the area she covers for home visits. Everything is optional and Continue always works: Booking
-/// page has the same choices later.
+/// the page languages and where the address search looks), then her business time zone from that country's list
+/// (D215: chosen here, never read from the iPhone's region; the same row as Language and region), then her place,
+/// home visits or both; her place's address from the search, and the area she covers for home visits. Everything is
+/// optional and Continue always works: Booking page has the same choices later.
 struct WorkplaceStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @State private var showsAddressSearch = false
@@ -25,6 +26,11 @@ struct WorkplaceStepView: View {
                     presets: viewModel.regions.presetsForPicker, selectedCode: viewModel.draft.regionCode,
                     identifier: "onboarding.workplace.countryRow", listPrefix: "onboarding.workplace.country",
                     onChoose: viewModel.setRegion
+                )
+                TimeZoneChoiceRow(
+                    options: viewModel.timeZoneOptions,
+                    selection: Binding(get: { viewModel.draft.timeZoneID }, set: viewModel.setTimeZone),
+                    identifier: "onboarding.workplace.timeZoneMenu", listPrefix: "onboarding.workplace.timeZone"
                 )
                 WorkplaceModeCards(
                     selection: viewModel.workplaceMode, identifierPrefix: "onboarding.workplace",

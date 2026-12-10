@@ -25,6 +25,35 @@ extension XCUIApplication {
         closeShareSheet()
     }
 
+    /// The link left (D220): her chat opened and the send sheet closed, or, with no number, the share sheet is up over
+    /// the link's status, which it closes.
+    @MainActor
+    func expectFormLinkSent(file: StaticString = #filePath, line: UInt = #line) {
+        let status = element("formLink.status")
+        let list = element("clientPicker.list")
+        let choose = element("formSend.choose")
+        let left = XCUIElement.poll(timeout: 15) { status.exists || (!list.exists && !choose.exists) }
+        XCTAssertTrue(left, "the link did not leave", file: file, line: line)
+        if status.exists { closeShareSheet() }
+    }
+
+    /// The record's Send of several (F8a, D250) shows what the client needs alone: "Other" opens the whole list.
+    /// Nothing to do when it is already whole.
+    @MainActor
+    func openOtherFormChoices() {
+        let other = buttons["formSend.batch.other"]
+        if other.waitToExist(timeout: 3) { other.tap() }
+    }
+
+    /// "New form" (F1), then Blank in the gallery (A20a): the builder opens. With no template the builder opens at
+    /// once.
+    @MainActor
+    func startBlankForm(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("forms.create.form", file: file, line: line)
+        let blank = buttons["formTemplate.blank"]
+        if blank.waitToExist(timeout: 10) { blank.tap() }
+    }
+
     /// The system's share sheet: its close button, a tap above it where it has none, or a drag down. Nothing to do when
     /// it is not up.
     @MainActor

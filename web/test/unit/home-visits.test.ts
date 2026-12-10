@@ -10,7 +10,7 @@ import { bookingView, parseBookingOutcome, parsePublicPage, parseWireBooking, vi
 import type { BookingState } from '../../src/app/booking/machine';
 import { emptyDraft, initialState, reduce, type BookingEvent } from '../../src/app/booking/machine';
 import { parseDraft, serializeDraft } from '../../src/app/booking/store';
-import { addressNextKey, atClientHomeField, heroPlace, homeNoteKey, isHomeVisit, mentionsHomeVisits, offersWhereChoice } from '../../src/app/booking/where';
+import { atClientHomeField, heroPlace, isHomeVisit, mentionsHomeVisits, offersWhereChoice } from '../../src/app/booking/where';
 import type { ProfessionalLite, PublicProfile, VisitMode, WireProfile } from '../../src/api/types';
 import { makeTranslate } from '../../src/i18n';
 import { buildIcs, calendarEvent, googleCalendarUrl } from '../../src/lib/ics';
@@ -110,7 +110,7 @@ describe('reading the public profile (API.md section 4)', () => {
     expect(makeProfile({ visitMode: 'studio', serviceArea: 'Zona Sul' })).not.toHaveProperty('serviceArea');
   });
 
-  it('only a both page asks "Where?"; both and clientHomes say how the address is asked', () => {
+  it('only a both page asks "Where?"; both and clientHomes offer home visits', () => {
     expect(offersWhereChoice(pro('both'))).toBe(true);
     expect(offersWhereChoice(pro('clientHomes'))).toBe(false);
     expect(offersWhereChoice(pro('studio'))).toBe(false);
@@ -120,12 +120,6 @@ describe('reading the public profile (API.md section 4)', () => {
     expect(mentionsHomeVisits(pro(undefined))).toBe(false);
   });
 
-  it('the address lines name WhatsApp only when her page has the number', () => {
-    expect(homeNoteKey({ whatsappE164: '+5511912345678' })).toBe('where.homeNote');
-    expect(homeNoteKey({})).toBe('where.homeNoteNoWhatsApp');
-    expect(addressNextKey({ whatsappE164: '+5511912345678' })).toBe('where.addressNext');
-    expect(addressNextKey({})).toBe('where.addressNextNoWhatsApp');
-  });
 });
 
 describe('the "Where?" choice in the draft', () => {

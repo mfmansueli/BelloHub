@@ -16,7 +16,7 @@ This is the most important document after the product rules. Privacy here is **a
 
 If you are unsure which class a field is, treat it as S.
 
-**Home visits (D116).** Her `visitMode`, `serviceArea` and `city` are P (she publishes them). A booking's `atClientHome` is O on the server (the booking needs it) and S on the iPhone (`Appointment.atClientHome` is sealed in the vault: it says where a client is seen). **No client address is asked, sent or stored anywhere**: not on the booking page, the server, the e-mail, the calendar entry (no LOCATION for a home visit) or the app's record; she asks for it herself in WhatsApp. "Home visit" never appears in a lock-screen push, a widget or a toast.
+**Home visits (D116).** Her `visitMode`, `serviceArea` and `city` are P (she publishes them). A booking's `atClientHome` is O on the server (the booking needs it) and S on the iPhone (`Appointment.atClientHome` is sealed in the vault: it says where a client is seen). **The client's address (D236) is S end to end**: the booking page asks for it only for a home visit, keeps it in memory (and in that browser's localStorage only when she ticks "Remember on this device", off by default), and sends it sealed as an `address` envelope (§3.4) after the booking exists; it is never in the booking, the server's documents, the e-mail, the calendar entry (no LOCATION for a home visit) or a push. On the iPhone it is filed on that visit only, sealed in the vault (`Appointment.visitAddress`), never on the client's record; "Open in Maps" hands the address text to the map app she picks, nothing is looked up before she taps. "Home visit" never appears in a lock-screen push, a widget or a toast.
 
 ## 2. What each party can see
 
@@ -70,6 +70,7 @@ Server-side metadata next to it: `ownerUid`, `bookingId`, `createdAt`, `expiresA
 - `checkin` (≤ 3 MB, stored in Cloud Storage when > 200 KB): `{schema:1, bookingId, feeling:"good"|"okay"|"irritated"|"reaction", note?, photoJpeg?:<base64 ≤ 1.5 MB>, submittedAt, _pad}`
 - `datarequest` (≤ 8 KB): `{schema:1, request:"copy"|"delete", name, phone, note?, submittedAt, _pad}`
 - `avatar` (D177; ≤ 192 KB plaintext, so the envelope stays under 200 KB and always in Firestore, never in Storage): `{schema:1, bookingId, photoJpeg:<base64 of a 400×400 px JPEG, ≤ 120 KB>, submittedAt, _pad}`, padded to 16 KiB like `checkin` with a photo. The client's own photo of herself, offered after she booked (Bk-8, and Bk-10 for a verified request). The page draws the centre square in a canvas and re-encodes it, then removes every JPEG application segment (EXIF, XMP, colour profile) and comment, so no place, device or date goes with it. Only through a booking's personal link, only for a booking that is `confirmed` or `pendingApproval`, and at most 2 per booking ever (a count on the booking, `avatarItems`, that does not drop when the app collects them). The push for it is a silent wake only (`content-available`, no alert, no `alerted`, whatever her choices): a photo is not worth a ring (D67). The page remembers on that device that a photo was sent (`localStorage` `bh.photoSent.<first 12 hex of SHA-256 of her slug>` = "1") and does not ask when the app's link carries `f=1` (she already has a photo of this client); never the client's name, phone or photo.
+- `address` (D236; ≤ 4 KiB, padded to 1 KiB): `{schema:1, bookingId, address:{country, street, extra?, area?, city, postal?, directions?}, submittedAt, _pad}`. Accepted by `submitSealed` only through the manage link of a booking with `atClientHome` that is still pending or confirmed; the push is silent (`content-available`, no alert). The app checks that `bookingId` is the item's (SEC-03), files it on that booking's visit (a newer `submittedAt` wins) and leaves the item on the server until the visit is on the iPhone.
 
 Question keys and answer value types are defined by the professional's `FormTemplates` version; the web app receives the template (questions, localized labels) from `publicProfiles` and the app validates answers on import against the same version.
 
@@ -86,12 +87,36 @@ Question keys and answer value types are defined by the professional's `FormTemp
 
 That a given booking has a sealed form, its size class and time. State this honestly in the privacy policy (`LEGAL-REVIEW`). It does not learn any answer.
 
-## 4. The vault and the recovery key
+### 3.7 Proposal, NOT BUILT: a health form link with the previous answers (W9, D253)
+
+**Not built. Needs the owner's decision** (privacy and legal). The approved canvas (W9) shows a returning client's
+health form link opening with her last answers in place. Any version of that sends the client's earlier health answers
+**out** of the iPhone, which sections 1 to 3 do not allow today: clinical data lives only in the vault and arrives only
+through the inbound sealed mailbox. Today the prefill exists only in person ("Update here", D252: the client answers on
+the professional's iPhone in client mode; nothing leaves it). The design and options are in forms-link-contract.md 9.1.
+
+Threat model, in short: a link is a bearer credential. Whoever holds the address (the client, anyone she forwards it
+to, a WhatsApp or iCloud chat backup, which keep the whole URL with its fragment; an SMS carrier or the app behind the
+share sheet) can open what it unlocks, for as long as it lives (30 days, or until answered). The server holding only
+AES-256-GCM ciphertext without the key protects against the server, not against the address.
+
+Options for the owner:
+
+1. **Key in the address's fragment** (`#k=…`): one tap for the client; the address alone opens the previous answers,
+   so every copy of the message is a copy of the clinical data for up to 30 days.
+2. **Key shown separately**: the link opens the form, and a short code she gives the client another way (said aloud,
+   a second message) opens the previous answers. Splits the credential, but a second message in the same chat (and its
+   backup) puts both halves together again; adds a step for the client.
+3. **No prefill by link** (recommended until decided): the link opens an empty form that asks only "what changed since
+   last time"; the last answers are shown and confirmed only in person, through "Update here" (D252). Nothing clinical
+   leaves the iPhone.
+
+## 4. The vault and her key
 
 ### 4.1 Key hierarchy (D22, D26)
 
 ```
-entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (English wordlist, 2048 words, checksum)
+entropy E (128 bits, SecRandomCopyBytes)   // the seed, in her iCloud Keychain
    │
    └─ masterKey = HKDF-SHA256(ikm: E, salt: "bellohub.v1", info: "master", L=32)
         ├─ vaultKey   = HKDF-SHA256(ikm: masterKey, salt: ∅, info: "bellohub/vault/aes256gcm/v1", L=32)   // field and photo encryption
@@ -99,9 +124,9 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
               └─ X25519 private key (rawRepresentation = inboxSeed_g) → public key → keyId
 ```
 
-- Do **not** implement BIP-39 as a wallet. Use only the mnemonic encode/decode with checksum (SHA-256, first 4 bits) so typos are detected. Fetch the official English list with `scripts/fetch-wordlist.sh`, assert exactly 2048 unique words, commit the file (`Managers/Vault/Bip39Wordlist.swift` or a resource) and test the first and last words and the checksum rule with published vectors.
+- No 12-word phrase (D203, 2026-12-07): the BIP-39 encoding, its word list and every screen that showed or asked for the words were removed before any build shipped.
 - Add **known-answer tests**: fixed `E` → expected `masterKey`, `vaultKey`, `inboxSeed_1`, public key, `keyId` (hard-code the values after the first run and never change them without a migration).
-- Everything derived is recomputable from the 12 words. Nothing else is needed to recover.
+- Everything derived is recomputable from the seed. Nothing else is needed to recover.
 
 ### 4.2 Storage on the iPhone
 
@@ -109,20 +134,17 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
   `count.v1`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`, **not** synchronizable; it holds a number only and
   survives deleting the app on that iPhone. It is not part of the vault and is not cleared by deleting the account.
 - On first launch (before the first sensitive write) generate `E` and store it in the **iCloud Keychain**: `kSecClassGenericPassword`, service `app.bellohub.keys`, account `seed.v1`, `kSecAttrSynchronizable = true`, `kSecAttrAccessible = kSecAttrAccessibleAfterFirstUnlock`. Cache derived keys in memory only; clear them when the app locks.
-- Showing the recovery phrase requires **Face ID or the device passcode** (`LAPolicy.deviceOwnerAuthentication`) every time. The words are rendered masked until she taps "Show with Face ID" (prototype `7.9`), excluded from screenshots/screen recording where the system allows (`UIScreen.isCaptured` hides them), and never placed on the pasteboard.
-- "Save to Files" exports a small text file; "Print" uses `UIPrintInteractionController`. Both are her choice; warn that anyone with the words can read her records.
-- **The words are optional and never in her way (D63, owner 2026-11-25: "everything as easy as possible, with light-to-medium security").** The seed is synchronizable in her iCloud Keychain, so the common cases (a new iPhone with the same Apple ID, a restored iPhone backup) open the records without any words. The app keeps **no "saved" status** and never asks her to save, confirm or keep the words: no prompt after the first record, no Home card, no More subtitle, no warning in `Privacy`.
-- The words live in one optional item: `Privacy` > Advanced > "Backup key (optional)", subtitle "Only needed if iCloud Keychain is off or you change Apple ID". The screen (7.9, title "Backup key") says she does not need to do anything, reveals the words behind Face ID and offers Save to Files and Print; it has no "I saved it" step. Help ("What is the backup key?") says the same.
-- The Locked screen, when this iPhone has no key (`UnlockFailure.keyMissing`), keeps Unlock as the main action (it reads the Keychain again: the key usually arrives on its own) and offers "Use my 12-word backup key" (the restore sheet) as a secondary action.
+- **Nothing to save or write down (D63, D203).** The seed is synchronizable in her iCloud Keychain, so the common cases (a new iPhone with the same Apple Account, a restored iPhone backup) open the records by themselves. The app keeps no backup words, no "saved" status, and never asks her to save anything.
+- The Locked screen, when this iPhone has no key (`UnlockFailure.keyMissing`), keeps Unlock as the only way in: it reads the Keychain again, and the key usually arrives on its own ("Check that iCloud Keychain is on, with the same Apple Account, then try again").
+- When this iPhone has a key that opens none of her records (`UnlockFailure.keyMismatch`, D201), the same applies, plus "Continue without them" after Face ID (the records it cannot open stay sealed in the vault, untouched, and are left out of her lists). Every way into the app (unlock, launch with the lock off, sign-in, the end of the setup) asks `VaultKeyChecking` first, and the key leaves memory again. A first sign-in creates a key only while the vault holds no client: on her second iPhone her records can arrive from iCloud before her key arrives from iCloud Keychain (owner's iPhone 15 Pro, 2026-12-07).
 
 ### 4.3 Loss and restore scenarios
 
 | Scenario | What happens |
 |---|---|
-| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; works without the 12 words. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
-| New iPhone, iCloud Keychain **off** or Apple ID changed | Records are encrypted and unreadable until she types the 12 words in the restore screen; then everything decrypts. Without the words the data is **unrecoverable by design**. |
-| Lost phone, recovery key saved | Restore as above. Pending envelopes still decrypt (inbox key regenerated from the same seed). |
-| No words saved and no key from iCloud Keychain | Unrecoverable. Bello cannot help; said plainly but calmly on the Backup key screen and in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
+| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; nothing to type. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
+| New iPhone, iCloud Keychain **off** or Apple ID changed | Records stay sealed and Locked waits for her key. Planned (multi-device plan): approval from an iPhone she already uses, and an optional recovery key in Apple's Passwords app. Until then, without her key the data is **unrecoverable by design**; "Continue without them" lets her work on with this iPhone's key. |
+| No key from iCloud Keychain and no other iPhone | Unrecoverable. Bello cannot help; said plainly but calmly in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
 | She rotates the inbox key (Privacy > Advanced > Replace form key, marked as a compromise, D51) | New generation `g+1` becomes current after the server took it; the generation number is a second Keychain item next to the seed (`seed.v1.inboxGeneration`, same sync), so a new iPhone publishes the same key; old generations stay for pending items; a page serving a later generation of hers is adopted before the first publish. |
 | Advanced Data Protection on/off | Works either way; recommend ADP in `Privacy` help text as optional. |
 
@@ -229,7 +251,7 @@ Cross-cutting engineering requirements that follow:
 | Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server; token expiry; rate limits; "Find my appointment" needs a code. |
 | Stolen iPhone | Data protection + Face ID/passcode lock + app lock + blur; Find My; vault keys cleared on lock. |
 | iCloud account takeover | The CloudKit copy and an iCloud Backup hold the vault sealed by the app, and the CloudKit columns are end-to-end encrypted values (§4.5); the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection (it also covers the iPhone backup). |
-| Lost phone with no recovery key | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain and without the words it is unrecoverable by design, said on the Backup key screen and in Help (D61). |
+| Lost phone | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain it is unrecoverable by design (D61). Pending envelopes still decrypt (the inbox key comes from the same seed). |
 | Modified app bypasses the free limit or the plan (D59) | Accepted by the owner: the plan and the free allowance are decided on the iPhone (StoreKit 2 verified transactions; a Keychain count on this device only plus the vault ledger). Only revenue is at stake; no data of anyone else is exposed. |
 | Malicious browser extension or compromised client device | Out of scope; limit exposure (answers only in memory). |
 | Spam bookings | Verification code, rate limits, approval mode, no-show protection (App Check enforcement off, D43). |

@@ -37,9 +37,18 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
                            r"clientMessage\.(birthday|general|healthForm|bookingLink)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
                            r"waitlist\.offerMessage$|formLink\.message\.|bookingRequest\.suggest\.shareMessage$|clientText\.|"
-                           r"sendQueue\.message\.(noShow|cancelled|birthdayBelated)$|"
+                           r"sendQueue\.message\.(noShow|cancelled|birthdayBelated|formReminder|consentReminder|followUpPhotos)$|"
                            # The welcome loop's sample booking page and her follow-up quote what a client reads (D194).
-                           r"onb\.welcome\.loop\.sample\.(chooseTime|question|signHint|followUpMessage)$)")
+                           r"onb\.welcome\.loop\.sample\.(chooseTime|question|signHint|followUpMessage)$|"
+                           # Client mode (forms P4): the screens the client holds on her iPhone; her own (chooser, Hand back,
+                           # Face ID, locked, toast) stay informal (LANG-55).
+                           r"clientMode\.(finish|continue|saveFailed|part|problem\.signature|item\.failed|camera\.unavailable|"
+                           r"selfie\.(signatureReady|title|why|take|thumbnail)|photo\.(preparing|number)|"
+                           r"signature\.(hint|pad|pad\.(signed|empty|hint)|failed|typeName|draw|cantDraw|clear|done|withSelfie|"
+                           r"title|tapWithSelfie|tap|thumbnail)|fullName(\.prompt)?|file\.(photo|choose|types|preparing|number|"
+                           r"remove|removeNamed)|redo(\.(photo|signature|selfie))?|header|agree|imageUse|sign|"
+                           r"missing(\.(agreement|initials|name|signature|selfie))?|initial(led)?(\.page)?|"
+                           r"done\.(title|signed|answered|handBack|faceID))$)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
 COPY_PENDING: set[str] = set()
@@ -279,6 +288,9 @@ STYLE_RULES = [
     ("ar", "all", r"(?<![ء-ي])[وبل]?(ال|لل)?دولة(?![ء-ي])", "LANG-40 ar: country is البلد (glossary), code رمز البلد"),
     # LANG-43 (docs/07 §4.14, glossary "appointment"): hi अपॉइंटमेंट is feminine.
     ("hi", "all", r"नया अपॉइंटमेंट", "LANG-43 hi: अपॉइंटमेंट is feminine: नई अपॉइंटमेंट"),
+    # LANG-52 (docs/07 §4.21, glossary "device"): pt-BR her iPhone or iPad is an aparelho in the app; the booking pages
+    # (Esquecer este dispositivo) and the legal texts keep dispositivo.
+    ("pt-BR", "app", r"(?i)\bdispositivos?\b", "LANG-52 pt-BR: a device is aparelho in the app (glossary)"),
 ]
 
 
@@ -311,6 +323,15 @@ CONTEXT_RULES = [
     (("es-MX", "es-419"), r"\b([Oo]pen|[Ii]n) Settings\b", None, r"(?i)\bajustes\b",
      "LANG-31 es-MX: the iPhone's Settings app is Configuración"),
 ]
+
+# LANG-56 (docs/07 §4.24): the key families of forms P3 to P7 that the native pass covers.
+LANG56_KEYS = (r"^(consentEditor|consentNewVersion|consentVersions|consentPages|clientMode|linkStatus|"
+               r"sendQueue\.(kind|message|line)\.(form|consent)|visitForm\.signHere|healthFormNext)")
+
+# LANG-58 (docs/07 §4.26): the key families of forms P8 and P9 that the native pass covers.
+LANG58_KEYS = (r"^(beforeVisit\.(care|health|consent|signHere|send)|consentCopy\.(print|imageUse|initials|footer\.inPerson)|"
+               r"formSend\.batch|formLink\.message\.(several|item)|formPage\.suggestedIn|services?\.suggested|"
+               r"visitForm\.next\.followUpPhotos|toast\.visitForm\.photosPlanned|sendQueue\.(kind|line|message)\.followUpPhotos)")
 
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
@@ -423,11 +444,54 @@ KEY_RULES = [
      "LANG-46 pt-PT: the link is link; ligação is the connection"),
     # LANG-47 (docs/07 §4.16): ما تغيّر alone also says "did not change".
     (r"^formReview\.filter\.changed", ("ar",), r"(^|\s)ما\s", False, "LANG-47 ar: the filter is التغييرات, never ما تغيّر"),
+    # LANG-52 (docs/07 §4.21): "Keep both" agrees with "copies" (duplicates.confirm.title) where "both" has a gender.
+    (r"^duplicates\.keep$", ("pt-BR", "pt-PT"), r"\bas duas\b", True, "LANG-52 pt: Keep both agrees with as cópias"),
+    (r"^duplicates\.keep$", ("es", "es-MX", "es-419"), r"\blas dos\b", True, "LANG-52 es: Keep both agrees with las copias"),
+    (r"^duplicates\.keep$", ("it",), r"\bentrambe\b", True, "LANG-52 it: Keep both agrees with le copie"),
+    (r"^duplicates\.keep$", ("ar",), r"النسختين", True, "LANG-52 ar: Keep both names the two copies (النسختين)"),
+    # LANG-53 (docs/07 §4.22): the paper she brings and the scan of it.
+    (r"(?i)scan", ("ar",), r"^(?!.*ضوئي).*(^|\s)(ال)?مسح", False, "LANG-53 ar: a scan is مسح ضوئي; bare مسح is erase (§4.7)"),
+    (r"^(formImport|consentScan|paper|ai\.menu)\.", ("it",), r"(?i)\b(sulla|dalla|della|la) carta\b", False,
+     "LANG-53 it: the paper is il foglio; sulla carta also means in theory"),
+    (r"^(formSend\.who\.|formImport\.review\.source|consentScan\.check$|forms\.empty\.)", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-53 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (r"^forms\.detail\.usage\.expired$", ("pt-BR", "pt-PT", "fr", "it", "id", "hi"), r"(?i)vencid|समय", False,
+     "LANG-53: an expired link's count says the link's own word (Link expirado / scaduto / समाप्त)"),
+    # LANG-56 (docs/07 §4.24): the native pass over forms P3 to P7 (consents, versions, client mode, link states).
+    (LANG56_KEYS, ("fr", "it"), r"'", False, "LANG-56: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG56_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-56 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (LANG56_KEYS, ("tr",), r"%(\d\$)?lld\.?['’]", False,
+     "LANG-56 tr: no case suffix on a number placeholder (1'i, 2'yi): say Sürüm %lld olarak, or put the number after"),
+    (LANG56_KEYS, ("ar",), r"الـiPhone", False, "LANG-56 ar: الـ iPhone with a space, as the rest of the app (§4.21)"),
+    (LANG56_KEYS, ("hi",), r"क्लाइंट(?! (के|को))[^।]*(ता है|ेगा)", False,
+     "LANG-56 hi: the client takes masculine plural verbs (देते हैं, करेंगे), LANG-01"),
+    (LANG56_KEYS, ("pt-PT",), r"(?i)(^|[^\w])fotos?([^\w]|$)", False, "LANG-56 pt-PT: fotografia, the catalog's word (not foto)"),
+    (r"^(clientMode|consentEditor|consentNewVersion|consentVersions)\.", ("it", "fr"), r"(?i)\bscheda\b(?! (di|cliente))|\bfiche\b", False,
+     "LANG-56: scheda (but the client's: scheda di, scheda cliente) and fiche never name a card here (LANG-02)"),
+    # LANG-58 (docs/07 §4.26): the native pass over forms P8 and P9 keeps the LANG-56 rules on its own families.
+    (LANG58_KEYS, ("fr", "it"), r"'", False, "LANG-58: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG58_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-58 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (LANG58_KEYS, ("tr",), r"%(\d\$)?lld\.?['’]", False, "LANG-58 tr: no case suffix on a number placeholder (LANG-56)"),
+    (LANG58_KEYS, ("ar",), r"الـiPhone", False, "LANG-58 ar: الـ iPhone with a space, as the rest of the app (§4.21)"),
+    (LANG58_KEYS, ("hi",), r"क्लाइंट(?! (के|को))[^।]*(ता है|ेगा)", False,
+     "LANG-58 hi: the client takes masculine plural verbs (भेजते हैं, करते हैं), LANG-01"),
+    (r"(?i)followUpPhotos", ("it",), r"(?i)controllo|follow-up", False,
+     "LANG-58 it: follow-up photos are foto del risultato; controllo is the check visit and the check-in"),
+    (r"(?i)followUpPhotos", ("de",), r"(?i)verlauf|nachher", False,
+     "LANG-57 de: Fotos nach dem Termin (Verlauf is banned, Nachher is the camera's After kind)"),
+    (r"^(beforeVisit\.signHere|beforeVisit\.health\.updateHere|clientMode\.fillHere)$", ("tr",), r"t( |:|$)", True,
+     "LANG-58 tr: her buttons that hand the iPhone over are causative (imzalat, güncellet, doldurt)"),
+    (r"^formLink\.message\.item\.form$", ("tr",), r"doldur", True, "LANG-58 tr: a form is filled (doldurmanız için), LANG-53"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
 SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
-              ("clientRecord.about.readOnly", "forms.row.readOnly")]
+              ("clientRecord.about.readOnly", "forms.row.readOnly"),
+              ("alerts.mailbox.imported.done", "deletedElsewhere.done")]
+
+# LANG-52 (docs/07 §4.21, D208, D211): one verb, the client merge screen's, so every localization has the first key's
+# words inside each of the others (case aside).
+SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message"))]
 
 
 def swift_files(*roots):
@@ -682,6 +746,15 @@ def check_style(catalog, errors):
                      for key in (first, second)]
             if words[0] != words[1]:
                 errors.append(f"style: {second} [{code}] must have the words of {first} (LANG-45)")
+    for source, targets in SAME_VERB:
+        for code in lib.LOCALIZATIONS:
+            verb = " ".join(lib.entry_values(catalog["strings"].get(source, {}).get("localizations", {}).get(code))
+                            .values()).casefold()
+            for target in targets:
+                text = " ".join(lib.entry_values(catalog["strings"].get(target, {}).get("localizations", {}).get(code))
+                                .values()).casefold()
+                if verb and text and verb not in text:
+                    errors.append(f"style: {target} [{code}] must say the verb of {source} (LANG-52)")
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,
@@ -765,12 +838,21 @@ def check_web_style(errors):
     folder = os.path.join(lib.ROOT, "web", "src", "i18n")
     rules = [(language, pattern, why) for language, scope, pattern, why in STYLE_RULES if scope != "app"]
     rules += [(language, pattern, "client texts use the polite address") for language, pattern in CLIENT_ADDRESS]
+    # The lazy chunks (web/src/i18n/parts/<part>/<code>.json) are read by clients too (LANG-58: the hi copy page said
+    # सेव करें because only the main file was checked).
+    parts = sorted(os.path.join(folder, "parts", name) for name in os.listdir(os.path.join(folder, "parts"))
+                   if os.path.isdir(os.path.join(folder, "parts", name)))
     for code in lib.LOCALIZATIONS:
         path = os.path.join(folder, code + ".json")
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as handle:
             values = json.load(handle)
+        for part in parts:
+            part_path = os.path.join(part, code + ".json")
+            if os.path.exists(part_path):
+                with open(part_path, encoding="utf-8") as handle:
+                    values = {**values, **json.load(handle)}
         texts = []
         for key, value in values.items():
             texts += [(key, text) for text in (value.values() if isinstance(value, dict) else [value])

@@ -19,5 +19,6 @@ Approved as "the level of design I wanted for the app from the start". It starts
 | Fewer screens | What was a separate screen becomes a part of the same page when it answers the same question. |
 | People | Face or initials on a two-color gradient (D159); rows with air (D160). |
 | Every state | Loading, error, offline, no Pro, locked, first time, long text, light, large text, right to left: drawn before built. |
+| For someone new to apps | Owner, 2026-12-10, for every decision in the app: she may have little tech know-how. Show the result live instead of explaining a rule ("A cliente vê: R$ 60"); one obvious next step; fill related things in one place; plain words; the important button never changes its name or hides: tapping it when something is missing shows what is missing, right there. |
 
 Not in this language: camera and posts, which stay as approved on 2026-12-01.

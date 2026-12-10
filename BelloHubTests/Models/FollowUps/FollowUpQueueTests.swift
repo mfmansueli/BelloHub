@@ -15,7 +15,7 @@ struct FollowUpQueueTests {
 
     private func queue(
         _ visits: [Appointment], clients: [Client], services: [Service] = [], logs: [MessageLog] = [],
-        decisions: [String: FollowUpDecision] = [:], closings: [VisitClosing] = [], now: Date = TestClock.now,
+        decisions: [String: SendQueueDecision] = [:], closings: [VisitClosing] = [], now: Date = TestClock.now,
         prefs: NotificationPrefs = .standard, notes: [IncidentFollowUpMark] = []
     ) -> FollowUpQueue {
         let digest = AgendaDigest.make(
@@ -37,6 +37,30 @@ struct FollowUpQueueTests {
 
     private func completed(_ client: Client, _ service: Service, daysAgo: Int) -> Appointment {
         makeAppointment(clientID: client.id, daysFromNow: -daysAgo, serviceID: service.id)
+    }
+
+    @Test("A reminder given up in Alerts leaves this list and Home's count wherever the decision is (D216)")
+    func reminderGivenUpInAlerts() throws {
+        let glow = makeService(followUpWeeks: 6)
+        let ana = reachable("Ana Costa")
+        // Booked later today, so its evening-before moment has passed and AgendaDigest lists it as reminder-ready
+        // (a visit tomorrow is ready only from this evening).
+        let visit = makeAppointment(clientID: ana.id, daysFromNow: 0, hour: 18, status: .booked, serviceID: glow.id)
+        let before = queue([visit], clients: [ana], services: [glow])
+        let reminder = try #require(before.rows.flatMap(\.items).first { $0.kind == .reminder })
+        #expect(reminder.occurrence == MessageOccurrence.reminder(visitID: visit.id, startsAt: visit.startsAt),
+                "the send queue's name for the same message")
+        func countsReminders(_ queue: FollowUpQueue) -> Bool {
+            HomeToSort.make(HomeToSort.Input(queue: queue)).lines.contains {
+                if case .reminders = $0 { true } else { false }
+            }
+        }
+        #expect(countsReminders(before))
+
+        let given = [reminder.occurrence: SendQueueDecision(dismissedAt: TestClock.now)]
+        let after = queue([visit], clients: [ana], services: [glow], decisions: given)
+        #expect(!after.rows.flatMap(\.items).contains { $0.kind == .reminder })
+        #expect(!countsReminders(after), "Home's Reminders ready follows the send queue")
     }
 
     @Test("A client due for a return and away for months is one Not back reason, never both (JOURNEY-09)")
@@ -127,7 +151,7 @@ struct FollowUpQueueTests {
         )
         closing.isDeferred = true
         closing.settled = [.photos]
-        let decisions = ["visit:\(closing.id)": FollowUpDecision(dismissedAt: TestClock.now)]
+        let decisions = ["visit:\(closing.id)": SendQueueDecision(dismissedAt: TestClock.now)]
         let built = queue([], clients: [ana], decisions: decisions, closings: [closing])
         let item = try #require(built.rows.first?.primary)
 
@@ -144,7 +168,7 @@ struct FollowUpQueueTests {
         let ana = reachable("Ana Costa")
         let visit = completed(ana, glow, daysAgo: 40)
         let occurrence = "returnDue:\(ana.id):\(Int(visit.startsAt.timeIntervalSince1970))"
-        let decisions = [occurrence: FollowUpDecision(snoozedUntil: TestClock.days(7))]
+        let decisions = [occurrence: SendQueueDecision(snoozedUntil: TestClock.days(7))]
 
         let now = queue([visit], clients: [ana], services: [glow], decisions: decisions)
         #expect(now.rows.isEmpty && now.setAside.count == 1)
@@ -160,7 +184,7 @@ struct FollowUpQueueTests {
         let old = completed(ana, glow, daysAgo: 120)
         let recent = completed(ana, glow, daysAgo: 40)
         let decisions = ["returnDue:\(ana.id):\(Int(old.startsAt.timeIntervalSince1970))":
-            FollowUpDecision(dismissedAt: TestClock.days(-60))]
+            SendQueueDecision(dismissedAt: TestClock.days(-60))]
 
         #expect(queue([old, recent], clients: [ana], services: [glow], decisions: decisions).count(.returns) == 1)
     }
@@ -183,7 +207,7 @@ struct FollowUpQueueTests {
         let occurrence = item.occurrence
         let marked = queue(
             [visit], clients: [ana], services: [glow], logs: [opened],
-            decisions: [occurrence: FollowUpDecision(snoozedUntil: TestClock.days(14), markedSentAt: TestClock.now)]
+            decisions: [occurrence: SendQueueDecision(snoozedUntil: TestClock.days(14), openedAt: TestClock.now)]
         )
         #expect(marked.setAside.first?.primary.delivery == .markedSentByHer(at: TestClock.now))
     }

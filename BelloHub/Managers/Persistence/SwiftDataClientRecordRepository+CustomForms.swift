@@ -31,8 +31,9 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteCustomFormDraft(formID: UUID) throws {
-        guard let item = try item(kind: .customFormDraft, id: formID) else { return }
-        delete([item])
+        let found = try copies(kind: .customFormDraft, id: formID)
+        guard !found.isEmpty else { return }
+        delete(found)
         try commit()
     }
 
@@ -47,8 +48,7 @@ extension SwiftDataClientRecordRepository {
         guard CustomFormRules.canDelete(versions: versions, links: links, answers: answers) else {
             throw FormTemplateError.inUse
         }
-        let draft = try item(kind: .customFormDraft, id: formID)
-        delete(stored + [draft].compactMap(\.self))
+        delete(stored + (try copies(kind: .customFormDraft, id: formID)))
         try commit()
     }
 }

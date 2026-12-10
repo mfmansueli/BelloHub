@@ -15,8 +15,13 @@ struct TagsContentView: View {
     @State private var pendingDeletion: Tag?
     @Environment(\.locale) private var locale
 
-    init(profile: ProfileService, clients: (any ClientRepository)?, toasts: ToastService? = nil) {
-        _viewModel = State(initialValue: TagsViewModel(profile: profile, clients: clients, toasts: toasts))
+    init(
+        profile: ProfileService, clients: (any ClientRepository)?, toasts: ToastService? = nil,
+        merger: (any DuplicateMergeRepository)? = nil
+    ) {
+        _viewModel = State(initialValue: TagsViewModel(
+            profile: profile, clients: clients, toasts: toasts, merger: merger
+        ))
     }
 
     var body: some View {
@@ -94,6 +99,18 @@ struct TagsContentView: View {
                     NoticeStack(notices: notices, identifier: "tags.notices") { notice($0) }
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
+                }
+            }
+            if notices.isEmpty, !viewModel.duplicateGroups.isEmpty {
+                Section {
+                    DuplicateMergeLine(
+                        line: Text(LocalizedStringResource(
+                            "tags.duplicates.line", defaultValue: "Same tag twice: \(viewModel.duplicateNames)"
+                        )),
+                        message: Text("tags.duplicates.message"), identifier: "tags.duplicates",
+                        onMerge: viewModel.mergeDuplicates, onKeep: viewModel.keepDuplicates
+                    )
+                    .listRowBackground(Palette.surface)
                 }
             }
             tagsSection

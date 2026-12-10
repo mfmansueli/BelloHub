@@ -17,8 +17,9 @@ extension FormLink: VaultStorable {
 extension FormResponse: VaultStorable {
     static var kind: VaultKind { .formResponse }
     /// What the client answered is client data: sealed field by field like a health form's answers; her note and
-    /// the field values she copied into the record from it too (FORMS-C).
-    static var sensitiveKeys: Set<String> { ["answers", "note", "fieldUpdates"] }
+    /// the field values she copied into the record from it too (FORMS-C), and what she filled in for her own block
+    /// of the form (D214).
+    static var sensitiveKeys: Set<String> { ["answers", "note", "fieldUpdates", "officeAnswers"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, secondaryID: formID, dateA: receivedAt, dateB: reviewedAt, textKey: sourceItemID)

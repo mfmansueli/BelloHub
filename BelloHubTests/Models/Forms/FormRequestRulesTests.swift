@@ -22,24 +22,24 @@ struct FormRequestRulesTests {
         )
     }
 
-    @Test("The new kinds are stored and published as photo and file, after the five that exist")
+    @Test("The request kinds are stored and published as photo and file, after the five before them")
     func rawValues() {
         #expect(FormQuestionKind.allCases.map(\.rawValue)
-                == ["text", "single", "multiple", "number", "yesNo", "photo", "file"])
+                == ["text", "single", "multiple", "number", "yesNo", "photo", "file", "section", "signature"])
         #expect(FormQuestionKind.photoRequest.isRequest && FormQuestionKind.fileRequest.isRequest)
         #expect(!FormQuestionKind.photoRequest.hasOptions && !FormQuestionKind.fileRequest.canScore)
         #expect(FormQuestionKind.allCases.filter(\.isRequest) == [.photoRequest, .fileRequest])
         #expect(!FormsWording.kinds.contains(.photoRequest), "the editor offers them through their own tiles (F2)")
     }
 
-    @Test("A photo request asks for 1 to 4 photos and a file request for 1 to 3; counts outside are brought back")
+    @Test("A photo request asks for 1 to 6 photos and a file request for 1 to 3; counts outside are brought back")
     func counts() {
         #expect(FormRequestRules.normalized(photo(1, count: 0)).photo?.count == 1)
-        #expect(FormRequestRules.normalized(photo(1, count: 9)).photo?.count == 4)
+        #expect(FormRequestRules.normalized(photo(1, count: 9)).photo?.count == 6)
         #expect(FormRequestRules.normalized(photo(1, count: 3)).photo?.count == 3)
         #expect(FormRequestRules.normalized(file(2, count: 7)).file?.count == 3)
         #expect(FormRequestRules.normalized(file(2, count: -1)).file?.count == 1)
-        #expect(FormRequestRules.itemCount(of: photo(1, count: 9)) == 4)
+        #expect(FormRequestRules.itemCount(of: photo(1, count: 9)) == 6)
         #expect(FormRequestRules.itemCount(of: makeQuestion(3, .text)) == 0)
     }
 
@@ -57,10 +57,10 @@ struct FormRequestRulesTests {
         #expect(CustomFormRules.issue(of: toFile) == nil)
     }
 
-    @Test("A form asks for at most 10 photos and files in all; the 11th stops the save")
+    @Test("A form asks for at most 20 photos and files in all; the 21st stops the save")
     func formLimit() {
-        let fits = [photo(1, count: 4), photo(2, count: 3), file(3, count: 3)]
-        #expect(FormRequestRules.itemCount(of: fits) == 10)
+        let fits = [photo(1, count: 6), photo(2, count: 6), photo(6, count: 5), file(3, count: 3)]
+        #expect(FormRequestRules.itemCount(of: fits) == 20)
         #expect(!FormRequestRules.canAdd(1, to: fits))
         #expect(FormRequestRules.canAdd(1, to: Array(fits.dropLast())))
         #expect(FormRequestRules.asksForItems(fits) && !FormRequestRules.asksForItems([makeQuestion(5, .text)]))

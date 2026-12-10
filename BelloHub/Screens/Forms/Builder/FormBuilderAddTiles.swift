@@ -18,11 +18,11 @@ struct FormBuilderAddTiles: View {
                 title: Text("formBuilder.tile.title"), placement: .inline, identifier: "formBuilder.add.title"
             )
             ListCard {
-                ForEach(FormItemKind.allCases, id: \.self) { item in
+                ForEach(FormItemKind.tiles, id: \.self) { item in
                     Button { viewModel.add(item) } label: {
                         SettingsRow(
                             icon: item.icon, area: item.area, title: Text(item.title),
-                            subtitle: Text(item.detail), showsChevron: true
+                            subtitle: item.detail.map { Text($0) }, showsChevron: true
                         )
                     }
                     .buttonStyle(.belloRow)

@@ -183,6 +183,22 @@ enum UITestInboxFixtures {
 
     static let linkVisitBookingID = "bk-bianca"
 
+    /// D236: the address Bianca sent sealed for her home visit (`homeVisitAddress`).
+    static func homeVisitAddress(now: Date) -> SealedFixture {
+        let address: [String: Any] = [
+            "country": "BR", "street": "Rua das Flores 120", "extra": "apto 42", "area": "Jardins",
+            "city": "São Paulo", "postal": "01310-100", "directions": "Blue gate, ring 42"
+        ]
+        let payload: [String: Any] = [
+            "schema": 1, "bookingId": linkVisitBookingID, "address": address,
+            "submittedAt": ISO8601DateFormatter().string(from: now.addingTimeInterval(-3_600))
+        ]
+        return SealedFixture(
+            id: "it-address-bianca", kind: .address, bookingID: linkVisitBookingID, minutesAgo: 60,
+            plaintext: (try? JSONSerialization.data(withJSONObject: payload)) ?? Data()
+        )
+    }
+
     /// Bianca's confirmed booking from the link, half an hour from now: the next visit on Home.
     static func linkVisit(now: Date) -> IncomingBooking {
         let start = now.addingTimeInterval(30 * 60)
@@ -193,6 +209,26 @@ enum UITestInboxFixtures {
             client: .init(name: "Bianca Lopes", phone: "+5511977770007", email: "bianca@example.com", locale: "pt-BR"),
             policy: .standard, createdAt: now.addingTimeInterval(-2 * 86_400)
         )
+    }
+
+    /// `clientMovesOnTheWeb` (D202): from eight seconds after the app's first read, Bianca's booking is moved.
+    static func movedWhileTheAppIsOpen(
+        _ bookings: [IncomingBooking], firstRead: Date, now: Date
+    ) -> [IncomingBooking] {
+        guard now.timeIntervalSince(firstRead) >= 8 else { return bookings }
+        return bookings.map {
+            $0.id == linkVisitBookingID && $0.rescheduleCount == 0 ? movedOnTheWeb($0, now: now) : $0
+        }
+    }
+
+    /// What the owner saw on 2026-12-07: the client moved her booking on the web (to the next day), still confirmed.
+    static func movedOnTheWeb(_ booking: IncomingBooking, now: Date) -> IncomingBooking {
+        var changed = booking
+        changed.startsAt = booking.startsAt.addingTimeInterval(86_400)
+        changed.endsAt = booking.endsAt.addingTimeInterval(86_400)
+        changed.rescheduleCount += 1
+        changed.updatedAt = now
+        return changed
     }
 
     /// What the owner saw on 2026-10-12: on her manage page the client first moved the booking to another day, then

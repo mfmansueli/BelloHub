@@ -44,7 +44,7 @@ struct FormTemplatesViewModelTests {
         await rig.model.load()
 
         #expect(rig.model.hasLoaded && rig.model.errorMessage == nil)
-        #expect(rig.model.currentVersion == 1 && rig.model.reviewMonths == 12)
+        #expect(rig.model.currentVersion == 1 && rig.model.reviewMonths == 6)
         #expect(rig.model.enabledKeys == ["allergies", "medication", "pregnancy", "notes"])
         #expect(rig.model.offered.map(\.key) == ["allergies", "medication", "pregnancy", "sunExposure", "notes"])
         #expect(try await rig.repository.healthFormTemplates().count == 1)
@@ -94,12 +94,12 @@ struct FormTemplatesViewModelTests {
         let rig = try await makeRig()
         await rig.model.load()
 
-        rig.model.reviewMonths = 6
+        rig.model.reviewMonths = 12
         #expect(rig.model.hasChanges)
         await rig.model.saveAsync()
 
         let stored = try await rig.repository.healthFormTemplates()
-        #expect(stored.map(\.version) == [1] && stored.first?.reviewEveryMonths == 6)
+        #expect(stored.map(\.version) == [1] && stored.first?.reviewEveryMonths == 12)
         #expect(rig.model.didSave)
     }
 

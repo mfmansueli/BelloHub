@@ -20,7 +20,7 @@ final class LanguageRegionViewModel {
     let regions: RegionCatalog
     let professionalName: String
     private let businessName: String
-    /// The iPhone's zone, offered in the time-zone menu next to the region's.
+    /// The iPhone's zone: the suggestion when she picks a country that uses it (never offered outside her country).
     let phoneZoneID: String
 
     private let profile: ProfileService
@@ -62,7 +62,7 @@ final class LanguageRegionViewModel {
     var timeZone: TimeZone { TimeZone(identifier: draft.timeZoneID) ?? .current }
 
     var timeZoneOptions: [String] {
-        LanguageRegionRules.timeZoneOptions(current: draft.timeZoneID, phone: phoneZoneID, preset: selectedPreset)
+        BusinessTimeZones.options(current: draft.timeZoneID, preset: selectedPreset)
     }
 
     /// Something changed since it was saved: Back asks before it drops the changes (SET-22).
@@ -107,8 +107,9 @@ final class LanguageRegionViewModel {
     }
 
     func setTimeZone(_ identifier: String) {
-        guard TimeZone(identifier: identifier) != nil else { return }
-        draft.timeZoneID = identifier
+        guard let zone = BusinessTimeZones.choosing(identifier, current: draft.timeZoneID, preset: selectedPreset)
+        else { return }
+        draft.timeZoneID = zone
     }
 
     func choose(_ localization: AppLocalization) {

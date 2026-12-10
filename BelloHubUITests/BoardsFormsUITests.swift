@@ -24,8 +24,8 @@ final class BoardsFormsUITests: XCTestCase {
         shot(app, "1B", "more.formsRow")
         app.tapButton("more.formsRow")
         shot(app, "1E", "forms.scroll")
-        shot(app, "1F", "forms.new.blank")
-        app.tapButton("forms.new.blank")
+        shot(app, "1F", "forms.create.form")
+        app.startBlankForm()
         app.type("Retorno de 30 dias", intoField: "formBuilder.titleField")
         app.dismissKeyboard()
         shot(app, "1W", "formBuilder.addQuestion")
@@ -39,7 +39,7 @@ final class BoardsFormsUITests: XCTestCase {
     func testEmptyLibrary() {
         let app = launch(seed: [], plan: "active")
         openForms(app)
-        shot(app, "1C", "forms.new.blank")
+        shot(app, "1C", "forms.create.form")
     }
 
     func testPage() {
@@ -110,7 +110,7 @@ final class BoardsFormsUITests: XCTestCase {
     func testBuilder() {
         let app = launch()
         openForms(app)
-        app.tapButton("forms.new.template")
+        app.tapButton("forms.create.form")
         XCTAssertTrue(app.element("formTemplate.list").waitToExist(timeout: 5), "no templates")
         // The template of the same name is in the list.
         let named = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele'"))

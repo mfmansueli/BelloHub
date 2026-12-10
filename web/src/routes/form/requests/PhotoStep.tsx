@@ -75,6 +75,15 @@ export function PhotoStep({ request, photos, onChange, showError, sent }: Props)
           <bdi dir="auto">{request.details}</bdi>
         </p>
       )}
+      {request.labels.length === 0 ? null : (
+        <ol class="req-labels" data-testid="req-photo-labels">
+          {request.labels.map((label, index) => (
+            <li key={String(index)}>
+              <bdi dir="auto">{label}</bdi>
+            </li>
+          ))}
+        </ol>
+      )}
       {request.showTips ? (
         <div class="well well-icon" data-testid="req-photo-tip">
           <Icon name="sparkle" />
@@ -84,7 +93,7 @@ export function PhotoStep({ request, photos, onChange, showError, sent }: Props)
       <ul class="req-grid" aria-label={t('cl10.req.photo.list')}>
         {photos.map((photo, index) => (
           <li key={photo.id} class="req-thumb">
-            <img src={photo.dataUrl} alt={t('cl10.req.photo.alt', { number: index + 1 })} data-testid={`req-photo-image-${String(index)}`} />
+            <img src={photo.dataUrl} alt={request.labels[index] ?? t('cl10.req.photo.alt', { number: index + 1 })} data-testid={`req-photo-image-${String(index)}`} />
             {sent?.has(photo.id) === true ? null : (
             <button
               type="button"

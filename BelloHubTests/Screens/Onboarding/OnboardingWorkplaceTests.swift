@@ -51,6 +51,20 @@ struct OnboardingWorkplaceTests {
         #expect(model.draft.serviceArea?.count == BookingSetup.serviceAreaLimit)
     }
 
+    @Test("The time zone is chosen from her country's zones and stored in her profile (D215)")
+    func timeZoneFromTheCountry() throws {
+        let model = try makeRig().model
+        let brazil = try #require(model.regions.preset(for: "BR"))
+        #expect(model.timeZoneOptions == brazil.timeZones)
+        model.setTimeZone("America/Manaus")
+        #expect(model.draft.timeZoneID == "America/Manaus")
+        model.setTimeZone("Europe/Rome")
+        #expect(model.draft.timeZoneID == "America/Manaus")
+        let italy = try #require(model.regions.preset(for: "IT"))
+        model.setRegion(italy)
+        #expect(model.timeZoneOptions == ["Europe/Rome"] && model.draft.timeZoneID == "Europe/Rome")
+    }
+
     @Test("Another country drops an address picked in the old one")
     func regionDropsAddress() throws {
         let rig = try makeRig()
@@ -115,15 +129,15 @@ struct OnboardingWorkplaceTests {
         #expect(rig.model.readySlug == "maria-cabelos", "an address the rules refuse is ignored")
     }
 
-    @Test("Ready's place row follows her mode")
+    @Test("Ready's place row follows her mode, and is required (D215)")
     func readyPlace() throws {
         let model = try makeRig().model
-        #expect(model.readyReadiness.state(of: .place) == .open)
+        #expect(model.readyReadiness.state(of: .place) == .missing)
         model.setWorkplaceMode(.clientHomes)
         model.setServiceArea("Zona Sul")
         #expect(model.readyReadiness.state(of: .place) == .done)
         model.setWorkplaceMode(.studio)
-        #expect(model.readyReadiness.state(of: .place) == .open, "an area is not an address")
+        #expect(model.readyReadiness.state(of: .place) == .missing, "an area is not an address")
     }
 
     @Test("Going back from Ready to a step keeps the choices")

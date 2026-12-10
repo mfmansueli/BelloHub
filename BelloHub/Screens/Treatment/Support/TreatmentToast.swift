@@ -46,6 +46,13 @@ enum TreatmentToast {
         ))
     }
 
+    /// P8 (F14): the follow-up photos wait in "To send" for their day; the row says the day, VoiceOver hears it.
+    static var photosPlanned: String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.photosPlanned", defaultValue: "Follow-up photos planned"
+        ))
+    }
+
     /// W46: an answer, a product or a choice kept for her next visits.
     static var savedForNextTime: String {
         String(interface: LocalizedStringResource("toast.visitForm.reuseSaved", defaultValue: "Saved for next time"))

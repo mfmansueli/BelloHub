@@ -15,6 +15,8 @@ struct AlertsContentView: View {
     @State private var recordSheet: RecordSheet?
     @State private var clientChoice: ClientChoice?
     @State private var oneByOne: SendQueueRun?
+    /// A "Follow-up photos" row: its form's send sheet (P8).
+    @State private var formLinkItem: SendQueueItem?
     @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -51,6 +53,7 @@ struct AlertsContentView: View {
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
         .sendOneByOne(item: $oneByOne)
+        .sendQueueFormLink($formLinkItem)
         .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
@@ -74,15 +77,17 @@ struct AlertsContentView: View {
         let attention = viewModel.attentionAlerts
         let activity = viewModel.activity(now: now)
         let attempts = viewModel.attempts
+        let answers = viewModel.answersToReview
         // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !queue.isEmpty { sendQueueSection(queue, now: now) }
             if !queue.isEmpty, hasNotices(list, inbox: inbox, now: now) { noticesHeader }
+            if !answers.isEmpty { AnswersToReviewSection(answers: answers, formatters: formatters, now: now) }
             if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
-            if !mailbox.isEmpty {
+            if mailbox.hasRows {
                 MailboxAlertsSection(alerts: mailbox, formatters: formatters, onAction: handle)
             }
             if !toClose.isEmpty || !records.isEmpty {
@@ -110,7 +115,7 @@ struct AlertsContentView: View {
         .motionRows(ids: AlertBlockIDs.make(
             list: list, inbox: inbox, mailbox: mailbox, records: records, sendQueue: queue, toClose: toClose,
             attention: attention, activity: activity, attempts: attempts,
-            identities: viewModel.identityQuestions(now: now).map(\.id)
+            identities: viewModel.identityQuestions(now: now).map(\.id), answers: answers.items.map(\.id)
         ))
         .rotors([waitingRotor(AlertsRotorEntries.Input(
             attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox,
@@ -132,7 +137,6 @@ struct AlertsContentView: View {
     private func handle(_ action: MailboxAlertAction) {
         switch action {
         case .resolve(let item): viewModel.resolve(item)
-        case .importSeen(let id): viewModel.markImportSeen(id: id)
         case .logReaction(let clientID, let appointmentID, let checkinID):
             recordSheet = .incident(
                 clientID: clientID, appointmentID: appointmentID,
@@ -148,6 +152,7 @@ struct AlertsContentView: View {
         case .exportData(let clientID): recordSheet = .exportRecord(clientID: clientID)
         case .chooseClient(let itemID, let isForm): clientChoice = ClientChoice(itemID: itemID, isForm: isForm)
         case let .confirmClient(id, client, isForm): viewModel.choose(clientID: client, for: id, isForm: isForm)
+        case .usePhoto, .confirmPhoto, .dismissPhoto: viewModel.photo(action)
         }
     }
 
@@ -253,7 +258,7 @@ struct AlertsContentView: View {
         !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
             || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
             || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
-            || !viewModel.identityQuestions(now: now).isEmpty
+            || !viewModel.identityQuestions(now: now).isEmpty || !viewModel.answersToReview.isEmpty
     }
 
     /// "To send" (D176): the messages due now, "Send one by one", and the way to the full list. The old "To reach
@@ -265,7 +270,9 @@ struct AlertsContentView: View {
             onSeeAll: { navigation?.alertsPath.append(AgendaRoute.sendQueue) },
             onOneByOne: { oneByOne = SendQueueRun(items: queue.oneByOne) },
             onRow: { item in
-                if item.hasPhone {
+                if item.kind.opensFormLink, item.hasPhone {
+                    formLinkItem = item
+                } else if item.hasPhone {
                     oneByOne = SendQueueRun(items: SendQueueRun.starting(with: item, in: queue.oneByOne))
                 } else {
                     navigation?.openClientEdit(item.client.id)

@@ -27,11 +27,13 @@ struct ServicesContentView: View {
 
     init(
         repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale,
-        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }, toasts: ToastService? = nil
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }, toasts: ToastService? = nil,
+        merger: (any DuplicateMergeRepository)? = nil
     ) {
         self.profile = profile
         _viewModel = State(initialValue: ServicesViewModel(
-            repository: repository, locale: locale, categoryStore: profile, waitlist: waitlist, toasts: toasts
+            repository: repository, locale: locale, categoryStore: profile, waitlist: waitlist, toasts: toasts,
+            merger: merger
         ))
     }
 
@@ -93,6 +95,17 @@ struct ServicesContentView: View {
                     .accessibilityIdentifier("services.error")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
+            }
+        } else if !viewModel.duplicateGroups.isEmpty, !isSearching {
+            Section {
+                DuplicateMergeLine(
+                    line: Text(LocalizedStringResource(
+                        "services.duplicates.line", defaultValue: "Same service twice: \(viewModel.duplicateNames)"
+                    )),
+                    message: Text("services.duplicates.message"), identifier: "services.duplicates",
+                    onMerge: viewModel.mergeDuplicates, onKeep: viewModel.keepDuplicates
+                )
+                .listRowBackground(Palette.surface)
             }
         }
     }

@@ -101,4 +101,48 @@ struct FormResponseServiceTests {
         service.clear()
         #expect(service.newResponses.isEmpty && service.counts == nil && !service.hasLoaded)
     }
+
+    @Test("Consents signed by link wait with the answers; opening one keeps it, at once and in the vault (D231)")
+    func consentsToReview() async throws {
+        let signed = makeConsentRecord(clientID: makeID(500), label: "Peel", source: .link)
+        let paper = makeConsentRecord(clientID: makeID(500))
+        await repository.save(signed)
+        await repository.save(paper)
+        let service = makeService()
+        await service.load()
+        #expect(service.newConsents == [ConsentToReview(signed)])
+
+        let before = service.revision
+        try await service.markSeen(signed)
+
+        #expect(service.newConsents.isEmpty)
+        #expect(service.revision > before, "the record reads its documents again")
+        #expect(await repository.consents(for: makeID(500)).first { $0.id == signed.id }?.seenAt == formsNow)
+        await service.load()
+        #expect(service.newConsents.isEmpty)
+    }
+
+    @Test("A paper, or a consent already seen, is not written again when opened")
+    func markSeenSkipsKept() async throws {
+        let paper = makeConsentRecord(clientID: makeID(500))
+        await repository.save(paper)
+        let service = makeService()
+        let before = service.revision
+        try await service.markSeen(paper)
+        #expect(service.revision == before)
+        #expect(await repository.consents(for: makeID(500)).first?.seenAt == nil)
+    }
+
+    @Test("A failed reading keeps the consents shown, and a lock empties them")
+    func consentsKeptOnFailureAndCleared() async {
+        let vault = Vault(isOpen: true)
+        let service = makeService(vault)
+        await repository.save(makeConsentRecord(source: .link))
+        await service.load()
+        vault.isOpen = false
+        await service.load()
+        #expect(service.newConsents.count == 1)
+        service.clear()
+        #expect(service.newConsents.isEmpty)
+    }
 }

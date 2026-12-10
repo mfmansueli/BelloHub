@@ -71,13 +71,26 @@ struct MailboxAlerts: Equatable, Sendable {
         let name: String?
     }
 
+    /// D206: a photo a client sent that waits for her: "Use the new photo?" for her client for sure (`isSure`), "Is
+    /// this {client}?" for one it only looks like. Quiet: never counted on the tab's badge (D67).
+    struct Photo: Identifiable, Equatable, Sendable {
+        /// The mailbox item id.
+        let id: String
+        let who: Who
+        let isSure: Bool
+    }
+
     let items: [Item]
     let imported: [Imported]
+    var photos: [Photo] = []
 
     /// Health forms imported and not yet seen.
     var importedCount: Int { imported.count }
 
-    var isEmpty: Bool { items.isEmpty && imported.isEmpty }
+    var isEmpty: Bool { items.isEmpty && imported.isEmpty && photos.isEmpty }
+
+    /// Rows of "From your clients": the imported health forms are under "Answers to review" (P6, F12).
+    var hasRows: Bool { !items.isEmpty || !photos.isEmpty }
 
     static let empty = MailboxAlerts(items: [], imported: [])
 
@@ -85,7 +98,7 @@ struct MailboxAlerts: Equatable, Sendable {
     /// `clientPhones`, her clients' numbers on file by id.
     static func make(
         messages: [MailboxMessage], undecryptable: [UndecryptableItem], imports: [HealthFormImport],
-        clientNames: [UUID: String] = [:], clientPhones: [UUID: String] = [:]
+        clientNames: [UUID: String] = [:], clientPhones: [UUID: String] = [:], photoOffers: [ClientPhotoOffer] = []
     ) -> MailboxAlerts {
         let opened = messages.sorted { ($0.receivedAt, $0.id) < ($1.receivedAt, $1.id) }
             .map { item(for: $0, names: clientNames, phones: clientPhones) }
@@ -103,7 +116,12 @@ struct MailboxAlerts: Equatable, Sendable {
         let forms = imports.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map {
             Imported(id: $0.id, clientID: $0.clientID, formID: $0.formID, name: clientNames[$0.clientID])
         }
-        return MailboxAlerts(items: opened + failed, imported: forms)
+        // A photo for a client who is gone (her data was deleted) names nobody: it lapses on the server.
+        let photos = photoOffers.sorted { ($0.receivedAt, $0.id) < ($1.receivedAt, $1.id) }.compactMap { offer in
+            who(MailboxClientMatch(clientID: offer.clientID), clientNames, clientPhones)
+                .map { Photo(id: offer.id, who: $0, isSure: offer.isSure) }
+        }
+        return MailboxAlerts(items: opened + failed, imported: forms, photos: photos)
     }
 
     // MARK: - Private

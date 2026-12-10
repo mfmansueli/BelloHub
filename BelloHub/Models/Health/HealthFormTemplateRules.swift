@@ -11,7 +11,8 @@ import Foundation
 enum HealthFormTemplateRules {
     /// "Ask again every" choices, in months.
     static let reviewOptions = [3, 6, 12, 24]
-    static let defaultReviewMonths = 12
+    /// D246: a health form older than 6 months suggests an update before the visit, unless she chose another length.
+    static let defaultReviewMonths = 6
 
     // MARK: - Which questions
 
@@ -140,6 +141,15 @@ enum HealthFormTemplateRules {
             return .undated
         }
         return now >= dueAt ? .due(dueAt: dueAt) : .current(dueAt: dueAt)
+    }
+
+    /// D246, F15a: the client's last health form is due for an update: older than "Ask again every" (6 months unless
+    /// she chose another length). Only a suggestion before a visit, never a stop; no form at all is not an update (the
+    /// first one is asked as it always was).
+    static func suggestsUpdate(
+        signedAt: Date?, months: Int = defaultReviewMonths, now: Date, calendar: Calendar
+    ) -> Bool {
+        reviewStatus(signedAt: signedAt, months: months, now: now, calendar: calendar).isDue
     }
 
     /// When the client last gave her health history: the latest signed health-form record (her paper, D60) or the

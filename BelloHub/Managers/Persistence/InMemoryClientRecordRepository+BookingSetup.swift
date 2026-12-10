@@ -53,6 +53,13 @@ extension InMemoryClientRecordRepository {
         changes.notify()
     }
 
+    /// One store never holds two copies of a record, so there is nothing to rank: what is stored stays.
+    func saveStarters(_ replies: [QuickReply]) {
+        replies.filter { bookingSetupMemory.quickRepliesByID[$0.id] == nil }
+            .forEach { bookingSetupMemory.quickRepliesByID[$0.id] = $0 }
+        changes.notify()
+    }
+
     func deleteQuickReply(id: UUID) {
         bookingSetupMemory.quickRepliesByID[id] = nil
         changes.notify()

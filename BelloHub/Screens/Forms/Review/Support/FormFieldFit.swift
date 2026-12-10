@@ -70,7 +70,7 @@ enum FormFieldFit: Equatable, Sendable {
         switch answer {
         case .number(let value): value.formatted(.number.grouping(.never).locale(locale))
         case .text: PriceInput(words, locale: locale).amount == nil ? nil : words
-        case .choices: nil
+        case .choices, .signature: nil
         }
     }
 

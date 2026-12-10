@@ -27,6 +27,9 @@ final class SessionService {
     /// The server ended the session (a token it refused, or one the provider could not refresh): bookings and the page
     /// cannot sync until she signs in again. The vault is untouched (ENTRY-ACCOUNT-10).
     private(set) var isExpired = false
+    /// Her account was deleted on another of her devices (the auth backend no longer knows her user, L3): the gate
+    /// shows "Account deleted on another device" until she leaves with "Got it" (`RootGate`).
+    private(set) var wasDeletedElsewhere = false
     private var expiryPromptDismissedAt: Date?
 
     private let provider: any AuthProvider
@@ -113,6 +116,9 @@ final class SessionService {
             return try await provider.idToken()
         } catch AuthError.network {
             throw ServerError.network
+        } catch AuthError.accountDeleted {
+            markDeletedElsewhere()
+            throw ServerError.unauthenticated
         } catch {
             markExpired()
             throw ServerError.unauthenticated
@@ -133,12 +139,25 @@ final class SessionService {
         }
     }
 
+    /// The auth backend no longer knows her user: the account was deleted elsewhere. Ignored when nobody is signed in.
+    /// It replaces the expiry: signing in again cannot bring a deleted account back.
+    func markDeletedElsewhere() {
+        guard user != nil else { return }
+        isExpired = false
+        wasDeletedElsewhere = true
+    }
+
     /// "Not now": the app stays usable on this iPhone; the sign-in comes back with a later refusal.
     func dismissExpiryPrompt() {
         expiryPromptDismissedAt = now()
     }
 
     #if DEBUG
+    /// `-uiDeletedElsewhere`: the development provider never loses its user, so the test ends the account here.
+    func deleteElsewhereForUITests() {
+        markDeletedElsewhere()
+    }
+
     /// `-uiSessionExpired`: the development provider's session cannot expire, so the test ends it here.
     func expireForUITests() {
         guard user != nil else { return }
@@ -149,6 +168,7 @@ final class SessionService {
 
     private func clearExpiry() {
         isExpired = false
+        wasDeletedElsewhere = false
         expiryPromptDismissedAt = nil
     }
 

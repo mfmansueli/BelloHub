@@ -35,13 +35,16 @@ struct FormBuilderRulesTests {
         #expect(!FormBuilderRules.offersNextQuestion(savedCount: most, isNew: false))
     }
 
-    @Test("Each kind has its own icon and area: questions pink, photos violet, files blue")
+    @Test("Each kind has its own icon and area: questions, sections and signatures pink, photos violet, files blue")
     func itemKinds() {
         #expect(FormItemKind(.singleChoice) == .question && FormItemKind(.photoRequest) == .photos)
         #expect(FormItemKind(.fileRequest) == .files)
+        #expect(FormItemKind(.section) == .section && FormItemKind(.signature) == .signature)
         #expect(FormItemKind.question.area == .forms && FormItemKind.photos.area == .clients)
-        #expect(FormItemKind.files.area == .agenda)
-        #expect(Set(FormItemKind.allCases.map(\.identifier)).count == 3)
+        #expect(FormItemKind.files.area == .agenda && FormItemKind.signature.area == .forms)
+        #expect(Set(FormItemKind.allCases.map(\.identifier)).count == 5)
         #expect(FormItemKind.question.requestKind == nil && FormItemKind.photos.requestKind == .photoRequest)
+        #expect(FormItemKind.allCases == [.question, .section, .photos, .files, .signature])
+        #expect(FormItemKind.tiles == [.question, .photos, .files] && FormItemKind.signature.detail == nil)
     }
 }

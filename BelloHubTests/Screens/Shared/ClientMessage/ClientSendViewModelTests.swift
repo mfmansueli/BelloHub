@@ -27,7 +27,7 @@ struct ClientSendViewModelTests {
 
     private func makeMemory() -> (SendQueueService, String) {
         let suite = "test.clientSend.\(UUID().uuidString)"
-        return (SendQueueService(defaults: UserDefaults(suiteName: suite) ?? .standard), suite)
+        return (SendQueueService(vault: VaultService(repository: InMemoryClientRecordRepository())), suite)
     }
 
     @Test("Her WhatsApp chat opens with the text; the send says WhatsApp and the app is remembered for her")

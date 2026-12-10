@@ -351,22 +351,6 @@
    "مثال: موافقة على تركيب الرموش"
   ],
   [
-   "consentEditor.new",
-   "Row at the end of \"Your forms\": make a new consent that clients sign by link.",
-   "New consent",
-   "Novo consentimento",
-   "Novo consentimento",
-   "Nuevo consentimiento",
-   "Nuevo consentimiento",
-   "Nuovo consenso",
-   "Nouveau consentement",
-   "Neue Einwilligung",
-   "Yeni onam",
-   "Persetujuan baru",
-   "नई सहमति",
-   "موافقة جديدة"
-  ],
-  [
    "consentEditor.new.hint",
    "Line under \"New consent\" in the Forms list. Clients in the generic plural (LANG-01).",
    "Your own text, signed by clients on their phone",
@@ -461,22 +445,6 @@
    "Tanda tangan dan swafoto tersegel: hanya kamu yang bisa melihatnya.",
    "हस्ताक्षर और सेल्फ़ी सील रहते हैं: इन्हें केवल आप देख सकते हैं।",
    "التوقيع وصورة السيلفي مختومان: لا يراهما غيرك."
-  ],
-  [
-   "consentEditor.signature",
-   "Row on the consent editor: the client always types their full name and signs. Never \"finger signature\": the page also lets someone who cannot draw sign with the typed name.",
-   "Full name and signature",
-   "Nome completo e assinatura",
-   "Nome completo e assinatura",
-   "Nombre completo y firma",
-   "Nombre completo y firma",
-   "Nome completo e firma",
-   "Nom complet et signature",
-   "Vollständiger Name und Unterschrift",
-   "Ad soyad ve imza",
-   "Nama lengkap dan tanda tangan",
-   "पूरा नाम और हस्ताक्षर",
-   "الاسم الكامل والتوقيع"
   ],
   [
    "consentEditor.signature.always",

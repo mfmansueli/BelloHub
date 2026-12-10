@@ -1,0 +1,16 @@
+{
+  "addr.title": "Seu endereço",
+  "addr.street": "Rua e número",
+  "addr.extra": "Complemento",
+  "addr.area": "Bairro",
+  "addr.city": "Cidade",
+  "addr.postal": "CEP",
+  "addr.required": "Preencha este campo.",
+  "addr.postalInvalid": "Confira o CEP.",
+  "addr.sealed": "Seu endereço é selado: só {name} consegue ler.",
+  "addr.outside": "Talvez fique fora da área de {name}. {name} vai te avisar.",
+  "addr.notSent": "Seu endereço não chegou a {name}.",
+  "addr.change": "Mudar o endereço",
+  "addr.notes": "Como chegar",
+  "addr.remember": "Lembrar neste aparelho"
+}

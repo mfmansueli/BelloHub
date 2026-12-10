@@ -33,11 +33,15 @@ struct FormResponse: Identifiable, Hashable, Codable, Sendable {
     /// The record fields she updated from this answer, each with what it said before: the trail of the change
     /// ("What changed in your records" reads it). Sealed: it holds what the client's record says.
     var fieldUpdates: [FormFieldUpdate]?
+    /// What she filled in herself for the form's block only the professional fills ("For office use", form import
+    /// fidelity C6; D214): kept in her record with the answer, sealed, never published and never sent to the client.
+    var officeAnswers: [FormAnswer]?
 
     init(
         id: UUID = UUID(), clientID: UUID, formID: UUID, version: Int, answers: [FormAnswer], linkID: UUID?,
         sourceItemID: String, localeID: String? = nil, submittedAt: Date, receivedAt: Date, reviewedAt: Date? = nil,
-        note: String? = nil, decision: FormReviewDecision? = nil, fieldUpdates: [FormFieldUpdate]? = nil
+        note: String? = nil, decision: FormReviewDecision? = nil, fieldUpdates: [FormFieldUpdate]? = nil,
+        officeAnswers: [FormAnswer]? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -53,6 +57,7 @@ struct FormResponse: Identifiable, Hashable, Codable, Sendable {
         self.note = note
         self.decision = decision
         self.fieldUpdates = fieldUpdates
+        self.officeAnswers = officeAnswers
     }
 
     var isNew: Bool { reviewedAt == nil }

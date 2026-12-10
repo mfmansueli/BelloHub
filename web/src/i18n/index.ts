@@ -1,5 +1,9 @@
 // The page's language: which of the fourteen localizations is active, its catalog (loaded on demand, one JSON per
-// language so the initial bundle holds), and the hooks components use to read it.
+// language so the initial bundle holds), and the hooks components use to read it. A part (D236: `home`, the address of
+// a home visit) is a small catalog of its own per language, loaded only by the screens that need it, so words most
+// visits never show do not weigh on every page's language file (the 15 KB budget, docs/10 section 1).
+
+import { useEffect, useMemo, useState } from 'preact/hooks';
 
 import { createStore, useStore } from '../app/store';
 import { STORAGE_KEYS, readLocal, writeLocal } from '../lib/storage';
@@ -109,4 +113,58 @@ export function useI18n(): LanguageState {
 
 export function useT(): Translate {
   return useStore(languageStore).t;
+}
+
+/** The parts of the catalog loaded on demand (src/i18n/parts/<part>/<locale>.json). */
+export type CatalogPart = 'home' | 'forms';
+
+const partLoaders = import.meta.glob<{ default: Catalog }>('./parts/*/*.json');
+const parts = new Map<string, Catalog>();
+
+export async function loadPart(part: CatalogPart, id: LocaleId): Promise<Catalog> {
+  const key = `${part}/${id}`;
+  const cached = parts.get(key);
+  if (cached !== undefined) return cached;
+  const loader = partLoaders[`./parts/${key}.json`];
+  if (loader === undefined) throw new Error('no catalog part');
+  const catalog = (await loader()).default;
+  parts.set(key, catalog);
+  return catalog;
+}
+
+/**
+ * The page's words with a part's on top, once the part has arrived (null until then: the screen shows a placeholder
+ * rather than keys). Every key of the part and of the page's catalog reads through the one function.
+ */
+export function usePart(part: CatalogPart): Translate | null {
+  const { locale, ready } = useI18n();
+  const [catalog, setCatalog] = useState<Catalog | null>(() => parts.get(`${part}/${locale}`) ?? null);
+  const [loadedFor, setLoadedFor] = useState<LocaleId | null>(() => (parts.has(`${part}/${locale}`) ? locale : null));
+  useEffect(() => {
+    let current = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // A chunk that did not arrive (a flaky network) is asked for again, a few times, a little later each time.
+    const load = (attempt: number): void => {
+      loadPart(part, locale).then(
+        (loaded) => {
+          if (!current) return;
+          setCatalog(loaded);
+          setLoadedFor(locale);
+        },
+        () => {
+          if (current && attempt < 3) timer = setTimeout(() => { load(attempt + 1); }, 500 * (attempt + 1));
+        },
+      );
+    };
+    load(0);
+    return () => {
+      current = false;
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [part, locale]);
+  return useMemo(() => {
+    const main = cache.get(locale);
+    if (!ready || catalog === null || loadedFor !== locale || main === undefined) return null;
+    return makeTranslate({ ...main, ...catalog }, locale);
+  }, [ready, catalog, loadedFor, locale]);
 }

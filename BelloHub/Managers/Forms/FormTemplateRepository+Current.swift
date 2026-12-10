@@ -15,7 +15,7 @@ extension FormTemplateRepository {
         let stored = try await healthFormTemplates()
         if let current = HealthFormTemplateRules.current(of: stored) { return current }
         let created = HealthFormTemplateRules.defaultTemplate(in: catalog, for: professions, now: now)
-        try await save(created)
+        try await saveStarter(created)
         return created
     }
 }

@@ -93,13 +93,13 @@ struct InboxKeyGenerationTests {
         #expect(throws: VaultError.locked) { _ = try manager.replacementInboxKey() }
     }
 
-    @Test("The 12 words restore the generation the store still has, and deleting the seed forgets it")
-    func restoreAndDelete() throws {
-        let store = InMemoryKeyStore()
+    @Test("Her seed arriving on an iPhone keeps the generation the store has, and deleting the seed forgets it")
+    func arrivalAndDelete() throws {
+        let store = InMemoryKeyStore(seed: VaultVectors.entropy)
         try store.saveInboxGeneration(4)
         let manager = KeyManager(store: store)
 
-        try manager.restore(from: RecoveryPhrase(parsing: VaultVectors.mnemonic))
+        try manager.prepare(createIfMissing: false)
         #expect(manager.inboxGeneration == 4)
 
         try store.deleteSeed()

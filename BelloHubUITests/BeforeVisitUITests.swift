@@ -35,4 +35,22 @@ final class BeforeVisitUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["appointment.healthLink"]), "no way into Health and consents")
         XCTAssertFalse(app.element("preVisit.line.healthForm").exists, "the health form is offered twice")
     }
+
+    /// P8 (F13, D247): the appointment shows the consent her service suggests under Before you start, with Sign here
+    /// and Send, the same card as Register visit.
+    func testTheAppointmentSuggestsTheServiceConsent() {
+        let app = XCUIApplication.launchedForUITests(
+            locale: "en", arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments"])
+        )
+        let visit = app.buttons["home.visit.\(XCUIApplication.BoardSeed.renataVisit)"]
+        XCTAssertTrue(visit.waitToExist(timeout: 15) || app.scrollUntilExists(visit), "no visit on Home")
+        app.bringIntoView(visit)
+        visit.tap()
+        let consentID = "C0FFEE00-0000-4000-8000-0000000D0001"
+        let row = app.element("appointment.care.consent.\(consentID)")
+        XCTAssertTrue(row.waitToExist(timeout: 10) || app.scrollUntilExists(row), "no suggested consent")
+        XCTAssertTrue(app.buttons["appointment.signHere.\(consentID)"].exists, "no Sign here")
+        XCTAssertTrue(app.buttons["appointment.care.send.\(consentID)"].exists, "no Send")
+    }
+
 }

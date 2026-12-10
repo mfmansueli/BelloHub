@@ -1,0 +1,44 @@
+{
+ "title": "AVALIAÇÃO DE SINTOMAS",
+ "items": [
+  {
+   "t": "q",
+   "text": "1. De 0 a 10, quanto a dor incomoda você hoje?"
+  },
+  {
+   "t": "scale",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "2. Como você classifica a coceira?",
+   "options": [
+    "Leve",
+    "Moderada",
+    "Intensa"
+   ]
+  },
+  {
+   "t": "q",
+   "text": "3. De 1 a 5, qual o seu nível de satisfação com a sua pele?",
+   "field": "line"
+  },
+  {
+   "t": "q",
+   "text": "4. O que piora os sintomas?",
+   "field": "box"
+  }
+ ]
+}

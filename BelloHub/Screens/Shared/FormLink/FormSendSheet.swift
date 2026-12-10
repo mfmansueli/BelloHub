@@ -16,6 +16,8 @@ struct FormSendSheet<NewForm: View>: View {
     var formID: UUID?
     /// "Send form" or "Ask for a signature" (D188 G).
     var purpose = FormSendPurpose.forms
+    /// Opens with the health form chosen (its detail's Send, A19-detalhe).
+    var healthChosen = false
     let newForm: (
         _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
     ) -> NewForm
@@ -27,9 +29,11 @@ struct FormSendSheet<NewForm: View>: View {
     @Environment(SendQueueService.self) private var memory: SendQueueService?
     @Environment(\.locale) private var locale
 
-    /// `clientID` nil asks who it is for first; `formID` opens with that form chosen; `linkID` opens on that link.
+    /// `clientID` nil asks who it is for first; `formID` (or `healthChosen`) opens with that form chosen; `linkID`
+    /// opens on that link.
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms,
+        healthChosen: Bool = false,
         @ViewBuilder newForm: @escaping (
             _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
         ) -> NewForm
@@ -38,6 +42,7 @@ struct FormSendSheet<NewForm: View>: View {
         self.linkID = linkID
         self.formID = formID
         self.purpose = purpose
+        self.healthChosen = healthChosen
         self.newForm = newForm
     }
 
@@ -45,7 +50,8 @@ struct FormSendSheet<NewForm: View>: View {
         FormSendContentView(
             viewModel: FormSendViewModel(
                 clientID: clientID, linkID: linkID, formID: formID, links: links, vault: vault, forms: links.forms,
-                profile: profile?.profile, locale: locale, sender: sender, purpose: purpose
+                profile: profile?.profile, locale: locale, sender: sender, purpose: purpose,
+                healthChosen: healthChosen
             ),
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
         )

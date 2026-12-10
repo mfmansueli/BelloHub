@@ -19,7 +19,6 @@ struct RootView: View {
     @State private var bookingSetup: BookingSetupService
     @State private var appointments: AppointmentService
     @State private var subscription: SubscriptionService
-    @State private var recoveryKey: RecoveryKeyService
     @State private var account: AccountService
     @State private var notificationSettings: NotificationSettingsService
     @State private var calendar: CalendarIntegrationService
@@ -61,7 +60,6 @@ struct RootView: View {
         _bookingSetup = State(initialValue: dependencies.bookingSetup)
         _appointments = State(initialValue: dependencies.appointments)
         _subscription = State(initialValue: dependencies.subscription)
-        _recoveryKey = State(initialValue: dependencies.recoveryKey)
         _account = State(initialValue: dependencies.account)
         _notificationSettings = State(initialValue: dependencies.notificationSettings)
         _calendar = State(initialValue: dependencies.calendar)
@@ -82,9 +80,9 @@ struct RootView: View {
         #else
         _navigation = State(initialValue: MainNavigation())
         #endif
-        let defaults = dependencies.defaults
-        _followUpQueue = State(initialValue: FollowUpQueueService(defaults: defaults, vault: dependencies.vault))
-        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults))
+        let sendQueue = SendQueueService(vault: dependencies.vault)
+        _sendQueue = State(initialValue: sendQueue)
+        _followUpQueue = State(initialValue: FollowUpQueueService(vault: dependencies.vault, sendQueue: sendQueue))
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
@@ -134,7 +132,6 @@ struct RootView: View {
         .environment(\.photoPostTools, .make(defaults: dependencies.defaults))
         .environment(publishing)
         .environment(subscription)
-        .environment(recoveryKey)
         .environment(account)
         .environment(notificationSettings)
         .environment(calendar)
@@ -167,6 +164,7 @@ struct RootView: View {
             case .background:
                 // Nothing appears minutes later over another screen, and no Undo outlives its moment.
                 toasts.clear()
+                vault.keepPendingWritesAlive()
                 model.sceneDidLeave()
                 // A lock she walks away from lets the screens under it go (SEC-2, docs/06 section 4.4).
                 keepsAppUnderLock = RootGate.appWasOpen(leavingWhile: model.stage, before: keepsAppUnderLock)
@@ -213,6 +211,8 @@ struct RootView: View {
                 Task { await registration.refreshUsage() }
                 // Her notification choices, so the server's pushes follow them (SET-02).
                 dependencies.notificationSettings.sendToServer()
+                dependencies.notificationSettings.startSharing(vault: dependencies.vault)
+                notifications.startSharing()
                 followUpQueue.start(userID: userID)
                 sendQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
@@ -220,6 +220,8 @@ struct RootView: View {
             } else if stage != .app {
                 followUpQueue.stop()
                 sendQueue.stop()
+                dependencies.notificationSettings.stopSharing()
+                notifications.stopSharing()
                 timeZoneNotice.stop()
                 options.clear()
                 bookingSetup.clear()

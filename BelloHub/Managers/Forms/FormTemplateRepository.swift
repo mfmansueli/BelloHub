@@ -16,6 +16,9 @@ protocol FormTemplateRepository: Sendable {
     /// throws `FormTemplateError.versionLocked`, because forms signed on it refer to them. Changing only "ask again
     /// every" on the current version is allowed.
     func save(_ template: HealthFormTemplate) async throws
+    /// The default form for her professions, stored by the app as version 1 on a device that has none yet. A version
+    /// already stored is left as it is, and in iCloud the copy she changed wins over this one (D207).
+    func saveStarter(_ template: HealthFormTemplate) async throws
 
     /// A client's patch tests, newest first.
     func patchTests(for clientID: UUID) async throws -> [PatchTest]

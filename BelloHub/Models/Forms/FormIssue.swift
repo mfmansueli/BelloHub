@@ -14,6 +14,10 @@ enum FormIssue: Hashable, Sendable {
         case tooFewOptions
         case tooManyOptions
         case repeatedOption
+        /// The words are longer than the cap (`CustomFormRules.questionLimit`, or `signatureLimit` for a signature).
+        case tooLong
+        /// An answer's words are longer than `CustomFormRules.optionLimit`.
+        case optionTooLong
     }
 
     enum IndicatorProblem: Hashable, Sendable {
@@ -35,6 +39,12 @@ enum FormIssue: Hashable, Sendable {
     case noTitle
     case noQuestions
     case tooManyQuestions
+    /// More section headings than `CustomFormRules.maxSections`.
+    case tooManySections
+    /// More signature steps than `CustomFormRules.maxSignatures`.
+    case tooManySignatures
+    /// The form as it is published would be bigger than `CustomFormRules.maxPublishedBytes`.
+    case tooLarge
     case noIndicator
     /// Photos and files asked for add up to more than `FormRequestRules.maxItemsPerForm`.
     case tooManyItems

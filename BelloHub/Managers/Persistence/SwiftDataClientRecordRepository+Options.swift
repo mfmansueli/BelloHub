@@ -23,7 +23,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deleteSavedOption(id: UUID) throws {
-        if let found = try item(kind: .savedOption, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .savedOption, id: id)
         try commit()
     }
 }

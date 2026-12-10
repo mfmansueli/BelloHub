@@ -143,9 +143,9 @@ final class BookingSettingsViewModel {
         hasReadServices && setup.slug != nil && !hasActiveServices
     }
 
-    /// The go-online requirements (her address and an active service); the workplace is optional (D-D).
+    /// Every required item is there (`GoOnlineMinimums`, D215).
     var isReadyToGoOnline: Bool {
-        PublishPayloads.firstPublishBlocker(slug: setup.slug, services: services) == nil
+        hasReadServices && missingMinimums.isEmpty
     }
 
     /// More active services than a page lists: Booking page says only the first ones show (SET-15).

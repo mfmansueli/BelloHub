@@ -15,6 +15,8 @@ struct FormLinkStatusView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(ProfileService.self) private var profile: ProfileService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
 
     var body: some View {
         if let link = viewModel.link {
@@ -68,6 +70,12 @@ struct FormLinkStatusView: View {
                 Text(headerTitle(link))
                     .font(Typography.metaStrong).foregroundStyle(Palette.ink)
                     .accessibilityIdentifier("formLink.title")
+                // The one shared chip (P6, D230): Waiting, To review, Kept or Expired.
+                if let status = FormLinkStatusRules.status(
+                    of: link, answerIsNew: answerIsNew(link), now: viewModel.currentDate
+                ) {
+                    FormLinkStatusChip(status: status)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -196,4 +204,12 @@ struct FormLinkStatusView: View {
     }
 
     private var formatters: Formatters { .forms(profile: profile, locale: locale) }
+
+    private func answerIsNew(_ link: FormLink) -> Bool? {
+        FormLinkStatusRules.answerIsNew(
+            link, newResponseIDs: Set(responses?.newResponses.map(\.id) ?? []),
+            newHealthFormIDs: Set(mailbox?.imports.map(\.formID) ?? []),
+            newConsentIDs: Set(responses?.newConsents.map(\.id) ?? [])
+        )
+    }
 }

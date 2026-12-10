@@ -44,7 +44,7 @@ extension SendQueuePlanner {
         guard (expires ?? visit.startsAt) >= calendar.startOfDay(for: input.now) else { return nil }
         var item = SendQueueItem(
             kind: .reminder, client: client,
-            occurrence: "reminder:\(visit.id.uuidString):\(Int(visit.startsAt.timeIntervalSince1970))",
+            occurrence: MessageOccurrence.reminder(visitID: visit.id, startsAt: visit.startsAt),
             due: due, expires: expires, countsChatsSince: visit.createdAt
         )
         item.attach(visit)
@@ -59,7 +59,8 @@ extension SendQueuePlanner {
         )
         let aftercareDue = placed(afterEnd, input: input)
         var aftercare = SendQueueItem(
-            kind: .aftercare, client: client, occurrence: "aftercare:\(visit.id.uuidString)", due: aftercareDue,
+            kind: .aftercare, client: client, occurrence: MessageOccurrence.aftercare(visitID: visit.id),
+            due: aftercareDue,
             expires: expiry(of: .aftercare, due: aftercareDue, about: visit.startsAt, calendar: calendar),
             countsChatsSince: visit.startsAt
         )
@@ -67,7 +68,8 @@ extension SendQueuePlanner {
         let nextDay = day(1, from: visit.startsAt, calendar: calendar)
         let checkInDue = placed(.howDidItGo, on: nextDay, input: input)
         var checkIn = SendQueueItem(
-            kind: .howDidItGo, client: client, occurrence: "howDidItGo:\(visit.id.uuidString)", due: checkInDue,
+            kind: .howDidItGo, client: client, occurrence: MessageOccurrence.checkIn(visitID: visit.id),
+            due: checkInDue,
             expires: expiry(of: .howDidItGo, due: checkInDue, about: visit.startsAt, calendar: calendar),
             countsChatsSince: visit.endsAt
         )
@@ -89,7 +91,7 @@ extension SendQueuePlanner {
                      input: input)
             : placed(kind, on: day(1, from: happened, calendar: calendar), input: input)
         var item = SendQueueItem(
-            kind: kind, client: client, occurrence: "\(kind.rawValue):\(visit.id.uuidString)", due: due,
+            kind: kind, client: client, occurrence: MessageOccurrence.rebook(kind, visitID: visit.id), due: due,
             expires: expiry(of: kind, due: due, about: visit.startsAt, calendar: calendar), countsChatsSince: happened
         )
         item.attach(visit)

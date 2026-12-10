@@ -38,7 +38,7 @@ enum FormTestLanding {
                 )
             case .fileRequest:
                 return Line(id: question.id, title: question.text, count: count, place: .documents)
-            case .text, .number, .singleChoice, .multipleChoice, .yesNo:
+            case .text, .number, .singleChoice, .multipleChoice, .yesNo, .section, .signature:
                 return nil
             }
         }

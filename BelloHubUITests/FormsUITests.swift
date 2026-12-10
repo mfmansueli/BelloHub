@@ -122,11 +122,12 @@ final class FormsUITests: XCTestCase {
 
     func testWithoutAPlanCreateOpensTheProSheet() {
         let app = launchedOnForms(plan: nil)
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         XCTAssertTrue(app.buttons["paywall.closeButton"].waitToExist(timeout: 5), "no Pro sheet")
         app.tapButton("paywall.closeButton")
         XCTAssertTrue(app.buttons["paywall.closeButton"].waitToVanish(timeout: 5), "the Pro sheet stayed")
-        let template = app.button(withPrefix: "forms.template.")
+        app.tapButton("forms.create.form")
+        let template = app.button(withPrefix: "formTemplate.row.")
         XCTAssertTrue(template.waitToExist(timeout: 5), "no template")
         template.tap()
         app.tapButton("formTemplate.use")
@@ -155,7 +156,7 @@ final class FormsUITests: XCTestCase {
     }
 
     private func startBlank(_ app: XCUIApplication) {
-        app.tapButton("forms.new.blank")
+        app.startBlankForm()
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
     }
 }

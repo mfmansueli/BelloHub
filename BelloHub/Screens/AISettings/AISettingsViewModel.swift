@@ -23,7 +23,8 @@ final class AISettingsViewModel {
         self.store = store
         self.voice = voice
         self.locale = locale
-        preferences = store.load()
+        // Her vault is read when the screen opens (`loadAsync`); until then the defaults show.
+        preferences = AIPreferences()
     }
 
     // MARK: - Derived
@@ -50,7 +51,7 @@ final class AISettingsViewModel {
     }
 
     func loadAsync() async {
-        preferences = store.load()
+        preferences = await store.load()
         availability = await voice.availability(for: locale)
     }
 

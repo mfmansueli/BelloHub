@@ -20,7 +20,7 @@ enum FormRequestLimits {
         switch kind {
         case .photoRequest: range = FormRequestRules.photoCounts
         case .fileRequest: range = FormRequestRules.fileCounts
-        case .text, .number, .singleChoice, .multipleChoice, .yesNo: return nil
+        case .text, .number, .singleChoice, .multipleChoice, .yesNo, .section, .signature: return nil
         }
         let elsewhere = FormRequestRules.itemCount(of: questions.filter { $0.id != id })
         let left = FormRequestRules.maxItemsPerForm - elsewhere

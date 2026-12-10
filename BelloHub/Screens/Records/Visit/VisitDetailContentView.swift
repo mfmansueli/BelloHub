@@ -133,6 +133,12 @@ struct VisitDetailContentView: View {
                     ErrorNotice(message: message, actionTitle: "recordHistory.error.dismiss",
                                 action: viewModel.dismissActionError)
                 }
+                if !viewModel.conflictDifferences.isEmpty {
+                    VisitConflictCard(
+                        differences: viewModel.conflictDifferences, canUseOther: viewModel.canUseOtherVersion,
+                        onUseOther: viewModel.useOtherVersion, onKeepThis: viewModel.keepThisVersion
+                    )
+                }
                 if !visitDate.isVisitDay { VisitSetDayRow { isSettingDay = true } }
                 if state != .draft { actions }
                 answers(values, state: state)

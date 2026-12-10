@@ -143,30 +143,4 @@ struct FormImportRulesTests {
     func blank() {
         #expect(FormImportRules.draft(from: ["", "   ", "____", "1."]) == .empty)
     }
-
-    // MARK: - Holding the AI to the paper
-
-    @Test("A question or a choice the model made up is dropped; a choice question left with one choice is text")
-    func keepsToSource() {
-        let lines = ["Do you use acids on your skin? ( ) Yes ( ) No", "Skin type: dry, oily"]
-        let kept = FormImportRules.keepsToSource([
-            CustomFormQuestion(text: "Do you use acids on your skin?", kind: .yesNo, options: [.yes, .no]),
-            CustomFormQuestion(text: "Have you been diagnosed with rosacea by a doctor?", kind: .yesNo),
-            CustomFormQuestion(text: "Skin type", kind: .singleChoice,
-                               options: [FormOption(text: "dry"), FormOption(text: "sensitive")])
-        ], lines: lines)
-        #expect(kept.map(\.text) == ["Do you use acids on your skin?", "Skin type"])
-        #expect(kept.map(\.kind) == [.yesNo, .text])
-        #expect(kept[1].options.isEmpty)
-    }
-
-    @Test("Each model question is placed on the line it came from")
-    func located() {
-        let lines = ["SKIN FORM", "Name:", "Do you use acids on your skin? ( ) Yes ( ) No", "Skin type: dry, oily"]
-        let located = FormImportRules.located([
-            CustomFormQuestion(text: "Do you use acids on your skin?", kind: .yesNo),
-            CustomFormQuestion(text: "Skin type", kind: .singleChoice)
-        ], in: lines)
-        #expect(located.map(\.line) == [3, 4])
-    }
 }

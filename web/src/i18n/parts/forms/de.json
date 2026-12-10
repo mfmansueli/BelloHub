@@ -1,0 +1,8 @@
+{
+  "flink.answeredWhen": "{name} hat es am {date} um {time} erhalten.",
+  "flink.copy.save": "Meine Kopie speichern (PDF)",
+  "flink.copy.hint": "Speichern Sie sie im nächsten Fenster als PDF.",
+  "flink.copy.initials": "Kürzel auf jeder Seite",
+  "flink.copy.signedBy": "Unterschrieben von {name} am {date} um {time}.",
+  "flink.copy.footer": "Auf diesem Gerät erstellt. Bello Hub bewahrt keine Kopie auf."
+}

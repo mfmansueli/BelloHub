@@ -260,9 +260,9 @@ type PublicLocation = {
 
 `intake` (the health-form template: the questions) is published inside `publishProfile` but is **not** part of
 `getPublicPage`; it is returned by `getFormContext`. Bello Hub writes no consent text (D55); documents written before
-D55 may still hold a `consent` map, which the server ignores. G7 (D200): `intake.consent` is HER consent by link (the
-`PublicConsent` of 5.x `createFormLink`, hash checked), stored as `signConsent` and served by `getFormContext` while she
-has Pro.
+D55 may still hold a `consent` map, which the server ignores. D235: the booking page never asks for a signature, so
+`intake` carries the questions only (`intake.consent` is `INVALID_ARGUMENT`); a consent goes by its own link (5.x
+`createFormLink`).
 
 ---
 
@@ -579,7 +579,6 @@ res: {
                                           // ended and its links have not lapsed (purgeAt, the end + 7 days). Bk-9 offers
                                           // the way there only after her close as completed (JOURNEY-04); her own
                                           // check-in link opens it for a past visit she has not closed yet
-  consent?: PublicConsent;                // G7 (D200): her consent to sign after the health form, only while she has Pro
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
@@ -587,20 +586,26 @@ Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
 ### 5.15 `submitSealed`  (token)  -> Cl-4, Cl-5, Cl-7
 ```ts
 req: { token: Token;
-       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form" | "avatar";
+       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form" | "avatar" | "formPhoto" | "formFile" | "consentSignature" | "address";
                    itemId: Uuid; enc: string /* base64url, 32 bytes */; ct: string /* base64url */ };
        link?: "booking" | "form" }   // FORMS-B: which kind of link `token` is; absent = "booking" (pages before form links)
 res: { ok: true }
 ```
-Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB, `avatar` 192 KB + 1 KB. Bodies over 200 KB are stored in Cloud
+Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB, `avatar` 192 KB + 1 KB, `address` 4 KB + 1 KB. Bodies over 200 KB are stored in Cloud
 Storage. `keyId` must be the professional's current key or one retired less than 24 hours ago and not reported compromised
 (`KEY_MISMATCH` otherwise; refetch `getFormContext`, D51). Re-sending the same `itemId` with
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
 purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kind`, `sizeBytes`, `createdAt`, `expiresAt` = +30 days) and
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
 mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form`, `formPhoto` and
-`formFile` never travel through a booking link (`KIND_MISMATCH`); `consentSignature` does only while her intake form
-publishes a consent and she has Pro (G7, D200; `KIND_MISMATCH` otherwise), for a visit that is not cancelled.
+`formFile` and `consentSignature` never travel through a booking link (`KIND_MISMATCH`): the booking page never asks for a
+signature (D235).
+
+**The address of a home visit** (`address`, D236): the client's address, sealed in her browser, sent through the
+booking's own link right after she booked a home visit, and again when she moves the visit and changes it. Accepted only
+for a booking with `atClientHome` (`KIND_MISMATCH` otherwise) that is `confirmed` or `pendingApproval`
+(`BOOKING_NOT_ACTIVE` otherwise). The server stores it like any envelope and never learns the address: the booking keeps
+only the fact `atClientHome`, and no e-mail, calendar entry or push names a place. It only wakes the app (section 7).
 
 **The client's photo** (`avatar`, D177): sent from the booking confirmation (Bk-8, or Bk-10 for a request) after she
 booked. Accepted only through a booking link whose booking is `confirmed` or `pendingApproval` (`BOOKING_NOT_ACTIVE`
@@ -675,6 +680,7 @@ res: {
   inboxKey: InboxKey;
   expiresAt: Instant;                 // the link takes answers until then (made + 30 days)
   answered: boolean;                  // an answer already arrived (one per link)
+  answeredAt?: Instant;               // P9 (W8b, D254): when it arrived, a time only
   content: { kind: "custom"; form: PublicFormWire }                                  // the version published into the link
          | { kind: "health"; formVersion: number; template: object };              // her CURRENT health form
 }
@@ -687,6 +693,17 @@ carries exactly the fixed ids `F0F00000-0000-4000-8000-000000000001` (yes) and `
 says Yes/No in the reader's language); a choice has two or more worded options. Strict at every level: no values,
 indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown, cancelled or purged link; her page or
 health form taken down), `LINK_EXPIRED`. Rate limited like `getFormContext`.
+
+### 5.21 `getConsentPage`  (token, D227, D229)
+```ts
+req: { token: Token; page: number /* 0 to 9 */ }   // a consent link's token and the page's place in its document
+res: { contentType: "image/jpeg"; data: string /* base64 */ }
+```
+One page of the document of a consent link (`content.consent.document.pages[page]` of 5.20), as her app drew it: a JPEG
+of at most 600 KiB and 1600 px. Only the pages the link published, by their place: a token opens nothing but its own
+consent. Errors: `NOT_FOUND` (unknown, cancelled or purged link, a link that is not a consent with a document, a page
+it does not have, or a stored page whose bytes are not its hash), `LINK_EXPIRED`. Rate limited like
+`getFormLinkContext`.
 
 ## 6. Owner functions (the iOS app)  (owner: Auth + App Check)
 
@@ -746,7 +763,7 @@ publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updated
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional
 ```ts
-intake?: { formVersion: number; template: object /* <= 200 KB, opaque */; consent?: PublicConsent /* G7, D200: her words, hash checked */ }
+intake?: { formVersion: number; template: object /* <= 200 KB, opaque; D235: no consent */ }
 ```
 plus an optional
 ```ts
@@ -992,10 +1009,10 @@ Owner-written on purpose: it only decides what reaches her own phone. Limit: the
 ```ts
 deleteClientServerData: req { phone?: E164; bookingIds?: string[]; portalClientRef?: Uuid }   res { deleted: { bookings: number; mailboxItems: number; requests: number; waitlist: number; portals: number; contacts: number } }
 deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped"; cancelledBookings: number }
-previewAccountDeletion: req {}   res { upcomingBookings: number }
+previewAccountDeletion: req {}   res { upcomingBookings: number; devices: number }
 ```
 `previewAccountDeletion` (ENTRY-04): for the delete offer step, how many **confirmed** visits still to come deleting
-would cancel (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
+would cancel, and `devices` (L3), how many of her devices are signed in, one per push token (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
 e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
@@ -1021,7 +1038,17 @@ data is deleted in every case**; the app may tell her to revoke in Settings when
 createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */ }
                 res { url: string /* <web>/f/<token> */; expiresAt: Instant /* made + 30 days */ }
 cancelFormLink: req { linkId: Uuid }   res { ok: true }
+getFormLinkOpens: req { linkIds: Uuid[] /* 1 to 100 */ }   res { links: { linkId: Uuid; openedAt: Instant }[] }
+putConsentPages: req { pages: { sha256: Hex64; data?: string /* base64 JPEG */ }[] /* 1 to 10, at most 4 with data */ }
+                 res { missing: Hex64[] /* the pages asked about (no data) that are not stored */ }
 ```
+D227, D229: a consent (`consent`, forms-link-contract.md 7.2 and 7.6) may be her own document: `document.pages` lists
+each page's SHA-256 and size, `asksInitials` asks for initials on every page, `imageUse` carries her own words for a
+separate image-use tick, and `textHash` is the hash of all that is signed (`consentContentHash`). The pages go up first
+through `putConsentPages`: each JPEG (≤ 600 KiB, checked against its hash) is stored once under
+`consentPages/{uid}/{sha256}.jpg`; a page sent without data is a question, answered in `missing`. `createFormLink`
+refuses a document whose pages are not all stored (`NOT_FOUND`). Pro like her consents (`PRO_REQUIRED`); 60 calls an
+hour; logs counts only. Her pages are deleted with her account.
 One individual link per client and form version (`docs/plans/forms-link-contract.md`). The app makes the `linkId` and
 keeps, in its vault, which client and version it is for: **the server never learns the client**. `formLinks/{linkId}`
 (function-only) holds her uid, the SHA-256 of the token, `kind` (`custom` | `health`), the published `form` (custom
@@ -1036,6 +1063,12 @@ iPhone and the App Store verifier is unconfigured, so until H14 switches it on t
 `cancelFormLink` deletes her link (the page then says it no longer works; an answer already in her mailbox stays);
 an absent link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
 `cancelFormLink` the owner-call rate. Logs ids only; the token and the URL never leave the response.
+P6 (D230): the page's first `getFormLinkContext` on a link nobody answered records `openedAt` (a time only; a failed
+write never stops the page). `getFormLinkOpens` tells her app which of the links it asks about the client opened, and
+when: only her own opened links come back (another professional's, a cancelled, purged or unopened one is simply
+missing, so ids are never probed); the owner-call rate; logs counts only. The app accepts links with no `openedAt`
+(links made before P6). An expired link's `LINK_EXPIRED` carries `details.slug`, her public address (W8a: the page
+names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`.
 
 ---
 
@@ -1056,7 +1089,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
 | `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
-| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). A client's photo (`avatar`, D177) is always a plain background wake-up too: no alert, whatever her choices. The item's kind never reaches the payload |
+| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). A client's photo (`avatar`, D177) and the address of a home visit (`address`, D236) are always a plain background wake-up too: no alert, whatever her choices. The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
 that predates it still opens the booking). A booking made, moved or cancelled also wakes the app (JOURNEY-03): it syncs
@@ -1083,7 +1116,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `atClientHome?: true` (D116: a home visit; no client address is ever stored), `createdAt`, `updatedAt`, `purgeAt` |
-| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form` \| `avatar`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
+| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form` \| `avatar` \| `formPhoto` \| `formFile` \| `consentSignature` \| `address`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
 | `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |
@@ -1125,11 +1158,11 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 

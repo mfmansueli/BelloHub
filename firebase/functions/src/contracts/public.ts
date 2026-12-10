@@ -26,6 +26,7 @@ import {
   looseText,
   text
 } from './common.js';
+import { CONSENT } from '../config/limits.js';
 import { PublicConsentSchema, PublicFormSchema } from './forms.js';
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
@@ -367,9 +368,7 @@ export const getFormContext = {
     inboxKey: InboxKeySchema,
     intakeCompletedWithinMonths: z.boolean(),
     /** RECORDS-TREATMENT-03: the check-in page (Cl-5) is open: the visit took place and its links have not lapsed. */
-    checkIn: z.strictObject({ available: z.boolean() }),
-    /** G7 (D200): her consent to sign after the health form, while she has Pro; absent otherwise. */
-    consent: PublicConsentSchema.optional()
+    checkIn: z.strictObject({ available: z.boolean() })
   })
 };
 
@@ -404,6 +403,8 @@ export const getFormLinkContext = {
     inboxKey: InboxKeySchema,
     expiresAt: Instant,
     answered: z.boolean(),
+    /** P9 (W8b, D254): when the one answer arrived, a time only; absent while the link is open. */
+    answeredAt: Instant.optional(),
     /** D188 (D): the visit the link was sent for (a time and her time zone), so the page names the appointment. */
     visit: z.strictObject({ startsAt: Instant, timeZone: z.string() }).optional(),
     content: z.discriminatedUnion('kind', [
@@ -413,6 +414,15 @@ export const getFormLinkContext = {
       z.strictObject({ kind: z.literal('consent'), consent: PublicConsentSchema })
     ])
   })
+};
+
+/**
+ * D227, D229: one page of the document of a consent link, as the app drew it (a JPEG, base64). Only an open link to a
+ * consent with a document serves its pages; anything else is NOT_FOUND.
+ */
+export const getConsentPage = {
+  input: z.strictObject({ token: Token, page: z.number().int().min(0).max(CONSENT.documentPages - 1) }),
+  output: z.strictObject({ contentType: z.literal('image/jpeg'), data: z.string() })
 };
 
 // MARK: - Portal

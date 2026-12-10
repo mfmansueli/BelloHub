@@ -39,6 +39,10 @@ final class FormLinkService {
     @ObservationIgnored private var generation = 0
     /// The generation of the latest `load`.
     @ObservationIgnored private var askedIn = 0
+    /// When the server was last asked which links were opened, so a burst of loads asks once.
+    @ObservationIgnored private var openingsReadAt: Date?
+    /// How often the openings are asked at most (P6): the record says "opened" within a minute of the next load.
+    static let openingsInterval: TimeInterval = 60
 
     init(
         vault: VaultService, inbox: any InboxRepository, queue: OutboundQueue?,
@@ -91,6 +95,34 @@ final class FormLinkService {
         hasLoaded = true
         for link in links where FormLinkRules.awaitsCancellation(link, now: now()) { sendCancellation(of: link) }
         await forgetStaleAttempts(repository)
+        await readOpenings(started, repository: repository)
+    }
+
+    /// P6 (D230): asks the server which waiting links the client opened and keeps when, in her vault (a time only).
+    /// Best effort and at most once a minute: offline, or with a server that predates it, nothing changes and the
+    /// links simply show no "opened".
+    private func readOpenings(_ started: Int, repository: any ClientRecordRepository) async {
+        let moment = now()
+        if let last = openingsReadAt, moment.timeIntervalSince(last) < Self.openingsInterval { return }
+        let asked = FormLinkRules.awaitingOpening(links, now: moment)
+        guard !asked.isEmpty else { return }
+        openingsReadAt = moment
+        var opened: [String: Date] = [:]
+        for start in stride(from: 0, to: asked.count, by: FormLinkRules.openingsPerCall) {
+            let ids = asked[start..<min(start + FormLinkRules.openingsPerCall, asked.count)].map(\.wireID)
+            guard let answer = try? await inbox.formLinkOpenings(linkIds: ids) else { return }
+            opened.merge(answer) { first, second in min(first, second) }
+        }
+        guard started == generation else { return }
+        for link in asked {
+            guard let at = opened[link.wireID] else { continue }
+            let current = self.link(id: link.id) ?? link
+            let marked = FormLinkRules.opened(current, at: at)
+            guard marked != current, (try? await repository.save(marked)) != nil, started == generation else {
+                continue
+            }
+            replace(marked)
+        }
     }
 
     /// Fire-and-forget, for a new answer that arrived (`MailboxService`) and for the app coming back.

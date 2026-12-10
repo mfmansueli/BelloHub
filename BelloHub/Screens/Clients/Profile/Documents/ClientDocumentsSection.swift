@@ -26,6 +26,10 @@ struct ClientDocumentsSection: View {
     @State private var showsAdd = false
     @State private var keptFilter: ClientDocumentKind?
     @Environment(NotificationService.self) private var notifications: NotificationService?
+    /// Its revision moves when something was filed from outside this section (client mode, P4, saves through
+    /// `ClientModeSaver`, which reloads it; a consent signed by link whose signed copy was opened, D231), so the papers
+    /// are read again.
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(\.locale) private var locale
 
     init(
@@ -56,6 +60,7 @@ struct ClientDocumentsSection: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clientRecord.documents")
             .task { await health.load() }
+            .onChange(of: responses?.revision) { health.reload() }
             .modifier(AddChoicesPresenter(
                 isPresented: $showsAdd, title: "clientRecord.documents.add.title",
                 identifier: "clientRecord.documents.add", groups: addGroups
@@ -200,7 +205,21 @@ struct ClientDocumentsSection: View {
                 picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: askSignature
             ))
         }
-        let here = [
+        var here: [AddChoice] = []
+        if let fillHere = actions.fillHere {
+            // F7 (P4): done now, on her iPhone, in client mode; first in "On your iPhone".
+            here.append(AddChoice(
+                id: "clientRecord.documents.fillForm", title: Text("clientRecord.documents.fillForm"),
+                detail: Text("clientRecord.documents.add.fillForm.detail"),
+                picture: .init(icon: ClientDocumentKind.form.icon, area: .forms), perform: { fillHere(.questions) }
+            ))
+            here.append(AddChoice(
+                id: "clientRecord.documents.signConsent", title: Text("clientRecord.documents.signConsent"),
+                detail: Text("clientRecord.documents.add.signConsent.detail"),
+                picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: { fillHere(.consent) }
+            ))
+        }
+        here += [
             AddChoice(
                 id: "clientRecord.documents.addConsent", title: Text("clientRecord.documents.signedPaper"),
                 detail: Text("clientRecord.documents.add.signedPaper.detail"),
@@ -230,7 +249,7 @@ struct ClientDocumentsSection: View {
         case .healthForm(let form): actions.openForm(form.id)
         case .answer(let answer): actions.openAnswer(answer.id)
         case .consent(let consent):
-            if consent.source == .link, let openCopy = actions.openConsentCopy { openCopy(consent.id) } else {
+            if consent.source.isSignedByClient, let openCopy = actions.openConsentCopy { openCopy(consent.id) } else {
                 health.open(consent)
             }
         case .patchTest(let test): health.open(test)

@@ -136,21 +136,21 @@ struct ClientHealthViewModelTests {
         #expect(other.model.headerLine == "Health form")
     }
 
-    @Test("With no form there are no rows and no review status, and the review period is the default 12 months")
+    @Test("With no form there are no rows and no review status, and the review period is the default 6 months (D246)")
     func noForm() async throws {
         let rig = try await makeRig()
 
         await rig.model.load()
 
         #expect(rig.model.forms.isEmpty && rig.model.answerRows.isEmpty && rig.model.reviewStatus == nil)
-        #expect(rig.model.reviewMonths == 12)
+        #expect(rig.model.reviewMonths == 6)
     }
 
     @Test("The review is current until exactly the period ends, then due (the boundary in the business time zone)")
     func reviewBoundary() async throws {
         let zone = "America/Sao_Paulo"
         let signed = TestClock.date("2026-09-12 14:00", zone: zone)
-        let due = TestClock.date("2027-09-12 14:00", zone: zone)
+        let due = TestClock.date("2027-03-12 14:00", zone: zone)
 
         for (now, expected) in [
             (due.addingTimeInterval(-1), HealthReviewStatus.current(dueAt: due)),
@@ -238,7 +238,7 @@ struct ClientHealthViewModelTests {
             Issue.record("a paper form signed 20 days ago is current")
             return
         }
-        #expect(dueAt > TestClock.days(330) && dueAt < TestClock.days(350))
+        #expect(dueAt > TestClock.days(150) && dueAt < TestClock.days(170))
     }
 
     @Test("An unsigned paper form does not count; with only that, the old answered form decides")

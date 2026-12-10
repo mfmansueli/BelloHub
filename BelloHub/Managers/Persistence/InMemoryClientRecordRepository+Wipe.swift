@@ -18,6 +18,8 @@ extension InMemoryClientRecordRepository {
         credentialsByID = [:]
         recordsByID = [:]
         correctionsByID = [:]
+        recordConflictsByID = [:]
+        sharedEntriesByID = [:]
         incidentsByID = [:]
         checkinsByID = [:]
         photosByID = [:]

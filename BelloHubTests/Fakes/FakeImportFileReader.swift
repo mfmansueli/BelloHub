@@ -12,14 +12,14 @@ import UniformTypeIdentifiers
 final class FakeImportFileReader: ImportFileReading, Sendable {
     private struct State {
         var text = ""
-        var error: ImportFileError?
+        var error: (any Error)?
         var read: [URL] = []
         var preset: URL?
     }
 
     private let state = OSAllocatedUnfairLock(initialState: State())
 
-    init(text: String = "", error: ImportFileError? = nil, presetFile: URL? = nil) {
+    init(text: String = "", error: (any Error)? = nil, presetFile: URL? = nil) {
         state.withLock {
             $0.text = text
             $0.error = error
@@ -32,7 +32,7 @@ final class FakeImportFileReader: ImportFileReading, Sendable {
         set { state.withLock { $0.text = newValue } }
     }
 
-    var error: ImportFileError? {
+    var error: (any Error)? {
         get { state.withLock { $0.error } }
         set { state.withLock { $0.error = newValue } }
     }
@@ -42,7 +42,7 @@ final class FakeImportFileReader: ImportFileReading, Sendable {
     var presetFile: URL? { state.withLock { $0.preset } }
 
     func readText(at url: URL) async throws -> String {
-        let (text, error) = state.withLock { state -> (String, ImportFileError?) in
+        let (text, error) = state.withLock { state -> (String, (any Error)?) in
             state.read.append(url)
             return (state.text, state.error)
         }

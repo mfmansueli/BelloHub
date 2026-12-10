@@ -33,6 +33,8 @@ struct ClientsTabView: View {
     @State private var sheet: Sheet?
     /// "Save and book": New appointment opens for this client once the new-client sheet is gone (one sheet at a time).
     @State private var booksNext: UUID?
+    /// A30 (D237): the client she just saved; her record offers the health form until she sends it or says later.
+    @State private var healthFormFor: UUID?
 
     var body: some View {
         NavigationStack(path: pathBinding) {
@@ -79,7 +81,8 @@ struct ClientsTabView: View {
             ClientProfileView(
                 clientID: clientID, vault: vault, profile: profile, onOpen: { path.append($0) },
                 onRecord: { path.append($0) }, onRecordSheet: { recordSheet = $0 },
-                onVisitFlow: { visitFlow = $0 }, onAgendaSheet: { agendaSheet = $0 }
+                onVisitFlow: { visitFlow = $0 }, onAgendaSheet: { agendaSheet = $0 },
+                onHealthFormStep: healthFormFor == clientID ? { healthFormFor = nil } : nil
             )
         case .edit(let clientID):
             ClientEditView(
@@ -135,7 +138,10 @@ struct ClientsTabView: View {
     /// A new client opens her profile; anything else the sheet ended with just closes it.
     private func didFinishAdding(_ finish: ClientFormViewModel.Finish) {
         sheet = nil
-        if case .registered(let clientID) = finish { path.append(ClientsRoute.profile(clientID: clientID)) }
+        if case .registered(let clientID) = finish {
+            healthFormFor = clientID
+            path.append(ClientsRoute.profile(clientID: clientID))
+        }
     }
 
     /// Saving or restoring goes back to the profile; archiving leaves the profile of someone now out of the lists,

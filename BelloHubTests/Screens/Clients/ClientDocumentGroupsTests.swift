@@ -9,7 +9,10 @@ import Testing
 
 @Suite("ClientDocumentGroups")
 struct ClientDocumentGroupsTests {
-    private let link = ClientFormLinkStatus(id: "l1", formTitle: "Skin", isShared: true, at: TestClock.days(-1))
+    private let link = ClientFormLinkStatus(
+        id: "l1", formTitle: "Skin", isShared: true, at: TestClock.days(-1),
+        link: makeFormLink(createdAt: TestClock.days(-1), sharedAt: TestClock.days(-1))
+    )
 
     private func answer(_ daysAgo: Int, reviewed: Bool) -> ClientFormAnswerLine {
         ClientFormAnswerLine(
@@ -62,5 +65,18 @@ struct ClientDocumentGroupsTests {
         #expect(found.waiting == [.patchTest(waiting)])
         #expect(found.toSee == [.file(sent)])
         #expect(found.kept == [.patchTest(read), .file(hers), .file(opened)])
+    }
+
+    @Test("A consent signed by link is to see until she opens it (D231); a paper and an opened one are kept")
+    func consentsByLink() {
+        let signed = makeConsentRecord(daysAgo: 1, source: .link)
+        let opened = makeConsentRecord(daysAgo: 2, source: .link, seenAt: TestClock.now)
+        let paper = makeConsentRecord(daysAgo: 3)
+        let found = ClientDocumentGroups(
+            links: [], forms: [], newFormIDs: [], answers: [],
+            papers: [.consent(paper), .consent(opened), .consent(signed)]
+        )
+        #expect(found.toSee == [.consent(signed)])
+        #expect(found.kept == [.consent(opened), .consent(paper)])
     }
 }

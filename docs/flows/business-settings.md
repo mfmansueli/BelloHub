@@ -34,7 +34,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
-| Forms (166) | 6.14 Forms library: answers to see, her forms (health form first) and drafts, templates, + menu; a form's own page (Send, Test, Edit, one line of answers and links with a filter, Duplicate, Archive with Undo); Share makes the link and opens the share sheet | yes | 🔧 wave 8, D163 | Create / Use / Edit / Send open the Pro sheet without a plan and come back to the same place (D121) |
+| Forms and consents (166) | 6.14 Forms and consents (D218): New form / New consent (gallery, D221), the paper door, answers to see, sections health form, forms, consents, drafts, archive; search in the bar; a form's detail (D219: Send, Usage, Edit, See it as your client does, answers and links) | yes | 🔧 P1 D218 | Subtitle "Questions and terms for your clients"; create / use / edit / send open the Pro sheet without a plan (D121) |
 | Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
@@ -111,6 +111,7 @@ Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:12
 | Contraindications picker (ServiceContraindicationsSection, ContraindicationPickerView) | pre-visit check | partly | 🟡 | Lines show in Before you start as text only (WORK-15) |
 | Remind me to take photos (ServiceRemindersSection.swift) | status line in the appointment's Before you start | yes | 🔧 b39df6d8 | Shows as a photo reminder in Before you start, where the photos are taken (BS-05, WORK-17) |
 | Share aftercare + template (23, 35) | the Aftercare message (`{aftercare}`) | yes | 🔧 ded76e96 | The Aftercare reply carries the service's text, and Saved offers Send aftercare (BS-06, WORK-04) |
+| Suggested: Consent menu (`ServiceSuggestedSection.swift`, F18) | "Before you start" in the visit and the appointment puts this consent first while the client has not signed it | yes | 🔧 P8 D247 | the aftercare switch and text moved here from reminders; app-only (never on the booking page) |
 | Requires patch test + hours (27, 48) | pre-visit check in the app; information on the booking page | yes | 🔧 9d0f432 | Published with the service: the page tells new clients about the patch test and never blocks (BS-11, SET-10, D62-12) |
 | Delete (121) | confirm, delete | yes | 🔧 f4e29450 | Same dialog as swipe delete; 🔧 5a9f92b did the count of upcoming appointments (SET-14), f4e29450 the waitlist count (wave 5 FT-09) |
 | Cancel (61) | dismiss | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" and swipe-down is off (`discardChangesDialog`, SET-14) |
@@ -319,16 +320,22 @@ Next step shown: Add in each list's header (D167); changes save at once - ✅
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
 ### 6.14 Forms library and a form's page  (Forms/, D163)
-Reached from: More, Forms.
-Purpose: her forms in one place; make one, send one, see who answered.
+Reached from: More, Forms and consents.
+Purpose: her forms and consents in one place; make one, send one, see who answered.
 Next step shown: the faces of who answered, under "To see" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | To see: faces (`Components/FormsToSeeSection.swift`) | that answer's review | yes | 🔧 D163 | |
-| Your forms: health form first, hers, drafts (`FormsLibraryList.swift`) | the health form below, or the form's page | yes | 🔧 D163 | |
-| Templates of her profession (`FormTemplateStrip.swift`) and + | the builder, full screen | yes | 🔧 D163 | Pro (D121) |
+| Sections: health form, forms, consents, drafts (`FormsLibraryList.swift`, `FormsLibrarySections`) | the health detail (A19-detalhe) or the form's detail (F6) | yes | 🔧 P1 D218 | Search is the bar's button |
+| New form / New consent (`FormsCreateButtons`, empty state `FormsNewCard`) | the gallery (`FormGallerySheet`): Blank first, templates by profession, preview, Use | yes | 🔧 P1 D221 | No consent template yet: New consent opens its editor at once. Pro (D121) |
+| From your own paper (`IntelligenceButton`) | a native menu Scan / Photos / Files (F1-ia), then the read and the review (F3b, F3c) | yes | 🔧 P2 D225 | Apple Intelligence symbol only where available; Scan only with the document camera; cancelling a picker stays here |
+| The import review (`FormImportReviewView`, `FormImportHealthReviewView`) | Type (`MenuRow`, suggested by `FormImportKindRules`), items with their paper words, Not used (a tap makes a question), Add (Question, Section, Photos, Files, Signature); Save opens the item's detail | yes | 🔧 P2 D225 | Consent as the type opens the consent editor (F5c) |
+| Consent editor from paper (`ConsentPaperSourceSection`, `ConsentPaperFindingsSection`) | Scan paper / From a file on a new empty consent (F5a); the words as printed, Words to check (fix or Keep as it is), Found on the paper, not copied (F5c) | yes | 🔧 P2 D226 | OCR plus cleanup only, never AI (`ConsentPaperRules`, `ConsentPaperWords`) |
+| Consent editor: text or document (`ConsentEditorView`, `ConsentDocumentSection`, `ConsentSigningSection`) | "Write the text" / "Attach a document" (F5a, F5b): a PDF or photo drawn into at most 10 pages, View / Replace; full name and signature always; initials on every page (document), selfie, image use in her words | yes | 🔧 P3 D227 | The pages are kept in the vault and sent once (`putConsentPages`) before a link |
+| Save a new version (`ConsentNewVersionSheet`, A24a) | "Save version N?" with how many signed an earlier one and "Ask them for the new version" | yes | 🔧 P3 D228 | Only when what is signed changed; the selfie and initials change the version in place |
+| A consent's Versions (`ConsentVersionsView`, A24b) | each version, who signed it by link and when, "Signed" / "New version" | yes | 🔧 P3 D228 | F13's "New version" card before the visit (F15b) is P8's; the rule is `ConsentVersionRules` |
 | Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
-| A form's page: Send, Test, Edit, one line of answers and links with Filter (`Page/FormPageLine.swift`) | send sheet, test, builder, answer, link status | yes | 🔧 D163 | D144-15 changed |
+| A form's detail (F6): Send, Usage, Edit, See it as your client does, one line of answers and links with Filter (`Page/FormPageLine.swift`) | "Who is it for?" then her chat (D220), builder, test, answer, link status | yes | 🔧 P1 D219, P4 D240 | "Fill in here" beside Send: "Who is it for?", then client mode on her iPhone (F9b–F9h); the health form keeps Send alone (FormPageUITests) |
 States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).
 
 ### 6.14a The health form's questions  (Health/FormTemplates/)

@@ -89,7 +89,7 @@ extension PrototypeShotsUITests {
     func walkMailbox() {
         walk(["-uiSeed", "onboarded", "-uiInbox", "mailbox"]) { screen in
             screen.tab(3)
-            let imported = screen.app.element(withPrefix: "alerts.mailbox.imported.")
+            let imported = screen.app.element(withPrefix: "alerts.answers.health.")
             screen.shot("AL-17", imported, named: "an imported form", timeout: 30)
             let reaction = element(endingIn: ".logReaction", screen)
             if reaction.waitToExist(timeout: 15) { screen.app.bringIntoView(reaction) }

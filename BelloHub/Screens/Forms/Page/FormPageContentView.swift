@@ -5,11 +5,14 @@
 
 import SwiftUI
 
-/// The form's name and what it is, Send, Test and Edit as round actions, and one line of its answers and links (D163,
-/// F3). Duplicate, Archive and (never sent) Delete are in the menu. Without Pro everything reads: Send says when it
-/// comes back and Test stays open.
+/// The detail of one form or consent (F6, D219): its name and what it is, Send as the main action, its usage, then
+/// Edit and "See it as your client does", and one line of its answers and links (D163, F3). Duplicate, Archive and
+/// (never sent) Delete are in the ··· menu (A25). Without Pro everything reads: Send says when it comes back and the
+/// client's view stays open. "Fill in here" sits beside Send: client mode on her iPhone (P4).
 struct FormPageContentView: View {
     @State private var viewModel: FormPageViewModel
+    /// The service she tapped under "Suggested in services": its editor opens (`serviceChoiceActions`).
+    @State private var serviceRequest: CatalogChoiceRequest?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
 
@@ -25,6 +28,9 @@ struct FormPageContentView: View {
                     if let message = viewModel.errorMessage {
                         ErrorNotice(message: message, actionTitle: "health.retry", action: viewModel.reload)
                     }
+                    if let usage = viewModel.usage { FormUsageSection(usage: usage, isConsent: form.kind == .consent) }
+                    moreRows(form)
+                    if form.kind == .consent, !viewModel.suggestingServices.isEmpty { suggestedServices }
                     FormPageLine(answers: viewModel.answers, links: viewModel.linkList) { row in
                         viewModel.host.route = .review(clientID: row.clientID, responseID: row.id)
                     } openLink: { link in
@@ -53,6 +59,9 @@ struct FormPageContentView: View {
         .refreshable { await viewModel.load() }
         .onChange(of: viewModel.isDeleted) { _, isDeleted in if isDeleted { dismiss() } }
         .formsHost(viewModel.host)
+        .serviceChoiceActions($serviceRequest, idPrefix: "formPage.services") {
+            Task { await viewModel.loadServices() }
+        }
     }
 
     // MARK: - Header
@@ -68,8 +77,16 @@ struct FormPageContentView: View {
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("formPage.header")
-            if form.isArchived { archivedNotice }
-            RoundActionRow(actions: roundActions(form))
+            if form.isArchived {
+                archivedNotice
+            } else {
+                FormDetailActions(
+                    sendTitle: form.kind == .consent ? "consentSend.short" : "forms.page.sendShort",
+                    sendHint: form.kind == .consent ? "consentSend.row.send" : "forms.page.send",
+                    isLocked: viewModel.isLocked, identifier: "formPage",
+                    onSend: { viewModel.host.send(form) }, onFillHere: { viewModel.host.fillHere(form) }
+                )
+            }
             if viewModel.isLocked, !form.isArchived {
                 Text("forms.page.sendLocked")
                     .font(Typography.footnote)
@@ -86,32 +103,70 @@ struct FormPageContentView: View {
         }
     }
 
-    /// Send, Test, Edit: the next step first. Archived, only Test; without Pro, Send has its lock and Edit is not
-    /// offered.
-    private func roundActions(_ form: CustomForm) -> [RoundAction] {
-        var actions: [RoundAction] = []
-        if !form.isArchived {
-            actions.append(RoundAction(
-                id: "formPage.send", icon: viewModel.isLocked ? .lock : .send,
-                title: Text(form.kind == .consent ? "consentSend.short" : "forms.page.sendShort"),
-                isMain: !viewModel.isLocked,
-                hint: Text(form.kind == .consent ? "consentSend.row.send" : "forms.page.send")
-            ) { viewModel.host.send(form) })
+    /// Edit and "See it as your client does" (F6). Archived or without Pro, Edit is not offered; a consent has no
+    /// questions to try, its editor shows its words (D188 G).
+    @ViewBuilder
+    private func moreRows(_ form: CustomForm) -> some View {
+        let edits = !form.isArchived && !viewModel.isLocked
+        if edits || form.kind == .questions || form.kind == .consent {
+            ListCard {
+                if edits {
+                    Button { viewModel.host.edit(form) } label: {
+                        SettingsRow(
+                            icon: .pencil, area: .forms, title: Text("forms.action.edit"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("forms.page.edit.hint"))
+                    .accessibilityIdentifier("formPage.edit")
+                }
+                if form.kind == .consent {
+                    Button { viewModel.host.showVersions(form) } label: {
+                        SettingsRow(
+                            icon: .history, area: .forms, title: Text("consentVersions.title"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("consentVersions.hint"))
+                    .accessibilityIdentifier("formPage.versions")
+                }
+                if form.kind == .questions {
+                    Button { viewModel.host.test(form) } label: {
+                        SettingsRow(
+                            icon: .play, area: .forms, title: Text("forms.detail.seeAsClient"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint"))
+                    .accessibilityIdentifier("formPage.test")
+                }
+            }
+            .environment(\.isOnMist, false)
         }
-        // A consent has no questions to try: its editor shows its words (D188 G).
-        if form.kind == .questions {
-            actions.append(RoundAction(
-                id: "formPage.test", icon: .play, title: Text("forms.action.test"),
-                hint: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
-            ) { viewModel.host.test(form) })
+    }
+
+    /// F6 "Suggested in services" (D251): each service whose "Suggested" consent is this one opens its editor, where
+    /// she changes the suggestion.
+    private var suggestedServices: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "formPage.suggestedIn")
+            ListCard {
+                ForEach(viewModel.suggestingServices) { service in
+                    Button { serviceRequest = .edit(service.id) } label: {
+                        SettingsRow(
+                            icon: .scissors, area: .rest, title: Text(verbatim: service.name),
+                            subtitle: service.isActive ? nil : Text("formPage.suggestedIn.off"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("formPage.suggestedIn.hint"))
+                    .accessibilityIdentifier("formPage.suggestedIn.\(service.id.uuidString)")
+                }
+            }
+            .environment(\.isOnMist, false)
         }
-        if !form.isArchived, !viewModel.isLocked {
-            actions.append(RoundAction(
-                id: "formPage.edit", icon: .pencil, title: Text("forms.action.edit"),
-                hint: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
-            ) { viewModel.host.edit(form) })
-        }
-        return actions
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("formPage.suggestedIn")
     }
 
     private var archivedNotice: some View {

@@ -15,14 +15,15 @@ extension FormBuilderViewModel {
         editedQuestion = QuestionEdit(question: blank, original: blank, number: nil)
     }
 
-    /// A tile or the Add menu: a question opens on one choice, photos and files open their request.
+    /// A tile or the Add menu: a question opens on one choice, photos and files open their request, a section and a
+    /// signature open the question's editor on their words (D225).
     func add(_ item: FormItemKind) {
-        guard let kind = item.requestKind else {
+        guard item != .question else {
             addQuestion()
             return
         }
-        guard !isReadOnly, let request = FormRequestLimits.newRequest(kind, in: draft.questions) else { return }
-        editedQuestion = QuestionEdit(question: request, original: request, number: nil)
+        guard !isReadOnly, let new = FormItemRules.newItem(item, in: draft.questions) else { return }
+        editedQuestion = QuestionEdit(question: new, original: new, number: nil)
     }
 
     /// Duplicate, only while the copy still fits: a request's copy counts its photos or files again.
@@ -30,10 +31,9 @@ extension FormBuilderViewModel {
         canAddQuestion && FormRequestRules.canAdd(FormRequestRules.itemCount(of: question), to: draft.questions)
     }
 
-    /// Whether the tile or menu item of this kind still adds something.
+    /// Whether the tile or menu item of this kind still adds something (`FormItemRules`: the server's caps).
     func canAdd(_ item: FormItemKind) -> Bool {
-        guard let kind = item.requestKind else { return canAddQuestion }
-        return FormRequestLimits.canAdd(kind, to: draft.questions)
+        FormItemRules.canAdd(item, to: draft.questions)
     }
 
     /// The counts a request's stepper offers, the rest of the form counted.

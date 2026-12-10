@@ -10,6 +10,10 @@ import { expect, open, tap, test, type Mock } from './support';
 const HOUR = 60;
 
 async function scan(page: Page, label: string): Promise<void> {
+  // `open` waits for <main>, which is there before the page's content: a page still fetching (the paused page, in
+  // Arabic, once) showed only its skeleton, and axe reported "no level-one heading". Every page and sheet scanned here
+  // has its title, so the scan starts once it is drawn.
+  await expect(page.locator('h1').filter({ visible: true }).first(), `the title of ${label}`).toBeVisible();
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
   const found = results.violations.map(
     (violation) =>

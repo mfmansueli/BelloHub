@@ -1,0 +1,16 @@
+{
+  "addr.title": "Adresiniz",
+  "addr.street": "Cadde, sokak ve numara",
+  "addr.extra": "Daire, kat",
+  "addr.area": "Mahalle",
+  "addr.city": "Şehir",
+  "addr.postal": "Posta kodu",
+  "addr.required": "Bu alanı doldurun.",
+  "addr.postalInvalid": "Posta kodunu kontrol edin.",
+  "addr.sealed": "Adresiniz mühürlenir: yalnızca {name} okuyabilir.",
+  "addr.outside": "Bu adres {name} kişisinin bölgesi dışında olabilir. {name} size bilgi verir.",
+  "addr.notSent": "Adresiniz {name} kişisine ulaşmadı.",
+  "addr.change": "Adresi değiştir",
+  "addr.notes": "Adres tarifi",
+  "addr.remember": "Bu cihazda hatırla"
+}

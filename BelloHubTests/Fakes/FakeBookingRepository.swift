@@ -26,6 +26,9 @@ actor FakeBookingRepository: BookingRepository {
     private(set) var compromisedFlags: [Bool] = []
     private var delay: Duration?
     private var servedKeyOverride: InboxPublicKey?
+    private var servedPageOverride: ServedPage?
+    /// The server's time of the last publish: each publish moves it on by a second.
+    private(set) var pageUpdatedAt = TestClock.now
     private(set) var servedKeyReads = 0
 
     func setAnswer(_ answer: SlugAvailability, for slug: String) {
@@ -69,9 +72,13 @@ actor FakeBookingRepository: BookingRepository {
         accountSlug = slug
     }
 
-    func publishProfile(_ request: PublishProfileRequest) async throws {
+    @discardableResult
+    func publishProfile(_ request: PublishProfileRequest) async throws -> Date? {
         try await enter("publishProfile", nil)
         profiles.append(request)
+        servedPageOverride = nil
+        pageUpdatedAt = pageUpdatedAt.addingTimeInterval(1)
+        return pageUpdatedAt
     }
 
     func publishAvailability(_ request: PublishAvailabilityRequest) async throws {
@@ -91,6 +98,23 @@ actor FakeBookingRepository: BookingRepository {
         servedKeyReads += 1
         if let servedKeyOverride { return servedKeyOverride }
         return profiles.last?.profile.inboxKey
+    }
+
+    /// The page as published, or `servedPageOverride` (her other iPhone published it, D204). Not recorded in `calls`.
+    func servedPage(slug: String) async throws -> ServedPage? {
+        if let servedPageOverride { return servedPageOverride }
+        return profiles.last.map {
+            ServedPage(
+                slug: accountSlug ?? slug, inboxKey: $0.profile.inboxKey,
+                acceptingBookings: $0.profile.booking.acceptingBookings, pausedUntil: $0.profile.booking.pausedUntil,
+                updatedAt: pageUpdatedAt
+            )
+        }
+    }
+
+    /// Makes the server serve this page, as when her other iPhone published it (D204).
+    func setServedPage(_ page: ServedPage?) {
+        servedPageOverride = page
     }
 
     /// Makes the page serve this key whatever was published (nil = honest server).

@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The switches of the service form: before and after photos, aftercare (with the words she shares) and the patch test
-/// (with how long before the first visit it is asked for). The extra controls appear only while their switch is on.
+/// The switches of the service form: before and after photos and the patch test (with how long before the first visit
+/// it is asked for). The extra controls appear only while their switch is on. Aftercare moved to "Suggested" with the
+/// consent (`ServiceSuggestedSection`, F18).
 struct ServiceRemindersSection: View {
     @Binding var draft: ServiceDraft
     let formatters: Formatters
@@ -21,22 +22,12 @@ struct ServiceRemindersSection: View {
                     isOn: $draft.remindsPhotos, identifier: "serviceEditor.photosToggle"
                 )
                 ToggleRow(
-                    title: text("onb.service.aftercare"), subtitle: text("onb.service.aftercareHint"),
-                    isOn: $draft.sharesAftercare, identifier: "serviceEditor.aftercareToggle"
-                )
-                ToggleRow(
                     title: text("services.patch.title"), subtitle: patchHint,
                     isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle",
                     spokenSubtitle: SpokenLabel.join([patchHint], locale: locale)
                 )
             }
             if draft.requiresPatchTest { patchHours }
-            if draft.sharesAftercare {
-                BelloNoteField(
-                    title: Text("services.aftercare.template"), text: $draft.aftercareText,
-                    prompt: "services.aftercare.prompt", identifier: "serviceEditor.aftercareField"
-                )
-            }
         }
     }
 

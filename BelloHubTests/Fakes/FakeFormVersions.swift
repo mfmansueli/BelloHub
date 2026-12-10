@@ -15,6 +15,8 @@ final class FakeFormVersions: FormVersionProviding {
     private(set) var loads = 0
     /// Her forms cannot be read (a locked iPhone).
     var loadError: (any Error)?
+    /// The pages of her consent documents on this iPhone, by hash (D227).
+    var pages: [String: ConsentPageImage] = [:]
 
     init(forms: [CustomForm] = [makeSkinForm()], hasPro: Bool = true) {
         stored = forms
@@ -42,5 +44,9 @@ final class FakeFormVersions: FormVersionProviding {
         }
         if stored[index].usedAt == nil { stored[index].usedAt = formsNow }
         return stored[index]
+    }
+
+    func consentPage(sha256: String) async throws -> ConsentPageImage? {
+        pages[sha256]
     }
 }

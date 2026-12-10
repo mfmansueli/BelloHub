@@ -11,7 +11,7 @@ import Testing
 struct HelpTopicsTests {
     @Test("Every topic has a question and an answer in the catalog, in English and in Arabic")
     func topicsAreLocalized() throws {
-        #expect(HelpTopics.topics.count == 6)
+        #expect(HelpTopics.topics.count == 5)
         let english = try localizedBundle("en")
         let arabic = try localizedBundle("ar")
         for topic in HelpTopics.topics {
@@ -29,7 +29,6 @@ struct HelpTopicsTests {
     func answersLinkToTheirScreens() {
         let destinations = Dictionary(uniqueKeysWithValues: HelpTopics.topics.map { ($0.id, $0.destination) })
         #expect(destinations["whereData"] == .more(.privacy))
-        #expect(destinations["recoveryKey"] == .more(.recoveryKey))
         #expect(destinations["freeRegistrations"] == .more(.plan))
         #expect(destinations["bookingLink"] == .more(.bookingPage))
         #expect(destinations["export"] == .more(.exportAll))

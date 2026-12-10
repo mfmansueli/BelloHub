@@ -18,7 +18,10 @@ struct RecordTimelineBuilderTests {
             waitingCheckins: [makeCheckinMessage(id: "w", clientID: UUID(), receivedAt: TestClock.days(-1))],
             forms: [form],
             newFormIDs: [form.id],
-            links: [ClientFormLinkStatus(id: "l", formTitle: "Skin", isShared: true, at: TestClock.days(-3))]
+            links: [ClientFormLinkStatus(
+                id: "l", formTitle: "Skin", isShared: true, at: TestClock.days(-3),
+                link: makeFormLink(createdAt: TestClock.days(-3), sharedAt: TestClock.days(-3))
+            )]
         )
     }
 

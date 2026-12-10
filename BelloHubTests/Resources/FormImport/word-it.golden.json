@@ -1,0 +1,50 @@
+{
+    "file": "word-it.docx",
+    "source": "textPDF",
+    "title": "Scheda cliente – trattamento viso",
+    "items": [
+        {
+            "kind": "section",
+            "text": "Abitudini",
+            "level": 1
+        },
+        {
+            "kind": "number",
+            "text": "Quante ore dormi per notte?"
+        },
+        {
+            "kind": "yesNo",
+            "text": "Bevi alcolici?"
+        },
+        {
+            "kind": "multiple",
+            "text": "Quali prodotti usi sulla pelle?",
+            "options": [
+                "Detergente",
+                "tonico",
+                "siero",
+                "crema solare"
+            ]
+        },
+        {
+            "kind": "section",
+            "text": "Pelle",
+            "level": 1
+        },
+        {
+            "kind": "single",
+            "text": "Come definiresti la tua pelle?",
+            "options": [
+                "Secca",
+                "Grassa",
+                "Mista",
+                "Normale"
+            ]
+        },
+        {
+            "kind": "text",
+            "text": "Hai notato macchie o rossori? Descrivi",
+            "input": "long"
+        }
+    ]
+}

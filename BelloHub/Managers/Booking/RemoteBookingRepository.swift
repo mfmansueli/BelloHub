@@ -34,8 +34,10 @@ struct RemoteBookingRepository: BookingRepository {
         let _: SlugRequest = try await perform("claimSlug", SlugRequest(slug: slug), invalidIsSlug: true)
     }
 
-    func publishProfile(_ request: PublishProfileRequest) async throws {
-        let _: Published = try await perform("publishProfile", request)
+    @discardableResult
+    func publishProfile(_ request: PublishProfileRequest) async throws -> Date? {
+        let published: Published = try await perform("publishProfile", request)
+        return published.updatedAt
     }
 
     func publishAvailability(_ request: PublishAvailabilityRequest) async throws {
@@ -49,9 +51,18 @@ struct RemoteBookingRepository: BookingRepository {
     }
 
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
+        try await servedPage(slug: slug)?.inboxKey
+    }
+
+    func servedPage(slug: String) async throws -> ServedPage? {
         do {
             let page: PublicPage = try await client.call("getPublicPage", SlugRequest(slug: slug))
-            return page.profile.inboxKey
+            let booking = page.profile.booking
+            return ServedPage(
+                slug: page.profile.slug ?? slug, inboxKey: page.profile.inboxKey,
+                acceptingBookings: booking?.acceptingBookings ?? false, pausedUntil: booking?.pausedUntil,
+                updatedAt: page.profile.updatedAt
+            )
         } catch ServerError.notFound {
             // No page at that address yet.
             return nil
@@ -117,9 +128,18 @@ struct RemoteBookingRepository: BookingRepository {
         let keyId: String
     }
 
-    /// Only the key of the public page; every other field is ignored.
+    /// Only the address, the key, the booking switch and the time of the public page; every other field is ignored.
     private struct PublicPage: Decodable { let profile: PublicPageProfile }
-    private struct PublicPageProfile: Decodable { let inboxKey: InboxPublicKey? }
+    private struct PublicPageProfile: Decodable {
+        let slug: String?
+        let inboxKey: InboxPublicKey?
+        let booking: PublicPageBooking?
+        let updatedAt: Date?
+    }
+    private struct PublicPageBooking: Decodable {
+        let acceptingBookings: Bool
+        let pausedUntil: Date?
+    }
 
     private struct Keyring: Decodable {
         let keyring: [KeyringEntry]

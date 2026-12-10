@@ -29,9 +29,25 @@ extension SwiftDataClientRecordRepository {
     }
 
     func save(_ record: TreatmentRecord) throws {
+        let existing = try self.record(id: record.id)
         // The lock and draft rules live in one place for both repositories.
-        let stored = try TreatmentRecordSaveRule.stored(record, existing: try self.record(id: record.id), now: clock())
+        var stored = try TreatmentRecordSaveRule.stored(record, existing: existing, now: clock())
+        // Another device saved this visit after it was opened here: its version is kept for her to choose (D209).
+        if let existing, RecordConflictRules.replacesAnotherDevice(record, over: existing, device: device) {
+            try upsert(RecordConflict(id: UUID(), recordID: existing.id, other: existing, replacedAt: clock()))
+        }
+        stored.saveStamp = RecordSaveStamp(revision: UUID(), device: device)
         try upsert(stored)
+        try commit()
+    }
+
+    func recordConflicts(for recordID: UUID) throws -> [RecordConflict] {
+        try values(RecordConflict.self, from: items(kind: .recordConflict, ownerID: recordID))
+            .sorted { $0.replacedAt < $1.replacedAt }
+    }
+
+    func deleteRecordConflict(id: UUID) throws {
+        try deleteEveryCopy(kind: .recordConflict, id: id)
         try commit()
     }
 
@@ -40,7 +56,8 @@ extension SwiftDataClientRecordRepository {
         let record = try value(TreatmentRecord.self, from: found)
         guard record.isDraft else { throw VaultRepositoryError.recordLocked }
         let photos = try items(kind: .photo, ownerID: record.clientID).filter { $0.secondaryID == id }
-        delete([found] + photos)
+        let conflicts = try items(kind: .recordConflict, ownerID: id)
+        delete(try copies(kind: .treatmentRecord, id: id) + photos + conflicts)
         try commit()
     }
 
@@ -139,7 +156,7 @@ extension SwiftDataClientRecordRepository {
     }
 
     func deletePhoto(id: UUID) throws {
-        if let found = try item(kind: .photo, id: id) { delete([found]) }
+        try deleteEveryCopy(kind: .photo, id: id)
         try commit()
     }
 }

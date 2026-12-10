@@ -1,5 +1,7 @@
-// Cl-10: the control for one question of her own form: a text box, a number field, or a list with a check (radios,
-// or checkboxes for multiple). Photo and file requests have their own steps (requests/PhotoStep, requests/FileStep).
+// Cl-10: the control for one question of her own form: a text box (one line for a date, a phone or an e-mail), a
+// number field, or a list with a check (radios, or checkboxes for multiple) with an optional "Details" box under it
+// when her form asks for one. Photo and file requests have their own steps (requests/PhotoStep, requests/FileStep),
+// and so does a signature (SignatureStep).
 
 import type { JSX } from 'preact';
 
@@ -9,7 +11,7 @@ import { TextArea, TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { optionLabel } from './answerLines';
-import { fixedAnswer, isChoice, toggleOption, type Problem } from './customForm';
+import { DETAILS_LIMIT, fixedAnswer, isChoice, toggleOption, type Problem } from './customForm';
 
 interface AnswerProps {
   readonly question: PublicFormQuestion;
@@ -17,10 +19,13 @@ interface AnswerProps {
   readonly problem: Problem | null;
   readonly onChange: (value: string | readonly string[]) => void;
   readonly maxLength: number;
+  /** The few words after a choice, when the question asks for them. */
+  readonly details?: string;
+  readonly onDetails?: (value: string) => void;
 }
 
 /** The control for one question: a text box, a number field, or a list with a check (radios, or checkboxes for multiple). */
-export function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps): JSX.Element {
+export function Answer({ question, draft, problem, onChange, maxLength, details, onDetails }: AnswerProps): JSX.Element {
   const { t, locale } = useI18n();
   const error =
     problem === 'number'
@@ -30,6 +35,14 @@ export function Answer({ question, draft, problem, onChange, maxLength }: Answer
         : undefined;
   const text = typeof draft === 'string' ? draft : '';
 
+  if (question.kind === 'text' && (question.input === 'date' || question.input === 'phone' || question.input === 'email')) {
+    // A date stays words she types in her own way ("12/03/1990", "3 de março"): the app shows it as written.
+    const phone = question.input === 'phone';
+    const email = question.input === 'email';
+    return (
+      <TextField label={question.text} labelHidden value={text} onInput={onChange} type={phone ? 'tel' : email ? 'email' : 'text'} inputMode={phone ? 'tel' : email ? 'email' : 'text'} autoComplete={phone ? 'tel' : email ? 'email' : 'off'} sensitive maxLength={Math.min(maxLength, 120)} dir={phone || email ? 'ltr' : 'auto'} error={error} testId={`cl10-answer-${question.input}`} />
+    );
+  }
   if (question.kind === 'text') {
     return (
       <TextArea label={question.text} labelHidden value={text} onInput={onChange} placeholder={t('cl4.writeHere')} sensitive rows={4} maxLength={maxLength} error={error} testId="cl10-answer-text" />
@@ -62,6 +75,11 @@ export function Answer({ question, draft, problem, onChange, maxLength }: Answer
             />
           ))}
         </OptionList>
+      ) : null}
+      {question.asksDetails === true && onDetails !== undefined ? (
+        <div class="mt-md">
+          <TextArea label={t('cl10.details')} value={details ?? ''} onInput={onDetails} optional sensitive rows={2} maxLength={DETAILS_LIMIT} testId="cl10-answer-details" />
+        </div>
       ) : null}
       {error === undefined ? null : (
         <p class="field-error" id="cl10-error" role="alert">

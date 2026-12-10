@@ -1,6 +1,9 @@
 {
   "bk4.waitJoined": "You are on the waiting list",
   "bk4.waitSub": "Join the waiting list and {name} will message you.",
+  "cl10.req.auth.err": "Tick the box to send your photos and files.",
+  "cl11.err.agree": "Tick the box to sign.",
+  "cl11.missing.agree": "the tick box",
   "cl11.selfie.frame": "Centre your face in the outline.",
   "cl6.reason.conflict": "Clash with another plan",
   "info.help.answerTime": "We reply within 5 working days.",

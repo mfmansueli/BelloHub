@@ -26,6 +26,8 @@ extension FormSendViewModel {
             String(interface: LocalizedStringResource("formSend.error.noHealthForm"))
         case .vaultUnavailable:
             String(interface: LocalizedStringResource("formSend.error.load"))
+        case .needsChanges:
+            String(interface: LocalizedStringResource("formSend.error.needsChanges"))
         case .server(.unreachable):
             String(interface: LocalizedStringResource("formSend.error.offline"))
         case .server(.notPublishedYet):
@@ -33,8 +35,19 @@ extension FormSendViewModel {
             String(interface: LocalizedStringResource("formSend.error.notPublished"))
         case .server(.busy):
             String(interface: LocalizedStringResource("inbox.error.busy"))
+        case .server(.rejected):
+            // The server refused what the link carries: trying again sends the same thing, so say what to do instead.
+            String(interface: LocalizedStringResource("formSend.error.refused"))
         case .server:
             String(interface: LocalizedStringResource("formSend.error.failed"))
         }
+    }
+}
+
+extension FormSendViewModel {
+    /// Back from fixing what was missing (her booking page, the health form): she can try again.
+    func problemMayBeFixed() {
+        problem = nil
+        Task { await reloadChoices(preferredID: selectedID) }
     }
 }

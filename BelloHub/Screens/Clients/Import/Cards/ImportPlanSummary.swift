@@ -39,12 +39,9 @@ struct ImportPlanSummary: View {
                     }
                 }
             }
+            // No "duplicates were not checked" line: Import reads her list again before it saves anyone and stops
+            // with the reason when it still cannot (`ImportProblem.listUnreadable`), so it would never be true.
             outcome
-            if !plan.checkedDuplicates {
-                Text("import.plan.unchecked").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .padding(.horizontal, Spacing.md)
-                    .accessibilityIdentifier("importClients.plan.unchecked")
-            }
         }
     }
 

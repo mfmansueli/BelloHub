@@ -1,0 +1,16 @@
+{
+  "addr.title": "Votre adresse",
+  "addr.street": "Rue et numéro",
+  "addr.extra": "Appartement, étage",
+  "addr.area": "Quartier",
+  "addr.city": "Ville",
+  "addr.postal": "Code postal",
+  "addr.required": "Remplissez ce champ.",
+  "addr.postalInvalid": "Vérifiez le code postal.",
+  "addr.sealed": "Votre adresse est scellée, lisible uniquement par {name}.",
+  "addr.outside": "C'est peut-être hors de la zone de {name}. {name} vous le dira.",
+  "addr.notSent": "Votre adresse n'est pas parvenue à {name}.",
+  "addr.change": "Modifier l'adresse",
+  "addr.notes": "Comment s'y rendre",
+  "addr.remember": "Mémoriser sur cet appareil"
+}

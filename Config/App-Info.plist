@@ -51,6 +51,13 @@
 	     AssistiveAccessTests checks it; the owner's device pass (H23 item 7) walks T3, T4 and T8 in that mode. -->
 	<key>UISupportsFullScreenInAssistiveAccess</key>
 	<true/>
+	<!-- D236: "Open in Maps" on a home visit offers Google Maps and Waze only when they are installed; canOpenURL answers
+	     only for the schemes listed here. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+		<string>waze</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<!-- Silent pushes wake the app to fetch sealed mailbox items (docs/06-PRIVACY-SECURITY.md section 3.5). -->

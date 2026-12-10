@@ -33,6 +33,7 @@ form (always free). Change it only together.
 | formVersion | number | health: the published intake form version when made (the page serves the current one) |
 | createdAt, expiresAt, purgeAt | Timestamp | expiresAt = createdAt + 30 d; purgeAt = expiresAt + 7 d |
 | answeredAt | Timestamp? | set in the submitSealed transaction |
+| openedAt | Timestamp? | P6 (D230): set by `getFormLinkContext` on the first opening of a link not answered; a time only; read by the owner with `getFormLinkOpens` |
 
 `inbox/{uid}/items/{itemId}` (InboxItemDoc) gains `formLinkId?: string`; `bookingId` is absent for an item that came
 through a form link. Account deletion deletes her form links.
@@ -69,7 +70,7 @@ Public (`access: 'token'`):
                    "options": [ { "id": "UUID", "text": "≤120" } ] } ] }
 ```
 
-≤ 50 questions, ≤ 20 options each; UUIDs in either case. yes/no carries the fixed option ids
+≤ 50 questions, ≤ 20 options each (raised by section 8); UUIDs in either case. yes/no carries the fixed option ids
 `F0F00000-0000-4000-8000-000000000001` (yes) and `…0002` (no) with empty text: the page says Yes/No in the reader's
 language. text and number questions have no options.
 
@@ -169,3 +170,128 @@ it is deleted when the app acknowledges the item, when the item expires (30 days
 whose they are). Each of hers is deleted with every item that came through it and their Storage objects, answered or
 not; ids that are not hers are ignored. The output counts `formLinks`. The app's wiring (send the ids when she deletes
 a client) is F4's. An account deletion already removes every link and object.
+
+### 7.6 A consent as her document, initials, image use (forms plan P3, D227 to D229)
+
+`PublicConsent` (7.2) gains three optional fields; the app (`PublicConsent`, `FormConsentText`), the functions
+(`contracts/forms.ts`, `config/limits.ts` `CONSENT`) and the page (`api/types.ts`, `api/parse.ts`) hold them:
+
+```json
+{ "consentID": "UUID", "version": 3, "title": "Chemical peel", "text": "", "textHash": "64 hex", "asksSelfie": false,
+  "imageUse": "her own words, <= 500",
+  "asksInitials": true,
+  "document": { "fileName": "termo-peeling.pdf", "pages": [ { "sha256": "64 hex", "width": 1240, "height": 1600 } ] } }
+```
+
+- `text` may be empty only beside a `document`; `asksInitials` rides only on a document; 1 to 10 pages, each a JPEG
+  of at most 1600 px and 600 KiB drawn once by the app (no metadata).
+- `textHash` covers everything signed (`consentContentHash`, Swift `ConsentTextHash.signed`): with no `imageUse` and
+  no `document` it is SHA-256 of `text` (7.2, unchanged); otherwise SHA-256 of `text`, then `"image-use"` and her
+  words, then `"page"` and each page's SHA-256 in order, joined by U+001E.
+- Pages: `putConsentPages` (owner, API.md 6.8) stores each page once under `consentPages/{uid}/{sha256}.jpg`;
+  `createFormLink` refuses a document whose pages it does not have (`NOT_FOUND`); `getConsentPage` (token, API.md 5.21)
+  serves one page of an open consent link by its place. A page is her template, not sealed (like her words); it goes
+  with her account.
+- `consentSignature` (7.3) gains, still schema 1: `initials?: [{ page: 0-9, at: ISO }]` (one per page of the document,
+  when it asks for them) and `imageUse?: boolean` (present only when the consent has `imageUse`: true = she ticked it,
+  false = she signed without it). An older app ignores both.
+- Release order: **functions first, then the page, then the app.** An older page never receives a consent with these
+  fields, because only the new app makes one; an older app never sends one.
+
+## 8. Form import fidelity (2026-12-07): sections, inputs, details, photo labels, signature
+
+Plan and criteria: `docs/plans/form-import-fidelity-2026-12.md`. The app (`PublicForm`, `CustomFormRules+Caps`), the
+functions (`contracts/forms.ts`, `config/limits.ts`) and the page (`api/parse.ts`, `routes/form/customForm.ts`) hold
+these shapes; change them together.
+
+### 8.1 Caps (section 4 and 7.1 as of now)
+
+| | Cap |
+|---|---|
+| Title / details | 120 / 1000 characters |
+| Questions (sections not counted) | 150, each ≤ 500 characters; a `signature` question's words ≤ 4000 |
+| Sections / signatures | 60 / 2 |
+| Options | 30 per question, ≤ 200 characters |
+| Photos per request / files / items per form | 1–6 / 1–3 / 20 |
+| Photo label | one per photo, ≤ 60 characters |
+| Whole published form | 512 KiB of UTF-8 JSON |
+| Sealed `form` answer | 192 KiB (page `PAYLOAD_LIMITS.form`, server `formBytes`) |
+
+The app checks the same caps before it asks for a link (`FormLinkError.needsChanges`, with what to change); a refusal
+by the server is `refused` ("the server did not accept this form"), never "try again". A refused call logs the field
+paths, never values.
+
+### 8.2 New fields on a published question
+
+```json
+{ "id": "UUID", "text": "A. History of your acne", "kind": "section", "isRequired": false, "options": [],
+  "section": { "level": 1 } }
+{ "id": "UUID", "text": "Your phone", "kind": "text", "isRequired": false, "options": [], "input": "long|date|phone|email" }
+{ "id": "UUID", "text": "Did your parents have acne?", "kind": "single", "isRequired": false,
+  "options": [ … ], "asksDetails": true }
+{ "id": "UUID", "text": "Photos today", "kind": "photo", "isRequired": true, "options": [],
+  "photo": { "purpose": "before", "count": 3, "showsTips": true, "labels": ["From the front", "Left side", "Right side"] } }
+{ "id": "UUID", "text": "I declare that …", "kind": "signature", "isRequired": true, "options": [] }
+```
+
+- `section` (level 1 or 2) is never answered, never required, never counted as a question; the page shows it above
+  the questions under it.
+- `input` rides only on `text`; absent is one line of text. The answer is text in every case.
+- `asksDetails` rides only on a choice (`single`, `multiple`, `yesNo`); the page adds an optional "Details" box.
+- `labels` say what each photo shows, at most one per photo.
+- `signature`: its `text` is the words signed, verbatim from her document. Her own blocks ("For office use",
+  `isForProfessional` in the app) are never published.
+- An older page drops a kind it does not know; an older app reads an unknown kind as text.
+
+### 8.3 Sealed `form` answer
+
+```json
+{ "questionID": "UUID", "value": { "choices": ["UUID"] }, "details": "≤ 300, optional" }
+{ "questionID": "UUID", "value": { "signature": { "name": "≤ 120", "png": "base64 PNG ≤ 64 KiB", "textHash": "64 hex" } } }
+```
+
+- Details without a choice travel as `{ "choices": [] }` with `details`: her words reach the professional.
+- `textHash` is SHA-256 of the question's text as published (UTF-8, lowercase hex, `ConsentTextHash`); the app shows
+  a signature only for the exact words it signed.
+
+## 9. Forms plan P9 (2026-12-10): the time of the answer (W8b, D254); the prefill by link is a proposal (W9, D253)
+
+The app, the functions and the page hold these shapes; change them together. Release order for 9.2: **functions
+first, then the page** (an older page ignores `answeredAt`; the app does not read it).
+
+### 9.1 Proposal, NOT BUILT: a health form link with the previous answers (W9)
+
+**Not built; needs the owner's decision** (privacy and legal, docs/06 section 3.7). Nothing of it exists in the
+server, the page or the app. The canvas (W9) shows a returning client's link opening with her last answers in place.
+
+Why it is held: the answers are clinical (class S, docs/06 section 1). Sending them to the client makes the link a
+**bearer credential** for her earlier health answers for up to 30 days: anyone the message is forwarded to, and every
+WhatsApp or iCloud chat backup (which keeps the whole URL, fragment included), could read them. That is a new outbound
+path for clinical data; today clinical data lives only in the vault and arrives only through the inbound sealed mailbox.
+
+The design worked out, for the decision:
+
+- **Sealing**: a random 256-bit key per link (never derived from the token or the id), kept sealed in her vault on the
+  link; the last answers as `{schema: 1, linkId, answers, details?, _pad}` in the intake payload's types, padded to
+  1 KiB, at most 32 KiB; AES-256-GCM (CryptoKit and WebCrypto, no new library), random 12-byte nonce, AAD
+  `bellohub/prefill/v1|<linkId lowercase>`; cross-implementation vectors in both test suites.
+- **Server**: `createFormLink` would take an opaque `prefill: { v: 1, iv, ct }` on a health link only; stored opaque,
+  served by `getFormLinkContext` only while unanswered, deleted in the `submitSealed` transaction that sets
+  `answeredAt`, gone with the link. The server never holds the key or an answer in the clear.
+- **Page**: opens the prefill in memory only, fills what the current form still asks, drops the rest, opens an empty
+  form on any failure, never stores, logs or sends the key.
+
+Options for where the key goes:
+
+1. **The address's fragment** (`#k=…`): one tap; the address alone opens the answers (the bearer risk above).
+2. **A short code shown separately** (said aloud or sent apart): splits the credential, but a second message in the
+   same chat (and its backup) joins the halves again; one more step for the client.
+3. **No prefill by link** (the current state, recommended until decided): the link opens an empty form asking only
+   "what changed since last time"; the last answers are shown and confirmed only in person, through "Update here"
+   (D252, client mode on her iPhone), where nothing leaves the iPhone.
+
+### 9.2 The time of the answer (W8b)
+
+- `getFormLinkContext` output gains `answeredAt?: Instant` beside `answered`: the time the one answer arrived
+  (`formLinks/{id}.answeredAt`), a time only. The page says "{name} received it on 8 Dec at 9:30" in the reader's
+  language and time zone; without it (an older server) the line stays as before.

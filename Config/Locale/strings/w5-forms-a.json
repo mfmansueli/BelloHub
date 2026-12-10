@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "forms.section.yours",
-   "Section header: the forms she made",
-   "Your forms",
-   "Seus formulários",
-   "Os seus formulários",
-   "Tus formularios",
-   "Tus formularios",
-   "I tuoi moduli",
-   "Vos formulaires",
-   "Deine Formulare",
-   "Formlarınız",
-   "Formulirmu",
-   "आपके फ़ॉर्म",
-   "نماذجك"
-  ],
-  [
    "forms.row.questions",
    "Row subtitle: number of questions in a form",
    {
@@ -205,22 +189,6 @@
    "استخدام"
   ],
   [
-   "forms.template.use.hint",
-   "VoiceOver hint on a template row",
-   "Makes a copy you can edit.",
-   "Cria uma cópia para você editar.",
-   "É criada uma cópia que pode editar.",
-   "Se crea una copia que puedes editar.",
-   "Se crea una copia que puedes editar.",
-   "Viene creata una copia da modificare.",
-   "Crée une copie modifiable.",
-   "Erstellt eine Kopie, die du bearbeiten kannst.",
-   "Düzenleyebileceğiniz bir kopya oluşturur.",
-   "Membuat salinan yang bisa kamu ubah.",
-   "एक कॉपी बनती है, जिसे आप बदल सकते हैं।",
-   "تُنشأ نسخة قابلة للتعديل."
-  ],
-  [
    "forms.templates.footer",
    "Footer under the templates: editing her copy never changes the template",
    "You edit a copy. The template stays as it is.",
@@ -331,22 +299,6 @@
    "Formulirmu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi.",
    "आपके फ़ॉर्म नहीं खुल सके। iPhone अनलॉक करें और फिर कोशिश करें।",
    "تعذّر فتح نماذجك. يُرجى فتح قفل iPhone والمحاولة مرة أخرى."
-  ],
-  [
-   "formsNew.title",
-   "Sheet title: start blank or from a template",
-   "New form",
-   "Novo formulário",
-   "Novo formulário",
-   "Nuevo formulario",
-   "Nuevo formulario",
-   "Nuovo modulo",
-   "Nouveau formulaire",
-   "Neues Formular",
-   "Yeni form",
-   "Formulir baru",
-   "नया फ़ॉर्म",
-   "نموذج جديد"
   ],
   [
    "formsNew.blank",
@@ -1668,22 +1620,6 @@
    "Lihat paket",
    "प्लान देखें",
    "عرض الخطط"
-  ],
-  [
-   "forms.moreRow.subtitle",
-   "Subtitle under the More row Forms (replaces more.row.forms.subtitle): her own forms and the health form; one line on an iPhone SE, so <= 32 characters; glossary: form, health form",
-   "Clients answer with a link",
-   "O cliente responde por um link",
-   "O cliente responde por um link",
-   "El cliente responde por un enlace",
-   "El cliente responde por un enlace",
-   "Il cliente risponde da un link",
-   "Le client répond par un lien",
-   "Antworten kommen über einen Link",
-   "Müşteri bağlantıdan yanıtlar",
-   "Klien menjawab lewat tautan",
-   "क्लाइंट लिंक से जवाब देते हैं",
-   "يجيب العميل عبر رابط"
   ]
  ]
 }

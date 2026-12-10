@@ -54,6 +54,14 @@ struct ConsentCopyView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if viewModel.pdf != nil {
+            ToolbarItem(placement: .secondaryAction) {
+                Button(action: viewModel.printCopy) {
+                    Label { Text("consentCopy.print") } icon: { Image(icon: .print) }
+                }
+                .accessibilityIdentifier("consentCopy.print")
+            }
+        }
         if let file = viewModel.shareFile {
             ToolbarItem(placement: .primaryAction) {
                 ShareLink(item: file.url) {

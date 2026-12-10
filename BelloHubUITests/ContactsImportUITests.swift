@@ -82,6 +82,9 @@ final class ContactsImportUITests: XCTestCase {
         keep(app, "04 After Done", private: true)
         XCTAssertTrue(reached, "Done in the picker must lead to the choice step, not close the import")
         note("rows offered: \(choiceRowCount(app)), rows that cannot be imported: \(skippedRowCount(app))")
+        // Her list must be readable for Import to work: a notice here says why it would not (never a contact's data).
+        let problem = app.descendants(matching: .any)["importClients.problem"]
+        XCTAssertFalse(problem.exists, "the choice step shows a problem before Import: \(problem.label)")
 
         // Leave without importing.
         app.tapButton("importClients.backButton")
@@ -169,6 +172,13 @@ final class ContactsImportUITests: XCTestCase {
         if app.staticTexts["locked.title"].exists {
             if app.buttons["locked.unlockButton"].exists { app.buttons["locked.unlockButton"].tap() }
             if app.staticTexts["home.greeting"].waitToExist(timeout: 45) { return app }
+            // 2026-12-07: a key that opens none of her records keeps Locked with its own card (the cause of "Could not
+            // save the import" on the owner's iPhone 15 Pro). Said by itself, so a run tells it from a missed Face ID.
+            if app.descendants(matching: .any)["locked.error.keyMismatch"].exists {
+                keep(app, "00 Key does not open her records")
+                note("locked: the key on this iPhone opens none of her records (keyMismatch)")
+                throw XCTSkip("This iPhone's key does not open her records: unlock with her 12-word backup key first.")
+            }
             throw XCTSkip("Still locked: look at the iPhone for Face ID, or turn the lock off in More > Privacy.")
         }
         keep(app, "00 Not on Home")

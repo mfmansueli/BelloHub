@@ -5,6 +5,7 @@ import * as contract from '../contracts/owner.js';
 import type { AccountDoc, FormLinkDoc, IntakeFormDoc, PublicProfileDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { requestSlots } from '../contracts/forms.js';
+import { consentPagePath } from '../lib/consentPages.js';
 import { formLinkTimes, formLinkToken, formLinkTokenHash, isSameFormLink } from '../lib/formLinks.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { proAllowed } from '../lib/proPlan.js';
@@ -19,7 +20,8 @@ import { runTransaction } from '../lib/tx.js';
  * (`NOT_PUBLISHED`), and for the health form her published intake form (`NOT_FOUND`); one of her own forms needs an
  * active plan (`PRO_REQUIRED`, `serverKnowsPlan`), the health form never. D188: a consent by link (`consent`) is Pro like
  * her forms (Q5); a form's photo and file requests become the link's slots (SEC-09); `visit` keeps only the time of the
- * visit it was sent for. The document never holds anything about the client. Logs ids only; the token and the URL
+ * visit it was sent for. D229: a consent with a document needs every page stored first (`putConsentPages`), else
+ * NOT_FOUND. The document never holds anything about the client. Logs ids only; the token and the URL
  * never leave the response.
  */
 export const createFormLink = defineUseCase({
@@ -34,6 +36,10 @@ export const createFormLink = defineUseCase({
     const ref = r.formLink(input.linkId);
     const token = formLinkToken(deps.pepper, input.linkId);
     const kind: FormLinkDoc['kind'] = input.consent ? 'consent' : input.form ? 'custom' : 'health';
+    // D229: a consent's document is served page by page, so every page must already be stored (putConsentPages).
+    for (const page of input.consent?.document?.pages ?? []) {
+      if (!(await deps.blobs.exists(consentPagePath(uid, page.sha256)))) throw new AppError('NOT_FOUND');
+    }
 
     const outcome = await runTransaction(deps.db, async (tx) => {
       const reader = txReader(tx);

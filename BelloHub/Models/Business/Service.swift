@@ -18,6 +18,9 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
     var followUpWeeks: Int?
     var remindBeforeAfterPhotos: Bool
     var aftercareTemplate: String?
+    /// D247, F18: her consent this service suggests before the visit (and ticks first when she sends). Only a
+    /// suggestion; app-only, never published on her page. Nil when none, and ignored once that consent is archived.
+    var suggestedConsentID: UUID?
     var isActive: Bool
     var position: Int
     /// Health-form answers that make this service unsuitable (pregnancy, isotretinoin in the last 6 months, ...).
@@ -49,6 +52,7 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
         followUpWeeks: Int? = nil,
         remindBeforeAfterPhotos: Bool = false,
         aftercareTemplate: String? = nil,
+        suggestedConsentID: UUID? = nil,
         isActive: Bool = true,
         position: Int = 0,
         contraindications: [String] = [],
@@ -69,6 +73,7 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
         self.followUpWeeks = followUpWeeks
         self.remindBeforeAfterPhotos = remindBeforeAfterPhotos
         self.aftercareTemplate = aftercareTemplate
+        self.suggestedConsentID = suggestedConsentID
         self.isActive = isActive
         self.position = position
         self.contraindications = contraindications

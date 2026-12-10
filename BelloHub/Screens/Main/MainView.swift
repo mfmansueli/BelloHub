@@ -22,6 +22,7 @@ struct MainView: View {
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
     @Environment(AppLockService.self) private var lock
     @Environment(AvatarPhotoService.self) private var avatarPhotos: AvatarPhotoService?
     @Environment(BookingSetupService.self) private var bookingSetup
@@ -122,9 +123,11 @@ struct MainView: View {
                 service: digest, bookingSetup: bookingSetup, settings: CalendarSettings(profile: profile.profile),
                 prefs: notificationSettings.prefsStore
             ),
-            followUps: followUps, queue: sendQueue
+            followUps: followUps, queue: sendQueue, formLinks: formLinks
         )
         notifications.sendQueueNotices = { now in source.notices(now: now) }
+        let queue = sendQueue
+        notifications.messageDecisions = { queue.decisions }
     }
 
     /// What waits in Alerts from the booking site, from her clients' messages and from her own day (visits to close,
@@ -184,9 +187,13 @@ extension MainView {
     }
 
     /// What arrived and was filed by itself, not seen yet: the answers to her forms and the health forms.
-    private var filedItems: [String: UUID] {
-        let answers = (formResponses?.newResponses ?? []).map { ($0.sourceItemID, $0.clientID) }
-        let healthForms = (mailbox?.imports ?? []).map { ($0.id, $0.clientID) }
+    private var filedItems: [String: NotificationDestination.Filed] {
+        let answers = (formResponses?.newResponses ?? []).map {
+            ($0.sourceItemID, NotificationDestination.Filed.answer(clientID: $0.clientID, responseID: $0.id))
+        }
+        let healthForms = (mailbox?.imports ?? []).map {
+            ($0.id, NotificationDestination.Filed.healthForm(clientID: $0.clientID, formID: $0.formID))
+        }
         return Dictionary(answers + healthForms) { first, _ in first }
     }
 }

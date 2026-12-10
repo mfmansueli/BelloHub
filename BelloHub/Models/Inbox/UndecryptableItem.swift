@@ -22,6 +22,10 @@ struct UndecryptableItem: Identifiable, Hashable, Codable, Sendable {
         case unmatched
 
         static let fallback = Reason.openFailed
+
+        /// It opened on this iPhone: the key here is the one it was sealed to. An item that did not open may open on
+        /// her other iPhone, so this one never deletes it from the server (D201).
+        var opened: Bool { self == .badPayload || self == .unmatched }
     }
 
     let id: String

@@ -8,6 +8,11 @@ export function sha256Hex(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');
 }
 
+/** SHA-256 of raw bytes, lowercase hex (a consent page's name and published hash, D229). */
+export function sha256HexBytes(bytes: Uint8Array): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
 /** A keyed hash, domain-separated by `label` so a phone hash can never equal an email hash. */
 export function keyedHash(pepper: string, label: string, value: string): string {
   return createHmac('sha256', pepper).update(`${label}\u0000${value}`, 'utf8').digest('hex');

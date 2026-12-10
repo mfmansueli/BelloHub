@@ -51,7 +51,9 @@ export const CUSTOM_FORM: PublicForm = {
   version: 3,
   title: 'Skin follow-up',
   details: 'Your answers help prepare your next visit.',
+  // Two parts (D224, W2a and W6a): her headings label the steps, and the review groups the answers by them.
   questions: [
+    { id: 'a0b1c2d3-e4f5-4a6b-8c7d-8e9f0a1b2c3d', text: 'Your skin', kind: 'section', isRequired: false, options: [], section: { level: 1 } },
     {
       id: '0b9a8c7d-6e5f-4a3b-9c2d-1e0f2a3b4c5d',
       text: 'How has your skin felt during the day?',
@@ -84,6 +86,7 @@ export const CUSTOM_FORM: PublicForm = {
         { id: 'F0F00000-0000-4000-8000-000000000002', text: '' },
       ],
     },
+    { id: 'b1c2d3e4-f5a6-4b7c-9d8e-9f0a1b2c3d4e', text: 'Habits', kind: 'section', isRequired: false, options: [], section: { level: 1 } },
     { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many hours a day are you in the sun?', kind: 'number', isRequired: false, options: [] },
     { id: '4f5a6b7c-8d9e-4f0a-9b2c-3d4e5f6a7b8c', text: 'Did you start a new product? Which one?', kind: 'text', isRequired: false, options: [] },
   ],
@@ -105,12 +108,37 @@ export const REQUEST_FORM: PublicForm = {
   ],
 };
 
+/** D223 (W5): her own form ending in a signature step, which opens the same signature screen as a consent. */
+export const SIGNED_FORM: PublicForm = {
+  formID: 'c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f',
+  version: 1,
+  title: 'Treatment record',
+  details: '',
+  questions: [
+    { id: 'd4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f7a', text: 'Anything we should know?', kind: 'text', isRequired: false, options: [] },
+    { id: 'e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a8b', text: 'I declare that the information above is true.', kind: 'signature', isRequired: true, options: [] },
+  ],
+};
+
 /** D188 (G): one of her consents, her words as she wrote them; the mock adds the hash and whether a selfie is asked. */
 export const CONSENT = {
   consentID: 'be6f7a8b-9c0d-4e1f-8a3b-4c5d6e7f8091',
   version: 2,
   title: 'Microneedling consent',
   text: 'I understand that microneedling can leave the skin red for two days.\n\nI will tell Maria about any medicine I take.',
+} as const;
+
+/**
+ * D227: the same consent as her own document: two pages (the smallest JPEG there is, twice under different names),
+ * initials on every page, and a separate image-use tick in her words.
+ */
+export const CONSENT_DOCUMENT = {
+  fileName: 'termo-peeling.pdf',
+  imageUse: 'I allow Maria to use photos of my treatment on her page.',
+  pages: [
+    '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+    '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+  ],
 } as const;
 
 export interface Scenario {
@@ -127,8 +155,6 @@ export interface Scenario {
   readonly whatsAppAutomation?: boolean;
   /** Whether she published a health form. */
   readonly intakeAvailable?: boolean;
-  /** G7 (D200): her booking asks for her consent (`CONSENT`) right after the health form. */
-  readonly asksConsent?: boolean;
   /** Where she works and who may see it (API.md 6.2): `confirmed` only through a confirmed booking, `public` also on the page. */
   readonly place?: { readonly location: PublicLocation; readonly visibility: 'confirmed' | 'public' };
 }
@@ -255,7 +281,6 @@ export function scenarios(): Scenario[] {
     { slug: 'maria-blocks2', profile: (key) => base('maria-blocks2', key, catalog(2)), knownClients: known, noShow: {} },
     { slug: 'maria-blocks4', profile: (key) => base('maria-blocks4', key, catalog(4)), knownClients: known, noShow: {} },
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
-    { slug: 'maria-consent', profile: (key) => base('maria-consent', key), knownClients: known, noShow: {}, asksConsent: true },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
     { slug: 'maria-photo', profile: (key) => base('maria-photo', key, { photo: PHOTO }), knownClients: known, noShow: {} },
     // D119: the header order with and without a business name, and with long names that must wrap.

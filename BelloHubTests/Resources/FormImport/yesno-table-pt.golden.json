@@ -1,0 +1,43 @@
+{
+ "file": "yesno-table-pt.pdf",
+ "source": "textPDF",
+ "title": "Questionário de saúde",
+ "details": "Assinale Sim ou Não em cada item.",
+ "items": [
+  {
+   "kind": "section",
+   "text": "Histórico clínico",
+   "level": 1
+  },
+  {
+   "kind": "section",
+   "text": "Você tem ou já teve",
+   "level": 2
+  },
+  {
+   "kind": "yesNo",
+   "text": "Diabetes"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Hipertensão"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Problemas cardíacos"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Alergia a cosméticos"
+  },
+  {
+   "kind": "yesNo",
+   "text": "Gestante ou amamentando"
+  },
+  {
+   "kind": "text",
+   "text": "Observações",
+   "input": "long"
+  }
+ ]
+}

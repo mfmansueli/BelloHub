@@ -13,6 +13,44 @@ struct ClientDuplicateRulesTests {
         Client(id: id, name: name, phoneE164: phone, createdAt: TestClock.now)
     }
 
+    @Test("In the merge picker the same person filed twice comes first; the rest keep their order")
+    func samePhoneFirst() {
+        let kept = makePerson("iago Botton", phone: "+393331234567")
+        let ana = makePerson("Ana", phone: "+5511900000001")
+        let twin = makePerson("iago Botton", phone: "+393331234567")
+        let bia = makePerson("Bia")
+        #expect(ClientDuplicateRules.samePhoneFirst([ana, twin, bia], as: kept).map(\.id) == [twin.id, ana.id, bia.id])
+        #expect(ClientDuplicateRules.samePhoneFirst([ana, bia], as: makePerson()).map(\.id) == [ana.id, bia.id])
+    }
+
+    @Test("D208: the same phone on two clients is one doubled client; the oldest stays, a number alone or none is not")
+    func doubledBySamePhone() {
+        var older = makePerson("iago Botton", phone: "+393331234567")
+        older.createdAt = TestClock.days(-3)
+        let twin = makePerson("iago Botton", phone: " +393331234567 ")
+        let ana = makePerson("Ana", phone: "+5511900000001")
+        let noPhone = makePerson("Bia")
+        let otherNoPhone = makePerson("Bia")
+
+        let groups = ClientDuplicateRules.doubled(in: [twin, ana, older, noPhone, otherNoPhone])
+
+        #expect(groups.count == 1)
+        #expect(groups.first?.kept.id == older.id)
+        #expect(groups.first?.extras.map(\.id) == [twin.id])
+        #expect(ClientDuplicateRules.doubled(in: [ana, noPhone]).isEmpty)
+    }
+
+    @Test("D208: three copies make one group, and its key changes when another copy appears")
+    func doubledKeyFollowsTheCopies() {
+        let first = makePerson(phone: "+5511900000001")
+        let second = makePerson(phone: "+5511900000001")
+        let pair = ClientDuplicateRules.doubled(in: [first, second])
+        let three = ClientDuplicateRules.doubled(in: [first, second, makePerson(phone: "+5511900000001")])
+
+        #expect(three.first?.extras.count == 2)
+        #expect(pair.first?.key != three.first?.key, "Keep both is asked again for a new copy")
+    }
+
     // MARK: - One candidate
 
     @Test("The same id is the same client")
@@ -132,5 +170,33 @@ struct ClientDuplicateRulesTests {
         let (fresh, duplicates) = ClientDuplicateRules.partition(batch, existing: [])
 
         #expect(fresh.count == 5 && duplicates.isEmpty)
+    }
+
+    // The import's guard against going quadratic (it once compared every row with every client). A ratio of two sizes,
+    // each the fastest of a few runs, holds on a busy Mac where a fixed limit did not: linear is about 10x, quadratic
+    // about 100x.
+    @Test("Ten times the rows takes about ten times as long to split, never about a hundred times")
+    func partitionIsLinear() {
+        let clock = ContinuousClock()
+        func fastestSplit(_ size: Int) -> Duration {
+            // Half the batch repeats existing phones, so both the fresh and the duplicate paths run.
+            let existing = (0..<size).map { makePerson(phone: String(format: "+55119%08d", $0)) }
+            let batch = (size / 2..<size * 3 / 2).map { makePerson(phone: String(format: "+55119%08d", $0)) }
+            var fastest = Duration.seconds(3_600)
+            for _ in 1...5 {
+                var fresh = 0
+                let elapsed = clock.measure {
+                    fresh = ClientDuplicateRules.partition(batch, existing: existing).fresh.count
+                }
+                #expect(fresh == size / 2)
+                fastest = min(fastest, elapsed)
+            }
+            return fastest
+        }
+
+        let small = fastestSplit(2_000)
+        let large = fastestSplit(20_000)
+
+        #expect(large / small < 40, "2,000 rows: \(small), 20,000 rows: \(large)")
     }
 }

@@ -10,6 +10,12 @@ export interface Stroke {
   readonly points: readonly { readonly x: number; readonly y: number }[];
 }
 
+/**
+ * D223: a consent is one page to read and choose; the signature is its own screen, and the selfie its own step right
+ * after it. Each is an entry of the browser's history (app/formHistory.ts), so Back goes to the page.
+ */
+export type ConsentStep = 'page' | 'sign' | 'selfie';
+
 /** What she filled in on the page, in memory only. */
 export interface ConsentDraft {
   /** Someone under 18 will be seen: she signs as their parent or guardian (D17). */
@@ -25,4 +31,8 @@ export interface ConsentDraft {
   readonly typedSignature: boolean;
   /** The selfie as a JPEG (base64), when the consent asks for one. */
   readonly selfie: string | null;
+  /** D227: the pages of her document she initialled (page 0 first), with when (ISO). */
+  readonly initials: Readonly<Record<number, string>>;
+  /** D227: the separate image-use tick, unticked at the start; she may sign without it. */
+  readonly imageUse: boolean;
 }

@@ -82,6 +82,11 @@ actor FlakyHealthRepository: HealthRepository {
         return await vault.consents(for: clientID)
     }
 
+    func consentsToReview() async throws -> [ConsentRecord] {
+        try readOrFail()
+        return await vault.consentsToReview()
+    }
+
     func save(_ consent: ConsentRecord) async throws {
         if failing.contains(.consent) { throw Failure() }
         savedConsents += 1
@@ -109,6 +114,11 @@ actor FlakyHealthRepository: HealthRepository {
     func save(_ template: HealthFormTemplate) async throws {
         if failing.contains(.template) { throw Failure() }
         try await vault.save(template)
+    }
+
+    func saveStarter(_ template: HealthFormTemplate) async throws {
+        if failing.contains(.template) { throw Failure() }
+        await vault.saveStarter(template)
     }
 
     func patchTests(for clientID: UUID) async throws -> [PatchTest] {

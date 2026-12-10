@@ -72,6 +72,8 @@ enum TreatmentRecordBuilder {
         )
         record.addOns = context.addOns.flatMap { $0.isEmpty ? nil : $0 }
         carry(context.carried, into: &record, fields: fields)
+        // The version this form was loaded from, so a save over another device's newer one is seen (D209).
+        if let carried = context.carried, carried.id == record.id { record.saveStamp = carried.saveStamp }
         var entries: [RecordFieldEntry] = []
         for field in fields {
             let value = draft.value(for: field.key).trimmingCharacters(in: .whitespacesAndNewlines)

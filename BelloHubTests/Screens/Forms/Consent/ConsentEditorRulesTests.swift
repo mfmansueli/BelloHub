@@ -46,11 +46,11 @@ struct ConsentEditorRulesTests {
         #expect(ConsentEditorRules.issues(ConsentEditorRules.blank(now: formsNow, rule: .off)).contains(.noConsentText))
     }
 
-    @Test("What the import read becomes a consent: lines as read, the file's name as the title, the selfie by rule")
+    @Test("What the import read becomes a consent: its words, no signature line, the file's name, the selfie by rule")
     func importedRead() {
         let read = FormReadText(lines: ["Eu autorizo.", "Assinatura"], pageCount: 1, fileName: "Termo laser.pdf")
         let form = ConsentEditorRules.imported(read, now: formsNow, rule: .suggested)
-        #expect(form.title == "Termo laser" && form.consent?.text == "Eu autorizo.\nAssinatura")
+        #expect(form.title == "Termo laser" && form.consent?.text == "Eu autorizo.")
         #expect(form.consent?.asksSelfie == true)
         let scan = ConsentEditorRules.imported(
             FormReadText(lines: ["Eu autorizo."], pageCount: 1, fileName: nil), now: formsNow, rule: .off
@@ -59,7 +59,7 @@ struct ConsentEditorRulesTests {
         #expect(ConsentEditorRules.issues(scan).contains(.noTitle))
     }
 
-    @Test("Changing the words or the selfie of a sent consent makes a new version with a new hash; titles do not")
+    @Test("Changing a sent consent's words makes a new version with a new hash; selfie and title do not (D228)")
     func versions() {
         let sent = makeConsentForm(usedAt: formsNow)
         let newWords = ConsentEditorRules.applying(
@@ -71,7 +71,7 @@ struct ConsentEditorRulesTests {
         let noSelfie = ConsentEditorRules.applying(
             title: sent.title, text: sent.consent?.text ?? "", asksSelfie: false, rule: .off, to: sent
         )
-        #expect(ConsentEditorRules.makesNewVersion(from: sent, to: noSelfie))
+        #expect(!ConsentEditorRules.makesNewVersion(from: sent, to: noSelfie), "the selfie is not signed words")
         let renamed = ConsentEditorRules.applying(
             title: "Renamed", text: sent.consent?.text ?? "", asksSelfie: true, rule: .off, to: sent
         )

@@ -49,6 +49,11 @@ extension SwiftDataClientRecordRepository {
     }
 
     @discardableResult
+    func saveAvatarPhoto(ownerID: UUID, data: PhotoData, photoID: UUID) throws -> AvatarPhoto {
+        try storeAvatarPhoto(ownerID: ownerID, data: data, original: nil, photoID: photoID)
+    }
+
+    @discardableResult
     func saveAvatarPhoto(ownerID: UUID, data: PhotoData, original: AvatarOriginalChange) throws -> AvatarPhoto {
         try storeAvatarPhoto(ownerID: ownerID, data: data, original: original)
     }
@@ -89,12 +94,12 @@ extension SwiftDataClientRecordRepository {
     private static var originalModel: String { VaultKind.avatarOriginal.rawValue }
 
     private func storeAvatarPhoto(
-        ownerID: UUID, data: PhotoData, original change: AvatarOriginalChange?
+        ownerID: UUID, data: PhotoData, original change: AvatarOriginalChange?, photoID: UUID? = nil
     ) throws -> AvatarPhoto {
         let previous = try items(kind: .avatarPhoto, ownerID: ownerID)
         let previousPhotoID = try newestAvatarItem(ownerID: ownerID)?.id
         let previousOriginals = try items(kind: .avatarOriginal, ownerID: ownerID)
-        let photo = AvatarPhoto(id: UUID(), ownerID: ownerID, updatedAt: clock())
+        let photo = AvatarPhoto(id: photoID ?? UUID(), ownerID: ownerID, updatedAt: clock())
         try upsert(photo)
         guard let stored = try item(kind: .avatarPhoto, id: photo.id) else { throw VaultRepositoryError.notFound }
         stored.blob = try codec.sealData(data.image, model: Self.avatarModel, id: photo.id, field: "image")
@@ -123,7 +128,8 @@ extension SwiftDataClientRecordRepository {
         case nil:
             break
         }
-        delete(previous)
+        // The same id again (her other iPhone filed the same item first, D206) is this photo, not an older one.
+        delete(previous.filter { $0.id != photo.id })
         delete(previousOriginals.filter { $0.id != kept?.id })
         try commit()
         return photo

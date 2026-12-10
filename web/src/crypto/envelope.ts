@@ -6,6 +6,7 @@
 //   aad    UTF-8 "bellohub/v1|<kind>|<itemId>|<keyId>"
 //   keyId  base64url(SHA-256(pub)[0..<8])
 
+import type { AddressPayload } from '../app/booking/homeAddress';
 import type { InboxKey } from '../api/types';
 import { decodeBase64Url, encodeBase64Url } from '../lib/base64url';
 
@@ -13,15 +14,18 @@ export const SUITE_NAME = 'hpke-x25519-hkdf-sha256-chacha20poly1305' as const;
 export const ENVELOPE_VERSION = 1 as const;
 export const INFO_TEXT = 'bellohub/inbox/v1';
 
-export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
+export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature' | 'address';
 
 /** Largest plaintext per kind, after padding (docs/06 section 3.4). */
 export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
   intake: 256 * 1024,
   checkin: 3 * 1024 * 1024,
   datarequest: 8 * 1024,
-  // Her own form (FORMS-B): at most 50 questions of short text, no photo, so a quarter of the health form's cap.
-  form: 64 * 1024,
+  // D236: the address of a home visit, a few short lines: the server's `addressBytes` (4 KiB).
+  address: 4 * 1024,
+  // Her own form (FORMS-B): up to 150 questions and, since the form import (C5), one or two signature drawings: the
+  // server's `formBytes` (192 KiB). The words alone stay within `textLimit`'s 48 KiB.
+  form: 192 * 1024,
   // D177: her photo of herself, a 400 px JPEG of at most 120 KB as base64 in 16 KiB blocks: under 200 KB sealed, so
   // the server keeps it in Firestore.
   avatar: 192 * 1024,
@@ -152,12 +156,29 @@ export interface DataRequestPayload {
   readonly submittedAt: string;
 }
 
-/** One answer to her own form: the words, the chosen option ids (one for single and yes/no), or a number. */
-export type FormAnswerValue = { readonly text: string } | { readonly choices: readonly string[] } | { readonly number: number };
+/**
+ * A signature step of her form (form import fidelity, C5): the name she typed, her drawing (or her typed name) as a
+ * PNG in base64, and the SHA-256 of the exact words she signed, as 64 lowercase hex digits (Swift
+ * `FormSignatureAnswer`, `ConsentTextHash`).
+ */
+export interface FormSignatureValue {
+  readonly name: string;
+  readonly png: string;
+  readonly textHash: string;
+}
+
+/** One answer to her own form: the words, the chosen option ids (one for single and yes/no), a number, or a signature. */
+export type FormAnswerValue =
+  | { readonly text: string }
+  | { readonly choices: readonly string[] }
+  | { readonly number: number }
+  | { readonly signature: FormSignatureValue };
 
 export interface FormAnswer {
   readonly questionID: string;
   readonly value: FormAnswerValue;
+  /** The few words she added after a choice that asks for details; absent when none. */
+  readonly details?: string;
 }
 
 /**
@@ -212,11 +233,16 @@ export interface FormItemPayload {
  * Kind `consentSignature` (D188 G4, D191): she read the consent (`version`, `textHash` of the words shown), agreed,
  * typed her full name (a guardian's for a minor) and drew her signature; a selfie when the consent asks for one.
  */
+/** D227: one page she initialled: its place in the document and when (ISO). */
+export interface ConsentInitial {
+  readonly page: number;
+  readonly at: string;
+}
+
 export interface ConsentSignaturePayload {
   readonly schema: 1;
-  /** The consent link it was signed on; absent when a booking's page asked for it (G7, D200: then `bookingId`). */
-  readonly linkId?: string;
-  readonly bookingId?: string;
+  /** The consent link it was signed on: a consent never travels through a booking (D235). */
+  readonly linkId: string;
   readonly consentID: string;
   readonly version: number;
   readonly textHash: string;
@@ -227,6 +253,10 @@ export interface ConsentSignaturePayload {
   readonly signaturePng: string;
   /** The front-camera photo as a JPEG, base64 (no location). */
   readonly selfieJpeg?: string;
+  /** D227: when she initialled each page of the document (page 0 first), when the consent asks for initials. */
+  readonly initials?: readonly ConsentInitial[];
+  /** D227: the separate image-use tick, only when the consent has one: true = she allowed it, false = she did not. */
+  readonly imageUse?: boolean;
   readonly agreedAt: string;
   readonly submittedAt: string;
 }
@@ -251,4 +281,5 @@ export type SealablePayload =
   | { readonly kind: 'avatar'; readonly payload: AvatarPayload }
   | { readonly kind: 'formPhoto'; readonly payload: FormItemPayload }
   | { readonly kind: 'formFile'; readonly payload: FormItemPayload }
-  | { readonly kind: 'consentSignature'; readonly payload: ConsentSignaturePayload };
+  | { readonly kind: 'consentSignature'; readonly payload: ConsentSignaturePayload }
+  | { readonly kind: 'address'; readonly payload: AddressPayload };

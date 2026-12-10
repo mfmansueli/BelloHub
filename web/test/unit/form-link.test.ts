@@ -13,14 +13,19 @@ import { PAYLOAD_LIMITS } from '../../src/crypto/envelope';
 import { framePlaintext } from '../../src/crypto/seal';
 import { sealAndSend } from '../../src/crypto/submit';
 import {
-  INTRO,
+  FIRST,
   answerOf,
   buildFormPayload,
   firstProblem,
   fixedAnswer,
+  hasReview,
   minutesFor,
   nextStep,
+  partOf,
+  partsOf,
   previousStep,
+  sameStep,
+  sendsHere,
   problemOf,
   readNumber,
   textLimit,
@@ -36,6 +41,11 @@ function makeQuestion(kind: PublicFormQuestion['kind'], extra: Partial<PublicFor
         ? [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }]
         : [];
   return { id: `q-${kind}`, text: `A ${kind} question`, kind, isRequired: false, options, ...extra };
+}
+
+/** One of her headings: level 1 starts a part, level 2 only labels the questions under it. */
+function section(text: string, level = 1): PublicFormQuestion {
+  return { id: `s-${text}`, text, kind: 'section', isRequired: false, options: [], section: { level } };
 }
 
 function makeForm(questions: PublicFormQuestion[] = [makeQuestion('single', { isRequired: true }), makeQuestion('multiple'), makeQuestion('yesNo', { isRequired: true }), makeQuestion('number'), makeQuestion('text')]): PublicForm {
@@ -153,24 +163,58 @@ describe('the client: getFormLinkContext and a sealed answer through a link', ()
 });
 
 describe('her own form: steps', () => {
-  it('goes intro, each question, review; back walks the same way', () => {
-    expect(nextStep(INTRO, 2)).toEqual({ kind: 'question', index: 0 });
+  it('starts on the first question (D224, W1: no intro), goes through each, then the review; back walks the same way', () => {
+    expect(FIRST).toEqual({ kind: 'question', index: 0 });
     expect(nextStep({ kind: 'question', index: 0 }, 2)).toEqual({ kind: 'question', index: 1 });
     expect(nextStep({ kind: 'question', index: 1 }, 2)).toEqual({ kind: 'review' });
     expect(nextStep({ kind: 'review' }, 2)).toEqual({ kind: 'review' });
     expect(previousStep({ kind: 'review' }, 2)).toEqual({ kind: 'question', index: 1 });
     expect(previousStep({ kind: 'question', index: 1 }, 2)).toEqual({ kind: 'question', index: 0 });
-    expect(previousStep({ kind: 'question', index: 0 }, 2)).toEqual(INTRO);
-    expect(previousStep(INTRO, 2)).toEqual(INTRO);
+    // The first question has nothing before it: the browser's Back leaves the page (and asks when something is written).
+    expect(previousStep({ kind: 'question', index: 0 }, 2)).toEqual({ kind: 'question', index: 0 });
+    // The signature's own screen goes back to its question.
+    expect(previousStep({ kind: 'sign', index: 1 }, 2)).toEqual({ kind: 'question', index: 1 });
+    expect(sameStep({ kind: 'sign', index: 1 }, { kind: 'question', index: 1 })).toBe(false);
+    expect(sameStep({ kind: 'sign', index: 1 }, { kind: 'sign', index: 1 })).toBe(true);
   });
 
   it('an answer changed from the review goes back to the review', () => {
     expect(nextStep({ kind: 'question', index: 0 }, 5, true)).toEqual({ kind: 'review' });
   });
 
-  it('a form with no question goes from the intro to the review', () => {
-    expect(nextStep(INTRO, 0)).toEqual({ kind: 'review' });
-    expect(previousStep({ kind: 'review' }, 0)).toEqual(INTRO);
+  it('a form of one part sends from its last question; a form of more parts has the review (W6a)', () => {
+    const plain = makeForm([makeQuestion('text'), makeQuestion('single')]);
+    expect(hasReview(plain)).toBe(false);
+    expect(sendsHere({ kind: 'question', index: 1 }, 2, false)).toBe(true);
+    expect(sendsHere({ kind: 'question', index: 0 }, 2, false)).toBe(false);
+    expect(sendsHere({ kind: 'question', index: 1 }, 2, true)).toBe(false);
+    const sections = makeForm([section('Your skin'), makeQuestion('text', { id: 'a' }), section('Habits'), makeQuestion('single', { id: 'b' })]);
+    expect(hasReview(sections)).toBe(true);
+  });
+});
+
+describe('her own form: parts (W2a)', () => {
+  it('each top-level heading starts a part; questions before the first heading make one; subheadings do not', () => {
+    const form = makeForm([
+      makeQuestion('text', { id: 'a' }),
+      section('Your skin'),
+      makeQuestion('single', { id: 'b' }),
+      section('Morning', 2),
+      makeQuestion('yesNo', { id: 'c' }),
+      section('Empty part'),
+      section('Habits'),
+      makeQuestion('number', { id: 'd' }),
+    ]);
+    expect(partsOf(form)).toEqual([{ indexes: [0] }, { title: 'Your skin', indexes: [1, 2] }, { title: 'Habits', indexes: [3] }]);
+    expect(partOf(partsOf(form), 2)).toEqual({ number: 2, total: 3, title: 'Your skin' });
+    expect(partOf(partsOf(form), 0)).toEqual({ number: 1, total: 3 });
+  });
+
+  it('a form of one part shows no part label', () => {
+    const form = makeForm([section('Only'), makeQuestion('text', { id: 'a' })]);
+    expect(partsOf(form)).toHaveLength(1);
+    expect(partOf(partsOf(form), 0)).toBeNull();
+    expect(hasReview(form)).toBe(false);
   });
 });
 

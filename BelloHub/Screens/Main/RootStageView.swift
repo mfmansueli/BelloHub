@@ -23,7 +23,6 @@ struct RootStageView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(PublishingService.self) private var publishing
     @Environment(AppLockService.self) private var appLock
-    @Environment(RecoveryKeyService.self) private var recoveryKey
     @Environment(BookingSyncService.self) private var bookingSync
     @Environment(InterfaceLanguageService.self) private var language
     @Environment(\.scenePhase) private var scenePhase
@@ -85,7 +84,8 @@ struct RootStageView: View {
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
                     slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
                     toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
-                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
+                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved,
+                    onFinished: { Task { await model.didFinishSetup() } },
                     onExit: { model.signOut() }
                 )
             case .locked:
@@ -95,6 +95,10 @@ struct RootStageView: View {
                     account: account, onUseAnotherAppleID: { model.signOut() },
                     onErased: { await model.didEraseOtherWorkspace() }
                 )
+            case .deletedElsewhere:
+                DeletedElsewhereView {
+                    await model.leaveDeletedAccount(erase: { [account] in try await account.eraseDeletedAccount() })
+                }
             case .app:
                 app
             }
@@ -110,7 +114,7 @@ struct RootStageView: View {
     private var lockedOverApp: some View {
         LockedView(onSignOut: { model.signOut() })
             .toastHost()
-            .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
+            .environment(toasts).environment(appLock).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
             .belloLocaleTypography()
             .environment(\.locale, language.locale)

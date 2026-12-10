@@ -57,8 +57,9 @@ final class ProfileService {
         let repository = try requireRepository()
         try await repository.saveOnboarding(result)
         profile = result.profile
-        template = result.template
-        tags = result.tags
+        // A vault that already held her work kept its own template and tags (`SetupFold`): read what is stored.
+        template = (try? await repository.recordTemplate()) ?? result.template
+        tags = (try? await repository.tags()) ?? result.tags
     }
 
     // MARK: - Profile

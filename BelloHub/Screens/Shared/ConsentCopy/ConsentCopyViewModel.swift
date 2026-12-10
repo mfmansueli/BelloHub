@@ -7,7 +7,8 @@ import Foundation
 import Observation
 
 /// The signed copy of one consent by link (D188 12.4): read from the vault, made into a PDF on the iPhone, shown, and
-/// shared only when she asks (a protected file, removed when the screen goes).
+/// shared only when she asks (a protected file, removed when the screen goes). Opening it is looking at it (D231): a
+/// consent signed by link leaves "To review" once its copy is shown.
 @MainActor
 @Observable
 final class ConsentCopyViewModel {
@@ -29,18 +30,25 @@ final class ConsentCopyViewModel {
     let consentID: UUID
     private let vault: VaultService
     private let forms: (any FormVersionProviding)?
+    /// Where the seen mark is written and the lists that wait for her learn it; nil in previews.
+    private let responses: FormResponseService?
     private let professionalName: String
     private let locale: Locale
     private let timeZone: TimeZone
+    /// The system print sheet (Managers/Print, F17); a fake in tests.
+    private let printer: any DocumentPrinting
 
     init(
         clientID: UUID, consentID: UUID, vault: VaultService, forms: (any FormVersionProviding)?,
-        professionalName: String, locale: Locale, timeZone: TimeZone
+        responses: FormResponseService? = nil, professionalName: String, locale: Locale, timeZone: TimeZone,
+        printer: any DocumentPrinting = SystemDocumentPrinter()
     ) {
+        self.printer = printer
         self.clientID = clientID
         self.consentID = consentID
         self.vault = vault
         self.forms = forms
+        self.responses = responses
         self.professionalName = professionalName
         self.locale = locale
         self.timeZone = timeZone
@@ -73,9 +81,17 @@ final class ConsentCopyViewModel {
             shareFile?.remove()
             shareFile = try? ProtectedTemporaryFile.write(data, named: Self.fileName(made))
             phase = .ready
+            // A failed write changes nothing on this screen: it stays to review, and the next opening tries again.
+            try? await responses?.markSeen(record)
         } catch {
             phase = .failed
         }
+    }
+
+    /// "Print" (F17): the PDF as it is shown, through the system print sheet; nothing is kept.
+    func printCopy() {
+        guard let pdf, let copy else { return }
+        printer.printPDF(pdf, jobName: copy.title)
     }
 
     /// The screen went: the shared file goes too.

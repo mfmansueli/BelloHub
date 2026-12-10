@@ -116,11 +116,13 @@ final class HomeViewModel {
 
     /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
     var showsPageOffer: Bool {
-        publishing.map { HomePageOffer.shows($0.state) } ?? false
+        publishing.map { HomePageOffer.shows($0.state, confirming: $0.isConfirmingPage) } ?? false
     }
 
     var pageOfferStep: HomePageOffer.Step {
-        HomePageOffer.step(publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug)
+        HomePageOffer.step(
+            publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug, missing: publishing?.missingMinimums ?? []
+        )
     }
 
     /// The card's one tap (D115): her link is saved, so the page goes online from Home.

@@ -131,6 +131,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return api.getFormContext(data);
       case 'getFormLinkContext':
         return api.getFormLinkContext(data);
+      case 'getConsentPage':
+        return api.getConsentPage(data);
       case 'submitSealed':
         return api.submitSealed(data);
       default:

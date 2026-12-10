@@ -10,6 +10,8 @@ enum PublishFailure: Equatable, Sendable {
     case needsAddress
     /// A page needs at least one service clients can book.
     case needsService
+    /// Something else her page needs before it first goes online is missing (`GoOnlineMinimums`, D215).
+    case incomplete
     /// Somebody else owns the address she chose.
     case addressTaken
     /// The phone cannot reach the server now; the page is as it was and the change goes out when it can.
@@ -29,7 +31,7 @@ enum PublishFailure: Equatable, Sendable {
     var isRetryable: Bool {
         switch self {
         case .offline, .busy, .locked: true
-        case .needsAddress, .needsService, .addressTaken, .signedOut, .rejected, .keyMismatch: false
+        case .needsAddress, .needsService, .incomplete, .addressTaken, .signedOut, .rejected, .keyMismatch: false
         }
     }
 }

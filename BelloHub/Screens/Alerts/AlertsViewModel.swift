@@ -30,16 +30,20 @@ final class AlertsViewModel {
     private let regionChannel: MessagingChannel
     /// What arrives through her link (S8); nil in tests that only check the local part.
     private let inbox: BookingSyncService?
-    /// The sealed mailbox (S8); nil in tests that only check the local part.
-    private let mailbox: MailboxService?
+    /// The sealed mailbox (S8); nil in tests that only check the local part. Internal for +Photos.
+    let mailbox: MailboxService?
     private let permissions: PermissionService
     private let notifications: NotificationService
     private let settingsOpener: any SettingsOpening
     /// Where a check-in is kept when she marks it handled (FT-10); nil in tests that only check the rest.
     private let vault: VaultService?
     private let photos: any PhotoProcessing
-    /// The app's toast (TS-04); nil in tests that do not read it.
-    private let toasts: ToastService?
+    /// The app's toast (TS-04); nil in tests that do not read it. Internal for +Photos.
+    let toasts: ToastService?
+    /// The answers to her forms that wait for her (P6, F12 "Answers to review"); nil in tests that check the rest.
+    let responses: FormResponseService?
+    /// Her forms, for the titles of those answers.
+    let forms: FormsService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -53,9 +57,14 @@ final class AlertsViewModel {
         regionChannel: MessagingChannel = .whatsapp,
         vault: VaultService? = nil,
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
-        toasts: ToastService? = nil
+        toasts: ToastService? = nil,
+        formLinks: FormLinkService? = nil,
+        responses: FormResponseService? = nil,
+        forms: FormsService? = nil
     ) {
         self.toasts = toasts
+        self.responses = responses
+        self.forms = forms
         self.vault = vault
         self.photos = photos
         self.settings = settings
@@ -68,7 +77,9 @@ final class AlertsViewModel {
         self.source = source
         self.regionChannel = regionChannel
         if let queue, let sendQueue {
-            sendQueueSource = SendQueueSource(digest: source, followUps: queue, queue: sendQueue)
+            sendQueueSource = SendQueueSource(
+                digest: source, followUps: queue, queue: sendQueue, formLinks: formLinks
+            )
         } else {
             sendQueueSource = nil
         }
@@ -171,7 +182,7 @@ final class AlertsViewModel {
         guard let mailbox else { return .empty }
         return MailboxAlerts.make(
             messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports,
-            clientNames: clientNames, clientPhones: clientPhones
+            clientNames: clientNames, clientPhones: clientPhones, photoOffers: mailbox.photoOffers
         )
     }
 
@@ -190,7 +201,7 @@ final class AlertsViewModel {
             isEmpty: list(now: now).isEmpty && sendQueue(now: now).isEmpty && inboxAlerts(now: now).isEmpty
                 && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
                 && attentionAlerts.isEmpty && activity(now: now).isEmpty && attempts.isEmpty
-                && identityQuestions(now: now).isEmpty
+                && identityQuestions(now: now).isEmpty && answersToReview.isEmpty
         )
     }
 
@@ -223,31 +234,10 @@ final class AlertsViewModel {
     func refreshAsync() async {
         await source.service.refresh()
         await sendQueueSource?.followUps.refresh()
+        await sendQueueSource?.queue.reload()
         await inbox?.syncAsync()
         await mailbox?.syncAsync()
         await permissions.refresh()
-    }
-
-    /// She dealt with a check-in or a request, or gave up on an item that does not open: either way it leaves the
-    /// list and is acknowledged on the server, so nothing a client sent stays unanswered there.
-    ///
-    /// The row leaves, so a toast says where it went (I19, I23, I28); no Undo, because the server deletes its copy. A
-    /// refusal for good brings the item back with the next sync and says so.
-    func resolve(_ item: MailboxAlerts.Item) {
-        let lines = AlertsToastLine.resolved(item)
-        let refused: @MainActor () -> Void = { [weak self] in self?.toasts?.show(lines.failed.text, kind: .problem) }
-        if item.isMessage {
-            mailbox?.markHandled(messageID: item.id, onRefused: refused)
-        } else {
-            mailbox?.dismissUndecryptable(id: item.id, onRefused: refused)
-        }
-        toasts?.show(lines.done.text)
-    }
-
-    /// "Log a reaction" from a check-in: the client's words in the notes, dated when the client sent them (FT-10).
-    func incidentPrefill(checkinID: String, locale: Locale) -> IncidentPrefill? {
-        guard let message = mailbox?.messages.first(where: { $0.id == checkinID }) else { return nil }
-        return CheckinKeeping.prefill(message) { $0.title.resolved(in: locale) }
     }
 
     /// "Keep in the record" (FT-10): the check-in goes into the client's record, sealed in the vault, with the photo
@@ -301,15 +291,6 @@ final class AlertsViewModel {
         guard let inbox else { return }
         let before = inbox.markAllSeen()
         toasts?.show(AlertsToastLine.allSeen.text, action: ToastAction(.undo) { inbox.restoreSeen(before) })
-    }
-
-    func markImportsSeen() {
-        mailbox?.markImportsSeen()
-    }
-
-    /// She opened one imported form, or set it aside.
-    func markImportSeen(id: String) {
-        mailbox?.markImportSeen(id: id)
     }
 
     /// Nothing named the client of an item and she chose her: a check-in or a request now leads to her record; a

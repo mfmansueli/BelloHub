@@ -21,6 +21,15 @@ final class FormPageUITests: XCTestCase {
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 10), "a link did not open its status")
     }
 
+    func testFillInHereAsksWhoThenHandsTheIPhoneToTheClient() {
+        let app = launchedOnPage(plan: "active")
+        app.tapButton("formPage.fillHere")
+        XCTAssertTrue(app.element("clientMode.who.note").waitToExist(timeout: 10), "Fill in here did not ask who")
+        app.button(withPrefix: "clientPicker.client.").tap()
+        XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable, "her app is reachable while the client holds the iPhone")
+    }
+
     func testArchivingAtOnceAndBringingBackReturnsIt() {
         let app = launchedOnPage(plan: "active")
         app.tapButton("formPage.menu")
@@ -118,6 +127,21 @@ final class FormPageUITests: XCTestCase {
 
     private static func prefix(_ text: String) -> NSPredicate {
         NSPredicate(format: "identifier BEGINSWITH %@", text)
+    }
+
+    /// P9 (F6, D251): a consent's page names the services that suggest it.
+    func testAConsentPageListsTheServicesThatSuggestIt() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active"])
+        )
+        app.openSettingsRow("more.formsRow")
+        let consent = app.buttons["forms.form.C0FFEE00-0000-4000-8000-0000000D0001"]
+        XCTAssertTrue(consent.waitToExist(timeout: 15) || app.scrollUntilExists(consent), "no consent in Forms")
+        consent.tap()
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "no form page")
+        let section = app.element("formPage.suggestedIn")
+        XCTAssertTrue(section.waitToExist(timeout: 10) || app.scrollUntilExists(section), "no Suggested in services")
+        XCTAssertTrue(app.button(withPrefix: "formPage.suggestedIn.").exists, "no service listed")
     }
 
     private func launchedOnPage(plan: String) -> XCUIApplication {

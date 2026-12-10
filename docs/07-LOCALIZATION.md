@@ -1284,9 +1284,12 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
 - **Her own question's details** (D198): her switch *If yes, ask for details* (*A yes opens an optional text box for the
   client.*); the client reads the label *Details* (the page adds *optional*), never *Tell us more* (*us* is not the
   professional).
-- **The consent after the health form** (D200): *Your health form was sent. One last step: {name} asks for your
-  signature.* The client's verb is *sign*; a possessive (*{name}'s consent*) would read as the professional
-  consenting.
+- **No signature at booking** (D235): Bk-8 says *If {name} needs your signature, you'll get a link or sign on the day.*
+  The client's verb stays *sign*.
+- **The home-visit address** (D236): the fields follow the country's own words (*bairro*, *colonia*, *mahalle*, *PIN
+  code*); *May be outside {name}'s area* is a note, never a refusal; *Remember on this device*. The words live in the
+  lazy `home` part (`web/src/i18n/parts/`), loaded only on a home-visit booking, so the core chunk stays inside the hi
+  budget (14.9 of 15 KB).
 - **How to take them** is the photo request's optional field (*Optional: light, distance, angles*), the *how* of LANG-51's
   one line.
 
@@ -1328,6 +1331,251 @@ other localizations (pt-BR of the welcome loop is the owner's and final).
 - **How to take them** mirrors *What to photograph* in each language (*Como fotografar*, *Cómo fotografiar*, *Come
   fotografare*, *Comment photographier*, *Wie fotografiert werden soll*, *Nasıl çekilecek*, *Cara memotret*, *फ़ोटो कैसे लेनी
   है*, *طريقة التصوير*).
+
+### 4.21 Her two devices and the copies (LANG-52, translator, decided 2026-12-09)
+
+The words of D206, D208, D209, D211, D215 and D217 (multi-device.json, fix-import-key.json, go-online-minimums.json), as
+shipped. English master first; these are the localizations' calls.
+
+- **Device** (glossary row "device"): pt-BR *aparelho* in the app, the everyday word for her iPhone or iPad (*Seu outro
+  aparelho*, *Conta excluída em outro aparelho*); the booking pages' *Esquecer este dispositivo* (the browser idiom a
+  client knows) and the legal texts keep *dispositivo*. pt-PT, es, it *dispositivo*, fr *appareil*, de *Gerät*, tr
+  *cihaz*, id *perangkat*, hi *डिवाइस*, ar *جهاز* (this iPhone: *هذا الـ iPhone*). The other device's version of a visit
+  (D209) is each language's *version* (*versão, versión, versione, version, Version, sürüm, versi, संस्करण*), except ar
+  *نسخة*: *الإصدار* (glossary "version") is a form's numbered release, and a visit saved twice is a copy.
+- **Merge (D208, D211) is the client merge screen's verb**, letter for letter (clientMerge.title, glossary row
+  "merge"): pt-BR *Mesclar*, pt-PT *Juntar*, es *Combinar*, it *Unisci*, fr *Fusionner*, de *Zusammenführen*, tr
+  *Birleştir*, id *Gabungkan*, hi *मिलाएँ*, ar *دمج*: the copies of a service or tag and a client on her list twice say
+  the same word, and clients.doubled.message quotes the button. Where the imperative would read as the sentence's own
+  verb, the label is quoted in the language's marks (it «Unisci», tr, id, hi “ ”, ar «دمج»); pt, es, fr and de read
+  the bare infinitive as the subject (*Mesclar mostra os dois antes*). Toasts take its participle (*Cópias mescladas*,
+  pt-PT *Cópias juntadas* as *Perfis juntados*, *Copie unite*, *Kopien zusammengeführt*).
+- **Keep both agrees with "copies"** (duplicates.confirm.title), also when the question is about a doubled client: pt
+  *Manter as duas*, es *Conservar las dos*, it *Tienile entrambe*, ar *الإبقاء على النسختين*; fr *Garder les deux*, de
+  *Beide behalten*, hi *दोनों रखें*, id *Pertahankan keduanya* have no gender. tr keep-choices in a dialog are the
+  jussive *kalsın* (*İkisi de kalsın*, *Bu sürüm kalsın*), as *Eskisi kalsın* and *Böyle kalsın* already are.
+- **A service's time is its duration.** A text that names what a service has uses the field's word (*Duração,
+  Duración, Durata, Durée, Dauer, Süre, Durasi, अवधि, المدة*), never pt/es *tempo/tiempo*, though the English master
+  says "time".
+- **Where she sees clients** (goOnline.add.place) uses the words of its Booking page row (readiness.place): it *dove
+  incontri i clienti*, fr *où vous exercez*, de *wo deine Termine stattfinden*, ar *مكان تقديم الخدمة*; never a verb of
+  receiving (*ricevi, recevez, empfängst, استقبال*), which leaves out home visits. ar puts a page online with *نشر*.
+- **ar: a client's name is never the subject right after a verb.** A verb before `%@` or `{name}` must agree with
+  that person (*أرسلت سارة*), and the app cannot know it, so the thing becomes the subject and she the receiver:
+  *وصلتك صورة جديدة من %@ عبر صفحة الحجز.* (as *تصلك رسالة من {name}*, §4.5). Older keys that still put a masculine
+  verb before the name (bookingRequest.subtitle, rescheduleRequest.subtitle, alerts.activity.bookedAtLimit,
+  alerts.overlap.message, waitlist.chooseTime.message) change when they are next touched.
+- **Screen names in running text**: hi and ar quote them (*इसे “फ़ॉर्म” में खोलें*, *في «النماذج»*), as
+  forms.saved.where does; bare, hi *फ़ॉर्म में* reads "in the form". tr writes the typographic apostrophe after a name
+  (*Formlar’da*, *iPhone’dan*); new fr and it keys follow LANG-16 and LANG-21 (*J’ai compris*, *Jusqu’à*), and
+  deletedElsewhere.done keeps the words of alerts.mailbox.imported.done.
+- **The client's Details label** on her own question (web `cl10.details`, D198) is the noun of *If yes, ask for
+  details* and of `cl4.details` (LANG-51): fr *Précisions*, de *Nähere Angaben*, id *Keterangan*, ar *التفاصيل*.
+- **Smaller calls.** es-MX *llenar* (not *completar*) a form, also in her own block's line; de *schriftlich*, not *in
+  Worten*; fr a scanned form is *le formulaire papier* with *un schéma à annoter*; the opening words of a form are it
+  *Due parole*, fr *Quelques mots*, id *Kata pengantar*, ar *كلمة*.
+
+`LANG-52` rules in scripts/check-strings.py fail on pt-BR *dispositivo* in the app, on a duplicates.keep that does not
+agree with the copies (pt, es, it, ar), on a clientMerge.title or clients.doubled.message without the verb of
+duplicates.merge (`SAME_VERB`), and on a deletedElsewhere.done that differs from alerts.mailbox.imported.done
+(`SAME_WORDS`).
+
+### 4.22 Forms and consents, P1 and P2 (LANG-53, translator, decided 2026-12-09)
+
+The native pass over `forms-p1.json`, `forms-p2.json` and `more.row.forms` (D218 to D222), after the copywriter's pass.
+English master first; these are the localizations' calls.
+
+- **The Usage counts** (`forms.detail.usage.*`) use the words the app already gives a link in that state, so a number
+  and the link it counts read the same: pt-BR *Aguardando* (as `clientRecord.documents.waitingAll`) and *Expirados*
+  (*Link expirado*; *vencido* is a bill), es and es-MX *Pendientes*, hi *समाप्त*, ar *منتهية الصلاحية*. A count agrees
+  with the links (pt *Respondidos*, es *Firmados*), never with her.
+- **Test results in a list of what a form asks** are the File request's chips (LANG-51): pt-PT *análises*, it *analisi*,
+  fr *analyses*, id *hasil lab* (*tes* is trying a form, LANG-44), hi *टेस्ट रिपोर्ट* (*जाँच* is a check), ar *نتائج
+  التحاليل*. pt-BR *exames*, es-MX *estudios*, es *análisis*, de *Befunde*, tr *tahliller* stay.
+- **A form is filled in** where the language says so of a paper: de *ausfüllen* (also in the More row's line), tr
+  *doldurmak*; it *compilare*. The English *answer* stays for a question.
+- **The paper** she brings is it *il foglio* (*sul foglio*, *dal foglio*): *sulla carta* also means "in theory". ar a
+  scan is always *مسح … ضوئيًا* (§4.7): *مسح الورقة* alone reads as erasing it.
+- **The lines left out of an import** are a header that agrees with the lines: pt-PT *Não utilizadas*, ar *أسطر غير
+  مستخدمة*; es *Sin usar* and the pt-BR canvas *Não usado* agree with nothing. Tapping one makes *the line* an item:
+  pt-BR *transformá-la em item*, pt-PT *a transformar num item*.
+- **What the signing records itself** is said of the thing, never as if the date or name signed: tr *imza atılırken*, id
+  *saat ditandatangani*, hi *हस्ताक्षर के समय*, it *viene registrata*.
+- **See it as your client does** is tr *Müşterinizin gözünden bakın* (*görün* also reads "appear") and fr *Voir comme
+  votre client le voit* (*comme votre client* alone is "like your client").
+- **fr** keeps the no-break space of LANG-38 on these screens too (`formSend.who.*`, the import's quoted source, the
+  scan notice, the empty state).
+
+`scripts/check-strings.py` checks the ar scan, the it paper, the fr spaces of these keys and the expired count
+(LANG-53). No native person has reviewed these texts; every one stays `needs_review`.
+
+**LANG-54: the forms P5 client pages (translator, 2026-12-09).** The keys `cl10.part(s)`, `cl10.offline`, `cl11.missing*`,
+`cl11.sign.*`, `cl11.selfie.ready`, `cl11.redo` and `cl11.camera.*`, after the copywriter's pass (W1-W10).
+
+- **Allow the camera** gives access, not the camera: pt-PT *permita o acesso à câmara*, es *permite el acceso a la cámara*,
+  it *consenti l’accesso alla fotocamera*, fr *autorisez l’accès à la caméra*, de *erlauben Sie dieser Website den Zugriff auf
+  die Kamera*, id *izinkan akses kamera*, ar *السماح بالوصول إلى الكاميرا*; pt-BR *libere a câmera* and tr *kamera izni verin*
+  are already the everyday words. The settings paths (*Website Settings › Camera › Allow*) keep the browser's own labels.
+- **Still needed: {list}** is a label that holds one item or several, so it never agrees in number: de *Noch offen:*, it *Da
+  completare:*, ar *ما زال مطلوبًا:*; pt and es *Falta:* and fr *Il manque :* are impersonal and stay.
+- **Ready / Taken** agree with their row's noun: the signature (pt *Pronta*, es *Lista*, it *Pronta*, fr *Prête*) and the
+  selfie, whose gender is LANG-51's (fr *Pris*, it *Scattato*, es *Hecho*, pt *Tirada*). **Redo** is the language's button verb
+  for doing it again: de *Wiederholen* (not *Neu machen*).
+- **Sideways** is said: pt-BR *de lado*, pt-PT *na horizontal*, es *en horizontal*, it and fr *in orizzontale*, *à
+  l’horizontale*; de *quer*.
+- **No internet** on a form uses the word of `err.network`: pt-PT *Sem ligação*, it *Nessuna connessione*, fr *Pas de
+  connexion*, de *Keine Verbindung* (never *Niente internet* or *Pas d’internet*, which are spoken).
+- **Nothing more to do** in ar is *لا يلزم أي إجراء آخر* (not *لا شيء آخر مطلوب*, a calque).
+- fr and it write the typographic apostrophe (’) and fr the no-break space before *:* (LANG-38) in every key of this batch.
+- hi is unchanged: its file sits about 20 bytes under the 15 KB gzip budget, and its short forms (`cl10.answered.text`,
+  `cl11.phone.text`, `cl10.offline`) drop only what the screen already says.
+
+### 4.23 Forms P3 to P7: client mode, versions, link states, home visit (LANG-55, copywriter, decided 2026-12-10)
+
+The copy pass over `forms-p3.json`, `forms-p4.json`, `forms-p6.json`, `forms-p7.json` and the web keys of P3 and P7
+(`cl11.page`, `cl11.initial`, `cl11.missing.initials`, `bk8.signLater`, the `home` part). English master first.
+
+- **Client mode speaks to the client.** The screens the client holds on her iPhone (`clientMode.*` except the chooser,
+  Hand back, Face ID, the locked screen and the toast, which are hers) take the client address: de *Sie*, id *Anda*, tr
+  *siz*; they are in `CLIENT_FACING` of scripts/check-strings.py, listed one by one so her own screens stay *du* /
+  *kamu*. German errors there are impersonal (*Bitte noch einmal versuchen.*, *Speichern fehlgeschlagen.*, LANG-20).
+- **Client mode says what the consent page says.** The privacy policy quotes the page (LANG-51), so the in-person screens
+  copy its words in every language: *Sign with your finger*, *I cannot draw: sign with my typed name*, *Draw my signature
+  instead*, *I have read and agree*, *Still needed: …* and its items (*the checkbox*, *the signature*, *your initials on
+  every page*), the signature and selfie rows, *Take the selfie*, *So {name} knows it was you who signed.* Each key's
+  comment names its web key; a change to one is a change to both.
+- **Initials** are the web's word in each language: es and es-MX *iniciales* (*Poner iniciales*, *Página 2 con
+  iniciales*), hi *इनिशियल*; en is American *initialed* (en-GB *initialled* by override). ar buttons are the verbal noun
+  (*توقيع هذه الصفحة بالأحرف الأولى*), never the command *وقّع*.
+- **es says *el selfie*** (LANG-51) in client mode too, never *selfi*.
+- **The link states** use the words of the usage counts (LANG-53): pt-BR *Aguardando*, *Expirado* / *Expirou {date}*
+  (the canvas said *Esperando* and *Vencido*; *vencido* is a bill), es and es-MX *Pendiente*, de *Ausstehend*, hi
+  *समाप्त*, ar *قيد الانتظار* and *منتهي الصلاحية*.
+- **The client record** keeps the glossary word in the Face ID reason and the toast: pt-PT and es-MX *ficha*, fr
+  *dossier*, tr *müşteri dosyası*, id *berkas klien*.
+- **Where to make one** names the real place, *More › Forms and consents* (`main.tab.more`, `more.row.forms`): Forms is
+  not a tab.
+- **A new version** says only who signed before (*2 clients signed an earlier version.*): the title already says a new
+  version is being saved.
+- **The home-visit address** opens a menu of map apps, so the button is *Show on map* (fr *Voir sur la carte*, de *Auf der
+  Karte zeigen*), never Apple's app name (*Plans*, *Karten*).
+- **The reminder a client reads** in pt-BR names *o termo de consentimento*: the glossary word inside the trade's phrase.
+
+### 4.24 Forms P3 to P7, native pass (LANG-56, translator, decided 2026-12-10)
+
+The native pass over the keys LANG-55 wrote (`forms-p3.json`, `forms-p4.json`, `forms-p6.json`, `forms-p7.json`) and
+the web keys of P3 and P7. English master first; these are the localizations' calls. The client-mode keys that quote the
+consent page (`cl11.*`) were left word for word: a change to one is a change to both.
+
+- **The client takes masculine plural verbs in hi** (LANG-01) on these screens too: *क्लाइंट … देते हैं, हस्ताक्षर करते
+  हैं, भरते हैं, पढ़ेंगे, करेंगे*, never *देता है / करेगा*. A sign in hi is *हस्ताक्षर* (*हस्ताक्षरित* for the chip and the
+  history line); *साइन* is spoken and stays only on the web, where the hi file has no bytes to spare.
+- **Ask them to sign again** says signing, not "ask for the version": pt *Pedir que assinem a nova versão*, es *Pedirles
+  que firmen…*, it *Chiedi loro di firmare…*, fr *Leur demander de signer…*, de *Neue Version unterschreiben lassen*.
+- **A card is never *scheda* or *fiche*** (LANG-02: *scheda* is the client record, *fiche* the visit's). it *card*, fr
+  *carte*.
+- **pt-BR saves with *salvar*** (glossary "save") also when the client reads it: *Sua assinatura foi salva*, *Não foi
+  salvo*. *Guardado* stays where the English says *kept* (*Guardado na ficha de %@*, the Kept chip, the locked screen).
+- **pt-PT says *fotografia*** (163 uses against 11): *PDF ou fotografia*, *Fotografar o papel*, *Fotografia 2*. *Selfie* stays.
+- **tr never puts a case suffix on a number placeholder** (*Sürüm 2'yi*, *3'ü*): *Sürüm %lld olarak kaydet*. A label
+  quoted in a sentence takes its noun (*“Bu sayfayı paraf et” düğmesine dokunur*), not a suffix after the quote. Her
+  buttons that make the client do something are causative, as *Form doldurt*: *Burada doldurt*. tr speaks to her
+  with *siz* in running text (*gönderin*).
+- **es and it say who taps** when the verb could be read as a command to her: *El cliente toca “Poner mis iniciales”*,
+  *Il cliente tocca “Sigla questa pagina”* (bare *Toca / Tocca* is also "tap!").
+- **ar**: *الـ iPhone* with a space, as the rest of the app (§4.21); a form a client answers is *نموذج* and its answers
+  *إجابات* (LANG-34), also in Alerts and in the send queue; a screen path is quoted (*في «المزيد › النماذج
+  والموافقات»*); a client's name never follows a verb, so *ما أنجزه %@* became *ما أُنجز حتى الآن مع %@* and the web's
+  *إذا احتاج {name}… أو توقّع* (a masculine verb before the name and a gendered "you sign") became *إن كان توقيعك
+  مطلوبًا لدى {name}، فسيصلك رابط أو يتم التوقيع يوم الموعد*.
+- **Show on map** (LANG-55) in every language: pt *Ver no mapa*, es *Ver en el mapa*, tr *Haritada göster*, id *Lihat di
+  peta*, hi *मैप पर देखें*.
+- **The app's progress lines are nouns, not an "I"**: it *Preparazione della foto…* (not *Preparo*), as *Preparazione
+  delle pagine…*.
+- **The two short texts of LANG-55** (`formImport.error.notOnThisIPhone`, `clientMode.locked.message`) are one
+  sentence each in every language, as the English: still syncing, then what helps; idle, then what is kept. Both are
+  her screens (de *du*, id *kamu*).
+- **Smaller calls.** pt-PT *Já está, %@*; id *Semua selesai, %@* and *Silakan kembalikan iPhone ke %@* (the client is
+  *Anda*, so not the spoken *Beres*); fr and de say who opens the app (*L’app se rouvre avec le Face ID de %@*, *%@
+  öffnet die App wieder mit Face ID*); it the Kept chip is *Conservato* (*Archiviato* is the archive); web home
+  address notes fr *Comment s'y rendre*, tr *Adres tarifi*.
+- fr and it write the typographic apostrophe and fr the no-break space before *: ? !* in every app key of these
+  families; the booking pages keep the straight apostrophe (LANG-16).
+
+`LANG-56` rules in scripts/check-strings.py (`LANG56_KEYS`) check the fr and it apostrophes and spaces, the tr
+number suffix, ar *الـ iPhone*, the hi client verbs, pt-PT *fotografia* and *scheda / fiche* in these families. No
+native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.25 Forms P8 and P9: care moments, several links, the client's copy (LANG-57, copywriter, decided 2026-12-10)
+
+The copy pass over `forms-p8.json`, `forms-p9.json` and the web part `forms` (`flink.*`). English master first.
+
+- **Follow-up photos** (the photos a client sends by link days after a visit) never take a clinical word: de *Fotos nach
+  dem Termin* (*Verlaufsfotos* breaks the glossary's ban on *Verlauf*; *Nachher-Fotos* is the camera's After kind,
+  LANG-29); pt-PT *fotografias de seguimento* (glossary follow-up *Seguimento*, LANG-56 *fotografia*). pt-BR *fotos de
+  acompanhamento*, es *fotos de seguimiento*, it *foto del risultato* (LANG-58 replaced *foto di controllo*),
+  fr *photos de suivi*, tr *takip fotoğrafları*, id *foto lanjutan*, hi *फ़ॉलो-अप फ़ोटो*, ar *صور المتابعة* stay.
+- **The To send list inside a sentence** is its title, capitalized where the language has capitals (pt *em Para
+  enviar*, fr *dans À envoyer*, id *di Perlu dikirim*); hi and ar, which have none, quote it: *“भेजने के लिए” में*,
+  *في «للإرسال»*.
+- **A client message never puts a possessive straight before `{service}`**, which may be feminine or plural: pt-BR
+  *depois do atendimento de {service}*, pt-PT *da sessão de {service}*, es *tu cita de {service}*, it *l’appuntamento per
+  {service}*, fr *votre rendez-vous pour {service}*, de *Ihrem Termin für {service}*, ar *موعد {service}* (as
+  `sendQueue.message.noShow` and `.cancelled`).
+- **Her buttons that hand the iPhone to the client** are causative where the language has one (LANG-56): tr *Burada
+  imzalat*, *Burada güncellet*; hi *यहीं हस्ताक्षर करवाएँ*, *यहीं अपडेट करवाएँ* (the app's *हस्ताक्षर*, never *साइन*).
+- **The health form is filled in** in tr (LANG-53): *Henüz doldurulmadı*, *%@ tarihinde dolduruldu*.
+- **Initials on the signed copy** are LANG-55's: en *Initialed pages* (en-GB *Initialled* by override), es and es-MX
+  *Páginas con iniciales*, hi *इनिशियल वाले पेज*.
+- **The in-person footer repeats the signed copy's promise word for word** (`consentCopy.footer`): es *no conserva …
+  y no puede verlo*, fr *ne peut pas le consulter*, de *nicht einsehen*, id *tidak dapat melihatnya*, ar *بهذا المستند
+  ولا يمكنه الاطلاع عليه*.
+- **ar never genders the client by a verb on the copy or in a message**: *تمت الموافقة / لم تتم الموافقة على استخدام
+  الصور*, *ما يصلني منك*; a consent is feminine (*مقترحة*).
+- **A service that is off** reads as on the Services list (`services.badge.inactive`): *Switched off*, de
+  *Ausgeschaltet*.
+- **The client's copy on the web is saved, not downloaded**, and the hint names no browser's button (D230: Safari on
+  iPhone has no *Save as PDF*): *Save my copy (PDF)*, *On the next screen, choose to save it as a PDF.*
+- fr and it write the typographic apostrophe and fr the no-break space before *: ? !* in every app key of these two
+  files (LANG-38, LANG-56).
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.26 Forms P8 and P9, native pass (LANG-58, translator, decided 2026-12-10)
+
+The native pass over the keys LANG-57 wrote (`forms-p8.json`, `forms-p9.json`, the web part `forms`). English master
+unchanged; these are the localizations' calls.
+
+- **it follow-up photos are *foto del risultato*** (*Chiedi foto del risultato*, the To send kind and line, the toast),
+  never *foto di controllo*: in the Italian app *controllo* is already the check visit after a reaction or an incident
+  (*Controllo dopo una reazione*, *Prenota una visita di controllo*) and the web check-in (*un controllo veloce*), so the
+  photos read as part of a clinical check. *Foto del risultato* is how an Italian salon asks for them on WhatsApp, and
+  it does not touch the camera's After kind (*foto del dopo*). A planned send is *Programmato / programmate* (*Pianificato*
+  is project language).
+- **The hand-over buttons are confirmed**: tr *Burada imzalat*, *Burada güncellet* and hi *यहीं हस्ताक्षर करवाएँ*, *यहीं
+  अपडेट करवाएँ*, as *Burada doldurt / यहीं भरवाएँ* (LANG-56). Languages without a causative button keep the infinitive or
+  her imperative as `clientMode.fillHere` does (it *Firma qui*, de *Hier unterschreiben*).
+- **tr fills a form** in the several-links message too: *“%@”, doldurmanız için* (LANG-53), as `formLink.message.health`.
+- **ar never puts a gendered verb before a name on the web copy pages**: *وُقّع من قِبل {name}* (whoever signed; *باسم* would read "on behalf of", wrong when a guardian signs), *وصل إلى {name}*
+  (her; the verb agrees with what arrived), and the hint is *يمكن الحفظ بصيغة PDF*, not *اختر* (COPY-01).
+- **es writes the time in parentheses** on the copy pages (*el {date} ({time})*, LANG-36), never *a las {time}*.
+- **hi saves with *सहेजें*** on the web copy page too (LANG-09; *सेव करें* also cost bytes the hi chunk does not have).
+- **it and fr form-link pages write *’*** (*l’ha ricevuto*), as the `cl10` and `cl11` keys on the same pages; the
+  booking pages proper keep the straight apostrophe (LANG-16).
+- **Smaller calls.** pt-BR *Como você está depois do atendimento de {service}?* (*Como está* alone reads "how is it");
+  pt-PT *só eu consigo ver o que me enviar* (without *me* it reads "what to send"); es *Sin responder todavía*, as its
+  sibling *Sin firmar todavía*; it *I tuoi altri moduli e consensi*; de *Zeit, eine Aktualisierung anzufragen* (the row
+  asks her to ask, as its *Per Link anfragen* button) and on the web *Speichern Sie sie im nächsten Fenster als PDF*; id
+  *Masing-masing terbuka di browser* (each one, as the English).
+- **Kept on purpose**: tr *%@ kişisinin iPhone’unda* and ar *على جهاز iPhone لدى %@* in `consentCopy.footer.inPerson`
+  stay word for word with the sealed-copy footer of F6 (`f6-consents.json`); a later pass changes both together
+  (tr *adlı kişinin*, the form of the rest of the app).
+
+`LANG-58` rules in scripts/check-strings.py (`LANG58_KEYS`) carry the LANG-56 checks over to these families, fail on it
+*controllo* in the follow-up photo keys, on de *Verlauf / Nachher* there, on a tr hand-over button that is not causative
+and on a tr form line without *doldur*. The web style check now also reads the lazy parts (`web/src/i18n/parts/*`),
+which is how the es times and the ar hint were caught. No native person has reviewed these texts; every one stays
+`needs_review`.
 
 ## 5. Profession catalog
 

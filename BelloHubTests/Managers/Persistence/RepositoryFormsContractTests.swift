@@ -25,6 +25,19 @@ struct RepositoryFormsContractTests {
         )
     }
 
+    // MARK: - Consent pages
+
+    @Test("A consent page is kept once by its hash and read back whole (D227)", arguments: RepositoryFlavor.allCases)
+    func consentPages(flavor: RepositoryFlavor) async throws {
+        let (repository, _) = try seeded(flavor)
+        let page = ConsentPageImage(data: Data([0xFF, 0xD8, 0xFF, 0xE0, 0x01, 0x02, 0xFF, 0xD9]))
+        #expect(try await repository.consentPage(sha256: page.sha256) == nil)
+        try await repository.save(page)
+        try await repository.save(page)
+        #expect(try await repository.consentPage(sha256: page.sha256) == page)
+        #expect(try await repository.consentPage(sha256: String(repeating: "0", count: 64)) == nil)
+    }
+
     // MARK: - Templates
 
     @Test("Template versions round-trip, oldest first, and the current one is the highest",

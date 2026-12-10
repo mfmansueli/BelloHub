@@ -218,7 +218,7 @@ struct MailboxServiceTests {
         defer { rig.cleanUp() }
         var prefs = NotificationPrefs.standard
         prefs.clientCheckIns = false
-        try DefaultsNotificationPrefsStore(defaults: rig.inbox.defaults).save(prefs)
+        try rig.prefs.save(prefs)
         await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
 
         await rig.start()
@@ -236,7 +236,7 @@ struct MailboxServiceTests {
         let minutes = Calendar.current.component(.hour, from: TestClock.now) * 60
             + Calendar.current.component(.minute, from: TestClock.now)
         prefs.quietHours = QuietHoursWindow(fromMinutes: minutes, untilMinutes: (minutes + 60) % 1_440)
-        try DefaultsNotificationPrefsStore(defaults: rig.inbox.defaults).save(prefs)
+        try rig.prefs.save(prefs)
         await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
 
         await rig.start()

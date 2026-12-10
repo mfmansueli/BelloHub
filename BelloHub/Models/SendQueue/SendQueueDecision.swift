@@ -18,4 +18,11 @@ struct SendQueueDecision: Equatable, Codable, Sendable {
     var notSentAt: Date?
     /// "Send anyway" on a message that was left behind: it stays sendable today.
     var keptAt: Date?
+
+    /// Whether the suggestion is out of the follow-up list at `now`: given up, or put off until later.
+    func setsAside(at now: Date) -> Bool {
+        if dismissedAt != nil { return true }
+        if let snoozedUntil { return snoozedUntil > now }
+        return false
+    }
 }

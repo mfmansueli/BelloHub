@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// Her own form, imported (plan section F, canvases formularios-refino 8, 12.1): where it comes from, reading it on
-/// the iPhone, what it is, and the review before saving, as a form of her questions (Pro) or into her health form
-/// (free). Everything runs on the iPhone; the picture or file is read in memory and let go (docs/06).
+/// Her own form, imported (plan section F; forms plan P2, F3b, F3c): the paper she picked behind the door is read on
+/// the iPhone, built into questions, and opened straight in the review, which is the editor: the kind is suggested
+/// from what was read and changed with the Tipo picker (a form of her questions, Pro; her health form, free; a consent,
+/// handed to its own editor, F5c), "Not used" lines turn into items, and "Add" adds what the paper lacks. The picture
+/// or file is read in memory and let go (docs/06).
 @MainActor
 @Observable
 final class FormImportViewModel {
@@ -16,15 +18,28 @@ final class FormImportViewModel {
 
     var path: [FormImportRoute] = []
     private(set) var isReading = false
+    /// How far the import is (C10), reading then building: the bar above the button says "Reading page 4 of 13 · 18%".
+    /// One value for both, each step held at least where the one before was, so the bar never goes back
+    /// (`FormImportProgress.held(after:)`). Nil only before the first step and once the work ends.
+    private(set) var progress: FormImportProgress?
     private(set) var readError: FormTextReadError?
+    private var readTask: Task<Void, Never>?
     private(set) var read: FormReadText?
-    var kind: FormImportKind?
+    /// What the review edits (F3c-tipo): a form of her questions or her health form.
+    private(set) var kind = FormImportKind.questions
+    /// What the rules saw in the paper (`FormImportKindRules`, D225); the picker starts on it and says so.
+    private(set) var suggestedKind: FormImportKind?
+    /// Set when the paper is a consent: the screen hands its words to the consent editor (F5c) and closes.
+    private(set) var consentRead: FormReadText?
     private(set) var method = FormImportBuilder.Method.rule
     private(set) var isBuilding = false
-    /// The questions path: her form's title and questions, as she edits them.
+    /// The questions path: her form's title, its words to the client, and questions, as she edits them.
     var title = ""
+    var details = ""
     var questions: [FormImportQuestion] = []
     private(set) var leftOut: [FormImportLeftOut] = []
+    /// How many questions the document asks (C7): the review's summary says it, so she can check nothing was lost.
+    private(set) var documentQuestionCount = 0
     /// The health path (12.1).
     private(set) var health: FormHealthImport?
     private(set) var catalog: HealthFormCatalog?
@@ -36,7 +51,7 @@ final class FormImportViewModel {
     /// What the door and the review say about Apple Intelligence on this iPhone (D189).
     let availability: FormDraftModelAvailability
     let allowsConsent: Bool
-    /// She has no Pro: the choices that need it say so before she picks one (D197), not only at Save.
+    /// She has no Pro: the kinds that need it say so in the picker (D197), not only at Save.
     let lacksPro: Bool
 
     // MARK: - Dependencies
@@ -75,36 +90,63 @@ final class FormImportViewModel {
         self.now = now
     }
 
-    /// The choices of "What is it?": the consent only when the consent package handles it.
+    /// The Tipo picker's choices, in the canvas's order; the consent only when the consent editor takes it.
     var kinds: [FormImportKind] {
-        FormImportKind.allCases.filter { $0 != .consent || allowsConsent }
+        [.questions, .health, .consent].filter { $0 != .consent || allowsConsent }
     }
 
-    /// The choice shows the Pro badge: it needs Pro and she has none.
+    /// The choice shows the Pro label: it needs Pro and she has none (D197).
     func showsPro(_ kind: FormImportKind) -> Bool {
         lacksPro && kind.needsPro
     }
 
     // MARK: - Reading
 
-    /// Fire-and-forget entry point for a source row; `readAsync` is what tests await.
-    func read(_ source: FormImportSource) {
-        Task { await readAsync(source) }
+    /// What she picked behind the door: read it, or say why it could not be opened.
+    func start(_ pick: Result<FormImportSource, FormTextReadError>) {
+        switch pick {
+        case .success(let source): read(source)
+        case .failure(let error): failReading(error)
+        }
     }
 
-    /// Reads the text and goes on to "What is it?". A second call while one is reading does nothing.
+    /// Fire-and-forget entry point; `readAsync` is what tests await.
+    func read(_ source: FormImportSource) {
+        guard !isReading, !isBuilding else { return }
+        readTask = Task { await readAsync(source) }
+    }
+
+    /// Reads the text, builds the questions and opens the review (F3b → F3c). A second call while one runs does
+    /// nothing. Stopped while reading (`cancelReading()`) it says nothing and keeps nothing: she chose to stop.
     func readAsync(_ source: FormImportSource) async {
-        guard !isReading else { return }
+        guard !isReading, !isBuilding else { return }
         isReading = true
         readError = nil
-        defer { isReading = false }
+        progress = nil
+        let text: FormReadText
         do {
-            read = try await reader.read(source)
-            kind = nil
-            path = [.kind]
+            text = try await reader.read(source) { [weak self] step in self?.advance(step) }
         } catch {
-            readError = error
+            isReading = false
+            progress = nil
+            readError = error == .cancelled ? nil : error
+            return
         }
+        // The bar stays where reading left it until building says more: no frame at zero between the two.
+        isReading = false
+        read = text
+        await build(text)
+        readTask = nil
+    }
+
+    private func advance(_ step: FormImportProgress) {
+        progress = step.held(after: progress)
+    }
+
+    /// The bar's Stop: while reading, the reader stops between pages and nothing is kept; while Apple Intelligence
+    /// checks, what was checked so far is kept and the rest stays marked for her to look at (C10).
+    func cancelReading() {
+        readTask?.cancel()
     }
 
     func failReading(_ error: FormTextReadError) {
@@ -113,35 +155,50 @@ final class FormImportViewModel {
 
     // MARK: - Building
 
-    func proceed() {
-        Task { await proceedAsync() }
-    }
-
-    /// Builds the questions for the chosen kind and opens its review. The consent goes to its own package, untouched.
-    func proceedAsync() async {
-        guard let read, let kind, kind != .consent, !isBuilding else { return }
+    /// Builds the draft once, splits it for the health form too, and opens the review on the suggested kind; a consent
+    /// goes to its own editor, untouched.
+    private func build(_ text: FormReadText) async {
         isBuilding = true
         errorMessage = nil
-        defer { isBuilding = false }
-        let (draft, method) = await builder.draft(from: read.lines, locale: locale)
+        defer {
+            isBuilding = false
+            progress = nil
+        }
+        let (draft, method) = await builder.draft(from: text, locale: locale) { [weak self] step in
+            self?.advance(step)
+        }
         self.method = method
         leftOut = draft.leftOut
+        documentQuestionCount = draft.documentQuestions.count
+        title = draft.title ?? Self.title(fromFile: text.fileName) ?? ""
+        details = draft.details
+        questions = draft.questions
+        if let loaded = try? catalogProvider.catalog(for: AppLocalization(locale: locale)) {
+            catalog = loaded
+            health = FormImportHealthRules.split(draft, catalog: loaded)
+        }
+        let suggested = FormImportKindRules.suggested(draft: draft, health: health, allowsConsent: allowsConsent)
+        suggestedKind = suggested
+        choose(suggested)
+        if consentRead == nil { path = [.review] }
+    }
+
+    /// The Tipo picker (F3c-tipo): the review switches between her questions and her health form; a consent hands
+    /// the words to the consent editor (F5c).
+    func choose(_ kind: FormImportKind) {
+        errorMessage = nil
         switch kind {
-        case .questions:
-            title = draft.title ?? Self.title(fromFile: read.fileName) ?? ""
-            questions = draft.questions
-            path.append(.questions)
-        case .health:
-            do {
-                let loaded = try catalogProvider.catalog(for: AppLocalization(locale: locale))
-                catalog = loaded
-                health = FormImportHealthRules.split(draft, catalog: loaded)
-                path.append(.health)
-            } catch {
-                errorMessage = String(interface: LocalizedStringResource("formImport.error.health"))
-            }
         case .consent:
-            break
+            guard allowsConsent, let read else { return }
+            consentRead = read
+        case .health:
+            guard health != nil else {
+                errorMessage = String(interface: LocalizedStringResource("formImport.error.health"))
+                return
+            }
+            self.kind = .health
+        case .questions:
+            self.kind = .questions
         }
     }
 
@@ -153,11 +210,16 @@ final class FormImportViewModel {
 
     // MARK: - Editing
 
+    /// A question she edited, or one she added with "Add": replaced where it is, or added at the end of the review.
     func update(_ question: CustomFormQuestion) {
         if let index = questions.firstIndex(where: { $0.id == question.id }) {
             questions[index].question = question
         } else if let index = health?.own.firstIndex(where: { $0.id == question.id }) {
             health?.own[index].question = question
+        } else if kind == .health {
+            health?.own.append(FormImportUnusedRules.added(question))
+        } else {
+            questions.append(FormImportUnusedRules.added(question))
         }
     }
 
@@ -173,6 +235,34 @@ final class FormImportViewModel {
         let target = destination - source.filter { $0 < destination }.count
         rest.insert(contentsOf: moving, at: min(max(target, 0), rest.count))
         questions = rest
+    }
+
+    /// The lines of the paper that are not items yet ("Not used", F3c), for the kind on screen.
+    var unused: [FormImportLeftOut] {
+        kind == .health ? health?.leftOut ?? [] : leftOut
+    }
+
+    /// A "Not used" line she tapped: it becomes a question where it stood on the paper, returned so its editor opens.
+    @discardableResult
+    func use(_ line: FormImportLeftOut) -> CustomFormQuestion {
+        let item = FormImportUnusedRules.item(from: line)
+        if kind == .health, health != nil {
+            health?.leftOut.removeAll { $0.id == line.id }
+            health?.own = FormImportUnusedRules.inserting(item, into: health?.own ?? [])
+        } else {
+            leftOut.removeAll { $0.id == line.id }
+            questions = FormImportUnusedRules.inserting(item, into: questions)
+        }
+        return item.question
+    }
+
+    /// "Add" (F3c-mais): whether the item still fits the form, and the blank one its editor opens on.
+    func canAdd(_ item: FormItemKind) -> Bool {
+        FormItemRules.canAdd(item, to: questions.map(\.question))
+    }
+
+    func newItem(_ item: FormItemKind) -> CustomFormQuestion? {
+        FormItemRules.newItem(item, in: questions.map(\.question))
     }
 
     /// A health form question she does not want switched on after all.
@@ -208,6 +298,7 @@ final class FormImportViewModel {
         defer { isSaving = false }
         let form = CustomForm(
             title: title.trimmingCharacters(in: .whitespacesAndNewlines),
+            details: details.trimmingCharacters(in: .whitespacesAndNewlines),
             questions: questions.map(\.question), createdAt: now()
         )
         do {

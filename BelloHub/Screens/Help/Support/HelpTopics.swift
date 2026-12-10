@@ -26,7 +26,6 @@ enum HelpTopics {
 
     static let topics: [Topic] = [
         Topic(id: "whereData", destination: .more(.privacy)),
-        Topic(id: "recoveryKey", destination: .more(.recoveryKey)),
         Topic(id: "freeRegistrations", destination: .more(.plan)),
         Topic(id: "bookingLink", destination: .more(.bookingPage)),
         Topic(id: "export", destination: .more(.exportAll)),

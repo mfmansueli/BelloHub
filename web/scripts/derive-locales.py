@@ -5,7 +5,8 @@
     python3 scripts/derive-locales.py --check    fails when either is out of date
 
 `es-419` is `es-MX` plus the overrides of src/i18n/overrides/es-419.json; `en-GB` is `en` plus
-src/i18n/overrides/en-GB.json. A key missing from an override file means "same as the parent". Keep the override
+src/i18n/overrides/en-GB.json. Each part loaded on demand (src/i18n/parts/<part>/) is derived the same way from its own
+overrides/ folder. A key missing from an override file means "same as the parent". Keep the override
 files small. en-GB also gets British spelling for the words in ../Config/Locale/en-GB-spelling.json (canceled ->
 cancelled ...), the list the app catalog and the e-mails share. Standard library only (Python 3.9+).
 """
@@ -41,9 +42,9 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def derive(child: str, parent: str) -> dict:
-    base = load(I18N / f"{parent}.json")
-    overrides_path = I18N / "overrides" / f"{child}.json"
+def derive(child: str, parent: str, folder: Path = I18N) -> dict:
+    base = load(folder / f"{parent}.json")
+    overrides_path = folder / "overrides" / f"{child}.json"
     overrides = load(overrides_path) if overrides_path.exists() else {}
     unknown = sorted(set(overrides) - set(base))
     if unknown:
@@ -62,14 +63,18 @@ def render(document: dict) -> str:
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     stale: list[str] = []
-    for child, parent in DERIVED.items():
-        expected = derive(child, parent)
-        target = I18N / f"{child}.json"
-        current = load(target) if target.exists() else None
-        if current != expected:
-            stale.append(child)
-            if not check:
-                target.write_text(render(expected), encoding="utf-8")
+    # The language files, then each part loaded on demand (src/i18n/parts/<part>/, with its own overrides/).
+    folders = [I18N] + sorted(path for path in (I18N / "parts").iterdir() if path.is_dir())
+    for folder in folders:
+        for child, parent in DERIVED.items():
+            expected = derive(child, parent, folder)
+            target = folder / f"{child}.json"
+            current = load(target) if target.exists() else None
+            if current != expected:
+                name = str(target.relative_to(I18N))
+                stale.append(name)
+                if not check:
+                    target.write_text(render(expected), encoding="utf-8")
     if check and stale:
         print(f"error: derived localization out of date: {', '.join(stale)}. Run: python3 scripts/derive-locales.py", file=sys.stderr)
         return 1

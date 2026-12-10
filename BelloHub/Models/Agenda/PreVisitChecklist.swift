@@ -25,6 +25,8 @@ struct PreVisitChecklist: Equatable, Sendable {
         var reviewMonths = HealthFormTemplateRules.defaultReviewMonths
         /// When each consent link still waiting for the client's signature was sent (consents by link, F6).
         var consentLinksWaiting: [Date] = []
+        /// Every stored version of her own forms, for the consents before the visit (P8, F13).
+        var customForms: [CustomForm] = []
     }
 
     struct Plan: Equatable, Sendable {
@@ -55,19 +57,20 @@ struct PreVisitChecklist: Equatable, Sendable {
     /// The service's "Remind me to take before and after photos" is on (WORK-17): her own reminder, said in Before you
     /// start.
     let remindsPhotos: Bool
+    /// The health form and the consents worth her attention before this visit (P8, F13, F15a, F15b).
+    var care = BeforeVisitCare.empty
 
     static func make(_ input: Input, now: Date, calendar: Calendar) -> PreVisitChecklist {
         let form = HealthFormTemplateRules.latestForm(in: input.forms)
         let signed = HealthFormTemplateRules.lastHealthFormDate(forms: input.forms, records: input.consents)
-        let review = signed.map {
-            HealthFormTemplateRules.reviewStatus(signedAt: $0, months: input.reviewMonths, now: now, calendar: calendar)
-        }
         let own = input.appointments.filter { $0.clientID == input.client.id }
         return PreVisitChecklist(
             contraindications: ContraindicationStatus.make(service: input.service, form: form, catalog: input.catalog),
             patchTest: PatchTestStatus.make(service: input.service, patchTests: input.patchTests, now: now),
             healthFormSignedAt: signed,
-            healthFormReviewDue: review?.isDue ?? false,
+            healthFormReviewDue: HealthFormTemplateRules.suggestsUpdate(
+                signedAt: signed, months: input.reviewMonths, now: now, calendar: calendar
+            ),
             consentStatus: ConsentStatus.make(consents: input.consents, waitingLinks: input.consentLinksWaiting),
             plan: plan(
                 for: input.appointment, plans: input.plans, appointments: own, marks: input.marks, calendar: calendar
@@ -75,7 +78,13 @@ struct PreVisitChecklist: Equatable, Sendable {
             lastVisit: BeforeVisitSummary.lastBooking(
                 of: input.client.id, before: input.appointment.startsAt, in: own
             ),
-            remindsPhotos: input.service?.remindBeforeAfterPhotos ?? false
+            remindsPhotos: input.service?.remindBeforeAfterPhotos ?? false,
+            care: BeforeVisitCare.make(
+                BeforeVisitCare.Input(
+                    service: input.service, versions: input.customForms, records: input.consents,
+                    healthAnsweredAt: signed, reviewMonths: input.reviewMonths
+                ), now: now, calendar: calendar
+            )
         )
     }
 

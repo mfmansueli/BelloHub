@@ -14,6 +14,8 @@ enum ServicesToast: CaseIterable {
     case deletedVisitsStay
     /// A category deleted (PICK-2): its row leaves the Categories list; its services stay, with no category.
     case categoryDeleted
+    /// "Same service twice" merged (D211): the copies leave the list.
+    case merged
 
     var message: String {
         switch self {
@@ -29,6 +31,8 @@ enum ServicesToast: CaseIterable {
             String(interface: LocalizedStringResource(
                 "toast.services.categoryDeleted", defaultValue: "Category deleted"
             ))
+        case .merged:
+            String(interface: LocalizedStringResource("toast.services.merged", defaultValue: "Copies merged"))
         }
     }
 }

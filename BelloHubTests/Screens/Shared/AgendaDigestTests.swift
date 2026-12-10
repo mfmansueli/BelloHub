@@ -139,7 +139,6 @@ struct AgendaDigestTests {
         let result = digest([oldVisit, tomorrow], clients: [ana, bea, larissa], services: [glow])
 
         #expect(result.remindersReady.map(\.id) == [tomorrow.id])
-        #expect(result.remindersToSend == 1)
         #expect(result.followUps.map(\.clientID) == [bea.id])
         #expect(result.winBack.map(\.clientID) == [bea.id])
         #expect(result.birthdays.map(\.clientID) == [larissa.id])

@@ -18,11 +18,16 @@ struct FormPhotoRequest: Hashable, Codable, Sendable {
     /// filled by a suggestion of her profession, and hers to change (D199). Nil when there is none; at most
     /// `FormRequestRules.maxPhotoDetailsCharacters`. Optional on the wire: a form published before it reads the same.
     var details: String?
+    /// What each photo shows ("Front", "Left side"), from her document (form import fidelity, C4): at most one per
+    /// photo, each at most `FormRequestRules.maxPhotoLabelCharacters`. Nil when the request names none.
+    var labels: [String]?
 
-    init(purpose: PhotoKind = .before, count: Int = 1, showsTips: Bool = true, details: String? = nil) {
+    init(purpose: PhotoKind = .before, count: Int = 1, showsTips: Bool = true, details: String? = nil,
+         labels: [String]? = nil) {
         self.purpose = purpose
         self.count = count
         self.showsTips = showsTips
         self.details = details
+        self.labels = labels
     }
 }

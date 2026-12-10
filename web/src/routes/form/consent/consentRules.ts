@@ -15,6 +15,8 @@ export const EMPTY_CONSENT: ConsentDraft = {
   strokes: [],
   typedSignature: false,
   selfie: null,
+  initials: {},
+  imageUse: false,
 };
 
 /** A drawn signature is a line, not a tap: at least this much ink, as a share of the pad's width. */
@@ -23,7 +25,16 @@ export const MIN_INK = 0.25;
 export const MAX_NAME = 120;
 
 /** What stops "Sign", named for the page's fields. */
-export type ConsentProblem = 'relation' | 'signerName' | 'agree' | 'signature' | 'selfie';
+export type ConsentProblem = 'initials' | 'relation' | 'signerName' | 'agree' | 'signature' | 'selfie';
+
+/** D227: "Initial" on a page: her initials there now, or taken back (a second tap). Pure. */
+export function togglingInitial(draft: ConsentDraft, page: number, now: Date): ConsentDraft {
+  const initials =
+    draft.initials[page] === undefined
+      ? { ...draft.initials, [page]: now.toISOString() }
+      : Object.fromEntries(Object.entries(draft.initials).filter(([key]) => Number(key) !== page));
+  return { ...draft, initials };
+}
 
 /** The length of every line drawn, in the pad's units (the width is 1). */
 export function inkLength(strokes: readonly Stroke[], aspect = 3): number {
@@ -54,34 +65,39 @@ export function consentStateOf(draft: ConsentDraft, png: string | null): Consent
     ...(draft.forMinor && draft.relation !== null ? { relation: draft.relation } : {}),
     ...(png === null ? {} : { signaturePng: png }),
     ...(draft.selfie === null ? {} : { selfieJpeg: draft.selfie }),
+    initials: Object.entries(draft.initials).map(([page, at]) => ({ page: Number(page), at })),
+    imageUse: draft.imageUse,
   };
 }
 
-const FROM_F1 = { agree: 'agree', name: 'signerName', relation: 'relation', signature: 'signature', selfie: 'selfie' } as const;
-/** The page's order, so the first one is the first field she meets. */
-const ORDER: readonly ConsentProblem[] = ['signerName', 'relation', 'agree', 'signature', 'selfie'];
+const FROM_F1 = { initials: 'initials', agree: 'agree', name: 'signerName', relation: 'relation', signature: 'signature', selfie: 'selfie' } as const;
+/** The page's order, so the first one is the first field she meets (the document's pages come first). */
+const ORDER: readonly ConsentProblem[] = ['initials', 'signerName', 'relation', 'agree', 'signature', 'selfie'];
 /** While she draws there is no picture yet: the ink rule stands for it (the picture is made at "Sign"). */
 const INKED = 'ink';
 
-/** Everything that stops "Sign" (the selfie only on its own step), in the order of the page. */
-export function consentProblems(draft: ConsentDraft, consent: PublicConsent, withSelfie: boolean): ConsentProblem[] {
+/**
+ * Everything that stops "Sign", in the order of the page (D223: one page, the selfie right after the signature). The
+ * page names them in its one-line hint ("Still needed: the signature and the selfie.") while "Sign" stays dimmed.
+ */
+export function consentProblems(draft: ConsentDraft, consent: PublicConsent): ConsentProblem[] {
   const found = signatureProblems(consentStateOf(draft, hasSignature(draft) ? INKED : null), consent).map((problem) => FROM_F1[problem]);
-  return ORDER.filter((problem) => found.includes(problem) && (problem !== 'selfie' || withSelfie));
+  return ORDER.filter((problem) => found.includes(problem));
 }
 
-/** The selfie is a second step after the signature (canvas 13, "Step 2 of 2"). */
-export function stepsOf(consent: PublicConsent): 1 | 2 {
-  return consent.asksSelfie ? 2 : 1;
+/** Where the signature's "Done" leads: the selfie when the consent asks for one and none is taken yet, else the page. */
+export function afterSignature(draft: ConsentDraft, consent: PublicConsent): 'selfie' | 'page' {
+  return consent.asksSelfie && draft.selfie === null ? 'selfie' : 'page';
 }
 
 /** What she signed, as F1's state, or null while something is missing or the picture could not be made. */
 export function signedConsent(draft: ConsentDraft, consent: PublicConsent, png: string | null): ConsentState | null {
-  if (png === null || consentProblems(draft, consent, true).length > 0) return null;
+  if (png === null || consentProblems(draft, consent).length > 0) return null;
   const state = consentStateOf(consent.asksSelfie ? draft : { ...draft, selfie: null }, png);
   return signatureProblems(state, consent).length === 0 ? state : null;
 }
 
 /** Something written, drawn or taken that leaving the page would lose. */
 export function hasConsentDraft(draft: ConsentDraft): boolean {
-  return draft.signerName.trim() !== '' || draft.strokes.length > 0 || draft.selfie !== null || draft.agreed;
+  return draft.signerName.trim() !== '' || draft.strokes.length > 0 || draft.selfie !== null || draft.agreed || draft.imageUse || Object.keys(draft.initials).length > 0;
 }

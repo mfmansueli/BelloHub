@@ -6,8 +6,8 @@
 import Foundation
 
 /// Her choices for the send queue (More, Messages, "Messages to send"): which kinds it suggests, at what time, and
-/// whether the iPhone tells her when messages are waiting. Kept inside `NotificationPrefs` (one store, already per
-/// user). The reminder's switch and hour are not here: they are `clientRemindersEnabled` and
+/// whether the iPhone tells her when messages are waiting. Kept inside `NotificationPrefs` (one copy, in her vault,
+/// D216). The reminder's switch and hour are not here: they are `clientRemindersEnabled` and
 /// `reminderTimeMinutes`, which the e-mail reminder and "Reminders ready" already follow (one owner).
 struct SendQueuePrefs: Hashable, Codable, Sendable {
     /// Kinds she turned off. Never holds `.reminder`.

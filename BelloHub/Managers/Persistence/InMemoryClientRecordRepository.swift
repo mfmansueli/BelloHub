@@ -21,6 +21,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var credentialsByID: [UUID: Credential] = [:]
     var recordsByID: [UUID: TreatmentRecord] = [:]
     var correctionsByID: [UUID: RecordCorrection] = [:]
+    /// One store is one device, so no save here replaces another device's version; tests and UI-test launches put
+    /// them in with `insert(_:)`.
+    var recordConflictsByID: [UUID: RecordConflict] = [:]
+    var sharedEntriesByID: [UUID: SharedEntry] = [:]
     var incidentsByID: [UUID: Incident] = [:]
     var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
@@ -49,6 +53,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var failsPhotoWrites = false
     /// The same for a client's writes.
     var failsClientWrites = false
+    /// What the vault was asked to do, for the import's scale test (`VaultCallCounts`).
+    private(set) var calls = VaultCallCounts()
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
         self.clock = clock
@@ -60,12 +66,11 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.stream { [self] in await allClients() }
     }
 
-    func setFailsClientWrites(_ fails: Bool) {
-        failsClientWrites = fails
-    }
+    func drainWrites() {}
 
     func allClients() -> [Client] {
-        clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        calls.clientListReads += 1
+        return clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     func client(id: UUID) -> Client? {
@@ -78,6 +83,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         #if DEBUG
         try VaultWriteTestHook.beforeSavingClient()
         #endif
+        calls.clientSaves += 1
         var stored = client
         stored.updatedAt = clock()
         clientsByID[client.id] = stored
@@ -90,6 +96,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     func deleteClient(id: UUID) {
         let recordIDs = recordsByID.values.filter { $0.clientID == id }.map(\.id)
         correctionsByID = correctionsByID.filter { !recordIDs.contains($0.value.recordID) }
+        recordConflictsByID = recordConflictsByID.filter { !recordIDs.contains($0.value.recordID) }
         recordsByID = recordsByID.filter { $0.value.clientID != id }
         appointmentsByID = appointmentsByID.filter { $0.value.clientID != id }
         incidentsByID = incidentsByID.filter { $0.value.clientID != id }
@@ -112,7 +119,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func registrationLedger() -> [RegistrationLedgerEntry] {
-        ledger.values.sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
+        calls.ledgerReads += 1
+        return ledger.values
+            .sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
     }
 
     func healthForms(for clientID: UUID) -> [HealthForm] {
@@ -139,8 +148,13 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         ConsentRecord.newestFirst(consentsByID.values.filter { $0.clientID == clientID })
     }
 
+    func consentsToReview() -> [ConsentRecord] {
+        ConsentRecord.newestFirst(consentsByID.values.filter(ConsentReviewRules.needsReview))
+    }
+
     func save(_ consent: ConsentRecord) {
-        consentsByID[consent.id] = consent
+        let stored = consentsByID[consent.id]
+        consentsByID[consent.id] = stored.map { ConsentReviewRules.merged(consent, over: $0) } ?? consent
         changes.notify()
     }
 
@@ -221,8 +235,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         #if DEBUG
         try VaultWriteTestHook.beforeSavingRecord()
         #endif
-        recordsByID[record.id] = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id],
-                                                                    now: clock())
+        var stored = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id], now: clock())
+        stored.saveStamp = RecordSaveStamp(revision: UUID(), device: "memory")
+        recordsByID[record.id] = stored
         changes.notify()
     }
 
@@ -236,6 +251,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         guard let record = recordsByID[id] else { return }
         guard record.isDraft else { throw VaultRepositoryError.recordLocked }
         recordsByID[id] = nil
+        recordConflictsByID = recordConflictsByID.filter { $0.value.recordID != id }
         for photo in photosByID.values where photo.recordID == id {
             photosByID[photo.id] = nil
             photoDataByID[photo.id] = nil
@@ -255,6 +271,20 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func corrections(for recordID: UUID) -> [RecordCorrection] {
         correctionsByID.values.filter { $0.recordID == recordID }.sorted { $0.createdAt < $1.createdAt }
+    }
+
+    func recordConflicts(for recordID: UUID) -> [RecordConflict] {
+        recordConflictsByID.values.filter { $0.recordID == recordID }.sorted { $0.replacedAt < $1.replacedAt }
+    }
+
+    func deleteRecordConflict(id: UUID) {
+        recordConflictsByID[id] = nil
+        changes.notify()
+    }
+
+    func insert(_ conflict: RecordConflict) {
+        recordConflictsByID[conflict.id] = conflict
+        changes.notify()
     }
 
     func incidents(for clientID: UUID) -> [Incident] {
@@ -283,72 +313,6 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func openFollowUps() -> [IncidentFollowUpMark] {
         incidentsByID.values.filter(\.needsFollowUp).map(IncidentFollowUpMark.init)
-    }
-}
-
-// MARK: - BusinessRepository
-
-extension InMemoryClientRecordRepository {
-    func profile() -> ProfessionalProfile? {
-        storedProfile
-    }
-
-    func save(_ profile: ProfessionalProfile) {
-        var stored = profile
-        stored.updatedAt = clock()
-        storedProfile = stored
-        changes.notify()
-    }
-
-    func tags() -> [Tag] {
-        tagsByID.values.sorted { ($0.position, $0.name) < ($1.position, $1.name) }
-    }
-
-    func save(_ tag: Tag) {
-        tagsByID[tag.id] = tag
-        changes.notify()
-    }
-
-    func save(_ tags: [Tag]) {
-        tags.forEach { tagsByID[$0.id] = $0 }
-        changes.notify()
-    }
-
-    func deleteTag(id: UUID) {
-        tagsByID[id] = nil
-        changes.notify()
-    }
-
-    func deleteTagRemovingFromClients(id: UUID) -> Int {
-        var removed = 0
-        for var client in clientsByID.values where client.tagIDs.contains(id) {
-            client.tagIDs.removeAll { $0 == id }
-            client.updatedAt = clock()
-            clientsByID[client.id] = client
-            removed += 1
-        }
-        tagsByID[id] = nil
-        changes.notify()
-        return removed
-    }
-
-    func recordTemplate() -> RecordTemplate? {
-        storedTemplate
-    }
-
-    func save(_ template: RecordTemplate) {
-        var stored = template
-        stored.updatedAt = clock()
-        storedTemplate = stored
-        changes.notify()
-    }
-
-    func saveOnboarding(_ result: OnboardingResult) {
-        storedProfile = result.profile
-        result.services.forEach { servicesByID[$0.id] = $0 }
-        result.tags.forEach { tagsByID[$0.id] = $0 }
-        storedTemplate = result.template
-        changes.notify()
     }
 }
 

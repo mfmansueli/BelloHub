@@ -40,6 +40,9 @@ enum FormPageRules {
         case .yesNo: 8
         // Finding the photo or the file and sending it, each one.
         case .photoRequest, .fileRequest: 30
+        // Reading the words and drawing the signature.
+        case .signature: 30
+        case .section: 0
         }
     }
 }

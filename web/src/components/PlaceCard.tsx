@@ -1,13 +1,13 @@
 // Where she works (owner, 2026-10-11): the lines her app wrote, the "how to find us" note and the two map links, built
 // from the address alone. Shown on the booking page only when she made it public, and on the confirmation and the
 // management page when the server sends it (a confirmed booking, lib/location on the server). A home visit (D116) has
-// the same card in the same place with the client's home instead: her studio address is never shown for it, and no
-// client address exists anywhere (she messages the client for it).
+// the same card in the same place with the client's home instead: her studio address is never shown for it. The
+// client's own address (D236) is shown under it only where this browser still has it (the screen right after
+// booking), and it is sent sealed from there (routes/booking/HomeAddressSend.tsx).
 
-import type { JSX } from 'preact';
+import type { ComponentChildren, JSX } from 'preact';
 
-import type { ProfessionalLite, PublicLocation } from '../api/types';
-import { addressNextKey } from '../app/booking/where';
+import type { PublicLocation } from '../api/types';
 import { useI18n } from '../i18n';
 import { ExternalLink } from './Button';
 import { Icon } from './Icon';
@@ -45,8 +45,8 @@ export function PlaceCard({ location }: { readonly location: PublicLocation }): 
   );
 }
 
-/** "Where: At your home", and who messages whom for the address (on WhatsApp when her page has the number). */
-export function HomeVisitCard({ professional }: { readonly professional: Pick<ProfessionalLite, 'firstName' | 'whatsappE164'> }): JSX.Element {
+/** "Where: At your home", and under it what the screen adds (the address she typed and whether it reached her). */
+export function HomeVisitCard({ children }: { readonly children?: ComponentChildren }): JSX.Element {
   const { t } = useI18n();
   return (
     <section class="card stack-sm" aria-labelledby="place-title" data-testid="home-visit">
@@ -55,9 +55,7 @@ export function HomeVisitCard({ professional }: { readonly professional: Pick<Pr
         {t('loc.title')}
       </h2>
       <p data-testid="home-visit-where">{t('where.home')}</p>
-      <p class="meta" data-testid="home-visit-next">
-        {t(addressNextKey(professional), { name: professional.firstName })}
-      </p>
+      {children}
     </section>
   );
 }

@@ -26,6 +26,16 @@ extension OnboardingViewModel {
         returningAccount != nil && !recordsFromICloud && iCloudSync?() == true
     }
 
+    /// D207: her records can arrive from iCloud after About you, while she is on a later step. Just before the setup
+    /// writes, it looks once more: when they are there, nothing is written and About you offers to open them (D102).
+    func foundRecordsBeforeSaving() async -> Bool {
+        guard returningAccount != nil, !recordsFromICloud, iCloudSync?() == true else { return false }
+        await profile.load()
+        guard profile.profile != nil else { return false }
+        recordsFromICloud = true
+        return true
+    }
+
     /// D102: on a new iPhone set up without a backup, her records arrive from iCloud while she is on About you. Looks
     /// for her profile now and every `interval` until it is there, while the step is open (the view's `.task`
     /// cancels it). A profile that cannot be read (this iPhone has another key) is not found, so the setup goes on.

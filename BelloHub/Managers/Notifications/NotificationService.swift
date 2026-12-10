@@ -32,17 +32,20 @@ final class NotificationService {
     private let checkIns: any CheckInReminderStoring
     private let now: @Sendable () -> Date
     private let listeners = TaskBag()
+    @ObservationIgnored private var sharedCheckIns: SharedValueList<CheckInReminder>?
     private var isRescheduling = false
     private var needsAnother = false
     /// D176: when the send queue has messages due, worked out by the screens' own source (`SendQueueSource`), so the
     /// notices and Alerts never disagree. Nil (not wired, or the visits not read yet) keeps "Reminders ready".
     @ObservationIgnored var sendQueueNotices: (@MainActor (Date) -> [SendQueueNotices.Notice]?)?
+    /// D216: her decisions in Alerts (`SendQueueService.decisions`), so "Reminders ready" counts what Alerts holds.
+    @ObservationIgnored var messageDecisions: (@MainActor () -> [String: SendQueueDecision])?
 
     init(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
         prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         scheduler: any NotificationScheduling = UserNotificationScheduler(),
-        checkIns: any CheckInReminderStoring = DefaultsCheckInReminderStore(),
+        checkIns: any CheckInReminderStoring = InMemoryCheckInReminderStore(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.checkIns = checkIns
@@ -90,6 +93,33 @@ final class NotificationService {
         listeners.cancelAll()
     }
 
+    // MARK: - Sharing
+
+    /// Her check-in reminders are hers, not one device's (D216): her vault is their only copy, one per client, so a
+    /// reminder set on one iPhone waits on all of them and one taken back is gone everywhere. An account with none in
+    /// its vault starts with none, never the last account's.
+    func startSharing() {
+        let list = SharedValueList<CheckInReminder>(namespace: "notifications.checkIn", vault: vault, now: now)
+        sharedCheckIns = list
+        list.start { [weak self] values in
+            guard let self else { return }
+            let arrived = values.values.sorted { $0.fireAt < $1.fireAt }
+            guard Set(arrived) != Set(checkIns.load()) else { return }
+            checkIns.save(arrived)
+            Task { await self.reschedule() }
+        }
+    }
+
+    func stopSharing() {
+        sharedCheckIns?.stop()
+        sharedCheckIns = nil
+    }
+
+    /// Waits until her last change is in the vault (tests).
+    func settleSharing() async {
+        await sharedCheckIns?.settle()
+    }
+
     // MARK: - Scheduling
 
     /// Rebuilds the plan from the calendar as it is now. A call while one is running asks for one more pass after it,
@@ -119,7 +149,12 @@ final class NotificationService {
         let moment = now()
         let fireAt = CheckInReminder.tomorrowMorning(after: moment, calendar: businessCalendar)
         let reminder = CheckInReminder(clientID: clientID, fireAt: fireAt, incidentID: incidentID)
-        checkIns.save(CheckInReminder.adding(reminder, to: checkIns.load(), now: moment))
+        let before = checkIns.load()
+        checkIns.save(CheckInReminder.adding(reminder, to: before, now: moment))
+        sharedCheckIns?.set([clientID.uuidString: reminder])
+        // The ones that already rang need no removal: every device drops them by their time.
+        let rang = before.filter { $0.fireAt <= moment && $0.clientID != clientID }
+        sharedCheckIns?.forget(rang.map(\.clientID.uuidString))
         await reschedule()
     }
 
@@ -129,6 +164,8 @@ final class NotificationService {
         let reminders = checkIns.load()
         guard reminders.contains(where: { $0.clientID == clientID }) else { return }
         checkIns.save(reminders.filter { $0.clientID != clientID })
+        // Kept as a removal, so her other iPhone takes it back too.
+        sharedCheckIns?.set([clientID.uuidString: nil])
         await reschedule()
     }
 
@@ -137,7 +174,8 @@ final class NotificationService {
         checkIns.load().contains { $0.clientID == clientID && $0.fireAt > now() }
     }
 
-    /// Removes every notification this app scheduled (sign-out), and the reminders she asked for.
+    /// Removes every notification this app scheduled (sign-out), and this iPhone's copy of the reminders she asked for
+    /// (her vault keeps them for her next sign-in).
     func removeAll() async {
         checkIns.save([])
         stopListening()
@@ -188,6 +226,7 @@ final class NotificationService {
             )
             input.sendQueueNotices = queueNotices ?? []
             input.plansSendQueue = queueNotices != nil
+            input.decisions = messageDecisions?() ?? [:]
             // A test she will read later is worth a reminder; one that cannot be read never stops the rest.
             input.waitingPatchTests = (try? await repository.waitingPatchTests()) ?? []
             let plan = NotificationPlanner.plan(input, texts: NotificationTexts.localized(in: locale))

@@ -130,6 +130,11 @@ struct AppointmentContentView: View {
                 // 13J: at the accessibility sizes she reads first.
                 if !dynamicTypeSize.isAccessibilitySize { roundActions(visit) }
                 if !AppointmentNotice.ordered(for: visit.appointment).isEmpty { notices(visit, formatters: formatters) }
+                if visit.appointment.isHomeVisit, let address = visit.appointment.visitAddress {
+                    AppointmentVisitAddressCard(address: address, mapApps: viewModel.mapChoices) {
+                        viewModel.openMap($0, address: address)
+                    }
+                }
                 photoLine(visit)
                 beforeVisit(visit, formatters: formatters, now: now)
                 if dynamicTypeSize.isAccessibilitySize {
@@ -278,7 +283,9 @@ struct AppointmentContentView: View {
                     onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
                     onOpenHealth: { opensClientRecord = .documents }
                 ),
-                showsHealthForm: !offeredAbove
+                showsHealthForm: !offeredAbove,
+                client: visit.client,
+                onSigned: viewModel.refresh
             )
         }
     }

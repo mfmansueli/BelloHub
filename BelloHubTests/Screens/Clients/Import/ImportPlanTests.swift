@@ -100,11 +100,11 @@ struct ImportPlanTests {
         #expect(ImportPlan(chosen: [], existing: [], usage: usage(used: 0)).kind == .nothingChosen)
     }
 
-    @Test("When her list could not be read every row is counted as new, flagged as not checked")
+    @Test("When her list could not be read every row is counted as new: an upper bound")
     func unchecked() {
         let plan = ImportPlan(chosen: makeClients(4), existing: nil, usage: usage(used: 8))
 
-        #expect(!plan.checkedDuplicates && plan.newClients == 4 && plan.registeredNow == 2 && plan.waiting == 2)
+        #expect(plan.newClients == 4 && plan.registeredNow == 2 && plan.waiting == 2)
     }
 
     // MARK: - Small group

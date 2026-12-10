@@ -5,15 +5,17 @@
 
 import SwiftUI
 
-/// "Check" for a paper health form (canvas 12.1): what the health form already has is only switched on ("Allergies,
-/// from line 2"), the rest becomes her own questions (12.2), and name, date and signature stay out because the app
-/// already asks for them. Saving makes the next version of her health form; forms already answered do not change.
+/// "Check" for a paper health form (canvas 12.1; forms plan F3c, D225): the Tipo picker, then what the health form
+/// already has is only switched on ("Allergies, from line 2"), the rest becomes her own questions (12.2), the lines not
+/// used are one tap from being one of hers, and "Add" adds a question. Saving makes the next version of her health form
+/// (forms already answered do not change) and opens its detail (A19-detalhe).
 struct FormImportHealthReviewView: View {
     @Bindable var viewModel: FormImportViewModel
     @State private var editing: CustomFormQuestion?
 
     var body: some View {
         List {
+            FormImportKindSection(viewModel: viewModel)
             Section {
                 Text("formImport.health.intro")
                     .font(Typography.callout)
@@ -23,8 +25,11 @@ struct FormImportHealthReviewView: View {
             if let health = viewModel.health {
                 if !health.matches.isEmpty { matchesSection(health.matches) }
                 if !health.own.isEmpty { ownSection(health.own) }
-                if !health.leftOut.isEmpty { FormImportLeftOutSection(leftOut: health.leftOut) }
+                if !health.leftOut.isEmpty {
+                    FormImportLeftOutSection(leftOut: health.leftOut) { editing = viewModel.use($0) }
+                }
             }
+            FormImportAddRow(viewModel: viewModel) { editing = $0 }
         }
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
@@ -73,7 +78,7 @@ struct FormImportHealthReviewView: View {
     private func ownSection(_ own: [FormImportQuestion]) -> some View {
         Section {
             ForEach(Array(own.enumerated()), id: \.element.id) { index, item in
-                FormImportQuestionRow(question: item.question, identifier: "formImport.health.own.\(index + 1)") {
+                FormImportQuestionRow(item: item, identifier: "formImport.health.own.\(index + 1)") {
                     editing = item.question
                 }
             }

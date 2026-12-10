@@ -12,6 +12,8 @@ struct ConsentRecordRow: View {
     let record: ConsentRecord
     let formatters: Formatters
     let identifier: String
+    /// Signed by link and not opened yet (D231): the shared "To review" chip leads.
+    var toReview = false
     let action: () -> Void
     @Environment(\.locale) private var locale
 
@@ -44,6 +46,7 @@ struct ConsentRecordRow: View {
 
     @ViewBuilder
     private var chip: some View {
+        if toReview { FormLinkStatusChip(status: .toReview) }
         if record.isSigned {
             StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
         } else {
@@ -55,9 +58,12 @@ struct ConsentRecordRow: View {
     private var detail: String {
         let date = BidiIsolate.wrap(formatters.shortDate(record.effectiveDate))
         // D188 G5: one signed on her phone says so ("Signed by link · Dec 5").
-        let signed: LocalizedStringResource = record.source == .link
-            ? LocalizedStringResource("health.consent.signedByLinkOn", defaultValue: "Signed by link · \(date)")
-            : LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
+        // P4: one signed on her iPhone, in client mode, says so too ("Signed here · Dec 5").
+        let signed: LocalizedStringResource = switch record.source {
+        case .link: LocalizedStringResource("health.consent.signedByLinkOn", defaultValue: "Signed by link · \(date)")
+        case .inPerson: LocalizedStringResource("health.consent.signedHereOn", defaultValue: "Signed here · \(date)")
+        case .paper: LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
+        }
         let resource: LocalizedStringResource = record.isSigned
             ? signed
             : LocalizedStringResource("health.consent.notedOn", defaultValue: "Not signed · noted \(date)")

@@ -27,12 +27,13 @@ enum PublishPayloads {
     /// (BUSINESS-SETUP-01).
     static func blocker(_ inputs: PublishInputs, pageExists: Bool = false) -> PublishFailure? {
         if pageExists { return nil }
-        return firstPublishBlocker(slug: inputs.setup.slug, services: inputs.services)
+        if let blocker = firstPublishBlocker(slug: inputs.setup.slug, services: inputs.services) { return blocker }
+        // D215: the rest of the minimums; the Go online buttons open the missing item first, this is the backstop.
+        return GoOnlineMinimums.missing(inputs).isEmpty ? nil : .incomplete
     }
 
-    /// The go-online requirements, the one rule the readiness checklist and the publisher share: an address and at
-    /// least one active service. Her workplace address is optional (D-D, 2026-11-25): a professional who visits her
-    /// clients at home has none to publish, and a page without one simply shows no place.
+    /// The two requirements with a failure of their own (a link, a switched-on service); the rest of D215's minimums
+    /// read as `.incomplete` (`blocker`).
     static func firstPublishBlocker(slug: String?, services: [Service]) -> PublishFailure? {
         if (slug ?? "").isEmpty { return .needsAddress }
         if offeredServices(services).isEmpty { return .needsService }
@@ -87,11 +88,7 @@ enum PublishPayloads {
             policy: policy(inputs.setup.cancellation),
             rulesText: rules,
             inboxKey: inputs.inboxKey,
-            intake: inputs.healthForm.flatMap { intake($0, locales: locales) }.map { form in
-                var withConsent = form
-                withConsent.consent = inputs.bookingConsent
-                return withConsent
-            },
+            intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
             // Home visits only: her saved address stays on the phone (she may go back to her place), not on the page.
             location: inputs.setup.resolvedWorkplaceMode.hasPlace ? inputs.setup.location.flatMap(location) : nil,
             whatsappE164: ClientWhatsApp.published(

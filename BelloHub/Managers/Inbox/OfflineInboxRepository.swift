@@ -54,6 +54,10 @@ struct OfflineInboxRepository: InboxRepository {
         throw BookingRepositoryError.notPublishedYet
     }
     func cancelFormLink(linkId: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func formLinkOpenings(linkIds: [String]) async throws -> [String: Date] { [:] }
+    func putConsentPages(_ pages: [ConsentPageUpload]) async throws -> [String] {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func removeWaitlistEntry(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func resetNoShowCount(phone: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {

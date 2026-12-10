@@ -1,11 +1,10 @@
-// D116 (home visits, lite): where the visit takes place, the one owner of every rule about it on the page. A
-// professional works at her place (`studio`), only at her clients' homes (`clientHomes`) or both, the client
-// choosing on Bk-2. No client address is ever asked for or sent: the professional messages the client for it, so
-// the pages say who will message her and never show the studio address for a home visit. Whether a booking IS a home
+// D116 (home visits): where the visit takes place, the one owner of every rule about it on the page. A professional
+// works at her place (`studio`), only at her clients' homes (`clientHomes`) or both, the client choosing on Bk-2. The
+// pages never show the studio address for a home visit. The client's own address is asked on Bk-2 and travels sealed
+// after the booking (D236, app/booking/homeAddress.ts); createBooking never carries it. Whether a booking IS a home
 // visit is always the server's answer (`atClientHome` of createBooking and getBooking), never the draft alone.
 
 import type { ProfessionalLite, VisitMode } from '../../api/types';
-import { hasWhatsApp } from '../../lib/whatsapp';
 
 type Place = Pick<ProfessionalLite, 'visitMode' | 'city' | 'serviceArea'>;
 
@@ -45,7 +44,7 @@ export function offersWhereChoice(pro: Pick<ProfessionalLite, 'visitMode'>): boo
   return modeOf(pro) === 'both';
 }
 
-/** Whether Bk-2 shows the line "{name} will message you for your address" (both and clientHomes). */
+/** Whether her page offers home visits at all (both and clientHomes). */
 export function mentionsHomeVisits(pro: Pick<ProfessionalLite, 'visitMode'>): boolean {
   return modeOf(pro) !== 'studio';
 }
@@ -64,12 +63,3 @@ export function isHomeVisit(answer: { readonly atClientHome?: true } | null | un
   return answer?.atClientHome === true;
 }
 
-/** Bk-2's info line: she messages on WhatsApp only when her page has the number. */
-export function homeNoteKey(pro: Pick<ProfessionalLite, 'whatsappE164'>): 'where.homeNote' | 'where.homeNoteNoWhatsApp' {
-  return hasWhatsApp(pro.whatsappE164) ? 'where.homeNote' : 'where.homeNoteNoWhatsApp';
-}
-
-/** The line under "At your home" on Bk-8, Bk-10 and Bk-9. */
-export function addressNextKey(pro: Pick<ProfessionalLite, 'whatsappE164'>): 'where.addressNext' | 'where.addressNextNoWhatsApp' {
-  return hasWhatsApp(pro.whatsappE164) ? 'where.addressNext' : 'where.addressNextNoWhatsApp';
-}

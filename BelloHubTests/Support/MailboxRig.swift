@@ -20,6 +20,8 @@ struct MailboxRig {
     let notifier: FakeImmediateNotifier
     let mailbox: MailboxService
     let clientID: UUID
+    /// Her notification choices as the mailbox reads them (the app's one in-memory copy, D216).
+    let prefs = InMemoryNotificationPrefsStore()
 
     var repository: FakeInboxRepository { inbox.repository }
     var queue: OutboundQueue { inbox.queue }
@@ -44,7 +46,7 @@ struct MailboxRig {
         notifier = FakeImmediateNotifier()
         mailbox = MailboxService(
             repository: inbox.repository, keys: keys, vault: inbox.vault, queue: inbox.queue, bookings: inbox.sync,
-            notifier: notifier, delivered: delivered, defaults: inbox.defaults, now: { TestClock.now }
+            notifier: notifier, delivered: delivered, prefs: prefs, defaults: inbox.defaults, now: { TestClock.now }
         )
     }
 

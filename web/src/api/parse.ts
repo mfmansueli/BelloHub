@@ -20,7 +20,9 @@ import type {
   OfferedHold,
   PortalView,
   PhotoPurpose,
+  TextInput,
   ProfessionalLite,
+  ConsentDocument,
   PublicConsent,
   PublicForm,
   PublicFormQuestion,
@@ -393,15 +395,7 @@ export function parseWireFormContext(raw: unknown): WireFormContext {
   text(key['keyId']);
   text(key['pub']);
   record(value['template']);
-  // G7: a consent the page cannot read is left out; the health form still works without it.
-  const { consent, ...rest } = value;
-  let signed: PublicConsent | undefined;
-  try {
-    signed = consent === undefined ? undefined : parsePublicConsent(consent);
-  } catch {
-    signed = undefined;
-  }
-  return { ...rest, ...(signed === undefined ? {} : { consent: signed }) } as unknown as WireFormContext;
+  return value as unknown as WireFormContext;
 }
 
 const QUESTION_KINDS: readonly QuestionKind[] = ['yesNo', 'choice', 'multiChoice', 'text'];
@@ -453,7 +447,13 @@ export function questionsOf(template: unknown): FormQuestion[] {
 
 // MARK: - Form links (FORMS-B, forms-link-contract.md)
 
-const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo', 'photo', 'file'];
+const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo', 'photo', 'file', 'section', 'signature'];
+const TEXT_INPUTS: readonly TextInput[] = ['long', 'date', 'phone', 'email'];
+
+/** Words of a list the wire may carry (photo labels), without blanks, at most `most`. */
+function words(raw: unknown, most: number): string[] {
+  return (Array.isArray(raw) ? raw : []).filter((item): item is string => typeof item === 'string' && item.trim() !== '').slice(0, most);
+}
 const PHOTO_PURPOSES: readonly PhotoPurpose[] = ['before', 'progress', 'after'];
 
 /** A count the request allows (1 to `most`), 1 when the wire says nothing usable. */
@@ -500,10 +500,21 @@ export function parsePublicForm(raw: unknown): PublicForm {
       const photo = typeof entry['photo'] === 'object' && entry['photo'] !== null ? (entry['photo'] as Record<string, unknown>) : {};
       const purpose = PHOTO_PURPOSES.find((known) => known === photo['purpose']) ?? 'before';
       const details = typeof photo['details'] === 'string' && photo['details'].trim() !== '' ? photo['details'] : undefined;
-      questions.push({ ...base, photo: { purpose, count: requestCount(photo['count'], 4), showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }) } });
+      const count = requestCount(photo['count'], 6);
+      const labels = words(photo['labels'], count);
+      questions.push({ ...base, photo: { purpose, count, showsTips: photo['showsTips'] !== false, ...(details === undefined ? {} : { details }), ...(labels.length === 0 ? {} : { labels }) } });
     } else if (typed === 'file') {
       const file = typeof entry['file'] === 'object' && entry['file'] !== null ? (entry['file'] as Record<string, unknown>) : {};
       questions.push({ ...base, file: { count: requestCount(file['count'], 3) } });
+    } else if (typed === 'section') {
+      // A heading is never answered, so never required, whatever the wire says.
+      const level = typeof entry['section'] === 'object' && entry['section'] !== null ? (entry['section'] as Record<string, unknown>)['level'] : 1;
+      questions.push({ ...base, isRequired: false, section: { level: level === 2 ? 2 : 1 } });
+    } else if (typed === 'text') {
+      const input = TEXT_INPUTS.find((known) => known === entry['input']);
+      questions.push(input === undefined ? base : { ...base, input });
+    } else if ((typed === 'single' || typed === 'multiple' || typed === 'yesNo') && entry['asksDetails'] === true) {
+      questions.push({ ...base, asksDetails: true });
     } else {
       questions.push(base);
     }
@@ -537,6 +548,7 @@ export function parseWireFormLink(raw: unknown): WireFormLinkContext {
     text(visit['startsAt']);
     text(visit['timeZone']);
   }
+  if (value['answeredAt'] !== undefined && (typeof value['answeredAt'] !== 'string' || Number.isNaN(Date.parse(value['answeredAt'])))) bad();
   return value as unknown as WireFormLinkContext;
 }
 
@@ -548,7 +560,10 @@ export function parsePublicConsent(raw: unknown): PublicConsent {
   const value = record(raw);
   const words = value['text'];
   const hash = value['textHash'];
-  if (typeof words !== 'string' || words === '' || typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) bad();
+  const document = value['document'] === undefined ? undefined : parseConsentDocument(value['document']);
+  if (typeof words !== 'string' || (words === '' && document === undefined) || typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) bad();
+  const imageUse = value['imageUse'];
+  if (imageUse !== undefined && (typeof imageUse !== 'string' || imageUse === '')) bad();
   return {
     consentID: text(value['consentID']),
     version: whole(value['version']),
@@ -556,6 +571,35 @@ export function parsePublicConsent(raw: unknown): PublicConsent {
     text: words,
     textHash: hash,
     asksSelfie: value['asksSelfie'] === true,
+    ...(imageUse === undefined ? {} : { imageUse }),
+    // Initials ride only on a document (D227): without pages there is nothing to initial.
+    ...(document !== undefined && value['asksInitials'] === true ? { asksInitials: true } : {}),
+    ...(document === undefined ? {} : { document }),
+  };
+}
+
+/** D227: one page of her document, a JPEG as base64; anything that is not one is a server error, never shown. */
+export function parseConsentPage(raw: unknown): string {
+  const value = record(raw);
+  const data = value['data'];
+  if (value['contentType'] !== 'image/jpeg' || typeof data !== 'string' || !data.startsWith('/9j/')) bad();
+  return data;
+}
+
+/** D227: her document's pages, in order: each with the hash and the size the app drew it at. */
+function parseConsentDocument(raw: unknown): ConsentDocument {
+  const value = record(raw);
+  const pages = value['pages'];
+  if (!Array.isArray(pages) || pages.length === 0) bad();
+  const fileName = value['fileName'];
+  return {
+    ...(typeof fileName === 'string' && fileName !== '' ? { fileName } : {}),
+    pages: pages.map((item) => {
+      const page = record(item);
+      const sha256 = page['sha256'];
+      if (typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256)) bad();
+      return { sha256, width: whole(page['width']), height: whole(page['height']) };
+    }),
   };
 }
 
@@ -568,6 +612,7 @@ export function formLinkView(wire: WireFormLinkContext, profile: ProfessionalLit
     inboxKey: wire.inboxKey,
     expiresAt: wire.expiresAt,
     answered: wire.answered,
+    ...(wire.answeredAt === undefined ? {} : { answeredAt: wire.answeredAt }),
     ...(wire.visit ? { visit: wire.visit } : {}),
     content:
       wire.content.kind === 'custom'
@@ -597,6 +642,5 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
       available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
       serviceName: booking.service.name,
     },
-    ...(form?.consent === undefined ? {} : { consent: form.consent }),
   };
 }

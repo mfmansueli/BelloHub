@@ -8,7 +8,8 @@ import XCTest
 /// D132: sending a form, from the client's record or from the form's page. Copying is not sharing; turning the link
 /// off asks, and stays on the ended link. A link already open for that client is shown instead of a second one.
 /// Without a connection the sheet says so and makes no second link. "New form" opens the builder and the form comes
-/// back chosen. With a number, the link opens the client's own WhatsApp chat in the same touch (D179).
+/// back chosen. With a number, the link opens the client's own WhatsApp chat in the same touch (D179), and the sheet
+/// closes with no "link ready" screen (D220).
 @MainActor
 final class FormSendUITests: XCTestCase {
     override func setUp() async throws {
@@ -63,16 +64,16 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(app.buttons["formSend.choice.health"].waitToExist(timeout: 10), "the health form is offered")
         XCTAssertEqual(app.buttons["formSend.createLinkButton"].label, "Open in WhatsApp", "her chat, not a sheet")
         app.tapButton("formSend.createLinkButton")
-        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15), "no link")
-        let shared = app.element("formLink.step.shared")
-        XCTAssertTrue(shared.waitToExist(timeout: 10), "the chat opened, so the link says it was shared")
-        XCTAssertTrue(shared.label.contains("Shared on WhatsApp"), "it says where")
+        // Her chat opened: the sheet closes, with no "link ready" screen (D220).
+        XCTAssertTrue(app.element("formSend.choose").waitToVanish(timeout: 15), "the sheet stayed after her chat")
+        XCTAssertFalse(app.element("formLink.status").exists, "no link-ready screen")
         XCTAssertFalse(app.otherElements["ActivityListView"].exists, "no share sheet on the way")
-        XCTAssertTrue(app.buttons["formLink.otherWay"].exists, "the share sheet is another way")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].exists, "back on her record")
     }
 
     func testANewFormMadeFromTheSheetComesBackChosen() {
         let app = launchedOnChoice(arguments: ["-uiPlan", "active"])
+        app.openOtherFormChoices()
         app.tapButton("formSend.create.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
@@ -95,8 +96,7 @@ final class FormSendUITests: XCTestCase {
         app.tapButton("formPage.send")
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the client is not asked")
         app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
-        XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the form is not the one chosen")
-        app.createFormLink()
+        app.expectFormLinkSent()
     }
 
     func testASwipeDownKeepsTheNoteSheIsWriting() {
@@ -134,6 +134,35 @@ final class FormSendUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// P9 (F8a, D250): from Renata's record, Send ticks what her visit needs (her health form is due, her service
+    /// suggests a consent), Other opens the rest, and one press sends them all in one message to her chat.
+    func testTheRecordSendTicksWhatTheVisitNeedsAndSendsThemTogether() {
+        let app = XCUIApplication.launchedForUITests(
+            locale: "en",
+            arguments: XCUIApplication.boardArguments(
+                "plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active", "-uiInbox", "fixtures"]
+            )
+        )
+        app.openBoardClient("Renata")
+        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.batch")
+        let health = app.buttons["formSend.choice.health"]
+        XCTAssertTrue(health.waitToExist(timeout: 10), "the health form is not offered")
+        let consent = app.buttons["formSend.choice.C0FFEE00-0000-4000-8000-0000000D0001"]
+        XCTAssertTrue(consent.waitToExist(timeout: 10), "the service's consent is not offered")
+        XCTAssertTrue(health.isSelected, "the due health form does not start ticked")
+        XCTAssertTrue(consent.isSelected, "the suggested consent does not start ticked")
+        XCTAssertTrue(consent.label.contains("Suggested"), consent.label)
+        XCTAssertTrue(app.element("formSend.message").exists, "no message before the links")
+        app.tapButton("formSend.batch.other")
+        XCTAssertTrue(app.buttons["formSend.create.blank"].waitToExist(timeout: 5) || app.scrollUntilExists(
+            app.buttons["formSend.create.blank"]
+        ), "Other does not open the whole list")
+        XCTAssertFalse(app.buttons["formSend.batch.other"].exists, "Other stays after opening the rest")
+        XCTAssertTrue(health.isSelected && consent.isSelected, "opening the rest changed the ticks")
+        app.tapButton("formSend.createLinkButton")
+        app.expectFormLinkSent()
+    }
 
     private func launchedOnChoice(arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication.launchedOnSeededProfile(arguments: arguments)

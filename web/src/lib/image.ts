@@ -108,9 +108,10 @@ function bytesToBase64(bytes: Uint8Array): string {
 /**
  * D177: her photo of herself, as the professional will see it in a circle: the centre square of the picture, drawn at
  * 400 by 400 px and re-encoded as a JPEG of at most 120 KB, with no metadata at all (no EXIF, no location). Throws a
- * PhotoError.
+ * PhotoError. The consent's selfie taken with the phone's own camera app (D224) uses the same steps at its own size.
  */
-export async function squarePhoto(file: File): Promise<EncodedPhoto> {
+export async function squarePhoto(file: File, side = AVATAR_SIDE, maxBytes = MAX_AVATAR_BYTES): Promise<EncodedPhoto> {
+  const maxBase64 = Math.ceil(maxBytes / 3) * 4;
   if (file.size > MAX_AVATAR_SOURCE_BYTES) throw new PhotoError('tooBig');
   let decoded: Awaited<ReturnType<typeof decode>>;
   try {
@@ -121,19 +122,19 @@ export async function squarePhoto(file: File): Promise<EncodedPhoto> {
   try {
     const square = centreSquare(decoded.width, decoded.height);
     const canvas = document.createElement('canvas');
-    canvas.width = AVATAR_SIDE;
-    canvas.height = AVATAR_SIDE;
+    canvas.width = side;
+    canvas.height = side;
     const context = canvas.getContext('2d');
     if (context === null) throw new PhotoError('unreadable');
     // A transparent picture (a PNG) gets a white ground, as a JPEG has no transparency.
     context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, AVATAR_SIDE, AVATAR_SIDE);
-    context.drawImage(decoded.source, square.x, square.y, square.side, square.side, 0, 0, AVATAR_SIDE, AVATAR_SIDE);
+    context.fillRect(0, 0, side, side);
+    context.drawImage(decoded.source, square.x, square.y, square.side, square.side, 0, 0, side, side);
     for (const quality of [0.85, 0.75, 0.65, 0.5, 0.4]) {
       const encoded = canvas.toDataURL('image/jpeg', quality);
       if (!encoded.startsWith('data:image/jpeg;base64,')) throw new PhotoError('unreadable');
       const base64 = bytesToBase64(stripJpegMetadata(base64ToBytes(encoded.slice(encoded.indexOf(',') + 1))));
-      if (base64.length <= MAX_AVATAR_BASE64) return { dataUrl: `data:image/jpeg;base64,${base64}`, base64 };
+      if (base64.length <= maxBase64) return { dataUrl: `data:image/jpeg;base64,${base64}`, base64 };
     }
     throw new PhotoError('tooBig');
   } finally {

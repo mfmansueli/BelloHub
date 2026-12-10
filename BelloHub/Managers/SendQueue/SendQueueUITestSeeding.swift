@@ -14,6 +14,9 @@ import Foundation
 enum SendQueueUITestSeeding {
     static let argument = "-uiSendQueue"
     static let calmArgument = "-uiSendQueueCalm"
+    /// P6 (A28): with it, Helena has a form sent 3 days ago and not answered, so a "Reminder to answer" waits.
+    static let formReminderArgument = "-uiFormReminder"
+    static let reminderLinkID = fixed(0x300)
     static let timeZoneID = "America/Sao_Paulo"
 
     static let clara = fixed(1)
@@ -45,9 +48,21 @@ enum SendQueueUITestSeeding {
         ))
         guard !isCalm else { return }
         let opened = await seedBusyDay(into: repository, today: today, calendar: calendar, now: now)
-        let queue = SendQueueService(defaults: dependencies.defaults)
+        // Through the vault, as her tap writes it (D210): the seeded "opened" is in the store, not only on this device.
+        let queue = SendQueueService(vault: dependencies.vault)
         queue.start(userID: UITestSeeding.userID)
         queue.markOpened([opened], clientID: helena, channel: .whatsapp)
+        await queue.settle()
+        queue.stop()
+        guard arguments.contains(formReminderArgument) else { return }
+        let sent = now.addingTimeInterval(-3 * 86_400)
+        let link = FormLink(
+            id: reminderLinkID, clientID: helena, target: .custom(formID: fixed(0x301), version: 1),
+            title: "Skin follow-up", questionCount: 5, createdAt: sent,
+            expiresAt: FormLinkRules.expiry(createdAt: sent), sharedAt: sent, answeredAt: nil
+        )
+        try? await repository.save(FormLinkRules.shared(link, via: .whatsApp, now: sent))
+        await dependencies.inbox.formLinks.load()
     }
 
     /// The clients and visits of a full day; returns the occurrence of Helena's return, opened today.

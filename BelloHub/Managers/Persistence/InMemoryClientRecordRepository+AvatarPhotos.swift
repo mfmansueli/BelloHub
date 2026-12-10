@@ -35,6 +35,11 @@ extension InMemoryClientRecordRepository {
     }
 
     @discardableResult
+    func saveAvatarPhoto(ownerID: UUID, data: PhotoData, photoID: UUID) -> AvatarPhoto {
+        storeAvatarPhoto(ownerID: ownerID, data: data, original: nil, photoID: photoID)
+    }
+
+    @discardableResult
     func saveAvatarPhoto(ownerID: UUID, data: PhotoData, original: AvatarOriginalChange) -> AvatarPhoto {
         storeAvatarPhoto(ownerID: ownerID, data: data, original: original)
     }
@@ -65,10 +70,10 @@ extension InMemoryClientRecordRepository {
     // MARK: - Private
 
     private func storeAvatarPhoto(
-        ownerID: UUID, data: PhotoData, original change: AvatarOriginalChange?
+        ownerID: UUID, data: PhotoData, original change: AvatarOriginalChange?, photoID: UUID? = nil
     ) -> AvatarPhoto {
         let previousID = avatarPhotosByOwner[ownerID]?.id
-        let photo = AvatarPhoto(id: UUID(), ownerID: ownerID, updatedAt: clock())
+        let photo = AvatarPhoto(id: photoID ?? UUID(), ownerID: ownerID, updatedAt: clock())
         switch change {
         case .replace(let whole):
             let entry = AvatarOriginalItem(

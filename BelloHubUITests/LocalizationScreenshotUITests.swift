@@ -184,14 +184,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
             try self.check(app, locale, "language-region")
             app.goBack()
         }
-        let keyRow = app.buttons["privacy.recoveryKeyRow"]
-        try open(app, row: "more.privacyRow", first: keyRow, screen: (locale, "privacy")) {
-            app.bringIntoView(keyRow)
-            app.tapButton("privacy.recoveryKeyRow")
-            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitToExist(timeout: 8), "\(locale) key")
-            try self.check(app, locale, "recovery-key")
-            app.goBack()
-        }
+        try open(app, row: "more.privacyRow", first: app.element("privacy.icloudRow"), screen: (locale, "privacy")) {}
     }
 
     /// Opens a More row, checks the screen it pushes, runs `then`, and comes back to More.

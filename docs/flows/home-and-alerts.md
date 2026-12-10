@@ -78,6 +78,8 @@ book, visits to close and records - ✅
 | To send: a row's Add (no phone) | the client's edit sheet | yes | 🔧 flow/send-queue | Skipped by one by one |
 | To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. Next: 17:30." |
 | Updates header | (header only) | n/a | 🔧 flow/send-queue | Over the alerts as they were, only when To send shows |
+| Answers to review (P6, D231) | the answer's review (F16), which reviews it; a health form's answers (D173), which marks it seen; a consent signed by link opens its signed copy, which marks it seen (D231, 2026-12-10) | yes | 🔧 flow/forms-copy | First under Updates; the row leaves once opened; no filter; health forms moved here from From your clients; MailboxAlertsUITests covers the consent row |
+| To send: Reminder to answer (P6, A28) | the one-by-one sheet with the reminder text | yes | 🔧 flow/forms-copy | A link sent 2 days ago and not answered |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no
 action, fine: nothing waits); offline: cached cards, the sync banner lives on Home and Calendar only.
@@ -96,6 +98,7 @@ Next step shown: Approve (primary), Decline (secondary) - ✅
 | Suggest another time | SuggestTimeSheet: server holds the time, then "Open in WhatsApp" (the chat of the number the person typed, link and note ready; "Another way": SMS or share sheet, D179) takes the place of the button that kept it (D170) | yes | 🔧 0fbadc6d, flow/direct-whatsapp | The held time stays in the inbox snapshot until it expires: "Send the link again" on the request, a card on Alerts (HOME-05) |
 | Approve | queued → server → client e-mail; paywall for a new client past the free ten | yes | ✅ | After an answer, Open visit and Message <name> (HOME-04, 🔧 4d594f43) |
 | Decline | confirmation (Decline / "Suggest another time instead" / Cancel) → queued → client e-mail | yes | 🔧 4d594f43 | Asks first, since it e-mails the client (HOME-04) |
+| Next step: Send health form / Later (A30, D237) | 3.6 Message on the health form for the new visit / hides the card | yes | 🔧 P7 | Only after accepting a phone she did not have, once the visit is on the iPhone and no form came from the page (`HealthFormNextStepCard`) |
 States: loading; missing ("answered elsewhere"); sending (offline says so); accepted / declined / withdrawn notices;
 error inline.
 
@@ -153,7 +156,8 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | Waitlist update | server push | a client cancels and someone on the waitlist could take the time | 2.9 | ✅ | |
 | Something new from a client (mailbox item) | server push, generic (D67), quiet hours hold it | a new check-in (unless "Client check-ins" is off), form or data request (always, D71) | the item on Alerts | 🔧 | HOME-02: 1d99874 server, 515b7dc6 app (no double ring) |
 | Check-in received | local fallback, after the mailbox opens the item | "Client check-ins" on, quiet hours hold it (D66-3) | its card on Alerts | 🔧 515b7dc6 | Only when the server did not ring; the server's generic alert rings with the app closed (HOME-02, 1d99874) |
-| Health form received | local fallback, after import | always, quiet hours hold it | the client's record | 🔧 515b7dc6 | Same: only when the server did not ring (HOME-02) |
+| Health form received | local fallback, after import | always, quiet hours hold it | the form's answers over the client's record (P6) | 🔧 515b7dc6 | Same: only when the server did not ring (HOME-02) |
+| Form answer received (server push or local fallback) | generic text, unchanged | always, quiet hours hold it | the answer's review over the client's record (P6, F16), which reviews it | 🔧 flow/forms-copy | D231 |
 | Data request received | local fallback, after the mailbox opens the item | always (D71), quiet hours hold it | its card on Alerts | 🔧 | HOME-03 0505a6e5, D71 |
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |

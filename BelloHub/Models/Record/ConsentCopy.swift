@@ -23,10 +23,16 @@ struct ConsentCopy: Equatable, Sendable {
     let lines: [Line]
     /// "Ticked “I have read and agree”".
     let agreement: String
+    /// F17: the client's other choices, one line each: her image-use answer, the pages she initialled.
+    var choices: [String] = []
     let textHeading: String
     /// The exact words signed; nil when this iPhone does not have that version's words (`missingText` says so).
     let text: String?
     let missingText: String
+    /// F17: her image-use words as signed, under their heading; nil when the consent did not ask, or the words are not
+    /// on this iPhone.
+    var imageUseHeading = ""
+    var imageUseText: String?
     let signatureLabel: String
     let signature: Data
     let selfieLabel: String

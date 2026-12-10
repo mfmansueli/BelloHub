@@ -15,38 +15,6 @@
  ],
  "strings": [
   [
-   "formsStart.title",
-   "Forms screen: title of the card at the top that starts a new form (D188).",
-   "New form",
-   "Novo formulário",
-   "Novo formulário",
-   "Nuevo formulario",
-   "Nuevo formulario",
-   "Nuovo modulo",
-   "Nouveau formulaire",
-   "Neues Formular",
-   "Yeni form",
-   "Formulir baru",
-   "नया फ़ॉर्म",
-   "نموذج جديد"
-  ],
-  [
-   "formsStart.message",
-   "Forms screen: line under 'New form'.",
-   "Build it once and send it to any client.",
-   "Monte uma vez e envie para qualquer cliente.",
-   "Crie-o uma vez e envie-o a qualquer cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Crealo una volta e invialo a qualsiasi cliente.",
-   "Créez-le une fois, envoyez-le à n’importe quel client.",
-   "Einmal erstellen, dann an jede Person aus deiner Kundschaft senden.",
-   "Bir kez hazırlayın, istediğiniz müşteriye gönderin.",
-   "Buat sekali, lalu kirim ke klien mana saja.",
-   "एक बार बनाएँ और किसी भी क्लाइंट को भेजें।",
-   "يُنشأ مرة واحدة ويُرسل إلى أي عميل."
-  ],
-  [
    "formsStart.first.title",
    "Forms screen with no form yet: title of the invitation card.",
    "Your first form",
@@ -125,22 +93,6 @@
    "Dari formulir kamu sendiri",
    "अपने फ़ॉर्म से",
    "من نموذجك الخاص"
-  ],
-  [
-   "forms.row.consent",
-   "Forms screen: small tag on a form that is a consent signed by link.",
-   "Consent",
-   "Consentimento",
-   "Consentimento",
-   "Consentimiento",
-   "Consentimiento",
-   "Consenso",
-   "Consentement",
-   "Einwilligung",
-   "Onam",
-   "Persetujuan",
-   "सहमति",
-   "موافقة"
   ],
   [
    "forms.row.send",

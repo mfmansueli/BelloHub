@@ -18,7 +18,8 @@ extension View {
             case .noShowHistory(let clientID): NoShowHistoryView(clientID: clientID)
             case .bookingRequest(let id): BookingRequestView(bookingID: id)
             case .rescheduleRequest(let id): RescheduleRequestView(requestID: id)
-            case .clientRecord, .healthAnswer, .waitlist, .sendQueue: otherDestination(route)
+            case .clientRecord, .healthAnswer, .waitlist, .sendQueue, .formResponse, .consentCopy:
+                otherDestination(route)
             }
         }
     }
@@ -32,6 +33,9 @@ extension View {
         case .sendQueue: SendQueueView()
         case .healthAnswer(let clientID, let formID): HealthFormAnswerView(clientID: clientID, formID: formID)
         case .clientRecord(let clientID): ClientRecordScreen(clientID: clientID)
+        case .formResponse(let clientID, let responseID):
+            FormResponseReviewView(clientID: clientID, responseID: responseID)
+        case .consentCopy(let clientID, let consentID): ConsentCopyScreen(clientID: clientID, consentID: consentID)
         default: EmptyView()
         }
     }

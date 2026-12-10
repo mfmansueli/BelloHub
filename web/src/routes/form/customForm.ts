@@ -5,18 +5,24 @@
 
 import { NO_OPTION_ID, YES_OPTION_ID } from '../../api/parse';
 import type { PublicForm, PublicFormQuestion } from '../../api/types';
-import type { FormAnswer, FormAnswerValue, FormAnswersPayload, FormItemPayload, FormItemRef } from '../../crypto/envelope';
+import type { FormAnswer, FormAnswerValue, FormAnswersPayload, FormItemPayload, FormItemRef, FormSignatureValue } from '../../crypto/envelope';
 import { toAsciiDigits } from '../../lib/digits';
 
 /** What is on the screen for each question, by question id: the words or number as typed, or the chosen option ids. */
 export type Drafts = Readonly<Record<string, string | readonly string[]>>;
 
-export type Step = { readonly kind: 'intro' } | { readonly kind: 'question'; readonly index: number } | { readonly kind: 'review' };
+/**
+ * D224: the first question is the first page (W1: who sent it, how long it takes and the privacy line sit above it), so
+ * there is no intro step. `sign` is the signature's own screen for the signature question at `index` (W5); `review`
+ * shows only when her form has more than one part (W6a).
+ */
+export type Step = { readonly kind: 'question'; readonly index: number } | { readonly kind: 'sign'; readonly index: number } | { readonly kind: 'review' };
 
-export const INTRO: Step = { kind: 'intro' };
+export const FIRST: Step = { kind: 'question', index: 0 };
 
 export function sameStep(a: Step, b: Step): boolean {
-  return a.kind === 'question' && b.kind === 'question' ? a.index === b.index : a.kind === b.kind;
+  if (a.kind === 'review' || b.kind === 'review') return a.kind === b.kind;
+  return a.kind === b.kind && a.index === b.index;
 }
 
 /** Something is written or chosen that leaving the page would lose. */
@@ -24,8 +30,99 @@ export function hasDrafts(drafts: Drafts): boolean {
   return Object.values(drafts).some((draft) => (typeof draft === 'string' ? draft.trim() !== '' : draft.length > 0));
 }
 
-/** Why "Continue" does not move on: a required question left blank, or a number the page cannot read. */
-export type Problem = 'required' | 'number';
+/** Why "Continue" does not move on: a required question left blank, a number the page cannot read, or a signature without a name or a drawing. */
+export type Problem = 'required' | 'number' | 'signature';
+
+/** The signatures drawn so far, by question id. In memory only, like the drafts. */
+export type Signatures = Readonly<Record<string, FormSignatureValue>>;
+
+// MARK: - Sections, details and signatures (form import fidelity, C1, C3, C5)
+
+/** The questions the client answers, one per step: her form without its section headings. */
+export function stepQuestions(form: PublicForm): PublicForm {
+  return { ...form, questions: form.questions.filter((question) => question.kind !== 'section') };
+}
+
+/** The section and subsection a question sits under in her form, for the step's eyebrow. */
+export function headingsOf(form: PublicForm, questionId: string): { readonly section?: string; readonly subsection?: string } {
+  let section: string | undefined;
+  let subsection: string | undefined;
+  for (const question of form.questions) {
+    if (question.id === questionId) break;
+    if (question.kind !== 'section') continue;
+    if ((question.section?.level ?? 1) >= 2) {
+      subsection = question.text;
+    } else {
+      section = question.text;
+      subsection = undefined;
+    }
+  }
+  return { ...(section === undefined ? {} : { section }), ...(subsection === undefined ? {} : { subsection }) };
+}
+
+/** One part of her form (W2a): the questions under one of her top-level headings, by their place among the steps. */
+export interface FormPart {
+  /** Her heading; absent for the questions before her first heading. */
+  readonly title?: string;
+  readonly indexes: readonly number[];
+}
+
+/** Her form's parts: each top-level heading starts one, and the questions before the first heading make one too. */
+export function partsOf(form: PublicForm): readonly FormPart[] {
+  const parts: { title?: string; indexes: number[] }[] = [];
+  let current: { title?: string; indexes: number[] } | null = null;
+  let index = 0;
+  for (const question of form.questions) {
+    if (question.kind === 'section') {
+      if ((question.section?.level ?? 1) >= 2) continue;
+      current = { title: question.text, indexes: [] };
+      parts.push(current);
+      continue;
+    }
+    if (current === null) {
+      current = { indexes: [] };
+      parts.push(current);
+    }
+    current.indexes.push(index);
+    index += 1;
+  }
+  return parts.filter((part) => part.indexes.length > 0);
+}
+
+/** The part a step's question belongs to, as "Part 2 of 3" with its heading; null when her form has one part. */
+export function partOf(parts: readonly FormPart[], index: number): { readonly number: number; readonly total: number; readonly title?: string } | null {
+  if (parts.length < 2) return null;
+  const at = parts.findIndex((part) => part.indexes.includes(index));
+  if (at < 0) return null;
+  const part = parts[at];
+  return { number: at + 1, total: parts.length, ...(part?.title === undefined ? {} : { title: part.title }) };
+}
+
+/** W6a: "Check your answers" only for a form of more than one part; a shorter one sends from its last question. */
+export function hasReview(form: PublicForm): boolean {
+  return partsOf(form).length > 1;
+}
+
+/** Where the few words after a choice are kept in the drafts. */
+export function detailsKey(questionId: string): string {
+  return `${questionId}#details`;
+}
+
+/** The longest details text after a choice: a few words, as the app's review shows them. */
+export const DETAILS_LIMIT = 300;
+
+/** SHA-256 of the words signed, as the app checks them (`ConsentTextHash`): their UTF-8 bytes as they arrived. */
+export async function textHashOf(text: string): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/** A signature step is done with a name and a drawing (or her typed name as the drawing). */
+export function signatureProblem(question: PublicFormQuestion, signature: FormSignatureValue | undefined): Problem | null {
+  if (question.kind !== 'signature') return null;
+  const done = signature !== undefined && signature.name.trim() !== '' && signature.png !== '';
+  return question.isRequired && !done ? 'signature' : null;
+}
 
 /** D188: a photo or file request, answered with items sealed one by one instead of words or choices. */
 export function isRequest(question: PublicFormQuestion): boolean {
@@ -44,19 +141,24 @@ export function fixedAnswer(id: string): 'yes' | 'no' | null {
 
 // MARK: - Steps
 
+/** The last question of a form with no review: its button sends the answers. */
+export function sendsHere(step: Step, total: number, review: boolean): boolean {
+  return !review && step.kind === 'question' && step.index >= total - 1;
+}
+
 /** After "Continue": the next question, then the review. Coming from the review, back to it. */
 export function nextStep(step: Step, total: number, returning = false): Step {
   if (step.kind === 'review') return step;
-  if (returning && step.kind === 'question') return { kind: 'review' };
-  const next = step.kind === 'intro' ? 0 : step.index + 1;
+  if (returning) return { kind: 'review' };
+  const next = step.index + 1;
   return next < total ? { kind: 'question', index: next } : { kind: 'review' };
 }
 
-/** After "Back": the question before, the intro before the first, the last question before the review. */
+/** After "Back": the question before, and the last question before the review. The first question has none. */
 export function previousStep(step: Step, total: number): Step {
-  if (step.kind === 'intro') return step;
-  if (step.kind === 'review') return total > 0 ? { kind: 'question', index: total - 1 } : INTRO;
-  return step.index > 0 ? { kind: 'question', index: step.index - 1 } : INTRO;
+  if (step.kind === 'review') return total > 0 ? { kind: 'question', index: total - 1 } : FIRST;
+  if (step.kind === 'sign') return { kind: 'question', index: step.index };
+  return step.index > 0 ? { kind: 'question', index: step.index - 1 } : step;
 }
 
 // MARK: - Numbers
@@ -151,15 +253,18 @@ export function answerOf(question: PublicFormQuestion, draft: string | readonly 
 
 /** What stops "Continue" on this question, if anything. An optional number still has to be a number when typed. */
 export function problemOf(question: PublicFormQuestion, draft: string | readonly string[] | undefined, locale: string): Problem | null {
-  // A request is checked on the items it has (`requestProblem`), which the screen keeps apart from the drafts.
-  if (isRequest(question)) return null;
+  // A request is checked on the items it has (`requestProblem`), which the screen keeps apart from the drafts; a
+  // signature on its drawing (`signatureProblem`); a heading is never answered.
+  if (isRequest(question) || question.kind === 'signature' || question.kind === 'section') return null;
   if (question.kind === 'number' && typed(draft).trim() !== '' && readNumber(typed(draft), locale) === null) return 'number';
   return question.isRequired && answerOf(question, draft, locale) === null ? 'required' : null;
 }
 
 /** The first question that still stops the send, so the review can take her straight to it. */
-export function firstProblem(form: PublicForm, drafts: Drafts, locale: string): number | null {
-  const index = form.questions.findIndex((question) => problemOf(question, drafts[question.id], locale) !== null);
+export function firstProblem(form: PublicForm, drafts: Drafts, locale: string, signatures: Signatures = {}): number | null {
+  const index = form.questions.findIndex(
+    (question) => problemOf(question, drafts[question.id], locale) !== null || signatureProblem(question, signatures[question.id]) !== null,
+  );
   return index < 0 ? null : index;
 }
 
@@ -171,13 +276,25 @@ export interface PayloadInput {
   readonly items?: readonly FormItemRef[];
   /** D188 (C3): when the client ticked the authorization box (required when `items` is not empty). */
   readonly authorizedAt?: Date;
+  /** Form import fidelity (C5): the signature steps she signed. */
+  readonly signatures?: Signatures;
 }
 
 export function buildFormPayload(form: PublicForm, drafts: Drafts, input: PayloadInput): FormAnswersPayload {
   const answers: FormAnswer[] = [];
   for (const question of form.questions) {
+    const signature = input.signatures?.[question.id];
+    if (question.kind === 'signature') {
+      if (signature !== undefined && signatureProblem({ ...question, isRequired: true }, signature) === null) {
+        answers.push({ questionID: question.id, value: { signature: { ...signature, name: signature.name.trim() } } });
+      }
+      continue;
+    }
     const value = answerOf(question, drafts[question.id], input.localeId);
-    if (value !== null) answers.push({ questionID: question.id, value });
+    const details = question.asksDetails === true ? typed(drafts[detailsKey(question.id)]).trim().slice(0, DETAILS_LIMIT) : '';
+    // Details without a choice still reach her: the words are what she wrote.
+    const answered = value ?? (details === '' ? null : { choices: [] });
+    if (answered !== null) answers.push({ questionID: question.id, value: answered, ...(details === '' ? {} : { details }) });
   }
   const items = input.items ?? [];
   return {
@@ -197,9 +314,9 @@ export function buildFormPayload(form: PublicForm, drafts: Drafts, input: Payloa
 
 /** The limits of the app's `FormRequestRules` and the server's `REQUEST`: change them together. */
 export const REQUEST_LIMITS = {
-  photoCount: 4,
+  photoCount: 6,
   fileCount: 3,
-  itemsPerForm: 10,
+  itemsPerForm: 20,
   /** The long side of a photo after the page shrinks it. */
   photoSide: 2048,
   photoBytes: 3 * 1024 * 1024,
@@ -301,6 +418,9 @@ const SECONDS: Readonly<Record<PublicFormQuestion['kind'], number>> = {
   // Finding the photo or the file and sending it (the app's `FormPageRules` says the same).
   photo: 30,
   file: 30,
+  // A heading is read in passing; signing is reading the words, the name and the drawing.
+  section: 0,
+  signature: 30,
 };
 
 /** "About M minutes": whole minutes, rounded up, never less than one. */

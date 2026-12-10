@@ -21,8 +21,13 @@ struct FormSendNewFormView: View {
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.locale) private var locale
 
+    private var professions: [ProfessionID] { profile?.profile?.professions ?? [] }
+
+    /// Her profession's forms first, as in Mais › Forms; consents have their own button here.
     private var templates: [FormTemplate] {
-        forms.templates(for: profile?.profile?.professions ?? [], localization: AppLocalization(locale: locale))
+        FormGalleryRules.templates(
+            forms.templates(for: professions, localization: AppLocalization(locale: locale)), kind: .questions
+        )
     }
 
     var body: some View {
@@ -34,8 +39,11 @@ struct FormSendNewFormView: View {
                 FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
             }
         } else if start == .template, !templates.isEmpty {
-            NewFormSheet(templates: templates, offersBlank: false) { template in
-                draft = template.map(forms.draft(from:)) ?? forms.blankDraft()
+            FormGallerySheet(
+                kind: .questions, templates: templates, professions: professions, needsPro: false,
+                offersBlank: false, dismissesOnChoice: false
+            ) { template in
+                draft = forms.draft(from: template)
             }
         } else {
             // Blank goes straight to the builder; the draft is made once, so the builder keeps one form.
