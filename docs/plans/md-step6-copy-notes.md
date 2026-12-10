@@ -100,6 +100,9 @@ and the copywriter pass (the five new keys in the draft are marked "Draft by the
 - **A failed check is "It's not me", done for her.** If the revealed key does not match what the new device promised
   (only a tampered server can cause it), her device refuses the request on its own and says so
   (`deviceApproval.checkFailed`). No question to answer.
+- **Join only when she opens the request sheet**, never when the list loads on foreground (first join wins, so an
+  iPad she happened to open would lock out her iPhone), and keep the random value and the commitment seen across a
+  relaunch (Keychain, until the request ends).
 - **Another device of hers already opened it** (she opened the push on her iPad and her iPhone): the second one shows
   `inbox.answeredElsewhere` and keeps "It's not me".
 - **Still as easy for someone new to apps.** Same steps as the approved canvas: open Bello Hub on the other device,

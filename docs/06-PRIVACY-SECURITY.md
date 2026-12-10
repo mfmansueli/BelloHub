@@ -207,8 +207,8 @@ data deletes her items, mirrored the same way.
   the key, both random values and the request id, for comparing only (never typed). **What is protected now:** a
   session thief, and a compromised Bello Hub server too, cannot make the two numbers match: whoever sits in the middle
   has to fix its key before seeing her device's value, and pick the value shown on the new device before seeing that
-  device's key, so a swap matches once in a million, one try per request, inside the request limits. A mismatch is
-  "It's not me", and the seed is never sealed to a key she did not compare. **What is not:** the server can still
+  device's key, so a swap matches once in a million, one blind try each time she compares and approves (a compromised server
+  is not bound by its own rate limits; the bound is her comparing). A mismatch is "It's not me", and the seed is never sealed to a key she did not compare. **What is not:** the server can still
   refuse to relay (she waits, or uses the recovery key), and the protection holds only if she really compares the
   numbers; the screens say so ("If it's different, tap “It's not me”"). The seed derives every inbox key (§4.1), so
   this check guards the vault and every sealed envelope of hers.

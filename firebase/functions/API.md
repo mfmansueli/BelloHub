@@ -1153,8 +1153,12 @@ How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por
 
   Why it holds: N's key and value are fixed (committed) before O picks `rO`, and `rO` is fixed before N reveals. A
   server that puts its own key in front of O must commit to it before it sees `rO`, and the value it hands N instead
-  is chosen before it knows `pkN` and `rN`: the two numbers agree only by chance, once in a million, one try per
-  request, inside the request limits below. She sees two different numbers and taps "It's not me".
+  is chosen before it knows `pkN` and `rN`: the two numbers agree only by chance, once in a million, one blind try
+  each time she compares and approves (a compromised server is not bound by the limits below; her comparing is the
+  bound). She sees two different numbers and taps "It's not me", which removes the asking device.
+  W6: her device joins only when she opens the request sheet (a list fetched on foreground never joins, or an iPad she
+  happened to open would lock out her iPhone), and keeps `rO` and the commitment it saw across a relaunch (Keychain,
+  until the request ends), or the request stays stuck until "Ask again" on the new device.
   `test/integration/mdServer.test.ts` replays each substitution.
 - The request lives **10 minutes** (D343), checked at every read, join, reveal and answer; the cleanup job deletes it after.
   A device has one open request (a new one replaces it), an account at most 3 open (`RATE_LIMITED` above that).
