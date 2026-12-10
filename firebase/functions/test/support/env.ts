@@ -35,7 +35,11 @@ export interface TestEnv {
   appStore: FakeAppStoreVerifier;
   logs: MemoryLogSink;
   /** Runs a use case through the same gate the deployed function uses (access, strict input, output schema). */
-  call(useCase: AnyUseCase, data: unknown, who?: { uid?: string; authPhone?: string; ip?: string; appCheck?: boolean }): Promise<unknown>;
+  call(
+    useCase: AnyUseCase,
+    data: unknown,
+    who?: { uid?: string; authPhone?: string; ip?: string; appCheck?: boolean; authTime?: number; signInProvider?: string }
+  ): Promise<unknown>;
   /** SEC-18: forget which uids were signed up (after the Auth emulator was cleared or a user deleted). */
   forgetSignUps(): void;
   /** An "ID token" for a phone that just signed in by SMS. */
@@ -111,6 +115,9 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
         data,
         uid: who.uid,
         authPhone: who.authPhone,
+        // SEC-07: an owner call signed in just now unless the test says when (an older sign-in).
+        authTime: who.uid ? (who.authTime ?? clock.now()) : undefined,
+        signInProvider: who.uid ? (who.signInProvider ?? 'apple.com') : undefined,
         appCheck: who.appCheck ?? true,
         // As production keys it (lib/clientIp.ts, SEC-02): an IPv6 address by its /64.
         ipHash: keyedHash(PEPPER, 'ip', rateKeyOfIp(who.ip ?? '203.0.113.7'))

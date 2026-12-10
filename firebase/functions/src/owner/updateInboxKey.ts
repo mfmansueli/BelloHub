@@ -10,13 +10,15 @@ import { AppError } from '../lib/errors.js';
 import { applyInboxKey, keyringView } from '../lib/keyring.js';
 import { keyringUpdate } from '../lib/keyringUpdate.js';
 import { consumeRate } from '../lib/rateLimit.js';
+import { requireRecentSignIn } from '../lib/recentSignIn.js';
 import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
 /**
  * Key rotation (docs/06 section 3.2, D51): the new key becomes current in the ring and in the public page; the earlier
  * key is retired and accepts new envelopes for 24 more hours (at once closed when `compromised`), and stays listed
- * until nothing in the mailbox can need it. Only the owner can write it; the event is logged without values.
+ * until nothing in the mailbox can need it. Only the owner can write it, with a sign-in of the last 5 minutes (SEC-07,
+ * D347); the event is logged without values.
  */
 export const updateInboxKey = defineUseCase({
   name: 'updateInboxKey',
@@ -25,6 +27,7 @@ export const updateInboxKey = defineUseCase({
   async handle(deps, input, ctx) {
     const uid = ownerUid(ctx);
     await consumeRate(deps, 'publish', uid, RATE.publishOwner);
+    requireRecentSignIn(ctx, deps.now());
     if (inboxKeyId(input.inboxKey.pub) !== input.inboxKey.keyId) {
       throw new AppError('INVALID_ARGUMENT', { fields: ['inboxKey'] });
     }

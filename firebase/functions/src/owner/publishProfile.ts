@@ -8,9 +8,10 @@ import { writeAudit } from '../lib/audit.js';
 import { inboxKeyId } from '../lib/crypto.js';
 import type { AccountDoc, BusinessLocationDoc, IntakeFormDoc, PublicLocation, PublicProfileDoc, SlugDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
-import { applyInboxKey } from '../lib/keyring.js';
+import { applyInboxKey, currentKey } from '../lib/keyring.js';
 import { keyringUpdate } from '../lib/keyringUpdate.js';
 import { consumeRate } from '../lib/rateLimit.js';
+import { requireRecentSignIn } from '../lib/recentSignIn.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -113,6 +114,9 @@ export const publishProfile = defineUseCase({
       // A key retired as compromised cannot come back through the profile either (D51).
       if ('failure' in applied) throw new AppError('INVALID_ARGUMENT', { fields: ['profile.inboxKey'] });
       if (applied.changed) {
+        // SEC-07 (D347): another key made current through the profile is a key change like updateInboxKey; only the
+        // first key of an account comes without a fresh sign-in.
+        if (currentKey(account.inboxKeyring)) requireRecentSignIn(ctx, now);
         tx.update(r.account(uid), keyringUpdate(applied.keyring, now));
         writeAudit(tx, deps, { kind: 'inboxKeyChanged', uid, keyId: profile.inboxKey.keyId });
       }

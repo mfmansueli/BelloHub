@@ -26,6 +26,9 @@ export const ERROR_CODES = [
   'ALREADY_ANSWERED',
   'NOT_CONFIGURED',
   'TRY_AGAIN',
+  'RECENT_SIGN_IN_REQUIRED',
+  'DEVICE_REMOVED',
+  'SEED_MISMATCH',
   'INTERNAL'
 ] as const;
 
@@ -60,6 +63,9 @@ export const ERROR_STATUS: Record<ErrorCode, { status: string; http: number }> =
   ALREADY_ANSWERED: { status: 'already-exists', http: 409 },
   NOT_CONFIGURED: { status: 'unavailable', http: 503 },
   TRY_AGAIN: { status: 'unavailable', http: 503 },
+  RECENT_SIGN_IN_REQUIRED: { status: 'unauthenticated', http: 401 },
+  DEVICE_REMOVED: { status: 'permission-denied', http: 403 },
+  SEED_MISMATCH: { status: 'failed-precondition', http: 400 },
   INTERNAL: { status: 'internal', http: 500 }
 };
 

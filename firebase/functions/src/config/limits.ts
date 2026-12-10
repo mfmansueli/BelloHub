@@ -87,6 +87,8 @@ export const EMAIL_CODE_TTL_SECONDS = 1800;
 export const EMAIL_CODE_HOLD_SECONDS = 600;
 export const EMAIL_CODE_MAX_ATTEMPTS = 5;
 export const EMAIL_PROOF_TTL_SECONDS = 1800;
+/** SEC-07 (D347): changing a key (inbox key, seed fingerprint) needs a sign-in at most this old. */
+export const RECENT_SIGN_IN_SECONDS = 300;
 /** A phone sign-in older than this is not accepted as proof (docs/10 section 3). */
 export const PHONE_AUTH_MAX_AGE_SECONDS = 600;
 

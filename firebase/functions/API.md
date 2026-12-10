@@ -140,6 +140,9 @@ sends nothing.
 | `ALREADY_ANSWERED` | 409 | `submitSealed` through a form link that already holds a different answer (one answer per link) | |
 | `NOT_CONFIGURED` | 503 | A provider (email, App Store) is not set up in this environment | |
 | `TRY_AGAIN` | 503 | A transient contention or outage; repeat after a moment | |
+| `RECENT_SIGN_IN_REQUIRED` | 401 | SEC-07 (D347): a key change (`updateInboxKey`, a `publishProfile` that makes another inbox key current, `setSeedFingerprint` with `replace`) from a sign-in older than 5 minutes (`auth_time`). Sign in with Apple again, then repeat | |
+| `DEVICE_REMOVED` | 403 | D345: this install's `deviceId` was removed (`removeDevice`, or "It's not me" on a key request). The app signs out, erases its copy of the records and makes a new `deviceId` at the next sign-in | |
+| `SEED_MISMATCH` | 400 | D346: `setSeedFingerprint` with a fingerprint other than the account's (this device holds another vault key). Wait for the key (iCloud Keychain, approval, recovery key), or start with a new key (`replace`) | |
 | `INTERNAL` | 500 | Anything else. Never carries details | |
 
 The HTTP status is the one the Firebase callable protocol sends for the underlying status (a test checks it); clients
