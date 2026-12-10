@@ -45,6 +45,14 @@ enum FormResponseRules {
             var unique: [UUID] = []
             for id in ids where known.contains(id) && !unique.contains(id) { unique.append(id) }
             return unique.isEmpty ? nil : .choices(unique)
+        case (.signature, .signature(let answer)):
+            // A signature step (C5) keeps the name and the drawing it came with; this was dropped before P4 found it.
+            let name = answer.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, answer.image != nil else { return nil }
+            return .signature(FormSignatureAnswer(
+                name: String(name.prefix(FormSignatureAnswer.maxNameCharacters)), png: answer.png,
+                textHash: answer.textHash
+            ))
         default:
             return nil
         }

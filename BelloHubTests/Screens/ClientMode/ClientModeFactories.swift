@@ -17,10 +17,10 @@ let clientModePage = ConsentAttachmentPage(
 /// A consent with the knobs client mode reads: a selfie, her image-use words, a document with initials.
 func makeClientModeConsent(
     asksSelfie: Bool = true, imageUse: String? = nil, pages: [ConsentAttachmentPage] = [],
-    asksInitials: Bool = false, text: String = "I agree to the peel."
+    asksInitials: Bool = false, text: String = "I agree to the peel.", usedAt: Date? = formsNow
 ) -> CustomForm {
     CustomForm(
-        formID: makeID(810), version: 2, title: "Peel consent", createdAt: formsNow, usedAt: formsNow, kind: .consent,
+        formID: makeID(810), version: 2, title: "Peel consent", createdAt: formsNow, usedAt: usedAt, kind: .consent,
         consent: FormConsentText(
             text: text, asksSelfie: asksSelfie, imageUse: imageUse,
             attachment: pages.isEmpty ? nil : ConsentAttachment(fileName: "peel.pdf", pages: pages),
@@ -33,7 +33,7 @@ func makeClientModeConsent(
 /// under "Today".
 func makeClientModeForm() -> CustomForm {
     CustomForm(
-        formID: makeID(820), version: 3, title: "Before the peel", createdAt: formsNow, usedAt: formsNow,
+        formID: makeID(820), version: 3, title: "Before the peel",
         questions: [
             CustomFormQuestion(id: makeID(821), text: "About you", kind: .section, isRequired: false),
             CustomFormQuestion(
@@ -46,7 +46,8 @@ func makeClientModeForm() -> CustomForm {
                 photo: FormPhotoRequest(purpose: .before, count: 2)
             ),
             CustomFormQuestion(id: makeID(826), text: "I confirm what I wrote.", kind: .signature)
-        ]
+        ],
+        createdAt: formsNow, usedAt: formsNow
     )
 }
 

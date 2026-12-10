@@ -65,7 +65,7 @@ final class ClientModeUITests: XCTestCase {
     }
 
     func testIdleLocksAndHerFaceIDContinuesWhereItWas() {
-        let app = launchedInClientMode(consent: true, extraArguments: ["-uiClientModeIdle", "3"])
+        let app = launchedInClientMode(consent: true, extraArguments: ["-uiClientModeIdle", "8"])
         app.type("Ana Costa", intoField: "clientMode.name")
         app.dismissKeyboard()
         XCTAssertTrue(app.element("clientMode.locked").waitToExist(timeout: 15), "it did not lock when idle")
@@ -74,8 +74,9 @@ final class ClientModeUITests: XCTestCase {
         XCTAssertEqual(app.textFields["clientMode.name"].value as? String, "Ana Costa", "what was typed is gone")
     }
 
+    /// `successOnce`: the launch opens the app; every later prompt, Hand back's, is dismissed.
     func testHandBackStaysWhenHerFaceIDFails() {
-        let app = launchedInClientMode(consent: true, extraArguments: ["-uiBiometrics", "fail"])
+        let app = launchedInClientMode(consent: true, extraArguments: ["-uiBiometrics", "successOnce"])
         app.tapButton("clientMode.handBack")
         app.tapButton("clientMode.handBack.confirm")
         XCTAssertFalse(app.element("clientMode").waitToVanish(timeout: 3), "it closed without her Face ID")

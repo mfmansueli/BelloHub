@@ -74,7 +74,8 @@ struct ClientModeFilingTests {
         #expect(filing.response.sourceItemID == "inPerson.\(makeID(951).uuidString.lowercased())")
         #expect(filing.response.version == 3)
         #expect(filing.photos.count == 2)
-        #expect(filing.photos.allSatisfy { $0.photo.fromClient && $0.photo.kind == .before && $0.photo.recordID == nil })
+        #expect(filing.photos.allSatisfy { $0.photo.fromClient && $0.photo.kind == .before })
+        #expect(filing.photos.allSatisfy { $0.photo.recordID == nil })
         #expect(filing.files.isEmpty)
         let signature = filing.response.answers.first { $0.questionID == makeID(826) }
         if case .signature(let answer) = signature?.value {

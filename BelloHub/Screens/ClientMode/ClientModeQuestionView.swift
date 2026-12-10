@@ -151,7 +151,8 @@ struct ClientModeQuestionView: View {
         case .required: LocalizedStringResource("formTest.problem.required")
         case .number:
             LocalizedStringResource(
-                "formTest.problem.number", defaultValue: "Enter a number, like \(1.5.formatted(.number.locale(locale)))."
+                "formTest.problem.number",
+                defaultValue: "Enter a number, like \(1.5.formatted(.number.locale(locale)))."
             )
         case .signature: LocalizedStringResource("clientMode.problem.signature")
         }

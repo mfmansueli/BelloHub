@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The top of every client mode screen (F9b, D240): who the iPhone is for and how it ends ("For Ana · Hand back at the
-/// end"), so the client knows it is hers for now and nothing else of the app is reachable. "Hand back" is her way out at
-/// any moment; it asks for her Face ID.
+/// The top of every client mode screen (F9b, D240): who the iPhone is for and how it ends ("For Ana · Hand back at
+/// the end"), so the client knows it is hers for now and nothing else of the app is reachable. "Hand back" is her way
+/// out at any moment; it asks for her Face ID.
 struct ClientModeHeader: View {
     let firstName: String
     let onHandBack: () -> Void

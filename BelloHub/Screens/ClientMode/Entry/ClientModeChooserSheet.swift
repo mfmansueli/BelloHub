@@ -63,7 +63,7 @@ struct ClientModeChooserSheet: View {
 
     private func row(_ form: CustomForm) -> some View {
         Button { pick(form) } label: {
-            ListRowContent(title: Text(verbatim: form.title), titleWords: form.title, accessories: [.chevron]) {
+            ListRowContent(title: Text(verbatim: form.title), accessories: [.chevron]) {
                 IconTile(icon: form.kind == .consent ? .signature : .document, area: .forms)
             } details: {
                 Text(verbatim: FormsWording.pageSummary(form, locale: locale))

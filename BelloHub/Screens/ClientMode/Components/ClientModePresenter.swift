@@ -12,10 +12,13 @@ struct ClientModePresenter: ViewModifier {
     @Binding var request: ClientModeRequest?
     let onEnd: (Bool) -> Void
     @Environment(ToastService.self) private var toasts: ToastService?
+    /// What the cover reported as it closed, handed to `onEnd` once it is gone: a sheet under it that closes too
+    /// must wait for the cover, or the two dismissals collide and the sheet stays.
+    @State private var ended: Bool?
 
     func body(content: Content) -> some View {
         content
-            .belloFullScreenCover(item: $request) { request in
+            .belloFullScreenCover(item: $request, onDismiss: finish) { request in
                 ClientModeView(request: request) { saved in
                     if saved {
                         toasts?.showOnReturn(String(interface: LocalizedStringResource(
@@ -23,10 +26,16 @@ struct ClientModePresenter: ViewModifier {
                             defaultValue: "Kept in \(BidiIsolate.wrap(request.clientName))'s record"
                         )))
                     }
-                    onEnd(saved)
+                    ended = saved
                 }
                 .toastHost(inPresentation: true)
             }
+    }
+
+    private func finish() {
+        guard let saved = ended else { return }
+        ended = nil
+        onEnd(saved)
     }
 }
 

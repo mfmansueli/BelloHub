@@ -43,9 +43,9 @@ struct ClientModeFileRequestView: View {
                 .disabled(viewModel.isPreparing)
                 .accessibilityIdentifier("clientMode.file.choose")
             }
-            Text(verbatim: LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "clientMode.file.types", defaultValue: "PDF or photo · up to \(limit)"
-            ).resolved(in: locale))
+            ), locale: locale)
             .font(Typography.footnote)
             .foregroundStyle(Palette.ink2)
             if viewModel.isPreparing {

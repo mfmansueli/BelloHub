@@ -41,25 +41,21 @@ struct ClientModeSignatureRow: View {
 
     private func done(_ drawing: Data) -> some View {
         HStack(alignment: .top, spacing: Spacing.md) {
-            thumbnail(
-                data: drawing, label: "clientMode.signature.thumbnail", redoLabel: "clientMode.redo.signature",
-                identifier: "clientMode.signature", fit: true, redo: onSign
-            )
+            thumbnail(drawing, isSignature: true)
             if asksSelfie, let selfie {
-                thumbnail(
-                    data: selfie, label: "clientMode.selfie.thumbnail", redoLabel: "clientMode.redo.selfie",
-                    identifier: "clientMode.selfie", fit: false, redo: onRedoSelfie
-                )
+                thumbnail(selfie, isSignature: false)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func thumbnail(
-        data: Data, label: LocalizedStringKey, redoLabel: LocalizedStringKey, identifier: String, fit: Bool,
-        redo: @escaping () -> Void
-    ) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+    /// The signature on its paper, whole, or the selfie, cropped; each with its own Redo.
+    private func thumbnail(_ data: Data, isSignature fit: Bool) -> some View {
+        let identifier = fit ? "clientMode.signature" : "clientMode.selfie"
+        let label: LocalizedStringKey = fit ? "clientMode.signature.thumbnail" : "clientMode.selfie.thumbnail"
+        let redoLabel: LocalizedStringKey = fit ? "clientMode.redo.signature" : "clientMode.redo.selfie"
+        let redo = fit ? onSign : onRedoSelfie
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
             DataImage(data: data, contentMode: fit ? .fit : .fill)
                 .frame(width: fit ? 150 : 96, height: 96)
                 .background(SignaturePalette.paper)

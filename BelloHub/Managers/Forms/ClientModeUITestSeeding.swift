@@ -36,7 +36,7 @@ enum ClientModeUITestSeeding {
             )
         ))
         try? await repository.save(CustomForm(
-            formID: formID, title: formTitle, createdAt: made,
+            formID: formID, title: formTitle,
             questions: [
                 CustomFormQuestion(id: id(11), text: "About you", kind: .section, isRequired: false),
                 CustomFormQuestion(
@@ -45,7 +45,8 @@ enum ClientModeUITestSeeding {
                 CustomFormQuestion(id: id(13), text: "Anything I should know?", kind: .text, isRequired: false),
                 CustomFormQuestion(id: id(14), text: "Today", kind: .section, isRequired: false),
                 CustomFormQuestion(id: id(15), text: "I confirm my answers are true.", kind: .signature)
-            ]
+            ],
+            createdAt: made
         ))
     }
 }

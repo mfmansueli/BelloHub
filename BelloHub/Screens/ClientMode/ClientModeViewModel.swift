@@ -6,27 +6,22 @@
 import Foundation
 import Observation
 
-/// Client mode (P4, D240): her iPhone in the client's hands, showing only the form or consent she chose, for one client.
-/// The client answers one question at a time (F9b to F9d) or reads and signs (F9e), with the signature on its own
-/// landscape screen (F9e-assinar) and then the selfie (F9e-selfie). The last step files it in the client's record on
-/// this iPhone (no server), and "Hand back" asks for her Face ID or passcode before her app shows again (F9f). Two
+/// Client mode (P4, D240): her iPhone in the client's hands, showing only the form or consent she chose, for one
+/// client. The client answers one question at a time (F9b to F9d) or reads and signs (F9e), with the signature on its
+/// own landscape screen (F9e-assinar) and then the selfie (F9e-selfie). The last step files it in the client's record
+/// on this iPhone (no server), and "Hand back" asks for her Face ID or passcode before her app shows again (F9f). Two
 /// minutes without a touch lock it, keeping what was done (F9h).
 @MainActor
 @Observable
 final class ClientModeViewModel {
     enum Stage: Hashable {
-        case question(Int)
-        case consent
-        case signature(ClientModeSignatureTarget)
-        case selfie
+        case question(Int), consent, signature(ClientModeSignatureTarget), selfie
         /// Filed: "All set, Ana" and Hand back (F9f).
         case done
     }
 
     enum SaveState: Equatable {
-        case idle
-        case saving
-        case failed
+        case idle, saving, failed
     }
 
     let request: ClientModeRequest
@@ -79,34 +74,6 @@ final class ClientModeViewModel {
         self.idleLimit = idleLimit
         self.now = now
         lastActivity = now()
-    }
-
-    // MARK: - What the screens show
-
-    var firstName: String { ClientModeRules.firstName(of: request.clientName) }
-
-    var consent: FormConsentText? { request.form.consent }
-
-    var question: PublicForm.Question? {
-        guard case .question(let index) = stage, steps.indices.contains(index) else { return nil }
-        return steps[index]
-    }
-
-    var questionIndex: Int {
-        if case .question(let index) = stage { index } else { 0 }
-    }
-
-    var isFirstQuestion: Bool { questionIndex == 0 }
-
-    var missing: [ClientModeMissing] {
-        consent.map { ClientModeRules.missing(consentState, consent: $0) } ?? []
-    }
-
-    var canSign: Bool { missing.isEmpty && saveState != .saving }
-
-    /// Whether the screen on now is the signature's own, the one that turns to landscape.
-    var isSigning: Bool {
-        if case .signature = stage { true } else { false }
     }
 
     // MARK: - Idle (F9h)

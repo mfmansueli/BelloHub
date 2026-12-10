@@ -26,6 +26,9 @@ struct ClientDocumentsSection: View {
     @State private var showsAdd = false
     @State private var keptFilter: ClientDocumentKind?
     @Environment(NotificationService.self) private var notifications: NotificationService?
+    /// Its revision moves when something was filed from outside this section (client mode, P4, saves through
+    /// `ClientModeSaver`, which reloads it), so the papers are read again.
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(\.locale) private var locale
 
     init(
@@ -56,6 +59,7 @@ struct ClientDocumentsSection: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clientRecord.documents")
             .task { await health.load() }
+            .onChange(of: responses?.revision) { health.reload() }
             .modifier(AddChoicesPresenter(
                 isPresented: $showsAdd, title: "clientRecord.documents.add.title",
                 identifier: "clientRecord.documents.add", groups: addGroups

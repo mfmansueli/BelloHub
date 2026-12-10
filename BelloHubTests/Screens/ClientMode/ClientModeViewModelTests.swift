@@ -136,14 +136,14 @@ struct ClientModeViewModelTests {
     @Test("Continue with Face ID keeps what was done; a failed check stays locked")
     func continuesAfterLock() async {
         let clock = MutableClock(formsNow)
-        var allows = false
-        let viewModel = makeViewModel(clock: clock) { allows }
+        let allows = OwnerAnswer()
+        let viewModel = makeViewModel(clock: clock) { allows.value }
         viewModel.setName("Ana Costa")
         clock.advance(by: 120)
         viewModel.checkIdle()
         await viewModel.continueAfterLock()
         #expect(viewModel.isLocked && viewModel.ownerCheckFailed)
-        allows = true
+        allows.value = true
         await viewModel.continueAfterLock()
         #expect(!viewModel.isLocked && !viewModel.ownerCheckFailed)
         #expect(viewModel.consentState.name == "Ana Costa")
@@ -165,12 +165,18 @@ struct ClientModeViewModelTests {
 
     @Test("Hand back ends only after her Face ID or passcode")
     func handsBack() async {
-        var allows = false
-        let viewModel = makeViewModel { allows }
+        let allows = OwnerAnswer()
+        let viewModel = makeViewModel { allows.value }
         await viewModel.handBack()
         #expect(!viewModel.hasEnded && viewModel.ownerCheckFailed)
-        allows = true
+        allows.value = true
         await viewModel.handBack()
         #expect(viewModel.hasEnded && !viewModel.didSave)
     }
+}
+
+/// Her Face ID's answer, changed by a test between two checks.
+@MainActor
+private final class OwnerAnswer {
+    var value = false
 }

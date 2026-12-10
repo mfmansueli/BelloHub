@@ -30,7 +30,8 @@ struct ClientModeDoneView: View {
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
                 Text(LocalizedStringResource(
-                    "clientMode.done.handBack", defaultValue: "Hand the iPhone back to \(BidiIsolate.wrap(professional))."
+                    "clientMode.done.handBack",
+                    defaultValue: "Hand the iPhone back to \(BidiIsolate.wrap(professional))."
                 ))
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink2)
@@ -41,6 +42,7 @@ struct ClientModeDoneView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.section)
         }
+        .accessibilityIdentifier("clientMode.done")
         .safeAreaInset(edge: .bottom) {
             ClientModeFooter(title: "clientMode.handBack", identifier: "clientMode.done.handBack") {
                 Task { await viewModel.handBack() }
@@ -50,12 +52,12 @@ struct ClientModeDoneView: View {
                         .accessibilityIdentifier("clientMode.handBack.failed")
                 } else {
                     StatusLine(text: Text(LocalizedStringResource(
-                        "clientMode.done.faceID", defaultValue: "\(BidiIsolate.wrap(professional))'s Face ID opens the app again."
+                        "clientMode.done.faceID",
+                        defaultValue: "\(BidiIsolate.wrap(professional))'s Face ID opens the app again."
                     )), icon: .faceID)
                 }
             }
         }
-        .accessibilityIdentifier("clientMode.done")
     }
 
     private var professional: String {

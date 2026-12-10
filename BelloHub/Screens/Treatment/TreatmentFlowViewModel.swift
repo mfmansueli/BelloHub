@@ -272,14 +272,6 @@ final class TreatmentFlowViewModel {
         }
     }
 
-    /// The client signed a consent here (P4): read her consents again, so "Sign here" leaves that one out.
-    func reloadConsents() async {
-        guard let repository, let client else { return }
-        guard let fresh = try? await repository.consents(for: client.id) else { return }
-        consents = fresh
-        hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(fresh) != nil
-    }
-
     /// She changed the interface language while the flow is open: the field names follow; what she typed stays.
     func useLocale(_ new: Locale) {
         locale = new

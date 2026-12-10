@@ -18,7 +18,7 @@ struct ClientModeSelfieView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if viewModel.consentState.drawing != nil {
-                    StatusLine(text: Text("clientMode.selfie.signatureReady"), icon: .checkCircle, tone: .success)
+                    StatusLine(text: Text("clientMode.selfie.signatureReady"), icon: .checkCircle, tone: .info)
                         .accessibilityIdentifier("clientMode.selfie.signatureReady")
                 }
                 Text("clientMode.selfie.title")
@@ -27,7 +27,8 @@ struct ClientModeSelfieView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("clientMode.selfie.title")
                 Text(LocalizedStringResource(
-                    "clientMode.selfie.why", defaultValue: "So \(BidiIsolate.wrap(professional)) knows it was you who signed."
+                    "clientMode.selfie.why",
+                    defaultValue: "So \(BidiIsolate.wrap(professional)) knows it was you who signed."
                 ))
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink2)
@@ -47,6 +48,7 @@ struct ClientModeSelfieView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
+        .accessibilityIdentifier("clientMode.selfie")
         .safeAreaInset(edge: .bottom) {
             ClientModeFooter(
                 title: "clientMode.selfie.take", identifier: "clientMode.selfie.take",
@@ -56,7 +58,6 @@ struct ClientModeSelfieView: View {
         .clientModeCamera(isPresented: $showsCamera, front: true, viewModel: viewModel) { data in
             Task { await viewModel.takeSelfie(data) }
         }
-        .accessibilityIdentifier("clientMode.selfie")
     }
 
     /// Her first name, as the client knows her.

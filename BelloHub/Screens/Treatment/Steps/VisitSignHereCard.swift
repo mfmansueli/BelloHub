@@ -43,7 +43,7 @@ struct VisitSignHereCard: View {
 
     private func row(_ form: CustomForm) -> some View {
         Button { open(form) } label: {
-            ListRowContent(title: Text(verbatim: form.title), titleWords: form.title, accessories: [.chevron]) {
+            ListRowContent(title: Text(verbatim: form.title), accessories: [.chevron]) {
                 IconTile(icon: .signature, area: .forms)
             } details: {
                 Text("visitForm.signHere.detail")

@@ -89,8 +89,8 @@ struct ClientModeRulesTests {
     @Test("A form of one part names no part")
     func onePart() {
         let form = CustomForm(
-            formID: makeID(830), title: "Quick", createdAt: formsNow,
-            questions: [CustomFormQuestion(id: makeID(831), text: "Name?", kind: .text)]
+            formID: makeID(830), title: "Quick",
+            questions: [CustomFormQuestion(id: makeID(831), text: "Name?", kind: .text)], createdAt: formsNow
         )
         #expect(ClientModeRules.part(of: makeID(831), in: PublicForm(form)) == nil)
     }
@@ -125,7 +125,7 @@ struct ClientModeRulesTests {
     @Test("A typed number that is not one stops Continue even when optional")
     func number() {
         let question = CustomFormQuestion(id: makeID(840), text: "Hours of sleep", kind: .number, isRequired: false)
-        let form = CustomForm(formID: makeID(841), title: "Sleep", createdAt: formsNow, questions: [question])
+        let form = CustomForm(formID: makeID(841), title: "Sleep", questions: [question], createdAt: formsNow)
         let step = PublicForm(form).questions[0]
         var answers = ClientModeAnswers()
         answers.texts[step.id] = "eight"

@@ -58,8 +58,11 @@ final class ClientModeSaver: ClientModeSaving {
         let repository = try repository()
         try await repository.save(consent)
         if let formID = consent.consentFormID, let version = consent.textVersion {
-            try? await forms?.markUsed(formID: formID, version: version)
+            _ = try? await forms?.markUsed(formID: formID, version: version)
         }
+        // The record under the cover reads the vault again when the answers' revision moves
+        // (`ClientProfileView.answersRevision`); a consent saved here has no other signal (a UI test saw it missing).
+        responses?.reload()
     }
 
     func save(_ filing: ClientModeFiling.FormFiling) async throws {
@@ -67,7 +70,7 @@ final class ClientModeSaver: ClientModeSaving {
         for item in filing.photos { try await repository.save(item.photo, data: item.data) }
         for file in filing.files { _ = try await repository.importClientFile(file) }
         _ = try await repository.importFormResponse(filing.response)
-        try? await forms?.markUsed(formID: filing.response.formID, version: filing.response.version)
+        _ = try? await forms?.markUsed(formID: filing.response.formID, version: filing.response.version)
         responses?.reload()
     }
 

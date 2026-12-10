@@ -19,7 +19,7 @@ struct ClientModePhotoRequestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text(verbatim: summary)
+            Text(spoken: summary, locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
             if let details = question.photo?.details {
@@ -72,7 +72,7 @@ struct ClientModePhotoRequestView: View {
             }
         } else {
             Button { take(place) } label: {
-                PhotoAddTile(icon: .camera, title: Text(verbatim: label))
+                PhotoAddTile(icon: .camera, title: Text(spoken: label, locale: locale))
             }
             .buttonStyle(.plain)
             .disabled(!ClientModeCapture.isAvailable || viewModel.isPreparing)

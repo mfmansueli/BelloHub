@@ -11,7 +11,6 @@ import SwiftUI
 struct ClientModeConsentView: View {
     let viewModel: ClientModeViewModel
     @Environment(\.locale) private var locale
-    @Environment(ProfileService.self) private var profile: ProfileService?
 
     private var form: CustomForm { viewModel.request.form }
 
@@ -39,8 +38,8 @@ struct ClientModeConsentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .onScrollPhaseChange { _, _ in viewModel.noteActivity() }
-        .safeAreaInset(edge: .bottom) { footer }
         .accessibilityIdentifier("clientMode.consent")
+        .safeAreaInset(edge: .bottom) { footer }
     }
 
     // MARK: - Parts
@@ -133,9 +132,7 @@ struct ClientModeConsentView: View {
     private var missingLine: String {
         let items = viewModel.missing.map { $0.words.resolved(in: locale) }
         return LocalizedStringResource(
-            "clientMode.missing", defaultValue: "Missing: \(formatters.list(items))."
+            "clientMode.missing", defaultValue: "Missing: \(items.formatted(.list(type: .and).locale(locale)))."
         ).resolved(in: locale)
     }
-
-    private var formatters: Formatters { .forms(profile: profile, locale: locale) }
 }
