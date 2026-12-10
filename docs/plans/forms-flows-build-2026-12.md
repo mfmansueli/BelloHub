@@ -19,10 +19,12 @@ Release order: **functions, then the page, then the app** (an older page ignores
 - [x] 2. F6 "Suggested in services" (D251): a consent's detail lists the services that suggest it, each opening that service.
 - [x] 3. "Update here" for the health form (D252): client mode for the health form, prefilled with her last answers, from the before-visit card when it is due.
 - [x] 4. W9 prefill by link (D253): **not built, a proposal for the owner** (coordinator, 2026-12-10): any prefill by link makes the link a bearer credential for her client's earlier health answers. Design, threat model and three options in forms-link-contract.md 9.1 and docs/06 3.7. The prefill exists only in person (item 3). Code written for it was reverted before merge.
-- [ ] 5. W8b "received on … at …" (D254): `answeredAt` (a time only) in the link context; the page says it.
-- [ ] 6. W7f/W7g the client's own copy (D255): made in the page, on her device, never stored on the server.
-- [ ] 7. Strings (forms-p9.json, web part), DESIGN.md, docs/flows.
-- [ ] 8. Tests: unit per rule, firebase unit + emulator, web unit + e2e, `scripts/test-web.sh quick`, app UI (`only`), `fast`, `check-warnings`.
+- [x] 5. W8b "received on … at …" (D254): `answeredAt` (a time only) in the link context; the page says it.
+- [x] 6. W7f/W7g the client's own copy (D255): made in the page, on her device, never stored on the server (the browser's print to PDF: no library, no request; the initial JS stays 70.9 KB of 80).
+- [x] 7. Strings (forms-p9.json, 14 keys; the web part `forms`, 6 keys, lazy, so no language chunk grew: hi stays 15306 B), DESIGN.md, docs/flows.
+- [x] 8. Tests: unit per rule, firebase unit + emulator, web unit + e2e, `scripts/test-web.sh quick`, app UI (`only`), `fast`, `check-warnings`.
+  Results: app unit FormSendBatchRules, FormLinkMessage.several, ConsentServiceRules, ClientModeHealth (+ client mode filing), FormSendViewModel (Pro back ticks); fast 5985 passed (1 known issue); UI FormSendUITests, FormsSendUITests, FormPageUITests, BeforeVisitUITests, ClientModeUITests, ConsentByLinkUITests, TreatmentFlowUITests care moments: all pass, 3 new (F8a, F6, Update here), except `FormSendUITests.testWithANumberTheLinkOpensHerWhatsAppChat`, which fails the same way on the P8 base 6d1280864 (the dismissing sheet still holds the status for a moment): not P9's, left for the owner's next round. Firebase static ok, unit 1215, emulator formLinks 26; web quick ok; check-warnings zero (simulator, device, Release, tests).
+  Found on the way: the first F8a list hid "Recently sent", search and "Or create one now", and a row she unticked vanished; now "Other" opens the whole one-form list with ticks and what started ticked stays in place.
 
 ## P8 progress (flow/forms-p8, w43-forms-p8)
 
