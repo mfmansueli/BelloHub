@@ -396,7 +396,7 @@
    "Yalnızca bilgi amaçlıdır: uygulama ödeme almaz ve ödenen seansları takip etmez. Randevu alanın dosyasına %lld seanslık bir plan eklenir.",
    "Hanya sebagai informasi: aplikasi tidak menagih atau mencatat sesi yang dibayar. Yang memesannya mendapat rencana %lld sesi di berkasnya.",
    "सिर्फ़ जानकारी के लिए: ऐप पेमेंट नहीं लेता और चुकाए गए सेशन का हिसाब नहीं रखता। बुक करने वाले के रिकॉर्ड में %lld सेशन का प्लान जुड़ जाता है।",
-   "للعلم فقط: لا يتقاضى التطبيق أي مبلغ ولا يتتبّع الجلسات المدفوعة. من يحجزها تُضاف إلى سجله خطة من %lld جلسات."
+   "للعلم فقط: لا يتقاضى التطبيق أي مبلغ ولا يتتبّع الجلسات المدفوعة. من يحجزها تُضاف إلى سجله خطة جلسات عددها %lld."
   ],
   [
    "addOns.editor.price",

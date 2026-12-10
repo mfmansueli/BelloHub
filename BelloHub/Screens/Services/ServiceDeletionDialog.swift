@@ -9,8 +9,9 @@ import SwiftUI
 /// and what stays (`ServiceDeletionText`). The one dialog of the Services list, the service form and every pushed
 /// service list (PICK-2), so a service is deleted with the same words wherever she is; the caller deletes through
 /// `ServicesViewModel.delete`. Without the ViewModel (not read yet) the counts are unknown, and the message says it
-/// could not check instead of saying none. Where the caller can switch the service off, a switched-on service also
-/// offers "Switch off instead" (E16): what she wants almost every time, and it changes nothing else.
+/// could not check instead of saying none. Where the caller can switch the service off, a switched-on service with
+/// booked visits ahead also offers "Switch off instead" (E16): it keeps those visits as they are and changes nothing
+/// else.
 private struct ServiceDeletionDialog: ViewModifier {
     @Binding var service: Service?
     let anchor: ConfirmationAnchor
@@ -27,7 +28,7 @@ private struct ServiceDeletionDialog: ViewModifier {
         ) { service in
             Button(role: .destructive) { onConfirm(service) } label: { Text("services.delete.confirm") }
                 .accessibilityIdentifier(identifier)
-            if let onSwitchOff, service.isActive {
+            if let onSwitchOff, service.isActive, (viewModel?.upcomingVisitCount(for: service) ?? 0) > 0 {
                 Button { onSwitchOff(service) } label: { Text("services.delete.switchOff") }
                     .accessibilityIdentifier("\(identifier).switchOff")
             }

@@ -24,10 +24,30 @@ struct ServiceListRow: View {
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            ServiceRowActions(service: service, place: .swipe, onDelete: onDelete, onSetActive: onSetActive)
+            Actions(service: service, place: .swipe, onDelete: onDelete, onSetActive: onSetActive)
         }
         .accessibilityIdentifier("services.row.\(service.id.uuidString)")
         .confirmationRow(service.id)
         .accessibilityHint(Text("services.row.hint"))
+    }
+
+    /// Delete and Switch off / Switch on of one service: its swipe, and the same two in its long-press menu.
+    struct Actions: View {
+        let service: Service
+        let place: SwipeDeleteButton.Place
+        let onDelete: () -> Void
+        let onSetActive: (Bool) -> Void
+
+        var body: some View {
+            SwipeDeleteButton(
+                title: Text("services.delete.action"), place: place,
+                identifier: "services.deleteAction.\(service.id.uuidString)", action: onDelete
+            )
+            Button { onSetActive(!service.isActive) } label: {
+                Text(service.isActive ? "services.switchOff" : "services.switchOn")
+            }
+            .tint(SwipePalette.positive)
+            .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
+        }
     }
 }

@@ -104,7 +104,7 @@ struct ServicesBlockSection: View {
             Button(action: actions.reorder) { Text("services.reorder") }
                 .accessibilityIdentifier("services.reorderAction")
         }
-        ServiceRowActions(
+        ServiceListRow.Actions(
             service: service, place: .menu, onDelete: { actions.delete(service) },
             onSetActive: { viewModel.setActive($0, for: service) }
         )
