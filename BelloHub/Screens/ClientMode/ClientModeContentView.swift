@@ -34,7 +34,8 @@ struct ClientModeContentView: View {
                     Button(role: .cancel) {} label: { Text("clientMode.handBack.ask.keep") }
                 } message: {
                     Text(LocalizedStringResource(
-                        "clientMode.handBack.ask.message", defaultValue: "What \(viewModel.firstName) did so far won't be saved."
+                        "clientMode.handBack.ask.message",
+                        defaultValue: "What \(viewModel.firstName) did so far won't be saved."
                     ))
                 }
             }
