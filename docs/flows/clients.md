@@ -169,6 +169,7 @@ Taps from Home: 2 (Clients, Add) + typing.
 | Save → paywall (`NewClientView.swift:80`) | `PaywallSheet`, `onDismiss` → `paywallClosed` | yes | 🔧 0b3c3a16 | A plan bought on the paywall continues the save by itself (CLI-13) |
 | Cancel (`:64-67`, `:130-132`) | discard dialog when dirty | yes | ✅ | |
 | "Save and book" (`NewClientView.swift:137-147`) | saves, then New appointment for her | yes | 🔧 f3ac4c15 | Offered when New client opens from the Clients tab; the booking link is shared from the empty list and a never-seen client's record (CLI-18) |
+| After Save: "Next step: Send health form" / Later on the new record (A30, D237) | 3.6 Message on the health form / hides the card | yes | 🔧 P7 | Only right after she saved her in the app (`ClientsTabView.healthFormFor`) |
 | (missing) "From Contacts" for one client | - | - | 💡 | `CNContactPickerViewController` (already used by Import) fills name and number in one tap |
 States: saving - button disabled ✅ · error - alert "Nothing was saved. Check that your iPhone has space…" ✅ · validation - next to each field after the first Save ✅.
 Friction: five text fields before Save on the smallest path (name, phone ×2, e-mail ×2); birthday is not offered here (only in 4.3).

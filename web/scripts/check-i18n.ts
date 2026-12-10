@@ -6,7 +6,7 @@
 //   npx tsx scripts/check-i18n.ts          exits 1 on any problem, prints the table
 //   npx tsx scripts/check-i18n.ts --quiet  prints only problems and one summary line
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,18 +25,36 @@ const fail = (locale: string, text: string): void => {
   problems.push(`${locale}: ${text}`);
 };
 
-function load(locale: string): Catalog | null {
-  const path = resolve(i18n, `${locale}.json`);
+/** The parts loaded on demand (src/i18n/parts/<part>/<locale>.json, D236): checked as if they were in the page's file. */
+const PARTS = readdirSync(resolve(i18n, 'parts'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+
+function readCatalog(locale: string, path: string): Catalog | null {
   if (!existsSync(path)) {
-    fail(locale, 'file is missing');
+    fail(locale, `${path.split('/src/i18n/')[1] ?? path} is missing`);
     return null;
   }
   try {
     return JSON.parse(readFileSync(path, 'utf8')) as Catalog;
   } catch {
-    fail(locale, 'not valid JSON');
+    fail(locale, `${path.split('/src/i18n/')[1] ?? path} is not valid JSON`);
     return null;
   }
+}
+
+/** The language's file with every part on top; a key in two places is a problem (one owner per word). */
+function load(locale: string): Catalog | null {
+  const main = readCatalog(locale, resolve(i18n, `${locale}.json`));
+  if (main === null) return null;
+  const merged: Catalog = { ...main };
+  for (const part of PARTS) {
+    const catalog = readCatalog(locale, resolve(i18n, 'parts', part, `${locale}.json`));
+    if (catalog === null) continue;
+    for (const [key, value] of Object.entries(catalog)) {
+      if (key in merged) fail(locale, `${key} is in the part ${part} and elsewhere`);
+      merged[key] = value;
+    }
+  }
+  return merged;
 }
 
 function placeholders(text: string): string[] {

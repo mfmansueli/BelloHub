@@ -214,20 +214,15 @@ export interface BusinessLocationDoc {
 }
 
 /**
- * Function-only. The health-form template (the questions): not in the world-readable profile. Documents written before
- * D55 may still carry a `consent` map of texts; it is never read or returned, and the next `publishProfile` replaces
- * the whole document without it.
+ * Function-only. The health-form template (the questions): not in the world-readable profile. Only the questions: the
+ * booking page never asks for a signature (D235), and anything else an older document carries is never read or
+ * returned; the next `publishProfile` replaces the whole document.
  */
 export interface IntakeFormDoc {
   ownerUid: string;
   slug: string;
   formVersion: number;
   template: Record<string, unknown>;
-  /**
-   * G7 (D200): her consent a client who books online signs after the health form, her words as published. Not named
-   * `consent`: older documents may hold a `consent` map of another shape (before D55), which is never served.
-   */
-  signConsent?: PublicConsentWire;
   updatedAt: Timestamp;
 }
 
@@ -378,9 +373,10 @@ export interface HoldDoc extends TimingFields {
 /** `avatar` (D177): the client's own photo, sent after she booked; only wakes the app (D67). */
 /**
  * D188: `formPhoto` and `formFile`, one photo or file sent for a request of her own form (one envelope each, large
- * ones in Storage; they only wake the app), and `consentSignature`, a consent signed by link (D191).
+ * ones in Storage; they only wake the app), and `consentSignature`, a consent signed by link (D191). D236: `address`,
+ * the client's address for a home visit, through the booking's own link; it only wakes the app.
  */
-export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
+export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature' | 'address';
 
 export interface InboxItemDoc {
   ownerUid: string;

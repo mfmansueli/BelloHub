@@ -27,9 +27,11 @@ interface TextFieldProps {
   readonly testId?: string;
   readonly id?: string;
   readonly dir?: 'ltr' | 'rtl' | 'auto';
+  /** When she leaves the field (a note that would flicker while she types waits for it). */
+  readonly onBlur?: () => void;
 }
 
-export function TextField({ label, labelHidden = false, value, onInput, type = 'text', inputMode, autoComplete, placeholder, optional, error, hint, maxLength, sensitive = false, testId, id: given, dir }: TextFieldProps): JSX.Element {
+export function TextField({ label, labelHidden = false, value, onInput, type = 'text', inputMode, autoComplete, placeholder, optional, error, hint, maxLength, sensitive = false, testId, id: given, dir, onBlur }: TextFieldProps): JSX.Element {
   const generated = useId();
   const id = given ?? generated;
   return (
@@ -53,6 +55,7 @@ export function TextField({ label, labelHidden = false, value, onInput, type = '
         onInput={(event) => {
           onInput(event.currentTarget.value);
         }}
+        onBlur={onBlur}
       />
     </FieldFrame>
   );

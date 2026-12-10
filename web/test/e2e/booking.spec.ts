@@ -12,6 +12,8 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
     await expect(page.getByTestId('personal-link')).toBeVisible();
     // D47: the confirmation states the rules of this booking, read back from the booking itself.
     await expect(page.getByTestId('booking-rules')).toContainText('These are the rules that apply to this booking, from the time you booked');
+    // D235 (W10c): booking never asks for a signature; the page says how one would come, if she needs it.
+    await expect(page.getByTestId('sign-later')).toHaveText("If Maria needs your signature, you'll get a link or sign on the day.");
     await noHorizontalScroll(page);
 
     const [booking] = await mock.bookings(slug);

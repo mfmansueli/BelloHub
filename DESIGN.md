@@ -1682,15 +1682,21 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under the name lines (`hero-place`): a 16 px
   `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
   "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a
-  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and a quiet
-  info `Notice` (`where-note`) that the professional messages for the address; a home-visits-only page shows that
-  line with the `house` icon and no choice. `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
+  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and "At your home"
+  opens the address fields under it (D236, `HomeAddressFields`, the `home` i18n part loaded on demand, a skeleton until
+  then): street, apartment, neighbourhood, city, postal code (only where her country uses one) and directions, ordered
+  and checked by her business country (`homeAddress.ts`), errors under each field and the first wrong one focused on
+  Continue; a quiet `address-outside` note when the city is not in her area (never blocks), the sealed line, and
+  "Remember on this device" (off). A home-visits-only page shows the same fields under "At your home". `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
   arrows mirrored in Arabic, 44 px segments that wrap rather than cut a word, the focus ring of every choice); with
   `labelledBy` / `describedBy` a visible heading names it and the note describes it, read once. Bk-8, Bk-10 and Bk-9
-  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon and
-  "Where", "At your home", and a `meta` line "<Name> will message you (on WhatsApp) for your address"; never her
-  address. Identifiers `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`,
-  `home-visit-where`, `home-visit-next`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
+  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon,
+  "Where", "At your home"; on Bk-8 and Bk-10 `HomeAddressSend` under it sends the address sealed once and shows its
+  lines (sending, sent, "not sent" with Try again). Cl-9 of a home visit has "Change address". Bk-8 also says
+  "If {name} needs your signature, you'll get a link or sign on the day." (`sign-later`, D235). Identifiers
+  `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`, `home-visit-where`,
+  `address-fields`, `address-<field>`, `address-outside`, `address-remember`, `address-sent`, `address-retry`,
+  `change-address`, `sign-later`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
   dark, 320, 390 and 1440 px; Arabic).
 - **Forms by link, phase P5 (D223, D224, 2026-12-09; canvas formularios-fluxos-2026-12, W artboards)**:
   - Cl-10 first page = first question: the top bar has her header and, at the end, `LanguageSelect` (a native `select`
@@ -2001,7 +2007,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   visit and language). The calendar block shows the `home` symbol after the time
   (`calendar.visit.homeVisit`) and VoiceOver reads "…, Home visit". While a home visit is ahead, the message sheet
   preselects "Ask for the address" (`AddressRequestReply`, first on the Quick replies list, not editable, never stored
-  as hers): the record keeps no client address, so asking is her next step. Never in a lock-screen push, widget or toast.
+  as hers) until the client's address arrived. Never in a lock-screen push, widget or toast.
+- **Home visit address (D236).** The address the client sent sealed from the page shows on the visit, after its
+  notices, in `AppointmentVisitAddressCard` (`belloCard`, `Radius.tile`): "Address" with the `homeVisit` icon, the
+  lines in the region's order, her directions in `ink2`, one combined element (`appointment.visitAddress`), and a
+  native `Menu` "Open in Maps" (`belloSecondary`, `appointment.visitAddress.openMaps`) with Apple Maps and, when
+  installed, Google Maps and Waze (`appointment.visitAddress.map.<app>`).
+- **Health form next step (A30, D237).** `HealthFormNextStepCard` (`Screens/Shared/FormLink`): "Next step" in
+  `metaStrong`/`ink2`, "Send the health form so {name} can answer before the visit.", then "Send health form"
+  (`belloSecondary`, `document` icon) and "Later" (`belloTertiary`) in a `FittingRow`. On 2.10 under the next steps
+  once a new client's request is accepted (`bookingRequest.healthFormNext.*`), and on a just-saved client's record
+  under the cover actions (`clientProfile.healthFormNext.*`). Send opens the message sheet's health form.
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.

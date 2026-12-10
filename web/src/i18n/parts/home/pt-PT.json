@@ -1,0 +1,16 @@
+{
+  "addr.title": "A sua morada",
+  "addr.street": "Rua e número",
+  "addr.extra": "Andar, porta",
+  "addr.area": "Bairro",
+  "addr.city": "Localidade",
+  "addr.postal": "Código postal",
+  "addr.required": "Preencha este campo.",
+  "addr.postalInvalid": "Verifique o código postal.",
+  "addr.sealed": "A sua morada é selada: só {name} a consegue ler.",
+  "addr.outside": "Pode estar fora da zona de {name}. {name} confirma consigo.",
+  "addr.notSent": "A sua morada não chegou a {name}.",
+  "addr.change": "Alterar a morada",
+  "addr.notes": "Como chegar",
+  "addr.remember": "Lembrar neste dispositivo"
+}

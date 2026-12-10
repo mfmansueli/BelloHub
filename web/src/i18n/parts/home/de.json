@@ -1,0 +1,16 @@
+{
+  "addr.title": "Ihre Adresse",
+  "addr.street": "Straße und Hausnummer",
+  "addr.extra": "Wohnung, Etage",
+  "addr.area": "Stadtteil",
+  "addr.city": "Ort",
+  "addr.postal": "Postleitzahl",
+  "addr.required": "Bitte ausfüllen.",
+  "addr.postalInvalid": "Bitte prüfen Sie die Postleitzahl.",
+  "addr.sealed": "Ihre Adresse ist versiegelt: Nur {name} kann sie lesen.",
+  "addr.outside": "Das liegt vielleicht außerhalb des Gebiets von {name}. {name} gibt Ihnen Bescheid.",
+  "addr.notSent": "Ihre Adresse ist nicht bei {name} angekommen.",
+  "addr.change": "Adresse ändern",
+  "addr.notes": "So finden Sie hin",
+  "addr.remember": "Auf diesem Gerät merken"
+}

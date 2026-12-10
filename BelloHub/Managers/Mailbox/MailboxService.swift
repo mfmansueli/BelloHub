@@ -221,6 +221,11 @@ final class MailboxService {
             return record(item, error.reason)
         }
         guard let kind = opened.envelope?.mailboxKind else { return record(item, .unsupported) }
+        await process(plaintext, kind: kind, item: item)
+    }
+
+    /// Each kind to its own filing.
+    private func process(_ plaintext: Data, kind: MailboxKind, item: MailboxItem) async {
         switch kind {
         case .intake:
             await processIntake(plaintext, item: item)
@@ -232,6 +237,8 @@ final class MailboxService {
             await processMessage(plaintext, kind: kind, item: item)
         case .formPhoto, .formFile, .consentSignature:
             await processRequestItem(plaintext, kind: kind, item: item)
+        case .address:
+            await processAddress(plaintext, item: item)
         }
     }
 

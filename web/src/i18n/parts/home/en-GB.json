@@ -1,0 +1,16 @@
+{
+  "addr.title": "Your address",
+  "addr.street": "Street and number",
+  "addr.extra": "Flat, floor",
+  "addr.area": "Neighbourhood",
+  "addr.city": "City",
+  "addr.postal": "Postcode",
+  "addr.required": "Fill this in.",
+  "addr.postalInvalid": "Check the postcode.",
+  "addr.sealed": "Your address is sealed: only {name} can read it.",
+  "addr.outside": "This may be outside {name}'s area. {name} will let you know.",
+  "addr.notSent": "Your address didn't reach {name}.",
+  "addr.change": "Change the address",
+  "addr.notes": "How to find it",
+  "addr.remember": "Remember on this device"
+}

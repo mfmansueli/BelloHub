@@ -76,7 +76,7 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
                 ),
                 receivedAt: receivedAt, submittedAt: submitted
             )
-        case .intake, .form, .avatar, .formPhoto, .formFile, .consentSignature:
+        case .intake, .form, .avatar, .formPhoto, .formFile, .consentSignature, .address:
             return nil
         }
     }

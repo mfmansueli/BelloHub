@@ -20,6 +20,8 @@ extension UITestInboxRepository {
         case clientMovesOnTheWeb
         /// Only Bianca's booking, a home visit (D116).
         case homeVisit
+        /// `homeVisit`, with the address Bianca sent sealed from the booking page (D236).
+        case homeVisitAddress
         /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
         /// to delete her data and a health form no booking on the phone matches.
         case mailbox
@@ -34,7 +36,8 @@ extension UITestInboxRepository {
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool {
-            [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit, .clientMovesOnTheWeb].contains(self)
+            [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit, .homeVisitAddress, .clientMovesOnTheWeb]
+                .contains(self)
         }
         /// What clients sent (flow-mailbox) is served.
         var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }

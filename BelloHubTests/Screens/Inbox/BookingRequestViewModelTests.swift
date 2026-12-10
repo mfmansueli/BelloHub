@@ -267,4 +267,5 @@ struct BookingRequestViewModelTests {
         #expect(model.unverifiedBadge == nil)
         #expect(model.showsReason)
     }
+
 }

@@ -185,6 +185,36 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "no visit form for her")
     }
 
+    /// A30 (D237): right after she saves a new client, her record suggests "Send health form"; Send opens the message
+    /// with the form and puts the suggestion away, and it is not offered again when she opens the record later.
+    func testSavingANewClientOffersTheHealthFormOnce() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Bia Souza", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+        app.tapButton("newClient.saveButton")
+
+        let send = app.buttons["clientProfile.healthFormNext.send"]
+        XCTAssertTrue(send.waitToExist(timeout: 5), "no Send health form after saving a new client")
+        XCTAssertTrue(app.buttons["clientProfile.healthFormNext.later"].exists, "no Later")
+        app.bringIntoView(send)
+        send.tap()
+        XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "Send did not open her message")
+        app.tapButton("clientMessage.closeButton")
+        XCTAssertTrue(app.waitUntilGone(send), "the suggestion stayed after Send")
+
+        // Opened again from the list, her record does not offer it: only right after the save.
+        app.goBack()
+        let row = app.clientRows.firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 5))
+        row.tap()
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
+        XCTAssertFalse(send.exists, "the suggestion came back on a later visit to her record")
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))

@@ -103,7 +103,6 @@ export const publishProfile = defineUseCase({
           slug: slugName,
           formVersion: intake.formVersion,
           template: intake.template,
-          ...(intake.consent === undefined ? {} : { signConsent: intake.consent }),
           updatedAt: ts(now)
         } satisfies IntakeFormDoc);
       } else {

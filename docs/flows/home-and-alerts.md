@@ -98,6 +98,7 @@ Next step shown: Approve (primary), Decline (secondary) - ✅
 | Suggest another time | SuggestTimeSheet: server holds the time, then "Open in WhatsApp" (the chat of the number the person typed, link and note ready; "Another way": SMS or share sheet, D179) takes the place of the button that kept it (D170) | yes | 🔧 0fbadc6d, flow/direct-whatsapp | The held time stays in the inbox snapshot until it expires: "Send the link again" on the request, a card on Alerts (HOME-05) |
 | Approve | queued → server → client e-mail; paywall for a new client past the free ten | yes | ✅ | After an answer, Open visit and Message <name> (HOME-04, 🔧 4d594f43) |
 | Decline | confirmation (Decline / "Suggest another time instead" / Cancel) → queued → client e-mail | yes | 🔧 4d594f43 | Asks first, since it e-mails the client (HOME-04) |
+| Next step: Send health form / Later (A30, D237) | 3.6 Message on the health form for the new visit / hides the card | yes | 🔧 P7 | Only after accepting a phone she did not have, once the visit is on the iPhone and no form came from the page (`HealthFormNextStepCard`) |
 States: loading; missing ("answered elsewhere"); sending (offline says so); accepted / declined / withdrawn notices;
 error inline.
 

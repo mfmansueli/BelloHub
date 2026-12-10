@@ -82,6 +82,7 @@ Taps from her page: 1
 | Guests segmented "Just me / +1 / +2" | count | yes | 🔧 WEB-1 | Segmented since D109 (wraps in long languages at 320 px); hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
 | "Search services" (from 8 services) | filters the list | yes | 🔧 WEB-1 | Accent- and case-insensitive; "No service matches" line when empty (D109) |
 | Summary (`:35`) | read only | yes | ✅ | Totals aligned with the server (🔧 e034e8d) |
+| Home visit address (`HomeAddressFields.tsx`, D236) | fields for her country, checked on Continue (the first wrong one gets focus) | yes | 🔧 P7 | Only when the visit is at the client's home; "May be outside {name}'s area" never blocks; "Remember on this device" off by default; "Sealed: only {name} can read it" |
 | "Continue" | Bk-4 | yes | 🔧 4eb12ef2 | Dimmed until a service is chosen; a tap on it shows "Choose a service first" (WEB-17) |
 States: nothing to load (page data already there) ✅.
 Copy issues: none.
@@ -153,6 +154,8 @@ Next step shown: "View appointment" (`:130`) - ✅
 | "View appointment" (`:130`) | Bk-9 | yes | ✅ | |
 | "Add to calendar" (`:133`) | CalendarSheet (.ics, Google) | yes | ✅ | |
 | "Complete your health form" (`:140`) | Cl-4 | yes | ✅ | Only here and on Bk-9: no e-mail mentions the form |
+| Home visit card (`HomeAddressSend.tsx`, D236) | sends the address sealed (`address`) once, shows it, "Try again" when it did not go | yes | 🔧 P7 | Also on Bk-10 |
+| "If {name} needs your signature…" (`sign-later`, D235) | read only | yes | 🔧 P7 | The booking never asks for a signature |
 | Personal link + "Copy link" | clipboard, manual fallback | yes | ✅ | |
 | Photo card "Want to send a photo of yourself?" (`PhotoOffer.tsx`, D177) | picker → round preview → "Use this photo" sends it sealed (`avatar`); "Not now" closes it | yes | 🔧 D177 | Optional, after the booking only. Not shown with `f=1` on the app's link or once a photo went from this device (`lib/photoAsk.ts`). Errors: unreadable file, too big, offline (retry sends the same bytes) |
 | "Back to {name}'s page" (`:166`) | Bk-1, draft reset | yes | ✅ | |
@@ -217,6 +220,7 @@ Taps from her link: 1
 |---|---|---|---|---|
 | Month calendar + time chips | selection | yes | 🔧 b35d1831 | Every free day of the 28-day window, on the Bk-4 month calendar (WEB-10) |
 | Note for her (request mode, `:201`) | sent with the request | yes | ✅ | |
+| "Change address" (home visit, D236) | the address fields; after the move the new one goes sealed | yes | 🔧 P7 | |
 | Confirm (`:154`) | done screen "Your appointment moved" / "Request sent" + "Back to my appointment" (`:106-128`) | yes | ✅ | slotTaken reloads the times (`:96-99`) ✅ |
 | Message mode | `wa.me` bar | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 | Not editable (cancelled, completed…) | back to Bk-9 (`:43-45`) | yes | ✅ | |
@@ -268,7 +272,7 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Questions (`:152-164`), under-18 switch + name (`:166-182`) | state | yes | ✅ | First missing answer gets the focus (`:110-114`) ✅ · a yes to her question with "If yes, ask for details" opens an optional "Details" box (`cl4.details`, `answer-<key>-details`), sealed in `details` (D198) ✅ |
-| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`); when her booking asks for her consent, first her consent page ("Your health form was sent. One last step: {name} asks for your signature.", `cl4.consentNext`, `consent/BookingConsentStep.tsx`), sealed with the booking id (G7, D200) | yes | ✅ | |
+| Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`); never a consent after it (D235) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
 States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving with answers written asks first (the browser's Back, a link of the page; a refresh or a closed tab shows the browser's warning), nothing is stored (`app/formHistory.ts`) ✅ · the link expired or the visit was cancelled meanwhile: the words of the end, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅.
@@ -299,7 +303,7 @@ Next step shown: the first page is the first question (who asks, length, sealed 
 | Browser Back | the step before, answers kept; under the first step it asks before leaving (`LeaveSheet.tsx`) | yes | ✅ | At once without answers; one Back leaves after sending |
 States: expired, cancelled (gone), already answered, seal / key failure, offline (a warning line at the top, answers kept on the page, W8d) ✅ · cancelled link with her name and WhatsApp (W8a) and the expired link's name (W8c) wait for the server (P6) 🟡 · expired or cancelled while she writes: the same words, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅ · answers the server always refuses: says so, no "try again" ✅.
 
-### Cl-11 A consent by link  (`routes/form/consent/ConsentLinkPage.tsx`, `ConsentPage.tsx`, `SignatureScreen.tsx`, `SelfieCamera.tsx`, `CameraHelp.tsx`, `/f/{token}`; also after the health form of a booking that asks for it, `BookingConsentStep.tsx`)
+### Cl-11 A consent by link  (`routes/form/consent/ConsentLinkPage.tsx`, `ConsentPage.tsx`, `SignatureScreen.tsx`, `SelfieCamera.tsx`, `CameraHelp.tsx`, `/f/{token}`)
 Reached from: the link she sends from the app (Ask for a signature).
 Purpose: the client reads her words and signs once, sealed to her iPhone.
 Next step shown: one page (read, who signs, tick, full name) → "Signature" row → the signature's own screen → (the selfie step when asked) → back on the page with both and Redo → Sign → done - ✅ (D223)

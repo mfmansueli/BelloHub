@@ -4,6 +4,7 @@
 // slotTaken) decides the last step, because the page must never learn whether a phone number is already a client.
 
 import type { BookingProof, BookingResult, FirstVisitAnswers, OfferedHold, PublicService } from '../../api/types';
+import { EMPTY_ADDRESS, type HomeAddress } from './homeAddress';
 import { optionsReady } from './serviceOptions';
 
 export type BookingPhase =
@@ -26,6 +27,10 @@ export interface Draft {
   readonly guests: number;
   /** D116, a `both` page only: "At your home" chosen on Bk-2 (false: at her place, the default). */
   readonly atClientHome: boolean;
+  /** D236: the address of a home visit, typed on Bk-2; sealed and sent once the booking exists, never in createBooking. */
+  readonly address: HomeAddress;
+  /** D236: "Remember on this device" (off by default). */
+  readonly rememberAddress: boolean;
   readonly startsAt: string | null;
   /** The browser's own key for its soft hold (API.md 5.3): the same key renews the hold, and converts it on booking. */
   readonly holdKey: string;
@@ -69,6 +74,8 @@ export type BookingEvent =
   | { readonly type: 'setGuests'; readonly guests: number }
   /** D116: "Where?" on Bk-2. The time stays: the place does not change how long the visit takes. */
   | { readonly type: 'setWhere'; readonly atClientHome: boolean }
+  /** D236: the address fields of a home visit and "Remember on this device". */
+  | { readonly type: 'setAddress'; readonly address: HomeAddress; readonly remember: boolean }
   | { readonly type: 'chooseSlot'; readonly startsAt: string; readonly holdExpiresAt: string | null }
   | { readonly type: 'slotTaken'; readonly alternatives: readonly string[] }
   /** She opened a waiting-list offer: the professional already holds this time under `holdKey` (API.md 5.4). */
@@ -136,6 +143,8 @@ export function emptyDraft(slug: string, defaultCountry: string | null, idempote
     addOnIds: [],
     guests: 0,
     atClientHome: false,
+    address: EMPTY_ADDRESS,
+    rememberAddress: false,
     startsAt: null,
     holdKey,
     holdExpiresAt: null,
@@ -213,6 +222,8 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
     }
     case 'setWhere':
       return draft.atClientHome === event.atClientHome ? state : { ...state, draft: { ...draft, atClientHome: event.atClientHome } };
+    case 'setAddress':
+      return { ...state, draft: { ...draft, address: event.address, rememberAddress: event.remember } };
     case 'chooseSlot':
       return {
         ...state,

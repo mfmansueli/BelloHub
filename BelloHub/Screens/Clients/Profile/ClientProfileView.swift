@@ -20,6 +20,9 @@ struct ClientProfileView: View {
     let onVisitFlow: (TreatmentFlowRequest) -> Void
     /// Presents an agenda sheet (a message, a new booking).
     let onAgendaSheet: (AgendaSheet) -> Void
+    /// A30 (D237): set right after she saved this client in the app: the health form step shows until she sends or
+    /// puts it away, which calls it.
+    let onHealthFormStep: (() -> Void)?
 
     @State var viewModel: ClientProfileViewModel
     @State var comparing: ComparedPhotos?
@@ -73,7 +76,8 @@ struct ClientProfileView: View {
         onRecord: @escaping (RecordRoute) -> Void = { _ in },
         onRecordSheet: @escaping (RecordSheet) -> Void = { _ in },
         onVisitFlow: @escaping (TreatmentFlowRequest) -> Void = { _ in },
-        onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in }
+        onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in },
+        onHealthFormStep: (() -> Void)? = nil
     ) {
         let viewModel = ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile)
         viewModel.section = section
@@ -84,6 +88,7 @@ struct ClientProfileView: View {
         self.onRecordSheet = onRecordSheet
         self.onVisitFlow = onVisitFlow
         self.onAgendaSheet = onAgendaSheet
+        self.onHealthFormStep = onHealthFormStep
     }
 
     var body: some View {
@@ -187,6 +192,7 @@ struct ClientProfileView: View {
                     .onScrollVisibilityChange(threshold: Self.coverShare) { isCoverVisible = $0 }
                 StaggeredStack(spacing: Self.sectionSpacing) {
                     coverActions(snapshot)
+                    healthFormStep(snapshot)
                     coverNotices(snapshot, now: now)
                     photoOfferLine(snapshot)
                     // Parked a little below the bar, clear of the soft edge (`RecordTabFold.parkShare`).

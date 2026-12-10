@@ -183,6 +183,22 @@ enum UITestInboxFixtures {
 
     static let linkVisitBookingID = "bk-bianca"
 
+    /// D236: the address Bianca sent sealed for her home visit (`homeVisitAddress`).
+    static func homeVisitAddress(now: Date) -> SealedFixture {
+        let address: [String: Any] = [
+            "country": "BR", "street": "Rua das Flores 120", "extra": "apto 42", "area": "Jardins",
+            "city": "São Paulo", "postal": "01310-100", "directions": "Blue gate, ring 42"
+        ]
+        let payload: [String: Any] = [
+            "schema": 1, "bookingId": linkVisitBookingID, "address": address,
+            "submittedAt": ISO8601DateFormatter().string(from: now.addingTimeInterval(-3_600))
+        ]
+        return SealedFixture(
+            id: "it-address-bianca", kind: .address, bookingID: linkVisitBookingID, minutesAgo: 60,
+            plaintext: (try? JSONSerialization.data(withJSONObject: payload)) ?? Data()
+        )
+    }
+
     /// Bianca's confirmed booking from the link, half an hour from now: the next visit on Home.
     static func linkVisit(now: Date) -> IncomingBooking {
         let start = now.addingTimeInterval(30 * 60)

@@ -426,8 +426,6 @@ export interface WireFormContext {
   readonly intakeCompletedWithinMonths: boolean;
   /** Whether the check-in page is open (the visit took place and its links have not lapsed); absent from older servers. */
   readonly checkIn?: { readonly available: boolean };
-  /** G7 (D200): her consent to sign after the health form, while she has Pro. */
-  readonly consent?: PublicConsent;
 }
 
 /** 5.16 `getPortal`. Only what the professional published. */
@@ -569,7 +567,7 @@ export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature' | 'address';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;
@@ -708,8 +706,6 @@ export interface FormContext {
     readonly questions: readonly FormQuestion[];
   };
   readonly checkIn: { readonly available: boolean; readonly serviceName?: string };
-  /** G7 (D200): her consent, signed right after the health form; absent when her booking asks for none. */
-  readonly consent?: PublicConsent;
 }
 
 /** What a form link opens (FORMS-B): her own form, or her health form with no visit behind it. */

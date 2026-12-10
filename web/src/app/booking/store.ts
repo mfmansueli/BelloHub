@@ -1,5 +1,6 @@
 // The booking state of one professional's page, with the non-clinical draft kept in sessionStorage so a refresh does
-// not lose it (docs/05 layer C, docs/10 section 3). A code, a proof, an answer to a first-visit question and the
+// not lose it (docs/05 layer C, docs/10 section 3). The address of a home visit (D236) is kept there too, like her
+// name and phone, and goes with the draft once the booking is made. A code, a proof, an answer to a first-visit question and the
 // server's result stay in memory only.
 
 import { createStore, useStore, type Store } from '../store';
@@ -7,6 +8,7 @@ import { toPhoneCountry } from '../../lib/phone/countries';
 import { isCanonicalPhone } from '../../lib/phone/shape';
 import { STORAGE_KEYS, readSession, removeSession, writeSession } from '../../lib/storage';
 import { reduce, initialState, emptyDraft, type BookingEvent, type BookingState, type Draft } from './machine';
+import { parseAddress } from './homeAddress';
 
 const stores = new Map<string, Store<BookingState>>();
 
@@ -40,6 +42,8 @@ export function parseDraft(text: string | null, slug: string, defaultCountry: st
       addOnIds: addOns,
       guests,
       atClientHome: stored['atClientHome'] === true,
+      address: parseAddress(stored['address']),
+      rememberAddress: stored['rememberAddress'] === true,
       startsAt: nullableStr(stored['startsAt']),
       holdKey: /^[A-Za-z0-9_-]{16,64}$/.test(str(stored['holdKey'])) ? str(stored['holdKey']) : fresh.holdKey,
       holdExpiresAt: nullableStr(stored['holdExpiresAt']),
