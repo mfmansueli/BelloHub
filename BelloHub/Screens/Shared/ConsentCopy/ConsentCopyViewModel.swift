@@ -35,11 +35,15 @@ final class ConsentCopyViewModel {
     private let professionalName: String
     private let locale: Locale
     private let timeZone: TimeZone
+    /// The system print sheet (Managers/Print, F17); a fake in tests.
+    private let printer: any DocumentPrinting
 
     init(
         clientID: UUID, consentID: UUID, vault: VaultService, forms: (any FormVersionProviding)?,
-        responses: FormResponseService? = nil, professionalName: String, locale: Locale, timeZone: TimeZone
+        responses: FormResponseService? = nil, professionalName: String, locale: Locale, timeZone: TimeZone,
+        printer: any DocumentPrinting = SystemDocumentPrinter()
     ) {
+        self.printer = printer
         self.clientID = clientID
         self.consentID = consentID
         self.vault = vault
@@ -82,6 +86,12 @@ final class ConsentCopyViewModel {
         } catch {
             phase = .failed
         }
+    }
+
+    /// "Print" (F17): the PDF as it is shown, through the system print sheet; nothing is kept.
+    func printCopy() {
+        guard let pdf, let copy else { return }
+        printer.printPDF(pdf, jobName: copy.title)
     }
 
     /// The screen went: the shared file goes too.

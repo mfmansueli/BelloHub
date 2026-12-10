@@ -20,4 +20,16 @@ final class SystemDocumentPrinter: DocumentPrinting {
         controller.printFormatter = formatter
         controller.present(animated: true)
     }
+
+    /// The PDF goes to the printer only; the sheet keeps nothing (docs/06 section 4.2).
+    func printPDF(_ data: Data, jobName: String) {
+        let info = UIPrintInfo(dictionary: nil)
+        info.jobName = jobName
+        info.outputType = .general
+        let controller = UIPrintInteractionController.shared
+        controller.printInfo = info
+        controller.printFormatter = nil
+        controller.printingItem = data
+        controller.present(animated: true)
+    }
 }

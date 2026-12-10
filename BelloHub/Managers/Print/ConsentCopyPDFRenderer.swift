@@ -6,9 +6,11 @@
 import CoreText
 import UIKit
 
-/// The signed copy of a consent (D188 12.4) as a PDF, drawn on the iPhone with UIKit (nothing leaves it): the first
-/// page has who signed, when, the text code, the signature and the selfie; the words signed follow on as many pages
-/// as they need. System fonts, so every script the app ships renders; right-to-left text is laid out by Core Text.
+/// The signed copy of a consent (D188 12.4, F17) as a PDF, drawn on the iPhone with UIKit (nothing leaves it): the
+/// first page has who signed, how, when, the text code, the ticks (image use, initials), the signature and the selfie;
+/// the words signed, then her image-use words, follow on as many pages as they need. It is shown, shared and printed
+/// (`DocumentPrinting`) as it is. System fonts, so every script the app ships renders; right-to-left text is laid out
+/// by Core Text.
 struct ConsentCopyPDFRenderer: Sendable {
     private static let page = CGRect(x: 0, y: 0, width: 595, height: 842) // A4 at 72 dpi
     private static let margin: CGFloat = 48
@@ -27,6 +29,9 @@ struct ConsentCopyPDFRenderer: Sendable {
                 cursor = draw(line.value, style: .body, at: cursor)
             }
             cursor = draw(copy.agreement, style: .body, at: cursor)
+            for choice in copy.choices {
+                cursor = draw(choice, style: .body, at: cursor)
+            }
             cursor += 8
             cursor = drawImage(copy.signature, label: copy.signatureLabel, maxHeight: 120, at: cursor)
             if let selfie = copy.selfie {
@@ -54,6 +59,12 @@ struct ConsentCopyPDFRenderer: Sendable {
         body.append(NSAttributedString(string: "\n\n"))
         let words = copy.text ?? copy.missingText
         body.append(attributed(words, style: .body, color: copy.text == nil ? .secondaryLabel : .label))
+        if let imageUse = copy.imageUseText {
+            body.append(NSAttributedString(string: "\n\n"))
+            body.append(attributed(copy.imageUseHeading, style: .headline))
+            body.append(NSAttributedString(string: "\n\n"))
+            body.append(attributed(imageUse, style: .body))
+        }
         let framesetter = CTFramesetterCreateWithAttributedString(body)
         let frameRect = CGRect(x: Self.margin, y: Self.margin, width: width, height: Self.page.height - 2 * Self.margin)
         var start = 0

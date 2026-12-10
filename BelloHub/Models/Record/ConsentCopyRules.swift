@@ -19,7 +19,7 @@ enum ConsentCopyRules {
         }
         let title = record.label.flatMap { $0.isEmpty ? nil : $0 } ?? form?.title ?? ""
         let version = record.textVersion ?? form?.version ?? 1
-        return ConsentCopy(
+        var copy = ConsentCopy(
             title: title,
             subtitle: words(
                 LocalizedStringResource(
@@ -38,7 +38,37 @@ enum ConsentCopyRules {
             signature: signature.drawing,
             selfieLabel: words("consentCopy.selfie", locale),
             selfie: signature.selfie,
-            footer: words(
+            footer: footer(of: record, professionalName: professionalName, locale: locale)
+        )
+        copy.choices = choices(of: record, locale: locale)
+        if signedText(of: record, in: form) != nil, let imageUse = form?.consent?.imageUse {
+            copy.imageUseHeading = words("consentCopy.imageUse.heading", locale)
+            copy.imageUseText = imageUse
+        }
+        return copy
+    }
+
+    /// F17: her image-use answer and the pages initialled, when the consent asked.
+    static func choices(of record: ConsentRecord, locale: Locale) -> [String] {
+        var lines: [String] = []
+        if let allows = record.allowsImageUse {
+            lines.append(words(allows ? "consentCopy.imageUse.yes" : "consentCopy.imageUse.no", locale))
+        }
+        if let initials = record.initials, !initials.isEmpty {
+            let pages = initials.map(\.page).sorted().map { $0.formatted(.number.locale(locale)) }
+                .formatted(.list(type: .and).locale(locale))
+            lines.append(words(
+                LocalizedStringResource("consentCopy.initials", defaultValue: "Initialled pages: \(pages)"), locale
+            ))
+        }
+        return lines
+    }
+
+    /// Where it was made, and for one signed in person (F17), that it was signed on her iPhone and handed back with
+    /// her Face ID or passcode (D240).
+    private static func footer(of record: ConsentRecord, professionalName: String, locale: Locale) -> String {
+        guard record.source == .inPerson else {
+            return words(
                 LocalizedStringResource(
                     "consentCopy.footer",
                     defaultValue: """
@@ -47,14 +77,23 @@ enum ConsentCopyRules {
                     """
                 ), locale
             )
+        }
+        return words(
+            LocalizedStringResource(
+                "consentCopy.footer.inPerson",
+                defaultValue: """
+                Signed in person on \(professionalName)'s iPhone, handed back with Face ID or the passcode. Bello Hub \
+                does not keep this document and cannot see it.
+                """
+            ), locale
         )
     }
 
     /// The words of the version signed, only when they are exactly the ones signed.
     static func signedText(of record: ConsentRecord, in form: CustomForm?) -> String? {
+        // `isIntact`: the hash covers her image-use words and the pages too (D228), not the text alone.
         guard let form, let consent = form.consent, form.formID == record.consentFormID,
-              form.version == record.textVersion, consent.hash == record.textHash,
-              ConsentTextHash.hash(of: consent.text) == record.textHash
+              form.version == record.textVersion, consent.hash == record.textHash, consent.isIntact
         else { return nil }
         return consent.text
     }
