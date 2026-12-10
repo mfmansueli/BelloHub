@@ -94,6 +94,20 @@ final class ServicesShotsUITests: XCTestCase {
         app.tapButton("services.addButton")
         saveScreen(app, "\(prefix)-L14-add-menu")
         app.tapButton("services.add.service")
+        newServiceShots(app, prefix)
+        menuShots(app, prefix)
+        app.scrollToTop()
+        app.tapButton("services.addButton")
+        app.tapButton("services.add.package")
+        if app.buttons["packageEditor.saveButton"].waitToExist(timeout: 5) {
+            save(app, "\(prefix)-P1-package")
+            app.tapButton("packageEditor.cancelButton")
+        }
+        app.terminate()
+    }
+
+    /// E1 (a new service), E7 (options, one without a value), E14 (discard).
+    private func newServiceShots(_ app: XCUIApplication, _ prefix: String) {
         if app.textFields["serviceEditor.nameField"].waitToExist(timeout: 5) {
             save(app, "\(prefix)-E1-new-service")
             app.type("Laser", intoField: "serviceEditor.nameField")
@@ -113,6 +127,10 @@ final class ServicesShotsUITests: XCTestCase {
                 discard.tap()
             }
         }
+    }
+
+    /// L10 a block menu, L8 a row's long press, L12 the end of the list and A1 an add-on.
+    private func menuShots(_ app: XCUIApplication, _ prefix: String) {
         let blockMenu = app.descendants(matching: .button).matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "services.blockMenu.category."
         )).firstMatch
@@ -140,14 +158,6 @@ final class ServicesShotsUITests: XCTestCase {
                 app.tapButton("addOnEditor.cancelButton")
             }
         }
-        app.scrollToTop()
-        app.tapButton("services.addButton")
-        app.tapButton("services.add.package")
-        if app.buttons["packageEditor.saveButton"].waitToExist(timeout: 5) {
-            save(app, "\(prefix)-P1-package")
-            app.tapButton("packageEditor.cancelButton")
-        }
-        app.terminate()
     }
 
     /// B2 (not online, prices missing), B3 (after tapping Go online), H2 (Home's card).

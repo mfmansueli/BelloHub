@@ -148,7 +148,7 @@ struct ReadinessChecklist: View {
         }
     }
 
-    static func status(_ state: BookingReadiness.State) -> ChecklistRow.Status {
+    nonisolated static func status(_ state: BookingReadiness.State) -> ChecklistRow.Status {
         switch state {
         case .done: .done
         case .attention: .attention

@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import Foundation
 import Testing
 
 /// The readiness list's services row gives the real reason (canvas B2, B4; D256): it counts what the rule counts.
