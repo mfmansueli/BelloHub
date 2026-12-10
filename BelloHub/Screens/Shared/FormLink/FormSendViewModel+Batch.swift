@@ -9,8 +9,9 @@ import Foundation
 /// ticked when the client needs them, and one message with every link opens her chat once (SMS or the share sheet as
 /// the fallback, D179). The links are made first, all of them: when one fails nothing is sent, so her chat never opens
 /// with only part of it, and trying again reuses the links already made (`FormLinkService.create` keeps one open link
-/// per client and form). With one ticked it is the one-link Send. With several, a link already open goes into the
-/// message again: the message is what she chose to send, in one piece (D250).
+/// per client and form). One ticked is the one-link message word for word; when its link is already open, its status
+/// shows instead of a second message. With several, a link already open goes into the message again: the message is
+/// what she chose to send, in one piece (D250).
 extension FormSendViewModel {
     // MARK: - Reading
 
@@ -118,8 +119,8 @@ extension FormSendViewModel {
             showsPro = true
             return
         }
-        // One is the one-link Send, as before: an open link is shown instead of sent twice, and its status follows.
-        if sending.count == 1, let only = sending.first {
+        // One already open is shown instead of sent twice, as on the one-link Send (its status says so).
+        if sending.count == 1, let only = sending.first, await links.hasOpenLink(for: clientID, target: only.target) {
             select(only)
             await createLinkAsync()
             return

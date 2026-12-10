@@ -133,21 +133,22 @@ struct FormSendViewModelTests {
         #expect(await rig.inbox.writes.isEmpty)
     }
 
-    @Test("When Pro comes back, the form she had tapped is chosen; without it nothing moves")
+    @Test("When Pro comes back, the form she had tapped is ticked, with the whole list; without it nothing moves")
     func proBack() async throws {
         let rig = try await makeRig(hasPro: false)
         defer { rig.clean() }
         let viewModel = makeViewModel(rig, clientID: rig.ana.id)
         await viewModel.loadAsync()
-        let before = viewModel.selectedID
+        #expect(viewModel.isBatch, "the record's own Send ticks several (F8a)")
         let wanted = try #require(viewModel.choices.last { $0.needsPro })
-        viewModel.select(wanted)
+        viewModel.toggle(wanted)
+        #expect(viewModel.showsPro && !viewModel.ticked.contains(wanted.id))
         await viewModel.accessChangedAsync()
-        #expect(viewModel.selectedID == before, "still without Pro")
+        #expect(!viewModel.ticked.contains(wanted.id), "still without Pro")
+        viewModel.toggle(wanted)
         rig.forms.currentAccess = FormsAccess(hasPro: true)
         await viewModel.accessChangedAsync()
-        #expect(viewModel.selectedID == wanted.id && viewModel.canCreateLink)
-        #expect(viewModel.showsOnlySelected, "the form she wanted is the one row, ready to send (12E)")
+        #expect(viewModel.ticked.contains(wanted.id) && viewModel.showsEveryChoice)
     }
 
     @Test("While a link is being made the client and the form cannot change: it is never shown for another client")

@@ -1495,8 +1495,8 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   sheet, with ticks: "Recently sent", "All", search on a long list and "Or create one now" (a form made there comes
   back ticked). With nothing to tick at the start the whole list shows at once. The visit row, the message preview (one greeting, then one line per item with its link)
   and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
-  Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status; with
-  several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
+  Nothing is sent when one link fails (the notice says why). One ticked sends the one-link message; when its link
+  is already open its status shows instead. With several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
   `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
 - **Suggested in services (F6, D251).** A consent's page lists, under "Suggested in services" (`formPage.suggestedIn`),
   the services whose suggested consent it is, sorted by name, "Turned off" under a service that is off; each row opens
