@@ -17,6 +17,8 @@ import SwiftUI
 struct IntelligenceButton<Items: View>: View {
     /// The words of the button, already in the screen's language, so their longest word can be measured.
     let title: String
+    /// What the door does, one line under the title (F1, #15), already in the screen's language.
+    var detail: String?
     let icon: Icon
     let area: IconTile.Area
     /// The iPhone has Apple Intelligence on: the name and the light show.
@@ -25,10 +27,11 @@ struct IntelligenceButton<Items: View>: View {
     private let items: Items
 
     init(
-        title: String, icon: Icon = .scan, area: IconTile.Area = .forms, showsIntelligence: Bool,
-        identifier: String? = nil, @ViewBuilder menu: () -> Items
+        title: String, detail: String? = nil, icon: Icon = .scan, area: IconTile.Area = .forms,
+        showsIntelligence: Bool, identifier: String? = nil, @ViewBuilder menu: () -> Items
     ) {
         self.title = title
+        self.detail = detail
         self.icon = icon
         self.area = area
         self.showsIntelligence = showsIntelligence
@@ -44,7 +47,9 @@ struct IntelligenceButton<Items: View>: View {
         Menu {
             items
         } label: {
-            IntelligenceButtonLabel(title: title, icon: icon, area: area, showsIntelligence: showsIntelligence)
+            IntelligenceButtonLabel(
+                title: title, detail: detail, icon: icon, area: area, showsIntelligence: showsIntelligence
+            )
         }
         .menuStyle(.button)
         .buttonStyle(RowPressStyle())

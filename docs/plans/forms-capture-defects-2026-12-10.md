@@ -127,7 +127,7 @@ Ordered by severity, then by impact on her daily work. The file column is where 
 |---|---|
 | A19-detalhe "Preencher aqui" | P4 "Left for later": `HealthForm` has its own answer model. In P9 the health form reached client mode only through "Atualizar aqui" on the before-visit card (D252). |
 | A20b (consent templates) | P1 "Left for later: consent templates (A20b) content"; not in P9. "Novo consentimento" opens the blank consent editor directly. |
-| W9 (previous answers by link) | D253: not built, a proposal for the owner (the link would become a bearer credential). |
+| W9 (previous answers by link) | D253 decided option (3) (client canvas decision 7): the link asks what changed, empty; the last answers only on her iPhone ("Update here"). Built in the fix batch (`update` flag). |
 | Links last 30 days | FORM_LINK_DAYS; the canvas "7 dias" was not chosen (plan item 13). |
 | "Link pronto" screen | Removed by D220: Send opens her WhatsApp chat directly. |
 | F1 section notes, "{done} of {total}" | Dropped by the plan. |
@@ -183,3 +183,34 @@ TEST_RUNNER_FORMS_SHOTS_DIR=$PWD/build/shots/forms scripts/test.sh only BelloHub
 - `TEST_RUNNER_FORMS_SHOTS_VARIANTS=ax3` (or `default`) runs one text size.
 - Each method takes about 15 to 30 minutes for both variants.
 - Each area writes `missed-forms-<area>.txt` next to the shots, listing the steps it could not reach.
+
+## Fix batch (branch `fix/forms-batch`, 2026-12-10)
+
+Triage: the rows on screens the client-and-visit canvas redraws go to W4 (C1/C2) and are not touched here: #1, #6,
+#7, #8, #11, #16, #18, #20, #24, #25, #31, #32, #34, #35.
+
+| # | Outcome |
+|---|---|
+| 2 | Fixed (D263): "Which consent" on Signed paper; tied, it counts in "Before you start"; the Signed switch goes while tied. |
+| 3 | Fixed: the PDF resolves colors and fonts with paper traits (light, large); unit test. The tr/ar footer leftover: her name is now bidi-isolated in the version line and footer; the tr wording goes to the translator (forms-fix-strings). |
+| 4 | Half fixed (D265): "Fill in a form" offers the health form first (`ClientModeHealthStart`, the same door as "Update here"). Deferred: one hand-over holding the health form and a consent ("1 of 2"), with C2's "Before you start". |
+| 5 | Fixed (D264): "Ask for a signature" from the record is the tick sheet, her consents only. |
+| 9 | Deferred: a queued link needs a design (where a link made later waits, "Para enviar" or Documents, and how her chat opens then), a queued `createFormLink` in `OutboundQueue` and a D-row. The sheet keeps today's honest "Nothing was sent" with Try again. |
+| 10 | Fixed: the template row and the send sheet's form row pass their name as words (`titleWords`), so the name gets smaller before a word breaks. |
+| 12 | Fixed (D264): kind tiles lead, a ticked row ends in the check. The "why ticked" line stays "Suggested for the service" on the service's consent; the canvas's "Grátis · já marcado" says nothing more than the tick. |
+| 13 | Fixed (D265): the bar is one line at every size. |
+| 14 | Fixed: the two ticks in one card at body size (`TickBoxRow.isProminent`). |
+| 15 | Fixed: the paper door has its line ("Photo, PDF or scan: it becomes a form or a consent"). The Apple Intelligence mark shows only where the iPhone has it (D189): never on the simulator. |
+| 17 | Fixed: on the accepted request the next step sits right under the client, Send as the primary (the answer bar is gone). On the saved record it stays secondary (Schedule holds the primary). |
+| 19 | Fixed: "Update here" and "Sign here" carry the iPhone icon, "Ask by link" and "Send" the send icon. |
+| 21 | Fixed (D264): no message bubble; one line under the list. |
+| 22 | Fixed: the rest of the list is titled by what it holds; "Blank" / "From a template" use `FittingRow` (no wrap inside a half). |
+| 23 | Fixed (D265): a new patch test starts on "See later" with its reminder time. |
+| 26 | Fixed (D265), checked by build only (the UI tests script the camera): the front camera opens by itself once after "Done". The face oval of the canvas is not drawn: the system camera has no overlay (native first). |
+| 27 | Fixed (D265): no bar on the end screen. |
+| 28 | Fixed on F6 (`FormDetailActions` uses `FittingRow`). F1 and F5a stay stacked: `FittingRow` measures that "New consent" with its icon does not fit whole in half the width at the default size (canvas wrong: its labels are smaller than the app's type). |
+| 29 | Fixed: one summary line per template, native search in the bar (`FormGalleryRules.matching`). The copy note was already there under the list ("You edit a copy. The template stays as it is."). |
+| 30 | Deferred: needs the real model on a device (the slow fixture may only delay); owner session. |
+| 33 | Not web-only, so not built. Server needs: a cancelled link answers `LINK_CANCELLED` with her public `slug` (like `LINK_EXPIRED`, W8a) instead of `NOT_FOUND`; then the page shows her name and photo, "{name} cancelled this request" and the WhatsApp button through the same named page as W8a. Deploy: functions + hosting. |
+| W9 | Built (D253 option 3): `createFormLink.update` (health only), served in `getFormLinkContext`; the page shows "Answer as things are today, so {name} sees what changed since last time". Nothing of a prefill existed to remove (d80db891b had removed it). Deploy: functions + hosting. |
+| L3 | `multi-device.json`: the translator pass happened after 43f65082c (8894f5598, LANG-52). |

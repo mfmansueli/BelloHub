@@ -56,4 +56,15 @@ struct FormGalleryRulesTests {
         #expect(FormGalleryRules.filtered(forms, by: .hair).map(\.key) == ["hair", "general"])
         #expect(FormGalleryRules.filtered(forms, by: nil).count == 4)
     }
+
+    @Test("The search finds a template by its name, any case or accent; an empty search keeps them all (#29)")
+    func search() {
+        var form = makeSkinForm()
+        form.title = "Peeling químico"
+        let all = [makeTemplate("face", []), FormTemplate(key: "peel", professions: [], form: form)]
+        let locale = Locale(identifier: "pt_BR")
+        #expect(FormGalleryRules.matching(all, query: "  ", locale: locale).count == 2)
+        #expect(FormGalleryRules.matching(all, query: "QUIMICO", locale: locale).map(\.key) == ["peel"])
+        #expect(FormGalleryRules.matching(all, query: "laser", locale: locale).isEmpty)
+    }
 }

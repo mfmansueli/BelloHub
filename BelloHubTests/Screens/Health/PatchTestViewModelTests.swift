@@ -14,15 +14,14 @@ struct PatchTestViewModelTests {
         PatchTestViewModel(clientID: clientID, repository: repository, now: { TestClock.now }, makeID: { UUID() })
     }
 
-    @Test("The sheet starts today, with 24 hours and no result chosen, and needs a product and a result")
+    @Test("The sheet starts today, with 24 hours, on See later with its reminder and no result, and needs a product")
     func startsOnToday() {
         let model = makeModel(FlakyHealthRepository(), clientID: UUID())
         #expect(model.draft.testedAt == TestClock.now && model.draft.observedHours == 24)
-        #expect(model.draft.result == nil)
-        #expect(!model.canSave)
+        #expect(model.draft.result == nil && model.draft.choice == .later)
+        #expect(model.reminderAt == TestClock.now.addingTimeInterval(24 * 3_600))
+        #expect(!model.canSave && !model.hasChanges)
         model.draft.product = "Calming serum"
-        #expect(!model.canSave)
-        model.draft.result = .noReaction
         #expect(model.canSave)
     }
 

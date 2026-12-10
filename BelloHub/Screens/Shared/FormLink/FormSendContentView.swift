@@ -183,9 +183,13 @@ struct FormSendContentView<NewForm: View>: View {
                 FormSendProblemNotice(problem: problem) { fix = $0 }
                     .padding(.top, Spacing.row)
             }
-            if let preview = viewModel.batchPreview { FormSendMessagePreview(sentence: preview) }
-            StatusLine(text: Text("formSend.notice.message"), icon: .lock)
+            // F8a (#21): no message bubble between the list and Send; the text opens ready in her chat, where she can
+            // still change it, and one line says so.
+            StatusLine(text: Text("formSend.batch.messageNote"), icon: .chat)
                 .padding(.top, Spacing.lg)
+                .accessibilityIdentifier("formSend.batch.messageNote")
+            StatusLine(text: Text("formSend.notice.message"), icon: .lock)
+                .padding(.top, Spacing.sm)
                 .accessibilityIdentifier("formSend.notice")
         }
         .padding(.horizontal, Spacing.gutter)

@@ -30,6 +30,7 @@ struct FormsCreateButtons: View {
             }
             IntelligenceButton(
                 title: LocalizedStringResource("formsStart.ownForm").resolved(in: locale),
+                detail: LocalizedStringResource("formsStart.ownForm.detail").resolved(in: locale),
                 showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm"
             ) {
                 FormImportSourceMenuItems(canScan: canScan, onPick: onPaper)

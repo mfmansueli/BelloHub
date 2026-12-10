@@ -62,7 +62,7 @@ struct FormSendFormList: View {
                 card(recent)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("formSend.recent")
-                SectionHeader(title: "formSend.all")
+                SectionHeader(title: otherTitle)
             }
             ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
                 if viewModel.hasNoMatch { noMatch }
@@ -71,6 +71,14 @@ struct FormSendFormList: View {
             .environment(\.isOnMist, false)
             if offersNewForm { createDoors }
         }
+    }
+
+    /// The rest of the list says what it holds: her consents sit there too (#22), and asking for a signature lists
+    /// consents only.
+    private var otherTitle: LocalizedStringKey {
+        let others = viewModel.otherChoices
+        if !others.isEmpty, others.allSatisfy(\.isConsent) { return "formSend.all.consents" }
+        return others.contains(where: \.isConsent) ? "formSend.all.mixed" : "formSend.all"
     }
 
     private func card(_ choices: [FormSendChoice]) -> some View {
@@ -83,13 +91,17 @@ struct FormSendFormList: View {
     private func choiceRow(_ choice: FormSendChoice) -> some View {
         let isOn = ticks ? viewModel.ticked.contains(choice.id) : viewModel.selectedID == choice.id
         return Button { if ticks { viewModel.toggle(choice) } else { viewModel.select(choice) } } label: {
-            FormSendRow(title: title(of: choice), details: details(of: choice), wordIsTag: !choice.needsPro) {
-                ChoiceMark(kind: ticks ? .any : .one, isOn: isOn, size: FormSendRowMetrics.mark)
-            } word: {
-                if choice.needsPro {
-                    proBadge
-                } else if choice.isNew {
-                    LabelBadge(text: Text("formSend.new"))
+            if ticks {
+                tickRow(choice, isOn: isOn)
+            } else {
+                FormSendRow(title: title(of: choice), details: details(of: choice), titleWords: choice.title, wordIsTag: !choice.needsPro) {
+                    ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
+                } word: {
+                    if choice.needsPro {
+                        proBadge
+                    } else if choice.isNew {
+                        LabelBadge(text: Text("formSend.new"))
+                    }
                 }
             }
         }
@@ -97,6 +109,30 @@ struct FormSendFormList: View {
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier("formSend.choice.\(choice.target.isHealth ? "health" : choice.id)")
+    }
+
+    /// Ticking several (F8a, #12): the kind's tile leads, so a form and a consent never look the same, and a ticked row
+    /// ends in the check, as iOS lists mark what is chosen (Settings); one that needs Pro shows Pro instead.
+    private func tickRow(_ choice: FormSendChoice, isOn: Bool) -> some View {
+        FormSendRow(title: title(of: choice), details: details(of: choice), titleWords: choice.title) {
+            IconTile(icon: kindIcon(of: choice), area: .forms)
+        } word: {
+            if choice.needsPro {
+                proBadge
+            } else {
+                Image(icon: .check)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.selectionInk)
+                    .opacity(isOn ? 1 : 0)
+                    .frame(minWidth: FormSendRowMetrics.mark)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func kindIcon(of choice: FormSendChoice) -> Icon {
+        if choice.target.isHealth { return .shield }
+        return choice.isConsent ? .signature : .document
     }
 
     /// "Other": the rest of her forms and consents.
@@ -126,11 +162,9 @@ struct FormSendFormList: View {
     private var createDoors: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "formSend.createNow")
-            // Side by side while both fit whole on one line, else one under the other (as on Forms' New form card).
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.sm) { createDoorPair }
-                VStack(spacing: Spacing.sm) { createDoorPair }
-            }
+            // Side by side while each fits whole in half the width, else one under the other, as on Forms' New form
+            // card: a ViewThatFits of an HStack let "From a template" wrap inside its half (#22).
+            FittingRow(spacing: Spacing.sm, fillsWidth: true) { createDoorPair }
             if !viewModel.canCreateForms {
                 proBadge.padding(.top, Spacing.sm)
             }

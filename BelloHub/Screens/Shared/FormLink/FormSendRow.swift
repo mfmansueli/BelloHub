@@ -12,6 +12,8 @@ struct FormSendRow<Mark: View, Word: View>: View {
     let title: Text
     var titleColor = Palette.ink
     let details: Text
+    /// Her form's name as words, so it gets smaller before a word of it breaks (#10).
+    var titleWords: String?
     /// The word is a tag of the form, under its lines, not what the tap asks for.
     var wordIsTag = false
     @ViewBuilder let mark: Mark
@@ -21,7 +23,7 @@ struct FormSendRow<Mark: View, Word: View>: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            ListRowContent(title: title, titleColor: titleColor, leadingIsGlyph: true) {
+            ListRowContent(title: title, titleColor: titleColor, titleWords: titleWords, leadingIsGlyph: true) {
                 mark
             } details: {
                 details

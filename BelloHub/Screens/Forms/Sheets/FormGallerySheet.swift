@@ -22,6 +22,7 @@ struct FormGallerySheet: View {
 
     @State private var filter: ProfessionID?
     @State private var names: [ProfessionID: String] = [:]
+    @State private var query = ""
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -45,7 +46,9 @@ struct FormGallerySheet: View {
         _filter = State(initialValue: FormGalleryRules.initialFilter(hers: professions, offered: offered))
     }
 
-    private var shown: [FormTemplate] { FormGalleryRules.filtered(templates, by: filter) }
+    private var shown: [FormTemplate] {
+        FormGalleryRules.matching(FormGalleryRules.filtered(templates, by: filter), query: query, locale: locale)
+    }
 
     var body: some View {
         NavigationStack {
@@ -58,6 +61,8 @@ struct FormGallerySheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .accessibilityIdentifier("formTemplate.list")
+            // The native search in the bar (A20a, #29), as on Forms (F1s): she finds a template by its name.
+            .belloSearch(text: $query)
             .onClientMist(nil)
             .navigationTitle(Text(kind == .consent ? "forms.create.consent" : "forms.create.form"))
             .navigationBarTitleDisplayMode(.inline)
@@ -95,6 +100,7 @@ struct FormGallerySheet: View {
                 trailing: FormGalleryRules.showsFilter(professions: offered) ? .control(AnyView(filterMenu)) : .none,
                 placement: .inline
             )
+            if shown.isEmpty { noMatch }
             ListCard {
                 ForEach(shown) { template in
                     NavigationLink(value: template) { row(template) }
@@ -111,16 +117,25 @@ struct FormGallerySheet: View {
     }
 
     private func row(_ template: FormTemplate) -> some View {
-        ListRowContent(title: Text(verbatim: template.form.title), accessories: [.chevron]) {
+        // The name gets smaller before a word of it breaks (#10); one summary line keeps the rows compact (#29).
+        ListRowContent(
+            title: Text(verbatim: template.form.title), titleWords: template.form.title, accessories: [.chevron]
+        ) {
             IconTile(icon: template.form.kind == .consent ? .signature : .document, area: .forms)
         } details: {
             Text(verbatim: FormsWording.formSummary(template.form, locale: locale))
-            ForEach(FormsWording.peek(template.form), id: \.self) { Text(verbatim: $0) }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+
+    private var noMatch: some View {
+        Text("clients.noMatches.search")
+            .font(Typography.meta)
+            .foregroundStyle(Palette.ink2)
+            .accessibilityIdentifier("formTemplate.noMatch")
     }
 
     /// The profession filter (A20c-filtro): "All professions" first, then hers, then the others with a template.

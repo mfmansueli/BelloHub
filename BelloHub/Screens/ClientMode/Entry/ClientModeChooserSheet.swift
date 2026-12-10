@@ -7,7 +7,8 @@ import SwiftUI
 
 /// "Fill in a form" or "Sign a consent" from a client's Documents › Add, under "On your iPhone" (F7, D240): her
 /// forms or consents to pick one, and client mode opens on it at once, for that client. Without Pro a pick opens the
-/// plan (filling in here follows Send's rule, D242). The sheet goes once she hands back.
+/// plan (filling in here follows Send's rule, D242). "Fill in a form" offers her health form first (#4, F9b), free,
+/// through the same door as "Update here" (`ClientModeHealthStart`). The sheet goes once she hands back.
 struct ClientModeChooserSheet: View {
     let clientID: UUID
     let clientName: String
@@ -15,10 +16,16 @@ struct ClientModeChooserSheet: View {
     @State private var request: ClientModeRequest?
     @State private var showsPro = false
     @Environment(FormsService.self) private var forms
+    @Environment(VaultService.self) private var vault: VaultService?
+    @Environment(FormLinkService.self) private var links: FormLinkService?
+    @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     private var offered: [CustomForm] { ClientModeEntryRules.offered(forms.forms, kind: kind) }
+
+    /// Her health form is a form of questions she can hand over too; consents stay consents.
+    private var offersHealth: Bool { kind == .questions && vault != nil && links != nil }
 
     var body: some View {
         NavigationStack {
@@ -40,7 +47,7 @@ struct ClientModeChooserSheet: View {
 
     @ViewBuilder
     private var content: some View {
-        if offered.isEmpty {
+        if offered.isEmpty && !offersHealth {
             EmptyState(
                 icon: kind == .consent ? .signature : .document,
                 title: kind == .consent ? "clientMode.choose.noConsent.title" : "clientMode.choose.noForm.title",
@@ -51,6 +58,7 @@ struct ClientModeChooserSheet: View {
         } else {
             ScrollView {
                 ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+                    if offersHealth { healthRow }
                     ForEach(offered) { form in row(form) }
                 }
                 .environment(\.isOnMist, false)
@@ -76,6 +84,34 @@ struct ClientModeChooserSheet: View {
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientMode.choose.hint"))
         .accessibilityIdentifier("clientMode.choose.\(form.formID.uuidString)")
+    }
+
+    private var healthRow: some View {
+        Button(action: pickHealth) {
+            ListRowContent(title: Text("formSend.choice.health"), accessories: [.chevron]) {
+                IconTile(icon: .shield, area: .forms)
+            } details: {
+                Text("clientMode.choose.health.detail")
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("clientMode.choose.hint"))
+        .accessibilityIdentifier("clientMode.choose.health")
+    }
+
+    /// Free, like the health form: no plan rule.
+    private func pickHealth() {
+        guard let vault, let links else { return }
+        Task {
+            request = await ClientModeHealthStart.request(
+                clientID: clientID, clientName: clientName, source: HealthUpdateSource(vault: vault, links: links),
+                professions: profile?.profile?.professions ?? [], locale: locale
+            )
+        }
     }
 
     private func pick(_ form: CustomForm) {

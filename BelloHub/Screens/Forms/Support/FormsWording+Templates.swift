@@ -7,14 +7,6 @@ import Foundation
 
 /// The words of a template before she uses it (D188, A3; canvas formularios-refino items 1 and 2).
 extension FormsWording {
-    /// How many questions a template's card shows under its name.
-    static let templatePeekCount = 2
-
-    /// The first questions of a template, for its card.
-    static func peek(_ form: CustomForm) -> [String] {
-        form.questions.prefix(templatePeekCount).map(\.text)
-    }
-
     /// "4 questions · about 2 minutes to answer".
     static func templateLength(_ form: CustomForm, locale: Locale) -> String {
         let minutes = FormPageRules.minutes(for: PublicForm(form))
