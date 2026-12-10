@@ -47,6 +47,7 @@ struct ServiceEditorSheet: View {
                     ServiceTimingSection(draft: $draft, formatters: formatters)
                     pageAndFollowUp
                     ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
+                    ServiceSuggestedSection(draft: $draft)
                     ServiceRemindersSection(draft: $draft, formatters: formatters)
                     offered
                     if let service = mode.service { deleteButton(for: service) }

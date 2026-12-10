@@ -21,6 +21,9 @@ struct AppointmentReadyLine: View {
     let actions: Actions
     /// False while the summary above already offers to send the form (9E).
     var showsHealthForm = true
+    /// The client, for the consents' Sign here and Send (P8, F13); nil in previews.
+    var client: Client?
+    var onSigned: () -> Void = {}
     @Environment(\.locale) private var locale
 
     /// What its rows do.
@@ -56,7 +59,8 @@ struct AppointmentReadyLine: View {
             )
             rows += lines.all.map(Row.check)
             switch checklist.consentStatus {
-            case .signed(let signed): rows.append(.consent(signed))
+            case .signed(let signed):
+                if AppointmentDetailRules.showsSignedConsent(checklist) { rows.append(.consent(signed)) }
             case .waiting: rows.append(.consentWaiting)
             case .none: break
             }
@@ -64,15 +68,27 @@ struct AppointmentReadyLine: View {
         return rows
     }
 
+    /// The consents worth her attention (F13), under the same title; the health form is a line above.
+    private var care: BeforeVisitCare? {
+        guard let care = checklist?.care, client != nil, !care.actionable.isEmpty else { return nil }
+        return care
+    }
+
     var body: some View {
         let rows = rows
-        if !rows.isEmpty {
+        if !rows.isEmpty || care != nil {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 SectionHeader("appointment.beforeYouStart", placement: .inline)
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                         TimelineRow(dot: dot(row), isLast: index == rows.count - 1) { content(row) }
                     }
+                }
+                if let care, let client {
+                    BeforeVisitCareCard(
+                        care: care, client: client, formatters: formatters, identifierPrefix: "appointment",
+                        showsHealth: false, onSigned: onSigned
+                    )
                 }
             }
             .accessibilityElement(children: .contain)

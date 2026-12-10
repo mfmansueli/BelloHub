@@ -44,7 +44,7 @@ struct HealthFormTemplateRulesTests {
         let template = HealthFormTemplateRules.defaultTemplate(in: catalog, for: [.lash], now: TestClock.now)
         #expect(template.version == 1)
         #expect(template.questionKeys == ["allergies", "medication", "pregnancy", "notes"])
-        #expect(template.reviewEveryMonths == 12)
+        #expect(template.reviewEveryMonths == 6)
         #expect(template.createdAt == TestClock.now && template.updatedAt == TestClock.now)
     }
 

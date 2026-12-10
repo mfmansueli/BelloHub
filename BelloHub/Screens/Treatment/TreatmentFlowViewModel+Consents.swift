@@ -12,5 +12,6 @@ extension TreatmentFlowViewModel {
         guard let fresh = try? await repository.consents(for: client.id) else { return }
         consents = fresh
         hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(fresh) != nil
+        await loadCare(from: repository, clientID: client.id)
     }
 }

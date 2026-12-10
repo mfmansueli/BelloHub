@@ -283,7 +283,9 @@ struct AppointmentContentView: View {
                     onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
                     onOpenHealth: { opensClientRecord = .documents }
                 ),
-                showsHealthForm: !offeredAbove
+                showsHealthForm: !offeredAbove,
+                client: visit.client,
+                onSigned: viewModel.refresh
             )
         }
     }

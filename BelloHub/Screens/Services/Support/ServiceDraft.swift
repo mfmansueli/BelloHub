@@ -17,6 +17,8 @@ struct ServiceDraft: Equatable, Sendable {
     var remindsPhotos = true
     var sharesAftercare = true
     var aftercareText = ""
+    /// D247, F18: her consent the service suggests before the visit; nil for none.
+    var suggestedConsentID: UUID?
     var requiresPatchTest = false
     var patchTestHoursBefore = 48
     var contraindications: [String] = []
@@ -48,6 +50,7 @@ struct ServiceDraft: Equatable, Sendable {
         // An empty template is "on, words to be written later" (the setup stores it that way).
         sharesAftercare = service.aftercareTemplate != nil
         aftercareText = service.aftercareTemplate ?? ""
+        suggestedConsentID = service.suggestedConsentID
         requiresPatchTest = service.requiresPatchTest
         patchTestHoursBefore = service.patchTestHoursBefore
         contraindications = service.contraindications

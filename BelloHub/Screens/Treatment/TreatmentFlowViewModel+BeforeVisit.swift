@@ -47,4 +47,26 @@ extension TreatmentFlowViewModel {
     }
 
     private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
+
+    // MARK: - Before you start (P8, F13, F15a, F15b)
+
+    /// The health form and the consents worth her attention, for the visit's service as it is now: changing the
+    /// service or a signature made here (`reloadConsents`) shows at once. A suggestion only; it never stops the visit.
+    var care: BeforeVisitCare {
+        var input = careSource
+        input.service = service
+        input.records = consents
+        input.healthAnsweredAt = HealthFormTemplateRules.lastHealthFormDate(forms: careHealthForms, records: consents)
+        return BeforeVisitCare.make(input, now: now(), calendar: formatters.calendar)
+    }
+
+    /// Her forms, the client's health forms and "Ask again every". Each read only adds to the card: one that fails
+    /// leaves it quieter, never the form unable to open.
+    func loadCare(from repository: any ClientRecordRepository, clientID: UUID) async {
+        careSource.versions = (try? await repository.customForms()) ?? []
+        careHealthForms = (try? await repository.healthForms(for: clientID)) ?? []
+        let templates = (try? await repository.healthFormTemplates()) ?? []
+        careSource.reviewMonths = HealthFormTemplateRules.current(of: templates)?.reviewEveryMonths
+            ?? HealthFormTemplateRules.defaultReviewMonths
+    }
 }

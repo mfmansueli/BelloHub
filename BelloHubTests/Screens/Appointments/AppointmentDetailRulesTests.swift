@@ -73,4 +73,23 @@ struct AppointmentDetailRulesTests {
         #expect(AppointmentDetailRules.showsPatchTestLine(.missing))
         #expect(AppointmentDetailRules.showsPatchTestLine(.stillObserving(until: TestClock.now)))
     }
+
+    @Test("The old 'Consent signed' line hides while the service's own consent is missing (P8, D247)")
+    func signedConsentLine() {
+        let consent = CustomForm(
+            formID: makeID(850), title: "Peel consent", createdAt: TestClock.days(-30), kind: .consent,
+            consent: FormConsentText(text: "I agree.", asksSelfie: false)
+        )
+        let visit = makeVisit()
+        var input = PreVisitChecklist.Input(
+            client: makeClient(), appointment: visit,
+            service: Service(name: "Facial", durationMinutes: 60, suggestedConsentID: consent.formID)
+        )
+        input.customForms = [consent]
+        let missing = PreVisitChecklist.make(input, now: TestClock.now, calendar: TestClock.calendar())
+        #expect(!AppointmentDetailRules.showsSignedConsent(missing))
+        input.service = Service(name: "Facial", durationMinutes: 60)
+        let none = PreVisitChecklist.make(input, now: TestClock.now, calendar: TestClock.calendar())
+        #expect(AppointmentDetailRules.showsSignedConsent(none))
+    }
 }
