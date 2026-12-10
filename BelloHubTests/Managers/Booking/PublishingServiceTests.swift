@@ -124,7 +124,9 @@ struct PublishingServiceTests {
         defer { rig.cleanUp() }
         rig.service.start(userID: userID)
         await rig.service.goOnlineAsync()
-        rig.source.update { $0.services.append(Service(name: "Peeling", durationMinutes: 30, position: 5)) }
+        rig.source.update {
+            $0.services.append(Service(name: "Peeling", durationMinutes: 30, priceAmount: 90, position: 5))
+        }
         rig.source.fireChange()
         #expect(await Wait.untilMain { rig.service.lastPublishedAt != nil })
         let repository = rig.repository

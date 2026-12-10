@@ -4,9 +4,11 @@
 //
 
 @testable import BelloHub
+import Foundation
 import Testing
 
 /// What the services row shows on Booking page (B2, B4) and on the setup's Ready step (O4).
+@MainActor
 @Suite("ReadinessServicesWords")
 struct ReadinessServicesWordsTests {
     private func words(_ active: Int, waiting: Int, gap: GoOnlineMinimums.ServicesGap?, state: BookingReadiness.State)

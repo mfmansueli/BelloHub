@@ -19,7 +19,9 @@ struct PublishPayloadsTests {
 
     @Test("A page lists at most 60 services, the first in her order, as the server allows (SET-15)")
     func servicesLimit() {
-        let many = (0..<61).map { Service(name: "S\($0)", durationMinutes: 30, isActive: true, position: $0) }
+        let many = (0..<61).map {
+            Service(name: "S\($0)", durationMinutes: 30, priceAmount: 50, isActive: true, position: $0)
+        }
         #expect(PublishPayloads.leavesServicesOut(many))
         #expect(!PublishPayloads.leavesServicesOut(Array(many.prefix(60))))
         let extraInactive = Array(many.prefix(60)) + [Service(name: "Old", durationMinutes: 30, isActive: false)]
@@ -107,7 +109,7 @@ struct PublishPayloadsTests {
         let long = Service(
             name: "S", durationMinutes: 5_000, priceAmount: Decimal(string: "10.456"), priceDisplay: .show
         )
-        let short = Service(name: "T", durationMinutes: 1)
+        let short = Service(name: "T", durationMinutes: 1, priceDisplay: .onRequest)
         let sent = profile(makePublishInputs(services: [long, short])).services
         #expect(sent[0].price?.amount == Decimal(string: "10.46"))
         #expect(sent.map(\.durationMinutes).sorted() == [5, 720])
