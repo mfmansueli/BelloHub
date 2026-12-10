@@ -517,7 +517,7 @@
   "phone.search": "País ou código",
   "phone.search.none": "Nenhum país encontrado.",
   "price.from": "A partir de {price}",
-  "price.onRequest": "Preço sob consulta",
+  "price.onRequest": "Valor sob consulta",
   "state.crash.text": "A página parou de funcionar. Recarregue e tente de novo. Nada do que você digitou foi enviado.",
   "state.crash.title": "Algo deu errado.",
   "state.expired.title": "Este link expirou.",

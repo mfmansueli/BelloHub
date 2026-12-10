@@ -1500,7 +1500,7 @@
    "Randevular ve müşteri dosyaları hizmetin adını korur. Yalnızca sunmayı bırakmak için kapatın.",
    "Janji temu dan berkas tetap menyimpan namanya. Untuk berhenti menawarkannya saja, nonaktifkan.",
    "अपॉइंटमेंट और रिकॉर्ड में इसका नाम बना रहता है। सिर्फ़ देना बंद करना हो तो इसे बंद कर दें।",
-   "تحتفظ المواعيد والسجلات باسمها. ولإيقاف تقديمها فقط، يمكن إيقاف تشغيلها."
+   "تحتفظ المواعيد والسجلات باسمها. ولإيقاف تقديمها فقط، يمكن إلغاء تفعيلها."
   ],
   [
    "services.delete.title",
@@ -1628,7 +1628,7 @@
    "Kapalıyken ajandada ve sayfada görünmez. Hiçbir şey silinmez.",
    "Saat nonaktif, tersembunyi dari agenda dan halaman. Tidak ada yang dihapus.",
    "बंद करने पर यह एजेंडा और पेज से छिप जाती है। कुछ भी हटता नहीं।",
-   "عند الإيقاف تختفي من الأجندة والصفحة، ولا يُحذف شيء."
+   "عند إلغاء التفعيل تختفي من الأجندة والصفحة، ولا يُحذف شيء."
   ],
   [
    "services.editor.priceInvalid",
@@ -1817,7 +1817,7 @@
    "Su richiesta",
    "Sur demande",
    "Auf Anfrage",
-   "Sorunuz üzerine",
+   "Talep üzerine",
    "Sesuai permintaan",
    "पूछने पर",
    "عند الطلب"
@@ -1884,7 +1884,7 @@
    "Kapat",
    "Nonaktifkan",
    "बंद करें",
-   "إيقاف"
+   "إلغاء التفعيل"
   ],
   [
    "services.switchOn",

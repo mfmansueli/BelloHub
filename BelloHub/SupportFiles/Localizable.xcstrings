@@ -5204,7 +5204,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur votre page : %@"
+            "value" : "Sur votre page : %@"
           }
         },
         "hi" : {
@@ -49460,25 +49460,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu página aún le falta %@."
+            "value" : "Tu página aún necesita %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu página aún le falta %@."
+            "value" : "Tu página aún necesita %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu página aún le falta %@."
+            "value" : "Tu página aún necesita %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il manque encore à votre page : %@."
+            "value" : "Il manque encore à votre page : %@."
           }
         },
         "hi" : {
@@ -217946,7 +217946,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "deine Zeiten"
+            "value" : "deine Arbeitszeiten"
           }
         },
         "en" : {
@@ -232262,7 +232262,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il manque encore : %@."
+            "value" : "Il manque encore : %@."
           }
         },
         "hi" : {
@@ -232568,7 +232568,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetlerinizin fiyatlarını belirleyin. Sonra sayfanızı yayına almanız yeterli."
+            "value" : "Hizmetlerinizin fiyatlarını belirleyin. Sonra çevrimiçi olmanız yeterli."
           }
         }
       }
@@ -326264,7 +326264,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma i clienti non possono prenotare finché un servizio non è attivo e con un prezzo."
+            "value" : "Online, ma i clienti non possono prenotare finché non c’è un servizio attivo con un prezzo."
           }
         },
         "pt-BR" : {
@@ -327596,7 +327596,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais vos clients ne peuvent pas encore réserver : aucune prestation active n’a de prix."
+            "value" : "En ligne, mais vos clients ne peuvent pas encore réserver : aucune prestation active n’a de prix."
           }
         },
         "hi" : {
@@ -336557,13 +336557,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "बाकी %lld की कीमत जब चाहें तय करें"
+                  "value" : "बाकी %lld सेवा की कीमत जब चाहें तय करें"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "बाकी %lld की कीमतें जब चाहें तय करें"
+                  "value" : "बाकी %lld सेवाओं की कीमतें जब चाहें तय करें"
                 }
               }
             }
@@ -336575,7 +336575,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Atur harga %lld lainnya kapan saja"
+                  "value" : "Atur harga %lld layanan lainnya kapan saja"
                 }
               }
             }
@@ -373742,13 +373742,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo que tus clientes pueden sumar al agendar"
+            "value" : "Algo que tus clientes pueden sumar al reservar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo que tus clientes pueden sumar al agendar"
+            "value" : "Algo que tus clientes pueden sumar al reservar"
           }
         },
         "fr" : {
@@ -376514,7 +376514,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحتفظ المواعيد والسجلات باسمها. ولإيقاف تقديمها فقط، يمكن إيقاف تشغيلها."
+            "value" : "تحتفظ المواعيد والسجلات باسمها. ولإيقاف تقديمها فقط، يمكن إلغاء تفعيلها."
           }
         },
         "de" : {
@@ -376604,7 +376604,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإيقاف بدلًا من الحذف"
+            "value" : "إلغاء التفعيل بدلًا من الحذف"
           }
         },
         "de" : {
@@ -378428,7 +378428,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند الإيقاف تختفي من الأجندة والصفحة، ولا يُحذف شيء."
+            "value" : "عند إلغاء التفعيل تختفي من الأجندة والصفحة، ولا يُحذف شيء."
           }
         },
         "de" : {
@@ -379280,7 +379280,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fixez les prix et ajustez le reste : suivi, photos, conseils après-soin."
+            "value" : "Fixez les prix et ajustez le reste : suivi, photos, conseils après-soin."
           }
         },
         "hi" : {
@@ -379460,7 +379460,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos prestations ont déjà l'essentiel"
+            "value" : "Vos prestations ont déjà l’essentiel"
           }
         },
         "hi" : {
@@ -379478,7 +379478,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi servizi hanno già l'essenziale"
+            "value" : "I tuoi servizi hanno già l’essenziale"
           }
         },
         "pt-BR" : {
@@ -381812,19 +381812,19 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es solo informativo: la app no cobra ni lleva la cuenta de sesiones pagadas. Quien lo agende recibe en su ficha un plan de %lld sesiones."
+            "value" : "Es solo informativo: la app no cobra ni lleva la cuenta de sesiones pagadas. Quien lo reserve recibe en su ficha un plan de %lld sesiones."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es solo informativo: la app no cobra ni lleva la cuenta de sesiones pagadas. Quien lo agende recibe en su ficha un plan de %lld sesiones."
+            "value" : "Es solo informativo: la app no cobra ni lleva la cuenta de sesiones pagadas. Quien lo reserve recibe en su ficha un plan de %lld sesiones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À titre indicatif : l'app n'encaisse rien et ne suit pas les séances payées. Qui le réserve reçoit dans son dossier un programme de %lld séances."
+            "value" : "À titre indicatif : l’app n’encaisse rien et ne suit pas les séances payées. Qui le réserve reçoit dans son dossier un programme de %lld séances."
           }
         },
         "hi" : {
@@ -381842,7 +381842,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo a titolo informativo: l'app non incassa e non tiene il conto delle sedute pagate. Chi lo prenota riceve nella scheda un piano di %lld sedute."
+            "value" : "Solo a titolo informativo: l’app non incassa e non tiene il conto delle sedute pagate. Chi lo prenota riceve nella scheda un piano di %lld sedute."
           }
         },
         "pt-BR" : {
@@ -382580,7 +382580,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sorunuz üzerine"
+            "value" : "Talep üzerine"
           }
         }
       }
@@ -382634,7 +382634,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients voient le prix dès que vous l'ajoutez."
+            "value" : "Vos clients voient le prix dès que vous l’ajoutez."
           }
         },
         "hi" : {
@@ -382724,7 +382724,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prix de l'option la moins chère"
+            "value" : "Prix de l’option la moins chère"
           }
         },
         "hi" : {
@@ -382742,7 +382742,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prezzo dell'opzione più economica"
+            "value" : "Prezzo dell’opzione più economica"
           }
         },
         "pt-BR" : {
@@ -383264,7 +383264,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients ne verront pas cette prestation tant qu'elle n'a pas de prix."
+            "value" : "Vos clients ne verront pas cette prestation tant qu’elle n’a pas de prix."
           }
         },
         "hi" : {
@@ -383426,19 +383426,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio a consultar"
+            "value" : "Precio bajo consulta"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio a consultar"
+            "value" : "Precio bajo consulta"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio a consultar"
+            "value" : "Precio bajo consulta"
           }
         },
         "fr" : {
@@ -383714,7 +383714,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients voient : %@"
+            "value" : "Vos clients voient : %@"
           }
         },
         "hi" : {
@@ -385046,7 +385046,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إيقاف"
+            "value" : "إلغاء التفعيل"
           }
         },
         "de" : {
@@ -391310,7 +391310,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande »."
+            "value" : "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande »."
           }
         },
         "hi" : {
@@ -391346,7 +391346,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmeti açın ve “Talep üzerine” seçeneğini seçin."
+            "value" : "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmete dokunup “Talep üzerine” seçeneğini seçin."
           }
         }
       }
@@ -391400,7 +391400,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix »."
+            "value" : "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix »."
           }
         },
         "hi" : {

@@ -517,7 +517,7 @@
   "phone.search": "País o prefijo",
   "phone.search.none": "No se ha encontrado ningún país.",
   "price.from": "Desde {price}",
-  "price.onRequest": "Precio a consultar",
+  "price.onRequest": "Precio bajo consulta",
   "state.crash.text": "La página ha dejado de funcionar. Recárgala e inténtalo de nuevo. No se ha enviado nada de lo que escribiste.",
   "state.crash.title": "Algo ha salido mal.",
   "state.expired.title": "Este enlace ha caducado.",

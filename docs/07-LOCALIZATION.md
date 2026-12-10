@@ -1605,6 +1605,40 @@ which is how the es times and the ar hint were caught. No native person has revi
 
 No native person has reviewed these texts; every one stays `needs_review`.
 
+### 4.28 Services build, native pass (LANG-60, translator, decided 2026-12-10)
+
+**LANG-60: the native pass over the services build** (`w10-services-booking.json`, `w10-services-editor.json`,
+`services-onboarding.json`, and the `s5-services.json` rows that say the same thing). It settles the two questions
+the copy pass (§4.27) left open.
+
+- **One on-request term per language, in four places**: the picker option (`services.priceCard.mode.onRequest`), her
+  list's price line (`services.price.onRequest`), the Set prices footnote that quotes it, and the line that says what
+  clients see (`services.priceCard.onRequest`), which says what the booking page's `price.onRequest` (web) says.
+  es-MX and es: *Bajo consulta* / *Precio bajo consulta*; it stands alone as a menu option and in a price column, and
+  runs parallel to pt *Sob consulta* (*Precio a consultar* was the page's word only). tr: *Talep üzerine* / *Fiyat talep
+  üzerine* (*Sorunuz üzerine* spoke to the wrong person; the page's *Fiyat sorulur* was a third form). pt-BR: the page
+  says *Valor sob consulta*, the app's word for her price.
+- **ar switching a service off is *إلغاء التفعيل***: one root with *تفعيل* and the state *غير مفعّلة* (§4.7); *إيقاف*
+  pairs with *متوقفة*, which §4.27 retired. The swipe action, the delete dialog's *إلغاء التفعيل بدلًا من الحذف*, the
+  form's hint (*عند إلغاء التفعيل…*) and the delete message (*يمكن إلغاء تفعيلها*) follow; *لإيقاف تقديمها* (to stop
+  offering it) stays, because it is not the switch. Services and add-ons only (they share the key): fields, links, plans
+  and the page keep their own verbs until a pass decides them.
+- **es frame without agreement**: *Tu página aún necesita %@.* The verb agrees with the page, so one item, a plural item
+  (*los precios de tus servicios*) and a list all fit; *A tu página aún le falta* broke on the plural.
+- **The count names what it counts**: id *Atur harga %lld layanan lainnya*, hi *बाकी %lld सेवा की कीमत / सेवाओं की
+  कीमतें*.
+- **tr *aç* is the switch** (*Aç* switches a service on), so the footnote says *Hizmete dokunup* (tap the service), never
+  *Hizmeti açın*. The Home line names the button's verb: *Sonra çevrimiçi olmanız yeterli* (button *Çevrimiçi ol*).
+- es-MX clients *reservan* (glossary "booking"), never *agendan*; de hours are *deine Arbeitszeiten*, the screen's word;
+  it *finché non c’è un servizio attivo con un prezzo*.
+- fr and it write the typographic apostrophe, and fr the no-break space before *: ? ! ;* and inside « », in every key of
+  the three batches (LANG-21, LANG-38).
+
+`LANG60_KEYS` rules in scripts/check-strings.py check the fr and it typography, es-MX *agendar* and ar *إيقاف* on the
+service switch; two `SAME_VERB` pairs hold the on-request option inside the other three keys and the *No price* chip
+inside Set prices' intro, in every localization. No native person has reviewed these texts; every one stays
+`needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

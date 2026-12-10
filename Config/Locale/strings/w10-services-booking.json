@@ -104,7 +104,7 @@
    "tu horario",
    "i tuoi orari",
    "vos horaires",
-   "deine Zeiten",
+   "deine Arbeitszeiten",
    "çalışma saatleriniz",
    "jam kerjamu",
    "आपके काम के घंटे",
@@ -148,10 +148,10 @@
    "Your page still needs %@.",
    "Ainda falta na sua página: %@.",
    "Ainda falta na sua página: %@.",
-   "A tu página aún le falta %@.",
-   "A tu página aún le falta %@.",
+   "Tu página aún necesita %@.",
+   "Tu página aún necesita %@.",
    "Alla tua pagina manca ancora: %@.",
-   "Il manque encore à votre page : %@.",
+   "Il manque encore à votre page : %@.",
    "Deiner Seite fehlt noch: %@.",
    "Sayfanızda hâlâ eksik: %@.",
    "Halamanmu masih perlu %@.",
@@ -344,7 +344,7 @@
    "Online, mas os clientes só conseguem marcar quando um serviço estiver ativo e com preço.",
    "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio.",
    "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio.",
-   "Online, ma i clienti non possono prenotare finché un servizio non è attivo e con un prezzo.",
+   "Online, ma i clienti non possono prenotare finché non c’è un servizio attivo con un prezzo.",
    "En ligne, mais vos clients ne peuvent pas réserver tant qu’aucune prestation n’est activée avec un prix.",
    "Online, aber deine Kundschaft kann erst buchen, wenn eine Leistung eingeschaltet ist und einen Preis hat.",
    "Yayında, ancak açık ve fiyatı olan bir hizmet olmadan müşteriler randevu alamaz.",
@@ -361,7 +361,7 @@
    "En línea, pero tus clientes aún no pueden reservar: ningún servicio activo tiene precio.",
    "En línea, pero tus clientes aún no pueden reservar: ningún servicio activo tiene precio.",
    "Online, ma i clienti non possono ancora prenotare: nessun servizio attivo ha un prezzo.",
-   "En ligne, mais vos clients ne peuvent pas encore réserver : aucune prestation active n’a de prix.",
+   "En ligne, mais vos clients ne peuvent pas encore réserver : aucune prestation active n’a de prix.",
    "Online, aber deine Kundschaft kann noch nicht buchen: Keine eingeschaltete Leistung hat einen Preis.",
    "Yayında, ancak müşteriler henüz randevu alamıyor: açık ve fiyatı olan hizmet yok.",
    "Online, tapi klien belum bisa memesan: belum ada layanan aktif yang punya harga.",
@@ -439,11 +439,11 @@
     "*": "Kalan %lld fiyatı istediğiniz zaman belirleyin"
    },
    {
-    "*": "Atur harga %lld lainnya kapan saja"
+    "*": "Atur harga %lld layanan lainnya kapan saja"
    },
    {
-    "one": "बाकी %lld की कीमत जब चाहें तय करें",
-    "other": "बाकी %lld की कीमतें जब चाहें तय करें"
+    "one": "बाकी %lld सेवा की कीमत जब चाहें तय करें",
+    "other": "बाकी %lld सेवाओं की कीमतें जब चाहें तय करें"
    },
    {
     "*": "يمكن تحديد أسعار الخدمات الأخرى (%lld) في أي وقت"
@@ -540,7 +540,7 @@
    "Imposta i prezzi dei tuoi servizi. Poi ti basta andare online.",
    "Fixez les prix de vos prestations. Il ne restera plus qu’à passer en ligne.",
    "Lege die Preise deiner Leistungen fest. Danach kannst du online gehen.",
-   "Hizmetlerinizin fiyatlarını belirleyin. Sonra sayfanızı yayına almanız yeterli.",
+   "Hizmetlerinizin fiyatlarını belirleyin. Sonra çevrimiçi olmanız yeterli.",
    "Atur harga layananmu. Lalu tinggal online.",
    "अपनी सेवाओं की कीमतें तय करें। फिर बस ऑनलाइन हो जाएँ।",
    "يُرجى تحديد أسعار خدماتك، ثم يكفي تفعيل الصفحة."
@@ -554,7 +554,7 @@
    "Aún falta: %@.",
    "Aún falta: %@.",
    "Manca ancora: %@.",
-   "Il manque encore : %@.",
+   "Il manque encore : %@.",
    "Es fehlt noch: %@.",
    "Hâlâ eksik: %@.",
    "Masih kurang: %@.",
@@ -634,7 +634,7 @@
    "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”.",
    "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”.",
    "Scrivi il prezzo di ogni servizio. Quello che resta vuoto rimane “Senza prezzo”.",
-   "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix ».",
+   "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix ».",
    "Gib den Preis jeder Leistung ein. Leere Felder bleiben bei „Kein Preis“.",
    "Her hizmetin fiyatını yazın. Boş kalanlar “Fiyat yok” olarak kalır.",
    "Ketik harga tiap layanan. Yang dibiarkan kosong tetap “Tanpa harga”.",
@@ -650,9 +650,9 @@
    "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”.",
    "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”.",
    "Preferisci concordare il prezzo con ogni cliente? Apri il servizio e scegli “Su richiesta”.",
-   "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande ».",
+   "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande ».",
    "Lieber den Preis jeweils persönlich absprechen? Öffne die Leistung und wähle „Auf Anfrage“.",
-   "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmeti açın ve “Talep üzerine” seçeneğini seçin.",
+   "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmete dokunup “Talep üzerine” seçeneğini seçin.",
    "Lebih suka menyepakati harga dengan tiap klien? Buka layanannya dan pilih “Sesuai permintaan”.",
    "हर क्लाइंट से कीमत तय करना पसंद है? सेवा खोलें और “पूछने पर” चुनें।",
    "للاتفاق على السعر مع كل عميل: يمكن فتح الخدمة واختيار «عند الطلب»."

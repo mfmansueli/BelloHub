@@ -517,7 +517,7 @@
   "phone.search": "Ülke veya kod",
   "phone.search.none": "Ülke bulunamadı.",
   "price.from": "{price} ile başlayan",
-  "price.onRequest": "Fiyat sorulur",
+  "price.onRequest": "Fiyat talep üzerine",
   "state.crash.text": "Sayfa çalışmayı bıraktı. Yenileyip tekrar deneyin. Yazdıklarınızdan hiçbiri gönderilmedi.",
   "state.crash.title": "Bir şeyler ters gitti.",
   "state.expired.title": "Bu bağlantının süresi doldu.",

@@ -3,7 +3,8 @@
 The services canvas (`servicos-editor-2026-12`, D256-D262) was built on `fix/golive-services`. Every key below exists in
 all 14 localizations as an implementation draft (`check-strings.sh --final` passes); es-419 and en-GB are derived. The
 `bellohub-copywriter` and `bellohub-translator` passes decide the words. `w10-services-editor.json` already had one
-copywriter pass (30 native fixes); the booking and onboarding batches have had none.
+copywriter pass (30 native fixes); the copy pass (LANG-59, docs/07 §4.27) and the native pass (LANG-60, §4.28) have since covered all three
+batches. The English below is current.
 
 Flagged by the canvas for the copywriter: "Definir valores" vs "Colocar valores" (shipped draft: Set prices / Definir
 valores); "A cliente vê" vs "O cliente vê" or "Na sua página: …" (pick one gender across the 14 localizations);
@@ -22,23 +23,23 @@ Batches: `Config/Locale/strings/w10-services-booking.json` (Booking page, Home, 
 - new `goOnline.missing.address`: your address
 - new `goOnline.missing.area`: the area you cover
 - new `bookingSettings.live.needs`: Your page still needs %@.
-- new `bookingSettings.live.noValue`: Online, but no switched-on service has a price. Clients can't book.
-- new `bookingSettings.live.allOff`: Online, but every service is switched off. Clients can't book.
-- new `bookingSettings.live.noTime`: Online, but no service has a time. Clients can't book.
-- new `bookingSettings.live.noServices`: Online, but you have no services yet. Clients can't book.
+- new `bookingSettings.live.noValue`: Clients can't book until your services have prices.
+- new `bookingSettings.live.allOff`: Clients can't book until you switch on a service.
+- new `bookingSettings.live.noTime`: Clients can't book until a service has a duration.
+- new `bookingSettings.live.noServices`: Clients can't book until you add a service.
 - new `goOnline.seeMissing`: See what's missing
 - new `bookingSettings.missingLine`: {'one': '%lld item missing to go online', 'other': '%lld items missing to go online'}
 - new `bookingSettings.link.notOnlineMissing`: {'one': 'Not online yet · %lld item missing', 'other': 'Not online yet · %lld items missing'}
-- new `publish.blocked.noBookable`: Online, but no service can be booked, so clients can't book.
-- new `publish.status.cantBook`: Online, but clients can't book: no service can be booked yet.
+- new `publish.blocked.noBookable`: Online, but clients can't book until a service is switched on and has a price.
+- new `publish.status.cantBook`: Online, but clients can't book yet: no service is switched on with a price.
 - new `readiness.name`: Your name
 - new `readiness.name.hint`: Add your name or your business name
 - new `readiness.services.review`: {'one': 'Set %lld more price whenever you like', 'other': 'Set %lld more prices whenever you like'}
 - new `readiness.services.pricesNext`: Set the prices before going online
 - new `readiness.services.setPrices`: Set your services' prices
 - new `readiness.services.none`: Add a service clients can book
-- new `readiness.services.allOff`: Every service is switched off
-- new `readiness.services.noTime`: Give a service its time
+- new `readiness.services.allOff`: Switch on a service
+- new `readiness.services.noTime`: Set how long a service takes
 - new `home.pageOffline.setPrices`: Set your services' prices. Then just go online.
 - new `home.pageOffline.missing`: Still missing: %@.
 - new `setPrices.open`: Set prices
@@ -46,7 +47,7 @@ Batches: `Config/Locale/strings/w10-services-booking.json` (Booking page, Home, 
 - new `setPrices.save`: Save
 - new `setPrices.next`: Next
 - new `setPrices.intro`: Type the price of each service. Anything left empty stays “No price”.
-- new `setPrices.footnote`: Rather agree on the price with each client? Open the service and choose “Price on request”.
+- new `setPrices.footnote`: Rather agree on the price with each client? Open the service and choose “On request”.
 - new `setPrices.empty`: Every service has its price.
 - new `setPrices.error.load`: Couldn't open your services. Unlock your iPhone and try again.
 - new `toast.setPrices.saved`: Prices saved
@@ -92,6 +93,11 @@ Batches: `Config/Locale/strings/w10-services-booking.json` (Booking page, Home, 
 - new `onb.services.laterNote`: You can adjust prices and details later, in Services.
 - new `onb.service.laterNote`: You can adjust the price, follow-up, photos and aftercare later, in Services.
 ## changed elsewhere
+- `services.badge.inactive` (s5-services.json, English unchanged): Switched off
+- `services.switchOff` (s5-services.json, English unchanged): Switch off
+- `services.price.onRequest` (s5-services.json, English unchanged): On request
+- `services.delete.message` (s5-services.json, English unchanged): Visits and records keep its name. To only stop offering it, switch it off.
+- `services.editor.offeredHint` (s5-services.json, English unchanged): Off hides it from your calendar and page. Nothing is deleted.
 ## removed
 - `addOns.dismiss`: Dismiss
 - `addOns.editor.add`: Save add-on
