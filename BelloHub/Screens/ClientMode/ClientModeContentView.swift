@@ -26,6 +26,17 @@ struct ClientModeContentView: View {
                     // Filed: nothing is lost, so Face ID straight away. Before the end she is asked first.
                     if viewModel.stage == .done { Task { await viewModel.handBack() } } else { asksHandBack = true }
                 }
+                .anchoredConfirmation(Text("clientMode.handBack.ask.title"), isPresented: $asksHandBack) {
+                    Button(role: .destructive) { Task { await viewModel.handBack() } } label: {
+                        Text("clientMode.handBack")
+                    }
+                    .accessibilityIdentifier("clientMode.handBack.confirm")
+                    Button(role: .cancel) {} label: { Text("clientMode.handBack.ask.keep") }
+                } message: {
+                    Text(LocalizedStringResource(
+                        "clientMode.handBack.ask.message", defaultValue: "What \(viewModel.firstName) did is not kept."
+                    ))
+                }
             }
             .background(Palette.bg.ignoresSafeArea())
             .overlay {
@@ -35,19 +46,6 @@ struct ClientModeContentView: View {
                 }
             }
             .simultaneousGesture(TapGesture().onEnded { viewModel.noteActivity() })
-            .confirmationDialog(
-                Text("clientMode.handBack.ask.title"), isPresented: $asksHandBack, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { Task { await viewModel.handBack() } } label: {
-                    Text("clientMode.handBack")
-                }
-                .accessibilityIdentifier("clientMode.handBack.confirm")
-                Button(role: .cancel) {} label: { Text("clientMode.handBack.ask.keep") }
-            } message: {
-                Text(LocalizedStringResource(
-                    "clientMode.handBack.ask.message", defaultValue: "What \(viewModel.firstName) did is not kept."
-                ))
-            }
             .task { await watchIdle() }
             .onAppear { OrientationLock.shared.lockPortrait() }
             .onDisappear { OrientationLock.shared.unlock() }
