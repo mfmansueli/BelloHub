@@ -55,9 +55,19 @@ enum GoOnlineMinimums {
 
     /// Switched-on services a client can book: a duration, and a price or "price on request".
     static func bookable(_ services: [Service]) -> [Service] {
-        services.filter {
-            $0.isActive && $0.durationMinutes > 0 && ($0.priceAmount != nil || $0.priceDisplay == .onRequest)
-        }
+        services.filter { $0.isActive && hasDuration($0) && hasPrice($0) }
+    }
+
+    /// A length to book: its own, or its shortest option's (D183), as the page lists it.
+    static func hasDuration(_ service: Service) -> Bool {
+        ServiceOptionRules.shortestMinutes(service) > 0
+    }
+
+    /// A price the page can show, or "price on request". With options the price is the options' (the page shows
+    /// "from" the lowest), so the service's own amount does not count there: a service set up with one price and
+    /// options without prices would go online with no price at all.
+    static func hasPrice(_ service: Service) -> Bool {
+        service.priceDisplay == .onRequest || ServiceOptionRules.fromPrice(service) != nil
     }
 
     /// At least one day of her week has working time.

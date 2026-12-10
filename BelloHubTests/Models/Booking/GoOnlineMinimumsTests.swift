@@ -55,6 +55,87 @@ struct GoOnlineMinimumsTests {
         #expect(GoOnlineMinimums.bookable([onRequest]).map(\.id) == [onRequest.id])
     }
 
+    @Test("A service with options counts by its options: a priced option and their minutes, as the page lists it")
+    func servicesWithOptions() {
+        // Options carry the time and price (D183): the service's own fields may be empty, as a list reads "from".
+        let priced = Service(name: "Laser", durationMinutes: 0, options: [
+            ServiceOption(name: "Underarm", minutes: 15, priceAmount: 60, position: 0),
+            ServiceOption(name: "Upper lip", minutes: 10, position: 1)
+        ])
+        var unpriced = priced
+        unpriced.priceAmount = 80
+        unpriced.options = priced.options?.map { var option = $0; option.priceAmount = nil; return option }
+        var onRequest = unpriced
+        onRequest.priceDisplay = .onRequest
+        var noMinutes = priced
+        noMinutes.options = priced.options?.map { var option = $0; option.minutes = 0; return option }
+        let counted = GoOnlineMinimums.bookable([priced, unpriced, onRequest, noMinutes])
+        #expect(counted.map(\.id) == [priced.id, onRequest.id])
+        // Her own amount on a service whose options have none is not what the page shows: it shows no price.
+        #expect(ServiceOptionRules.priceLabel(unpriced) == .hidden)
+    }
+
+    @Test("What the setup saves: a suggestion counts once she typed its price; with options, once an option has one")
+    func fromTheSetup() throws {
+        let catalog = SetupCatalog(
+            professions: try ProfessionCatalog.loadBundled(localization: .en),
+            services: try ServiceCatalog.loadBundled(localization: .en)
+        )
+        var draft = makeDraft(professions: [.esthetician])
+        draft.selectedServiceKeys = ["esthetician.deep", "esthetician.hydra", "esthetician.waxing", "esthetician.laser"]
+        let list = catalog.list(for: draft)
+        var names: [String: String] = [:]
+        for key in draft.selectedServiceKeys {
+            let row = try #require(list.row(.suggestion(key)))
+            names[key] = row.service.name
+            guard key == "esthetician.hydra" || key == "esthetician.waxing" else { continue }
+            var typed = row.service
+            typed.priceAmount = 150
+            draft.store(typed, for: row)
+        }
+        let services = OnboardingBuilder.build(draft: draft, catalog: catalog, now: TestClock.now).services
+        func saved(_ key: String) throws -> Service {
+            try #require(services.first { $0.name == names[key] })
+        }
+        let untouched = try saved("esthetician.deep")
+        let typed = try saved("esthetician.hydra")
+        let areas = try saved("esthetician.waxing")
+        let areasUntouched = try saved("esthetician.laser")
+
+        #expect(services.allSatisfy { $0.isActive && GoOnlineMinimums.hasDuration($0) })
+        // The setup asks no price: a suggestion she only switched on has none.
+        #expect(untouched.priceAmount == nil && !GoOnlineMinimums.hasPrice(untouched))
+        #expect(GoOnlineMinimums.hasPrice(typed))
+        // With options the setup keeps her one price on the service, and its options have none: the page shows none.
+        #expect(ServiceOptionRules.hasOptions(areas) && areas.priceAmount == 150)
+        #expect(areas.options?.allSatisfy { $0.priceAmount == nil } == true)
+        #expect(!GoOnlineMinimums.hasPrice(areas) && !GoOnlineMinimums.hasPrice(areasUntouched))
+        #expect(GoOnlineMinimums.bookable(services).map(\.id) == [typed.id])
+
+        var pricedOption = areas
+        pricedOption.options?[0].priceAmount = 40
+        #expect(GoOnlineMinimums.hasPrice(pricedOption))
+    }
+
+    @Test("Every service the rule counts goes on the page with a price or price on request, unless she hides it")
+    func publisherAgrees() {
+        let options = [
+            ServiceOption(name: "Short", minutes: 45, priceAmount: 70, position: 0),
+            ServiceOption(name: "Long", minutes: 75, position: 1)
+        ]
+        var plain = makeService(name: "Brows")
+        plain.priceAmount = 50
+        var from = makeService(name: "Cut")
+        from.durationMinutes = 0
+        from.options = options
+        var onRequest = makeService(name: "Peel")
+        onRequest.priceDisplay = .onRequest
+        let counted = GoOnlineMinimums.bookable([plain, from, onRequest])
+        #expect(counted.count == 3)
+        let published = PublishPayloads.publishedServices(counted)
+        #expect(published.allSatisfy { $0.price != nil && $0.durationMinutes > 0 })
+    }
+
     @Test("Missing items come in the order Go online opens them")
     func order() {
         let all = missing {
