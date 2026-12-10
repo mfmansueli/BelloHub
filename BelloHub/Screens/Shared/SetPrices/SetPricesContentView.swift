@@ -122,6 +122,8 @@ struct SetPricesContentView: View {
                     .accessibilityIdentifier("setPrices.priceError.\(index)")
             }
         }
+        // The card centers narrower rows; every row starts at its leading margin.
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)
         .accessibilityElement(children: .contain)

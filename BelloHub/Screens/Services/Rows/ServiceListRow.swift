@@ -43,16 +43,22 @@ struct ServiceListRow: View {
         let onDelete: () -> Void
         let onSetActive: (Bool) -> Void
 
+        // Delete leads a swipe (the full swipe) and ends a menu, where the destructive item goes last.
         var body: some View {
-            SwipeDeleteButton(
-                title: Text("services.delete.action"), place: place,
-                identifier: "services.deleteAction.\(service.id.uuidString)", action: onDelete
-            )
+            if place == .swipe { delete }
             Button { onSetActive(!service.isActive) } label: {
                 Text(service.isActive ? "services.switchOff" : "services.switchOn")
             }
             .tint(SwipePalette.positive)
             .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
+            if place == .menu { delete }
+        }
+
+        private var delete: some View {
+            SwipeDeleteButton(
+                title: Text("services.delete.action"), place: place,
+                identifier: "services.deleteAction.\(service.id.uuidString)", action: onDelete
+            )
         }
     }
 }

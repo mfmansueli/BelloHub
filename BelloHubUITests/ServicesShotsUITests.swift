@@ -145,7 +145,10 @@ final class ServicesShotsUITests: XCTestCase {
             format: "identifier BEGINSWITH %@", "addOns.row."
         )).firstMatch
         if app.scrollUntilVisible(addOn) {
+            app.swipeUp()
+            app.swipeUp()
             saveScreen(app, "\(prefix)-L12-end-of-list")
+            _ = app.scrollUpUntilVisible(addOn)
             addOn.tap()
             if app.textFields["addOnEditor.nameField"].waitToExist(timeout: 5) {
                 saveScreen(app, "\(prefix)-A1-add-on")

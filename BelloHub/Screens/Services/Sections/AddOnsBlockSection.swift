@@ -90,16 +90,19 @@ struct AddOnsBlockSection: View {
         .confirmationRow(addOn.id)
     }
 
+    /// Delete leads a swipe (the full swipe) and ends a menu, where the destructive item goes last.
     @ViewBuilder
     private func actions(for addOn: AddOn, place: SwipeDeleteButton.Place) -> some View {
-        SwipeDeleteButton(
+        let delete = SwipeDeleteButton(
             title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
         ) { onDelete(addOn) }
+        if place == .swipe { delete }
         Button { viewModel.setOffered(!addOn.isOffered, for: addOn) } label: {
             Text(addOn.isOffered ? "services.switchOff" : "services.switchOn")
         }
         .tint(SwipePalette.positive)
         .accessibilityIdentifier("addOns.activeAction.\(addOn.id.uuidString)")
+        if place == .menu { delete }
     }
 
     private var seeAll: some View {
