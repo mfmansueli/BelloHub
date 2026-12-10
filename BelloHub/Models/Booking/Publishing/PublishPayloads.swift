@@ -112,9 +112,11 @@ enum PublishPayloads {
         return Array(result.prefix(localeLimit))
     }
 
-    /// Active services, in her order. A service whose price she hides is still offered, only without a price.
+    /// The services her page lists, in her order: switched on and with the value their price mode needs
+    /// (`ServiceValue`, D256). A service whose price she hides is still offered, only without a price; one in "Show"
+    /// or "From" with no value stays off the page until it has one.
     static func offeredServices(_ services: [Service]) -> [Service] {
-        catalog(services).filter(\.isActive)
+        catalog(services).filter(ServiceValue.isListed)
     }
 
     static func catalog(_ services: [Service]) -> [Service] {

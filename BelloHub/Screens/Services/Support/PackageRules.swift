@@ -13,9 +13,8 @@ enum PackageRules {
     /// The intervals the form offers, in weeks.
     static let intervalOptions = [1, 2, 3, 4, 5, 6, 8, 12]
 
-    /// How the package price can show: like a service price, but never hidden (a package with no price says
-    /// "on request").
-    static let priceDisplayOptions: [PriceDisplay] = [.show, .startingFrom, .onRequest]
+    /// How the package price can show: the same four modes as a service (D260), so both share one price card.
+    static let priceDisplayOptions: [PriceDisplay] = [.show, .startingFrom, .onRequest, .hide]
 
     /// The services a package can be of: plain services, in her order.
     static func baseServices(among services: [Service]) -> [Service] {

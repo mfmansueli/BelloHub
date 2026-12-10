@@ -51,8 +51,27 @@ struct GoOnlineMinimumsTests {
         var noTime = makeService(name: "Lashes")
         noTime.priceAmount = 80
         noTime.durationMinutes = 0
+        var hidden = noPrice
+        hidden.priceDisplay = .hide
         #expect(GoOnlineMinimums.bookable([noPrice, noTime]).isEmpty)
         #expect(GoOnlineMinimums.bookable([onRequest]).map(\.id) == [onRequest.id])
+        // D257: "Don't show" needs no value.
+        #expect(GoOnlineMinimums.bookable([hidden]).map(\.id) == [hidden.id])
+    }
+
+    @Test("The services row says why none can be booked")
+    func servicesGap() {
+        var waiting = makeService(name: "Brows")
+        waiting.priceAmount = nil
+        var off = makeService(name: "Lashes")
+        off.priceAmount = 50
+        off.isActive = false
+        var priced = off
+        priced.isActive = true
+        #expect(GoOnlineMinimums.servicesGap([]) == .noServices)
+        #expect(GoOnlineMinimums.servicesGap([off]) == .allOff)
+        #expect(GoOnlineMinimums.servicesGap([waiting, off]) == .noValue)
+        #expect(GoOnlineMinimums.servicesGap([waiting, priced]) == nil)
     }
 
     @Test("A service with options counts by its options: a priced option and their minutes, as the page lists it")
