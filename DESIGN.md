@@ -2844,9 +2844,9 @@ One screen, native skeleton, the brand on top. From top to bottom:
   badges. A row with the chip opens the form with the price field in focus (E3, `ServiceEditorMode.opening`).
 - **Add-ons block** (last): rows read "Henna · +15 min · +$25 · with Brows" (`AddOnLine`, `AddOnRow`). The 30-add-on note
   goes under the block title. Each row opens the add-on form (A1); swipe or long press switches it off or on, deletes or
-  moves it. The Add-ons screen is gone; the Products row lives only in More.
+  moves it. In a long-press menu Delete is the last item; in a swipe it leads (the full swipe), for services and add-ons. The Add-ons screen is gone; the Products row lives only in More.
 - **Invitation (L3)**: while two or more switched-on services wait for a value, a card on top says "Your services came
-  with the basics" with "Set prices" (`services.invitation.setPricesButton`, `ServicesContentView.onSetPrices`).
+  with the basics" with "Set prices" (`services.invitation.setPricesButton`), which opens the Set prices sheet over the list. With one left, its row's chip says it alone.
 - **Price card (E1-E8, P1, `Screens/Shared/Pricing/PriceCard`)**: one card for services, packages and options. It holds
   Price (prompt "$0" in her currency; the chip beside it while it waits), then "How it shows on your page" (Show price,
   From, On request, Don't show; `.priceModeMenu`), then the live line "Clients see: …" (`.priceLine`,

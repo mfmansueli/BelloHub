@@ -31,3 +31,8 @@ Boards captured: L1, L3, L8, L10, L12, L14, V1, V2, V4, E1, E2, E3, E4, E5, E6, 
 - V3 (a price that is not a number): the number pad cannot type letters in the simulator; covered by `SetPricesViewModelTests`.
 - B4, B5, B6, O4, C4, C5, E16, L9, L13, P0–P2, W1–W5, N1: covered by their unit and UI tests (`GoOnlineInPlaceUITests`,
   `ServicesListUITests`, `PublishUITests`, `ServicesUITests`) and the component snapshot suites, not by this tour.
+
+## Re-run
+
+One re-run after the fix batch (pt-BR, light and dark, 81 shots): defects 1-4 are gone. ServicesShotsUITests,
+ServicesListUITests and ServicesDeleteToastUITests: 10 passed, 0 failed.
