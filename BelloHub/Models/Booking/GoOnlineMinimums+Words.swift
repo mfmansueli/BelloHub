@@ -42,21 +42,21 @@ extension GoOnlineMinimums.Item {
         case .noValue:
             LocalizedStringResource(
                 "bookingSettings.live.noValue",
-                defaultValue: "Online, but no switched-on service has a price. Clients can't book."
+                defaultValue: "Clients can't book until your services have prices."
             )
         case .allOff:
             LocalizedStringResource(
                 "bookingSettings.live.allOff",
-                defaultValue: "Online, but every service is switched off. Clients can't book."
+                defaultValue: "Clients can't book until you switch on a service."
             )
         case .noTime:
             LocalizedStringResource(
-                "bookingSettings.live.noTime", defaultValue: "Online, but no service has a time. Clients can't book."
+                "bookingSettings.live.noTime", defaultValue: "Clients can't book until a service has a duration."
             )
         case .noServices, nil:
             LocalizedStringResource(
                 "bookingSettings.live.noServices",
-                defaultValue: "Online, but you have no services yet. Clients can't book."
+                defaultValue: "Clients can't book until you add a service."
             )
         }
     }

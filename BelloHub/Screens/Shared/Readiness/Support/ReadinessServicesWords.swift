@@ -45,11 +45,13 @@ struct ReadinessServicesWords {
             self.init(count: nil, note: note, warning: true, status: .missing)
         case .allOff:
             let note = LocalizedStringResource(
-                "readiness.services.allOff", defaultValue: "Every service is switched off"
+                "readiness.services.allOff", defaultValue: "Switch on a service"
             )
             self.init(count: nil, note: note, warning: true, status: .missing)
         case .noTime:
-            let note = LocalizedStringResource("readiness.services.noTime", defaultValue: "Give a service its time")
+            let note = LocalizedStringResource(
+                "readiness.services.noTime", defaultValue: "Set how long a service takes"
+            )
             self.init(count: services.active, note: note, warning: true, status: .missing)
         }
     }

@@ -5972,7 +5972,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متوقفة"
+            "value" : "غير مفعّلة"
           }
         },
         "de" : {
@@ -48707,37 +48707,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "غير مفعّلة بعد · ينقص %lld"
+                  "value" : "غير مفعّلة بعد · العناصر الناقصة: %lld"
                 }
               }
             }
@@ -48803,13 +48803,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · falta %lld elemento"
+                  "value" : "Aún no está en línea · falta %lld paso"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · faltan %lld elementos"
+                  "value" : "Aún no está en línea · faltan %lld pasos"
                 }
               }
             }
@@ -48821,13 +48821,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · falta %lld elemento"
+                  "value" : "Aún no está en línea · falta %lld paso"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · faltan %lld elementos"
+                  "value" : "Aún no está en línea · faltan %lld pasos"
                 }
               }
             }
@@ -48839,13 +48839,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · falta %lld elemento"
+                  "value" : "Aún no está en línea · falta %lld paso"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Aún no está en línea · faltan %lld elementos"
+                  "value" : "Aún no está en línea · faltan %lld pasos"
                 }
               }
             }
@@ -48857,13 +48857,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pas encore en ligne · %lld élément manquant"
+                  "value" : "Pas encore en ligne · %lld étape restante"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pas encore en ligne · %lld éléments manquants"
+                  "value" : "Pas encore en ligne · %lld étapes restantes"
                 }
               }
             }
@@ -48905,13 +48905,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Non ancora online · manca %lld elemento"
+                  "value" : "Non ancora online · manca %lld passaggio"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Non ancora online · mancano %lld elementi"
+                  "value" : "Non ancora online · mancano %lld passaggi"
                 }
               }
             }
@@ -49346,85 +49346,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن جميع الخدمات متوقفة. لا يمكن للعملاء الحجز."
+            "value" : "لا يمكن للعملاء الحجز قبل تفعيل خدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber alle Leistungen sind ausgeschaltet. Deine Kundschaft kann nicht buchen."
+            "value" : "Deine Kundschaft kann erst buchen, wenn du eine Leistung einschaltest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but every service is switched off. Clients can't book."
+            "value" : "Clients can't book until you switch on a service."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but every service is switched off. Clients can't book."
+            "value" : "Clients can't book until you switch on a service."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero todos tus servicios están desactivados. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que actives un servicio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero todos tus servicios están desactivados. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que actives un servicio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero todos tus servicios están desactivados. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que actives un servicio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais toutes vos prestations sont désactivées. Vos clients ne peuvent pas réserver."
+            "value" : "Vos clients ne peuvent pas réserver tant qu’aucune prestation n’est activée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर सभी सेवाएँ बंद हैं। क्लाइंट बुक नहीं कर सकते।"
+            "value" : "जब तक आप कोई सेवा चालू नहीं करते, क्लाइंट बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi semua layanan nonaktif. Klien tidak bisa memesan."
+            "value" : "Klien baru bisa memesan setelah kamu mengaktifkan satu layanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma tutti i servizi sono disattivati. I clienti non possono prenotare."
+            "value" : "I clienti non possono prenotare finché non attivi un servizio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas todos os serviços estão desligados. Os clientes não conseguem agendar."
+            "value" : "Os clientes só conseguem agendar quando você ativar um serviço."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas todos os serviços estão desativados. Os clientes não conseguem marcar."
+            "value" : "Os clientes só conseguem marcar quando ativar um serviço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak tüm hizmetler kapalı. Müşteriler randevu alamıyor."
+            "value" : "Bir hizmeti açana kadar müşteriler randevu alamaz."
           }
         }
       }
@@ -49484,7 +49484,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके पेज में अभी %@ बाकी है।"
+            "value" : "आपके पेज के लिए अभी यह बाकी है: %@।"
           }
         },
         "id" : {
@@ -49496,19 +49496,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alla tua pagina manca ancora %@."
+            "value" : "Alla tua pagina manca ancora: %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página ainda precisa de %@."
+            "value" : "Ainda falta na sua página: %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página ainda precisa de %@."
+            "value" : "Ainda falta na sua página: %@."
           }
         },
         "tr" : {
@@ -49526,85 +49526,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن ليست لديك خدمات بعد. لا يمكن للعملاء الحجز."
+            "value" : "لا يمكن للعملاء الحجز قبل إضافة خدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber du hast noch keine Leistungen. Deine Kundschaft kann nicht buchen."
+            "value" : "Deine Kundschaft kann erst buchen, wenn du eine Leistung hinzufügst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but you have no services yet. Clients can't book."
+            "value" : "Clients can't book until you add a service."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but you have no services yet. Clients can't book."
+            "value" : "Clients can't book until you add a service."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero aún no tienes servicios. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que añadas un servicio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero aún no tienes servicios. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que agregues un servicio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero aún no tienes servicios. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que agregues un servicio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais vous n'avez encore aucune prestation. Vos clients ne peuvent pas réserver."
+            "value" : "Vos clients ne peuvent pas réserver tant que vous n’avez pas ajouté de prestation."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर अभी आपकी कोई सेवा नहीं है। क्लाइंट बुक नहीं कर सकते।"
+            "value" : "जब तक आप कोई सेवा नहीं जोड़ते, क्लाइंट बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi kamu belum punya layanan. Klien tidak bisa memesan."
+            "value" : "Klien baru bisa memesan setelah kamu menambahkan layanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma non hai ancora servizi. I clienti non possono prenotare."
+            "value" : "I clienti non possono prenotare finché non aggiungi un servizio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas você ainda não tem serviços. Os clientes não conseguem agendar."
+            "value" : "Os clientes só conseguem agendar quando você adicionar um serviço."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas ainda não tem serviços. Os clientes não conseguem marcar."
+            "value" : "Os clientes só conseguem marcar quando adicionar um serviço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak henüz hizmetiniz yok. Müşteriler randevu alamıyor."
+            "value" : "Bir hizmet ekleyene kadar müşteriler randevu alamaz."
           }
         }
       }
@@ -49616,175 +49616,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن لا توجد خدمة لها مدة. لا يمكن للعملاء الحجز."
+            "value" : "لا يمكن للعملاء الحجز قبل تحديد مدة خدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber keine Leistung hat eine Dauer. Deine Kundschaft kann nicht buchen."
+            "value" : "Deine Kundschaft kann erst buchen, wenn eine Leistung eine Dauer hat."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but no service has a time. Clients can't book."
+            "value" : "Clients can't book until a service has a duration."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but no service has a time. Clients can't book."
+            "value" : "Clients can't book until a service has a duration."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio tiene duración. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que un servicio tenga duración."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio tiene duración. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que un servicio tenga duración."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio tiene duración. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que un servicio tenga duración."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais aucune prestation n'a de durée. Vos clients ne peuvent pas réserver."
+            "value" : "Vos clients ne peuvent pas réserver tant qu’aucune prestation n’a de durée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर किसी सेवा का समय तय नहीं है। क्लाइंट बुक नहीं कर सकते।"
+            "value" : "जब तक किसी सेवा की अवधि तय नहीं होती, क्लाइंट बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi tidak ada layanan yang punya durasi. Klien tidak bisa memesan."
+            "value" : "Klien baru bisa memesan setelah ada layanan yang punya durasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma nessun servizio ha una durata. I clienti non possono prenotare."
+            "value" : "I clienti non possono prenotare finché un servizio non ha una durata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas nenhum serviço tem duração. Os clientes não conseguem agendar."
+            "value" : "Os clientes só conseguem agendar quando um serviço tiver duração."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas nenhum serviço tem duração. Os clientes não conseguem marcar."
+            "value" : "Os clientes só conseguem marcar quando um serviço tiver duração."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak hiçbir hizmetin süresi yok. Müşteriler randevu alamıyor."
+            "value" : "Bir hizmete süre ekleyene kadar müşteriler randevu alamaz."
           }
         }
       }
     },
     "bookingSettings.live.noValue" : {
-      "comment" : "Booking page, a page already online where no switched-on service has a price (B6, D256): clients cannot book. One line with 'See what's missing', which opens Services.",
+      "comment" : "Booking page, a page already online where no switched-on service has a price (B6, D256): clients cannot book. One line with 'See what's missing', which opens Services. The link card above already says the page is online, so the line gives only who can't book and the one thing that opens bookings.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن لا توجد خدمة مفعّلة لها سعر. لا يمكن للعملاء الحجز."
+            "value" : "لا يمكن للعملاء الحجز قبل تحديد أسعار خدماتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber keine aktive Leistung hat einen Preis. Deine Kundschaft kann nicht buchen."
+            "value" : "Deine Kundschaft kann erst buchen, wenn deine Leistungen Preise haben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but no switched-on service has a price. Clients can't book."
+            "value" : "Clients can't book until your services have prices."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but no switched-on service has a price. Clients can't book."
+            "value" : "Clients can't book until your services have prices."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio activo tiene precio. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que tus servicios tengan precio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio activo tiene precio. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que tus servicios tengan precio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio activo tiene precio. Tus clientes no pueden reservar."
+            "value" : "Tus clientes no pueden reservar hasta que tus servicios tengan precio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais aucune prestation active n'a de prix. Vos clients ne peuvent pas réserver."
+            "value" : "Vos clients ne peuvent pas réserver tant que vos prestations n’ont pas de prix."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर किसी चालू सेवा की कीमत नहीं है। क्लाइंट बुक नहीं कर सकते।"
+            "value" : "जब तक आपकी सेवाओं की कीमतें तय नहीं होतीं, क्लाइंट बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi tidak ada layanan aktif yang punya harga. Klien tidak bisa memesan."
+            "value" : "Klien baru bisa memesan setelah layananmu punya harga."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma nessun servizio attivo ha un prezzo. I clienti non possono prenotare."
+            "value" : "I clienti non possono prenotare finché i tuoi servizi non hanno un prezzo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas nenhum serviço ligado tem valor. Os clientes não conseguem agendar."
+            "value" : "Os clientes só conseguem agendar quando seus serviços tiverem valor."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas nenhum serviço ativo tem preço. Os clientes não conseguem marcar."
+            "value" : "Os clientes só conseguem marcar quando os seus serviços tiverem preço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak açık hiçbir hizmetin fiyatı yok. Müşteriler randevu alamıyor."
+            "value" : "Hizmetlerinize fiyat ekleyene kadar müşteriler randevu alamaz."
           }
         }
       }
@@ -49799,37 +49799,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "ينقص %lld لتفعيل الصفحة"
+                  "value" : "العناصر الناقصة لتفعيل الصفحة: %lld"
                 }
               }
             }
@@ -49895,13 +49895,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Falta %lld elemento para ponerte en línea"
+                  "value" : "Te falta %lld paso para ponerte en línea"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Faltan %lld elementos para ponerte en línea"
+                  "value" : "Te faltan %lld pasos para ponerte en línea"
                 }
               }
             }
@@ -49913,13 +49913,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Falta %lld elemento para ponerte en línea"
+                  "value" : "Te falta %lld paso para ponerte en línea"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Faltan %lld elementos para ponerte en línea"
+                  "value" : "Te faltan %lld pasos para ponerte en línea"
                 }
               }
             }
@@ -49931,13 +49931,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Falta %lld elemento para ponerte en línea"
+                  "value" : "Te falta %lld paso para ponerte en línea"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Faltan %lld elementos para ponerte en línea"
+                  "value" : "Te faltan %lld pasos para ponerte en línea"
                 }
               }
             }
@@ -49949,13 +49949,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Il manque %lld élément pour passer en ligne"
+                  "value" : "Encore %lld étape avant de passer en ligne"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Il manque %lld éléments pour passer en ligne"
+                  "value" : "Encore %lld étapes avant de passer en ligne"
                 }
               }
             }
@@ -49985,7 +49985,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Kurang %lld hal untuk online"
+                  "value" : "Masih kurang %lld hal untuk online"
                 }
               }
             }
@@ -49997,13 +49997,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Manca %lld elemento per andare online"
+                  "value" : "Manca %lld passaggio per andare online"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Mancano %lld elementi per andare online"
+                  "value" : "Mancano %lld passaggi per andare online"
                 }
               }
             }
@@ -217850,7 +217850,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المنطقة التي تخدمها"
+            "value" : "منطقة الخدمة"
           }
         },
         "de" : {
@@ -217892,7 +217892,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la zone que vous couvrez"
+            "value" : "votre zone d’intervention"
           }
         },
         "hi" : {
@@ -217910,7 +217910,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "la zona che copri"
+            "value" : "la zona in cui ti sposti"
           }
         },
         "pt-BR" : {
@@ -217922,7 +217922,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a zona que cobre"
+            "value" : "a zona onde atende"
           }
         },
         "tr" : {
@@ -217988,7 +217988,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके समय"
+            "value" : "आपके काम के घंटे"
           }
         },
         "id" : {
@@ -218036,7 +218036,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "deinen Link"
+            "value" : "dein Link"
           }
         },
         "en" : {
@@ -218084,7 +218084,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "link-mu"
+            "value" : "tautanmu"
           }
         },
         "it" : {
@@ -218126,7 +218126,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "deinen Namen"
+            "value" : "dein Name"
           }
         },
         "en" : {
@@ -218396,7 +218396,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sehen, was fehlt"
+            "value" : "Fehlendes anzeigen"
           }
         },
         "en" : {
@@ -232496,7 +232496,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Preise deiner Leistungen fest. Dann geh einfach online."
+            "value" : "Lege die Preise deiner Leistungen fest. Danach kannst du online gehen."
           }
         },
         "en" : {
@@ -232514,25 +232514,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pon los precios de tus servicios. Luego solo ponte en línea."
+            "value" : "Pon los precios de tus servicios. Después, ya puedes ponerte en línea."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pon los precios de tus servicios. Luego solo ponte en línea."
+            "value" : "Pon los precios de tus servicios. Después, ya puedes ponerte en línea."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pon los precios de tus servicios. Luego solo ponte en línea."
+            "value" : "Pon los precios de tus servicios. Después, ya puedes ponerte en línea."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fixez les prix de vos prestations. Il ne restera plus qu'à passer en ligne."
+            "value" : "Fixez les prix de vos prestations. Il ne restera plus qu’à passer en ligne."
           }
         },
         "hi" : {
@@ -232550,13 +232550,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Imposta i prezzi dei tuoi servizi. Poi basta andare online."
+            "value" : "Imposta i prezzi dei tuoi servizi. Poi ti basta andare online."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os valores dos seus serviços. Depois é só entrar no ar."
+            "value" : "Coloque os valores dos seus serviços. Depois é só entrar no ar."
           }
         },
         "pt-PT" : {
@@ -232568,7 +232568,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetlerinizin fiyatlarını belirleyin. Sonra tek yapmanız gereken yayına girmek."
+            "value" : "Hizmetlerinizin fiyatlarını belirleyin. Sonra sayfanızı yayına almanız yeterli."
           }
         }
       }
@@ -284582,7 +284582,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क़ीमत, फ़ॉलो-अप, तस्वीरें और बाद की देखभाल आप बाद में सेवाएँ में बदल सकते हैं।"
+            "value" : "कीमत, फ़ॉलो-अप, फ़ोटो और ट्रीटमेंट के बाद की देखभाल आप बाद में सेवाएँ में बदल सकते हैं।"
           }
         },
         "id" : {
@@ -284606,13 +284606,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode ajustar o preço, o seguimento, as fotografias e os cuidados depois, em Serviços."
+            "value" : "Pode ajustar o preço, o seguimento, as fotos e os cuidados depois, em Serviços."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatı, kontrolü, fotoğrafları ve bakım sonrasını daha sonra Hizmetler'de ayarlayabilirsiniz."
+            "value" : "Fiyatı, takibi, fotoğrafları ve bakım önerilerini daha sonra Hizmetler’de ayarlayabilirsiniz."
           }
         }
       }
@@ -285944,7 +285944,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क़ीमतें और बाकी जानकारी आप बाद में सेवाएँ में बदल सकते हैं।"
+            "value" : "कीमतें और बाकी जानकारी आप बाद में सेवाएँ में बदल सकते हैं।"
           }
         },
         "id" : {
@@ -285974,7 +285974,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatları ve ayrıntıları daha sonra Hizmetler'de ayarlayabilirsiniz."
+            "value" : "Fiyatları ve ayrıntıları daha sonra Hizmetler’de ayarlayabilirsiniz."
           }
         }
       }
@@ -326204,85 +326204,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن لا توجد خدمة قابلة للحجز، لذا لا يمكن للعملاء الحجز."
+            "value" : "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز قبل وجود خدمة مفعّلة لها سعر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber keine Leistung ist buchbar, deshalb kann deine Kundschaft nicht buchen."
+            "value" : "Online, aber deine Kundschaft kann erst buchen, wenn eine Leistung eingeschaltet ist und einen Preis hat."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but no service can be booked, so clients can't book."
+            "value" : "Online, but clients can't book until a service is switched on and has a price."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but no service can be booked, so clients can't book."
+            "value" : "Online, but clients can't book until a service is switched on and has a price."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio se puede reservar, así que tus clientes no pueden reservar."
+            "value" : "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio se puede reservar, así que tus clientes no pueden reservar."
+            "value" : "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero ningún servicio se puede reservar, así que tus clientes no pueden reservar."
+            "value" : "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais aucune prestation n'est réservable : vos clients ne peuvent pas réserver."
+            "value" : "En ligne, mais vos clients ne peuvent pas réserver tant qu’aucune prestation n’est activée avec un prix."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर कोई सेवा बुक नहीं हो सकती, इसलिए क्लाइंट बुक नहीं कर सकते।"
+            "value" : "ऑनलाइन है, पर जब तक कोई सेवा चालू न हो और उसकी कीमत तय न हो, क्लाइंट बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi tidak ada layanan yang bisa dipesan, jadi klien tidak bisa memesan."
+            "value" : "Online, tapi klien baru bisa memesan setelah ada layanan yang aktif dan punya harga."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma nessun servizio è prenotabile, quindi i clienti non possono prenotare."
+            "value" : "Online, ma i clienti non possono prenotare finché un servizio non è attivo e con un prezzo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas nenhum serviço pode ser agendado, então os clientes não conseguem agendar."
+            "value" : "No ar, mas os clientes só conseguem agendar quando um serviço estiver ativo e com valor."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas nenhum serviço pode ser marcado, por isso os clientes não conseguem marcar."
+            "value" : "Online, mas os clientes só conseguem marcar quando um serviço estiver ativo e com preço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak randevu alınabilecek hizmet yok, bu yüzden müşteriler randevu alamıyor."
+            "value" : "Yayında, ancak açık ve fiyatı olan bir hizmet olmadan müşteriler randevu alamaz."
           }
         }
       }
@@ -327548,91 +327548,91 @@
       }
     },
     "publish.status.cantBook" : {
-      "comment" : "The status line on the link card and Share your link for a live page that takes no bookings because no service can be booked (switched off or waiting for a price).",
+      "comment" : "The status line on the link card and Share your link for a live page that takes no bookings because no service can be booked (switched off or waiting for a price). Short: the reason and the way out are on the line or notice next to it, so it never claims which.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز: لا توجد خدمة قابلة للحجز بعد."
+            "value" : "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز بعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, aber deine Kundschaft kann nicht buchen: Noch ist keine Leistung buchbar."
+            "value" : "Online, aber deine Kundschaft kann noch nicht buchen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, but clients can't book: no service can be booked yet."
+            "value" : "Online, but clients can't book yet."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, but clients can't book: no service can be booked yet."
+            "value" : "Online, but clients can't book yet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes no pueden reservar: aún ningún servicio se puede reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes no pueden reservar: aún ningún servicio se puede reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, pero tus clientes no pueden reservar: aún ningún servicio se puede reservar."
+            "value" : "En línea, pero tus clientes aún no pueden reservar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais vos clients ne peuvent pas réserver : aucune prestation n'est encore réservable."
+            "value" : "En ligne, mais vos clients ne peuvent pas encore réserver."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, पर क्लाइंट बुक नहीं कर सकते: अभी कोई सेवा बुक नहीं हो सकती।"
+            "value" : "ऑनलाइन है, पर क्लाइंट अभी बुक नहीं कर सकते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tapi klien tidak bisa memesan: belum ada layanan yang bisa dipesan."
+            "value" : "Online, tapi klien belum bisa memesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma i clienti non possono prenotare: nessun servizio è ancora prenotabile."
+            "value" : "Online, ma i clienti non possono ancora prenotare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, mas os clientes não conseguem agendar: nenhum serviço pode ser agendado ainda."
+            "value" : "No ar, mas os clientes ainda não conseguem agendar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, mas os clientes não conseguem marcar: ainda nenhum serviço pode ser marcado."
+            "value" : "Online, mas os clientes ainda não conseguem marcar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayında, ancak müşteriler randevu alamıyor: henüz randevu alınabilecek hizmet yok."
+            "value" : "Yayında, ancak müşteriler henüz randevu alamıyor."
           }
         }
       }
@@ -335204,7 +335204,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُرجى إضافة اسمك أو اسم نشاطك"
+            "value" : "يمكن إضافة اسمك أو اسم نشاطك التجاري"
           }
         },
         "de" : {
@@ -335744,85 +335744,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جميع الخدمات متوقفة"
+            "value" : "تفعيل خدمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle Leistungen sind ausgeschaltet"
+            "value" : "Schalte eine Leistung ein"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every service is switched off"
+            "value" : "Switch on a service"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Every service is switched off"
+            "value" : "Switch on a service"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos tus servicios están desactivados"
+            "value" : "Activa un servicio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos tus servicios están desactivados"
+            "value" : "Activa un servicio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos tus servicios están desactivados"
+            "value" : "Activa un servicio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes vos prestations sont désactivées"
+            "value" : "Activez une prestation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी सेवाएँ बंद हैं"
+            "value" : "कोई सेवा चालू करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua layanan nonaktif"
+            "value" : "Aktifkan satu layanan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tutti i servizi sono disattivati"
+            "value" : "Attiva un servizio"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os serviços estão desligados"
+            "value" : "Ative um serviço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os serviços estão desativados"
+            "value" : "Ative um serviço"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tüm hizmetler kapalı"
+            "value" : "Bir hizmeti açın"
           }
         }
       }
@@ -336122,19 +336122,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Dauer einer Leistung fest"
+            "value" : "Lege die Dauer einer Leistung fest"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Give a service its time"
+            "value" : "Set how long a service takes"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Give a service its time"
+            "value" : "Set how long a service takes"
           }
         },
         "es" : {
@@ -336158,13 +336158,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indiquez la durée d'une prestation"
+            "value" : "Indiquez la durée d’une prestation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी सेवा का समय तय करें"
+            "value" : "किसी सेवा की अवधि तय करें"
           }
         },
         "id" : {
@@ -336302,7 +336302,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Preise fest, bevor du online gehst"
+            "value" : "Lege die Preise fest, bevor du online gehst"
           }
         },
         "en" : {
@@ -336362,7 +336362,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os valores antes de entrar no ar"
+            "value" : "Coloque os valores antes de entrar no ar"
           }
         },
         "pt-PT" : {
@@ -336431,13 +336431,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Leg den Preis für %lld weitere fest, wann du willst"
+                  "value" : "Lege den Preis für %lld weitere Leistung fest, wann du willst"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Leg die Preise für %lld weitere fest, wann du willst"
+                  "value" : "Lege die Preise für %lld weitere Leistungen fest, wann du willst"
                 }
               }
             }
@@ -336485,13 +336485,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon el precio de %lld más cuando quieras"
+                  "value" : "Pon el precio de %lld servicio más cuando quieras"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon los precios de los otros %lld cuando quieras"
+                  "value" : "Pon los precios de otros %lld servicios cuando quieras"
                 }
               }
             }
@@ -336503,13 +336503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon el precio de %lld más cuando quieras"
+                  "value" : "Pon el precio de %lld servicio más cuando quieras"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon los precios de los otros %lld cuando quieras"
+                  "value" : "Pon los precios de otros %lld servicios cuando quieras"
                 }
               }
             }
@@ -336521,13 +336521,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon el precio de %lld más cuando quieras"
+                  "value" : "Pon el precio de %lld servicio más cuando quieras"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Pon los precios de los otros %lld cuando quieras"
+                  "value" : "Pon los precios de otros %lld servicios cuando quieras"
                 }
               }
             }
@@ -336539,13 +336539,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Fixez le prix de %lld autre quand vous voulez"
+                  "value" : "Fixez le prix de %lld autre prestation quand vous voulez"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Fixez les prix des %lld autres quand vous voulez"
+                  "value" : "Fixez les prix de %lld autres prestations quand vous voulez"
                 }
               }
             }
@@ -336587,13 +336587,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Imposta il prezzo di altri %lld quando vuoi"
+                  "value" : "Imposta il prezzo di %lld altro servizio quando vuoi"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Imposta i prezzi degli altri %lld quando vuoi"
+                  "value" : "Imposta i prezzi di altri %lld servizi quando vuoi"
                 }
               }
             }
@@ -336605,19 +336605,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Defina o valor de mais %lld quando quiser"
+                  "value" : "Coloque o valor de mais %lld serviço quando quiser"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Defina os valores dos outros %lld quando quiser"
+                  "value" : "Coloque os valores de mais %lld serviços quando quiser"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Defina os valores dos outros %lld quando quiser"
+                  "value" : "Coloque os valores de mais %lld serviços quando quiser"
                 }
               }
             }
@@ -336629,13 +336629,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Defina o preço de mais %lld quando quiser"
+                  "value" : "Defina o preço de mais %lld serviço quando quiser"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Defina os preços dos outros %lld quando quiser"
+                  "value" : "Defina os preços de mais %lld serviços quando quiser"
                 }
               }
             }
@@ -336674,7 +336674,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Preise deiner Leistungen fest"
+            "value" : "Lege die Preise deiner Leistungen fest"
           }
         },
         "en" : {
@@ -336734,7 +336734,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os valores dos seus serviços"
+            "value" : "Coloque os valores dos seus serviços"
           }
         },
         "pt-PT" : {
@@ -374252,7 +374252,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متوقفة"
+            "value" : "غير مفعّلة"
           }
         },
         "de" : {
@@ -379244,7 +379244,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Preise fest und pass den Rest an: Folgetermin, Fotos, Nachsorge."
+            "value" : "Lege die Preise fest und passe den Rest an: Folgetermin, Fotos, Nachsorge."
           }
         },
         "en" : {
@@ -379304,7 +379304,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os valores e ajuste o que quiser: retorno, fotos, cuidados pós-atendimento."
+            "value" : "Coloque os valores e ajuste o que quiser: retorno, fotos, cuidados pós-atendimento."
           }
         },
         "pt-PT" : {
@@ -379394,7 +379394,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir valores"
+            "value" : "Colocar valores"
           }
         },
         "pt-PT" : {
@@ -384122,7 +384122,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متوقفة"
+            "value" : "غير مفعّلة"
           }
         },
         "de" : {
@@ -391184,7 +391184,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Leistungen konnten nicht geöffnet werden. Entsperre dein iPhone und versuch es noch mal."
+            "value" : "Deine Leistungen konnten nicht geöffnet werden. Entsperre dein iPhone und versuche es erneut."
           }
         },
         "en" : {
@@ -391220,25 +391220,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ouvrir vos prestations. Déverrouillez votre iPhone et réessayez."
+            "value" : "Impossible d’ouvrir vos prestations. Déverrouillez votre iPhone et réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी सेवाएँ नहीं खुल सकीं। iPhone अनलॉक करके फिर कोशिश करें।"
+            "value" : "आपकी सेवाएँ नहीं खुल सकीं। iPhone अनलॉक करें और फिर कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layananmu tidak bisa dibuka. Buka kunci iPhone-mu lalu coba lagi."
+            "value" : "Layananmu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile aprire i tuoi servizi. Sblocca l'iPhone e riprova."
+            "value" : "Impossibile aprire i tuoi servizi. Sblocca l’iPhone e riprova."
           }
         },
         "pt-BR" : {
@@ -391250,103 +391250,103 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir os seus serviços. Desbloqueie o iPhone e tente novamente."
+            "value" : "Não foi possível abrir os seus serviços. Desbloqueie o iPhone e tente de novo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetleriniz açılamadı. iPhone'unuzun kilidini açıp tekrar deneyin."
+            "value" : "Hizmetleriniz açılamadı. iPhone’unuzun kilidini açıp tekrar deneyin."
           }
         }
       }
     },
     "setPrices.footnote" : {
-      "comment" : "Set prices (V1): the footnote with the other way out. Keep the quoted mode equal to services.priceMode.onRequest in each language.",
+      "comment" : "Set prices (V1): the footnote with the other way out. Keep the quoted mode equal to services.priceCard.mode.onRequest (the option she picks under How it shows on your page) in each language.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تفضّل الاتفاق على السعر مع كل عميل؟ يمكن فتح الخدمة واختيار «السعر عند الطلب»."
+            "value" : "للاتفاق على السعر مع كل عميل: يمكن فتح الخدمة واختيار «عند الطلب»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lieber den Preis mit der Kundschaft absprechen? Öffne die Leistung und wähle „Preis auf Anfrage“."
+            "value" : "Lieber den Preis jeweils persönlich absprechen? Öffne die Leistung und wähle „Auf Anfrage“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rather agree on the price with each client? Open the service and choose “Price on request”."
+            "value" : "Rather agree on the price with each client? Open the service and choose “On request”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rather agree on the price with each client? Open the service and choose “Price on request”."
+            "value" : "Rather agree on the price with each client? Open the service and choose “On request”."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Prefieres acordarlo con cada cliente? Abre el servicio y elige “Precio bajo consulta”."
+            "value" : "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Prefieres acordarlo con cada cliente? Abre el servicio y elige “Precio bajo consulta”."
+            "value" : "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Prefieres acordarlo con cada cliente? Abre el servicio y elige “Precio bajo consulta”."
+            "value" : "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Prix sur demande »."
+            "value" : "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट से कीमत तय करना पसंद है? सेवा खोलें और “कीमत पूछने पर” चुनें।"
+            "value" : "हर क्लाइंट से कीमत तय करना पसंद है? सेवा खोलें और “पूछने पर” चुनें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lebih suka menyepakati harga dengan klien? Buka layanannya dan pilih “Harga sesuai permintaan”."
+            "value" : "Lebih suka menyepakati harga dengan tiap klien? Buka layanannya dan pilih “Sesuai permintaan”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preferisci concordarlo con ogni cliente? Apri il servizio e scegli “Prezzo su richiesta”."
+            "value" : "Preferisci concordare il prezzo con ogni cliente? Apri il servizio e scegli “Su richiesta”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prefere combinar com o cliente? Abra o serviço e escolha “Preço sob consulta”."
+            "value" : "Prefere combinar o valor com cada cliente? Abra o serviço e escolha “Sob consulta”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prefere combinar com o cliente? Abra o serviço e escolha “Preço sob consulta”."
+            "value" : "Prefere combinar o preço com cada cliente? Abra o serviço e escolha “Sob consulta”."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatı müşteriyle konuşmayı mı tercih edersiniz? Hizmeti açın ve “Fiyat sorulunca” seçin."
+            "value" : "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmeti açın ve “Talep üzerine” seçeneğini seçin."
           }
         }
       }
@@ -391364,7 +391364,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib den Preis jeder Leistung ein. Was leer bleibt, bleibt „Kein Preis“."
+            "value" : "Gib den Preis jeder Leistung ein. Leere Felder bleiben bei „Kein Preis“."
           }
         },
         "en" : {
@@ -391382,31 +391382,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe el precio de cada servicio. Lo que quede vacío sigue “Sin precio”."
+            "value" : "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe el precio de cada servicio. Lo que quede vacío sigue “Sin precio”."
+            "value" : "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe el precio de cada servicio. Lo que quede vacío sigue “Sin precio”."
+            "value" : "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisissez le prix de chaque prestation. Ce qui reste vide reste « Sans prix »."
+            "value" : "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर सेवा की कीमत लिखें। जो खाली रहेगा, वह “कीमत नहीं” ही रहेगा।"
+            "value" : "हर सेवा की कीमत लिखें। जो खाली रहेगा, उस पर “कीमत बाकी” दिखेगा।"
           }
         },
         "id" : {
@@ -391604,7 +391604,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir valores"
+            "value" : "Colocar valores"
           }
         },
         "pt-PT" : {
@@ -391784,7 +391784,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir valores"
+            "value" : "Colocar valores"
           }
         },
         "pt-PT" : {
@@ -418652,7 +418652,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preise gesichert"
+            "value" : "Preise gespeichert"
           }
         },
         "en" : {
@@ -418700,7 +418700,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Harga disimpan"
+            "value" : "Harga tersimpan"
           }
         },
         "it" : {
@@ -432668,7 +432668,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कीमत नहीं"
+            "value" : "कीमत बाकी"
           }
         },
         "id" : {

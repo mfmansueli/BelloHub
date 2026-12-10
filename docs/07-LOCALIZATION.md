@@ -1577,6 +1577,33 @@ and on a tr form line without *doldur*. The web style check now also reads the l
 which is how the es times and the ar hint were caught. No native person has reviewed these texts; every one stays
 `needs_review`.
 
+### 4.27 Services: going online and Set prices (LANG-59, copywriter, decided 2026-12-10)
+
+**LANG-59: the copy pass over the services build (D256 to D262).** Batches `w10-services-booking.json` and
+`services-onboarding.json`, with the rows of `w10-services-editor.json` and `s5-services.json` that must read the same.
+
+- **pt-BR *colocar*, not *definir*, for prices** (the canvas flag): *Colocar valores* (the Home button, the Services
+  invitation and the sheet's title), *Coloque os valores…*; it is how she says it ("já colocou os valores?") and the
+  editor already says *quando você colocar o valor*. *Definir* stays for a duration and a day. pt-PT keeps *Definir preços*.
+- ***opcional*** stays in the private price's label: the app's form word (28 rows), shorter than *se quiser*.
+- **The client stays plural** (*Os clientes veem*, LANG-01); never *A cliente vê*. *Como aparece na sua página* stays
+  as the picker's label; *Na sua página: %@* is the add-on's line.
+- **A quoted control quotes the control**: the Set prices footnote names the picker option of
+  `services.priceCard.mode.onRequest` (en *On request*, pt *Sob consulta*, es *Bajo consulta*, de *Auf Anfrage*).
+- **The list of what is missing (`goOnline.missing.*`) fits both frames** (`home.pageOffline.missing`,
+  `bookingSettings.live.needs`): nothing before the slot needs a contraction or a case. pt *Ainda falta na sua página:
+  %@.*, it *Alla tua pagina manca ancora: %@.*, hi *…अभी यह बाकी है: %@।*; de nouns in the nominative (*dein Name*,
+  *dein Link*); id *tautanmu*; hi hours *आपके काम के घंटे*; ar *منطقة الخدمة* (no second-person imperfect).
+- **A count of missing items is steps where *element* sounds technical**: es *paso(s)*, it *passaggio/passaggi*, fr
+  *étape(s)*; ar avoids number agreement with *العناصر الناقصة: %lld*.
+- **A live page that takes no bookings**: the link card says only *Online, but clients can't book yet*; the line under
+  it says who can't book and the one way out (*Clients can't book until you switch on a service*), never "Online" twice.
+- **A switched-off service is *Desativado / ativar*** in pt-BR (never *desligado*), and ar *غير مفعّلة* (§4.7) in the
+  row, the badge and the readiness lines. hi duration is *अवधि* (LANG-50) and the price *कीमत* without nukta; the amber
+  chip is *कीमत बाकी*. de imperatives keep the -e (*Lege … fest*, *passe … an*); de saved is *gespeichert*.
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

@@ -51,9 +51,9 @@ struct PublishStatusTextTests {
     func linkAfterGoLive() {
         #expect(link(.stopped) == "Offline. Your link says you're not taking bookings.")
         // Switched off or waiting for a value (D256): the words never claim which, the page's line does.
-        #expect(link(.blocked(.needsService)) == "Online, but clients can't book: no service can be booked yet.")
+        #expect(link(.blocked(.needsService)) == "Online, but clients can't book yet.")
         let blocked = PublishStatusText.blocked(.needsService).resolved(in: english)
-        #expect(blocked.contains("no service can be booked"))
+        #expect(blocked.contains("switched on and has a price"))
     }
 
     @Test("The link card says preview until online, and never claims a working link it does not have")

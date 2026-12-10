@@ -27,7 +27,7 @@
    "Kein Preis",
    "Fiyat yok",
    "Tanpa harga",
-   "कीमत नहीं",
+   "कीमत बाकी",
    "بلا سعر"
   ],
   [
@@ -40,7 +40,7 @@
    "tu nombre",
    "il tuo nome",
    "votre nom",
-   "deinen Namen",
+   "dein Name",
    "adınız",
    "namamu",
    "आपका नाम",
@@ -56,9 +56,9 @@
    "tu enlace",
    "il tuo link",
    "votre lien",
-   "deinen Link",
+   "dein Link",
    "bağlantınız",
-   "link-mu",
+   "tautanmu",
    "आपका लिंक",
    "رابطك"
   ],
@@ -107,7 +107,7 @@
    "deine Zeiten",
    "çalışma saatleriniz",
    "jam kerjamu",
-   "आपके समय",
+   "आपके काम के घंटे",
    "ساعات عملك"
   ],
   [
@@ -131,96 +131,96 @@
    "Same list as goOnline.missing.name: she only does home visits and the area she covers is missing.",
    "the area you cover",
    "a região que você atende",
-   "a zona que cobre",
+   "a zona onde atende",
    "la zona que cubres",
    "la zona que cubres",
-   "la zona che copri",
-   "la zone que vous couvrez",
+   "la zona in cui ti sposti",
+   "votre zone d’intervention",
    "dein Einsatzgebiet",
    "hizmet verdiğiniz bölge",
    "area layananmu",
    "आपका सेवा क्षेत्र",
-   "المنطقة التي تخدمها"
+   "منطقة الخدمة"
   ],
   [
    "bookingSettings.live.needs",
    "Booking page, a page already online that misses a required item other than services (B6, D215: never taken offline). One line with 'See what's missing'. %@ is one item from the goOnline.missing.* list ('your hours').",
    "Your page still needs %@.",
-   "Sua página ainda precisa de %@.",
-   "A sua página ainda precisa de %@.",
+   "Ainda falta na sua página: %@.",
+   "Ainda falta na sua página: %@.",
    "A tu página aún le falta %@.",
    "A tu página aún le falta %@.",
-   "Alla tua pagina manca ancora %@.",
+   "Alla tua pagina manca ancora: %@.",
    "Il manque encore à votre page : %@.",
    "Deiner Seite fehlt noch: %@.",
    "Sayfanızda hâlâ eksik: %@.",
    "Halamanmu masih perlu %@.",
-   "आपके पेज में अभी %@ बाकी है।",
+   "आपके पेज के लिए अभी यह बाकी है: %@।",
    "لا تزال صفحتك بحاجة إلى %@."
   ],
   [
    "bookingSettings.live.noValue",
-   "Booking page, a page already online where no switched-on service has a price (B6, D256): clients cannot book. One line with 'See what's missing', which opens Services.",
-   "Online, but no switched-on service has a price. Clients can't book.",
-   "No ar, mas nenhum serviço ligado tem valor. Os clientes não conseguem agendar.",
-   "Online, mas nenhum serviço ativo tem preço. Os clientes não conseguem marcar.",
-   "En línea, pero ningún servicio activo tiene precio. Tus clientes no pueden reservar.",
-   "En línea, pero ningún servicio activo tiene precio. Tus clientes no pueden reservar.",
-   "Online, ma nessun servizio attivo ha un prezzo. I clienti non possono prenotare.",
-   "En ligne, mais aucune prestation active n'a de prix. Vos clients ne peuvent pas réserver.",
-   "Online, aber keine aktive Leistung hat einen Preis. Deine Kundschaft kann nicht buchen.",
-   "Yayında, ancak açık hiçbir hizmetin fiyatı yok. Müşteriler randevu alamıyor.",
-   "Online, tapi tidak ada layanan aktif yang punya harga. Klien tidak bisa memesan.",
-   "ऑनलाइन है, पर किसी चालू सेवा की कीमत नहीं है। क्लाइंट बुक नहीं कर सकते।",
-   "الصفحة مفعّلة، لكن لا توجد خدمة مفعّلة لها سعر. لا يمكن للعملاء الحجز."
+   "Booking page, a page already online where no switched-on service has a price (B6, D256): clients cannot book. One line with 'See what's missing', which opens Services. The link card above already says the page is online, so the line gives only who can't book and the one thing that opens bookings.",
+   "Clients can't book until your services have prices.",
+   "Os clientes só conseguem agendar quando seus serviços tiverem valor.",
+   "Os clientes só conseguem marcar quando os seus serviços tiverem preço.",
+   "Tus clientes no pueden reservar hasta que tus servicios tengan precio.",
+   "Tus clientes no pueden reservar hasta que tus servicios tengan precio.",
+   "I clienti non possono prenotare finché i tuoi servizi non hanno un prezzo.",
+   "Vos clients ne peuvent pas réserver tant que vos prestations n’ont pas de prix.",
+   "Deine Kundschaft kann erst buchen, wenn deine Leistungen Preise haben.",
+   "Hizmetlerinize fiyat ekleyene kadar müşteriler randevu alamaz.",
+   "Klien baru bisa memesan setelah layananmu punya harga.",
+   "जब तक आपकी सेवाओं की कीमतें तय नहीं होतीं, क्लाइंट बुक नहीं कर सकते।",
+   "لا يمكن للعملاء الحجز قبل تحديد أسعار خدماتك."
   ],
   [
    "bookingSettings.live.allOff",
    "Booking page, a page already online whose services are all switched off (B6). Same line as bookingSettings.live.noValue.",
-   "Online, but every service is switched off. Clients can't book.",
-   "No ar, mas todos os serviços estão desligados. Os clientes não conseguem agendar.",
-   "Online, mas todos os serviços estão desativados. Os clientes não conseguem marcar.",
-   "En línea, pero todos tus servicios están desactivados. Tus clientes no pueden reservar.",
-   "En línea, pero todos tus servicios están desactivados. Tus clientes no pueden reservar.",
-   "Online, ma tutti i servizi sono disattivati. I clienti non possono prenotare.",
-   "En ligne, mais toutes vos prestations sont désactivées. Vos clients ne peuvent pas réserver.",
-   "Online, aber alle Leistungen sind ausgeschaltet. Deine Kundschaft kann nicht buchen.",
-   "Yayında, ancak tüm hizmetler kapalı. Müşteriler randevu alamıyor.",
-   "Online, tapi semua layanan nonaktif. Klien tidak bisa memesan.",
-   "ऑनलाइन है, पर सभी सेवाएँ बंद हैं। क्लाइंट बुक नहीं कर सकते।",
-   "الصفحة مفعّلة، لكن جميع الخدمات متوقفة. لا يمكن للعملاء الحجز."
+   "Clients can't book until you switch on a service.",
+   "Os clientes só conseguem agendar quando você ativar um serviço.",
+   "Os clientes só conseguem marcar quando ativar um serviço.",
+   "Tus clientes no pueden reservar hasta que actives un servicio.",
+   "Tus clientes no pueden reservar hasta que actives un servicio.",
+   "I clienti non possono prenotare finché non attivi un servizio.",
+   "Vos clients ne peuvent pas réserver tant qu’aucune prestation n’est activée.",
+   "Deine Kundschaft kann erst buchen, wenn du eine Leistung einschaltest.",
+   "Bir hizmeti açana kadar müşteriler randevu alamaz.",
+   "Klien baru bisa memesan setelah kamu mengaktifkan satu layanan.",
+   "जब तक आप कोई सेवा चालू नहीं करते, क्लाइंट बुक नहीं कर सकते।",
+   "لا يمكن للعملاء الحجز قبل تفعيل خدمة."
   ],
   [
    "bookingSettings.live.noTime",
    "Booking page, a page already online whose switched-on services have no length (rare). Same line as bookingSettings.live.noValue.",
-   "Online, but no service has a time. Clients can't book.",
-   "No ar, mas nenhum serviço tem duração. Os clientes não conseguem agendar.",
-   "Online, mas nenhum serviço tem duração. Os clientes não conseguem marcar.",
-   "En línea, pero ningún servicio tiene duración. Tus clientes no pueden reservar.",
-   "En línea, pero ningún servicio tiene duración. Tus clientes no pueden reservar.",
-   "Online, ma nessun servizio ha una durata. I clienti non possono prenotare.",
-   "En ligne, mais aucune prestation n'a de durée. Vos clients ne peuvent pas réserver.",
-   "Online, aber keine Leistung hat eine Dauer. Deine Kundschaft kann nicht buchen.",
-   "Yayında, ancak hiçbir hizmetin süresi yok. Müşteriler randevu alamıyor.",
-   "Online, tapi tidak ada layanan yang punya durasi. Klien tidak bisa memesan.",
-   "ऑनलाइन है, पर किसी सेवा का समय तय नहीं है। क्लाइंट बुक नहीं कर सकते।",
-   "الصفحة مفعّلة، لكن لا توجد خدمة لها مدة. لا يمكن للعملاء الحجز."
+   "Clients can't book until a service has a duration.",
+   "Os clientes só conseguem agendar quando um serviço tiver duração.",
+   "Os clientes só conseguem marcar quando um serviço tiver duração.",
+   "Tus clientes no pueden reservar hasta que un servicio tenga duración.",
+   "Tus clientes no pueden reservar hasta que un servicio tenga duración.",
+   "I clienti non possono prenotare finché un servizio non ha una durata.",
+   "Vos clients ne peuvent pas réserver tant qu’aucune prestation n’a de durée.",
+   "Deine Kundschaft kann erst buchen, wenn eine Leistung eine Dauer hat.",
+   "Bir hizmete süre ekleyene kadar müşteriler randevu alamaz.",
+   "Klien baru bisa memesan setelah ada layanan yang punya durasi.",
+   "जब तक किसी सेवा की अवधि तय नहीं होती, क्लाइंट बुक नहीं कर सकते।",
+   "لا يمكن للعملاء الحجز قبل تحديد مدة خدمة."
   ],
   [
    "bookingSettings.live.noServices",
    "Booking page, a page already online with no service at all (B6). Same line as bookingSettings.live.noValue.",
-   "Online, but you have no services yet. Clients can't book.",
-   "No ar, mas você ainda não tem serviços. Os clientes não conseguem agendar.",
-   "Online, mas ainda não tem serviços. Os clientes não conseguem marcar.",
-   "En línea, pero aún no tienes servicios. Tus clientes no pueden reservar.",
-   "En línea, pero aún no tienes servicios. Tus clientes no pueden reservar.",
-   "Online, ma non hai ancora servizi. I clienti non possono prenotare.",
-   "En ligne, mais vous n'avez encore aucune prestation. Vos clients ne peuvent pas réserver.",
-   "Online, aber du hast noch keine Leistungen. Deine Kundschaft kann nicht buchen.",
-   "Yayında, ancak henüz hizmetiniz yok. Müşteriler randevu alamıyor.",
-   "Online, tapi kamu belum punya layanan. Klien tidak bisa memesan.",
-   "ऑनलाइन है, पर अभी आपकी कोई सेवा नहीं है। क्लाइंट बुक नहीं कर सकते।",
-   "الصفحة مفعّلة، لكن ليست لديك خدمات بعد. لا يمكن للعملاء الحجز."
+   "Clients can't book until you add a service.",
+   "Os clientes só conseguem agendar quando você adicionar um serviço.",
+   "Os clientes só conseguem marcar quando adicionar um serviço.",
+   "Tus clientes no pueden reservar hasta que agregues un servicio.",
+   "Tus clientes no pueden reservar hasta que añadas un servicio.",
+   "I clienti non possono prenotare finché non aggiungi un servizio.",
+   "Vos clients ne peuvent pas réserver tant que vous n’avez pas ajouté de prestation.",
+   "Deine Kundschaft kann erst buchen, wenn du eine Leistung hinzufügst.",
+   "Bir hizmet ekleyene kadar müşteriler randevu alamaz.",
+   "Klien baru bisa memesan setelah kamu menambahkan layanan.",
+   "जब तक आप कोई सेवा नहीं जोड़ते, क्लाइंट बुक नहीं कर सकते।",
+   "لا يمكن للعملاء الحجز قبل إضافة خدمة."
   ],
   [
    "goOnline.seeMissing",
@@ -232,7 +232,7 @@
    "Ver qué falta",
    "Vedi cosa manca",
    "Voir ce qui manque",
-   "Sehen, was fehlt",
+   "Fehlendes anzeigen",
    "Eksikleri gör",
    "Lihat yang kurang",
    "क्या बाकी है देखें",
@@ -254,20 +254,20 @@
     "other": "Faltam %lld itens para ficar online"
    },
    {
-    "one": "Falta %lld elemento para ponerte en línea",
-    "other": "Faltan %lld elementos para ponerte en línea"
+    "one": "Te falta %lld paso para ponerte en línea",
+    "other": "Te faltan %lld pasos para ponerte en línea"
    },
    {
-    "one": "Falta %lld elemento para ponerte en línea",
-    "other": "Faltan %lld elementos para ponerte en línea"
+    "one": "Te falta %lld paso para ponerte en línea",
+    "other": "Te faltan %lld pasos para ponerte en línea"
    },
    {
-    "one": "Manca %lld elemento per andare online",
-    "other": "Mancano %lld elementi per andare online"
+    "one": "Manca %lld passaggio per andare online",
+    "other": "Mancano %lld passaggi per andare online"
    },
    {
-    "one": "Il manque %lld élément pour passer en ligne",
-    "other": "Il manque %lld éléments pour passer en ligne"
+    "one": "Encore %lld étape avant de passer en ligne",
+    "other": "Encore %lld étapes avant de passer en ligne"
    },
    {
     "one": "Es fehlt noch %lld Punkt, um online zu gehen",
@@ -277,14 +277,14 @@
     "*": "Çevrimiçi olmak için %lld eksik var"
    },
    {
-    "*": "Kurang %lld hal untuk online"
+    "*": "Masih kurang %lld hal untuk online"
    },
    {
     "one": "ऑनलाइन होने के लिए %lld चीज़ बाकी है",
     "other": "ऑनलाइन होने के लिए %lld चीज़ें बाकी हैं"
    },
    {
-    "*": "ينقص %lld لتفعيل الصفحة"
+    "*": "العناصر الناقصة لتفعيل الصفحة: %lld"
    }
   ],
   [
@@ -303,20 +303,20 @@
     "other": "Ainda não está online · faltam %lld itens"
    },
    {
-    "one": "Aún no está en línea · falta %lld elemento",
-    "other": "Aún no está en línea · faltan %lld elementos"
+    "one": "Aún no está en línea · falta %lld paso",
+    "other": "Aún no está en línea · faltan %lld pasos"
    },
    {
-    "one": "Aún no está en línea · falta %lld elemento",
-    "other": "Aún no está en línea · faltan %lld elementos"
+    "one": "Aún no está en línea · falta %lld paso",
+    "other": "Aún no está en línea · faltan %lld pasos"
    },
    {
-    "one": "Non ancora online · manca %lld elemento",
-    "other": "Non ancora online · mancano %lld elementi"
+    "one": "Non ancora online · manca %lld passaggio",
+    "other": "Non ancora online · mancano %lld passaggi"
    },
    {
-    "one": "Pas encore en ligne · %lld élément manquant",
-    "other": "Pas encore en ligne · %lld éléments manquants"
+    "one": "Pas encore en ligne · %lld étape restante",
+    "other": "Pas encore en ligne · %lld étapes restantes"
    },
    {
     "one": "Noch nicht online · %lld Punkt fehlt",
@@ -333,40 +333,40 @@
     "other": "अभी ऑनलाइन नहीं · %lld चीज़ें बाकी"
    },
    {
-    "*": "غير مفعّلة بعد · ينقص %lld"
+    "*": "غير مفعّلة بعد · العناصر الناقصة: %lld"
    }
   ],
   [
    "publish.blocked.noBookable",
    "Share your link: the notice on a live page that takes no bookings because no service can be booked (switched off or waiting for a price, D256).",
-   "Online, but no service can be booked, so clients can't book.",
-   "No ar, mas nenhum serviço pode ser agendado, então os clientes não conseguem agendar.",
-   "Online, mas nenhum serviço pode ser marcado, por isso os clientes não conseguem marcar.",
-   "En línea, pero ningún servicio se puede reservar, así que tus clientes no pueden reservar.",
-   "En línea, pero ningún servicio se puede reservar, así que tus clientes no pueden reservar.",
-   "Online, ma nessun servizio è prenotabile, quindi i clienti non possono prenotare.",
-   "En ligne, mais aucune prestation n'est réservable : vos clients ne peuvent pas réserver.",
-   "Online, aber keine Leistung ist buchbar, deshalb kann deine Kundschaft nicht buchen.",
-   "Yayında, ancak randevu alınabilecek hizmet yok, bu yüzden müşteriler randevu alamıyor.",
-   "Online, tapi tidak ada layanan yang bisa dipesan, jadi klien tidak bisa memesan.",
-   "ऑनलाइन है, पर कोई सेवा बुक नहीं हो सकती, इसलिए क्लाइंट बुक नहीं कर सकते।",
-   "الصفحة مفعّلة، لكن لا توجد خدمة قابلة للحجز، لذا لا يمكن للعملاء الحجز."
+   "Online, but clients can't book until a service is switched on and has a price.",
+   "No ar, mas os clientes só conseguem agendar quando um serviço estiver ativo e com valor.",
+   "Online, mas os clientes só conseguem marcar quando um serviço estiver ativo e com preço.",
+   "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio.",
+   "En línea, pero tus clientes no pueden reservar hasta que un servicio esté activo y tenga precio.",
+   "Online, ma i clienti non possono prenotare finché un servizio non è attivo e con un prezzo.",
+   "En ligne, mais vos clients ne peuvent pas réserver tant qu’aucune prestation n’est activée avec un prix.",
+   "Online, aber deine Kundschaft kann erst buchen, wenn eine Leistung eingeschaltet ist und einen Preis hat.",
+   "Yayında, ancak açık ve fiyatı olan bir hizmet olmadan müşteriler randevu alamaz.",
+   "Online, tapi klien baru bisa memesan setelah ada layanan yang aktif dan punya harga.",
+   "ऑनलाइन है, पर जब तक कोई सेवा चालू न हो और उसकी कीमत तय न हो, क्लाइंट बुक नहीं कर सकते।",
+   "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز قبل وجود خدمة مفعّلة لها سعر."
   ],
   [
    "publish.status.cantBook",
-   "The status line on the link card and Share your link for a live page that takes no bookings because no service can be booked (switched off or waiting for a price).",
-   "Online, but clients can't book: no service can be booked yet.",
-   "No ar, mas os clientes não conseguem agendar: nenhum serviço pode ser agendado ainda.",
-   "Online, mas os clientes não conseguem marcar: ainda nenhum serviço pode ser marcado.",
-   "En línea, pero tus clientes no pueden reservar: aún ningún servicio se puede reservar.",
-   "En línea, pero tus clientes no pueden reservar: aún ningún servicio se puede reservar.",
-   "Online, ma i clienti non possono prenotare: nessun servizio è ancora prenotabile.",
-   "En ligne, mais vos clients ne peuvent pas réserver : aucune prestation n'est encore réservable.",
-   "Online, aber deine Kundschaft kann nicht buchen: Noch ist keine Leistung buchbar.",
-   "Yayında, ancak müşteriler randevu alamıyor: henüz randevu alınabilecek hizmet yok.",
-   "Online, tapi klien tidak bisa memesan: belum ada layanan yang bisa dipesan.",
-   "ऑनलाइन है, पर क्लाइंट बुक नहीं कर सकते: अभी कोई सेवा बुक नहीं हो सकती।",
-   "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز: لا توجد خدمة قابلة للحجز بعد."
+   "The status line on the link card and Share your link for a live page that takes no bookings because no service can be booked (switched off or waiting for a price). Short: the reason and the way out are on the line or notice next to it, so it never claims which.",
+   "Online, but clients can't book yet.",
+   "No ar, mas os clientes ainda não conseguem agendar.",
+   "Online, mas os clientes ainda não conseguem marcar.",
+   "En línea, pero tus clientes aún no pueden reservar.",
+   "En línea, pero tus clientes aún no pueden reservar.",
+   "Online, ma i clienti non possono ancora prenotare.",
+   "En ligne, mais vos clients ne peuvent pas encore réserver.",
+   "Online, aber deine Kundschaft kann noch nicht buchen.",
+   "Yayında, ancak müşteriler henüz randevu alamıyor.",
+   "Online, tapi klien belum bisa memesan.",
+   "ऑनलाइन है, पर क्लाइंट अभी बुक नहीं कर सकते।",
+   "الصفحة مفعّلة، لكن لا يمكن للعملاء الحجز بعد."
   ],
   [
    "readiness.name",
@@ -398,7 +398,7 @@
    "Adınızı veya işletmenizin adını ekleyin",
    "Tambahkan namamu atau nama usahamu",
    "अपना नाम या अपने बिज़नेस का नाम जोड़ें",
-   "يُرجى إضافة اسمك أو اسم نشاطك"
+   "يمكن إضافة اسمك أو اسم نشاطك التجاري"
   ],
   [
    "readiness.services.review",
@@ -408,32 +408,32 @@
     "other": "Set %lld more prices whenever you like"
    },
    {
-    "one": "Defina o valor de mais %lld quando quiser",
-    "other": "Defina os valores dos outros %lld quando quiser"
+    "one": "Coloque o valor de mais %lld serviço quando quiser",
+    "other": "Coloque os valores de mais %lld serviços quando quiser"
    },
    {
-    "one": "Defina o preço de mais %lld quando quiser",
-    "other": "Defina os preços dos outros %lld quando quiser"
+    "one": "Defina o preço de mais %lld serviço quando quiser",
+    "other": "Defina os preços de mais %lld serviços quando quiser"
    },
    {
-    "one": "Pon el precio de %lld más cuando quieras",
-    "other": "Pon los precios de los otros %lld cuando quieras"
+    "one": "Pon el precio de %lld servicio más cuando quieras",
+    "other": "Pon los precios de otros %lld servicios cuando quieras"
    },
    {
-    "one": "Pon el precio de %lld más cuando quieras",
-    "other": "Pon los precios de los otros %lld cuando quieras"
+    "one": "Pon el precio de %lld servicio más cuando quieras",
+    "other": "Pon los precios de otros %lld servicios cuando quieras"
    },
    {
-    "one": "Imposta il prezzo di altri %lld quando vuoi",
-    "other": "Imposta i prezzi degli altri %lld quando vuoi"
+    "one": "Imposta il prezzo di %lld altro servizio quando vuoi",
+    "other": "Imposta i prezzi di altri %lld servizi quando vuoi"
    },
    {
-    "one": "Fixez le prix de %lld autre quand vous voulez",
-    "other": "Fixez les prix des %lld autres quand vous voulez"
+    "one": "Fixez le prix de %lld autre prestation quand vous voulez",
+    "other": "Fixez les prix de %lld autres prestations quand vous voulez"
    },
    {
-    "one": "Leg den Preis für %lld weitere fest, wann du willst",
-    "other": "Leg die Preise für %lld weitere fest, wann du willst"
+    "one": "Lege den Preis für %lld weitere Leistung fest, wann du willst",
+    "other": "Lege die Preise für %lld weitere Leistungen fest, wann du willst"
    },
    {
     "*": "Kalan %lld fiyatı istediğiniz zaman belirleyin"
@@ -453,13 +453,13 @@
    "readiness.services.pricesNext",
    "Setup's Ready step (O4): the Services row when her chosen services have no price yet. Neutral next step, no chip: Ready never blocks. pt-BR is the owner's canvas.",
    "Set the prices before going online",
-   "Defina os valores antes de entrar no ar",
+   "Coloque os valores antes de entrar no ar",
    "Defina os preços antes de ficar online",
    "Pon los precios antes de ponerte en línea",
    "Pon los precios antes de ponerte en línea",
    "Imposta i prezzi prima di andare online",
    "Fixez les prix avant de passer en ligne",
-   "Leg die Preise fest, bevor du online gehst",
+   "Lege die Preise fest, bevor du online gehst",
    "Çevrimiçi olmadan önce fiyatları belirleyin",
    "Atur harga sebelum online",
    "ऑनलाइन होने से पहले कीमतें तय करें",
@@ -469,13 +469,13 @@
    "readiness.services.setPrices",
    "Booking page 'Before going online' (B2): the Services row when no service can be booked because none has a price; shown with the amber 'No price' chip; tapping opens Set prices. pt-BR is the owner's canvas.",
    "Set your services' prices",
-   "Defina os valores dos seus serviços",
+   "Coloque os valores dos seus serviços",
    "Defina os preços dos seus serviços",
    "Pon los precios de tus servicios",
    "Pon los precios de tus servicios",
    "Imposta i prezzi dei tuoi servizi",
    "Fixez les prix de vos prestations",
-   "Leg die Preise deiner Leistungen fest",
+   "Lege die Preise deiner Leistungen fest",
    "Hizmetlerinizin fiyatlarını belirleyin",
    "Atur harga layananmu",
    "अपनी सेवाओं की कीमतें तय करें",
@@ -500,47 +500,47 @@
   [
    "readiness.services.allOff",
    "Readiness 'Services' row with 'Required' when every service is switched off.",
-   "Every service is switched off",
-   "Todos os serviços estão desligados",
-   "Todos os serviços estão desativados",
-   "Todos tus servicios están desactivados",
-   "Todos tus servicios están desactivados",
-   "Tutti i servizi sono disattivati",
-   "Toutes vos prestations sont désactivées",
-   "Alle Leistungen sind ausgeschaltet",
-   "Tüm hizmetler kapalı",
-   "Semua layanan nonaktif",
-   "सभी सेवाएँ बंद हैं",
-   "جميع الخدمات متوقفة"
+   "Switch on a service",
+   "Ative um serviço",
+   "Ative um serviço",
+   "Activa un servicio",
+   "Activa un servicio",
+   "Attiva un servizio",
+   "Activez une prestation",
+   "Schalte eine Leistung ein",
+   "Bir hizmeti açın",
+   "Aktifkan satu layanan",
+   "कोई सेवा चालू करें",
+   "تفعيل خدمة"
   ],
   [
    "readiness.services.noTime",
    "Readiness 'Services' row with 'Required' when the switched-on services have no length (rare).",
-   "Give a service its time",
+   "Set how long a service takes",
    "Defina a duração de um serviço",
    "Defina a duração de um serviço",
    "Pon la duración de un servicio",
    "Pon la duración de un servicio",
    "Imposta la durata di un servizio",
-   "Indiquez la durée d'une prestation",
-   "Leg die Dauer einer Leistung fest",
+   "Indiquez la durée d’une prestation",
+   "Lege die Dauer einer Leistung fest",
    "Bir hizmetin süresini belirleyin",
    "Atur durasi sebuah layanan",
-   "किसी सेवा का समय तय करें",
+   "किसी सेवा की अवधि तय करें",
    "تحديد مدة خدمة"
   ],
   [
    "home.pageOffline.setPrices",
    "Home's page card (H2) when only her services' prices are missing; the button 'Set prices' opens Set prices. pt-BR is the owner's canvas.",
    "Set your services' prices. Then just go online.",
-   "Defina os valores dos seus serviços. Depois é só entrar no ar.",
+   "Coloque os valores dos seus serviços. Depois é só entrar no ar.",
    "Defina os preços dos seus serviços. Depois é só ficar online.",
-   "Pon los precios de tus servicios. Luego solo ponte en línea.",
-   "Pon los precios de tus servicios. Luego solo ponte en línea.",
-   "Imposta i prezzi dei tuoi servizi. Poi basta andare online.",
-   "Fixez les prix de vos prestations. Il ne restera plus qu'à passer en ligne.",
-   "Leg die Preise deiner Leistungen fest. Dann geh einfach online.",
-   "Hizmetlerinizin fiyatlarını belirleyin. Sonra tek yapmanız gereken yayına girmek.",
+   "Pon los precios de tus servicios. Después, ya puedes ponerte en línea.",
+   "Pon los precios de tus servicios. Después, ya puedes ponerte en línea.",
+   "Imposta i prezzi dei tuoi servizi. Poi ti basta andare online.",
+   "Fixez les prix de vos prestations. Il ne restera plus qu’à passer en ligne.",
+   "Lege die Preise deiner Leistungen fest. Danach kannst du online gehen.",
+   "Hizmetlerinizin fiyatlarını belirleyin. Sonra sayfanızı yayına almanız yeterli.",
    "Atur harga layananmu. Lalu tinggal online.",
    "अपनी सेवाओं की कीमतें तय करें। फिर बस ऑनलाइन हो जाएँ।",
    "يُرجى تحديد أسعار خدماتك، ثم يكفي تفعيل الصفحة."
@@ -565,7 +565,7 @@
    "setPrices.open",
    "Button on Home's page card (H2) and the Services list's invitation that opens Set prices. pt-BR is the owner's canvas word ('Definir valores').",
    "Set prices",
-   "Definir valores",
+   "Colocar valores",
    "Definir preços",
    "Poner precios",
    "Poner precios",
@@ -581,7 +581,7 @@
    "setPrices.title",
    "Title of the Set prices sheet (V1): every service without a price on one screen.",
    "Set prices",
-   "Definir valores",
+   "Colocar valores",
    "Definir preços",
    "Poner precios",
    "Poner precios",
@@ -631,31 +631,31 @@
    "Type the price of each service. Anything left empty stays “No price”.",
    "Digite o valor de cada serviço. O que ficar vazio continua “Sem valor”.",
    "Escreva o preço de cada serviço. O que ficar vazio continua “Sem preço”.",
-   "Escribe el precio de cada servicio. Lo que quede vacío sigue “Sin precio”.",
-   "Escribe el precio de cada servicio. Lo que quede vacío sigue “Sin precio”.",
+   "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”.",
+   "Escribe el precio de cada servicio. Lo que dejes vacío seguirá como “Sin precio”.",
    "Scrivi il prezzo di ogni servizio. Quello che resta vuoto rimane “Senza prezzo”.",
-   "Saisissez le prix de chaque prestation. Ce qui reste vide reste « Sans prix ».",
-   "Gib den Preis jeder Leistung ein. Was leer bleibt, bleibt „Kein Preis“.",
+   "Saisissez le prix de chaque prestation. Les champs laissés vides restent « Sans prix ».",
+   "Gib den Preis jeder Leistung ein. Leere Felder bleiben bei „Kein Preis“.",
    "Her hizmetin fiyatını yazın. Boş kalanlar “Fiyat yok” olarak kalır.",
    "Ketik harga tiap layanan. Yang dibiarkan kosong tetap “Tanpa harga”.",
-   "हर सेवा की कीमत लिखें। जो खाली रहेगा, वह “कीमत नहीं” ही रहेगा।",
+   "हर सेवा की कीमत लिखें। जो खाली रहेगा, उस पर “कीमत बाकी” दिखेगा।",
    "يُرجى كتابة سعر كل خدمة. ما يبقى فارغًا يبقى «بلا سعر»."
   ],
   [
    "setPrices.footnote",
-   "Set prices (V1): the footnote with the other way out. Keep the quoted mode equal to services.priceMode.onRequest in each language.",
-   "Rather agree on the price with each client? Open the service and choose “Price on request”.",
-   "Prefere combinar com o cliente? Abra o serviço e escolha “Preço sob consulta”.",
-   "Prefere combinar com o cliente? Abra o serviço e escolha “Preço sob consulta”.",
-   "¿Prefieres acordarlo con cada cliente? Abre el servicio y elige “Precio bajo consulta”.",
-   "¿Prefieres acordarlo con cada cliente? Abre el servicio y elige “Precio bajo consulta”.",
-   "Preferisci concordarlo con ogni cliente? Apri il servizio e scegli “Prezzo su richiesta”.",
-   "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Prix sur demande ».",
-   "Lieber den Preis mit der Kundschaft absprechen? Öffne die Leistung und wähle „Preis auf Anfrage“.",
-   "Fiyatı müşteriyle konuşmayı mı tercih edersiniz? Hizmeti açın ve “Fiyat sorulunca” seçin.",
-   "Lebih suka menyepakati harga dengan klien? Buka layanannya dan pilih “Harga sesuai permintaan”.",
-   "क्लाइंट से कीमत तय करना पसंद है? सेवा खोलें और “कीमत पूछने पर” चुनें।",
-   "تفضّل الاتفاق على السعر مع كل عميل؟ يمكن فتح الخدمة واختيار «السعر عند الطلب»."
+   "Set prices (V1): the footnote with the other way out. Keep the quoted mode equal to services.priceCard.mode.onRequest (the option she picks under How it shows on your page) in each language.",
+   "Rather agree on the price with each client? Open the service and choose “On request”.",
+   "Prefere combinar o valor com cada cliente? Abra o serviço e escolha “Sob consulta”.",
+   "Prefere combinar o preço com cada cliente? Abra o serviço e escolha “Sob consulta”.",
+   "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”.",
+   "¿Prefieres acordar el precio con cada cliente? Abre el servicio y elige “Bajo consulta”.",
+   "Preferisci concordare il prezzo con ogni cliente? Apri il servizio e scegli “Su richiesta”.",
+   "Vous préférez convenir du prix avec chaque client ? Ouvrez la prestation et choisissez « Sur demande ».",
+   "Lieber den Preis jeweils persönlich absprechen? Öffne die Leistung und wähle „Auf Anfrage“.",
+   "Fiyatı her müşteriyle ayrıca konuşmayı mı tercih edersiniz? Hizmeti açın ve “Talep üzerine” seçeneğini seçin.",
+   "Lebih suka menyepakati harga dengan tiap klien? Buka layanannya dan pilih “Sesuai permintaan”.",
+   "हर क्लाइंट से कीमत तय करना पसंद है? सेवा खोलें और “पूछने पर” चुनें।",
+   "للاتفاق على السعر مع كل عميل: يمكن فتح الخدمة واختيار «عند الطلب»."
   ],
   [
    "setPrices.empty",
@@ -678,15 +678,15 @@
    "Set prices: her services could not be read; shown with Try again.",
    "Couldn't open your services. Unlock your iPhone and try again.",
    "Não foi possível abrir seus serviços. Desbloqueie o iPhone e tente de novo.",
-   "Não foi possível abrir os seus serviços. Desbloqueie o iPhone e tente novamente.",
+   "Não foi possível abrir os seus serviços. Desbloqueie o iPhone e tente de novo.",
    "No se pudieron abrir tus servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
    "No se han podido abrir tus servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
-   "Impossibile aprire i tuoi servizi. Sblocca l'iPhone e riprova.",
-   "Impossible d'ouvrir vos prestations. Déverrouillez votre iPhone et réessayez.",
-   "Deine Leistungen konnten nicht geöffnet werden. Entsperre dein iPhone und versuch es noch mal.",
-   "Hizmetleriniz açılamadı. iPhone'unuzun kilidini açıp tekrar deneyin.",
-   "Layananmu tidak bisa dibuka. Buka kunci iPhone-mu lalu coba lagi.",
-   "आपकी सेवाएँ नहीं खुल सकीं। iPhone अनलॉक करके फिर कोशिश करें।",
+   "Impossibile aprire i tuoi servizi. Sblocca l’iPhone e riprova.",
+   "Impossible d’ouvrir vos prestations. Déverrouillez votre iPhone et réessayez.",
+   "Deine Leistungen konnten nicht geöffnet werden. Entsperre dein iPhone und versuche es erneut.",
+   "Hizmetleriniz açılamadı. iPhone’unuzun kilidini açıp tekrar deneyin.",
+   "Layananmu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi.",
+   "आपकी सेवाएँ नहीं खुल सकीं। iPhone अनलॉक करें और फिर कोशिश करें।",
    "تعذّر فتح خدماتك. يُرجى فتح قفل iPhone والمحاولة مرة أخرى."
   ],
   [
@@ -699,9 +699,9 @@
    "Precios guardados",
    "Prezzi salvati",
    "Prix enregistrés",
-   "Preise gesichert",
+   "Preise gespeichert",
    "Fiyatlar kaydedildi",
-   "Harga disimpan",
+   "Harga tersimpan",
    "कीमतें सहेजी गईं",
    "تم حفظ الأسعار"
   ]

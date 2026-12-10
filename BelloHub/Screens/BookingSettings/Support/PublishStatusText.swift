@@ -47,7 +47,7 @@ enum PublishStatusText {
             // Switched off or waiting for a value (D256): either way no service can be booked.
             LocalizedStringResource(
                 "publish.blocked.noBookable",
-                defaultValue: "Online, but no service can be booked, so clients can't book."
+                defaultValue: "Online, but clients can't book until a service is switched on and has a price."
             )
         default:
             failure(reason, wasOnline: true)
@@ -78,7 +78,7 @@ enum PublishStatusText {
             )
         case .blocked:
             LocalizedStringResource(
-                "publish.status.cantBook", defaultValue: "Online, but clients can't book: no service can be booked yet."
+                "publish.status.cantBook", defaultValue: "Online, but clients can't book yet."
             )
         case .notOnline, .error(_, wasOnline: false):
             LocalizedStringResource(

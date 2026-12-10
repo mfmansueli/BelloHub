@@ -476,7 +476,7 @@
    "Kapalı",
    "Nonaktif",
    "बंद",
-   "متوقفة"
+   "غير مفعّلة"
   ],
   [
    "services.row.off",
@@ -492,7 +492,7 @@
    "Kapalı",
    "Nonaktif",
    "बंद",
-   "متوقفة"
+   "غير مفعّلة"
   ],
   [
    "services.add.addOn.detail",
@@ -578,13 +578,13 @@
    "services.invitation.message",
    "Services, invitation card: the next step.",
    "Set the prices and adjust what you like: follow-up, photos, aftercare.",
-   "Defina os valores e ajuste o que quiser: retorno, fotos, cuidados pós-atendimento.",
+   "Coloque os valores e ajuste o que quiser: retorno, fotos, cuidados pós-atendimento.",
    "Defina os preços e ajuste o que quiser: seguimento, fotos, cuidados pós-tratamento.",
    "Pon los precios y ajusta lo que quieras: seguimiento, fotos, cuidados posteriores.",
    "Pon los precios y ajusta lo que quieras: seguimiento, fotos, cuidados posteriores.",
    "Imposta i prezzi e regola il resto: richiamo, foto, indicazioni post-trattamento.",
    "Fixez les prix et ajustez le reste : suivi, photos, conseils après-soin.",
-   "Leg die Preise fest und pass den Rest an: Folgetermin, Fotos, Nachsorge.",
+   "Lege die Preise fest und passe den Rest an: Folgetermin, Fotos, Nachsorge.",
    "Fiyatları belirleyin, gerisini dilediğiniz gibi ayarlayın: takip, fotoğraf, bakım önerileri.",
    "Atur harga dan sesuaikan sisanya: tindak lanjut, foto, perawatan lanjutan.",
    "कीमतें तय करें और बाकी अपने हिसाब से बदलें: फ़ॉलो-अप, फ़ोटो, ट्रीटमेंट के बाद की देखभाल।",
@@ -594,7 +594,7 @@
    "services.invitation.setPrices",
    "Services, invitation card: opens the screen that sets every missing price.",
    "Set prices",
-   "Definir valores",
+   "Colocar valores",
    "Definir preços",
    "Poner precios",
    "Poner precios",
