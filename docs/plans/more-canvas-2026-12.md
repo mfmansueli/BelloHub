@@ -1,7 +1,16 @@
-# More in the new design language (canvas, 2026-12-10)
+# More in the new design language (canvas, approved 2026-12-10)
 
-Canvas: `design/prototype/mais-2026-12/index.html` (branch `design/more-refine-canvas`). It is waiting for the owner.
-Nothing is built.
+Canvas: `design/prototype/mais-2026-12/index.html` (branch `design/more-refine-canvas`). Nothing is built.
+
+> **Approved by the owner on 2026-12-10**, with every recommendation (items 1 to 18 of "To decide"), and one change from
+> the coordinator: **item 5, the weekday on/off switch stays in the row**. The 7 days are a fixed list of settings, and
+> rule 5 gives settings the switch in the row. Tapping a day opens its sheet with the periods only. H1 and H2 are redrawn,
+> and the day rows of R1, R5 and H6 follow.
+>
+> After the approval the owner asked for one more refinement before building: **one place for the record** (section C,
+> S1, O9 to O11, items 19 to 26 below). He said What to record and Saved options treat almost the same moments, one
+> seems to depend on the other, and both are about the record after the visit. Items 19 to 26 wait for his answer; the
+> rest is approved.
 
 The source is the inventory `docs/plans/more-inventory-2026-12.md` (every screen, state, inconsistency, impact and the
 proposed outline). The base is the newest approved canvas, `servicos-editor-2026-12` (approved 2026-12-10): the same
@@ -23,10 +32,10 @@ Coverage additions from the coordinator (2026-12-10): Account's "another workspa
 the language, kept); the send queue pointer (K8, `fila-envio-2026-12`), Messages to send aligned with its timing table
 (G2) and the missing door from Alerts › Para enviar (G3); and the Saved options question settled from the code
 (`SavedAnswerList`): besides the lists of record fields, there are 7 lists of their own (Techniques, Reactions,
-Aftercare; Allergies, Sensitivities, Preferences, Recurring requests) plus the Products link. They become "Listas prontas"
-inside What to record (C2, C3, C5).
+Aftercare; Allergies, Sensitivities, Preferences, Recurring requests) plus the Products link. The first proposal made them "Listas prontas"
+inside What to record; the refinement below replaces that with one thing per row (section "One place for the record").
 
-## Boards (97, of which 8 are pointers)
+## Boards (109, of which 8 are pointers)
 
 | Section | Count | Boards |
 |---|---|---|
@@ -37,13 +46,13 @@ inside What to record (C2, C3, C5).
 | T · Formação e certificados | 3 | MR-T0h Formação e certificados hoje (hoje); MR-T1 Formação e certificados (dentro da Página) (muda); MR-T2 Nova formação (folha) (muda) |
 | P · Cancelamentos e faltas | 5 | MR-P0h Cancelamentos e alterações hoje (hoje); MR-P0h2 Proteção contra faltas hoje (hoje); MR-P1 Cancelamentos e faltas: começo (muda); MR-P2 Cancelamentos e faltas: faltas (muda); MR-P3 Cancelamentos e faltas: fim (muda) |
 | H · Disponibilidade | 8 | MR-H0h Disponibilidade hoje (hoje); MR-H1 Disponibilidade (muda); MR-H1b Disponibilidade: pausas e folgas (muda); MR-H2 Quarta (folha do dia) (muda); MR-H3 Nova pausa (folha) (muda); MR-H4 Folga ou férias (folha) (muda); MR-H5 Já agendados (muda); MR-H6 Disponibilidade: primeira vez (muda) |
-| S · Produtos | 2 | MR-S1 Produtos (dentro de O que anotar) (muda); MR-S2 Novo produto (folha) (muda) |
-| C · Seus clientes | 8 | MR-C1h O que anotar hoje (hoje); MR-C2 O que anotar: em cada atendimento (muda); MR-C3 O que anotar: sobre o cliente (muda); MR-C4 Campo (folha): opções dentro (muda); MR-C4h Opções salvas hoje (hoje); MR-C5 Uma lista pronta: Alergias (muda); MR-C6 Etiquetas (muda); MR-C7 Importar clientes (muda) |
+| S · Produtos | 2 | MR-S1 Produtos e ativos (folha: os produtos são as sugestões) (muda); MR-S2 Novo produto (folha) (muda) |
+| C · Seus clientes | 17 | MR-C1h O que anotar hoje (hoje); MR-C4h Opções salvas hoje (hoje); MR-C2 O que anotar: depois do atendimento (muda); MR-C2b O que anotar: depois do atendimento (fim) (novo); MR-C3 O que anotar: sobre a cliente (muda); MR-C4 Tipo de pele (folha de um item de escolha) (muda); MR-C10 A prévia acompanha (novo); MR-C14 Falha ao salvar (muda); MR-C5 Alergias (folha de um item que vem com o app) (muda); MR-C13 Pedidos frequentes: ainda sem sugestões (novo); MR-C8 Reação (folha de um item escrito, com sugestões) (novo); MR-C11 Reação: as arquivadas (muda); MR-C12 O que anotar: primeira vez (novo); MR-C15 Texto grande (AX): O que anotar (muda); MR-C16 Palavras novas, no atendimento (novo); MR-C6 Etiquetas (muda); MR-C7 Importar clientes (muda) |
 | G · Mensagens | 4 | MR-G1h Mensagens para enviar hoje (hoje); MR-G2 Mensagens para enviar (muda); MR-G3 Alertas › Para enviar: a porta (novo); MR-G4 Resposta rápida (folha) (muda) |
 | F · Preferências | 5 | MR-F1h Notificações hoje (hoje); MR-F1 Notificações (muda); MR-F2h Integrações hoje (hoje); MR-F2 Calendário do iPhone (novo); MR-F3 Privacidade e segurança (muda) |
 | A · Conta | 7 | MR-A1h Conta hoje (hoje); MR-A1 Conta (muda); MR-A2h Profissão hoje (e no começo) (hoje); MR-A2 Profissão (muda); MR-A3 Idioma e região (em Preferências) (muda); MR-A4 Outro espaço de trabalho (fica); MR-A5 Apagar o outro espaço? (fica) |
 | X · Estados | 8 | MR-X1 Erro ao abrir (muda); MR-X2 Sem conexão (muda); MR-X3 Sem o Pro: importar além do limite (fica); MR-X4 Texto grande (AX): Página (muda); MR-X5 Texto grande (AX): Mais (muda); MR-X6 Idioma e região em árabe (RTL) (muda); MR-X7 Página no claro (muda); MR-X8 Texto longo (muda) |
-| O · Impacto fora de Mais | 8 | MR-O1 Começo: Onde você atende (muda); MR-O2 Começo: O que você faz? (muda); MR-O3 Começo: Pronto (muda); MR-O4 Começo: Sobre você (telefone) (muda); MR-O5 Começo: Seu link (muda); MR-O6 Página do cliente: o topo (fica); MR-O7 Página do cliente: mudar ou cancelar (fica); MR-O8 Aviso no iPhone e e-mail (fica) |
+| O · Impacto fora de Mais | 11 | MR-O1 Começo: Onde você atende (muda); MR-O2 Começo: O que você faz? (muda); MR-O3 Começo: Pronto (muda); MR-O4 Começo: Sobre você (telefone) (muda); MR-O5 Começo: Seu link (muda); MR-O6 Página do cliente: o topo (fica); MR-O7 Página do cliente: mudar ou cancelar (fica); MR-O8 Aviso no iPhone e e-mail (fica); MR-O9 Registrar visita: Ajustar esta ficha (muda); MR-O10 A ficha da cliente: Ajustar esta ficha (muda); MR-O11 Começo: a profissão traz o que anotar (muda) |
 
 Ids are `MR-<section><n>`; an `h` suffix is "today". Every flow-map lane points to a real board (checked in headless
 Chrome: 0 missing nodes, 0 duplicate ids, no text cut or wider than its screen).
@@ -54,7 +63,7 @@ Chrome: 0 missing nodes, 0 duplicate ids, no text cut or wider than its screen).
 2. Saving in an editor (sheet or pushed form with Cancel): the word "Salvar" in the corner, dimmed until something changed; Back becomes Cancel on a pushed form with changes; closing with changes asks (E14).
 3. Saving in a settings screen: on change, no button, no "Changes save automatically" line; a typed field in a settings screen saves when she leaves it.
 4. Add: one word "Adicionar" in the corner; a native menu when more than one thing can be added; reorder in the long-press menu.
-5. On/off: settings get a native switch in the row; list items get the switch in their editor, the row says the state in grey, swipe is the shortcut.
+5. On/off: settings get a native switch in the row; list items get the switch in their editor, the row says the state in grey, swipe is the shortcut. The 7 weekdays are a fixed list of settings: switch in the row (approved change, H1).
 6. Choices: a list with a check, with a line under an option when it needs one; never option cards, in onboarding too; the D187 segmented control stays for 2 to 4 short options.
 7. Errors: a field error under the field, inside its card; a failed save is one level-3 notice (D125) with "Tentar de novo"; no system alerts.
 8. Empty: the shared brand-art empty state for a whole empty screen or list; an empty part inside a longer screen is not drawn ("only what exists"), Adicionar offers it.
@@ -65,24 +74,34 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 
 ## To decide (with recommendation)
 
-1. **The mist on every More screen (R1)** Reopens D166 / more-map.md, which kept ~30 screens plain. Recommended: Yes: the background stops switching on and off as she taps; Plain (D174) still means plain everywhere.
-2. **"Salvar" written in the corner, dimmed until something changed (R2, R3)** Partly reopens D107 (the system ✓ in sheets and Account). Recommended: Yes: a word is easier to see than a ✓ for someone new to apps, and the services canvas already uses it (E1, E8). One word, no object.
-3. **"Adicionar" in the corner, with a menu when more than one thing can be added (R5)** Reopens D167 / more-map ("+ in the list header"). Recommended: Yes: the same place in every list (L14). Forms keeps its two approved buttons (D218).
-4. **A checked list in onboarding too (O1, O2, A2, B9, P1, P3)** Reopens D115 (Where you see clients cards) and the profession grid; WorkplaceModeCards and ProfessionChoiceGrid are shared with onboarding. Recommended: Yes: one component, one way; each profession keeps its icon in the row.
-5. **Weekday switch moves into the day sheet (H1, H2)** Rule 6 (list item). Today it sits in the day row. Recommended: Yes, with swipe "Close the day / Open the day" and a grey "Closed" status. Alternative: treat the 7 days as settings and keep the row switch (her most common tap here).
-6. **Merge 1: Cancellations and No-shows in one screen (P1–P3)** New. Recommended: Yes: they shared the free period and linked to each other; nothing is lost.
-7. **Merge 2: Training inside the Booking page (B3, T1)** New; the row leaves More. Recommended: Yes: it exists only for the page.
-8. **Merge 3: Saved options inside What to record, as "Listas prontas" (C2–C5)** New; settled from SavedAnswerList.savedContexts: besides field lists there are 7 lists of their own (Techniques, Reactions, Aftercare; Allergies, Sensitivities, Preferences, Recurring requests). Recommended: Yes: a field's options live in the field (C4); the 7 own lists and Products become Listas prontas on the right side.
-9. **Merge 4: Products inside What to record (S1)** New; leaves More › Business and Quick access. Recommended: Yes: it is a list used when recording a visit; Register visit keeps "New product".
-10. **Merge 5: Integrations dissolved into "Calendário do iPhone" (F2)** New; Hide names leaves Privacy. Recommended: Yes: "Integrations" is developer language and only one item was a setting.
-11. **Merge 6: client reminders live in Messages to send (G2, F1)** New; Notifications shows a link row. Recommended: Yes: that is where messages are suggested (send queue, D176); one name.
-12. **Merge 7: the index in 4 groups, no Account section (M1, M2, M2b)** New. Recommended: Yes: the card is the Account door. Lock now stays alone at the bottom (used in a hurry); alternative: inside Privacy.
-13. **The client buffer lives in Availability (H1, B3b)** Reopens SET-21 (placed in both on purpose). Recommended: Yes: it is about her time; the Booking page shows a link row with the value.
-14. **WhatsApp edited on the Booking page itself; the WhatsApp-for-clients screen goes (B3, B10)** New. Recommended: Yes: a whole screen for one field.
-15. **Questions you ask (A19a): editor with corner Save, no floating bar (K2)** Adjusts an approved canvas: saving creates a new health-form version, so it cannot save on every tap. Recommended: Yes: Cancel + Save in the corner, like the other editors.
-16. **The photo menu only in Account (M3, A1)** New; today the card photo opens a menu and the rest of the card opens Account. Recommended: Yes: one tap, one action.
-17. **Language and region saves on change, with Undo (A3)** Today: ✓ for everything except the app language. Recommended: Yes: one way to save per screen; Undo covers the big changes (time zone, currency).
-18. **The pause sheet uses "Pausar" in the corner (B5)** Exception to rule 2. Recommended: Yes: it is a confirmation, not an edit; the word says what happens.
+Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, see below). Items 19 to 26: new, waiting for the owner.
+
+1. **The mist on every More screen (R1)** *Approved.* Reopens D166 / more-map.md, which kept ~30 screens plain. Recommended: Yes: the background stops switching on and off as she taps; Plain (D174) still means plain everywhere.
+2. **"Salvar" written in the corner, dimmed until something changed (R2, R3)** *Approved.* Partly reopens D107 (the system ✓ in sheets and Account). Recommended: Yes: a word is easier to see than a ✓ for someone new to apps, and the services canvas already uses it (E1, E8). One word, no object.
+3. **"Adicionar" in the corner, with a menu when more than one thing can be added (R5)** *Approved.* Reopens D167 / more-map ("+ in the list header"). Recommended: Yes: the same place in every list (L14). Forms keeps its two approved buttons (D218).
+4. **A checked list in onboarding too (O1, O2, A2, B9, P1, P3)** *Approved.* Reopens D115 (Where you see clients cards) and the profession grid; WorkplaceModeCards and ProfessionChoiceGrid are shared with onboarding. Recommended: Yes: one component, one way; each profession keeps its icon in the row.
+5. **Weekday switch moves into the day sheet (H1, H2)** *Approved with a change.* Board R6 (list item). Today it sits in the day row. Approved with a change (coordinator): **the switch stays in the row**; the 7 days are a fixed list of settings (rule 5, board R6). Tapping a day opens its sheet with the periods only (H1, H2 redrawn).
+6. **Merge 1: Cancellations and No-shows in one screen (P1–P3)** *Approved.* New. Recommended: Yes: they shared the free period and linked to each other; nothing is lost.
+7. **Merge 2: Training inside the Booking page (B3, T1)** *Approved.* New; the row leaves More. Recommended: Yes: it exists only for the page.
+8. **Merge 3: Saved options inside What to record, as "Listas prontas" (C2–C5)** *Approved.* New; settled from SavedAnswerList.savedContexts: besides field lists there are 7 lists of their own (Techniques, Reactions, Aftercare; Allergies, Sensitivities, Preferences, Recurring requests). Recommended: Yes: a field's options live in the field (C4); the 7 own lists and Products become Listas prontas on the right side. Refined afterwards by item 19.
+9. **Merge 4: Products inside What to record (S1)** *Approved.* New; leaves More › Business and Quick access. Recommended: Yes: it is a list used when recording a visit; Register visit keeps "New product".
+10. **Merge 5: Integrations dissolved into "Calendário do iPhone" (F2)** *Approved.* New; Hide names leaves Privacy. Recommended: Yes: "Integrations" is developer language and only one item was a setting.
+11. **Merge 6: client reminders live in Messages to send (G2, F1)** *Approved.* New; Notifications shows a link row. Recommended: Yes: that is where messages are suggested (send queue, D176); one name.
+12. **Merge 7: the index in 4 groups, no Account section (M1, M2, M2b)** *Approved.* New. Recommended: Yes: the card is the Account door. Lock now stays alone at the bottom (used in a hurry); alternative: inside Privacy.
+13. **The client buffer lives in Availability (H1, B3b)** *Approved.* Reopens SET-21 (placed in both on purpose). Recommended: Yes: it is about her time; the Booking page shows a link row with the value.
+14. **WhatsApp edited on the Booking page itself; the WhatsApp-for-clients screen goes (B3, B10)** *Approved.* New. Recommended: Yes: a whole screen for one field.
+15. **Questions you ask (A19a): editor with corner Save, no floating bar (K2)** *Approved.* Adjusts an approved canvas: saving creates a new health-form version, so it cannot save on every tap. Recommended: Yes: Cancel + Save in the corner, like the other editors.
+16. **The photo menu only in Account (M3, A1)** *Approved.* New; today the card photo opens a menu and the rest of the card opens Account. Recommended: Yes: one tap, one action.
+17. **Language and region saves on change, with Undo (A3)** *Approved.* Today: ✓ for everything except the app language. Recommended: Yes: one way to save per screen; Undo covers the big changes (time zone, currency).
+18. **The pause sheet uses "Pausar" in the corner (B5)** *Approved.* Exception to rule 2. Recommended: Yes: it is a confirmation, not an edit; the word says what happens.
+19. **One place for the record: What to record with two moments and one row per thing (C2, C2b, C3)** Owner refinement (2026-12-10): What to record and Saved options treated the same moments and confused her. No "Fields" and "Ready lists": each row is one thing she writes (the built-in ones and hers), in the order of the record and Register visit; the row says how she answers and how many suggestions it has. Recommended: Yes. Data rule for the build: one word list per thing (the field's options/tags and the OptionContext list merged; Allergies, Sensitivities, Preferences and Recurring requests become "about the client" things with their own list; Products stays the product list, as the suggestions of "Produtos e ativos"). No migration: the app has no users yet.
+20. **The name: "O que anotar" (alternative "Sua ficha")** For the copywriter. Recommended: "O que anotar": it says what she does; "Sua ficha" can read as her own record or one client's.
+21. **The moments: "Sobre a cliente" and "Depois do atendimento" in the segmented control (D187)** Today "Sobre o cliente / Em cada atendimento". Recommended: Yes: the two moments as she lives them. The gender ("a cliente") goes with the copywriter decision already open.
+22. **One sheet per thing, with the preview "Na ficha aparece assim:" at the top and one list of Suggestions (C4, C5, C8, C10, C11)** Replaces the pushed options screen (✓ and Edit bar) and the Saved options lists. Recommended: Yes: it shows the result; archived words at the end with Restore; "Edit suggestion" is today's sheet.
+23. **Built-in things: name locked; Allergies always on the record and always in Important to know (C5)** Today Allergies and Sensitivities are not fields and cannot be switched off. Recommended: Yes, only Allergies locked (a noted allergy never disappears); Sensitivities, Preferences and Recurring requests can be switched off and in or out of Important to know.
+24. **New words in a visit: "Salvar nas sugestões" under the word, once (C16)** Today every new word asks "Use only this time / Save to reuse". Alternative: always save, with Undo. Recommended: The link, once: no extra step for her when she does not want it, one tap when she does; never saved on its own (a sentence about one client should not become a suggestion for all).
+25. **"Ajustar esta ficha", a quiet link in Register visit and on the client record (O9, O10)** Today only her own fields have Edit in a visit; the client record has no way there. Recommended: Yes, as a link at the end (not a toolbar button); in a visit, a long press on a field opens that thing's sheet.
+26. **Adicionar in What to record without a menu: it adds to the moment chosen in the segmented control** Exception to rule 4 (a menu when more than one thing can be added). Recommended: Yes: the segmented control already said where; a menu would repeat the choice.
 
 ## Gaps against the standard (fixed in the drawing)
 
@@ -110,6 +129,10 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 22. "Save service" on the option sheet: already fixed in services-editor E8 (K1).
 23. The inventory found no canvas for "Questions you ask": it exists, A19a in formularios-fluxos (K2).
 24. In pt-BR there is no "Where you work" / "Where you see clients" mismatch: both say "Onde você atende" (only English differs).
+25. The record in two places: What to record (fields with options) and Saved options (word lists), with the same words in both; the first proposal (C2 to C5 of 2026-12-10) joined the screens but still showed "Reação" (field) and "Reações" (list) side by side (C1h, C4h → C2, C8).
+26. Two questions for every new word in a visit: "Use only this time" or "Save to reuse" (C16).
+27. Only her own fields had Edit in Register visit; no way from the client record to what she notes (O9, O10).
+28. The earlier C3 showed a field marked "before the first visit": no thing goes to the booking page (it asks only for a note, D45); "Antes do primeiro atendimento" (health history, consents, patch test log) stays at the end of "Sobre a cliente" (C3b).
 
 ## Merges: nothing lost
 
@@ -121,7 +144,45 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 | 4 Products → What to record | List, new, edit, delete; four doors (More, Services, Saved options, Quick access) | S1, S2; door: What to record › Listas prontas › Produtos, and Register visit's "New product". |
 | 5 Integrations dissolved | Apple Calendar (and denied → Settings); WhatsApp (a fact); Instagram; Import contacts | F2 "Calendário do iPhone" (with Hide names from Privacy); the WhatsApp fact goes; Instagram in B6; Import in C7. |
 | 6 Client reminders | Switch and hour in Notifications and in Messages to send; the e-mail reminder uses the same hour | G2 is the home; F1 shows the link row; same server keys. |
+| 8 What to record + Saved options: one thing per row (refinement 2026-12-10) | Fields by place; "Before the first visit" (3 switches); new field; kind; in use (swipe); required; shown in; Important to know; each field's options (pushed screen with ✓ and an Edit bar); back to the profession's; delete field. In Saved options: the lists by place (the fields' and the 7 own); new option; rename with "Used in N records"; archive, restore, delete; reorder; Products. In a visit: "+ Add" with "Use only this time / Save to reuse"; Edit only on her own fields | C2, C2b, C3, C3b (one row per thing, in both moments; "Before the first visit" in C3b; saved Techniques join the profession's technique thing); each thing's sheet (C4, C5, C8, C11): name, how she answers, On the record, required, shown in, Important to know, Suggestions (the field's and the own list merged), archived with Restore, Edit suggestion (same), reorder by long press, back to the profession's, Delete on hers; Products is the suggestion list of "Produtos e ativos" (S1, S2); in a visit "Salvar nas sugestões" (C16) and "Ajustar esta ficha" (O9, O10). Saved options leaves More (it was not in Quick access). |
 | 7 More index regrouped | 20 rows; Account section; Lock now; the time-zone notice that opens Language and region | M1, M2, M2b; Account through the card; the notice opens Preferences › Language and region (new route, same screen). |
+
+## One place for the record (refinement, 2026-12-10)
+
+The owner found What to record and Saved options confusing: both are about the record, one seems to depend on the other.
+The first proposal (one screen with "Campos" and "Listas prontas") only half-solved it, because the saved-word lists
+(`OptionContext`: technique, reaction, aftercare; allergy, sensitivity, preference, recurringRequest) are the words offered
+on the record's own built-in things next to a field's options/tags, so "Reação" (field) and "Reações" (list) sat side by side.
+For someone new to apps there is no field-versus-list difference: there is what she writes about her client and what she
+writes after each visit.
+
+- **One screen**, the More row "O que anotar" ("Sua ficha" flagged as an alternative for the copywriter), with the two
+  moments in the segmented control: "Sobre a cliente" (C3) and "Depois do atendimento" (C2, C2b).
+- **Each row is one thing she writes**, in the order she sees it in the record / Register visit, built-in ones included,
+  with a plain status line ("Escreve · 12 sugestões", "Escolhe uma · 4 sugestões", "Desligado").
+- **Tap → one sheet** with everything about that thing (C4, C5, C8): the live preview "Na ficha aparece assim:" at the top,
+  name (locked for built-in ones), how she answers (locked once created, as today), "Na ficha", "Necessário para encerrar"
+  or "Em Importante saber", "Aparece em", and one **Sugestões** list ("Usada em N fichas"; archived at the end with
+  Restaurar, C11). The preview follows every change (C10). A failed save is the level-3 notice (C14); an empty list is a
+  quiet line (C13).
+- **Saved Techniques** join the profession's technique thing (`field.role == .technique`; for an esthetician "Concentração, profundidade e tempo"); Reactions and Aftercare join the things of the same name. "Antes do primeiro atendimento" (health history, consents, patch test log) stays at the end of "Sobre a cliente" (C3b).
+- **Produtos e ativos** ("Produtos usados" in other professions) opens the product list as its suggestions (S1, S2).
+- **New words in a visit** can join that thing's suggestions with one tap on "Salvar nas sugestões", shown once (C16).
+- **Edit where she is:** "Ajustar esta ficha" in Register visit (O9) and on the client record (O10) opens the same screen
+  and sheets (the visit already shares `FieldEditorSheet` through `VisitFieldEditor`).
+- **Onboarding:** the profession's defaults arrive as suggestions, with no extra step (O11).
+- **"Opções salvas" disappears** from More; it was never in Quick access (`QuickAccessItem.business` lists
+  booking page, services, availability, products, record fields), so Quick access only loses Products (M5). Nothing she can
+  do today is lost (merges table, row 8).
+- **The web booking page does not change:** "Antes da primeira visita" on the web asks only for an optional note (D45,
+  `FirstVisitStep`); health answers live only in the sealed form.
+
+**Data rule for the build:** one word list per thing. `RecordFieldSetting.options` / `archivedOptions` and the matching
+`OptionContext` list (`SavedOption`) are merged into one list per thing; the client built-ins (allergy, sensitivity,
+preference, recurringRequest) become "about the client" things with their own list, and Allergies is locked on and in
+Important to know; `Product` stays the richer list (brand, type) and is the suggestion list of the products thing, with the
+profession's product words as products with only a name. No migration and no back-compatibility: the app has no users yet.
+Records keep the words they were written with.
 
 ## Impacts outside More
 
@@ -136,7 +197,9 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 - **Alerts "Para enviar":** gains the "Quando sugerir" door to Messages to send (G3); the queue itself is the approved canvas.
 - **Push and e-mail:** no text changes; push stays generic ("3 mensagens para enviar"); the reminder hour is set in one place
   (G2) and the server keys stay (O8).
-- **Record and visit:** they read the same fields, options and products (K7); only where they are set up moves.
+- **Record and visit:** they read the same things and suggestions (K7); Register visit gains "Salvar nas sugestões" (C16) and
+  "Ajustar esta ficha" (O9); the client record gains "Ajustar esta ficha" (O10). Onboarding's profession step shows what
+  the record will ask (O11).
 
 ## What would change (when built)
 
@@ -144,8 +207,8 @@ Naming a category or tag keeps the approved services canvas (native alert with a
   and inline Saves removed); "Adicionar" in the corner everywhere; list-item switches into their editors; checked lists instead of
   ChoiceCards (also in onboarding); the shared empty state; live lines; the More index regrouped with its own icons and status
   lines (and Quick access); Booking page "Sua página" with WhatsApp in place, photo, training, and a loading state; Cancellations
-  and No-shows merged; Availability with day sheets and the buffer's single home; What to record with Listas prontas and
-  Products; Messages to send as the reminder home and its Alerts door; Integrations replaced by Calendário do iPhone; Privacy with
+  and No-shows merged; Availability with the weekday switch in the row, day sheets for the periods and the buffer's single home; What to record as one place for the record (one row per thing, one sheet per thing
+  with its suggestions, Products inside, Saved options gone); Messages to send as the reminder home and its Alerts door; Integrations replaced by Calendário do iPhone; Privacy with
   facts as text and the K15 slot; Account without Language and region; Profession as a list; Language and region autosaving with
   Undo; "Perguntas que você pede" with Save in the corner. Then DESIGN.md, the snapshot suites and the UI tests of each flow.
 - **Web and server:** nothing required.
@@ -155,15 +218,16 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 
 The full table (word, where, why) is in the canvas, section "Palavras para o copywriter". In short: Salvar (one word for every
 editor); Sua página; "A cliente vê / lê / abre" and "Ela cancela sozinha…" (the app elsewhere says "o cliente": pick one gender
-in every language); Listas prontas; Calendário do iPhone, Mostrar meus atendimentos, Ocultar nomes; Quando sugerir;
-Cancelamentos e faltas, Proteger minha agenda, Mensagens de falta; Volta em, Pausar; Atendo neste dia; Intervalo entre clientes;
+in every language); O que anotar (or Sua ficha), Sobre a cliente, Depois do atendimento, the thing status lines, Como responde, Na ficha,
+Sugestões, "Na ficha aparece assim:", Salvar nas sugestões, Ajustar esta ficha, Voltar às sugestões da profissão; Calendário do iPhone, Mostrar meus atendimentos, Ocultar nomes; Quando sugerir;
+Cancelamentos e faltas, Proteger minha agenda, Mensagens de falta; Volta em, Pausar; Intervalo entre clientes;
 "Horários sugeridos. Mude o que precisar."; "se quiser" (instead of the borrowed "Opcional"); Mudar foto; Trocar a chave das
 respostas; every new status line of the More index (with plurals); the Arabic lines of M6 and X6 (translator).
 
 ## Not settled here
 
 - Lock now: bottom of More (recommended) or inside Privacy.
-- Weekday switch: in the day sheet (recommended, rule 6) or kept in the row as a setting.
+- Items 19 to 26 (one place for the record) wait for the owner.
 - Empty blocks inside a longer screen (Availability's breaks and days off, Training's registration): rule 13 is read as
   "brand-art empty state for a whole empty screen or list"; an empty block inside a longer screen is not drawn and Adicionar
   offers it ("only what exists"). Overrule if every empty block should get the art.
