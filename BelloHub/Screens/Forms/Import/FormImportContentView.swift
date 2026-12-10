@@ -133,7 +133,7 @@ struct FormImportContentView: View {
         }
     }
 
-    private var progress: FormImportProgress? { viewModel.buildProgress ?? viewModel.readProgress }
+    private var progress: FormImportProgress? { viewModel.progress }
 
     @ToolbarContentBuilder
     private var closeButton: some ToolbarContent {

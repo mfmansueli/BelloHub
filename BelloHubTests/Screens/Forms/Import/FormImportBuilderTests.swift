@@ -77,7 +77,8 @@ struct FormImportBuilderTests {
         _ = await FormImportBuilder(model: model).draft(from: read(), locale: locale) { steps.append($0) }
         #expect(steps.first?.stage == .building)
         #expect(steps.last == FormImportProgress(stage: .resolving, done: 1, total: 1))
-        #expect(steps.map(\.fraction) == steps.map(\.fraction).sorted() || steps.first?.stage != .resolving)
+        #expect(steps.map(\.fraction) == steps.map(\.fraction).sorted())
+        #expect(steps.last?.percent == 100)
     }
 
     @Test("The door shows Apple Intelligence where the iPhone has it on, even before the model is ready")

@@ -132,7 +132,7 @@ struct FormImportViewModelTests {
         await viewModel.readAsync(.images([]))
         #expect(viewModel.method == .intelligence && model.calls == 1)
         #expect(viewModel.questions.allSatisfy { $0.review != .choiceKind })
-        #expect(viewModel.buildProgress == nil && !viewModel.isBuilding)
+        #expect(viewModel.progress == nil && !viewModel.isBuilding)
     }
 
     @Test("The read's bar follows the reader page by page, and is gone once it is read")
@@ -141,7 +141,7 @@ struct FormImportViewModelTests {
         reader.steps = (0...3).map { FormImportProgress(stage: .reading, done: $0, total: 3) }
         let (viewModel, _) = makeModel(reader: reader)
         await viewModel.readAsync(.images([]))
-        #expect(viewModel.readProgress == nil && viewModel.path == [.review])
+        #expect(viewModel.progress == nil && viewModel.path == [.review])
     }
 
     @Test("Stopping the read says nothing and stays on the first screen")

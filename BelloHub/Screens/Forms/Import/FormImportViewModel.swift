@@ -18,8 +18,10 @@ final class FormImportViewModel {
 
     var path: [FormImportRoute] = []
     private(set) var isReading = false
-    /// How far the read is (C10): the bar above the button says "Reading page 4 of 13 · 31%".
-    private(set) var readProgress: FormImportProgress?
+    /// How far the import is (C10), reading then building: the bar above the button says "Reading page 4 of 13 · 18%".
+    /// One value for both, each step held at least where the one before was, so the bar never goes back
+    /// (`FormImportProgress.held(after:)`). Nil only before the first step and once the work ends.
+    private(set) var progress: FormImportProgress?
     private(set) var readError: FormTextReadError?
     private var readTask: Task<Void, Never>?
     private(set) var read: FormReadText?
@@ -31,8 +33,6 @@ final class FormImportViewModel {
     private(set) var consentRead: FormReadText?
     private(set) var method = FormImportBuilder.Method.rule
     private(set) var isBuilding = false
-    /// How far the build is (C10): the bar above Stop while Apple Intelligence checks the unclear items.
-    private(set) var buildProgress: FormImportProgress?
     /// The questions path: her form's title, its words to the client, and questions, as she edits them.
     var title = ""
     var details = ""
@@ -122,24 +122,25 @@ final class FormImportViewModel {
         guard !isReading, !isBuilding else { return }
         isReading = true
         readError = nil
-        readProgress = nil
+        progress = nil
         let text: FormReadText
         do {
-            text = try await reader.read(source) { [weak self] step in self?.readProgress = step }
+            text = try await reader.read(source) { [weak self] step in self?.advance(step) }
         } catch {
-            finishReading()
+            isReading = false
+            progress = nil
             readError = error == .cancelled ? nil : error
             return
         }
-        finishReading()
+        // The bar stays where reading left it until building says more: no frame at zero between the two.
+        isReading = false
         read = text
         await build(text)
         readTask = nil
     }
 
-    private func finishReading() {
-        isReading = false
-        readProgress = nil
+    private func advance(_ step: FormImportProgress) {
+        progress = step.held(after: progress)
     }
 
     /// The bar's Stop: while reading, the reader stops between pages and nothing is kept; while Apple Intelligence
@@ -159,13 +160,12 @@ final class FormImportViewModel {
     private func build(_ text: FormReadText) async {
         isBuilding = true
         errorMessage = nil
-        buildProgress = nil
         defer {
             isBuilding = false
-            buildProgress = nil
+            progress = nil
         }
         let (draft, method) = await builder.draft(from: text, locale: locale) { [weak self] step in
-            self?.buildProgress = step
+            self?.advance(step)
         }
         self.method = method
         leftOut = draft.leftOut

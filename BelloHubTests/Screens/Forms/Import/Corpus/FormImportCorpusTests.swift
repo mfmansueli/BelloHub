@@ -112,7 +112,7 @@ struct FormImportCorpusTests {
         let draft = FormLayoutParser.draft(from: read.layout)
         let actual = FormImportGolden(file: fixture, source: read.layout.source, draft: draft)
         let whole = steps.last.map { $0.done == $0.total } == true
-            && zip(steps, steps.dropFirst()).allSatisfy { $0.fraction <= $1.fraction || $0.stage != $1.stage }
+            && zip(steps, steps.dropFirst()).allSatisfy { $0.fraction <= $1.fraction }
         let score = FormImportCorpusScore(
             fixture: fixture, golden: golden, actual: actual, draft: draft, progressIsWhole: whole
         )
