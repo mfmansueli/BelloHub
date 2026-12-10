@@ -2,9 +2,9 @@ import type { Deps } from '../app/Deps.js';
 import type { AccountDoc, DeviceDoc } from '../lib/docs.js';
 import type { PushContext } from '../lib/notificationPrefs.js';
 import { pushDelivery } from '../lib/notificationPrefs.js';
-import { isAppError } from '../lib/errors.js';
-import { consumeRate } from '../lib/rateLimit.js';
-import { dataOf, refs } from '../lib/store.js';
+import { keyedHash } from '../lib/crypto.js';
+import type { RateDoc } from '../lib/docs.js';
+import { dataOf, ms, refs, ts } from '../lib/store.js';
 import type { PushMessage } from './PushSender.js';
 
 /** SEC-09, SEC-11: at most one alert of this scope per professional in `minutes`; the others are only wake-ups. */
@@ -14,15 +14,21 @@ export interface PushCoalescing {
 }
 
 /**
- * Whether an alert of this scope already went to her inside the window (a one-call counter in the rate collection, so
- * nothing new is stored and it expires on its own). A failure to tell is "no": the push rings as it did before.
+ * Whether an alert of this scope went to her less than `minutes` ago (a counter document in the rate collection, keyed
+ * by a hash, so no new collection or rule is needed and the cleanup job removes it once it expires). A failure to tell is "no": the push rings as it did before.
  */
 async function rangRecently(deps: Deps, ownerUid: string, coalesce: PushCoalescing): Promise<boolean> {
   try {
-    await consumeRate(deps, `pushRang.${coalesce.scope}`, ownerUid, { limit: 1, windowSeconds: coalesce.minutes * 60 });
+    const now = deps.now();
+    const ref = refs(deps.db).rate(keyedHash(deps.pepper, 'rate', `pushRang|${coalesce.scope}|${ownerUid}`).slice(0, 40));
+    return await deps.db.runTransaction(async (tx) => {
+      const last = dataOf<RateDoc>(await tx.get(ref));
+      if (last && ms(last.expiresAt) > now) return true;
+      tx.set(ref, { count: 1, expiresAt: ts(now + coalesce.minutes * 60_000) } satisfies RateDoc);
+      return false;
+    });
+  } catch {
     return false;
-  } catch (error) {
-    return isAppError(error) && error.code === 'RATE_LIMITED';
   }
 }
 

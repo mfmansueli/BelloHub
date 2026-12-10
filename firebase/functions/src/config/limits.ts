@@ -27,10 +27,10 @@ export const RATE = {
   createBookingOwnerDay: perDay(300),
   /**
  * "I didn't get the code": unverified requests confirmed on WhatsApp (no proof, so tighter than createBooking). SEC-27
- * (D268): 10 a day per caller address (was 5) for carrier NAT; the professional's 10 a day and one waiting per address
- * (SEC-06) still bound what one address can hold.
+ * (D268): kept at 5 a day per caller address even behind carrier NAT: nobody proved anything, and a client it refuses
+ * still has the e-mail code or her WhatsApp.
  */
-  unverifiedIp: perDay(10),
+  unverifiedIp: perDay(5),
   unverifiedEmail: perDay(3),
   unverifiedPhone: perDay(3),
   /** SEC-06: each one holds her time and sends a push, so about ten a day (was 50). */
