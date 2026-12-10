@@ -6,8 +6,8 @@
 import XCTest
 
 /// Consents by link (D188 G, D191, F6): "Ask for a signature" in Documents' Add sheet opens the send sheet on her
-/// consents only; a consent the client signed by link is To review (D231) and Signed until she opens its signed copy as a
-/// PDF, then kept; a
+/// consents only; a consent the client signed by link is To review (D231) and Signed until she opens its signed copy
+/// as a PDF, then kept; a
 /// new consent in Forms is her own words, saved and opened on its page. P3 (D227, D228): the image-use tick needs her
 /// words, "Attach a document" asks for a file and adds initials, and a consent's Versions page lists who signed.
 @MainActor

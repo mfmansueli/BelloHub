@@ -31,7 +31,7 @@ struct ConsentReviewRulesTests {
 
     @Test("Seen wins over a copy read before she opened it, in either order, with the first date")
     func mergedSeenWins() {
-        let unseen = makeConsentRecord(source: .link, label: "Peel")
+        let unseen = makeConsentRecord(label: "Peel", source: .link)
         var seen = unseen
         seen.seenAt = TestClock.days(-1)
         var seenLater = unseen
@@ -45,7 +45,7 @@ struct ConsentReviewRulesTests {
 
     @Test("The rest of the incoming record is what is stored")
     func mergedKeepsIncoming() {
-        var stored = makeConsentRecord(source: .link, label: "Peel", seenAt: TestClock.now)
+        var stored = makeConsentRecord(label: "Peel", source: .link, seenAt: TestClock.now)
         stored.note = "old"
         var incoming = stored
         incoming.seenAt = nil

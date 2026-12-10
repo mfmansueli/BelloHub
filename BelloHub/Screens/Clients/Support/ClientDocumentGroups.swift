@@ -6,8 +6,8 @@
 import Foundation
 
 /// Her documents in the order she needs them: what waits (for the client's answer, or a patch test she will read
-/// later, D188 H2.6), what came and she has not looked at (answers, health forms, files the client sent, consents signed
-/// by link, D231), and what is kept, each newest first. Every document is in exactly one group. Pure.
+/// later, D188 H2.6), what came and she has not looked at (answers, health forms, files the client sent, consents
+/// signed by link, D231), and what is kept, each newest first. Every document is in exactly one group. Pure.
 struct ClientDocumentGroups: Equatable, Sendable {
     let waiting: [ClientDocument]
     let toSee: [ClientDocument]

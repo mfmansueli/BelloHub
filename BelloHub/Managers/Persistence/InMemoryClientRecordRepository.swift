@@ -151,7 +151,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func save(_ consent: ConsentRecord) {
-        consentsByID[consent.id] = consentsByID[consent.id].map { ConsentReviewRules.merged(consent, over: $0) } ?? consent
+        let stored = consentsByID[consent.id]
+        consentsByID[consent.id] = stored.map { ConsentReviewRules.merged(consent, over: $0) } ?? consent
         changes.notify()
     }
 

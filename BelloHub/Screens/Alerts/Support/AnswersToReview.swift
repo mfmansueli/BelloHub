@@ -16,8 +16,8 @@ struct AnswersToReview: Equatable, Sendable {
         let clientID: UUID
         /// Nil when the client is no longer in her lists.
         let clientName: String?
-        /// Her form's title, or the consent's label; nil for a health form (the row says "Health form"), a form no longer
-        /// on this iPhone or a consent with no label (the row says its kind).
+        /// Her form's title, or the consent's label; nil for a health form (the row says "Health form"), a form no
+        /// longer on this iPhone or a consent with no label (the row says its kind).
         let formTitle: String?
         let receivedAt: Date
 
