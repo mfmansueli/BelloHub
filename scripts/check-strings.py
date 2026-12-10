@@ -328,6 +328,11 @@ CONTEXT_RULES = [
 LANG56_KEYS = (r"^(consentEditor|consentNewVersion|consentVersions|consentPages|clientMode|linkStatus|"
                r"sendQueue\.(kind|message|line)\.(form|consent)|visitForm\.signHere|healthFormNext)")
 
+# LANG-58 (docs/07 §4.26): the key families of forms P8 and P9 that the native pass covers.
+LANG58_KEYS = (r"^(beforeVisit\.(care|health|consent|signHere|send)|consentCopy\.(print|imageUse|initials|footer\.inPerson)|"
+               r"formSend\.batch|formLink\.message\.(several|item)|formPage\.suggestedIn|services?\.suggested|"
+               r"visitForm\.next\.followUpPhotos|toast\.visitForm\.photosPlanned|sendQueue\.(kind|line|message)\.followUpPhotos)")
+
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
     # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
@@ -463,6 +468,20 @@ KEY_RULES = [
     (LANG56_KEYS, ("pt-PT",), r"(?i)(^|[^\w])fotos?([^\w]|$)", False, "LANG-56 pt-PT: fotografia, the catalog's word (not foto)"),
     (r"^(clientMode|consentEditor|consentNewVersion|consentVersions)\.", ("it", "fr"), r"(?i)\bscheda\b(?! (di|cliente))|\bfiche\b", False,
      "LANG-56: scheda (but the client's: scheda di, scheda cliente) and fiche never name a card here (LANG-02)"),
+    # LANG-58 (docs/07 §4.26): the native pass over forms P8 and P9 keeps the LANG-56 rules on its own families.
+    (LANG58_KEYS, ("fr", "it"), r"'", False, "LANG-58: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG58_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-58 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (LANG58_KEYS, ("tr",), r"%(\d\$)?lld\.?['’]", False, "LANG-58 tr: no case suffix on a number placeholder (LANG-56)"),
+    (LANG58_KEYS, ("ar",), r"الـiPhone", False, "LANG-58 ar: الـ iPhone with a space, as the rest of the app (§4.21)"),
+    (LANG58_KEYS, ("hi",), r"क्लाइंट(?! (के|को))[^।]*(ता है|ेगा)", False,
+     "LANG-58 hi: the client takes masculine plural verbs (भेजते हैं, करते हैं), LANG-01"),
+    (r"(?i)followUpPhotos", ("it",), r"(?i)controllo|follow-up", False,
+     "LANG-58 it: follow-up photos are foto del risultato; controllo is the check visit and the check-in"),
+    (r"(?i)followUpPhotos", ("de",), r"(?i)verlauf|nachher", False,
+     "LANG-57 de: Fotos nach dem Termin (Verlauf is banned, Nachher is the camera's After kind)"),
+    (r"^(beforeVisit\.signHere|beforeVisit\.health\.updateHere|clientMode\.fillHere)$", ("tr",), r"t( |:|$)", True,
+     "LANG-58 tr: her buttons that hand the iPhone over are causative (imzalat, güncellet, doldurt)"),
+    (r"^formLink\.message\.item\.form$", ("tr",), r"doldur", True, "LANG-58 tr: a form is filled (doldurmanız için), LANG-53"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
@@ -819,12 +838,21 @@ def check_web_style(errors):
     folder = os.path.join(lib.ROOT, "web", "src", "i18n")
     rules = [(language, pattern, why) for language, scope, pattern, why in STYLE_RULES if scope != "app"]
     rules += [(language, pattern, "client texts use the polite address") for language, pattern in CLIENT_ADDRESS]
+    # The lazy chunks (web/src/i18n/parts/<part>/<code>.json) are read by clients too (LANG-58: the hi copy page said
+    # सेव करें because only the main file was checked).
+    parts = sorted(os.path.join(folder, "parts", name) for name in os.listdir(os.path.join(folder, "parts"))
+                   if os.path.isdir(os.path.join(folder, "parts", name)))
     for code in lib.LOCALIZATIONS:
         path = os.path.join(folder, code + ".json")
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as handle:
             values = json.load(handle)
+        for part in parts:
+            part_path = os.path.join(part, code + ".json")
+            if os.path.exists(part_path):
+                with open(part_path, encoding="utf-8") as handle:
+                    values = {**values, **json.load(handle)}
         texts = []
         for key, value in values.items():
             texts += [(key, text) for text in (value.values() if isinstance(value, dict) else [value])

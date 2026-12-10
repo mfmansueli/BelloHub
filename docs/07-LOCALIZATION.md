@@ -1513,7 +1513,7 @@ The copy pass over `forms-p8.json`, `forms-p9.json` and the web part `forms` (`f
 - **Follow-up photos** (the photos a client sends by link days after a visit) never take a clinical word: de *Fotos nach
   dem Termin* (*Verlaufsfotos* breaks the glossary's ban on *Verlauf*; *Nachher-Fotos* is the camera's After kind,
   LANG-29); pt-PT *fotografias de seguimento* (glossary follow-up *Seguimento*, LANG-56 *fotografia*). pt-BR *fotos de
-  acompanhamento*, es *fotos de seguimiento*, it *foto di controllo* (her check of the result, not a medical check-up),
+  acompanhamento*, es *fotos de seguimiento*, it *foto del risultato* (LANG-58 replaced *foto di controllo*),
   fr *photos de suivi*, tr *takip fotoğrafları*, id *foto lanjutan*, hi *फ़ॉलो-अप फ़ोटो*, ar *صور المتابعة* stay.
 - **The To send list inside a sentence** is its title, capitalized where the language has capitals (pt *em Para
   enviar*, fr *dans À envoyer*, id *di Perlu dikirim*); hi and ar, which have none, quote it: *“भेजने के लिए” में*,
@@ -1540,6 +1540,42 @@ The copy pass over `forms-p8.json`, `forms-p9.json` and the web part `forms` (`f
   files (LANG-38, LANG-56).
 
 No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.26 Forms P8 and P9, native pass (LANG-58, translator, decided 2026-12-10)
+
+The native pass over the keys LANG-57 wrote (`forms-p8.json`, `forms-p9.json`, the web part `forms`). English master
+unchanged; these are the localizations' calls.
+
+- **it follow-up photos are *foto del risultato*** (*Chiedi foto del risultato*, the To send kind and line, the toast),
+  never *foto di controllo*: in the Italian app *controllo* is already the check visit after a reaction or an incident
+  (*Controllo dopo una reazione*, *Prenota una visita di controllo*) and the web check-in (*un controllo veloce*), so the
+  photos read as part of a clinical check. *Foto del risultato* is how an Italian salon asks for them on WhatsApp, and
+  it does not touch the camera's After kind (*foto del dopo*). A planned send is *Programmato / programmate* (*Pianificato*
+  is project language).
+- **The hand-over buttons are confirmed**: tr *Burada imzalat*, *Burada güncellet* and hi *यहीं हस्ताक्षर करवाएँ*, *यहीं
+  अपडेट करवाएँ*, as *Burada doldurt / यहीं भरवाएँ* (LANG-56). Languages without a causative button keep the infinitive or
+  her imperative as `clientMode.fillHere` does (it *Firma qui*, de *Hier unterschreiben*).
+- **tr fills a form** in the several-links message too: *“%@”, doldurmanız için* (LANG-53), as `formLink.message.health`.
+- **ar never puts a gendered verb before a name on the web copy pages**: *وُقّع من قِبل {name}* (whoever signed; *باسم* would read "on behalf of", wrong when a guardian signs), *وصل إلى {name}*
+  (her; the verb agrees with what arrived), and the hint is *يمكن الحفظ بصيغة PDF*, not *اختر* (COPY-01).
+- **es writes the time in parentheses** on the copy pages (*el {date} ({time})*, LANG-36), never *a las {time}*.
+- **hi saves with *सहेजें*** on the web copy page too (LANG-09; *सेव करें* also cost bytes the hi chunk does not have).
+- **it and fr form-link pages write *’*** (*l’ha ricevuto*), as the `cl10` and `cl11` keys on the same pages; the
+  booking pages proper keep the straight apostrophe (LANG-16).
+- **Smaller calls.** pt-BR *Como você está depois do atendimento de {service}?* (*Como está* alone reads "how is it");
+  pt-PT *só eu consigo ver o que me enviar* (without *me* it reads "what to send"); es *Sin responder todavía*, as its
+  sibling *Sin firmar todavía*; it *I tuoi altri moduli e consensi*; de *Zeit, eine Aktualisierung anzufragen* (the row
+  asks her to ask, as its *Per Link anfragen* button) and on the web *Speichern Sie sie im nächsten Fenster als PDF*; id
+  *Masing-masing terbuka di browser* (each one, as the English).
+- **Kept on purpose**: tr *%@ kişisinin iPhone’unda* and ar *على جهاز iPhone لدى %@* in `consentCopy.footer.inPerson`
+  stay word for word with the sealed-copy footer of F6 (`f6-consents.json`); a later pass changes both together
+  (tr *adlı kişinin*, the form of the rest of the app).
+
+`LANG-58` rules in scripts/check-strings.py (`LANG58_KEYS`) carry the LANG-56 checks over to these families, fail on it
+*controllo* in the follow-up photo keys, on de *Verlauf / Nachher* there, on a tr hand-over button that is not causative
+and on a tr form line without *doldur*. The web style check now also reads the lazy parts (`web/src/i18n/parts/*`),
+which is how the es times and the ar hint were caught. No native person has reviewed these texts; every one stays
+`needs_review`.
 
 ## 5. Profession catalog
 

@@ -38060,7 +38060,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún sin responder."
+            "value" : "Sin responder todavía."
           }
         },
         "es-419" : {
@@ -38132,7 +38132,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Am %@ ausgefüllt. Zeit für eine Aktualisierung."
+            "value" : "Am %@ ausgefüllt. Zeit, eine Aktualisierung anzufragen."
           }
         },
         "en" : {
@@ -175568,7 +175568,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“%@”, yanıtlamanız için"
+            "value" : "“%@”, doldurmanız için"
           }
         }
       }
@@ -175724,7 +175724,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %1$@! Saya %2$@ dan ini beberapa hal untuk Anda. Semuanya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa melihat yang Anda kirim:"
+            "value" : "Halo %1$@! Saya %2$@ dan ini beberapa hal untuk Anda. Masing-masing terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa melihat yang Anda kirim:"
           }
         },
         "it" : {
@@ -175742,7 +175742,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, %1$@! Daqui é %2$@, com algumas coisas para si. Cada uma abre no navegador, sem instalar nada, e só eu consigo ver o que enviar:"
+            "value" : "Olá, %1$@! Daqui é %2$@, com algumas coisas para si. Cada uma abre no navegador, sem instalar nada, e só eu consigo ver o que me enviar:"
           }
         },
         "tr" : {
@@ -196886,7 +196886,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gli altri tuoi moduli e consensi"
+            "value" : "I tuoi altri moduli e consensi"
           }
         },
         "pt-BR" : {
@@ -363968,7 +363968,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto di controllo"
+            "value" : "Foto del risultato"
           }
         },
         "pt-BR" : {
@@ -365408,7 +365408,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto di controllo · %@"
+            "value" : "Foto del risultato · %@"
           }
         },
         "pt-BR" : {
@@ -366764,7 +366764,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Como está depois do atendimento de {service}? Vou te mandar um link para você me enviar algumas fotos."
+            "value" : "Oi, {name}! Como você está depois do atendimento de {service}? Vou te mandar um link para você me enviar algumas fotos."
           }
         },
         "pt-PT" : {
@@ -420662,7 +420662,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto di controllo pianificate"
+            "value" : "Foto del risultato programmate"
           }
         },
         "pt-BR" : {
@@ -438968,7 +438968,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiedi foto di controllo"
+            "value" : "Chiedi foto del risultato"
           }
         },
         "pt-BR" : {
@@ -439238,7 +439238,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pianificato"
+            "value" : "Programmato"
           }
         },
         "pt-BR" : {
