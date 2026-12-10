@@ -1,7 +1,7 @@
 # Client and visit: every screen, sheet, option and state (inventory, 2026-12-10)
 
 The base for the client and visit consistency canvas (branch `design/client-visit-canvas`, worktree `w50-client-canvas`,
-from `flow/forms-p8` at `b2843efa7` plus `design/more-refine-canvas` merged twice, last at `3f4140126`). Every screen,
+from `flow/forms-p8` at `b2843efa7` plus `design/more-refine-canvas` merged three times, last at `5147bf160`, which only reorganized the More canvas by item; board ids and the pending items 19-26 unchanged). Every screen,
 sheet, menu, alert and confirmation around **the client** (her record and its four tabs) and **the visit** (before,
 during, after), for the professional and for the client (web pages and client mode), read in the code. The flow maps
 (`docs/flows/clients.md`, `daily-work.md`, `client-web.md`) were used as leads only.
@@ -31,7 +31,7 @@ the newest proposal, not yet approved).
 | `registrar-compacto-2026-12` | lighter Register; health: open one answer | approved, built (D172) |
 | `saude-resposta-2026-12` | the health form's answer page, the folder goes | approved, built (D173) |
 | `ficha-abas-2026-12` | one fixed height for the four tabs | approved, built (D175) |
-| `documentos-adicionar-2026-12` | Documents ` Add: send, ask a signature, signed paper, file, patch test | approved, built (D188) |
+| `documentos-adicionar-2026-12` | Documents › Add: send, ask a signature, signed paper, file, patch test | approved, built (D188) |
 | `foto-cliente-2026-12` | the client's photo from the booking page | approved, built (D177) |
 | `formularios-fluxos-2026-12` (branch `design/forms-flows-canvas`, worktree w36) | Documents (A23a, F7, F8a, A22, A23c-f), client mode (F9b-F9h), link pages (W*), care moments (F13-F18) | approved 2026-12-08, built P1-P9 except where said |
 | `fila-envio-2026-12` | To send | approved (D176), built |
@@ -102,7 +102,7 @@ confirmations, counted in each entry.
 | New client saved (A30, D237) | "Send health form" card on the record's first screen, or Later | Message sheet on the health form | 0 |
 | Booking request accepted (A30) | the same `HealthFormNextStepCard` | Message sheet | — |
 | Saved step | "Open" | visit details inside the flow (nested full screen, RT-15) | — |
-| More ` Forms ` a form's detail | "Fill in here" → "Who is it for?" (`ClientModeWhoSheet`) | client mode | 3 |
+| More › Forms › a form's detail | "Fill in here" → "Who is it for?" (`ClientModeWhoSheet`) | client mode | 3 |
 
 Findings: the record is reached by two stacks (Clients tab `ClientsRoute` and `ClientRecordScreen` from other tabs),
 which wire the same screens twice (unsure whether every sheet behaves the same from both; `ClientRecordScreen` says
@@ -143,7 +143,7 @@ changed) and MR-R8 (no system alerts). Allergies cannot be added here (only afte
 things are not in one place.
 
 ### 1.3 Edit client (push; `ClientEditView`, `ClientEditBookingSection`, `ClientDeleteDataRow`, `BirthdayField`)
-**Reached from:** the record's ⋯ Edit; About ` Details "Edit"; the cover chips "Online booking stopped" / "Archived".
+**Reached from:** the record's ⋯ Edit; About › Details "Edit"; the cover chips "Online booking stopped" / "Archived".
 **Shows:** the same fields, birthday (three native menus), tags; "Online booking" switch + private reason with the
 queue status line; "Reminders and follow-ups" switch; then Archive / Restore, Merge with a duplicate, Export data,
 Delete data (the two answers to a data request together). **Save is the toolbar ✓** (`ToolbarConfirmButton`); Cancel
@@ -169,7 +169,7 @@ check), except "Add" is a first row, not the corner word (R5).
 Pointer: MR-C7 (fica). Doors: Clients empty state, New client row, More. Not redrawn.
 
 ### 1.7 Client picker (sheet; `Shared/ClientRecord/ClientPickerSheet`, `ClientPickerList`)
-Home ` Register visit, and "Who is it for?" in Forms ` Fill in here (`ClientModeWhoSheet`). Search, "New client" as the
+Home › Register visit, and "Who is it for?" in Forms › Fill in here (`ClientModeWhoSheet`). Search, "New client" as the
 bar's `+` and in the empty state (CLI-19). States: E ✓ "No clients yet / Add a client first" · L ? · Er ? (reads
 `AgendaDigestService`, unsure what a failed read shows). Plain. **The plus icon** here vs the word "Adicionar" (R5).
 
@@ -238,7 +238,7 @@ conseguiu salvar").
 **Canvas:** `ficha-2026-12` Sobre (approved): **matches** (Bom lembrar + Adicionar, plans, "Contato e dados" (built:
 "Dados"), Habits folded). The newest proposal **MR-O10** (More canvas, items 19-26 pending) changes it: "Importante
 saber" (allergies, sensitivities, marked items, the note) then "O que lembrar" (preferences, requests, her fields) and a
-quiet "Ajustar esta ficha" link that opens What to record ` Sobre a cliente in a sheet. **Not built** (no such link in
+quiet "Ajustar esta ficha" link that opens What to record › Sobre a cliente in a sheet. **Not built** (no such link in
 code).
 **Language:** three different editors for one card (push with ✓, sheet with a word, sheet with a word and dated
 lines), and the push hides the tab bar: "related things in one place" and one save pattern both fail here. The note
@@ -250,7 +250,7 @@ Allergies (first, with its footer), Sensitivities, Preferences, Recurring reques
 saved words, this client's ticked, "New option" at the end (`OptionAddSheet`), long press on a word: rename, delete
 (`savedOptionEditing`). Nothing saved until ✓. **Loading is a bare `ProgressView` spinner** (every other screen here uses
 skeletons) ✗. Er ✓ EmptyState + Try again; missing ✓; save error ✗ system `.alert`. Plain.
-**After the unification (MR-C5):** the words of Allergies etc. live in What to record ` Alergias; on the client the list
+**After the unification (MR-C5):** the words of Allergies etc. live in What to record › Alergias; on the client the list
 is the same check list. **Proposal:** one sheet per row (the row's own list, Salvar in the corner), not one pushed page
 for four lists.
 
@@ -372,8 +372,8 @@ Vencido with a chip + Reenviar; "Guardados · N" with the filter; rows say "Resp
 **F7** (Add: "Do seu papel" Apple Intelligence door on top, then "Enviar para o celular do cliente" and "Fazer agora no
 seu iPhone"), **A29c** (empty and error). **Differs:** (1) three groups instead of two ("To see" is extra; A23a folds
 new arrivals into Guardados with Alerts doing the "to see"); (2) no "Lembrar" button on a waiting row (code: the row
-opens the status sheet, where "send again" lives); (3) no "Do seu papel" door in Documents ` Add (F7 built without it;
-the door exists only in More ` Forms, F1-ia); (4) Add is a sheet of rows, F7 and R5 say the native menu, and the
+opens the status sheet, where "send again" lives); (3) no "Do seu papel" door in Documents › Add (F7 built without it;
+the door exists only in More › Forms, F1-ia); (4) Add is a sheet of rows, F7 and R5 say the native menu, and the
 button is a row in the list, not the corner; (5) the Export card and the review line are not in A23a (ficha-2026-12
 had both: the newer canvas wins, so they are a question for the owner).
 
@@ -445,7 +445,7 @@ asks. Mist. A22b, A23f: matches the canvas; capsules (R7) and bottom Save (R2) d
 it is wired (not found in code under that name).
 
 ### 6.11 Fill in here (sheet; `ClientMode/Entry/ClientModeChooserSheet`)
-"Fill in a form" / "Sign a consent" from Documents ` Add: her forms or consents in a `ListCard`, a pick opens client mode
+"Fill in a form" / "Sign a consent" from Documents › Add: her forms or consents in a `ListCard`, a pick opens client mode
 (section 11). E ✓ brand EmptyState · Pro ✓ (plan). Plain. F7 says "tocar abre direto no modo cliente": one sheet in
 between (a pick is needed; fine).
 
@@ -489,7 +489,7 @@ gap (7.1).
 
 ### 7.4 "Send health form" from the appointment (A30 on a first visit)
 Opens the send sheet (`FormSendSheet`) on the health form. Same act as the record's A30 card (Message sheet), the ⋯ menu's
-Send form and Documents ` Add: four doors, two sheets (15).
+Send form and Documents › Add: four doors, two sheets (15).
 
 ---
 
@@ -616,7 +616,7 @@ offline line, page not online. Verdicts from code, no capture.
 
 | # | Page | Files | Reached from | Canvas board | Verdict |
 |---|---|---|---|---|---|
-| 10.1 | Booking ` "Before your first visit" (Bk-7) | `booking/FirstVisitStep.tsx` | a first booking, after You | W10a/W10c (the booking no longer asks a signature); MR-C3 ("the page asks one observation") | matches: **one optional note** with the "no health details here" warning, Confirm / Skip |
+| 10.1 | Booking › "Before your first visit" (Bk-7) | `booking/FirstVisitStep.tsx` | a first booking, after You | W10a/W10c (the booking no longer asks a signature); MR-C3 ("the page asks one observation") | matches: **one optional note** with the "no health details here" warning, Confirm / Skip |
 | 10.2 | Booking confirmed + health form card (Bk-8) | `booking/ConfirmedStep.tsx`, `PhotoOffer.tsx` | after booking, when `intakeAvailable && intakeRequired` | W10c; `foto-cliente` (photo offer, D177) | matches |
 | 10.3 | Health form (Cl-4) | `form/IntakePage.tsx`, `QuestionCard.tsx`, `SignatureStep.tsx` | the link (WhatsApp, e-mail) | W1, W2a/b, W6a/b, W1c (ar) | matches; **W9 (answers of before already filled in for who returns) not built** (DESIGN.md P9) |
 | 10.4 | Her own form (Cl-10) | `form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `CustomAnswer.tsx`, `requests/PhotoStep.tsx`, `FileStep.tsx`, `UploadList.tsx`, `AuthorizationBox.tsx`, `VisitLine.tsx` | the link | W1, W2a/b, W3a/b (photos), W4 (files), W5 (signature), W6a/b | matches |
@@ -634,9 +634,9 @@ tick of 10.5 is the source of 5.1's quiet line.
 
 ## 11. The client's side: client mode
 
-Full-screen cover on her iPhone, handed to the client (`ClientMode/`, 34 files, D240-D243). Opened from Documents ` Add
+Full-screen cover on her iPhone, handed to the client (`ClientMode/`, 34 files, D240-D243). Opened from Documents › Add
 (Fill in a form / Sign a consent → `ClientModeChooserSheet`), the before-visit card (Sign here), Register visit (Sign
-here), More ` Forms ` Fill in here (`ClientModeWhoSheet`).
+here), More › Forms › Fill in here (`ClientModeWhoSheet`).
 
 | # | Screen | Files | Canvas | Verdict |
 |---|---|---|---|---|
@@ -658,7 +658,7 @@ States: problems (`Support/ClientModeProblem`: nothing to fill, missing consent,
 
 ## 12. Where the record setup shows up
 
-The setup itself lives in More ` What to record (`Screens/RecordTemplate/`) and is drawn in `mais-2026-12` section C
+The setup itself lives in More › What to record (`Screens/RecordTemplate/`) and is drawn in `mais-2026-12` section C
 (MR-C1h to MR-C16, items 19-26 **pending**). This canvas only shows **where it touches the client and the visit**:
 
 - **About** (3.1): MR-O10's "Importante saber" + "O que lembrar" + the quiet "Ajustar esta ficha" link. Not built.
@@ -675,7 +675,7 @@ The setup itself lives in More ` What to record (`Screens/RecordTemplate/`) and 
   the health form card follows `intakeAvailable` (whether a health form is published), the consent follows the
   service's suggested consent. A dead setting: **Sai** (flag for the More canvas, R11 "one setting, one home").
 - **Review period** (`reviewEveryMonths`, default 6): one setting, shown in Documents (due line and review line) and
-  Before you start (7.1). Its home is the health form's settings (More ` Forms).
+  Before you start (7.1). Its home is the health form's settings (More › Forms).
 
 ---
 
@@ -717,14 +717,14 @@ From code at `b2843efa7` (+ docs at `3f4140126`), no capture. "Pending" = the Mo
 
 | Board | Canvas | Built | Gap |
 |---|---|---|---|
-| A23a Ficha ` Documentos | formularios-fluxos | three groups | two parts; "Lembrar" on a waiting row; only Expired has a chip with Reenviar |
-| F7 Documentos ` Adicionar | formularios-fluxos | sheet of rows, no AI door | "Do seu papel" (Apple Intelligence, F1-ia) on top; native menu (R5) |
+| A23a Ficha › Documentos | formularios-fluxos | three groups | two parts; "Lembrar" on a waiting row; only Expired has a chip with Reenviar |
+| F7 Documentos › Adicionar | formularios-fluxos | sheet of rows, no AI door | "Do seu papel" (Apple Intelligence, F1-ia) on top; native menu (R5) |
 | F16 Revisar as respostas | formularios-fluxos | her forms only | the health form's page lacks allergies on top, "Mudou desde a última vez", her part |
 | F13 Antes de começar | formularios-fluxos | three stacked blocks on the appointment | one card |
 | W9 Formulário de saúde pelo link | formularios-fluxos | not built | answers of before filled in for who returns |
 | A23f Teste de alergia | formularios-fluxos | result saved | "a reaction becomes the allergy notice on top of the record": unsure, not found by name |
-| MR-O9 Registrar ` "Ajustar esta ficha" | mais (pending) | none | link at the end of the line; long press "Ajustar Reação" |
-| MR-O10 Sobre ` Importante saber / O que lembrar | mais (pending) | "Bom lembrar" | two groups + "Ajustar esta ficha" |
+| MR-O9 Registrar › "Ajustar esta ficha" | mais (pending) | none | link at the end of the line; long press "Ajustar Reação" |
+| MR-O10 Sobre › Importante saber / O que lembrar | mais (pending) | "Bom lembrar" | two groups + "Ajustar esta ficha" |
 | MR-C16 a new word in the visit | mais (pending) | "Keep for next time" on by default | "Salvar nas sugestões" once |
 | MR-C3/C5 lists as rows of "Sobre a cliente" | mais (pending) | four lists in Client knowledge | rows with suggestions; Alergias locked |
 | MR-C8 Reação | mais (pending) | saved reactions separate | merged |
@@ -741,7 +741,7 @@ F17, A22, A23c-e, A30, W1-W8).
 
 | What | Doors / copies | Proposal | Status |
 |---|---|---|---|
-| Send a form | A30 card (Message sheet), ⋯ Send form, Documents ` Add, appointment, To send | one send sheet | Junta |
+| Send a form | A30 card (Message sheet), ⋯ Send form, Documents › Add, appointment, To send | one send sheet | Junta |
 | Export | ⋯, Documents card, Edit "Export data" | home in Documents, ⋯ shortcut | Junta |
 | Answer pages | health answer (6.2), her answer review (6.3) | one F16 page | Junta |
 | Remember | 9.2, 6.4, About editors | one "Guardar na ficha" sheet | Junta |
@@ -763,7 +763,7 @@ Change the shared piece once and every screen in its row follows (memory rule "c
 |---|---|---|
 | `SheetConfirmButton` / `ToolbarConfirmButton` / `FloatingDock` / `SheetPrimaryBar` | every editor of sections 1-9 | I1 (R2): about 25 screens |
 | `.alert` for failures | 8 screens | I2: a level-3 notice host (`ToastService` / inline notice) |
-| `OptionAddSheet`, `OptionCheckList` | Register visit, Client knowledge, field fill, reaction, More ` What to record | I18 (MR-C16), I5 |
+| `OptionAddSheet`, `OptionCheckList` | Register visit, Client knowledge, field fill, reaction, More › What to record | I18 (MR-C16), I5 |
 | `AddChoicesSheet`, `AddLinkButton`, `SectionHeader` `.add` trailing, `AddRowLabel` | Documents, About, visit details, More | I4 (R5): one corner word + native menu |
 | `MistBackdrop` / `onClientMist` | record, visit, sheets | I6 (R1): about 15 sheets join |
 | `BeforeVisitCareCard`, `BeforeVisitCard`, `AppointmentReadyLine`, `PreVisitLines`, `HealthReviewLine` | appointment, Register visit, Documents | I9 (F13) |
@@ -772,7 +772,7 @@ Change the shared piece once and every screen in its row follows (memory rule "c
 | `RecordTimelineRow` / `TimelineBookingRow` | History, Alerts | I15 |
 | `EmptyState` (brand art) and skeletons | every list | I3, I7 |
 | `.belloChip` capsules | file sheet, patch test (and outside: services, booking) | I8 |
-| `FieldEditorSheet`, `NewRecordFieldSheet`, `VisitFieldEditor` | About, Register visit, More ` What to record | MR-C4, MR-O9 |
+| `FieldEditorSheet`, `NewRecordFieldSheet`, `VisitFieldEditor` | About, Register visit, More › What to record | MR-C4, MR-O9 |
 | `RememberAlways`, `FormRememberSheet` | Saved step, visit details, answer review | I11 |
 | Strings (`clientRecord.*`, `clientForm.*`, `visitDetail.*`) | 14 localizations | I14: copywriter + translator pass |
 | Tests | `ClientRecordUITests`, `ClientAboutUITests`, `DocumentsAddUITests`, `DocumentsKeptFilterUITests`, `HealthAnswerUITests`, `FormAnswerReviewUITests`, `TreatmentFlowUITests` (+CareMoments, SignHere), `BeforeVisitUITests`, `VisitRememberUITests`, `SheetSurfaceAuditUITests` (+Visits, Nested), `PrototypeShotsUITests` (+About, Record, Visit, VisitBoards, FormAnswers), `RecordAuditUITests`, `TreatmentFlowAuditUITests` | identifiers like `clientKnowledge.doneButton`, `newClient.saveButton`, `visitDetail.addPhoto`, `clientRecord.documents.add` move with I1/I4/I5 |
@@ -789,63 +789,63 @@ Organized by the app's own navigation: one section per place she opens. Each sec
 "Ver como é hoje" toggle at the top of the page.** Approved boards appear as pointers (link + caption), not redrawn.
 Board ids: `CV-<section><n>`.
 
-**A. Ficha ` topo** · Clientes ` (cliente) · **Muda · 3**
+**A. Ficha › topo** · Clientes › (cliente) · **Muda · 3**
 - At most two lines under the cover: allergy first; A30 and the photo offer wait their turn (I20).
 - One verb for booking in the round actions and the ⋯ menu (I14); Export leaves the menu's middle for a shortcut (I13).
 - Round actions, cover and bar as approved (ficha Capa, ficha-abas): pointer.
 - Boards: CV-A1 topo with notices, CV-A2 ⋯ menu open, CV-A3 first time with the health-form card.
 
-**B. Ficha ` Sobre** · Clientes ` (cliente) ` Sobre · **Muda · 3**
+**B. Ficha › Sobre** · Clientes › (cliente) › Sobre · **Muda · 3**
 - MR-O10: "Importante saber" + "O que lembrar" + the quiet "Ajustar esta ficha" link (pointer to the More boards).
 - Every row opens its own sheet with "Salvar" in the corner; the four lists leave the pushed page (I5); contact rows call, message, copy (I15).
 - "Adicionar" in the corner as a native menu of what is still empty + "Novo campo" (I4).
 - Boards: CV-B1 Sobre, CV-B2 Alergias sheet, CV-B3 Adicionar menu, CV-B4 save failed in the sheet (level 3), CV-B5 AX.
 
-**C. Ficha ` Histórico** · Clientes ` (cliente) ` Histórico · **Muda · 2**
+**C. Ficha › Histórico** · Clientes › (cliente) › Histórico · **Muda · 2**
 - A cancelled or no-show line opens the appointment (rebook, message) (I15).
 - A draft opens the form (I19). Organize photos: Igual (pointer). Record history 4.7: **Sai**.
 - Boards: CV-C1 Histórico, CV-C2 a cancelled line opened.
 
-**D. Ficha ` Fotos** · Clientes ` (cliente) ` Fotos · **Muda · 2**
+**D. Ficha › Fotos** · Clientes › (cliente) › Fotos · **Muda · 2**
 - Image use in one place: what the client agreed shows on the tab and in the viewer's "who can see it".
 - "Adicionar" on a saved visit opens the camera on that visit (I21). Camera, compare, post: **Igual** (camera-2026-12).
 - Boards: CV-D1 Fotos with image use, CV-D2 adding a photo to a saved visit.
 
-**E. Ficha ` Documentos** · Clientes ` (cliente) ` Documentos · **Muda · 3**
+**E. Ficha › Documentos** · Clientes › (cliente) › Documentos · **Muda · 3**
 - Two parts as A23a: "Esperando o cliente" with "Lembrar" on the row; "Guardados" with the filter; new arrivals marked in place (I16).
 - "Adicionar" in the corner as F7's native menu, "Do seu papel" (Apple Intelligence) on top (I4).
 - The sheets (signed paper, file, patch test): "Salvar" in the corner, kinds and products as a checked list (I1, I8). Export card and review line: owner question.
 - Boards: CV-E1 Documentos, CV-E2 Adicionar menu open, CV-E3 empty, CV-E4 loading and could-not-open (pointer A29a/c), CV-E5 file sheet, CV-E6 patch test sheet.
 
-**F. A resposta do cliente** · Documentos or Alertas ` (resposta) · **Junta com a revisão (F16)**
+**F. A resposta do cliente** · Documentos or Alertas › (resposta) · **Junta com a revisão (F16)**
 - One page for the health form and her forms: allergies on top, "Mudou desde a última vez", the answers, her part (I10).
 - "Guardar na ficha" from an answer is the one remember sheet (I11); a failed save is a level-3 notice (I2).
 - Boards: CV-F1 health form answer as F16, CV-F2 her form's answer (pointer q6 + changes), CV-F3 "Guardar na ficha".
 
-**G. A visita ` antes** · Agenda ` (agendamento) · **Junta com F13**
+**G. A visita › antes** · Agenda › (agendamento) · **Junta com F13**
 - One "Antes de começar" card: what to remember, the health form row, the suggested consent, the patch test (I9).
 - The health form in one shape (row + state + one button) here, in Register visit and Documents (I9).
 - "Ver tudo" opens the record's About; `AboutClientSheet` **Sai** (I22).
 - Boards: CV-G1 first visit, CV-G2 returning, health form due, CV-G3 all done.
 
-**H. A visita ` durante** · Agenda ` (agendamento) ` Registrar atendimento · **Muda · 3**
+**H. A visita › durante** · Agenda › (agendamento) › Registrar atendimento · **Muda · 3**
 - "Ajustar esta ficha" at the end of the line (MR-O9 pointer).
 - A new word: used this time, one "Salvar nas sugestões" (MR-C16 pointer) (I18).
 - The small sheets (service, plan, writing) on her mist, closed the same way (I6, I17). Register (q1, q4, registrar-compacto), camera: pointers.
 - Boards: CV-H1 Registrar with the link, CV-H2 new word offer, CV-H3 service sheet.
 
-**I. A visita ` depois** · Registrar ` Salvo, and Histórico ` (atendimento) · **Muda · 3**
+**I. A visita › depois** · Registrar › Salvo, and Histórico › (atendimento) · **Muda · 3**
 - One "Guardar na ficha" sheet from the visit (I11).
 - Visit details: document rows open, "Adicionar" in the corner (I4, I15).
 - Log a reaction, its detail, correction, day, reuse: "Salvar" in the corner (I1). Saved step (q5, F14): pointer.
 - Boards: CV-I1 visit details, CV-I2 log a reaction, CV-I3 reaction detail, CV-I4 correction.
 
-**J. Lado do cliente ` páginas do link** · (link no WhatsApp) · **Igual**
+**J. Lado do cliente › páginas do link** · (link no WhatsApp) · **Muda · 2** (the rest Igual)
 - Pointers W1-W8, W10 (formularios-fluxos) and foto-cliente; W9 stays approved and unbuilt.
 - Check-in and My data: drawn once in the link pages' style (not redrawn since clientes-2026-11).
 - Boards: CV-J1 check-in, CV-J2 my data.
 
-**K. Lado do cliente ` modo cliente** · Documentos ` Adicionar ` Preencher aqui · **Igual**
+**K. Lado do cliente › modo cliente** · Documentos › Adicionar › Preencher aqui · **Igual**
 - Pointers F9b-F9h.
 - One board in Arabic (right to left), the client may read it.
 - Boards: CV-K1 modo cliente in ar.
@@ -855,7 +855,7 @@ Board ids: `CV-<section><n>`.
 - New client keeps its bottom "Salvar" / "Salvar e agendar" (a task with a result) and gains the same notices.
 - Boards: CV-L1 Novo cliente with a field error, CV-L2 Editar, CV-L3 save failed.
 
-**M. Ajustes da ficha (ponteiro)** · Mais ` O que anotar · **ponteiro → mais-2026-12 C, O9, O10**
+**M. Ajustes da ficha** · Mais › O que anotar · **Igual (ponteiro → mais-2026-12 item 19: MR-C*, MR-O9, MR-O10)**
 - Not redrawn here; items 19-26 wait for the owner.
 - Intake items ("what a new client is asked") **Sai**: nothing reads them.
 
