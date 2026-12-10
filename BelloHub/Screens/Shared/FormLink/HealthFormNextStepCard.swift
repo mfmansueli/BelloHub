@@ -47,6 +47,8 @@ struct HealthFormNextStepCard: View {
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard(cornerRadius: Radius.tile)
+        // A container, so its id does not replace the Send and Later ids inside it.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("\(identifierPrefix).healthFormNext")
     }
 }

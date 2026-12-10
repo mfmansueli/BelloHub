@@ -42,8 +42,8 @@ final class InboxUITests: XCTestCase {
         )
     }
 
-    /// A30 (D237): once a new client's request is accepted and her visit is on the iPhone, the next step is "Send health
-    /// form": Send opens her message with the form, and Later puts the suggestion away.
+    /// A30 (D237): once a new client's request is accepted and her visit is on the iPhone, the next step is
+    /// "Send health form": Send opens her message with the form, and Later puts the suggestion away.
     func testAcceptingANewClientOffersTheHealthForm() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.request.req-ana")
