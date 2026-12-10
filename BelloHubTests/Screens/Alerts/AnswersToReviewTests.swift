@@ -40,4 +40,29 @@ struct AnswersToReviewTests {
         #expect(answers.items.first?.opens == .healthForm(itemID: "item-9", formID: makeID(9)))
         #expect(answers.items.first?.formTitle == nil, "the row says Health form")
     }
+
+    @Test("A consent signed by link waits there too (D231), opening its signed copy, with her label")
+    func consents() {
+        let answer = makeFormResponse(source: "a", receivedAt: formsNow.addingTimeInterval(-3_600))
+        let signed = ConsentToReview(
+            id: makeID(7), clientID: makeID(500), label: " Peel consent ", kind: .treatment, receivedAt: formsNow
+        )
+        let unlabeled = ConsentToReview(
+            id: makeID(6), clientID: makeID(500), label: "  ", kind: .photos,
+            receivedAt: formsNow.addingTimeInterval(-7_200)
+        )
+
+        let answers = AnswersToReview.make(
+            [answer], consents: [unlabeled, signed], clientNames: [makeID(500): "Ana Costa"], formTitle: { _ in "Skin" }
+        )
+
+        #expect(answers.items.map(\.id) == [
+            "consent.\(makeID(7).uuidString)", answer.id.uuidString, "consent.\(makeID(6).uuidString)"
+        ])
+        #expect(answers.items.first?.opens == .consent(consentID: makeID(7), kind: .treatment))
+        #expect(answers.items.first?.formTitle == "Peel consent")
+        #expect(answers.items.first?.clientName == "Ana Costa")
+        #expect(answers.items.last?.formTitle == nil, "no label: the row says its kind")
+        #expect(answers.items.allSatisfy { !$0.isHealthForm })
+    }
 }

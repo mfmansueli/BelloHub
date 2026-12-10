@@ -49,6 +49,10 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
     var initials: [ConsentInitial]?
     /// Link only (D227): the client's answer to her image-use tick; nil when the consent did not ask.
     var allowsImageUse: Bool?
+    /// When she first opened the signed copy of a consent signed away from her (by link, D231): until then it shows
+    /// "To review" and waits in Alerts' "Answers to review" (`ConsentReviewRules`). Nil for one she never opened, and
+    /// for one signed in front of her, which needs no look. Kept in the clear, like an answer's `reviewedAt`.
+    var seenAt: Date?
 
     init(
         id: UUID,
@@ -69,7 +73,8 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         guardian: ConsentGuardian? = nil,
         signature: ConsentSignature? = nil,
         initials: [ConsentInitial]? = nil,
-        allowsImageUse: Bool? = nil
+        allowsImageUse: Bool? = nil,
+        seenAt: Date? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -90,11 +95,13 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         self.signature = signature
         self.initials = initials
         self.allowsImageUse = allowsImageUse
+        self.seenAt = seenAt
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, clientID, kind, isSigned, signedAt, createdAt, recordID, label, note, document
         case source, consentFormID, textVersion, textHash, signedName, guardian, signature, initials, allowsImageUse
+        case seenAt
     }
 
     /// Reads the D188 shape, the D55 shape (no source: paper) and the shape before it. A record from before D55 has a
@@ -122,6 +129,7 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         signature = try container.decodeIfPresent(ConsentSignature.self, forKey: .signature)
         initials = try container.decodeIfPresent([ConsentInitial].self, forKey: .initials)
         allowsImageUse = try container.decodeIfPresent(Bool.self, forKey: .allowsImageUse)
+        seenAt = try container.decodeIfPresent(Date.self, forKey: .seenAt)
     }
 
     /// The moment the record stands for: the day it was signed, or the day she made the note.

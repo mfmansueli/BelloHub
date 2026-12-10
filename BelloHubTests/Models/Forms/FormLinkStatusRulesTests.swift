@@ -41,7 +41,7 @@ struct FormLinkStatusRulesTests {
         #expect(FormLinkStatus.allCases.allSatisfy { FormLinkStatusRules.showsChip($0, in: .other) })
     }
 
-    @Test("A signed consent is kept at once; her form's answer and a health form wait while they are new")
+    @Test("Her form's answer, a health form and a signed consent (D231) wait while they are new")
     func answerIsNew() {
         var form = makeFormLink(sharedAt: formsNow, answeredAt: formsNow)
         form.answerID = makeID(9)
@@ -55,6 +55,12 @@ struct FormLinkStatusRulesTests {
         #expect(FormLinkStatusRules.answerIsNew(form, newResponseIDs: [], newHealthFormIDs: [makeID(9)]) == false)
         #expect(FormLinkStatusRules.answerIsNew(health, newResponseIDs: [], newHealthFormIDs: [makeID(8)]) == true)
         #expect(FormLinkStatusRules.answerIsNew(consent, newResponseIDs: [makeID(9)], newHealthFormIDs: []) == false)
+        #expect(FormLinkStatusRules.answerIsNew(
+            consent, newResponseIDs: [], newHealthFormIDs: [], newConsentIDs: [makeID(9)]
+        ) == true, "signed by link and not opened yet")
+        #expect(FormLinkStatusRules.answerIsNew(
+            form, newResponseIDs: [], newHealthFormIDs: [], newConsentIDs: [makeID(9)]
+        ) == false, "only a consent's link reads the consents")
     }
 
     @Test("An expired link stays 7 days with Send again, unless a newer link of the same form went to her")

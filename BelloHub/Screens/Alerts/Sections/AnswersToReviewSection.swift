@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// "Answers to review" in Alerts (P6, D231, canvas F12): one row per answer to her forms, or health form, she has not
-/// opened, with the client, the form and when it came, and the shared "To review" chip. A tap opens the review (F16)
-/// or the health form's answers, which marks it: the row leaves on the way back. The header counts them, quietly.
+/// "Answers to review" in Alerts (P6, D231, canvas F12): one row per answer to her forms, health form or consent signed
+/// by link she has not opened, with the client, the form and when it came, and the shared "To review" chip. A tap opens
+/// the review (F16), the health form's answers or the consent's signed copy, which marks it: the row leaves on the way
+/// back. The header counts them, quietly.
 struct AnswersToReviewSection: View {
     let answers: AnswersToReview
     let formatters: Formatters
@@ -42,7 +43,7 @@ struct AnswersToReviewSection: View {
         }
         .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(Text(LocalizedStringResource("alerts.answers.hint", defaultValue: "Opens the answer")))
+        .accessibilityHint(Text(hint(item)))
         .accessibilityIdentifier("alerts.answers.\(item.id)")
         // A tapped notice about a health form still in the mailbox scrolls here (`AlertsFocus.mailboxItem`).
         .background(alignment: .top) {
@@ -56,7 +57,13 @@ struct AnswersToReviewSection: View {
         switch item.opens {
         case .answer(let responseID): .formResponse(clientID: item.clientID, responseID: responseID)
         case .healthForm(_, let formID): .healthAnswer(clientID: item.clientID, formID: formID)
+        case .consent(let consentID, _): .consentCopy(clientID: item.clientID, consentID: consentID)
         }
+    }
+
+    private func hint(_ item: AnswersToReview.Item) -> LocalizedStringResource {
+        if case .consent = item.opens { return "health.consent.openHint" }
+        return LocalizedStringResource("alerts.answers.hint", defaultValue: "Opens the answer")
     }
 
     /// "Skin check · today, 9:12".
@@ -66,6 +73,7 @@ struct AnswersToReviewSection: View {
     }
 
     private func fallbackTitle(_ item: AnswersToReview.Item) -> String {
+        if case .consent(_, let kind) = item.opens { return kind.title.resolved(in: locale) }
         guard item.isHealthForm else {
             return LocalizedStringResource("alerts.answers.form", defaultValue: "Form").resolved(in: locale)
         }

@@ -88,8 +88,21 @@ extension SwiftDataClientRecordRepository {
         ConsentRecord.newestFirst(try values(ConsentRecord.self, from: items(kind: .consent, ownerID: clientID)))
     }
 
+    /// Read from the clear part first, so the papers' photos and the signatures of the consents already seen are
+    /// never opened for a list of a few rows.
+    func consentsToReview() throws -> [ConsentRecord] {
+        let waiting = try items(kind: .consent).filter { item in
+            // One whose clear part does not read is opened in full, so it is never left out by this shortcut.
+            guard let plain = try? VaultCoding.plainPart(ConsentRecord.self, from: item.plain) else { return true }
+            return ConsentReviewRules.needsReview(plain)
+        }
+        let consents = try values(ConsentRecord.self, from: waiting)
+        return ConsentRecord.newestFirst(consents.filter(ConsentReviewRules.needsReview))
+    }
+
     func save(_ consent: ConsentRecord) throws {
-        try upsert(consent)
+        let stored = try item(kind: .consent, id: consent.id).flatMap { try? value(ConsentRecord.self, from: $0) }
+        try upsert(stored.map { ConsentReviewRules.merged(consent, over: $0) } ?? consent)
         try commit()
     }
 

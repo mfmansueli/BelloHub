@@ -6,7 +6,8 @@
 import XCTest
 
 /// Consents by link (D188 G, D191, F6): "Ask for a signature" in Documents' Add sheet opens the send sheet on her
-/// consents only; a consent the client signed by link is kept, marked Signed, and opens its signed copy as a PDF; a
+/// consents only; a consent the client signed by link is To review (D231) and Signed until she opens its signed copy as a
+/// PDF, then kept; a
 /// new consent in Forms is her own words, saved and opened on its page. P3 (D227, D228): the image-use tick needs her
 /// words, "Attach a document" asks for a file and adds initials, and a consent's Versions page lists who signed.
 @MainActor
@@ -53,17 +54,24 @@ final class ConsentByLinkUITests: XCTestCase {
         XCTAssertTrue(made.isSelected, "the new consent comes back chosen")
     }
 
-    func testASignedConsentIsKeptAndOpensItsSignedCopy() {
+    func testASignedConsentIsToReviewUntilItsSignedCopyOpens() {
         let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiConsentByLink"])
         XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 20))
         let row = app.buttons["clientRecord.documents.consent.\(signedConsentID)"].firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 15) || app.scrollUntilExists(row), "the signed consent is not kept")
+        XCTAssertTrue(row.waitToExist(timeout: 15) || app.scrollUntilExists(row), "the signed consent is not listed")
         XCTAssertTrue(row.label.contains("Chemical peel consent"), row.label)
         XCTAssertTrue(row.label.contains("Signed"), "not marked Signed: \(row.label)")
+        XCTAssertTrue(row.label.contains("To review"), "not To review before she opens it: \(row.label)")
         app.scrollUntilHittable(row)
         row.tap()
         XCTAssertTrue(app.element("consentCopy.pdf").waitToExist(timeout: 15), "the signed copy did not open")
         XCTAssertTrue(app.buttons["consentCopy.share"].exists, "the copy cannot be shared")
+        app.tapButton("consentCopy.close")
+        XCTAssertTrue(app.element("consentCopy.pdf").waitToVanish(timeout: 10), "the copy did not close")
+        XCTAssertTrue(
+            XCUIElement.poll(timeout: 10) { row.exists && !row.label.contains("To review") },
+            "opening the signed copy did not keep it: \(row.label)"
+        )
     }
 
     func testANewConsentIsHerOwnWordsAndOpensItsPage() {

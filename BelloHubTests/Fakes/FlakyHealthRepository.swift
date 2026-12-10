@@ -82,6 +82,11 @@ actor FlakyHealthRepository: HealthRepository {
         return await vault.consents(for: clientID)
     }
 
+    func consentsToReview() async throws -> [ConsentRecord] {
+        try readOrFail()
+        return await vault.consentsToReview()
+    }
+
     func save(_ consent: ConsentRecord) async throws {
         if failing.contains(.consent) { throw Failure() }
         savedConsents += 1

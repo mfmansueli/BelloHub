@@ -26,6 +26,7 @@ struct ClientDocumentsSection: View {
     @State private var showsAdd = false
     @State private var keptFilter: ClientDocumentKind?
     @Environment(NotificationService.self) private var notifications: NotificationService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(\.locale) private var locale
 
     init(
@@ -56,6 +57,8 @@ struct ClientDocumentsSection: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clientRecord.documents")
             .task { await health.load() }
+            // A consent signed by link leaves "To see" once its signed copy was opened, here or in Alerts (D231).
+            .onChange(of: responses?.revision) { Task { await health.reloadConsents() } }
             .modifier(AddChoicesPresenter(
                 isPresented: $showsAdd, title: "clientRecord.documents.add.title",
                 identifier: "clientRecord.documents.add", groups: addGroups

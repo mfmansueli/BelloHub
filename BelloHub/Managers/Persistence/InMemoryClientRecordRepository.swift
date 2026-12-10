@@ -146,8 +146,12 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         ConsentRecord.newestFirst(consentsByID.values.filter { $0.clientID == clientID })
     }
 
+    func consentsToReview() -> [ConsentRecord] {
+        ConsentRecord.newestFirst(consentsByID.values.filter(ConsentReviewRules.needsReview))
+    }
+
     func save(_ consent: ConsentRecord) {
-        consentsByID[consent.id] = consent
+        consentsByID[consent.id] = consentsByID[consent.id].map { ConsentReviewRules.merged(consent, over: $0) } ?? consent
         changes.notify()
     }
 

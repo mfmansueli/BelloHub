@@ -24,14 +24,14 @@ enum FormLinkStatusRules {
         }
     }
 
-    /// Whether the answer a link brought still waits for her review: a signed consent never does (the signed copy is
-    /// the record), a health form while it is among the new ones, her own form's answer while it is not reviewed. Nil
-    /// while the link brought no answer.
+    /// Whether the answer a link brought still waits for her review: a signed consent until she opens its signed copy
+    /// (D231, `ConsentReviewRules`), a health form while it is among the new ones, her own form's answer while it is
+    /// not reviewed. Nil while the link brought no answer.
     static func answerIsNew(
-        _ link: FormLink, newResponseIDs: Set<UUID>, newHealthFormIDs: Set<UUID>
+        _ link: FormLink, newResponseIDs: Set<UUID>, newHealthFormIDs: Set<UUID>, newConsentIDs: Set<UUID> = []
     ) -> Bool? {
         guard let answerID = link.answerID else { return nil }
-        if link.isConsent { return false }
+        if link.isConsent { return newConsentIDs.contains(answerID) }
         return link.target.isHealth ? newHealthFormIDs.contains(answerID) : newResponseIDs.contains(answerID)
     }
 

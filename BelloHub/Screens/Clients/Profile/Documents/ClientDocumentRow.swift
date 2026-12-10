@@ -21,7 +21,7 @@ struct ClientDocumentRow: View {
         case .answer(let answer): answerRow(answer)
         case .consent(let consent):
             ConsentRecordRow(record: consent, formatters: formatters, identifier: identifier,
-                             action: onOpen)
+                             toReview: ConsentReviewRules.needsReview(consent), action: onOpen)
         case .patchTest(let test):
             PatchTestRow(patchTest: test, formatters: formatters, identifier: identifier,
                          action: onOpen)

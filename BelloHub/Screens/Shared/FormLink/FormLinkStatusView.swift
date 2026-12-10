@@ -208,7 +208,8 @@ struct FormLinkStatusView: View {
     private func answerIsNew(_ link: FormLink) -> Bool? {
         FormLinkStatusRules.answerIsNew(
             link, newResponseIDs: Set(responses?.newResponses.map(\.id) ?? []),
-            newHealthFormIDs: Set(mailbox?.imports.map(\.formID) ?? [])
+            newHealthFormIDs: Set(mailbox?.imports.map(\.formID) ?? []),
+            newConsentIDs: Set(responses?.newConsents.map(\.id) ?? [])
         )
     }
 }

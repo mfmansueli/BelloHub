@@ -35,4 +35,6 @@ enum AgendaRoute: Hashable, Sendable {
     /// The review of one answer to one of her forms (P6, F12, F16): from Alerts' "Answers to review" and from a tapped
     /// notice about it.
     case formResponse(clientID: UUID, responseID: UUID)
+    /// The signed copy of a consent signed by link (D231), from Alerts' "Answers to review": opening it marks it seen.
+    case consentCopy(clientID: UUID, consentID: UUID)
 }

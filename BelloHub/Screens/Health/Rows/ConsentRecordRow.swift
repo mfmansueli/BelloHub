@@ -12,6 +12,8 @@ struct ConsentRecordRow: View {
     let record: ConsentRecord
     let formatters: Formatters
     let identifier: String
+    /// Signed by link and not opened yet (D231): the shared "To review" chip leads.
+    var toReview = false
     let action: () -> Void
     @Environment(\.locale) private var locale
 
@@ -44,6 +46,7 @@ struct ConsentRecordRow: View {
 
     @ViewBuilder
     private var chip: some View {
+        if toReview { FormLinkStatusChip(status: .toReview) }
         if record.isSigned {
             StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
         } else {

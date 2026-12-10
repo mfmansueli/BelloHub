@@ -56,6 +56,10 @@ protocol ClientRepository: Sendable {
 
     /// Her consent records for one client (D55), the most recent first.
     func consents(for clientID: UUID) async throws -> [ConsentRecord]
+    /// The signed consents she has not opened yet, any client, newest first (D231: `ConsentReviewRules.needsReview`).
+    func consentsToReview() async throws -> [ConsentRecord]
+    /// Inserts or updates. Over a stored record its seen mark never goes back (`ConsentReviewRules.merged`), so a
+    /// copy read before she opened it can never make it "To review" again.
     func save(_ consent: ConsentRecord) async throws
     /// Removes one consent record and its document. Deleting an id that is not there changes nothing.
     func deleteConsent(id: UUID) async throws
