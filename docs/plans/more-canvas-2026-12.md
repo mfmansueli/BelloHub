@@ -1,5 +1,7 @@
 # More in the new design language (canvas, approved 2026-12-10)
 
+> **Approved by the owner, 2026-12-10 (second pass):** items 19 to 27 as recommended, including Booking page proposal B (MR-BB1 to MR-BB19).
+
 Canvas: `design/prototype/mais-2026-12/index.html` (branch `design/more-refine-canvas`). Nothing is built.
 
 > **Approved by the owner on 2026-12-10**, with every recommendation (items 1 to 18 of "To decide"), and one change from
