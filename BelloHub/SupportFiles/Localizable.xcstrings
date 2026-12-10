@@ -175442,7 +175442,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« %@ », à lire et signer"
+            "value" : "« %@ », à lire et signer"
           }
         },
         "hi" : {
@@ -175532,7 +175532,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« %@ », à remplir"
+            "value" : "« %@ », à remplir"
           }
         },
         "hi" : {
@@ -175712,7 +175712,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %1$@ ! C’est %2$@, avec quelques documents pour vous. Chacun s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne voit ce que vous envoyez :"
+            "value" : "Bonjour %1$@ ! C’est %2$@, avec quelques documents pour vous. Chacun s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne voit ce que vous envoyez :"
           }
         },
         "hi" : {
@@ -196904,7 +196904,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer formlarınız ve onaylarınız"
+            "value" : "Diğer formlarınız ve onamlarınız"
           }
         }
       }
