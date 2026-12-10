@@ -995,13 +995,29 @@ through a form link (FORMS-B) carries `formLinkId` instead of `bookingId`; `kind
 ### 6.6 Devices and push
 
 ```ts
-registerDevice:   req { fcmToken: string; platform: "ios"; locale?: LocaleId }   res { ok: true }
+registerDevice:   req { fcmToken: string; platform: "ios"; locale?: LocaleId; deviceId?: Uuid; model?: string /* "iPhone16,1" */ }
+                  res { ok: true }
 unregisterDevice: req { fcmToken: string }                                        res { ok: true }
+removeDevice:     req { deviceId: Uuid }                                          res { ok: true }
 setNotificationPrefs: req { newBookings: boolean; cancellations: boolean; clientCheckIns?: boolean /* absent: on */;
                             quietHours?: { fromMinutes: number; untilMinutes: number } /* 0...1439, from local midnight */;
                             timeZoneID: TimeZoneId }
                       res { ok: true }
 ```
+Her devices (D345, SEC-16; **deploys only with the W6 app**, see 6.9). One document per app install,
+`devices/{uid}/tokens/{deviceId}`, written only by these functions (section 8). `registerDevice` takes the install's own
+`deviceId` (a UUID the app keeps on that device; without one the id is a hash of the token, as before W6) and its Apple
+model identifier (`^[A-Za-z]{2,20}\d{1,3},\d{1,3}$`, or `arm64`/`x86_64` in the Simulator; never a name), keeps
+`firstSeenAt`, and refreshes `lastSeenAt`: the app calls it at launch and at most once a day on foreground, so "last
+used" in her list stays true. The same token or `deviceId` held in any other document, of this account or another, is
+deleted (a token moved between accounts, a token that rotated). At most **10 devices** per account: an 11th replaces the
+one seen longest ago. A removed device answers `DEVICE_REMOVED`. `unregisterDevice` (sign-out) deletes every document of
+hers that holds the token. `removeDevice` (K16-K19, D342) deletes the device (no more pushes) and keeps its id for 365
+days under `devices/{uid}/removed`, so that install's next `registerDevice` (or key request) answers `DEVICE_REMOVED`: the
+app signs out, erases its copy of the records and makes a new `deviceId` at the next sign-in. The vault key is not
+changed. **Limit:** Firebase Auth has no session per device, so the sign-out is done by that app; a lost or stolen
+iPhone is locked or erased through Find My, which K17 links to. An audit kind (`deviceRemoved`) without values.
+
 `setNotificationPrefs` (SET-02): her "New bookings" and "Cancellations" switches and her quiet hours, stored as
 `accounts/{uid}.notificationPrefs` (replaced as a whole; absent means every alert and no quiet hours). The pushes of
 section 7 follow them: "New bookings" off skips `booking`/`new`, "Cancellations" off skips `booking`/`cancelled`; a
@@ -1112,11 +1128,13 @@ Her notification choices (`setNotificationPrefs`, 6.6) apply first: a push she s
 quiet hours carries no sound and `interruption-level: passive`; `bookingLate` carries `interruption-level:
 time-sensitive`. A visit she added by hand (`registerManualBooking`, origin `manual`) is never pushed back to her.
 
-Invalid tokens are removed from `devices/{uid}/tokens` automatically.
+Invalid tokens are removed from `devices/{uid}/tokens` automatically. A push goes out 500 devices per FCM call at most
+(`sendEach`'s cap, SEC-16).
 
 ## 8. What the app may read from Firestore directly (rules in `firebase/firestore.rules`)
 
-Authenticated owner, own data only; **no client write anywhere except `devices` and `accounts.locale`**.
+Authenticated owner, own data only; **no client write anywhere except `accounts.locale`** (her devices are written by
+`registerDevice` since SEC-16, D345).
 
 | Path | Read | Contents (selected fields) |
 |---|---|---|
@@ -1128,7 +1146,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
 | `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |
-| `devices/{uid}/tokens/{id}` | owner, **and she may write** | `fcmToken`, `platform`, `locale`, `lastSeenAt` |
+| `devices/{uid}/tokens/{deviceId}` | owner (read only) | her device list (K16): `deviceId`, `model?` (Apple model identifier), `firstSeenAt`, `lastSeenAt`, `fcmToken`, `platform`, `locale?` |
 
 Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readable: `availability`, `holds`, `portal`,
 `contacts`, `rate`, `audit`, `slugs`, `calendarLocks`, `emailCodes`, `emailProofs`, `trustedDevices`, `idempotency`, `intakeForms`, `businessLocations`, `formLinks` and every counter are function-only.
@@ -1171,7 +1189,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
-`registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
+`registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice` `removeDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

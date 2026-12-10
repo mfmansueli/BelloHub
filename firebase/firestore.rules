@@ -7,7 +7,7 @@ rules_version = '2';
 //   * deny by default; the Admin SDK in Cloud Functions bypasses these rules and does every write;
 //   * an authenticated professional reads only her own documents;
 //   * no public read at all: the booking page reads a profile through the rate-limited `getPublicPage` function;
-//   * the only client writes are her push tokens and the language of her account.
+//   * the only client write is the language of her account (her devices go through registerDevice, SEC-16, D345).
 // The emulator tests in functions/test/rules are the specification of every line.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -86,18 +86,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Push tokens: the app registers and removes her own devices; the shape is fixed.
-    match /devices/{uid}/tokens/{tokenId} {
-      allow get, list, delete: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['fcmToken', 'platform', 'locale', 'lastSeenAt'])
-        && request.resource.data.keys().hasAll(['fcmToken', 'platform', 'lastSeenAt'])
-        && request.resource.data.fcmToken is string
-        && request.resource.data.fcmToken.size() >= 20
-        && request.resource.data.fcmToken.size() <= 4096
-        && request.resource.data.platform == 'ios'
-        && request.resource.data.lastSeenAt is timestamp
-        && (!('locale' in request.resource.data) || isLocale(request.resource.data.locale));
+    // Her devices (D345, SEC-16): she reads the list (model, first and last seen); only functions write it, so the cap per
+    // account, the sweep of a token kept in another account and a removed device's refusal cannot be skipped.
+    match /devices/{uid}/tokens/{deviceId} {
+      allow get, list: if isOwner(uid);
+      allow write: if false;
     }
 
     // FORMS-B (D132): her individual form links. Function-only even for her: a link holds the hash of a token that opens
@@ -107,7 +100,8 @@ service cloud.firestore {
     }
 
     // No client access, ever: slugs, availability, intakeForms, businessLocations, holds, portal, contacts, calendarLocks, emailCodes,
-    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks. They fall under the default deny above and are listed here so a
+    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks, keyRequests (D346: read through getKeyRequest(s)) and devices/{uid}/removed
+    // (D345). They fall under the default deny above and are listed here so a
     // reader (and the test) sees that the omission is on purpose.
   }
 }

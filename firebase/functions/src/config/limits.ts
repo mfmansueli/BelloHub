@@ -76,7 +76,11 @@ export const RATE = {
    * limit instead of the general 120 a minute: about 30 clients an hour (one client can take two calls, its bookings and
    * its form links). The app's outbound queue retries a refused call later, so a long clean-up only takes longer.
    */
-  deleteClientOwner: perHour(60)
+  deleteClientOwner: perHour(60),
+  /** D346: a new device asks for her key; a few tries an hour (a number that expired, a retry), and a day's cap. */
+  keyRequestOwner: perHour(5),
+  keyRequestOwnerDay: perDay(10),
+  keyRequestIp: perHour(10)
 } as const;
 
 /** Seconds between two verification emails to the same address. */
@@ -87,6 +91,14 @@ export const EMAIL_CODE_TTL_SECONDS = 1800;
 export const EMAIL_CODE_HOLD_SECONDS = 600;
 export const EMAIL_CODE_MAX_ATTEMPTS = 5;
 export const EMAIL_PROOF_TTL_SECONDS = 1800;
+/** D345: devices kept per account; an 11th replaces the one seen longest ago. */
+export const MAX_DEVICES_PER_ACCOUNT = 10;
+/** D345: how long a removed device's id is remembered, so that install cannot come back on its own. */
+export const REMOVED_DEVICE_DAYS = 365;
+/** D343: a key request (and its number) lasts 10 minutes. */
+export const KEY_REQUEST_MINUTES = 10;
+/** D346: open key requests per account at once; a device has one (a new one replaces it). */
+export const MAX_OPEN_KEY_REQUESTS = 3;
 /** SEC-07 (D347): changing a key (inbox key, seed fingerprint) needs a sign-in at most this old. */
 export const RECENT_SIGN_IN_SECONDS = 300;
 /** A phone sign-in older than this is not accepted as proof (docs/10 section 3). */

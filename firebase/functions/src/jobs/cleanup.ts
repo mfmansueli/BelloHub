@@ -26,6 +26,8 @@ export interface CleanupReport {
   lapsedLinks: number;
   /** FORMS-B: form links past `purgeAt` (expiry + 7 days). */
   formLinks: number;
+  /** D345, D346: removed devices' notes after a year, key requests after 10 minutes. */
+  devices: number;
   blobs: number;
   accounts: number;
   /** Key rings that lost retired keys nobody can need any more (D51). */
@@ -59,7 +61,8 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     movedSlugs: temporary.movedSlugs,
     lapsedLinks: temporary.lapsedLinks,
     attempts: temporary.attempts,
-    formLinks: temporary.formLinks
+    formLinks: temporary.formLinks,
+    devices: temporary.devices
   });
   return report;
 }

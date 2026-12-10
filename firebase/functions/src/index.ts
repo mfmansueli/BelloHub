@@ -89,6 +89,7 @@ export const getMailboxItem = defineCallable(useCase('getMailboxItem'), { memory
 export const acknowledgeMailboxItem = defineCallable(useCase('acknowledgeMailboxItem'));
 export const registerDevice = defineCallable(useCase('registerDevice'));
 export const unregisterDevice = defineCallable(useCase('unregisterDevice'));
+export const removeDevice = defineCallable(useCase('removeDevice'));
 export const setNotificationPrefs = defineCallable(useCase('setNotificationPrefs'));
 export const deleteClientServerData = defineCallable(useCase('deleteClientServerData'), { timeoutSeconds: 300 });
 export const previewAccountDeletion = defineCallable(useCase('previewAccountDeletion'));

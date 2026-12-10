@@ -35,6 +35,7 @@ import { setNotificationPrefs } from '../owner/setNotificationPrefs.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
+import { removeDevice } from '../owner/removeDevice.js';
 import { suggestBookingTime } from '../owner/suggestBookingTime.js';
 import { syncPlan } from '../owner/syncPlan.js';
 import { unregisterDevice } from '../owner/unregisterDevice.js';
@@ -74,7 +75,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
   moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, createFormLink, cancelFormLink, getFormLinkOpens, putConsentPages, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
-  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
+  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, removeDevice, setNotificationPrefs, deleteClientServerData,
   previewAccountDeletion, deleteAccount
 ];
 

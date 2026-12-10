@@ -41,6 +41,10 @@ export const C = {
   bookingAttempts: 'bookingAttempts',
   /** FORMS-B (D132): one individual form link per client and form version; nothing about the client. */
   formLinks: 'formLinks',
+  /** D345: a device she removed, under `devices/{uid}`, so that install's next registration is refused. */
+  removed: 'removed',
+  /** D346: a new device asking for her vault key; 10 minutes. */
+  keyRequests: 'keyRequests',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -77,6 +81,9 @@ export interface AccountDoc {
   inboxKeyring: InboxKeyringEntry[];
   /** When the cleanup job should drop retired keys that no envelope can reference any more (absent: nothing to drop). */
   inboxKeyringPruneAt?: Timestamp;
+  /** D346 (plan option A): SHA-256 of her vault seed as the app computes it, never the key. Set by `setSeedFingerprint` only. */
+  seedFingerprint?: string;
+  seedFingerprintAt?: Timestamp;
   deletion: { requestedAt?: Timestamp };
   appAccountToken: string;
   createdAt: Timestamp;
@@ -532,11 +539,46 @@ export interface ContactDoc {
   updatedAt: Timestamp;
 }
 
+/**
+ * One app install (D345): `devices/{uid}/tokens/{deviceId}`. The document id is the app's own `deviceId` (a UUID), or
+ * a hash of the token from an app that sends none yet.
+ */
 export interface DeviceDoc {
   fcmToken: string;
   platform: 'ios';
   locale?: LocaleId;
+  /** The document id again, so a collection-group query finds the same install under another account. */
+  deviceId: string;
+  /** An Apple model identifier (`iPhone16,1`); absent from an app that sends none. */
+  model?: string;
+  firstSeenAt: Timestamp;
+  /** Refreshed by every `registerDevice` (the app calls it at launch and at most daily on foreground). */
   lastSeenAt: Timestamp;
+}
+
+/** D345: `devices/{uid}/removed/{deviceId}`, a device she removed; that install's next registration is refused. */
+export interface RemovedDeviceDoc {
+  removedAt: Timestamp;
+  /** 365 days; then the note goes (cleanup job and TTL). */
+  expiresAt: Timestamp;
+}
+
+/** D346: `keyRequests/{requestId}`, a new device asking one of her devices for the vault key. Function-only. */
+export interface KeyRequestDoc {
+  ownerUid: string;
+  /** The asking device. */
+  deviceId: string;
+  model: string;
+  signedInWith: 'apple.com' | 'phone' | 'other';
+  /** Its temporary X25519 public key, base64url, byte for byte as sent. */
+  publicKey: string;
+  status: 'pending' | 'approved' | 'refused';
+  createdAt: Timestamp;
+  expiresAt: Timestamp;
+  answeredBy?: string;
+  answeredAt?: Timestamp;
+  /** The seed sealed to `publicKey`: the server cannot open it. Only on an approved request. */
+  envelope?: { v: 1; suite: string; enc: string; ct: string };
 }
 
 export interface EmailCodeDoc {
@@ -587,7 +629,7 @@ export interface RateDoc {
 
 export interface AuditDoc {
   /** SEC-19: `manageLinkMinted` and `manualBookingRegistered` record that she handed out a client link (no booking, no client). */
-  kind: 'inboxKeyChanged' | 'accountDeleted' | 'portalRevoked' | 'clientDataDeleted' | 'slugChanged' | 'manageLinkMinted' | 'manualBookingRegistered';
+  kind: 'inboxKeyChanged' | 'seedFingerprintChanged' | 'deviceRemoved' | 'keyRequestApproved' | 'keyRequestRefused' | 'accountDeleted' | 'portalRevoked' | 'clientDataDeleted' | 'slugChanged' | 'manageLinkMinted' | 'manualBookingRegistered';
   actor: string;
   at: Timestamp;
   expiresAt: Timestamp;

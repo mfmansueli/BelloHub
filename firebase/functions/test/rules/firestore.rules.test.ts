@@ -314,36 +314,28 @@ describe('sensitive account fields are never client-writable', () => {
   });
 });
 
-describe('push tokens', () => {
-  const token = (extra: Record<string, unknown> = {}) => ({
-    fcmToken: 'f'.repeat(64),
-    platform: 'ios',
-    lastSeenAt: Timestamp.now(),
-    ...extra
-  });
+describe('her devices (SEC-16, D345)', () => {
+  const device = { fcmToken: 'f'.repeat(64), platform: 'ios', deviceId: 'iphone', firstSeenAt: Timestamp.now(), lastSeenAt: Timestamp.now() };
 
-  it('lets the owner register, update and remove a device', async () => {
-    await assertSucceeds(setDoc(doc(alice(), 'devices', ALICE, 'tokens', 'iphone'), token({ locale: 'pt-BR' })));
-    await assertSucceeds(updateDoc(doc(alice(), 'devices', ALICE, 'tokens', 'iphone'), { lastSeenAt: Timestamp.now() }));
-    await assertSucceeds(deleteDoc(doc(alice(), 'devices', ALICE, 'tokens', 'iphone')));
+  it('lets her read her device list but write nothing: every write goes through registerDevice and removeDevice', async () => {
+    await assertSucceeds(getDocs(collection(alice(), 'devices', ALICE, 'tokens')));
+    await assertFails(setDoc(doc(alice(), 'devices', ALICE, 'tokens', 'iphone'), device));
+    await assertFails(updateDoc(doc(alice(), 'devices', ALICE, 'tokens', 'token-1'), { lastSeenAt: Timestamp.now() }));
+    await assertFails(deleteDoc(doc(alice(), 'devices', ALICE, 'tokens', 'token-1')));
   });
 
   it('refuses another user or an anonymous visitor writing into her devices', async () => {
-    await assertFails(setDoc(doc(bob(), 'devices', ALICE, 'tokens', 'x'), token()));
-    await assertFails(setDoc(doc(anonymous(), 'devices', ALICE, 'tokens', 'x'), token()));
+    await assertFails(setDoc(doc(bob(), 'devices', ALICE, 'tokens', 'x'), device));
+    await assertFails(setDoc(doc(anonymous(), 'devices', ALICE, 'tokens', 'x'), device));
     await assertFails(deleteDoc(doc(bob(), 'devices', ALICE, 'tokens', 'token-1')));
   });
 
-  it.each([
-    ['an unknown field', token({ extra: 1 })],
-    ['a missing field', { fcmToken: 'f'.repeat(64), platform: 'ios' }],
-    ['another platform', token({ platform: 'android' })],
-    ['a short token', token({ fcmToken: 'short' })],
-    ['a huge token', token({ fcmToken: 'f'.repeat(5000) })],
-    ['a token that is not a string', token({ fcmToken: 42 })],
-    ['a bad locale', token({ locale: 'xx' })],
-    ['a time that is not a timestamp', token({ lastSeenAt: 'yesterday' })]
-  ])('refuses %s', async (_label, data) => {
-    await assertFails(setDoc(doc(alice(), 'devices', ALICE, 'tokens', 'bad'), data));
+  it('keeps the removed-device notes and the key requests function-only, even for her (D345, D346)', async () => {
+    await assertFails(getDoc(doc(alice(), 'devices', ALICE, 'removed', 'old')));
+    await assertFails(setDoc(doc(alice(), 'devices', ALICE, 'removed', 'old'), { removedAt: Timestamp.now() }));
+    await assertFails(deleteDoc(doc(alice(), 'devices', ALICE, 'removed', 'old')));
+    await assertFails(getDocs(collection(alice(), 'keyRequests')));
+    await assertFails(getDoc(doc(alice(), 'keyRequests', 'r1')));
+    await assertFails(setDoc(doc(alice(), 'keyRequests', 'r1'), { ownerUid: ALICE, status: 'approved' }));
   });
 });

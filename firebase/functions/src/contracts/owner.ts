@@ -24,6 +24,7 @@ import {
   CountryCode
 } from './common.js';
 import { CONSENT } from '../config/limits.js';
+import { DeviceModel } from './devices.js';
 import { PublicConsentSchema, PublicFormSchema, Sha256Hex } from './forms.js';
 import { AvailabilityInputSchema, PublicProfileInputSchema } from './profile.js';
 
@@ -446,7 +447,11 @@ export const registerDevice = {
   input: z.strictObject({
     fcmToken: z.string().min(20).max(4096),
     platform: z.literal('ios'),
-    locale: LocaleSchema.optional()
+    locale: LocaleSchema.optional(),
+    /** D345: this install's own id (a UUID kept on the device). Absent: the device is keyed by its token, as before W6. */
+    deviceId: Uuid.optional(),
+    /** D345: the Apple model identifier, for her device list. */
+    model: DeviceModel.optional()
   }),
   output: OkSchema
 };
