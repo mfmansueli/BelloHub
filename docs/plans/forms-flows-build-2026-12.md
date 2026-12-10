@@ -23,7 +23,8 @@ Design, as built:
 
 - [x] 0. Plan: this list, D240 to D243.
 - [x] 1. App: model (`ConsentSource.inPerson`), rules, filing, saver, view model, screens (F9b to F9h), orientation lock, Face ID check, entries (F6, F7, F13), strings (forms-p4.json).
-- [ ] 2. Tests: unit (ClientModeRules, ClientModeFiling, ClientModeViewModel, SignatureStrokes), UI (ClientModeUITests, FormPageUITests Fill in here, TreatmentFlowUITests Sign here), fast, check-warnings.
+- [x] 2. Tests: unit (ClientModeRules, ClientModeFiling, ClientModeViewModel, SignatureStrokes, ClientModeEntryRules, ClientModeSaver, AppLockService confirmOwner, SignatureContrast, FormResponseRules signature), UI (ClientModeUITests 4, FormPageUITests Fill in here, TreatmentFlowUITests Sign here): all pass; fast 5932 passed (1 known issue); check-warnings zero on simulator, device, Release, tests.
+  Found on the way: `FormResponseRules.kept` dropped every signature answer (links too); it now keeps the name and drawing. Documents did not re-read its papers after client mode; it now follows `FormResponseService.revision`, which the saver moves.
 - [x] 3. DESIGN.md, docs/flows.
 
 Left for later: the health form's "Fill in here" (A19-detalhe: `HealthForm` has its own answer model, so its detail keeps Send alone); a guardian signing for a minor in person; W6a's review step before Finish; the copywriter and translator passes on forms-p4.json.
