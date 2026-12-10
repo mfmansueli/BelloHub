@@ -78,6 +78,10 @@ struct PaletteContrastTests {
         text("fieldBorder on bg", Palette.fieldBorder, on: Palette.bg, minimum: 3),
         text("fieldBorder on surface", Palette.fieldBorder, on: Palette.surface, minimum: 3),
         text("fieldBorder on sunken (input fill)", Palette.fieldBorder, on: Palette.sunken, minimum: 3),
+        // The "No price" chip's edge (`ValueMissingChip`), on every surface a row sits on.
+        text("amberEdge (chip edge) on bg", Palette.amberEdge, on: Palette.bg, minimum: 3),
+        text("amberEdge on surface", Palette.amberEdge, on: Palette.surface, minimum: 3),
+        text("amberEdge on sunken", Palette.amberEdge, on: Palette.sunken, minimum: 3),
         text("sage (switch track, success) on bg", Palette.sage, on: Palette.bg, minimum: 3),
         text("sage on surface", Palette.sage, on: Palette.surface, minimum: 3),
         // Filled progress sits on the page; the light orange is the tightest point (3.5:1). Selected outlines use
