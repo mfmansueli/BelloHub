@@ -1,3 +1,5 @@
+import type { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore';
+
 import type { Deps } from '../app/Deps.js';
 import type { RateLimit } from '../config/limits.js';
 import { keyedHash } from './crypto.js';
@@ -6,29 +8,56 @@ import type { RateDoc } from './docs.js';
 import { refs, ts } from './store.js';
 
 /**
- * Fixed-window counter (docs/11 section 6). The subject (an IP hash, a phone, a token) goes into a keyed hash, so the
- * counter documents hold no personal data and cannot be linked back to a person without the pepper.
- * Throws RATE_LIMITED with `retryAfterSeconds` once the limit is passed. Documents expire with their window.
+ * Sliding-window counter (docs/11 section 6, SEC-27): a counter per fixed window, and a call is weighed against the
+ * calls of this window plus the share of the previous window that still falls inside the last `windowSeconds`. A fixed
+ * window let twice the limit through around its edge; this lets at most the limit through in any window-long stretch
+ * (to within rounding). The subject (an IP hash, a phone, a token) goes into a keyed hash, so the counter documents hold
+ * no personal data and cannot be linked back to a person without the pepper. Throws RATE_LIMITED with
+ * `retryAfterSeconds` once the limit is reached. A counter document lives until the window after its own has ended.
  */
 export async function consumeRate(deps: Deps, scope: string, subject: string, rate: RateLimit): Promise<void> {
-  const now = deps.now();
-  const { ref, windowEnd } = rateWindow(deps, scope, subject, rate, now);
-
-  await deps.db.runTransaction(async (tx) => {
-    const snapshot = await tx.get(ref);
-    const count = snapshot.exists ? (snapshot.data() as RateDoc).count : 0;
-    if (count >= rate.limit) {
-      throw new AppError('RATE_LIMITED', { retryAfterSeconds: Math.max(1, Math.ceil((windowEnd - now) / 1000)) });
-    }
-    tx.set(ref, { count: count + 1, expiresAt: ts(windowEnd + 60_000) } satisfies RateDoc);
-  });
+  await consumeRatesTogether(deps, [{ scope, subject, rate }]);
 }
 
-function rateWindow(deps: Deps, scope: string, subject: string, rate: RateLimit, now: number) {
+interface RateWindow {
+  ref: DocumentReference;
+  previousRef: DocumentReference;
+  windowStart: number;
+  windowEnd: number;
+  windowMs: number;
+}
+
+function rateWindow(deps: Deps, scope: string, subject: string, rate: RateLimit, now: number): RateWindow {
   const windowMs = rate.windowSeconds * 1000;
   const windowIndex = Math.floor(now / windowMs);
-  const key = keyedHash(deps.pepper, 'rate', `${scope}|${subject}|${windowIndex}`).slice(0, 40);
-  return { ref: refs(deps.db).rate(key), windowEnd: (windowIndex + 1) * windowMs };
+  const keyOf = (index: number) => keyedHash(deps.pepper, 'rate', `${scope}|${subject}|${index}`).slice(0, 40);
+  return {
+    ref: refs(deps.db).rate(keyOf(windowIndex)),
+    previousRef: refs(deps.db).rate(keyOf(windowIndex - 1)),
+    windowStart: windowIndex * windowMs,
+    windowEnd: (windowIndex + 1) * windowMs,
+    windowMs
+  };
+}
+
+/** The calls that count now: this window's, plus the previous window's weighed by how much of it is still in reach. */
+function weighed(window: RateWindow, current: number, previous: number, now: number): number {
+  const stillInReach = 1 - (now - window.windowStart) / window.windowMs;
+  return current + previous * stillInReach;
+}
+
+/** Seconds until one more call fits, if nobody calls meanwhile. */
+function secondsUntilRoom(window: RateWindow, limit: number, current: number, previous: number, now: number): number {
+  let wait = window.windowEnd - now;
+  if (current < limit && previous > 0) {
+    // weighed(t) < limit once the previous window's share drops below what is left of the limit.
+    const fraction = 1 - (limit - current) / previous;
+    wait = Math.min(wait, window.windowStart + fraction * window.windowMs - now);
+  } else if (current >= limit) {
+    // From the next window, this window is the previous one: room once its share drops below the limit.
+    wait = window.windowEnd + (1 - limit / current) * window.windowMs - now;
+  }
+  return Math.max(1, Math.ceil(wait / 1000));
 }
 
 /**
@@ -36,9 +65,14 @@ function rateWindow(deps: Deps, scope: string, subject: string, rate: RateLimit,
  * elsewhere, on failures). A plain read.
  */
 export async function rateSpent(deps: Deps, scope: string, subject: string, rate: RateLimit): Promise<boolean> {
-  const { ref } = rateWindow(deps, scope, subject, rate, deps.now());
-  const snapshot = await ref.get();
-  return snapshot.exists && (snapshot.data() as RateDoc).count >= rate.limit;
+  const now = deps.now();
+  const window = rateWindow(deps, scope, subject, rate, now);
+  const [current, previous] = await deps.db.getAll(window.ref, window.previousRef);
+  return weighed(window, countOf(current), countOf(previous), now) >= rate.limit;
+}
+
+function countOf(snapshot: DocumentSnapshot | undefined): number {
+  return snapshot?.exists ? (snapshot.data() as RateDoc).count : 0;
 }
 
 /**
@@ -55,16 +89,18 @@ export async function consumeRatesTogether(
   const now = deps.now();
   const windows = limits.map((limit) => ({ ...limit, ...rateWindow(deps, limit.scope, limit.subject, limit.rate, now) }));
   await deps.db.runTransaction(async (tx) => {
-    const snapshots = await tx.getAll(...windows.map((window) => window.ref));
-    const counts = snapshots.map((snapshot) => (snapshot.exists ? (snapshot.data() as RateDoc).count : 0));
+    const snapshots = await tx.getAll(...windows.flatMap((window) => [window.ref, window.previousRef]));
+    const counts = windows.map((_, index) => ({ current: countOf(snapshots[2 * index]), previous: countOf(snapshots[2 * index + 1]) }));
     windows.forEach((window, index) => {
-      if ((counts[index] ?? 0) >= window.rate.limit) {
+      const { current, previous } = counts[index] ?? { current: 0, previous: 0 };
+      if (weighed(window, current, previous, now) >= window.rate.limit) {
         onRefused?.(window.scope);
-        throw new AppError('RATE_LIMITED', { retryAfterSeconds: Math.max(1, Math.ceil((window.windowEnd - now) / 1000)) });
+        throw new AppError('RATE_LIMITED', { retryAfterSeconds: secondsUntilRoom(window, window.rate.limit, current, previous, now) });
       }
     });
     windows.forEach((window, index) => {
-      tx.set(window.ref, { count: (counts[index] ?? 0) + 1, expiresAt: ts(window.windowEnd + 60_000) } satisfies RateDoc);
+      const next = (counts[index]?.current ?? 0) + 1;
+      tx.set(window.ref, { count: next, expiresAt: ts(window.windowEnd + window.windowMs + 60_000) } satisfies RateDoc);
     });
   });
 }
