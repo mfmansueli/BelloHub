@@ -69,14 +69,14 @@ final class BoardsOnboardingUITests: XCTestCase {
 
     func testHerOwnService() {
         let app = open(["esthetician"])
-        app.addOwnService("Massagem relaxante", category: "Massagem", price: "120")
+        app.addOwnService("Massagem relaxante", category: "Massagem")
         board(app, "15K")
     }
 
     func testCountryChanged() {
         let app = open(["esthetician"], arguments: ["-uiToastHold"])
         edit(app)
-        app.addOwnService("Massagem relaxante", category: "Massagem", price: "120")
+        app.addOwnService("Massagem relaxante", category: "Massagem")
         app.tapButton("onboarding.backButton")
         app.tapButton("onboarding.backButton")
         app.chooseCountry("US")
@@ -112,14 +112,13 @@ final class BoardsOnboardingUITests: XCTestCase {
         return app
     }
 
-    /// Her time and price on the first suggestion, as the board has them.
+    /// Her time on the first suggestion, as the board has it.
     private func edit(_ app: XCUIApplication) {
         app.tapButton("onboarding.services.edit.esthetician.deep")
         app.tapButton("customService.durationMenu")
         let longer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '105'")).firstMatch
         XCTAssertTrue(longer.waitToExist(timeout: 5), "no 105 minutes in the menu")
         longer.tap()
-        app.type("150", intoField: "customService.priceField")
         app.tapButton("customService.saveButton")
         XCTAssertTrue(app.waitUntilGone(app.buttons["customService.saveButton"]))
     }

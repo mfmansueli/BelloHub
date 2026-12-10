@@ -26,17 +26,43 @@ extension XCUIApplication {
 
     /// Adds a service of hers from the Services step; the sheet's other values stay.
     @MainActor
-    func addOwnService(_ name: String, category: String? = nil, price: String? = nil) {
+    func addOwnService(_ name: String, category: String? = nil) {
         let add = buttons["onboarding.services.addCustomButton"]
         XCTAssertTrue(scrollUntilExists(add))
         if !add.isHittable { scrollAboveBottomBar(add) }
         add.tap()
         typeServiceName(name)
-        if let category { type(category, intoField: "customService.categoryField") }
-        if let price { type(price, intoField: "customService.priceField") }
+        if let category { chooseServiceCategory(category) }
         tapButton("customService.addButton")
         XCTAssertTrue(waitUntilGone(buttons["customService.addButton"]))
         scrollToTop(limit: 3)
+    }
+
+    /// In the setup's service sheet: the category from its pushed list, one of her setup's or a new one named in the
+    /// system alert. Back on the sheet with the row saying it.
+    @MainActor
+    func chooseServiceCategory(_ name: String) {
+        let row = buttons["customService.categoryRow"]
+        dismissKeyboard()
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no category row")
+        row.tap()
+        XCTAssertTrue(element("customService.category.list").waitToExist(timeout: 5), "no category list")
+        let existing = buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'customService.category.' AND label == %@", name
+        )).firstMatch
+        if existing.exists {
+            existing.tap()
+        } else {
+            tapButton("customService.category.newButton")
+            let byID = textFields["customService.category.nameField"]
+            let field = byID.waitToExist(timeout: 3) ? byID : alerts.textFields.firstMatch
+            XCTAssertTrue(field.waitToExist(timeout: 5), "no new-category field")
+            field.tap()
+            field.typeText(name)
+            tapButton("customService.category.addButton")
+        }
+        XCTAssertTrue(row.waitToExist(timeout: 5), "the list did not come back to the sheet")
+        XCTAssertTrue(row.label.contains(name), row.label)
     }
 
     /// The name field grows with the text, so it is a text view for the test.
