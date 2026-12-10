@@ -40,6 +40,7 @@ Goal: a client fills in a health form in her browser; **only the professional's 
 - `info` = UTF-8 `bellohub/inbox/v1`.
 - AAD = UTF-8 `bellohub/v1|<kind>|<itemId>|<keyId>`. This binds the ciphertext to its kind, its item id and the key, so the server cannot swap or replay envelopes.
 - Plaintext is padded to a multiple of 1 KiB (a `_pad` field in the JSON) for `intake`, and to 16 KiB for `checkin` with a photo and for `avatar`, to blur sizes.
+- **The prefill of a health form link (D253, recorded decision).** The one symmetric addition to this suite: AES-256-GCM (CryptoKit `AES.GCM`, the browser's WebCrypto; no library) with a random 256-bit key per link, a random 12-byte nonce and AAD = UTF-8 `bellohub/prefill/v1|<linkId>`. It carries the professional's copy of the client's last answers **to the client** (section 3.7); the key travels only in the link's fragment and is never sent to any server.
 - Post-quantum: if CryptoKit and `hpke-js` both ship a hybrid KEM (e.g. X-Wing) when you reach S12, record it as a proposal in `PROGRESS.md`; do not change the suite unilaterally.
 
 ### 3.2 Keys
@@ -85,7 +86,16 @@ Question keys and answer value types are defined by the professional's `FormTemp
 
 ### 3.6 What the server learns
 
-That a given booking has a sealed form, its size class and time. State this honestly in the privacy policy (`LEGAL-REVIEW`). It does not learn any answer.
+That a given booking has a sealed form, its size class and time. State this honestly in the privacy policy (`LEGAL-REVIEW`). It does not learn any answer. For a health form link with the previous answers (3.7): that the link carries a prefill and its size in 1 KiB steps, never an answer or the key.
+
+### 3.7 The sealed prefill (professional → client, W9, D253)
+
+A returning client's health form link can open with her last answers in place (forms-link-contract.md 9.1). The rule "clinical data never leaves the iPhone vault or the sealed mailbox" holds: the server only ever stores ciphertext it has no key for.
+
+- The app makes a random 256-bit key per link, keeps it **sealed in the vault** on the link (`FormLink.prefillKey`), and seals the last answers (`{schema:1, linkId, answers, details?, _pad}`, padded to 1 KiB, at most 32 KiB) with AES-256-GCM, AAD `bellohub/prefill/v1|<linkId>`. Only the ciphertext goes to `createFormLink`.
+- The key goes only in the address's **fragment** (`#k=…`), which browsers never send to a server. The page reads it once, removes it from the address bar (`history.replaceState`), keeps it in memory, opens the prefill in the browser and never stores, logs or sends it.
+- The server serves the ciphertext only while the link is unanswered, deletes it in the transaction that records the answer, and loses it with the link (30 days, purged 7 days later). No log carries it.
+- Honest limit (section 10): anyone holding the **whole** address can read the last answers until the link is answered or expires. WhatsApp is end-to-end encrypted; the SMS and share-sheet fallbacks are not.
 
 ## 4. The vault and her key
 
@@ -224,7 +234,8 @@ Cross-cutting engineering requirements that follow:
 | Network attacker | TLS everywhere, HSTS, HPKE sealing on top of TLS. |
 | Malicious server swaps the professional's public key | App verifies the published key on launch/publish; rules restrict who writes it; fingerprint; honest copy (§6). |
 | Replay or swap of envelopes | AAD binds kind, item id, key id; item ids are single-use. |
-| Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server; token expiry; rate limits; "Find my appointment" needs a code. |
+| Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server in the clear; token expiry; rate limits; "Find my appointment" needs a code. |
+| Attacker with a health form link that carries the previous answers (W9, D253) | The whole address (with its `#k=` fragment) is a key to the client's last answers until the link is answered or expires: accepted by the owner with the canvas (W9). The server holds only AES-256-GCM ciphertext and never the key; the prefill is deleted at the answer and lasts at most 30 days; WhatsApp is end-to-end encrypted, SMS and the share sheet are not; the page removes the key from the address bar and never stores it. Only a health form link of a client with a previous form carries one. |
 | Stolen iPhone | Data protection + Face ID/passcode lock + app lock + blur; Find My; vault keys cleared on lock. |
 | iCloud account takeover | The CloudKit copy and an iCloud Backup hold the vault sealed by the app, and the CloudKit columns are end-to-end encrypted values (§4.5); the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection (it also covers the iPhone backup). |
 | Lost phone | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain it is unrecoverable by design (D61). Pending envelopes still decrypt (the inbox key comes from the same seed). |
@@ -241,7 +252,7 @@ Cross-cutting engineering requirements that follow:
 4. **Recovery**: phrase round-trip with checksum; one wrong word fails; restore on a fresh store decrypts earlier records.
 5. **Mailbox**: RFC 9180 vectors for the suite pass in Swift and in the browser; **cross-implementation vectors** (Swift seals → JS opens, JS seals → Swift opens) are committed in `web/test/vectors/` and `BelloHubTests/Vectors/`; idempotent import; undecryptable item path; wrong `keyId`; tampered AAD.
 6. **Server rules** (emulator): every deny case in §7; envelope readable only by its owner; no function logs a body.
-7. **Web**: a Playwright test intercepts every request while a health form is submitted and asserts the only request carrying form content contains an envelope, never an answer string; another asserts no `localStorage`/`sessionStorage`/cookie holds an answer.
+7. **Web**: a Playwright test intercepts every request while a health form is submitted and asserts the only request carrying form content contains an envelope, never an answer string; another asserts no `localStorage`/`sessionStorage`/cookie holds an answer. For a link with a prefill (D253) a test asserts the fragment's key is in no request, no storage and no longer in the address bar, and the prefill's cross-implementation vectors (`web/test/vectors/prefill-v1.json`, `BelloHubTests/Vectors/prefill-v1.json`) open on both sides.
 8. **Lock and covers** (SEC-2): `PrivacyCoverPresenterTests` (the cover's window is above the Locked window, follows the scene, takes no touch), `LockCoverPresenterTests` (the app's window is out of reach of VoiceOver, touches and keys under the Locked window, and is given back even after a teardown), `RootGateTests` (a lock left in the background releases the app under it), `PushAlertStringsTests` (no `push.*` or `notification.*` text takes a text argument in any localization), `LockUITests`.
 9. **Static checks**: a script fails if `print(` or logging of interpolated client fields appears outside DEBUG tools, if any Firebase module is imported outside `Managers/Booking`, or if SwiftData/CloudKit is imported outside `Managers/Persistence`.
 

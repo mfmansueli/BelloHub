@@ -9,6 +9,21 @@ Read first: CLAUDE.md, DESIGN.md, docs/06-PRIVACY-SECURITY.md, docs/plans/forms-
 Every visible string: the English master and the 14 localizations go through `bellohub-copywriter`, then `bellohub-translator`. The pt-BR in
 the canvas is a draft.
 
+## P9 progress (flow/forms-p8, w43-forms-p8)
+
+Resume from the first unticked line. Built on flow/forms-p8 (P0 to P8). The approved-canvas items the phases left out ("Left for later" under P8, P1 and P5), so the canvas is complete. D-rows: D250 to D255. Strings: `Config/Locale/strings/forms-p9.json` (app) and the web part `forms` (`web/src/i18n/parts/forms`), drafts by the implementation agent: `bellohub-copywriter` and `bellohub-translator` still owe their pass.
+Release order: **server, then the page, then the app** (the server's strict input schema refuses `prefill` until it ships; an older page ignores `prefill` and `answeredAt`; an older app never sends a prefill).
+
+- [x] 0. Plan: this list, D250 to D255.
+- [ ] 1. F8a multi-select (D250): from the record, "What" only, the health form and the service's suggested consent ticked; one message with every link, her chat once, SMS as the fallback.
+- [ ] 2. F6 "Suggested in services" (D251): a consent's detail lists the services that suggest it, each opening that service.
+- [ ] 3. "Update here" for the health form (D252): client mode for the health form, prefilled with her last answers, from the before-visit card when it is due.
+- [ ] 4. W9 sealed prefill (D253): design in forms-link-contract.md and docs/06 first; server (`prefill` on a health link, served, deleted at the answer), page (key from the fragment, AES-256-GCM in the browser), app (sealed key on the link, the fragment on every address).
+- [ ] 5. W8b "received on … at …" (D254): `answeredAt` (a time only) in the link context; the page says it.
+- [ ] 6. W7f/W7g the client's own copy (D255): made in the page, on her device, never stored on the server.
+- [ ] 7. Strings (forms-p9.json, web part), DESIGN.md, docs/flows.
+- [ ] 8. Tests: unit per rule, firebase unit + emulator, web unit + e2e, `scripts/test-web.sh quick`, app UI (`only`), `fast`, `check-warnings`.
+
 ## P8 progress (flow/forms-p8, w43-forms-p8)
 
 Resume from the first unticked line. Built on flow/forms-copy with P4 merged. D-rows: D246 to D249.

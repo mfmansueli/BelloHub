@@ -254,3 +254,54 @@ paths, never values.
 - `textHash` is SHA-256 of the question's text as published (UTF-8, lowercase hex, `ConsentTextHash`); the app shows
   a signature only for the exact words it signed.
 
+## 9. Forms plan P9 (2026-12-10): the sealed prefill (W9, D253) and the time of the answer (W8b, D254)
+
+The app, the functions and the page hold these shapes; change them together. Release order: **functions first, then
+the page, then the app** (the strict `createFormLink` schema of an older server refuses `prefill`; an older page
+ignores `prefill` and `answeredAt`; an older app never sends a prefill).
+
+### 9.1 A health form link with the previous answers (W9)
+
+A returning client's health form link opens with her last answers already in place, so she changes only what
+changed. The answers are clinical (class S, docs/06 section 1): **the server never holds them in the clear and never
+holds the key**.
+
+- **Only** a health form link (no `form`, no `consent`), and only when the client has a health form on the iPhone.
+- **The key.** 32 random bytes (`SymmetricKey(size: .bits256)`), one per link, never derived from the token or the
+  link id. Made when the app keeps the link attempt (before the server hears of it), kept sealed in her vault on the
+  link (`FormLink.prefillKey`, a sensitive field), never sent to any server.
+- **The plaintext** (UTF-8 JSON): `{ "schema": 1, "linkId", "answers": { <questionKey>: true | false | "words" | ["optionKey", …] },
+  "details"?: { <questionKey>: "words" }, "_pad": "…" }`, the answers in the intake payload's own types
+  (section 5, docs/06 3.4). Nothing else: no name, no booking, no minor's name. Padded with `_pad` to a multiple of
+  1 KiB; at most 32 KiB after padding (`PREFILL.plainBytes`). An app with more leaves the prefill out (the link still
+  works, empty).
+- **The cipher.** AES-256-GCM (CryptoKit `AES.GCM`, the browser's WebCrypto `AES-GCM`: no new dependency), a
+  random 12-byte nonce, AAD = UTF-8 `bellohub/prefill/v1|<linkId>` (lowercase), 16-byte tag. Cross-implementation
+  vectors: `web/test/vectors/prefill-v1.json` and `BelloHubTests/Vectors/prefill-v1.json`.
+- **On the wire.** `createFormLink` input gains `prefill?: { v: 1, iv: <base64url 12 bytes>, ct: <base64url
+  ciphertext || tag> }` (`ct` at most `PREFILL.plainBytes + 16` bytes). Refused (`INVALID_ARGUMENT`) beside a
+  `form` or a `consent`. Stored on the link doc as `prefill`, opaque. `isSameFormLink` ignores it: the same link
+  asked again keeps the prefill it was first made with (a retry sends another nonce; the key is the same).
+- **Served.** `getFormLinkContext` adds `prefill` to a health link's context while the link has no answer.
+- **Gone at the answer.** The `submitSealed` transaction that sets `answeredAt` deletes `prefill`; otherwise it goes
+  with the link (expired after 30 days, purged 7 days later; an expired link serves nothing).
+- **The key travels only in the address's fragment**: the app appends `#k=<base64url 32 bytes>` to the URL the server
+  returns, in one place (`FormLinkService.publish`), so every address carries it (Send, share again, the reminder,
+  Copy). Browsers never send a fragment to a server (not in the request, not in `Referer`).
+- **The page** reads the fragment once when the form link route starts, removes it from the address bar
+  (`history.replaceState`, so it never reaches history, bookmarks or a synced tab), keeps the key in memory only,
+  and opens the prefill with WebCrypto after the context arrives. It fills the answers whose key the current form still
+  asks (the server serves her current health form, which may be a later version) and the choices it still offers;
+  anything else is dropped. A missing, wrong or failed key opens the form empty and says nothing. The key never goes to
+  `fetch`, an error report, storage or the router; a reload starts empty (like answers typed in memory today).
+- **What the server learns**: that a link carries a prefill and its size in 1 KiB steps. Never an answer, never the key.
+- **Honest limit** (docs/06 section 10): the full address is a key to her last answers until the link is answered or
+  expires. Over WhatsApp the message is end-to-end encrypted; over SMS or a share the carrier or the app that carries
+  it could read the address. The prefill is deleted at the answer, lasts at most 30 days, and is never on the server
+  in the clear.
+
+### 9.2 The time of the answer (W8b)
+
+- `getFormLinkContext` output gains `answeredAt?: Instant` beside `answered`: the time the one answer arrived
+  (`formLinks/{id}.answeredAt`), a time only. The page says "{name} received it on 8 Dec at 9:30" in the reader's
+  language and time zone; without it (an older server) the line stays as before.
