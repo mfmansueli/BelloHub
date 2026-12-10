@@ -94,7 +94,10 @@ struct FormSendFormList: View {
             if ticks {
                 tickRow(choice, isOn: isOn)
             } else {
-                FormSendRow(title: title(of: choice), details: details(of: choice), titleWords: choice.title, wordIsTag: !choice.needsPro) {
+                FormSendRow(
+                    title: title(of: choice), details: details(of: choice), titleWords: choice.title,
+                    wordIsTag: !choice.needsPro
+                ) {
                     ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
                 } word: {
                     if choice.needsPro {

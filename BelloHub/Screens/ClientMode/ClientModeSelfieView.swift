@@ -58,8 +58,8 @@ struct ClientModeSelfieView: View {
                 isEnabled: ClientModeCapture.isAvailable, isBusy: viewModel.isPreparing
             ) { showsCamera = true }
         }
-        // F9e-selfie (#26): right after "Done" the front camera opens by itself, one screen and one tap less. A UI test's
-        // scripted camera waits for the tap, so the test still walks the step.
+        // F9e-selfie (#26): right after "Done" the front camera opens by itself, one screen and one tap less. A UI
+        // test's scripted camera waits for the tap, so the test still walks the step.
         .task {
             guard !openedCamera, ClientModeCapture.isAvailable, !ClientModeCapture.isScripted else { return }
             openedCamera = true

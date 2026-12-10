@@ -69,7 +69,7 @@ struct ClientModeContentView: View {
         }
     }
 
-    private var stage: some View {
+    @ViewBuilder private var stage: some View {
         switch viewModel.stage {
         case .question:
             if let question = viewModel.question {
