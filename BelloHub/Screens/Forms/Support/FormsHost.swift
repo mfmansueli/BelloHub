@@ -70,6 +70,8 @@ final class FormsHost {
     var sending: SendRoute?
     var consent: ConsentRoute?
     var tested: CustomForm?
+    /// "Fill in here" (F6, P4): who it is for, then client mode on this form.
+    var fillingHere: CustomForm?
     var proReason: FormsProReason?
     /// What she chose on "Form saved": it opens once the builder has gone, so it is not lost.
     private var next: FormBuilderNext?
@@ -242,6 +244,15 @@ final class FormsHost {
         sending = SendRoute(
             formID: formID, clientID: link.clientID, linkID: link.id, purpose: link.isConsent ? .signature : .forms
         )
+    }
+
+    /// "Fill in here" (F6, P4): the client's hands, on her iPhone. It follows Send's plan rule (D242).
+    func fillHere(_ form: CustomForm) {
+        guard access.canSend else {
+            proReason = .send
+            return
+        }
+        fillingHere = form
     }
 
     /// Answering her own form is always open, on any plan.

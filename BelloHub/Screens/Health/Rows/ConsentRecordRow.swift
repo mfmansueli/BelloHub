@@ -58,9 +58,12 @@ struct ConsentRecordRow: View {
     private var detail: String {
         let date = BidiIsolate.wrap(formatters.shortDate(record.effectiveDate))
         // D188 G5: one signed on her phone says so ("Signed by link · Dec 5").
-        let signed: LocalizedStringResource = record.source == .link
-            ? LocalizedStringResource("health.consent.signedByLinkOn", defaultValue: "Signed by link · \(date)")
-            : LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
+        // P4: one signed on her iPhone, in client mode, says so too ("Signed here · Dec 5").
+        let signed: LocalizedStringResource = switch record.source {
+        case .link: LocalizedStringResource("health.consent.signedByLinkOn", defaultValue: "Signed by link · \(date)")
+        case .inPerson: LocalizedStringResource("health.consent.signedHereOn", defaultValue: "Signed here · \(date)")
+        case .paper: LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
+        }
         let resource: LocalizedStringResource = record.isSigned
             ? signed
             : LocalizedStringResource("health.consent.notedOn", defaultValue: "Not signed · noted \(date)")

@@ -87,7 +87,7 @@ struct ConsentRecordTests {
         let back = try JSONDecoder().decode(ConsentRecord.self, from: JSONEncoder().encode(record))
 
         #expect(back == record)
-        #expect(ConsentSource.allCases.map(\.rawValue) == ["paper", "link"])
+        #expect(ConsentSource.allCases.map(\.rawValue) == ["paper", "link", "inPerson"])
         #expect(ConsentGuardianRelation.allCases.map(\.rawValue) == ["mother", "father", "otherGuardian"])
         #expect(ConsentGuardianRelation(persisted: "aunt") == .otherGuardian)
         for relation in ConsentGuardianRelation.allCases { #expect(!String(localized: relation.title).isEmpty) }

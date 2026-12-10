@@ -21,6 +21,15 @@ final class FormPageUITests: XCTestCase {
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 10), "a link did not open its status")
     }
 
+    func testFillInHereAsksWhoThenHandsTheIPhoneToTheClient() {
+        let app = launchedOnPage(plan: "active")
+        app.tapButton("formPage.fillHere")
+        XCTAssertTrue(app.element("clientMode.who.note").waitToExist(timeout: 10), "Fill in here did not ask who")
+        app.button(withPrefix: "clientPicker.client.").tap()
+        XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable, "her app is reachable while the client holds the iPhone")
+    }
+
     func testArchivingAtOnceAndBringingBackReturnsIt() {
         let app = launchedOnPage(plan: "active")
         app.tapButton("formPage.menu")

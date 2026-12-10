@@ -334,7 +334,7 @@ Next step shown: the faces of who answered, under "To see" - ✅
 | Save a new version (`ConsentNewVersionSheet`, A24a) | "Save version N?" with how many signed an earlier one and "Ask them for the new version" | yes | 🔧 P3 D228 | Only when what is signed changed; the selfie and initials change the version in place |
 | A consent's Versions (`ConsentVersionsView`, A24b) | each version, who signed it by link and when, "Signed" / "New version" | yes | 🔧 P3 D228 | F13's "New version" card before the visit (F15b) is P8's; the rule is `ConsentVersionRules` |
 | Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
-| A form's detail (F6): Send, Usage, Edit, See it as your client does, one line of answers and links with Filter (`Page/FormPageLine.swift`) | "Who is it for?" then her chat (D220), builder, test, answer, link status | yes | 🔧 P1 D219 | "Fill in here" waits for P4 |
+| A form's detail (F6): Send, Usage, Edit, See it as your client does, one line of answers and links with Filter (`Page/FormPageLine.swift`) | "Who is it for?" then her chat (D220), builder, test, answer, link status | yes | 🔧 P1 D219, P4 D240 | "Fill in here" beside Send: "Who is it for?", then client mode on her iPhone (F9b–F9h); the health form keeps Send alone (FormPageUITests) |
 States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).
 
 ### 6.14a The health form's questions  (Health/FormTemplates/)

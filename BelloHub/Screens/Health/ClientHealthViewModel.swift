@@ -132,13 +132,6 @@ final class ClientHealthViewModel {
         }
     }
 
-    /// Reads the consents again, alone: one she opened elsewhere (its signed copy marks it seen, D231) is kept now. A
-    /// failed reading keeps what is shown.
-    func reloadConsents() async {
-        guard let repository, let fresh = try? await repository.consents(for: clientID) else { return }
-        consents = fresh
-    }
-
     // MARK: - What the screen shows
 
     var formatters: Formatters {

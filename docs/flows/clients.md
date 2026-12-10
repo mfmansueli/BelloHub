@@ -144,7 +144,7 @@ States: nothing noted - empty state with Add ✅.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Consent row (`ClientDocumentRow.swift`) | its own sheet; a consent signed by link opens its signed copy (`ConsentCopyView`: the PDF with her words, name, drawing and selfie, Share) | yes | 🔧 D161, F6 710f2931 | "Signed" on the row; signed by link, it sits under To see with "To review" until the copy is opened, then Kept (D231; ConsentByLinkUITests) |
-| Add | form, Ask for a signature (`askSignature`: the send sheet with her consents only), signed paper or patch test | yes | 🔧 D161, F6 710f2931 | One Add (`AddChoicesSheet`); a consent sent waits under Waiting until signed |
+| Add | form, Ask for a signature (`askSignature`: the send sheet with her consents only), signed paper or patch test | yes | 🔧 D161, F6 710f2931 | One Add (`AddChoicesSheet`); a consent sent waits under Waiting until signed. P4 (D240): "On your iPhone" starts with "Fill in a form" and "Sign a consent": client mode on her iPhone, filed at once (ClientModeUITests) |
 | Health form row (`ClientDocumentsSection.swift`) | 4.5 that form's answer page (`ClientsRoute.healthAnswer`) | yes | 🔧 D173 | Each answered form is its own row and opens only its answers; opening one that just arrived takes it out of "To see" (CLI-08) |
 | Photo counts | in Photos, under the privacy note | partly | 🟡 | Counts only |
 | Health and consents (4.5) | removed (D173) | - | 🔧 D173 | Consents and patch tests open in their own sheets from Documents; a health form opens its answer page |

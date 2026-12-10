@@ -8,7 +8,7 @@ import SwiftUI
 /// The detail of one form or consent (F6, D219): its name and what it is, Send as the main action, its usage, then
 /// Edit and "See it as your client does", and one line of its answers and links (D163, F3). Duplicate, Archive and
 /// (never sent) Delete are in the ··· menu (A25). Without Pro everything reads: Send says when it comes back and the
-/// client's view stays open. "Fill in here" joins Send once the in-person mode exists (P4).
+/// client's view stays open. "Fill in here" sits beside Send: client mode on her iPhone (P4).
 struct FormPageContentView: View {
     @State private var viewModel: FormPageViewModel
     @Environment(\.locale) private var locale
@@ -74,11 +74,12 @@ struct FormPageContentView: View {
             if form.isArchived {
                 archivedNotice
             } else {
-                FormDetailSendButton(
-                    title: form.kind == .consent ? "consentSend.short" : "forms.page.sendShort",
-                    hint: form.kind == .consent ? "consentSend.row.send" : "forms.page.send",
-                    isLocked: viewModel.isLocked, identifier: "formPage.send"
-                ) { viewModel.host.send(form) }
+                FormDetailActions(
+                    sendTitle: form.kind == .consent ? "consentSend.short" : "forms.page.sendShort",
+                    sendHint: form.kind == .consent ? "consentSend.row.send" : "forms.page.send",
+                    isLocked: viewModel.isLocked, identifier: "formPage",
+                    onSend: { viewModel.host.send(form) }, onFillHere: { viewModel.host.fillHere(form) }
+                )
             }
             if viewModel.isLocked, !form.isArchived {
                 Text("forms.page.sendLocked")

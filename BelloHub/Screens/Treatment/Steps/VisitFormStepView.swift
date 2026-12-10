@@ -125,6 +125,7 @@ struct VisitFormStepView: View {
             )
         }
         VisitPhotosSection(viewModel: viewModel)
+        VisitSignHereCard(viewModel: viewModel)
         if viewModel.marksMissing { missingNotice }
         VisitFieldsLine(
             viewModel: viewModel, line: line, openID: openID, showsMore: $showsMore, onTap: { tap($0, in: line) },

@@ -56,6 +56,7 @@ struct FormsHostPresenter: ViewModifier {
                 }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }
+            .belloSheet(item: $host.fillingHere) { form in ClientModeWhoSheet(form: form) }
             .belloSheet(item: $host.proReason) { _ in FormsProSheet() }
     }
 }

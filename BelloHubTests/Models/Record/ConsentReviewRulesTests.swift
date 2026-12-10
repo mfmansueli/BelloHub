@@ -16,6 +16,7 @@ struct ConsentReviewRulesTests {
         #expect(!ConsentReviewRules.needsReview(makeConsentRecord(isSigned: false, source: .link)), "not signed")
         #expect(!ConsentReviewRules.needsReview(makeConsentRecord()), "a paper she noted herself is kept at once")
         #expect(!ConsentReviewRules.needsReview(makeConsentRecord(isSigned: false)))
+        #expect(!ConsentReviewRules.needsReview(makeConsentRecord(source: .inPerson)), "signed in front of her (P4)")
     }
 
     @Test("Opening it marks it seen once; a second opening keeps the first date")
