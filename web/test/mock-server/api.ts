@@ -676,10 +676,11 @@ export class MockApi {
   checkBookingGate(input: Json, now = Date.now()): Json {
     this.maybeFail('checkBookingGate');
     const slug = str(input['slug'], 'slug');
+    // SEC-21: the token alone; an address, when an older page still sends one, must be the token's own.
     const sent = (typeof input['device'] === 'object' && input['device'] !== null ? input['device'] : {}) as { token?: unknown; email?: unknown };
     const device = this.devices.get(String(sent.token));
-    const email = typeof sent.email === 'string' ? sent.email.trim().toLowerCase() : '';
-    if (device?.slug !== slug || device.email !== email || device.expiresAt <= now || device.phone === undefined) return { paused: false };
+    const email = typeof sent.email === 'string' ? sent.email.trim().toLowerCase() : undefined;
+    if (device?.slug !== slug || (email !== undefined && device.email !== email) || device.expiresAt <= now || device.phone === undefined) return { paused: false };
     const action = this.scenario(slug).noShow[device.phone];
     if (action === 'pauseOnline') return { paused: true, cause: 'noShows' };
     return action === 'stopped' ? { paused: true } : { paused: false };

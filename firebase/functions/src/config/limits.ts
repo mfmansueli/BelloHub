@@ -15,14 +15,21 @@ export const RATE = {
   slotsIp: perMinute(60),
   holdIp: perHour(20),
   emailCodeEmail: perHour(5),
-  emailCodeIp: perHour(10),
+  /** SEC-27 (D268): one carrier NAT address can stand for many real clients in Brazil; the address's own limit stays tight. */
+  emailCodeIp: perHour(20),
   /** SEC-01: under the project's daily e-mail budget (D77), so one page cannot spend every professional's codes. */
   emailCodeOwnerDay: perDay(40),
   emailCodeVerifyEmail: perHour(10),
+  /** SEC-10: wrong codes one address may type for one page and purpose in a day, across new codes; then it is locked. */
+  emailCodeFailDay: perDay(10),
   createBookingIp: perHour(10),
   createBookingPhone: perHour(5),
   createBookingOwnerDay: perDay(300),
-  /** "I didn't get the code": unverified requests confirmed on WhatsApp (no proof, so tighter than createBooking). */
+  /**
+ * "I didn't get the code": unverified requests confirmed on WhatsApp (no proof, so tighter than createBooking). SEC-27
+ * (D268): kept at 5 a day per caller address even behind carrier NAT: nobody proved anything, and a client it refuses
+ * still has the e-mail code or her WhatsApp.
+ */
   unverifiedIp: perDay(5),
   unverifiedEmail: perDay(3),
   unverifiedPhone: perDay(3),
@@ -40,12 +47,13 @@ export const RATE = {
   findBookingsPhone: perHour(5),
   waitlistIp: perHour(5),
   waitlistPhoneDay: perDay(3),
+  /** SEC-11: new waiting-list entries one professional receives a day; nobody proves who joins, so a script cannot fill her list. */
+  waitlistOwnerDay: perDay(20),
   tokenCallsToken: perMinute(60),
   tokenCallsIp: perMinute(120),
   tokenActionsToken: perHour(20),
   sealedBooking: perHour(5),
   sealedIp: perHour(20),
-  icsIp: perMinute(30),
   slugCheckOwner: perMinute(30),
   publishOwner: perMinute(30),
   mailboxOwner: perMinute(120),
@@ -62,7 +70,13 @@ export const RATE = {
   sealedFormLink: perHour(50),
   /** D229: her consent pages go up once per page whatever the number of links; a few documents an hour, with retries. */
   consentPagesOwner: perHour(60),
-  deleteOwnerDay: perDay(20)
+  deleteOwnerDay: perDay(20),
+  /**
+   * SEC-08: `deleteClientServerData` reads and deletes up to 200 bookings with their items per call, so it has its own
+   * limit instead of the general 120 a minute: about 30 clients an hour (one client can take two calls, its bookings and
+   * its form links). The app's outbound queue retries a refused call later, so a long clean-up only takes longer.
+   */
+  deleteClientOwner: perHour(60)
 } as const;
 
 /** Seconds between two verification emails to the same address. */
@@ -239,6 +253,11 @@ export const CONSENT = {
   /** D227: the image-use words she writes for the separate tick (D55: never Bello Hub's). */
   imageUseChars: 500
 } as const;
+
+/** SEC-09: one mailbox alert per professional in this window; the items after it only wake the app. */
+export const MAILBOX_RING_MINUTES = 10;
+/** SEC-11: one waiting-list alert per professional in this window; the entries after it only wake the app. */
+export const WAITLIST_RING_MINUTES = 60;
 
 /** Rows handled per cleanup pass; the job loops until a pass finds nothing. */
 export const CLEANUP_BATCH = 200;

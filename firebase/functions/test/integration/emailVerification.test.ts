@@ -42,8 +42,8 @@ async function send(email = EMAIL, purpose: 'booking' | 'find' = 'booking') {
   return env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose });
 }
 
-async function verify(code: string, email = EMAIL) {
-  return (await env.call(verifyEmailCode, { email, code })) as { proof: string; expiresInSeconds: number };
+async function verify(code: string, email = EMAIL, purpose: 'booking' | 'find' = 'booking') {
+  return (await env.call(verifyEmailCode, { slug: pro.slug, email, code, purpose })) as { proof: string; expiresInSeconds: number };
 }
 
 describe('sendEmailCode', () => {
@@ -87,12 +87,12 @@ describe('sendEmailCode', () => {
     await expect(send()).rejects.toMatchObject({ code: 'RATE_LIMITED' });
   });
 
-  it('limits one caller (IP) to ten codes an hour across addresses, and one professional to a daily cap (D46)', async () => {
-    for (let n = 0; n < 10; n += 1) await send(`visitor${n}@example.com`);
+  it('limits one caller (IP) to twenty codes an hour across addresses (SEC-27: carrier NAT), and one professional to a daily cap (D46)', async () => {
+    for (let n = 0; n < 20; n += 1) await send(`visitor${n}@example.com`);
 
-    await expect(send('visitor10@example.com')).rejects.toMatchObject({ code: 'RATE_LIMITED', details: { retryAfterSeconds: expect.any(Number) as number } });
+    await expect(send('visitor20@example.com')).rejects.toMatchObject({ code: 'RATE_LIMITED', details: { retryAfterSeconds: expect.any(Number) as number } });
     // Another caller is not affected.
-    expect(await env.call(sendEmailCode, { slug: pro.slug, email: 'visitor10@example.com', locale: 'pt-BR', purpose: 'booking' }, { ip: '198.51.100.9' })).toMatchObject({ resendAfterSeconds: 30 });
+    expect(await env.call(sendEmailCode, { slug: pro.slug, email: 'visitor20@example.com', locale: 'pt-BR', purpose: 'booking' }, { ip: '198.51.100.9' })).toMatchObject({ resendAfterSeconds: 30 });
   });
 
   it('is NOT_CONFIGURED where no email provider exists, and keeps no code behind', async () => {
@@ -261,7 +261,7 @@ describe('findBookings', () => {
     asBooked(await book(env, pro, { client: { ...ANA, email: EMAIL }, verification: { method: 'email', proof: proof0 } }));
     env.clock.advance(31_000);
     await send(EMAIL, 'find');
-    const proof = (await verify(lastCode())).proof;
+    const proof = (await verify(lastCode(), EMAIL, 'find')).proof;
 
     const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof } })) as { bookings: unknown[] };
 

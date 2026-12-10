@@ -161,7 +161,8 @@ describe('short-lived data', () => {
     const report = await runCleanup(env.deps, env.clock.now() + 31 * 60_000);
     expect(report.codes).toBe(1);
 
-    await runCleanup(env.deps, env.clock.now() + 25 * 60 * 60_000);
+    // SEC-27: a counter is read as the previous window during the next one, so a day counter lives up to two days.
+    await runCleanup(env.deps, env.clock.now() + 49 * 60 * 60_000);
     expect(await count(C.rate)).toBe(0);
   });
 

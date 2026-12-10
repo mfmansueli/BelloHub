@@ -2,7 +2,7 @@ import { defineUseCase } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import { iso } from '../contracts/common.js';
 import * as contract from '../contracts/public.js';
-import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
+import { findBookingByToken, tokenHash, unproven } from '../lib/bookingAccess.js';
 import { clientActions } from '../lib/clientActions.js';
 import type { BusinessLocationDoc, ContactDoc, IntakeFormDoc, RescheduleRequestDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
@@ -94,7 +94,8 @@ export const getBooking = defineUseCase({
       ...(request && (request.status === 'pending' || request.status === 'declined')
         ? { pendingReschedule: { requestedStart: iso(ms(request.requestedStart)), status: request.status } }
         : {}),
-      intakeRequired: intakePublished && !intakeIsCurrent(msOpt(contact?.lastIntakeAt), now),
+      // SEC-09: not for a WhatsApp request she has not answered: the form is taken only once she approves it.
+      intakeRequired: intakePublished && !unproven(booking) && !intakeIsCurrent(msOpt(contact?.lastIntakeAt), now),
       ...(location ? { location } : {}),
       ...(booking.atClientHome ? { atClientHome: true as const } : {}),
       tokenExpiresAt: iso(ms(booking.purgeAt))

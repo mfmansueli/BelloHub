@@ -89,6 +89,8 @@ describe('setNotificationPrefs (SET-02)', () => {
     await handleInboxItemCreated(env.deps, pro.uid, 'item-1', 'checkin');
     await env.call(setNotificationPrefs, { newBookings: true, cancellations: true, clientCheckIns: false, timeZoneID: 'America/Sao_Paulo' }, owner());
     await handleInboxItemCreated(env.deps, pro.uid, 'item-2', 'checkin');
+    // SEC-09: past the one-ring window of item-1.
+    env.clock.advance(11 * 60_000);
     await handleInboxItemCreated(env.deps, pro.uid, 'item-3', 'intake');
     // D71: a data request starts a legal deadline, so it rings with the check-ins switch off.
     await handleInboxItemCreated(env.deps, pro.uid, 'item-4', 'datarequest');

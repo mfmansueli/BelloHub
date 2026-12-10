@@ -84,10 +84,29 @@ export function isValidToken(value: string): boolean {
   return TOKEN.test(value);
 }
 
-/** The key of a waiting-list offer link (`/{slug}/time?offer=<holdKey>`, API.md 5.4), or null. */
-export function offerKeyOf(search: string): string | null {
-  const key = new URLSearchParams(search).get('offer');
+/**
+ * The key of a waiting-list offer link (API.md 5.4), or null. SEC-22: the key rides in the fragment
+ * (`/{slug}/time#offer=<holdKey>`), which never reaches a server log, a proxy or a mail scanner's request; the older
+ * `?offer=` form is still read, so a link already sent keeps working.
+ */
+export function offerKeyOf(search: string, hash = ''): string | null {
+  const key = new URLSearchParams(hash.replace(/^#/, '')).get('offer') ?? new URLSearchParams(search).get('offer');
   return key !== null && /^[A-Za-z0-9_-]{16,64}$/.test(key) ? key : null;
+}
+
+/**
+ * SEC-22: an offer key that came in the query is moved to the fragment in the address bar (same entry, no reload), so
+ * it is not copied on with the address or sent again with it. Returns the key, wherever it was.
+ */
+export function offerKeyFromLocation(): string | null {
+  const { pathname, search, hash } = window.location;
+  const key = offerKeyOf(search, hash);
+  if (key === null || !new URLSearchParams(search).has('offer')) return key;
+  const rest = new URLSearchParams(search);
+  rest.delete('offer');
+  const query = rest.toString();
+  window.history.replaceState(window.history.state, '', `${pathname}${query === '' ? '' : `?${query}`}#offer=${key}`);
+  return key;
 }
 
 export function parseRoute(pathname: string): Route {

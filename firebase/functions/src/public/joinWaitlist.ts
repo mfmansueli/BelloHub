@@ -1,5 +1,5 @@
 import { defineUseCase } from '../app/UseCase.js';
-import { MAX_WAITING_PER_OWNER, RATE } from '../config/limits.js';
+import { MAX_WAITING_PER_OWNER, RATE, WAITLIST_RING_MINUTES } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { sha256Hex } from '../lib/crypto.js';
 import type { PublicProfileDoc, SlugDoc, WaitlistDoc } from '../lib/docs.js';
@@ -29,15 +29,19 @@ export const joinWaitlist = defineUseCase({
     if (!claim || !profile) throw new AppError('NOT_FOUND');
 
     const phoneHash = phoneHashOf(deps.pepper, input.phone);
-    await consumeRates(deps, [
-      { scope: 'waitlistIp', subject: ctx.ipHash, rate: RATE.waitlistIp },
-      { scope: 'waitlistPhone', subject: phoneHash, rate: RATE.waitlistPhoneDay }
-    ]);
-
     const now = deps.now();
     const today = localDateOf(now, profile.timeZoneID);
     const span = daysBetween(input.dayFrom, input.dayTo);
-    if (span < 0 || span > MAX_RANGE || input.dayTo < today) throw new AppError('INVALID_ARGUMENT', { fields: ['dayTo'] });
+    // SEC-11: no further ahead than her page books (the same horizon the waiting-list sheet offers), not years away.
+    const beyondHorizon = daysBetween(today, input.dayTo) > profile.booking.maxDaysAhead;
+    if (span < 0 || span > MAX_RANGE || input.dayTo < today || beyondHorizon) throw new AppError('INVALID_ARGUMENT', { fields: ['dayTo'] });
+
+    await consumeRates(deps, [
+      { scope: 'waitlistIp', subject: ctx.ipHash, rate: RATE.waitlistIp },
+      { scope: 'waitlistPhone', subject: phoneHash, rate: RATE.waitlistPhoneDay },
+      // SEC-11: her list takes about twenty new names a day, whoever sends them.
+      { scope: 'waitlistOwner', subject: claim.ownerUid, rate: RATE.waitlistOwnerDay }
+    ]);
     const service = input.serviceId ? profile.services.find((candidate) => candidate.id === input.serviceId) : undefined;
     if (input.serviceId && !service) throw new AppError('NOT_FOUND');
 
@@ -68,7 +72,8 @@ export const joinWaitlist = defineUseCase({
       if (code !== 6 && code !== 'already-exists') throw error;
       created = false;
     }
-    if (created) await notifyOwner(deps, claim.ownerUid, { kind: 'waitlist', id });
+    // SEC-11: one ring an hour for the waiting list; the entries after it only wake the app.
+    if (created) await notifyOwner(deps, claim.ownerUid, { kind: 'waitlist', id }, {}, { scope: 'waitlist', minutes: WAITLIST_RING_MINUTES });
     return { ok: true as const };
   }
 });

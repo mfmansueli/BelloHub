@@ -248,6 +248,8 @@ describe('submitSealed', () => {
     await expect(submit(token, envelope({ kind: 'intake' }, 258 * 1024 + 100))).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
     await expect(submit(token, envelope({ kind: 'datarequest' }, 9 * 1024 + 100))).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
     expect(await submit(token, envelope({ kind: 'datarequest' }, 5 * 1024))).toEqual({ ok: true });
+    // SEC-09: a check-in is taken only after the visit, while its page is open.
+    env.clock.advance(3 * 86_400_000);
     expect(await submit(token, envelope({ kind: 'checkin' }, 2 * 1024 * 1024))).toEqual({ ok: true });
   }, 60_000);
 

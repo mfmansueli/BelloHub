@@ -17,7 +17,7 @@ export const deleteClientServerData = defineUseCase({
   ...contract.deleteClientServerData,
   async handle(deps, input, ctx) {
     const uid = ownerUid(ctx);
-    await consumeRate(deps, 'ownerCalls', uid, RATE.ownerCalls);
+    await consumeRate(deps, 'deleteClient', uid, RATE.deleteClientOwner);
     if (!input.phone && !input.bookingIds?.length && !input.portalClientRef && !input.formLinkIds?.length) {
       throw new AppError('INVALID_ARGUMENT', { fields: ['phone'] });
     }

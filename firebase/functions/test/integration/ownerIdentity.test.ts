@@ -63,7 +63,8 @@ describe('an owner signed in with Apple (no phone on the token)', () => {
 
   it('revokes the Apple grant on deletion when the app sends a fresh authorization code', async () => {
     await env.call(ensureAccount, { countryCode: 'PT', locale: 'pt-PT' }, apple);
-    await env.deps.auth.createUser({ uid: APPLE_UID, email: 'x@privaterelay.appleid.com' });
+    // SEC-18: the first call signed the uid up (test env); the Apple sign-in gets its relay address.
+    await env.deps.auth.updateUser(APPLE_UID, { email: 'x@privaterelay.appleid.com' });
 
     const result = await env.call(deleteAccount, { confirm: true, appleAuthorizationCode: CODE }, apple);
 

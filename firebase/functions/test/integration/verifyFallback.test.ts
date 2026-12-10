@@ -59,7 +59,7 @@ function lastCode(): string {
 async function emailProof(email = EMAIL): Promise<string> {
   env.clock.advance(31_000);
   await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose: 'booking' });
-  const result = (await env.call(verifyEmailCode, { email, code: lastCode() })) as { proof: string };
+  const result = (await env.call(verifyEmailCode, { slug: pro.slug, email, code: lastCode(), purpose: 'booking' })) as { proof: string };
   return result.proof;
 }
 

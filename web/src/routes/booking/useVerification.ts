@@ -136,7 +136,7 @@ export function useVerification({ email, slug, locale, purpose, holdKey }: Optio
     setConfirming(true);
     setError(null);
     try {
-      return { method: 'email', proof: await api.verifyEmailCode(email, code) };
+      return { method: 'email', proof: await api.verifyEmailCode({ email, code, slug, purpose }) };
     } catch (failure) {
       setError(failure instanceof ApiError ? failure : new ApiError('network'));
       return null;
@@ -144,7 +144,7 @@ export function useVerification({ email, slug, locale, purpose, holdKey }: Optio
       verifying.current = false;
       setConfirming(false);
     }
-  }, [email]);
+  }, [email, slug, purpose]);
 
   return { status, seconds, error, confirming, resends, send, confirm };
 }

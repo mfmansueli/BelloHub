@@ -299,7 +299,10 @@ describe('the waiting-list offer link (API.md 5.4)', () => {
     expect(parseDraft(serializeDraft(state.draft), 'maria', 'BR').holdKey).toBe(offerKey);
   });
 
-  it('reads the key only from a well-formed ?offer=', () => {
+  it('reads the key from the fragment (SEC-22), or an older link\'s ?offer=, only when well formed', () => {
+    expect(offerKeyOf('', `#offer=${offerKey}`)).toBe(offerKey);
+    expect(offerKeyOf('?f=1', `#offer=${offerKey}`)).toBe(offerKey);
+    expect(offerKeyOf('', '#offer=short')).toBeNull();
     expect(offerKeyOf(`?offer=${offerKey}`)).toBe(offerKey);
     expect(offerKeyOf('?offer=short')).toBeNull();
     expect(offerKeyOf('?offer=has spaces in it but long enough')).toBeNull();
