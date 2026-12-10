@@ -197312,13 +197312,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The message opens ready in her chat. You can still change it there."
+            "value" : "The message opens ready in the client's chat. You can still change it there."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The message opens ready in her chat. You can still change it there."
+            "value" : "The message opens ready in the client's chat. You can still change it there."
           }
         },
         "es" : {
@@ -197348,7 +197348,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संदेश चैट में तैयार खुलता है। आप वहाँ अब भी उसे बदल सकती हैं।"
+            "value" : "संदेश चैट में तैयार खुलता है। आप वहाँ अब भी उसे बदल सकते हैं।"
           }
         },
         "id" : {

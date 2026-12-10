@@ -12,7 +12,7 @@ derived) and stays `needs_review` until the copywriter and the translator pass i
 | `consent.which` | Which consent | Signed paper sheet: the row where she picks which of her own consents this paper is. |
 | `consent.which.none` | None of yours | Signed paper sheet, 'Which consent' row: the paper is none of her consents. |
 | `consent.which.note` | Counts as signed in Before you start. | Signed paper sheet, under 'Which consent' once one is chosen: the paper now counts as that consent signed in 'Before you start' (the visit's checklist). |
-| `formSend.batch.messageNote` | The message opens ready in her chat. You can still change it there. | Send several (record's Send sheet), one line under the list: the message opens ready in the client's WhatsApp chat and she can still edit it there before sending. |
+| `formSend.batch.messageNote` | The message opens ready in the client's chat. You can still change it there. | Send several (record's Send sheet), one line under the list: the message opens ready in the client's WhatsApp chat and she can still edit it there before sending. |
 | `formSend.all.mixed` | Other forms and consents | Send sheet, header of the list after 'Recently sent' when it holds both forms and consents. |
 | `formSend.all.consents` | Other consents | Send sheet (ask for a signature), header of the list after 'Recently sent': her other consents. |
 | `clientMode.header.short` | For %@ | Client mode bar at large text sizes, when the full 'For Ana · Hand back at the end' does not fit on one line. %@ is the client's first name. |

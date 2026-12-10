@@ -65,7 +65,7 @@
   [
    "formSend.batch.messageNote",
    "Send several (record's Send sheet), one line under the list: the message opens ready in the client's WhatsApp chat and she can still edit it there before sending.",
-   "The message opens ready in her chat. You can still change it there.",
+   "The message opens ready in the client's chat. You can still change it there.",
    "A mensagem abre pronta na conversa. Você ainda pode mudar o texto lá.",
    "A mensagem abre pronta na conversa. Ainda pode alterar o texto lá.",
    "El mensaje se abre listo en el chat. Aún puedes cambiarlo ahí.",
@@ -75,7 +75,7 @@
    "Die Nachricht öffnet sich fertig im Chat. Du kannst sie dort noch ändern.",
    "Mesaj sohbette hazır açılır. Orada hâlâ değiştirebilirsiniz.",
    "Pesan terbuka siap di chat. Kamu masih bisa mengubahnya di sana.",
-   "संदेश चैट में तैयार खुलता है। आप वहाँ अब भी उसे बदल सकती हैं।",
+   "संदेश चैट में तैयार खुलता है। आप वहाँ अब भी उसे बदल सकते हैं।",
    "تُفتح الرسالة جاهزة في المحادثة. لا يزال بإمكانك تعديلها هناك."
   ],
   [
