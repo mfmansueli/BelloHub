@@ -56,7 +56,7 @@ struct OnboardingBuilderTests {
         #expect(services[0].followUpWeeks == 4)
         #expect(services[0].remindBeforeAfterPhotos)
         #expect(services[1].followUpWeeks == nil)
-        #expect(services.allSatisfy(\.isActive))
+        #expect(services.allSatisfy { $0.isActive })
     }
 
     @Test("D259: every service, suggested or hers, is saved in Show with no value, so it waits for one in Services")
@@ -72,7 +72,7 @@ struct OnboardingBuilderTests {
         #expect(services.count == 3)
         #expect(services.allSatisfy { $0.priceAmount == nil && $0.priceDisplay == .show })
         #expect(services.allSatisfy { ($0.options ?? []).allSatisfy { $0.priceAmount == nil } })
-        #expect(services.allSatisfy(ServiceValue.isMissing))
+        #expect(services.allSatisfy { ServiceValue.isMissing($0) })
         #expect(ServiceValue.waiting(services).count == 3)
     }
 
