@@ -55,7 +55,7 @@
    "Firmado aquí: %@",
    "Firmado aquí: %@",
    "Firmato qui: %@",
-   "Signé ici : %@",
+   "Signé ici : %@",
    "Hier unterschrieben: %@",
    "Burada imzalandı: %@",
    "Ditandatangani di sini: %@",
@@ -107,7 +107,7 @@
    "Die Person antwortet auf deinem iPhone",
    "Müşteri iPhone’unuzda yanıtlar",
    "Klien menjawab di iPhone kamu",
-   "क्लाइंट आपके iPhone पर जवाब देता है",
+   "क्लाइंट आपके iPhone पर जवाब देते हैं",
    "يجيب العميل على iPhone لديك"
   ],
   [
@@ -139,7 +139,7 @@
    "Die Person unterschreibt auf deinem iPhone",
    "Müşteri iPhone’unuzda imzalar",
    "Klien menandatangani di iPhone kamu",
-   "क्लाइंट आपके iPhone पर हस्ताक्षर करता है",
+   "क्लाइंट आपके iPhone पर हस्ताक्षर करते हैं",
    "يوقّع العميل على iPhone لديك"
   ],
   [
@@ -210,12 +210,12 @@
    "clientMode.saveFailed",
    "Client mode: saving the answers or the signature failed; a Try again button follows.",
    "It couldn't be saved. Try again.",
-   "Não foi guardado. Tente de novo.",
+   "Não foi salvo. Tente de novo.",
    "Não ficou guardado. Tente novamente.",
    "No se guardó. Intenta de nuevo.",
    "No se ha guardado. Inténtalo de nuevo.",
    "Non è stato salvato. Riprova.",
-   "Rien n’a été enregistré. Réessayez.",
+   "L’enregistrement a échoué. Réessayez.",
    "Speichern fehlgeschlagen. Bitte noch einmal versuchen.",
    "Kaydedilmedi. Tekrar deneyin.",
    "Belum tersimpan. Coba lagi.",
@@ -263,7 +263,7 @@
    "¿Devolver ahora?",
    "¿Devolver ahora?",
    "Restituire ora?",
-   "Rendre maintenant ?",
+   "Rendre maintenant ?",
    "Jetzt zurückgeben?",
    "Şimdi geri verilsin mi?",
    "Kembalikan sekarang?",
@@ -306,7 +306,7 @@
    "clientMode.handBack.ask.message",
    "Client mode: under \"Hand back now?\". %@ = the client's first name.",
    "What %@ did so far won't be saved.",
-   "O que %@ fez não será guardado.",
+   "O que %@ fez não será salvo.",
    "O que %@ fez não fica guardado.",
    "Lo que hizo %@ no se guardará.",
    "Lo que ha hecho %@ no se guardará.",
@@ -316,7 +316,7 @@
    "%@ adlı kişinin yaptıkları kaydedilmez.",
    "Yang sudah diisi %@ tidak disimpan.",
    "%@ ने जो किया, वह सहेजा नहीं जाएगा।",
-   "لن يُحفَظ ما أنجزه %@."
+   "لن يُحفَظ ما أُنجز حتى الآن مع %@."
   ],
   [
    "clientMode.selfie.signatureReady",
@@ -371,10 +371,10 @@
    "Client mode: a photo just taken is being prepared.",
    "Preparing the photo…",
    "Preparando a foto…",
-   "A preparar a foto…",
+   "A preparar a fotografia…",
    "Preparando la foto…",
    "Preparando la foto…",
-   "Preparo la foto…",
+   "Preparazione della foto…",
    "Préparation de la photo…",
    "Foto wird vorbereitet …",
    "Fotoğraf hazırlanıyor…",
@@ -395,7 +395,7 @@
    "Das hat nicht geklappt. Bitte noch einmal versuchen.",
    "Olmadı. Tekrar deneyin.",
    "Tidak berhasil. Coba lagi.",
-   "यह नहीं हुआ। फिर से कोशिश करें।",
+   "नहीं हो पाया। फिर से कोशिश करें।",
    "لم ينجح ذلك. يُرجى المحاولة مرة أخرى."
   ],
   [
@@ -412,7 +412,7 @@
    "Bu iPhone’da kamera kullanılamıyor.",
    "Kamera tidak tersedia di iPhone ini.",
    "इस iPhone पर कैमरा उपलब्ध नहीं है।",
-   "الكاميرا غير متاحة على هذا الـiPhone."
+   "الكاميرا غير متاحة على هذا الـ iPhone."
   ],
   [
    "clientMode.selfie.take",
@@ -443,7 +443,7 @@
    "Gesperrt",
    "Kilitlendi",
    "Terkunci",
-   "लॉक है",
+   "लॉक हो गया",
    "مقفل"
   ],
   [
@@ -451,16 +451,16 @@
    "Client mode, locked screen.",
    "Idle for 2 minutes. What was filled in so far is kept.",
    "Ficou parado por 2 minutos. O que foi preenchido até aqui está guardado.",
-   "Esteve parado 2 minutos. O que foi feito fica guardado até o iPhone ser desbloqueado.",
-   "Estuvo inactivo 2 minutos. Lo que se hizo se guarda hasta desbloquear el iPhone.",
-   "Ha estado inactivo 2 minutos. Lo hecho se guarda hasta desbloquear el iPhone.",
-   "È rimasto fermo per 2 minuti. Quanto fatto resta finché l’iPhone non viene sbloccato.",
-   "Inactif depuis 2 minutes. Ce qui a été fait est gardé jusqu’au déverrouillage de l’iPhone.",
-   "2 Minuten keine Eingabe. Was gemacht wurde, bleibt, bis das iPhone entsperrt wird.",
-   "2 dakika boyunca işlem yapılmadı. Yapılanlar iPhone’un kilidi açılana kadar saklanır.",
-   "Tidak ada aktivitas selama 2 menit. Yang sudah diisi tetap ada sampai iPhone dibuka.",
-   "2 मिनट तक कुछ नहीं हुआ। iPhone अनलॉक होने तक किया गया काम रखा जाएगा।",
-   "بقي دون استخدام لمدة دقيقتين. يبقى ما أُنجز محفوظًا حتى يُفتح قفل الـiPhone."
+   "Esteve parado 2 minutos. O que foi preenchido até aqui fica guardado.",
+   "Estuvo inactivo 2 minutos. Lo que ya se llenó queda guardado.",
+   "Ha estado inactivo 2 minutos. Lo que ya se ha rellenado queda guardado.",
+   "È rimasto inattivo per 2 minuti. Quanto compilato finora resta salvato.",
+   "Inactif depuis 2 minutes. Ce qui a déjà été rempli est conservé.",
+   "2 Minuten keine Eingabe. Was bisher ausgefüllt wurde, bleibt gespeichert.",
+   "2 dakika boyunca işlem yapılmadı. Şimdiye kadar doldurulanlar korunur.",
+   "Tidak ada aktivitas selama 2 menit. Yang sudah diisi tetap tersimpan.",
+   "2 मिनट तक कुछ नहीं हुआ। अब तक जो भरा गया है, वह सहेजा हुआ है।",
+   "مرّت دقيقتان دون استخدام. ما تمت تعبئته حتى الآن محفوظ."
   ],
   [
    "clientMode.handBack.failed",
@@ -515,14 +515,14 @@
    "Client mode, end screen. %@ = the client's first name.",
    "All set, %@",
    "Tudo certo, %@",
-   "Está tudo, %@",
+   "Já está, %@",
    "Listo, %@",
    "Listo, %@",
    "Tutto fatto, %@",
    "C’est fait, %@",
    "Alles erledigt, %@",
    "Her şey tamam, %@",
-   "Beres, %@",
+   "Semua selesai, %@",
    "सब हो गया, %@",
    "تم كل شيء، %@"
   ],
@@ -530,11 +530,11 @@
    "clientMode.done.signed",
    "Client mode, end screen, after a consent.",
    "Your signature is saved.",
-   "Sua assinatura foi guardada.",
+   "Sua assinatura foi salva.",
    "A sua assinatura ficou guardada.",
    "Tu firma quedó guardada.",
    "Tu firma se ha guardado.",
-   "La tua firma è salvata.",
+   "La tua firma è stata salvata.",
    "Votre signature est enregistrée.",
    "Ihre Unterschrift ist gespeichert.",
    "İmzanız kaydedildi.",
@@ -546,11 +546,11 @@
    "clientMode.done.answered",
    "Client mode, end screen, after a form.",
    "Your answers are saved.",
-   "Suas respostas foram guardadas.",
+   "Suas respostas foram salvas.",
    "As suas respostas ficaram guardadas.",
    "Tus respuestas quedaron guardadas.",
    "Tus respuestas se han guardado.",
-   "Le tue risposte sono salvate.",
+   "Le tue risposte sono state salvate.",
    "Vos réponses sont enregistrées.",
    "Ihre Antworten sind gespeichert.",
    "Yanıtlarınız kaydedildi.",
@@ -570,9 +570,9 @@
    "Rendez l’iPhone à %@.",
    "Bitte geben Sie das iPhone an %@ zurück.",
    "iPhone’u %@ adlı kişiye geri verin.",
-   "Kembalikan iPhone ke %@.",
+   "Silakan kembalikan iPhone ke %@.",
    "iPhone %@ को वापस दें।",
-   "يُرجى إعادة الـiPhone إلى %@."
+   "يُرجى إعادة الـ iPhone إلى %@."
   ],
   [
    "clientMode.done.faceID",
@@ -583,11 +583,11 @@
    "El Face ID de %@ vuelve a abrir la app.",
    "El Face ID de %@ vuelve a abrir la app.",
    "Il Face ID di %@ riapre l’app.",
-   "Le Face ID de %@ rouvre l’app.",
-   "Die Face ID von %@ öffnet die App wieder.",
+   "L’app se rouvre avec le Face ID de %@.",
+   "%@ öffnet die App wieder mit Face ID.",
    "Uygulama %@ adlı kişinin Face ID’siyle yeniden açılır.",
    "Face ID %@ membuka aplikasi lagi.",
-   "%@ का Face ID ऐप फिर से खोलता है।",
+   "%@ अपने Face ID से ऐप फिर से खोलेंगे।",
    "يفتح Face ID الخاص بـ%@ التطبيق من جديد."
   ],
   [
@@ -674,7 +674,7 @@
    "clientMode.signature.failed",
    "Client mode, signature screen: the signature could not be kept (too large); draw it again.",
    "The signature couldn't be saved. Clear it and sign again.",
-   "Não deu para guardar a assinatura. Limpe e assine de novo.",
+   "Não deu para salvar a assinatura. Limpe e assine de novo.",
    "Não foi possível guardar a assinatura. Limpe e assine novamente.",
    "No se pudo guardar la firma. Borra y firma de nuevo.",
    "No se ha podido guardar la firma. Borra y vuelve a firmar.",
@@ -859,8 +859,8 @@
    "Erstelle zuerst eins unter Mehr › Formulare und Einwilligungen.",
    "Önce Daha fazla › Formlar ve onamlar bölümünde bir tane oluşturun.",
    "Buat dulu di Lainnya › Formulir dan persetujuan.",
-   "पहले और › फ़ॉर्म और सहमतियाँ में एक बनाएँ।",
-   "يلزم أولًا إنشاء واحد من المزيد › النماذج والموافقات."
+   "पहले “और › फ़ॉर्म और सहमतियाँ” में एक बनाएँ।",
+   "يلزم أولًا إنشاء واحد في «المزيد › النماذج والموافقات»."
   ],
   [
    "clientMode.choose.hint",
@@ -876,7 +876,7 @@
    "Müşteri için bu iPhone’da açar.",
    "Membukanya untuk klien di iPhone ini.",
    "इसे इस iPhone पर क्लाइंट के लिए खोलता है।",
-   "يفتحه للعميل على هذا الـiPhone."
+   "يفتحه للعميل على هذا الـ iPhone."
   ],
   [
    "clientMode.who.note",
@@ -892,14 +892,14 @@
    "Bir isme dokunun, sonra iPhone’u müşteriye verin.",
    "Ketuk nama, lalu berikan iPhone ke klien.",
    "नाम पर टैप करें, फिर iPhone क्लाइंट को दें।",
-   "بعد اختيار الاسم، يُرجى تسليم الـiPhone للعميل."
+   "بعد اختيار الاسم، يُرجى تسليم الـ iPhone للعميل."
   ],
   [
    "clientMode.file.photo",
    "Client mode, file request: take a photo of a paper document.",
    "Take a photo of the paper",
    "Tirar foto do papel",
-   "Tirar foto do papel",
+   "Fotografar o papel",
    "Tomar foto del papel",
    "Hacer foto del papel",
    "Fotografa il foglio",
@@ -931,7 +931,7 @@
    "Client mode, file request: what can be added. %lld = how many files at most.",
    "PDF or photo · up to %lld",
    "PDF ou foto · até %lld",
-   "PDF ou foto · até %lld",
+   "PDF ou fotografia · até %lld",
    "PDF o foto · hasta %lld",
    "PDF o foto · hasta %lld",
    "PDF o foto · fino a %lld",
@@ -950,7 +950,7 @@
    "A preparar o ficheiro…",
    "Preparando el archivo…",
    "Preparando el archivo…",
-   "Preparo il file…",
+   "Preparazione del file…",
    "Préparation du fichier…",
    "Datei wird vorbereitet …",
    "Dosya hazırlanıyor…",
@@ -1031,7 +1031,7 @@
    "Rehacer: %@",
    "Rehacer: %@",
    "Rifai: %@",
-   "Refaire : %@",
+   "Refaire : %@",
    "Wiederholen: %@",
    "Yeniden çek: %@",
    "Ulangi: %@",
@@ -1043,7 +1043,7 @@
    "Client mode, photo request: one photo place. %lld = its number.",
    "Photo %lld",
    "Foto %lld",
-   "Foto %lld",
+   "Fotografia %lld",
    "Foto %lld",
    "Foto %lld",
    "Foto %lld",
@@ -1465,7 +1465,7 @@
    "Compila qui",
    "Remplir ici",
    "Hier ausfüllen",
-   "Burada doldur",
+   "Burada doldurt",
    "Isi di sini",
    "यहीं भरवाएँ",
    "التعبئة هنا"
@@ -1481,10 +1481,10 @@
    "Il cliente lo compila su questo iPhone. Prima scegli chi.",
    "Le client le remplit sur cet iPhone. Choisissez d’abord qui.",
    "Die Person füllt es auf diesem iPhone aus. Zuerst wählst du, wer.",
-   "Müşteri bu iPhone’da doldurur. Önce kimin olduğunu seçin.",
-   "Klien mengisinya di iPhone ini. Pilih dulu siapa.",
-   "क्लाइंट इसे इस iPhone पर भरता है। पहले चुनें कौन।",
-   "يعبّئه العميل على هذا الـiPhone، بعد اختيار اسمه أولًا."
+   "Müşteri bu iPhone’da doldurur. Önce kim için olduğunu seçin.",
+   "Klien mengisinya di iPhone ini. Pilih dulu kliennya.",
+   "क्लाइंट इसे इस iPhone पर भरते हैं। पहले चुनें कि किसके लिए है।",
+   "يعبّئه العميل على هذا الـ iPhone، بعد اختيار اسمه أولًا."
   ],
   [
    "visitForm.signHere.header",
@@ -1497,7 +1497,7 @@
    "Non ancora firmati",
    "Pas encore signés",
    "Noch nicht unterschrieben",
-   "Henüz imzalanmadı",
+   "Henüz imzalanmayanlar",
    "Belum ditandatangani",
    "अभी हस्ताक्षर नहीं हुए",
    "لم تُوقَّع بعد"
@@ -1515,7 +1515,7 @@
    "Die Person unterschreibt auf deinem iPhone",
    "Müşteri iPhone’unuzda imzalar",
    "Klien menandatangani di iPhone kamu",
-   "क्लाइंट आपके iPhone पर हस्ताक्षर करता है",
+   "क्लाइंट आपके iPhone पर हस्ताक्षर करते हैं",
    "يوقّع العميل على iPhone لديك"
   ],
   [
@@ -1532,7 +1532,7 @@
    "iPhone’u imza için müşteriye verir.",
    "Memberikan iPhone ke klien untuk tanda tangan.",
    "हस्ताक्षर के लिए iPhone क्लाइंट को देता है।",
-   "يسلّم الـiPhone للعميل ليوقّع."
+   "يسلّم الـ iPhone للعميل ليوقّع."
   ]
  ]
 }

@@ -11474,7 +11474,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استمارة"
+            "value" : "نموذج"
           }
         },
         "de" : {
@@ -11564,7 +11564,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح الرد"
+            "value" : "يفتح الإجابة"
           }
         },
         "de" : {
@@ -11654,7 +11654,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ردود للمراجعة"
+            "value" : "إجابات للمراجعة"
           }
         },
         "de" : {
@@ -28700,19 +28700,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir en el mapa"
+            "value" : "Ver en el mapa"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir en el mapa"
+            "value" : "Ver en el mapa"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir en el mapa"
+            "value" : "Ver en el mapa"
           }
         },
         "fr" : {
@@ -28724,13 +28724,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मैप में खोलें"
+            "value" : "मैप पर देखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buka di peta"
+            "value" : "Lihat di peta"
           }
         },
         "it" : {
@@ -28742,19 +28742,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir no mapa"
+            "value" : "Ver no mapa"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir no mapa"
+            "value" : "Ver no mapa"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Haritada aç"
+            "value" : "Haritada göster"
           }
         }
       }
@@ -81728,7 +81728,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الكاميرا غير متاحة على هذا الـiPhone."
+            "value" : "الكاميرا غير متاحة على هذا الـ iPhone."
           }
         },
         "de" : {
@@ -81998,7 +81998,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتحه للعميل على هذا الـiPhone."
+            "value" : "يفتحه للعميل على هذا الـ iPhone."
           }
         },
         "de" : {
@@ -82268,7 +82268,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم أولًا إنشاء واحد من المزيد › النماذج والموافقات."
+            "value" : "يلزم أولًا إنشاء واحد في «المزيد › النماذج والموافقات»."
           }
         },
         "de" : {
@@ -82316,7 +82316,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पहले और › फ़ॉर्म और सहमतियाँ में एक बनाएँ।"
+            "value" : "पहले “और › फ़ॉर्म और सहमतियाँ” में एक बनाएँ।"
           }
         },
         "id" : {
@@ -82508,13 +82508,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue risposte sono salvate."
+            "value" : "Le tue risposte sono state salvate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas respostas foram guardadas."
+            "value" : "Suas respostas foram salvas."
           }
         },
         "pt-PT" : {
@@ -82544,7 +82544,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Face ID von %@ öffnet die App wieder."
+            "value" : "%@ öffnet die App wieder mit Face ID."
           }
         },
         "en" : {
@@ -82580,13 +82580,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le Face ID de %@ rouvre l’app."
+            "value" : "L’app se rouvre avec le Face ID de %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का Face ID ऐप फिर से खोलता है।"
+            "value" : "%@ अपने Face ID से ऐप फिर से खोलेंगे।"
           }
         },
         "id" : {
@@ -82628,7 +82628,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُرجى إعادة الـiPhone إلى %@."
+            "value" : "يُرجى إعادة الـ iPhone إلى %@."
           }
         },
         "de" : {
@@ -82682,7 +82682,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kembalikan iPhone ke %@."
+            "value" : "Silakan kembalikan iPhone ke %@."
           }
         },
         "it" : {
@@ -82778,13 +82778,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua firma è salvata."
+            "value" : "La tua firma è stata salvata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua assinatura foi guardada."
+            "value" : "Sua assinatura foi salva."
           }
         },
         "pt-PT" : {
@@ -82862,7 +82862,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beres, %@"
+            "value" : "Semua selesai, %@"
           }
         },
         "it" : {
@@ -82880,7 +82880,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está tudo, %@"
+            "value" : "Já está, %@"
           }
         },
         "tr" : {
@@ -83150,7 +83150,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tirar foto do papel"
+            "value" : "Fotografar o papel"
           }
         },
         "tr" : {
@@ -83228,7 +83228,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preparo il file…"
+            "value" : "Preparazione del file…"
           }
         },
         "pt-BR" : {
@@ -83510,7 +83510,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF ou foto · até %lld"
+            "value" : "PDF ou fotografia · até %lld"
           }
         },
         "tr" : {
@@ -83606,7 +83606,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada doldur"
+            "value" : "Burada doldurt"
           }
         }
       }
@@ -83618,7 +83618,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يعبّئه العميل على هذا الـiPhone، بعد اختيار اسمه أولًا."
+            "value" : "يعبّئه العميل على هذا الـ iPhone، بعد اختيار اسمه أولًا."
           }
         },
         "de" : {
@@ -83666,13 +83666,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट इसे इस iPhone पर भरता है। पहले चुनें कौन।"
+            "value" : "क्लाइंट इसे इस iPhone पर भरते हैं। पहले चुनें कि किसके लिए है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien mengisinya di iPhone ini. Pilih dulu siapa."
+            "value" : "Klien mengisinya di iPhone ini. Pilih dulu kliennya."
           }
         },
         "it" : {
@@ -83696,7 +83696,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri bu iPhone’da doldurur. Önce kimin olduğunu seçin."
+            "value" : "Müşteri bu iPhone’da doldurur. Önce kim için olduğunu seçin."
           }
         }
       }
@@ -84158,7 +84158,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لن يُحفَظ ما أنجزه %@."
+            "value" : "لن يُحفَظ ما أُنجز حتى الآن مع %@."
           }
         },
         "de" : {
@@ -84224,7 +84224,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que %@ fez não será guardado."
+            "value" : "O que %@ fez não será salvo."
           }
         },
         "pt-PT" : {
@@ -84290,7 +84290,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rendre maintenant ?"
+            "value" : "Rendre maintenant ?"
           }
         },
         "hi" : {
@@ -85196,7 +85196,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह नहीं हुआ। फिर से कोशिश करें।"
+            "value" : "नहीं हो पाया। फिर से कोशिश करें।"
           }
         },
         "id" : {
@@ -85286,7 +85286,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लॉक है"
+            "value" : "लॉक हो गया"
           }
         },
         "id" : {
@@ -85418,13 +85418,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بقي دون استخدام لمدة دقيقتين. يبقى ما أُنجز محفوظًا حتى يُفتح قفل الـiPhone."
+            "value" : "مرّت دقيقتان دون استخدام. ما تمت تعبئته حتى الآن محفوظ."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2 Minuten keine Eingabe. Was gemacht wurde, bleibt, bis das iPhone entsperrt wird."
+            "value" : "2 Minuten keine Eingabe. Was bisher ausgefüllt wurde, bleibt gespeichert."
           }
         },
         "en" : {
@@ -85442,43 +85442,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ha estado inactivo 2 minutos. Lo hecho se guarda hasta desbloquear el iPhone."
+            "value" : "Ha estado inactivo 2 minutos. Lo que ya se ha rellenado queda guardado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estuvo inactivo 2 minutos. Lo que se hizo se guarda hasta desbloquear el iPhone."
+            "value" : "Estuvo inactivo 2 minutos. Lo que ya se llenó queda guardado."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estuvo inactivo 2 minutos. Lo que se hizo se guarda hasta desbloquear el iPhone."
+            "value" : "Estuvo inactivo 2 minutos. Lo que ya se llenó queda guardado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inactif depuis 2 minutes. Ce qui a été fait est gardé jusqu’au déverrouillage de l’iPhone."
+            "value" : "Inactif depuis 2 minutes. Ce qui a déjà été rempli est conservé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2 मिनट तक कुछ नहीं हुआ। iPhone अनलॉक होने तक किया गया काम रखा जाएगा।"
+            "value" : "2 मिनट तक कुछ नहीं हुआ। अब तक जो भरा गया है, वह सहेजा हुआ है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada aktivitas selama 2 menit. Yang sudah diisi tetap ada sampai iPhone dibuka."
+            "value" : "Tidak ada aktivitas selama 2 menit. Yang sudah diisi tetap tersimpan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "È rimasto fermo per 2 minuti. Quanto fatto resta finché l’iPhone non viene sbloccato."
+            "value" : "È rimasto inattivo per 2 minuti. Quanto compilato finora resta salvato."
           }
         },
         "pt-BR" : {
@@ -85490,13 +85490,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esteve parado 2 minutos. O que foi feito fica guardado até o iPhone ser desbloqueado."
+            "value" : "Esteve parado 2 minutos. O que foi preenchido até aqui fica guardado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2 dakika boyunca işlem yapılmadı. Yapılanlar iPhone’un kilidi açılana kadar saklanır."
+            "value" : "2 dakika boyunca işlem yapılmadı. Şimdiye kadar doldurulanlar korunur."
           }
         }
       }
@@ -86300,7 +86300,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto %lld"
+            "value" : "Fotografia %lld"
           }
         },
         "tr" : {
@@ -86378,7 +86378,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preparo la foto…"
+            "value" : "Preparazione della foto…"
           }
         },
         "pt-BR" : {
@@ -86390,7 +86390,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A preparar a foto…"
+            "value" : "A preparar a fotografia…"
           }
         },
         "tr" : {
@@ -86630,7 +86630,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Refaire : %@"
+            "value" : "Refaire : %@"
           }
         },
         "hi" : {
@@ -86900,7 +86900,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien n’a été enregistré. Réessayez."
+            "value" : "L’enregistrement a échoué. Réessayez."
           }
         },
         "hi" : {
@@ -86924,7 +86924,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi guardado. Tente de novo."
+            "value" : "Não foi salvo. Tente de novo."
           }
         },
         "pt-PT" : {
@@ -87914,7 +87914,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não deu para guardar a assinatura. Limpe e assine de novo."
+            "value" : "Não deu para salvar a assinatura. Limpe e assine de novo."
           }
         },
         "pt-PT" : {
@@ -89018,7 +89018,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بعد اختيار الاسم، يُرجى تسليم الـiPhone للعميل."
+            "value" : "بعد اختيار الاسم، يُرجى تسليم الـ iPhone للعميل."
           }
         },
         "de" : {
@@ -96740,7 +96740,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट आपके iPhone पर जवाब देता है"
+            "value" : "क्लाइंट आपके iPhone पर जवाब देते हैं"
           }
         },
         "id" : {
@@ -97370,7 +97370,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट आपके iPhone पर हस्ताक्षर करता है"
+            "value" : "क्लाइंट आपके iPhone पर हस्ताक्षर करते हैं"
           }
         },
         "id" : {
@@ -119024,7 +119024,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signé ici : %@"
+            "value" : "Signé ici : %@"
           }
         },
         "hi" : {
@@ -121844,7 +121844,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolher PDF ou foto"
+            "value" : "Escolher PDF ou fotografia"
           }
         },
         "tr" : {
@@ -122030,7 +122030,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu dosya 10 MB'tan büyük. Daha küçük bir dosya seçin."
+            "value" : "Bu dosya 10 MB’tan büyük. Daha küçük bir dosya seçin."
           }
         }
       }
@@ -122174,7 +122174,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ouvrir ce fichier. Essayez un PDF ou une photo."
+            "value" : "Impossible d’ouvrir ce fichier. Essayez un PDF ou une photo."
           }
         },
         "hi" : {
@@ -122204,7 +122204,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir este ficheiro. Experimente um PDF ou uma foto."
+            "value" : "Não foi possível abrir este ficheiro. Experimente um PDF ou uma fotografia."
           }
         },
         "tr" : {
@@ -122270,7 +122270,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट इसे जैसा है वैसा, पेज दर पेज देखता है और अंत में हस्ताक्षर करता है।"
+            "value" : "क्लाइंट इसे जैसा है वैसा ही, पेज दर पेज देखते हैं और आख़िर में हस्ताक्षर करते हैं।"
           }
         },
         "id" : {
@@ -122282,7 +122282,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il cliente lo vede così com'è, pagina per pagina, e firma alla fine."
+            "value" : "Il cliente lo vede così com’è, pagina per pagina, e firma alla fine."
           }
         },
         "pt-BR" : {
@@ -122360,7 +122360,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वह दस्तावेज़ चुनें जिस पर क्लाइंट हस्ताक्षर करेगा।"
+            "value" : "वह दस्तावेज़ चुनें जिस पर क्लाइंट हस्ताक्षर करेंगे।"
           }
         },
         "id" : {
@@ -123266,7 +123266,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Droit à l'image"
+            "value" : "Droit à l’image"
           }
         },
         "hi" : {
@@ -123284,7 +123284,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uso dell'immagine"
+            "value" : "Uso dell’immagine"
           }
         },
         "pt-BR" : {
@@ -123356,7 +123356,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre texte sur le droit à l'image"
+            "value" : "Votre texte sur le droit à l’image"
           }
         },
         "hi" : {
@@ -123374,7 +123374,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo testo sull'uso dell'immagine"
+            "value" : "Il tuo testo sull’uso dell’immagine"
           }
         },
         "pt-BR" : {
@@ -123446,7 +123446,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une case à part : il peut refuser et signer le reste"
+            "value" : "Une case à part : il peut refuser et signer le reste"
           }
         },
         "hi" : {
@@ -123536,7 +123536,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Écrivez votre texte sur le droit à l'image, ou désactivez-le."
+            "value" : "Écrivez votre texte sur le droit à l’image, ou désactivez-le."
           }
         },
         "hi" : {
@@ -123554,7 +123554,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scrivi il testo sull'uso dell'immagine o disattivalo."
+            "value" : "Scrivi il testo sull’uso dell’immagine o disattivalo."
           }
         },
         "pt-BR" : {
@@ -123626,7 +123626,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Écrivez ce qu'il autorise, avec vos mots"
+            "value" : "Écrivez ce qu’il autorise, avec vos mots"
           }
         },
         "hi" : {
@@ -123764,7 +123764,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يضغط العميل «توقيع هذه الصفحة بالأحرف الأولى» أسفل كل صفحة"
+            "value" : "يضغط العميل على «توقيع هذه الصفحة بالأحرف الأولى» أسفل كل صفحة"
           }
         },
         "de" : {
@@ -123788,31 +123788,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca “Poner mis iniciales” debajo de cada página"
+            "value" : "El cliente toca “Poner mis iniciales” debajo de cada página"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca “Poner mis iniciales” debajo de cada página"
+            "value" : "El cliente toca “Poner mis iniciales” debajo de cada página"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca “Poner mis iniciales” debajo de cada página"
+            "value" : "El cliente toca “Poner mis iniciales” debajo de cada página"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il touche « Parapher cette page » sous chaque page"
+            "value" : "Il touche « Parapher cette page » sous chaque page"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर पेज के नीचे “पेज पर इनिशियल करें” टैप करता है"
+            "value" : "क्लाइंट हर पेज के नीचे “पेज पर इनिशियल करें” पर टैप करते हैं"
           }
         },
         "id" : {
@@ -123824,7 +123824,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tocca “Sigla questa pagina” sotto ogni pagina"
+            "value" : "Il cliente tocca “Sigla questa pagina” sotto ogni pagina"
           }
         },
         "pt-BR" : {
@@ -123842,7 +123842,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her sayfanın altında “Bu sayfayı paraf et”e dokunur"
+            "value" : "Her sayfanın altındaki “Bu sayfayı paraf et” düğmesine dokunur"
           }
         }
       }
@@ -123902,7 +123902,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट क्या पढ़ेगा"
+            "value" : "क्लाइंट क्या पढ़ेंगे"
           }
         },
         "id" : {
@@ -125384,13 +125384,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طلب الإصدار الجديد منهم"
+            "value" : "طلب توقيع الإصدار الجديد منهم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um die neue Version bitten"
+            "value" : "Neue Version unterschreiben lassen"
           }
         },
         "en" : {
@@ -125408,31 +125408,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedirles la nueva versión"
+            "value" : "Pedirles que firmen la nueva versión"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedirles la nueva versión"
+            "value" : "Pedirles que firmen la nueva versión"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedirles la nueva versión"
+            "value" : "Pedirles que firmen la nueva versión"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leur demander la nouvelle version"
+            "value" : "Leur demander de signer la nouvelle version"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उनसे नया संस्करण माँगें"
+            "value" : "उनसे नए संस्करण पर हस्ताक्षर करवाएँ"
           }
         },
         "id" : {
@@ -125444,25 +125444,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiedi loro la nuova versione"
+            "value" : "Chiedi loro di firmare la nuova versione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedir a nova versão a eles"
+            "value" : "Pedir que assinem a nova versão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedir a nova versão a esses clientes"
+            "value" : "Pedir que assinem a nova versão"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni sürümü onlardan iste"
+            "value" : "Yeni sürümü imzalamalarını iste"
           }
         }
       }
@@ -125474,7 +125474,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تظهر «إصدار جديد» في بطاقتهم قبل الموعد"
+            "value" : "تظهر عبارة «إصدار جديد» في بطاقتهم قبل الموعد"
           }
         },
         "de" : {
@@ -125516,7 +125516,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« Nouvelle version » s'affiche sur leur fiche avant le rendez-vous"
+            "value" : "« Nouvelle version » s’affiche sur leur carte avant le rendez-vous"
           }
         },
         "hi" : {
@@ -125534,7 +125534,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Nuova versione” compare sulla loro scheda prima dell'appuntamento"
+            "value" : "“Nuova versione” compare sulla loro card prima dell’appuntamento"
           }
         },
         "pt-BR" : {
@@ -125570,7 +125570,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alte Unterschriften bleiben mit dem gelesenen Text gespeichert."
+            "value" : "Frühere Unterschriften bleiben mit dem unterschriebenen Text gespeichert."
           }
         },
         "en" : {
@@ -125606,7 +125606,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les anciennes signatures restent gardées avec le texte lu."
+            "value" : "Les signatures précédentes restent liées au texte signé."
           }
         },
         "hi" : {
@@ -125732,7 +125732,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sürüm %lld'i kaydet"
+            "value" : "Sürüm %lld olarak kaydet"
           }
         }
       }
@@ -126068,7 +126068,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistrer la version %lld ?"
+            "value" : "Enregistrer la version %lld ?"
           }
         },
         "hi" : {
@@ -128426,7 +128426,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कौन-सा संस्करण किसने साइन किया, दिखाता है।"
+            "value" : "किस संस्करण पर किसने हस्ताक्षर किए, यह दिखाता है।"
           }
         },
         "id" : {
@@ -128600,13 +128600,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Personne n'a encore signé cette version par lien."
+            "value" : "Personne n’a encore signé cette version par lien."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी किसी ने लिंक से यह संस्करण साइन नहीं किया।"
+            "value" : "अभी तक किसी ने लिंक से इस संस्करण पर हस्ताक्षर नहीं किए।"
           }
         },
         "id" : {
@@ -128978,7 +128978,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साइन किया"
+            "value" : "हस्ताक्षरित"
           }
         },
         "id" : {
@@ -161378,13 +161378,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تكتمل مزامنة هذا الملف مع iCloud بعد، لذا لا يمكن فتحه الآن. إذا كانت مساحة iCloud ممتلئة، فيمكن إفراغ بعض المساحة، أو إنشاء نسخة مكررة من الملف في تطبيق الملفات ثم المحاولة مجددًا."
+            "value" : "لا تزال مزامنة هذا الملف مع iCloud جارية: إذا كانت مساحة iCloud ممتلئة، فيمكن إفراغ بعض المساحة، أو إنشاء نسخة مكررة من الملف في تطبيق «الملفات» ثم المحاولة مجددًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Datei ist noch nicht fertig mit iCloud synchronisiert und lässt sich noch nicht öffnen. Wenn dein iCloud voll ist, gib Speicher frei, oder dupliziere die Datei in „Dateien“ und versuche es erneut."
+            "value" : "Diese Datei wird noch mit iCloud synchronisiert: Wenn dein iCloud voll ist, gib Speicher frei oder dupliziere die Datei in „Dateien“ und versuch es noch mal."
           }
         },
         "en" : {
@@ -161402,43 +161402,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo aún no ha terminado de sincronizarse con iCloud, así que todavía no se puede abrir. Si tu iCloud está lleno, libera espacio, o duplica el archivo en Archivos y vuelve a intentarlo."
+            "value" : "Este archivo todavía se está sincronizando con iCloud: si tu iCloud está lleno, libera espacio o duplica el archivo en Archivos y vuelve a intentarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo aún no termina de sincronizarse con iCloud, así que todavía no se puede abrir. Si tu iCloud está lleno, libera espacio, o duplica el archivo en Archivos y vuelve a intentarlo."
+            "value" : "Este archivo aún se está sincronizando con iCloud: si tu iCloud está lleno, libera espacio o duplica el archivo en Archivos y vuelve a intentarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este archivo aún no termina de sincronizarse con iCloud, así que todavía no se puede abrir. Si tu iCloud está lleno, libera espacio, o duplica el archivo en Archivos y vuelve a intentarlo."
+            "value" : "Este archivo aún se está sincronizando con iCloud: si tu iCloud está lleno, libera espacio o duplica el archivo en Archivos y vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce fichier n’a pas fini de se synchroniser avec iCloud et ne peut pas encore s’ouvrir. Si votre iCloud est plein, libérez de l’espace, ou dupliquez le fichier dans Fichiers et réessayez."
+            "value" : "Ce fichier est encore en cours de synchronisation avec iCloud : si votre iCloud est plein, libérez de l’espace ou dupliquez le fichier dans Fichiers, puis réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह फ़ाइल अभी iCloud के साथ सिंक नहीं हुई है, इसलिए अभी नहीं खुल सकती। अगर आपका iCloud भरा है, तो जगह खाली करें, या Files में फ़ाइल का डुप्लिकेट बनाकर फिर से कोशिश करें।"
+            "value" : "यह फ़ाइल अभी iCloud के साथ सिंक हो रही है: अगर आपका iCloud भरा है, तो जगह खाली करें, या Files में फ़ाइल का डुप्लिकेट बनाकर फिर से कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "File ini belum selesai disinkronkan dengan iCloud, jadi belum bisa dibuka. Jika iCloud kamu penuh, kosongkan ruang, atau duplikat file di app File lalu coba lagi."
+            "value" : "File ini masih disinkronkan dengan iCloud: jika iCloud kamu penuh, kosongkan ruang, atau duplikat file di app File lalu coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo file non ha ancora finito di sincronizzarsi con iCloud, quindi non si apre ancora. Se il tuo iCloud è pieno, libera spazio, oppure duplica il file in File e riprova."
+            "value" : "Questo file si sta ancora sincronizzando con iCloud: se il tuo iCloud è pieno, libera spazio oppure duplica il file nell’app File e riprova."
           }
         },
         "pt-BR" : {
@@ -161450,13 +161450,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este ficheiro ainda não terminou de sincronizar com o iCloud, por isso ainda não abre. Se o seu iCloud estiver cheio, liberte espaço, ou duplique o ficheiro na app Ficheiros e tente novamente."
+            "value" : "Este ficheiro ainda está a sincronizar com o iCloud: se o seu iCloud estiver cheio, liberte espaço ou duplique o ficheiro na app Ficheiros e tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu dosyanın iCloud ile eşzamanlanması henüz bitmedi, bu yüzden şimdilik açılamıyor. iCloud’unuz doluysa yer açın ya da dosyayı Dosyalar’da çoğaltıp tekrar deneyin."
+            "value" : "Bu dosya hâlâ iCloud ile eşzamanlanıyor: iCloud’unuz doluysa yer açın ya da dosyayı Dosyalar’da çoğaltıp tekrar deneyin."
           }
         }
       }
@@ -220586,7 +220586,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हेल्थ फ़ॉर्म भेजें, ताकि %@ विज़िट से पहले जवाब दे सकें।"
+            "value" : "स्वास्थ्य फ़ॉर्म भेजें, ताकि %@ विज़िट से पहले जवाब दे सकें।"
           }
         },
         "id" : {
@@ -220616,7 +220616,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ randevudan önce yanıtlasın diye sağlık formunu gönder."
+            "value" : "%@ randevudan önce yanıtlayabilsin diye sağlık formunu gönderin."
           }
         }
       }
@@ -250970,7 +250970,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Archiviato"
+            "value" : "Conservato"
           }
         },
         "pt-BR" : {
@@ -361028,7 +361028,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تذكير بالرد"
+            "value" : "تذكير بالإجابة"
           }
         },
         "de" : {
@@ -362336,7 +362336,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · खोला, साइन नहीं"
+            "value" : "%@ · खोला, हस्ताक्षर नहीं"
           }
         },
         "id" : {
@@ -362378,7 +362378,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · فُتح دون رد"
+            "value" : "%@ · فُتح دون إجابة"
           }
         },
         "de" : {
@@ -363590,13 +363590,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Petit rappel pour le consentement que je vous ai envoyé à lire et à signer."
+            "value" : "Bonjour {name} ! Petit rappel pour le consentement que je vous ai envoyé à lire et à signer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! मैंने पढ़कर साइन करने के लिए जो सहमति-पत्र भेजा था, उसकी एक छोटी-सी याद।"
+            "value" : "नमस्ते {name}! मैंने पढ़कर हस्ताक्षर करने के लिए जो सहमति भेजी थी, उसकी एक छोटी-सी याद।"
           }
         },
         "id" : {
@@ -363638,7 +363638,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! تذكير سريع بالاستمارة التي أرسلتها لك. لن تستغرق سوى دقيقتين."
+            "value" : "مرحبًا {name}! تذكير سريع بالنموذج الذي أرسلته لك. لن يستغرق سوى دقيقتين."
           }
         },
         "de" : {
@@ -363680,7 +363680,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Petit rappel pour le formulaire que je vous ai envoyé. Cela ne prend que quelques minutes."
+            "value" : "Bonjour {name} ! Petit rappel pour le formulaire que je vous ai envoyé. Cela ne prend que quelques minutes."
           }
         },
         "hi" : {
@@ -439598,7 +439598,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट आपके iPhone पर हस्ताक्षर करता है"
+            "value" : "क्लाइंट आपके iPhone पर हस्ताक्षर करते हैं"
           }
         },
         "id" : {
@@ -439718,7 +439718,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz imzalanmadı"
+            "value" : "Henüz imzalanmayanlar"
           }
         }
       }
@@ -439730,7 +439730,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يسلّم الـiPhone للعميل ليوقّع."
+            "value" : "يسلّم الـ iPhone للعميل ليوقّع."
           }
         },
         "de" : {

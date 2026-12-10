@@ -1461,6 +1461,51 @@ The copy pass over `forms-p3.json`, `forms-p4.json`, `forms-p6.json`, `forms-p7.
   Karte zeigen*), never Apple's app name (*Plans*, *Karten*).
 - **The reminder a client reads** in pt-BR names *o termo de consentimento*: the glossary word inside the trade's phrase.
 
+### 4.24 Forms P3 to P7, native pass (LANG-56, translator, decided 2026-12-10)
+
+The native pass over the keys LANG-55 wrote (`forms-p3.json`, `forms-p4.json`, `forms-p6.json`, `forms-p7.json`) and
+the web keys of P3 and P7. English master first; these are the localizations' calls. The client-mode keys that quote the
+consent page (`cl11.*`) were left word for word: a change to one is a change to both.
+
+- **The client takes masculine plural verbs in hi** (LANG-01) on these screens too: *क्लाइंट … देते हैं, हस्ताक्षर करते
+  हैं, भरते हैं, पढ़ेंगे, करेंगे*, never *देता है / करेगा*. A sign in hi is *हस्ताक्षर* (*हस्ताक्षरित* for the chip and the
+  history line); *साइन* is spoken and stays only on the web, where the hi file has no bytes to spare.
+- **Ask them to sign again** says signing, not "ask for the version": pt *Pedir que assinem a nova versão*, es *Pedirles
+  que firmen…*, it *Chiedi loro di firmare…*, fr *Leur demander de signer…*, de *Neue Version unterschreiben lassen*.
+- **A card is never *scheda* or *fiche*** (LANG-02: *scheda* is the client record, *fiche* the visit's). it *card*, fr
+  *carte*.
+- **pt-BR saves with *salvar*** (glossary "save") also when the client reads it: *Sua assinatura foi salva*, *Não foi
+  salvo*. *Guardado* stays where the English says *kept* (*Guardado na ficha de %@*, the Kept chip, the locked screen).
+- **pt-PT says *fotografia*** (163 uses against 11): *PDF ou fotografia*, *Fotografar o papel*, *Fotografia 2*. *Selfie* stays.
+- **tr never puts a case suffix on a number placeholder** (*Sürüm 2'yi*, *3'ü*): *Sürüm %lld olarak kaydet*. A label
+  quoted in a sentence takes its noun (*“Bu sayfayı paraf et” düğmesine dokunur*), not a suffix after the quote. Her
+  buttons that make the client do something are causative, as *Form doldurt*: *Burada doldurt*. tr speaks to her
+  with *siz* in running text (*gönderin*).
+- **es and it say who taps** when the verb could be read as a command to her: *El cliente toca “Poner mis iniciales”*,
+  *Il cliente tocca “Sigla questa pagina”* (bare *Toca / Tocca* is also "tap!").
+- **ar**: *الـ iPhone* with a space, as the rest of the app (§4.21); a form a client answers is *نموذج* and its answers
+  *إجابات* (LANG-34), also in Alerts and in the send queue; a screen path is quoted (*في «المزيد › النماذج
+  والموافقات»*); a client's name never follows a verb, so *ما أنجزه %@* became *ما أُنجز حتى الآن مع %@* and the web's
+  *إذا احتاج {name}… أو توقّع* (a masculine verb before the name and a gendered "you sign") became *إن كان توقيعك
+  مطلوبًا لدى {name}، فسيصلك رابط أو يتم التوقيع يوم الموعد*.
+- **Show on map** (LANG-55) in every language: pt *Ver no mapa*, es *Ver en el mapa*, tr *Haritada göster*, id *Lihat di
+  peta*, hi *मैप पर देखें*.
+- **The app's progress lines are nouns, not an "I"**: it *Preparazione della foto…* (not *Preparo*), as *Preparazione
+  delle pagine…*.
+- **The two short texts of LANG-55** (`formImport.error.notOnThisIPhone`, `clientMode.locked.message`) are one
+  sentence each in every language, as the English: still syncing, then what helps; idle, then what is kept. Both are
+  her screens (de *du*, id *kamu*).
+- **Smaller calls.** pt-PT *Já está, %@*; id *Semua selesai, %@* and *Silakan kembalikan iPhone ke %@* (the client is
+  *Anda*, so not the spoken *Beres*); fr and de say who opens the app (*L’app se rouvre avec le Face ID de %@*, *%@
+  öffnet die App wieder mit Face ID*); it the Kept chip is *Conservato* (*Archiviato* is the archive); web home
+  address notes fr *Comment s'y rendre*, tr *Adres tarifi*.
+- fr and it write the typographic apostrophe and fr the no-break space before *: ? !* in every app key of these
+  families; the booking pages keep the straight apostrophe (LANG-16).
+
+`LANG-56` rules in scripts/check-strings.py (`LANG56_KEYS`) check the fr and it apostrophes and spaces, the tr
+number suffix, ar *الـ iPhone*, the hi client verbs, pt-PT *fotografia* and *scheda / fiche* in these families. No
+native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

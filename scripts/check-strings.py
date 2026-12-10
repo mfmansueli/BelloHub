@@ -324,6 +324,10 @@ CONTEXT_RULES = [
      "LANG-31 es-MX: the iPhone's Settings app is Configuración"),
 ]
 
+# LANG-56 (docs/07 §4.24): the key families of forms P3 to P7 that the native pass covers.
+LANG56_KEYS = (r"^(consentEditor|consentNewVersion|consentVersions|consentPages|clientMode|linkStatus|"
+               r"sendQueue\.(kind|message|line)\.(form|consent)|visitForm\.signHere|healthFormNext)")
+
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
     # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
@@ -448,6 +452,17 @@ KEY_RULES = [
      "LANG-53 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
     (r"^forms\.detail\.usage\.expired$", ("pt-BR", "pt-PT", "fr", "it", "id", "hi"), r"(?i)vencid|समय", False,
      "LANG-53: an expired link's count says the link's own word (Link expirado / scaduto / समाप्त)"),
+    # LANG-56 (docs/07 §4.24): the native pass over forms P3 to P7 (consents, versions, client mode, link states).
+    (LANG56_KEYS, ("fr", "it"), r"'", False, "LANG-56: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG56_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-56 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (LANG56_KEYS, ("tr",), r"%(\d\$)?lld\.?['’]", False,
+     "LANG-56 tr: no case suffix on a number placeholder (1'i, 2'yi): say Sürüm %lld olarak, or put the number after"),
+    (LANG56_KEYS, ("ar",), r"الـiPhone", False, "LANG-56 ar: الـ iPhone with a space, as the rest of the app (§4.21)"),
+    (LANG56_KEYS, ("hi",), r"क्लाइंट(?! (के|को))[^।]*(ता है|ेगा)", False,
+     "LANG-56 hi: the client takes masculine plural verbs (देते हैं, करेंगे), LANG-01"),
+    (LANG56_KEYS, ("pt-PT",), r"(?i)(^|[^\w])fotos?([^\w]|$)", False, "LANG-56 pt-PT: fotografia, the catalog's word (not foto)"),
+    (r"^(clientMode|consentEditor|consentNewVersion|consentVersions)\.", ("it", "fr"), r"(?i)\bscheda\b(?! (di|cliente))|\bfiche\b", False,
+     "LANG-56: scheda (but the client's: scheda di, scheda cliente) and fiche never name a card here (LANG-02)"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.

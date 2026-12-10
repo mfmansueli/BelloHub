@@ -54,7 +54,7 @@
    "Guardado",
    "Guardado",
    "Guardado",
-   "Archiviato",
+   "Conservato",
    "Conservé",
    "Abgelegt",
    "Kaydedildi",
@@ -172,7 +172,7 @@
    "Yanıt hatırlatması",
    "Pengingat untuk menjawab",
    "जवाब की याद",
-   "تذكير بالرد"
+   "تذكير بالإجابة"
   ],
   [
    "sendQueue.message.formReminder",
@@ -183,12 +183,12 @@
    "¡Hola, {name}! Te recuerdo el formulario que te envié. Solo toma un par de minutos.",
    "¡Hola, {name}! Te recuerdo el formulario que te envié. Solo lleva un par de minutos.",
    "Ciao {name}! Ti ricordo il modulo che ti ho inviato. Bastano un paio di minuti.",
-   "Bonjour {name} ! Petit rappel pour le formulaire que je vous ai envoyé. Cela ne prend que quelques minutes.",
+   "Bonjour {name} ! Petit rappel pour le formulaire que je vous ai envoyé. Cela ne prend que quelques minutes.",
    "Hallo {name}! Eine kurze Erinnerung an das Formular, das ich Ihnen geschickt habe. Es dauert nur ein paar Minuten.",
    "Merhaba {name}! Size gönderdiğim formu hatırlatmak istedim. Sadece birkaç dakikanızı alır.",
    "Halo {name}! Sekadar mengingatkan formulir yang saya kirim. Hanya butuh beberapa menit.",
    "नमस्ते {name}! मैंने जो फ़ॉर्म भेजा था, उसकी एक छोटी-सी याद। बस कुछ मिनट लगेंगे।",
-   "مرحبًا {name}! تذكير سريع بالاستمارة التي أرسلتها لك. لن تستغرق سوى دقيقتين."
+   "مرحبًا {name}! تذكير سريع بالنموذج الذي أرسلته لك. لن يستغرق سوى دقيقتين."
   ],
   [
    "sendQueue.message.consentReminder",
@@ -199,11 +199,11 @@
    "¡Hola, {name}! Te recuerdo el consentimiento que te envié para leer y firmar.",
    "¡Hola, {name}! Te recuerdo el consentimiento que te envié para leer y firmar.",
    "Ciao {name}! Ti ricordo il consenso che ti ho inviato da leggere e firmare.",
-   "Bonjour {name} ! Petit rappel pour le consentement que je vous ai envoyé à lire et à signer.",
+   "Bonjour {name} ! Petit rappel pour le consentement que je vous ai envoyé à lire et à signer.",
    "Hallo {name}! Eine kurze Erinnerung an die Einwilligung, die ich Ihnen zum Lesen und Unterschreiben geschickt habe.",
    "Merhaba {name}! Okuyup imzalamanız için gönderdiğim onam formunu hatırlatmak istedim.",
    "Halo {name}! Sekadar mengingatkan persetujuan yang saya kirim untuk Anda baca dan tanda tangani.",
-   "नमस्ते {name}! मैंने पढ़कर साइन करने के लिए जो सहमति-पत्र भेजा था, उसकी एक छोटी-सी याद।",
+   "नमस्ते {name}! मैंने पढ़कर हस्ताक्षर करने के लिए जो सहमति भेजी थी, उसकी एक छोटी-सी याद।",
    "مرحبًا {name}! تذكير سريع بالموافقة التي أرسلتها لك لقراءتها وتوقيعها."
   ],
   [
@@ -236,7 +236,7 @@
    "%@ · açıldı, yanıtlanmadı",
    "%@ · dibuka, belum dijawab",
    "%@ · खोला, जवाब नहीं",
-   "%@ · فُتح دون رد"
+   "%@ · فُتح دون إجابة"
   ],
   [
    "sendQueue.line.consentOpened",
@@ -251,7 +251,7 @@
    "%@ · geöffnet, nicht unterschrieben",
    "%@ · açıldı, imzalanmadı",
    "%@ · dibuka, belum ditandatangani",
-   "%@ · खोला, साइन नहीं",
+   "%@ · खोला, हस्ताक्षर नहीं",
    "%@ · فُتح دون توقيع"
   ],
   [
@@ -268,7 +268,7 @@
    "İncelenecek yanıtlar",
    "Jawaban untuk ditinjau",
    "देखने के लिए जवाब",
-   "ردود للمراجعة"
+   "إجابات للمراجعة"
   ],
   [
    "alerts.answers.hint",
@@ -284,7 +284,7 @@
    "Yanıtı açar",
    "Membuka jawaban",
    "जवाब खोलता है",
-   "يفتح الرد"
+   "يفتح الإجابة"
   ],
   [
    "alerts.answers.form",
@@ -300,23 +300,23 @@
    "Form",
    "Formulir",
    "फ़ॉर्म",
-   "استمارة"
+   "نموذج"
   ],
   [
    "formImport.error.notOnThisIPhone",
    "Notice in the form import when the file she picked from Files is listed in iCloud but is not on this iPhone yet (still syncing, for example because her iCloud is full). Says what helps: free up space, or duplicate the file in the Files app.",
    "This file is still syncing with iCloud: if your iCloud is full, free up space, or duplicate the file in Files and try again.",
    "Este arquivo ainda está sincronizando com o iCloud: se o seu iCloud estiver cheio, libere espaço ou duplique o arquivo no app Arquivos e tente de novo.",
-   "Este ficheiro ainda não terminou de sincronizar com o iCloud, por isso ainda não abre. Se o seu iCloud estiver cheio, liberte espaço, ou duplique o ficheiro na app Ficheiros e tente novamente.",
-   "Este archivo aún no termina de sincronizarse con iCloud, así que todavía no se puede abrir. Si tu iCloud está lleno, libera espacio, o duplica el archivo en Archivos y vuelve a intentarlo.",
-   "Este archivo aún no ha terminado de sincronizarse con iCloud, así que todavía no se puede abrir. Si tu iCloud está lleno, libera espacio, o duplica el archivo en Archivos y vuelve a intentarlo.",
-   "Questo file non ha ancora finito di sincronizzarsi con iCloud, quindi non si apre ancora. Se il tuo iCloud è pieno, libera spazio, oppure duplica il file in File e riprova.",
-   "Ce fichier n’a pas fini de se synchroniser avec iCloud et ne peut pas encore s’ouvrir. Si votre iCloud est plein, libérez de l’espace, ou dupliquez le fichier dans Fichiers et réessayez.",
-   "Diese Datei ist noch nicht fertig mit iCloud synchronisiert und lässt sich noch nicht öffnen. Wenn dein iCloud voll ist, gib Speicher frei, oder dupliziere die Datei in „Dateien“ und versuche es erneut.",
-   "Bu dosyanın iCloud ile eşzamanlanması henüz bitmedi, bu yüzden şimdilik açılamıyor. iCloud’unuz doluysa yer açın ya da dosyayı Dosyalar’da çoğaltıp tekrar deneyin.",
-   "File ini belum selesai disinkronkan dengan iCloud, jadi belum bisa dibuka. Jika iCloud kamu penuh, kosongkan ruang, atau duplikat file di app File lalu coba lagi.",
-   "यह फ़ाइल अभी iCloud के साथ सिंक नहीं हुई है, इसलिए अभी नहीं खुल सकती। अगर आपका iCloud भरा है, तो जगह खाली करें, या Files में फ़ाइल का डुप्लिकेट बनाकर फिर से कोशिश करें।",
-   "لم تكتمل مزامنة هذا الملف مع iCloud بعد، لذا لا يمكن فتحه الآن. إذا كانت مساحة iCloud ممتلئة، فيمكن إفراغ بعض المساحة، أو إنشاء نسخة مكررة من الملف في تطبيق الملفات ثم المحاولة مجددًا."
+   "Este ficheiro ainda está a sincronizar com o iCloud: se o seu iCloud estiver cheio, liberte espaço ou duplique o ficheiro na app Ficheiros e tente novamente.",
+   "Este archivo aún se está sincronizando con iCloud: si tu iCloud está lleno, libera espacio o duplica el archivo en Archivos y vuelve a intentarlo.",
+   "Este archivo todavía se está sincronizando con iCloud: si tu iCloud está lleno, libera espacio o duplica el archivo en Archivos y vuelve a intentarlo.",
+   "Questo file si sta ancora sincronizzando con iCloud: se il tuo iCloud è pieno, libera spazio oppure duplica il file nell’app File e riprova.",
+   "Ce fichier est encore en cours de synchronisation avec iCloud : si votre iCloud est plein, libérez de l’espace ou dupliquez le fichier dans Fichiers, puis réessayez.",
+   "Diese Datei wird noch mit iCloud synchronisiert: Wenn dein iCloud voll ist, gib Speicher frei oder dupliziere die Datei in „Dateien“ und versuch es noch mal.",
+   "Bu dosya hâlâ iCloud ile eşzamanlanıyor: iCloud’unuz doluysa yer açın ya da dosyayı Dosyalar’da çoğaltıp tekrar deneyin.",
+   "File ini masih disinkronkan dengan iCloud: jika iCloud kamu penuh, kosongkan ruang, atau duplikat file di app File lalu coba lagi.",
+   "यह फ़ाइल अभी iCloud के साथ सिंक हो रही है: अगर आपका iCloud भरा है, तो जगह खाली करें, या Files में फ़ाइल का डुप्लिकेट बनाकर फिर से कोशिश करें।",
+   "لا تزال مزامنة هذا الملف مع iCloud جارية: إذا كانت مساحة iCloud ممتلئة، فيمكن إفراغ بعض المساحة، أو إنشاء نسخة مكررة من الملف في تطبيق «الملفات» ثم المحاولة مجددًا."
   ]
  ]
 }
