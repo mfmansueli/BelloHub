@@ -129,6 +129,21 @@ final class FormPageUITests: XCTestCase {
         NSPredicate(format: "identifier BEGINSWITH %@", text)
     }
 
+    /// P9 (F6, D251): a consent's page names the services that suggest it.
+    func testAConsentPageListsTheServicesThatSuggestIt() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active"])
+        )
+        app.openSettingsRow("more.formsRow")
+        let consent = app.buttons["forms.form.C0FFEE00-0000-4000-8000-0000000D0001"]
+        XCTAssertTrue(consent.waitToExist(timeout: 15) || app.scrollUntilExists(consent), "no consent in Forms")
+        consent.tap()
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "no form page")
+        let section = app.element("formPage.suggestedIn")
+        XCTAssertTrue(section.waitToExist(timeout: 10) || app.scrollUntilExists(section), "no Suggested in services")
+        XCTAssertTrue(app.button(withPrefix: "formPage.suggestedIn.").exists, "no service listed")
+    }
+
     private func launchedOnPage(plan: String) -> XCUIApplication {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards", "-uiPlan", plan]

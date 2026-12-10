@@ -52,4 +52,22 @@ final class BeforeVisitUITests: XCTestCase {
         XCTAssertTrue(app.buttons["appointment.signHere.\(consentID)"].exists, "no Sign here")
         XCTAssertTrue(app.buttons["appointment.care.send.\(consentID)"].exists, "no Send")
     }
+
+    /// P9 (F15a, D252): her health form is 8 months old, so the appointment offers Update here, which hands the
+    /// iPhone to the client on the health form.
+    func testUpdateHereOpensTheHealthFormInClientMode() {
+        let app = XCUIApplication.launchedForUITests(
+            locale: "en", arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments"])
+        )
+        let visit = app.buttons["home.visit.\(XCUIApplication.BoardSeed.renataVisit)"]
+        XCTAssertTrue(visit.waitToExist(timeout: 15) || app.scrollUntilExists(visit), "no visit on Home")
+        app.bringIntoView(visit)
+        visit.tap()
+        let update = app.buttons["appointment.care.health.updateHere"]
+        XCTAssertTrue(update.waitToExist(timeout: 10) || app.scrollUntilExists(update), "no Update here")
+        app.scrollUntilHittable(update)
+        update.tap()
+        XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable, "her app is reachable while the client holds the iPhone")
+    }
 }

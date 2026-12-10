@@ -134,6 +134,30 @@ final class FormSendUITests: XCTestCase {
 
     // MARK: - Helpers
 
+    /// P9 (F8a, D250): from Renata's record, Send ticks what her visit needs (her health form is due, her service
+    /// suggests a consent), Other opens the rest, and one press sends them all in one message to her chat.
+    func testTheRecordSendTicksWhatTheVisitNeedsAndSendsThemTogether() {
+        let app = XCUIApplication.launchedForUITests(
+            locale: "en",
+            arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active"])
+        )
+        app.openBoardClient("Renata")
+        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.batch")
+        let health = app.buttons["formSend.choice.health"]
+        XCTAssertTrue(health.waitToExist(timeout: 10), "the health form is not offered")
+        let consent = app.buttons["formSend.choice.C0FFEE00-0000-4000-8000-0000000D0001"]
+        XCTAssertTrue(consent.waitToExist(timeout: 10), "the service's consent is not offered")
+        XCTAssertTrue(health.isSelected, "the due health form does not start ticked")
+        XCTAssertTrue(consent.isSelected, "the suggested consent does not start ticked")
+        XCTAssertTrue(consent.label.contains("Suggested"), consent.label)
+        XCTAssertTrue(app.element("formSend.message").exists, "no message before the links")
+        app.tapButton("formSend.batch.other")
+        XCTAssertTrue(app.button(withPrefix: "formSend.choice.").waitToExist(timeout: 5))
+        XCTAssertFalse(app.buttons["formSend.batch.other"].exists, "Other stays after opening the rest")
+        app.tapButton("formSend.createLinkButton")
+        app.expectFormLinkSent()
+    }
+
     private func launchedOnChoice(arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication.launchedOnSeededProfile(arguments: arguments)
         app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")

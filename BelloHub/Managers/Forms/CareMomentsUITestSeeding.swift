@@ -7,11 +7,13 @@
 import Foundation
 
 /// What `-uiCareMoments` adds for the P8 UI tests (D247, D248): every service suggests the consent of
-/// `-uiClientMode` (run both), and one of her forms asks for photos, so "What now" offers the follow-up photos.
+/// `-uiClientMode` (run both), and one of her forms asks for photos, so "What now" offers the follow-up photos. Renata
+/// of the boards' day (`-uiBoards`) answered her health form 8 months ago, so her visit offers "Update here" (D252).
 /// Fictional data. DEBUG only.
 enum CareMomentsUITestSeeding {
     static let argument = "-uiCareMoments"
     static let photoFormID = UUID(uuidString: "C0FFEE00-0000-4000-8000-0000000E0001") ?? UUID()
+    static let healthFormID = UUID(uuidString: "C0FFEE00-0000-4000-8000-0000000E0021") ?? UUID()
 
     @MainActor
     static func seedIfRequested(
@@ -28,6 +30,11 @@ enum CareMomentsUITestSeeding {
                 )
             ],
             createdAt: made
+        ))
+        _ = try? await repository.importHealthForm(HealthForm(
+            id: healthFormID, clientID: RecordBoardsUITestSeeding.renata, formVersion: 1, filledBy: .client,
+            isForMinor: false, signedAt: Date().addingTimeInterval(-240 * 86_400),
+            answers: ["medication": .yes, "pregnancy": .no]
         ))
         let services = (try? await repository.services()) ?? []
         for var service in services {
