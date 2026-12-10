@@ -8,43 +8,45 @@ How to read it: index shaped like the client record (status pills, jump links), 
 
 Corrections are not new decisions: the app differs from an approved canvas (formularios-fluxos-2026-12, approved 2026-12-08) and must be fixed. They are drawn as copies of the approved boards with a "Corrigir" note: A23a, F7 (as a native menu per MR-R5, "Do seu papel" on top), F13, F16, W9 (waits for D253).
 
+Checks (headless Chrome, 1600 px and 390 px): no duplicate ids, every `#` link and every More link resolves, no flow-map box without a board, nothing past a phone's side edges, no page-wide overflow at 390 px (wide tables scroll inside themselves), filters and today toggles work. Text under the tab bar or bottom bar is left only where it is scroll content (CV-FO1, CV-DU1, and the copied A23a).
+
 Placement note: the Register visit form sits under "Durante" (the owner calls it the screen that opens during the visit); dictation, Saved, details and reactions sit under "Depois".
 
 ## Sections
 
 | Section | Status | Boards (proposal / today / pointer or correction) |
 |---|---|---|
-| s-regras: As regras desta área | Muda · 20 rules | rule table + I1–I24 table |
-| s-clientes: Lista, nova cliente, editar | Muda · 3 telas | 4 / 2 / 1 |
+| s-regras: As regras desta área | Muda · 21 rules | rule table + I1–I24 table |
+| s-clientes: Lista, novo cliente, editar | Muda · 3 telas | 4 / 2 / 1 |
 | s-topo: Topo da ficha e menu ⋯ | Muda · 3 telas | 7 / 1 / 1 |
 | s-sobre: Sobre | Muda · 5 telas | 7 / 1 / 1 |
 | s-historico: Histórico | Muda · 2 telas | 3 / 1 / 1 |
 | s-fotos: Fotos | Muda · 2 telas | 3 / 1 / 1 |
 | s-documentos: Documentos | Muda · 6 telas · Corrigir: A23a, F7 | 8 / 2 / 3 |
 | s-resposta: A resposta da cliente | Junta: 2 páginas em 1 · Corrigir: F16 | 4 / 2 / 1 |
-| s-novoag: Novo agendamento (pela profissional) | Muda · 5 telas | 7 / 2 / 0 |
+| s-novoag: Novo agendamento (pela profissional) | Muda · 5 telas | 12 / 2 / 0 |
 | s-antes: Antes: o agendamento | Junta: 3 blocos em 1 · Corrigir: F13 | 4 / 1 / 1 |
 | s-durante: Durante: Registrar atendimento e modo cliente | Muda · 4 telas | 5 / 1 / 1 |
 | s-depois: Depois: ditar, salvo, detalhes, reação | Muda · 10 telas | 13 / 3 / 1 |
-| s-enviar: Para enviar e retornos | Junta: um envio só | 1 / 1 / 1 |
+| s-enviar: Para enviar e retornos | Junta: um envio só | 2 / 1 / 1 |
 | s-link: Páginas do link | Muda · 2 páginas · Corrigir: W9 (espera D253) | 2 / 1 / 2 |
 | s-copia: Cópia e portal | Igual · ponteiros | 0 / 0 / 2 |
-| s-entradas: Agenda, Início e Alertas | Muda · 2 telas | 2 / 1 / 1 |
-| s-notas: Onde ela anota sobre a cliente | Muda · 7 telas | 5 / 1 / 1 |
+| s-entradas: Agenda, Início e Alertas | Muda · 2 telas | 3 / 1 / 1 |
+| s-notas: Onde ela anota sobre a cliente | Muda · 15 campos, 1 jeito | 15 / 1 / 1 |
 | s-conexoes: Conexões | Muda · 1 tela, 3 mapas | 1 / 0 / 3 |
 | s-anotar: O que anotar (em Mais) | Igual · ponteiro | 0 / 0 / 2 |
 
-Total: 121 boards.
+Total: 138 boards.
 
-### s-clientes: Lista, nova cliente, editar
+### s-clientes: Lista, novo cliente, editar
 
-Path: Clientes › lista · + Nova cliente · Ficha › ⋯ › Editar. Status: Muda · 3 telas.
+Path: Clientes › lista · + Novo cliente · Ficha › ⋯ › Editar. Status: Muda · 3 telas.
 
 - "Salvar" no canto, apagado até ela mudar algo; "Salvar e agendar" segue embaixo, a única tarefa com resultado (I1).
 - Nome faltando: erro embaixo do campo; falha ao salvar: um aviso só, nunca alerta do sistema (I2), também em Juntar e Apagar dados.
 - Alergias já no cadastro (relacionado num lugar só); "Exportar dados" vira a linha que leva a Documentos › Exportar ficha (I13).
 
-Boards: CV-CL1 (proposal): Clientes: a lista; CV-CL2 (proposal): Nova cliente; CV-CL3 (proposal): Nova cliente: falta o nome, e falhou; CV-CL4 (proposal): Editar cliente; CV-CL2h (today): Nova cliente hoje; CV-CL4h (today): Editar cliente hoje; CV-CLp (pointer): Já aprovado: importar, etiquetas, escolher cliente.
+Boards: CV-CL1 (proposal): Clientes: a lista; CV-CL2 (proposal): Novo cliente; CV-CL3 (proposal): Novo cliente: falta o nome, e falhou; CV-CL4 (proposal): Editar cliente; CV-CL2h (today): Novo cliente hoje; CV-CL4h (today): Editar cliente hoje; CV-CLp (pointer): Já aprovado: importar, etiquetas, escolher cliente.
 
 ### s-topo: Topo da ficha e menu ⋯
 
@@ -94,7 +96,7 @@ Path: Clientes › (cliente) › Documentos. Status: Muda · 6 telas; correction
 - "Adicionar" no canto abre o menu nativo de F7 com "Do seu papel" (Apple Intelligence) em cima (MR-R5 vence a folha de F7).
 - Arquivo, teste de alergia e papel assinado: Salvar no canto e escolhas em lista com check, não cápsulas (I1, I8); carregando com a forma da lista (I7).
 
-Boards: A23a (correction): Documentos; F7 (correction): Adicionar; CV-DO1 (proposal): Documentos; CV-DO2 (proposal): Adicionar: menu nativo; CV-DO3 (proposal): Documentos: vazio; CV-DO4 (proposal): Carregando e &quot;não abriu&quot;; CV-DO5 (proposal): Arquivo (folha); CV-DO6 (proposal): Teste de alergia (folha); CV-DO7 (proposal): Cópia assinada; CV-DO8 (proposal): Exportar ficha (a casa); CV-DO1h (today): Documentos hoje; CV-DO5h (today): Arquivo hoje; CV-DOp (pointer): Já aprovado: enviar, estado do link, adicionar.
+Boards: A23a (correction): Documentos; F7 (correction): Adicionar; CV-DO1 (proposal): Documentos; CV-DO2 (proposal): Adicionar: menu nativo; CV-DO3 (proposal): Documentos: vazio; CV-DO4 (proposal): Carregando e "não abriu"; CV-DO5 (proposal): Arquivo (folha); CV-DO6 (proposal): Teste de alergia (folha); CV-DO7 (proposal): Cópia assinada; CV-DO8 (proposal): Exportar ficha (a casa); CV-DO1h (today): Documentos hoje; CV-DO5h (today): Arquivo hoje; CV-DOp (pointer): Já aprovado: enviar, estado do link, adicionar.
 
 ### s-resposta: A resposta da cliente
 
@@ -104,17 +106,17 @@ Path: Documentos ou Alertas › Respostas para revisar › (resposta). Status: J
 - "Guardar na ficha" é uma folha só, igual vindo de uma resposta ou de um atendimento (I11).
 - Falha ao salvar a nota: aviso nível 3, não alerta (I2); a página inteira que não abre é a arte da marca (I3).
 
-Boards: F16 (correction): Revisar respostas; CV-RE1 (proposal): A resposta: formulário de saúde; CV-RE2 (proposal): A resposta: um formulário seu; CV-RE3 (proposal): Guardar na ficha (uma folha só); CV-RE4 (proposal): Não abriu; CV-RE1h (today): Formulário de saúde hoje; CV-RE3h (today): &quot;Lembrar sempre&quot; de uma resposta hoje.
+Boards: F16 (correction): Revisar respostas; CV-RE1 (proposal): A resposta: formulário de saúde; CV-RE2 (proposal): A resposta: um formulário seu; CV-RE3 (proposal): Guardar na ficha (uma folha só); CV-RE4 (proposal): Não abriu; CV-RE1h (today): Formulário de saúde hoje; CV-RE3h (today): "Lembrar sempre" de uma resposta hoje.
 
 ### s-novoag: Novo agendamento (pela profissional)
 
-Path: Agenda › + · ou Ficha › Agendar · ou Nova cliente › Salvar e agendar. Status: Muda · 5 telas. Veio de: a "Nota privada" que hoje só existe em Editar agendamento (passa a nascer aqui) e o "Importante saber" da cliente, lido no lugar.
+Path: Agenda › + · ou Ficha › Agendar · ou Novo cliente › Salvar e agendar. Status: Muda · 5 telas. Veio de: a "Nota privada" que hoje só existe em Editar agendamento (passa a nascer aqui) e o "Importante saber" da cliente, lido no lugar.
 
 - "Agendar" no canto (some o "Confirmar agendamento" embaixo); tocar com algo faltando mostra o que falta, no lugar (regra "para quem é nova em apps").
-- Escolhas em lista com check: Recentes vira as primeiras linhas da lista de clientes, não cápsulas; "Adicionar" no canto abre a mesma Nova cliente (CV-CL2) e volta com ela escolhida.
+- Escolhas em lista com check: Recentes vira as primeiras linhas da lista de clientes, não cápsulas; "Adicionar" no canto abre a mesmo Novo cliente (CV-CL2) e volta com ela escolhida.
 - Novo: "Nota para este atendimento" (opcional), com a linha "Aparece em: Antes de começar"; a mensagem de confirmação com a prévia viva do texto.
 
-Boards: CV-NA1 (proposal): Novo agendamento; CV-NA2 (proposal): Escolher a cliente; CV-NA3 (proposal): Falta o horário; CV-NA4 (proposal): Horário ocupado ou em cima de outro; CV-NA5 (proposal): Agendado: avisar a cliente; CV-NA6 (proposal): Sem serviços, e não abriu; CV-NA7 (proposal): Cancelar com escolhas feitas; CV-NA1h (today): Novo agendamento hoje; CV-NA5h (today): Agendado hoje.
+Boards: CV-NA1 (proposal): Novo agendamento; CV-NA2 (proposal): Escolher a cliente; CV-NA3 (proposal): Falta o horário; CV-NA4 (proposal): Horário ocupado ou em cima de outro; CV-NA5 (proposal): Agendado: avisar a cliente; CV-NA6 (proposal): Sem serviços, e não abriu; CV-NA7 (proposal): Cancelar com escolhas feitas; CV-NA8 (proposal): Editar agendamento e Remarcar; CV-NA9 (proposal): Carregando; CV-NA10 (proposal): Com texto grande; CV-NA11 (proposal): Em árabe (da direita para a esquerda); CV-NA12 (proposal): No claro; CV-NA1h (today): Novo agendamento hoje; CV-NA5h (today): Agendado hoje.
 
 ### s-antes: Antes: o agendamento
 
@@ -154,7 +156,7 @@ Path: Salvo › próximos passos · Alertas › Para enviar · Ficha › Enviar 
 - A folha de Mensagem fica só para palavras (respostas rápidas).
 - Para enviar, cuidados pós, fotos de acompanhamento e retornos: como aprovado (fila-envio, F14, F15).
 
-Boards: CV-PE1 (proposal): Enviar (a folha única); CV-PE1h (today): Formulário de saúde pelo cartão hoje; CV-PEp (pointer): Já aprovado: fila, cuidados, retornos.
+Boards: CV-PE1 (proposal): Enviar (a folha única); CV-PE2 (proposal): Sem conexão, ou sem WhatsApp; CV-PE1h (today): Formulário de saúde pelo cartão hoje; CV-PEp (pointer): Já aprovado: fila, cuidados, retornos.
 
 ### s-link: Páginas do link
 
@@ -183,17 +185,17 @@ Path: Agenda · Início · Alertas. Status: Muda · 2 telas.
 - Respostas para revisar abre a página única da resposta (CV-RE1, CV-RE2).
 - Escolher cliente: "Adicionar" no canto (não um +), como em Novo agendamento (MR-R5).
 
-Boards: CV-EN1 (proposal): Alertas: o que terminar e o que ver; CV-EN2 (proposal): Escolher cliente (Início › Registrar); CV-EN2h (today): Escolher cliente hoje; CV-ENp (pointer): Já aprovado: Agenda, Início.
+Boards: CV-EN1 (proposal): Alertas: o que terminar e o que ver; CV-EN2 (proposal): Escolher cliente (Início › Registrar); CV-EN3 (proposal): Alertas sem nada para fazer; CV-EN2h (today): Escolher cliente hoje; CV-ENp (pointer): Já aprovado: Agenda, Início.
 
 ### s-notas: Onde ela anota sobre a cliente
 
-Path: Nova cliente · Sobre · Novo agendamento · Registrar · Reação · Plano · Documentos · A resposta. Status: Muda · 7 telas. Veio de: 14 campos de nota com 9 nomes diferentes e um TextField solto (Editar agendamento).
+Path: Novo cliente · Sobre · Novo agendamento · Registrar · Reação · Plano · Documentos · A resposta. Status: Muda · 15 campos, 1 jeito. Veio de: 14 campos de nota com 9 nomes diferentes e um TextField solto (Editar agendamento).
 
 - Uma nota, um jeito: o mesmo campo (BelloNoteField) e, embaixo de cada um, a linha viva "Aparece em: …" que diz onde ela vai ler de novo.
-- Os itens de "O que anotar" (alergias, tipo de pele, os campos dela) entram do mesmo jeito em Nova cliente, Novo agendamento (só leitura) e Registrar.
+- Os itens de "O que anotar" (alergias, tipo de pele, os campos dela) entram do mesmo jeito em Novo cliente, Novo agendamento (só leitura) e Registrar.
 - Novo: "Nota para este atendimento" no Novo agendamento, lida em Antes de começar (Para decidir 6: recomendo sim).
 
-Boards: CV-NT0 (pointer): Hoje: onde cada nota nasce e onde volta; CV-NT1 (proposal): A nota: um componente, uma linha &quot;Aparece em&quot;; CV-NT2 (proposal): Nova cliente: anotar tudo de uma vez; CV-NT3 (proposal): Novo agendamento: a nota deste atendimento; CV-NT4 (proposal): Onde ela relê: Antes de começar; CV-NT5 (proposal): Notas pequenas: reação, plano, papel, teste; CV-NT0h (today): Hoje: nove nomes.
+Boards: CV-NT0 (pointer): Hoje: onde cada nota nasce e onde volta; CV-NT1 (proposal): A nota: um componente, uma linha "Aparece em"; CV-NT2 (proposal): Novo cliente: anotar tudo de uma vez; CV-NT3 (proposal): Novo agendamento: a nota deste atendimento; CV-NT4 (proposal): Onde ela relê: Antes de começar; CV-NT5 (proposal): Notas pequenas: reação, plano, papel, teste; CV-NT6 (proposal): Sobre › a nota da cliente; CV-NT7 (proposal): Guardar na ficha › escrever; CV-NT8 (proposal): A resposta › sua anotação; CV-NT9 (proposal): Papel assinado › observação; CV-NT10 (proposal): Correção e dia do atendimento › motivo; CV-NT11 (proposal): Plano de tratamento › observações; CV-NT13 (proposal): A observação da cliente (página de agendamento); CV-NT12 (proposal): Início: o cartão da próxima visita; CV-NT14 (proposal): O cabeçalho das folhas sobre ela; CV-NT15 (proposal): A ficha exportada (PDF); CV-NT0h (today): Hoje: nove nomes.
 
 ### s-conexoes: Conexões
 
@@ -222,6 +224,7 @@ Boards: CV-OAp (pointer): Ponteiro: O que anotar; CV-OAs (pointer): Sai: as perg
 - **MR-R3 Depois de mudar**: Salvar acende; com mudanças, voltar vira Cancelar e fechar pergunta. Closes: I1. See CV-CL4.
 - **MR-R4 Salva na hora**: O que salva a cada toque não tem ✓ nem Salvar: fecha com o fechar do sistema. Closes: I17. See CV-DU3.
 - **MR-R5 Adicionar no canto**: Uma palavra "Adicionar" no canto (da barra ou do título); menu nativo quando há mais de uma coisa. Closes: I4. See CV-DO2.
+- **MR-R6 Liga/desliga**: Ligar ou desligar é um interruptor na linha, salvo na hora; nunca um botão Salvar para ele. Closes: —. See CV-FO2.
 - **MR-R7 Escolhas**: Lista com check (ou o controle de 2 a 4 opções, D187); nunca cápsulas. Closes: I8. See CV-DO6.
 - **MR-R8 Erros**: Erro de campo embaixo do campo; falha ao salvar é um aviso nível 3 com "Tentar de novo"; nunca alerta do sistema. Closes: I2, I3. See CV-CL3.
 - **MR-R9 Vazio**: A arte da marca quando a tela toda está vazia; parte vazia não aparece. Closes: —. See CV-DO3.
@@ -269,7 +272,7 @@ Boards: CV-OAp (pointer): Ponteiro: O que anotar; CV-OAs (pointer): Sai: as perg
 
 ## Corrections (app differs from an approved canvas)
 
-- **A23a** Documents in two parts (Waiting with Lemrar on the row; Kept with Filter). Today three groups, Lembrar inside the link sheet, "Adicionar documento" as a list row.
+- **A23a** Documents in two parts (Waiting with Lembrar on the row; Kept with Filter). Today three groups, Lembrar inside the link sheet, "Adicionar documento" as a list row.
 - **F7** Add document: "Do seu papel" (Apple Intelligence) on top; per MR-R5 drawn as a native menu (CV-DO2) with the same order and words.
 - **F13** One "Antes de começar" card on the appointment (summary + health form + suggested consent). D247 left the health row out and split it into three blocks.
 - **F16** The health form opens the one answer page (allergies on top, changed since last time, her part). Today HealthFormAnswerView is a separate page.
@@ -314,7 +317,7 @@ Not re-asked: More items 19–26 (MR-O9, MR-O10, MR-C3/C5, MR-C8, MR-C16) are pe
 | Shared piece | Where | Changes with |
 |---|---|---|
 | SheetConfirmButton, ToolbarConfirmButton, FloatingDock, SheetPrimaryBar | ~25 editores das seções Clientes a Depois | I1 / MR-R2 + CV-R1 |
-| .alert de falha | Nova cliente, Editar, Juntar, Apagar dados, Conhecimento, revisão da resposta, agendamento, Ligar | um aviso nível 3 no lugar (I2) |
+| .alert de falha | Novo cliente, Editar, Juntar, Apagar dados, Conhecimento, revisão da resposta, agendamento, Ligar | um aviso nível 3 no lugar (I2) |
 | OptionAddSheet, OptionCheckList, ReviewRow | Registrar, Sobre, preencher campo, reação, Mais › O que anotar, Ditar | MR-C16, CV-DT6 |
 | AddChoicesSheet, AddLinkButton, SectionHeader .add, AddRowLabel, ChoiceListView addTitle | Documentos, Sobre, detalhes, escolher cliente, Novo agendamento | menu nativo + palavra no canto (I4) |
 | MistBackdrop / onClientMist | ~15 folhas da área | CV-R1 (Para decidir 1) |
