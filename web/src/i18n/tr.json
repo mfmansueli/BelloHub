@@ -323,6 +323,7 @@
   "cl4.sealed": "Yanıtlarınız mühürlenip gönderildi. Yalnızca {name} okuyabilir. 12 ay boyunca tekrar istenmeyecek.",
   "cl4.sealing": "Mühürleniyor ve gönderiliyor…",
   "cl4.sub": "Yaklaşık bir dakika sürer. Yanıtlarınız gönderilmeden önce cihazınızda mühürlenir; yalnızca {name} okuyabilir.",
+  "cl4.whatChanged": "Bugünkü durumunuza göre yanıtlayın; {name} son seferden bu yana neyin değiştiğini görsün.",
   "cl4.submit": "{name} kişisine gönder",
   "cl4.thanks": "Teşekkürler.",
   "cl4.title": "Ziyaretinizden önce birkaç soru.",

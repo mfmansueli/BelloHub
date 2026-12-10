@@ -417,6 +417,8 @@ export interface FormLinkDoc {
    * her time zone: never the client, the service or anything else of the booking.
    */
   visit?: { startsAt: Timestamp; timeZone: string };
+  /** Only for `health` (W9, D253 option 3): the client gave a health form before, so the page asks what changed. */
+  update?: true;
   /** SEC-09 (D188): the photo and file envelopes this link accepts, from its form's requests. Absent when none. */
   photoSlots?: number;
   fileSlots?: number;

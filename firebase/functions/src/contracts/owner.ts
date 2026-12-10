@@ -220,11 +220,21 @@ export const createFormLink = {
        * D188 (D, H2.2): the visit the link is sent for, so the page says which appointment it is about. A time and her
        * time zone only: never the client or the service.
        */
-      visit: z.strictObject({ startsAt: Instant, timeZone: TimeZoneId }).optional()
+      visit: z.strictObject({ startsAt: Instant, timeZone: TimeZoneId }).optional(),
+      /**
+       * W9, D253 option (3): a health link for a client who gave her health form before. The page opens empty and asks
+       * what changed since last time; the earlier answers never travel (they stay on her iPhone, "Update here", D252).
+       * A flag only: no date, no answer.
+       */
+      update: z.literal(true).optional()
     })
     .refine((input) => input.form === undefined || input.consent === undefined, {
       error: 'a link is for a form or for a consent, not both',
       path: ['consent']
+    })
+    .refine((input) => input.update === undefined || (input.form === undefined && input.consent === undefined), {
+      error: 'only a health link asks what changed',
+      path: ['update']
     }),
   output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
 };

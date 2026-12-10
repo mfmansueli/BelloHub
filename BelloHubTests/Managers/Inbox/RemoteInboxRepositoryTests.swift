@@ -235,7 +235,7 @@ struct RemoteInboxRepositoryTests {
         #expect(calls.last?.object["by"] == nil)
     }
 
-    @Test("A consent link with its visit, and a health link with none, match the server's schema (D188 G, H2.2)")
+    @Test("A consent link with its visit, and a returning client's health link, match the server's schema (H2.2, W9)")
     func formLinkWithConsentAndVisit() async throws {
         let rig = Rig()
         rig.client.answer(
@@ -246,10 +246,12 @@ struct RemoteInboxRepositoryTests {
         let visit = FormLinkVisit(appointmentID: makeID(9), startsAt: TestClock.now, timeZoneID: "America/Sao_Paulo")
         let repository = rig.repository
         _ = try await repository.createFormLink(
-            linkId: makeID(801).uuidString.lowercased(), content: .consent(consent), visit: visit
+            linkId: makeID(801).uuidString.lowercased(), content: .consent(consent), visit: visit,
+            asksWhatChanged: false
         )
         _ = try await repository.createFormLink(
-            linkId: makeID(802).uuidString.lowercased(), content: .health, visit: nil
+            linkId: makeID(802).uuidString.lowercased(), content: .health, visit: nil,
+            asksWhatChanged: true
         )
         let calls = rig.client.calls
         #expect(calls.count == 2)
@@ -263,6 +265,7 @@ struct RemoteInboxRepositoryTests {
         #expect(sentConsent?["textHash"] as? String == consent.textHash && first["form"] == nil)
         let second = try #require(calls.last?.object)
         #expect(second["visit"] == nil && second["form"] == nil && second["consent"] == nil)
+        #expect(second["update"] as? Bool == true && first["update"] == nil, "only a health link asks what changed")
     }
 
     @Test("A consent as her document, with initials and image use, matches the server's schema (D227)")
@@ -281,7 +284,8 @@ struct RemoteInboxRepositoryTests {
         )
         let consent = try #require(PublicConsent(form))
         _ = try await rig.repository.createFormLink(
-            linkId: makeID(803).uuidString.lowercased(), content: .consent(consent), visit: nil
+            linkId: makeID(803).uuidString.lowercased(), content: .consent(consent), visit: nil,
+            asksWhatChanged: true
         )
         let call = try #require(rig.client.calls.first)
         #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)

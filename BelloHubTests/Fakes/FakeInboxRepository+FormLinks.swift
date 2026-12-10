@@ -12,7 +12,7 @@ extension FakeInboxRepository {
 
     /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
     func createFormLink(
-        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?, asksWhatChanged: Bool
     ) async throws -> FormLinkAddress {
         try write("createFormLink:\(linkId):\(Self.target(of: content))")
         await formLinkGate?.wait()

@@ -943,6 +943,10 @@
             "timeZone"
           ],
           "additionalProperties": false
+        },
+        "update": {
+          "type": "boolean",
+          "const": true
         }
       },
       "required": [
@@ -2323,6 +2327,10 @@
                     "type": "string"
                   },
                   "additionalProperties": {}
+                },
+                "update": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [

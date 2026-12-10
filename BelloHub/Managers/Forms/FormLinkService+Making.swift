@@ -131,10 +131,23 @@ extension FormLinkService {
         return .form(PublicForm(form))
     }
 
+    /// W9 (D253 option 3): the client gave a health form before (by link, on the booking page, here or on paper), so
+    /// her link asks what changed. A vault that cannot be read asks as for a new client: nothing is lost.
+    private func hasGivenHealthForm(clientID: UUID) async -> Bool {
+        guard let repository = vault.repository else { return false }
+        let forms = (try? await repository.healthForms(for: clientID)) ?? []
+        let records = (try? await repository.consents(for: clientID)) ?? []
+        return HealthFormTemplateRules.lastHealthFormDate(forms: forms, records: records) != nil
+    }
+
     func publish(_ link: FormLink, content: FormLinkContent) async throws(FormLinkError) -> FormLinkAddress {
         try await sendPages(of: content)
+        let asksWhatChanged = content == .health ? await hasGivenHealthForm(clientID: link.clientID) : false
         do {
-            return try await inbox.createFormLink(linkId: link.wireID, content: content, visit: link.visit)
+            return try await inbox.createFormLink(
+                linkId: link.wireID, content: content, visit: link.visit,
+                asksWhatChanged: asksWhatChanged
+            )
         } catch {
             throw .server((error as? BookingRepositoryError) ?? .rejected)
         }

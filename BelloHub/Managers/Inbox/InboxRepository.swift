@@ -63,7 +63,11 @@ protocol InboxRepository: Sendable {
     /// D132: makes the individual form link `linkId` (`createFormLink`): one version of her own form (only questions
     /// and answers' words), one version of her consent (D188 G) or the health form. `visit` names the appointment it
     /// is for (its start and her time zone only). Asking again with the same id gives the same address.
-    func createFormLink(linkId: String, content: FormLinkContent, visit: FormLinkVisit?) async throws -> FormLinkAddress
+    /// `asksWhatChanged` (W9, D253 option 3): a health link for a client who gave one before; the page asks what
+    /// changed and never carries her earlier answers.
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?, asksWhatChanged: Bool
+    ) async throws -> FormLinkAddress
     /// D229: the pages of her consent document (`putConsentPages`), each kept once by the server by its SHA-256. A
     /// page without `data` only asks; at most `ConsentPageRules.pagesPerCall` carry data. Returns the hashes the
     /// server still lacks.

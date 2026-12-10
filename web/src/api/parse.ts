@@ -619,7 +619,12 @@ export function formLinkView(wire: WireFormLinkContext, profile: ProfessionalLit
         ? { kind: 'custom', form: parsePublicForm(wire.content.form) }
         : wire.content.kind === 'consent'
           ? { kind: 'consent', consent: parsePublicConsent(wire.content.consent) }
-          : { kind: 'health', formVersion: String(wire.content.formVersion), questions: questionsOf(wire.content.template) },
+          : {
+              kind: 'health',
+              formVersion: String(wire.content.formVersion),
+              questions: questionsOf(wire.content.template),
+              ...(wire.content.update === true ? { update: true as const } : {})
+            },
   };
 }
 

@@ -49,7 +49,7 @@ struct OfflineInboxRepository: InboxRepository {
         throw BookingRepositoryError.notPublishedYet
     }
     func createFormLink(
-        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?, asksWhatChanged: Bool
     ) async throws -> FormLinkAddress {
         throw BookingRepositoryError.notPublishedYet
     }

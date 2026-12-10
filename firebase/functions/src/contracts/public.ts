@@ -409,7 +409,13 @@ export const getFormLinkContext = {
     visit: z.strictObject({ startsAt: Instant, timeZone: z.string() }).optional(),
     content: z.discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('custom'), form: PublicFormSchema }),
-      z.strictObject({ kind: z.literal('health'), formVersion: z.number().int(), template: z.record(z.string(), z.unknown()) }),
+      /** W9 (D253 option 3): `update`, the client gave a health form before: the page asks what changed. */
+      z.strictObject({
+        kind: z.literal('health'),
+        formVersion: z.number().int(),
+        template: z.record(z.string(), z.unknown()),
+        update: z.literal(true).optional()
+      }),
       /** D188 (G): one of her consents, to read, agree to and sign (D191). */
       z.strictObject({ kind: z.literal('consent'), consent: PublicConsentSchema })
     ])
