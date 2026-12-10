@@ -9,13 +9,13 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
 import type { BookingOutcome, ProfessionalLite } from '../../api/types';
+import { takeRebookSource } from '../../app/rebookSource';
 import { TokenLayout } from '../../app/TokenLayout';
 import { useFormatter } from '../../app/context';
 import { newIdempotencyKey } from '../../app/booking/machine';
 import { currentRebookMinutes, rebookOfferState, type RebookOfferState } from '../../app/booking/rebookOffer';
 import { selectedOptions } from '../../app/booking/serviceOptions';
 import { composedName } from '../../app/booking/summary';
-import { loadPublicPage } from '../../app/pageData';
 import { manageRoute, routePath, type Route } from '../../app/router';
 import { groupByDay } from '../../app/booking/slotDays';
 import { Button, LinkButton } from '../../components/Button';
@@ -46,11 +46,11 @@ export function RebookPage({ token, kind }: { token: string; kind: 'manage' | 'p
   return (
     <TokenLayout
       load={async (): Promise<RebookInfo> => {
-        if (kind === 'portal') {
-          const portal = await api.getPortal(token);
-          if (portal.rebook === undefined) throw new ApiError('notFound');
-          const profile = await loadPublicPage(portal.slug);
-          const service = profile.services.find((candidate) => candidate.id === portal.rebook?.serviceId);
+        // Started by the route beside this page's chunk (app/rebookSource.ts), so the two load in parallel.
+        const source = await takeRebookSource(token, kind);
+        if (source.kind === 'portal') {
+          const { portal, profile } = source;
+          const service = profile.services.find((candidate) => candidate.id === portal.rebook.serviceId);
           const choice = { serviceId: portal.rebook.serviceId, optionIds: portal.rebook.optionIds ?? [], addOnIds: portal.rebook.addOnIds };
           return {
             professional: portal.professional,
@@ -67,8 +67,7 @@ export function RebookPage({ token, kind }: { token: string; kind: 'manage' | 'p
             back: `/p/${token}`,
           };
         }
-        const booking = await api.getBooking(token);
-        const profile = await loadPublicPage(booking.professional.slug);
+        const { booking, profile } = source;
         const addOnIds = booking.addOns.map((addOn) => addOn.id);
         const choice = { serviceId: booking.service.id, optionIds: (booking.serviceOptions ?? []).map((option) => option.id), addOnIds };
         return {
