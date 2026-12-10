@@ -9,9 +9,11 @@ import Foundation
 /// What `-uiFormAnswers` adds to the vault for the answer review's UI tests (FORMS-C, D133): one of her forms that
 /// scores points ("Skin follow-up", versions 1 and 2, the second with one more question) and two answers from the
 /// seeded client Ana Costa: one to version 1 a month ago, already reviewed, and one to version 2 today, new ("Para
-/// ver"). Run it with `-uiSeed clientWithHealth`. DEBUG only.
+/// ver"). Run it with `-uiSeed clientWithHealth`. `-uiFormAnswersUnscored` seeds the same form without points or
+/// ranges, so the review opens the plain answer page (the capture pass's F16). DEBUG only.
 enum FormReviewUITestSeeding {
     static let argument = "-uiFormAnswers"
+    static let unscoredArgument = "-uiFormAnswersUnscored"
     static let formID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000F001") ?? UUID()
     static let newAnswerID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000F101") ?? UUID()
     static let oldAnswerID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000F102") ?? UUID()
@@ -26,11 +28,12 @@ enum FormReviewUITestSeeding {
         _ dependencies: AppDependencies, arguments: [String] = ProcessInfo.processInfo.arguments
     ) async {
         await FormBoardsUITestSeeding.seedIfRequested(dependencies, arguments: arguments)
-        guard arguments.contains(argument), let repository = dependencies.vault.repository else { return }
+        let unscored = arguments.contains(unscoredArgument)
+        guard arguments.contains(argument) || unscored, let repository = dependencies.vault.repository else { return }
         let now = Date()
         let monthAgo = now.addingTimeInterval(-30 * 86_400)
-        let first = form(version: 1, createdAt: monthAgo)
-        var second = form(version: 2, createdAt: now.addingTimeInterval(-86_400))
+        let first = form(version: 1, createdAt: monthAgo, scores: !unscored)
+        var second = form(version: 2, createdAt: now.addingTimeInterval(-86_400), scores: !unscored)
         second.questions.append(CustomFormQuestion(
             id: id(60), text: "How does your skin feel right after washing?", kind: .singleChoice, options: [
                 option(61, "Tight", points: 2), option(62, "Comfortable", points: 0)
@@ -54,7 +57,7 @@ enum FormReviewUITestSeeding {
         await dependencies.inbox.loadForms()
     }
 
-    private static func form(version: Int, createdAt: Date) -> CustomForm {
+    private static func form(version: Int, createdAt: Date, scores: Bool) -> CustomForm {
         CustomForm(
             formID: formID, version: version, title: "Skin follow-up", questions: [
                 CustomFormQuestion(id: id(10), text: "How has your skin felt during the day?", kind: .singleChoice,
@@ -70,8 +73,8 @@ enum FormReviewUITestSeeding {
                     FormOption.no
                 ])
             ],
-            scoresPoints: true,
-            indicators: [FormIndicator(id: totalID, name: "Total", ranges: [
+            scoresPoints: scores,
+            indicators: !scores ? [] : [FormIndicator(id: totalID, name: "Total", ranges: [
                 FormRange(id: id(801), start: 0, name: "Calm skin"),
                 FormRange(id: id(802), start: 4, name: "Asking for hydration", note: "Start with a hydrating facial."),
                 FormRange(id: id(803), start: 8, name: "Sensitised")

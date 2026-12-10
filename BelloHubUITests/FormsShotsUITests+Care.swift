@@ -67,6 +67,15 @@ extension FormsShotsUITests {
         }
     }
 
+    /// F16 with a form that scores nothing: the plain answer page.
+    func walkUnscoredReview() {
+        walk(["-uiSeed", "clientWithHealth", "-uiRecords", "-uiFormAnswersUnscored", "-uiConsentByLink"]) { screen in
+            guard screen.tab(3) else { return }
+            screen.tap("alerts.answers.\(Self.newAnswerID)")
+            screen.shot(code("F16-unscored"), "formReview.header", timeout: 15)
+        }
+    }
+
     /// A form not answered for two days waits in To send (A28).
     func walkReminder() {
         walk(["-uiSeed", "onboarded", "-uiTab", "alerts", "-uiSendQueue", "-uiFormReminder"]) { screen in

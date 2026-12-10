@@ -19,13 +19,13 @@ Nothing was fixed in this pass.
 |---|---|
 | High | 3 |
 | Medium | 15 |
-| Low | 14 |
-| **Total** | **32** |
+| Low | 17 |
+| **Total** | **35** |
 
 Captured: 75 app screens or states, each in both variants unless noted.
-- Not captured at AX3: A22b, A23a, A23c to A23f and F17. The first record run stopped on a tap at AX3, and the re-run is noted at the end.
-- Not reachable: listed below.
-- Web (W*) screens: skipped (optional in this pass).
+- AX3 re-run done (second pass): A22b, A23a, A23c to A23f, F17 and F16 (unscored form). They confirm #3, #7, #8 and #25 at AX3 and add #34 and #35.
+- Not reachable: listed below, each marked "device / owner session" or its reason.
+- Web (W*) screens: captured in the second pass (webkit, iPhone 14 profile, pt-BR, dark): W1, W2a, W3a, W3b-error, W6a, W6b, W7, W7-assinar, W7-feito, W8a, W8b, W8c. Rows #33 only. W5, W7-missing and W8d are in the table below.
 
 ## Already listed in the client-and-visit canvas
 
@@ -102,6 +102,9 @@ Ordered by severity, then by impact on her daily work. The file column is where 
 | 30 | F3b | While the paper is read, the items appear one by one with "lido" (sections, questions, photo request, signature "procurando…") | The screen stays empty above the progress bar until the reading ends (seen with the slow fixture: 13 pages, nothing listed at 18%) _(check with the real model before fixing: the fixture may only delay)_ | low | BelloHub/Screens/Forms/Import (reading view) |
 | 31 | A23a (correction in the client-and-visit canvas) | The allergy line under the name reads in full ("Alergia anotada: látex") | With two allergies the line in the bar is cut ("Alergias: Fragrância · Sensi…") at the default size; the part cut is the safety note | low | BelloHub/Screens/Clients/Profile (record navigation title / allergy line) |
 | 32 | A19-detalhe | Uso counts Respondidos, Esperando and "Para atualizar" (clients whose health form is older than 6 months) | Respondidos, Aguardando, Expirados: no count of clients due for an update (D246 knows them) | low | BelloHub/Screens/Forms/Health (health detail usage) |
+| 33 | W8c | The cancelled link says who cancelled it ("{name} cancelled this request") and offers the way back to her chat | "Este link não funciona mais." on a bare page: no sender header, no WhatsApp button, no "Agendamento por Bello Hub" footer (the server sends no name for a cancelled link: it is NOT_FOUND, plan P6 "Left for later"). Expired (W8a) and answered (W8b) do carry the header | low | web/src (link-ended page), server contract for cancelled links |
+| 34 | F16 (AX3, unscored form) | The single answer page opens on the answers, her note after them | "Sua anotação" (a 3-line field at AX3) sits above "Respostas", so the first screen at AX3 is the avatar, the name and the note field and the first answer starts at the fold. Checked against the client-and-visit canvas F16 before fixing | low | BelloHub/Screens/Forms/Review (formReview layout) |
+| 35 | A23a (AX3) | "Adicionar documento" as one compact action above the list | At AX3 the Add action is a plus above a two-line heading-size label, about a fifth of the first screen, before "Aguardando" | low | BelloHub/Screens/Clients/Profile/Documents (add button) |
 
 ## Canvas wrong, app keeps the right way
 
@@ -140,7 +143,7 @@ Seed limits (not flagged):
 - A23e: Empty file preview: the seed file is an 8-byte stub, not a real PDF
 - F14: No aftercare send row in "E agora": the seeded service has no aftercare text (unverified, not flagged)
 
-## Not reachable in this pass
+## Not reachable in this pass: device / owner session
 
 | Canvas id | Why |
 |---|---|
@@ -152,13 +155,24 @@ Seed limits (not flagged):
 | F15b | No seed has a client whose consent has a newer version that asks again |
 | F9e-assinar | UI tests do not turn the simulator (OrientationLock.simulatesRotation): the shot is the portrait fallback with the test-only "landscape" marker; landscape is checked in the owner device session |
 | F9c camera | The camera is scripted in UI tests (-uiCamera scripted): the photo arrives without the camera screen, so its label and face frame were not compared |
-| W* | Web screens skipped (optional in this pass) |
+| W5 | The "signed" link kind showed no signature row in 4 s (mock seed): not captured. Owner session or a fixture with the signature question |
+| W7-missing | The "Assinar" hint is shown in W7 itself ("Falta: seu nome completo, a caixa marcada…"); the click that should show the field error timed out behind the pinned bar: not captured |
+| W8d | The offline draft needs a failed send on the real device or a throttled run; only the "before" page was saved (no state to compare) |
+| W7e-1..4, W7d, W9 | The camera help per browser needs real iPhone Safari / Android; W9 is not built (D253) |
 | A20c-filtro | The gallery's FilterMenu opened, but its options carry no identifier in the UI snapshot, so the walk could not wait on them |
 | A23b-filtro, A23a-link | The filter and the waiting-link seed (Marina, `-uiFormBoards`) did not reach those states; Marina has no waiting link |
 
 ## Screens captured
 
 `A19-detalhe` (ax3, default), `A19a` (ax3, default), `A20a` (ax3, default), `A20a-preview` (ax3, default), `A21b` (ax3, default), `A22a` (ax3, default), `A22b` (default), `A23a` (default), `A23a-empty` (ax3, default), `A23a-signedByLink` (ax3, default), `A23a-waiting` (default), `A23c` (default), `A23d` (default), `A23e` (default), `A23f` (default), `A24a` (ax3, default), `A24b` (ax3, default), `A25` (ax3, default), `A28` (ax3, default), `A28-alerts` (ax3, default), `A29b` (ax3, default), `A30` (ax3, default), `A30-saved` (ax3, default), `F1` (ax3, default), `F1-ia` (ax3, default), `F12` (ax3, default), `F13` (ax3, default), `F13-appointment` (ax3, default), `F14` (ax3, default), `F14-days` (ax3, default), `F14-steps` (ax3, default), `F15a` (ax3, default), `F16` (ax3, default), `F17` (default), `F18` (ax3, default), `F1e` (ax3, default), `F1s` (ax3, default), `F3b` (ax3, default), `F3c` (ax3, default), `F3c-mais` (default), `F3c-tipo` (ax3, default), `F4` (ax3, default), `F4-empty` (ax3, default), `F5a` (ax3, default), `F5b` (ax3, default), `F5c` (ax3, default), `F6` (ax3, default), `F6-consent` (ax3, default), `F6-para` (ax3, default), `F6-suggestedIn` (ax3, default), `F7` (ax3, default), `F7-empty` (ax3, default), `F7-fillForm` (ax3, default), `F7-signConsent` (ax3, default), `F8a` (ax3, default), `F8a-other` (ax3, default), `F8a-signature` (ax3, default), `F9b` (ax3, default), `F9b-signature` (ax3, default), `F9b-signed` (ax3, default), `F9b-text` (ax3, default), `F9c` (ax3, default), `F9c-photo` (ax3, default), `F9c-taken` (ax3, default), `F9e` (ax3, default), `F9e-assinar` (ax3, default), `F9e-assinar-drawn` (ax3, default), `F9e-feito` (ax3, default), `F9e-ready` (ax3, default), `F9e-selfie` (ax3, default), `F9f` (ax3, default), `F9f-form` (ax3, default), `F9f-kept` (ax3, default), `F9h` (ax3, default), `M1` (ax3, default).
+
+## Second pass (the rest)
+
+- Owner-session list (device or hardware, not a simulator state): A21a (scanner), A27 (lock-screen push), A29a (loading skeleton), A29c (load error), F9d (a form that asks for a file), F15b (a consent with a newer version), landscape (F9e-assinar), camera (F9c, W7d, W7e), filters (A20c-filtro, A23b-filtro: the options have no identifier).
+- F16 was re-captured with the new debug seed `-uiFormAnswersUnscored` (the same form without points or ranges). It opens the plain answer page. This is an unscored custom form, not the health form's own review: a health form answer reaches her as a different item, so the correction for the health form stays to be checked in the app on the device.
+- Web: `web/test/e2e/forms-capture.spec.ts` (skipped unless WEB_SHOTS_DIR is set). Run: `WEB_SHOTS_DIR=$PWD/build/shots/forms-web scripts/test-web.sh e2e --project=webkit --workers=2 test/e2e/forms-capture.spec.ts`. Its mock copy is English (the fixture), the page chrome is pt-BR; that is the fixture, not a defect.
+- Web, no defect: W1, W2a, W3a/b, W6a, W6b, W7 (the pinned "Assinar" bar over the page is the full-page capture, not a layout fault), W7-assinar (portrait hint, "Não consigo desenhar"), W7-feito (the selfie step), W8a (names her, WhatsApp button), W8b.
+- AX3 re-run: `TEST_RUNNER_FORMS_SHOTS_DIR=$PWD/build/shots/forms scripts/test.sh only BelloHubUITests/FormsShotsUITests/testRecordKeptRerun` (about 14 minutes; set `TEST_RUNNER_FORMS_SHOTS_VARIANTS=ax3` to skip the default size).
 
 ## How to run it again
 

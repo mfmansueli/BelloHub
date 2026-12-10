@@ -61,6 +61,20 @@ final class FormsShotsUITests: XCTestCase {
         finish("record")
     }
 
+    /// The AX3 re-run of the kept documents (A22b, A23a, A23c to A23f, F17) and F16 with the unscored form.
+    func testRecordKeptRerun() {
+        each {
+            walkRecord(["-uiClientMode", "-uiConsentByLink"]) { screen in
+                guard addDocument("clientRecord.documents.recordPatchTest", screen) else { return }
+                shot("A22b", any: ["patch.saveButton"], screen, timeout: 15)
+            }
+            walkDocumentsKept()
+            walkDocumentsDetails()
+            walkUnscoredReview()
+        }
+        finish("recordRerun")
+    }
+
     func testClientMode() {
         each {
             walkClientModeForm()
