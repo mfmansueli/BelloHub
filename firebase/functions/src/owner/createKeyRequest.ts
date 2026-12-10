@@ -13,8 +13,8 @@ import { notifyOwner } from '../push/notifyOwner.js';
 
 /**
  * K4 (D343, D346): a device without her vault key asks her other devices for it. It posts a temporary X25519 public key;
- * both devices compute the 6 digits from the request id and that key, so a key swapped in the middle shows another
- * number. The request lives 10 minutes; a device has one at a time (a new one replaces it) and an account at most 3.
+ * both devices compute the 6 digits from the request id and that key, so a session thief posing as her new iPhone shows
+ * another number (it cannot pick the id). A malicious server could still match the digits (docs/06 section 4.6). The request lives 10 minutes; a device has one at a time (a new one replaces it) and an account at most 3.
  * Her other devices get one generic push (`push.device.keyRequest`): the event only.
  */
 export const createKeyRequest = defineUseCase({
@@ -31,6 +31,8 @@ export const createKeyRequest = defineUseCase({
     await refuseRemovedDevice(deps, uid, input.deviceId);
     const r = refs(deps.db);
     const now = deps.now();
+    // The server picks the id after the caller committed to its public key: with an id of the caller's choosing, a session
+    // holder could read her open request (getKeyRequests) and try ids offline until its own number matched hers.
     const requestId = deps.random.uuid();
     const expiresAt = now + KEY_REQUEST_MINUTES * 60_000;
     await runTransaction(deps.db, async (tx) => {

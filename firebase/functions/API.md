@@ -1098,10 +1098,14 @@ names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_E
 
 ### 6.9 Her vault key on a new device (multi-device step 6, D340-D347)
 
-**Deploys only with the W6 app, never alone.** Nothing calls these functions before W6, and two changes of the same
-track break today's build if they ship without it: the rules stop direct writes to `devices` (6.6) and
-`updateInboxKey` needs a recent sign-in (SEC-07, below). The push key `push.device.keyRequest` must be in the app's
-catalog first (section 7).
+**Deploys only with the W6 app, never alone** (master plan rule). Nothing calls these functions before W6. What ships
+alone would break today's app: Replace form key (`updateInboxKey`) answers `RECENT_SIGN_IN_REQUIRED` until the app
+signs in again first (SEC-07, below); and once `scripts/sync-server-contract.sh` copies `contracts/push-keys.json`,
+the iOS `PushAlertStringsTests` fails until the catalog has `push.device.keyRequest` (the key ships in the app first,
+section 7). The rules change of 6.6 looks harmless to today's app (it registers through `registerDevice`; no direct
+token write was found in the iOS code), and still ships only with W6. Not served yet: who approved a device and how it
+got the key (K16 "Approved today by…", K17 "How it got the key"); a key request is gone within about 20 minutes, so W6
+either keeps that on the device or adds a field here.
 
 ```ts
 createKeyRequest:  req { deviceId: Uuid; publicKey: X25519 /* 43 base64url chars, 32 bytes */; model: string }
@@ -1121,8 +1125,10 @@ KeyEnvelope = { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; enc: st
 How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por dentro"):
 
 - **K4, the new device** makes a temporary X25519 key pair and calls `createKeyRequest`. Both devices compute the 6
-  digits from `requestId` and `publicKey` (returned byte for byte as sent), so a key swapped in the middle shows another
-  number. The request lives **10 minutes** (D343), checked at every read and answer; the cleanup job deletes it after.
+  digits from `requestId` and `publicKey` (returned byte for byte as sent). The server picks `requestId` after the
+  caller committed to its key, so a session thief posing as her new iPhone shows another number. **Honest limit:** the
+  number does not protect against our own server; a malicious server could try ids until its key matches the digits
+  (docs/06 section 4.6). The request lives **10 minutes** (D343), checked at every read and answer; the cleanup job deletes it after.
   A device has one open request (a new one replaces it), an account at most 3 open (`RATE_LIMITED` above that).
   Rate limits: 5 an hour and 10 a day per account, 10 an hour per IP. A removed device gets `DEVICE_REMOVED`.
   `signedInWith` comes from the caller's ID token (`firebase.sign_in_provider`), never from the request; `model` is

@@ -6,6 +6,7 @@ import { base64url } from '../../src/lib/crypto.js';
 import { runCleanup } from '../../src/jobs/cleanup.js';
 import { phoneHashOf } from '../../src/lib/emailProof.js';
 import { refs, ts } from '../../src/lib/store.js';
+import { createKeyRequest } from '../../src/owner/createKeyRequest.js';
 import { deleteAccount } from '../../src/owner/deleteAccount.js';
 import { previewAccountDeletion } from '../../src/owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../../src/owner/deleteClientServerData.js';
@@ -70,6 +71,8 @@ async function fillAccount(): Promise<{ aBooking: string; aToken: string; large:
   env.clock.set(Date.UTC(2026, 9, 1, 15, 0));
   // WEB-05: an old link of a purged booking still leads to her page.
   await env.deps.db.collection('lapsedLinks').doc('hash-of-an-old-link').set({ slug: pro.slug, ownerUid: pro.uid, expiresAt: ts(Date.UTC(2027, 3, 1)) });
+  // D346: a new device asking for her key (10 minutes; the deletion takes it at once).
+  await env.call(createKeyRequest, { deviceId: '00000000-0000-4000-8000-000000000002', publicKey: `${'Q'.repeat(42)}A`, model: 'iPhone17,1' }, ownerContext(pro.uid));
   return { aBooking: first.bookingId, aToken: first.manageToken, large: large.itemId };
 }
 
@@ -77,7 +80,7 @@ describe('deleteAccount (D30)', () => {
   it('leaves no document, no Storage object and no Auth user of the professional anywhere', async () => {
     const footprint = await fillAccount();
     const before = await everything(env.deps.db);
-    for (const collection of ['accounts/', 'bookings/', 'holds/', 'inbox/', 'waitlist/', 'rescheduleRequests/', 'portal/', 'contacts/', 'devices/', 'availability/', 'publicProfiles/', 'slugs/', 'calendarLocks/', 'intakeForms/', 'lapsedLinks/']) {
+    for (const collection of ['accounts/', 'bookings/', 'holds/', 'inbox/', 'waitlist/', 'rescheduleRequests/', 'portal/', 'contacts/', 'devices/', 'availability/', 'publicProfiles/', 'slugs/', 'calendarLocks/', 'intakeForms/', 'lapsedLinks/', 'keyRequests/']) {
       expect(before.some((found) => found.path.startsWith(collection) && (found.text.includes(pro.uid) || found.path.includes(pro.uid) || found.path.includes('maria'))), collection).toBe(true);
     }
     expect(await envelopeBlobs(env, pro.uid, footprint.large)).toHaveLength(1);

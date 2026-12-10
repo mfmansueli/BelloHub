@@ -199,8 +199,15 @@ data deletes her items, mirrored the same way.
   (10 minutes). Her other devices get one generic push (the event only); after Face ID one of them seals the **vault seed
   and nothing else** to that key (HPKE, the suite of §3.1). The server keeps and relays an envelope it cannot open; its
   ciphertext is capped at 256 base64url characters, room for a 32-byte seed and its tag, so **no record, answer or photo
-  can travel this way**. Both devices show 6 digits derived from the request id and that public key, for comparing only
-  (a key swapped in the middle shows another number). "It's not me" refuses and removes the asking device at once.
+  can travel this way**. Both devices show 6 digits derived from the request id and that public key, for comparing only;
+  the server picks the id after the device committed to its key, so a session thief posing as her new iPhone shows
+  another number. "It's not me" refuses and removes the asking device at once.
+- **Honest limit, like §6:** the number does not protect against our own server. A compromised server could make its
+  own key, try request ids (about a million hashes) until the digits match, get the seed from her approval and re-seal
+  it to the real new iPhone, and nothing would look wrong. The seed derives every inbox key (§4.1), so that server
+  could open every sealed envelope of hers, past and future, as well as the vault. Real protection needs a
+  commit-and-reveal step (her other device adds a value before the number is shown), which changes the approved canvas
+  (K4 shows the number only after her other device opened the request): the owner's decision, open.
 - **One key per account** (plan option A): the account keeps a seed fingerprint (a SHA-256 the app computes, never the
   key). A device whose key has another fingerprint seals, files and publishes nothing and waits for the right key;
   replacing the fingerprint (K23, "Start with a new key") needs a sign-in of the last 5 minutes.
@@ -210,7 +217,8 @@ data deletes her items, mirrored the same way.
 - **Remove device** (D342, D345): no more pushes at once; its app signs out and erases its copy of the records at its
   next call. The vault key is not changed. Limit: Firebase Auth has no session per device, so the sign-out is done by
   that app; a lost or stolen iPhone is locked or erased through Find My.
-- **Left for the build:** the BREACH-PLAN entry for this transfer path (plan option B), and the app side (W6).
+- **Left for the build:** the BREACH-PLAN entry for this transfer path (plan option B), the commit-and-reveal decision
+  above, and the app side (W6).
 
 ## 5. Authentication and sessions
 
