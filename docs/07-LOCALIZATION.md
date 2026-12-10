@@ -1430,6 +1430,37 @@ English master first; these are the localizations' calls.
 - hi is unchanged: its file sits about 20 bytes under the 15 KB gzip budget, and its short forms (`cl10.answered.text`,
   `cl11.phone.text`, `cl10.offline`) drop only what the screen already says.
 
+### 4.23 Forms P3 to P7: client mode, versions, link states, home visit (LANG-55, copywriter, decided 2026-12-10)
+
+The copy pass over `forms-p3.json`, `forms-p4.json`, `forms-p6.json`, `forms-p7.json` and the web keys of P3 and P7
+(`cl11.page`, `cl11.initial`, `cl11.missing.initials`, `bk8.signLater`, the `home` part). English master first.
+
+- **Client mode speaks to the client.** The screens the client holds on her iPhone (`clientMode.*` except the chooser,
+  Hand back, Face ID, the locked screen and the toast, which are hers) take the client address: de *Sie*, id *Anda*, tr
+  *siz*; they are in `CLIENT_FACING` of scripts/check-strings.py, listed one by one so her own screens stay *du* /
+  *kamu*. German errors there are impersonal (*Bitte noch einmal versuchen.*, *Speichern fehlgeschlagen.*, LANG-20).
+- **Client mode says what the consent page says.** The privacy policy quotes the page (LANG-51), so the in-person screens
+  copy its words in every language: *Sign with your finger*, *I cannot draw: sign with my typed name*, *Draw my signature
+  instead*, *I have read and agree*, *Still needed: …* and its items (*the checkbox*, *the signature*, *your initials on
+  every page*), the signature and selfie rows, *Take the selfie*, *So {name} knows it was you who signed.* Each key's
+  comment names its web key; a change to one is a change to both.
+- **Initials** are the web's word in each language: es and es-MX *iniciales* (*Poner iniciales*, *Página 2 con
+  iniciales*), hi *इनिशियल*; en is American *initialed* (en-GB *initialled* by override). ar buttons are the verbal noun
+  (*توقيع هذه الصفحة بالأحرف الأولى*), never the command *وقّع*.
+- **es says *el selfie*** (LANG-51) in client mode too, never *selfi*.
+- **The link states** use the words of the usage counts (LANG-53): pt-BR *Aguardando*, *Expirado* / *Expirou {date}*
+  (the canvas said *Esperando* and *Vencido*; *vencido* is a bill), es and es-MX *Pendiente*, de *Ausstehend*, hi
+  *समाप्त*, ar *قيد الانتظار* and *منتهي الصلاحية*.
+- **The client record** keeps the glossary word in the Face ID reason and the toast: pt-PT and es-MX *ficha*, fr
+  *dossier*, tr *müşteri dosyası*, id *berkas klien*.
+- **Where to make one** names the real place, *More › Forms and consents* (`main.tab.more`, `more.row.forms`): Forms is
+  not a tab.
+- **A new version** says only who signed before (*2 clients signed an earlier version.*): the title already says a new
+  version is being saved.
+- **The home-visit address** opens a menu of map apps, so the button is *Show on map* (fr *Voir sur la carte*, de *Auf der
+  Karte zeigen*), never Apple's app name (*Plans*, *Karten*).
+- **The reminder a client reads** in pt-BR names *o termo de consentimento*: the glossary word inside the trade's phrase.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
