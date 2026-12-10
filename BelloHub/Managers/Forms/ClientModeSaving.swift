@@ -23,4 +23,6 @@ protocol ClientModeSaving: AnyObject {
     func save(_ consent: ConsentRecord) async throws
     /// Keeps the answer, its photos and its files in the client's record and locks the version answered.
     func save(_ filing: ClientModeFiling.FormFiling) async throws
+    /// Keeps the health form the client updated here (D252) in her record.
+    func save(_ health: HealthForm) async throws
 }

@@ -15,6 +15,7 @@ final class FakeClientModeSaver: ClientModeSaving {
     var failsPrepare = false
     private(set) var consents: [ConsentRecord] = []
     private(set) var filings: [ClientModeFiling.FormFiling] = []
+    private(set) var healthForms: [HealthForm] = []
 
     func prepareSelfie(_ source: Data) async throws -> Data {
         if failsPrepare { throw Failure() }
@@ -48,5 +49,10 @@ final class FakeClientModeSaver: ClientModeSaving {
     func save(_ filing: ClientModeFiling.FormFiling) async throws {
         if failsSave { throw Failure() }
         filings.append(filing)
+    }
+
+    func save(_ health: HealthForm) async throws {
+        if failsSave { throw Failure() }
+        healthForms.append(health)
     }
 }

@@ -74,6 +74,11 @@ final class ClientModeSaver: ClientModeSaving {
         responses?.reload()
     }
 
+    func save(_ health: HealthForm) async throws {
+        try await repository().save(health)
+        responses?.reload()
+    }
+
     private func repository() throws -> any ClientRecordRepository {
         guard let repository = source() else { throw VaultRepositoryError.unavailable }
         return repository

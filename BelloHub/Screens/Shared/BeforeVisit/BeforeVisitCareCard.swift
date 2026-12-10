@@ -27,6 +27,9 @@ struct BeforeVisitCareCard: View {
     @State private var sending: BeforeVisitSend?
     @State private var showsPro = false
     @Environment(FormsService.self) private var forms: FormsService?
+    @Environment(VaultService.self) private var vault: VaultService?
+    @Environment(FormLinkService.self) private var links: FormLinkService?
+    @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.locale) private var locale
 
     /// What "Send" opens: the consent's link, or the health form's.
@@ -72,6 +75,13 @@ struct BeforeVisitCareCard: View {
             title: Text("clientRecord.documents.healthForm"), detail: healthDetail, icon: .shield,
             identifier: "\(identifierPrefix).care.health"
         ) {
+            if case .update = care.health {
+                // F15a, D252: the client confirms or changes her last answers on this iPhone.
+                Button { updateHere() } label: { Text("beforeVisit.health.updateHere") }
+                .buttonStyle(.belloCompactSecondary)
+                .accessibilityHint(Text("visitForm.signHere.hint"))
+                .accessibilityIdentifier("\(identifierPrefix).care.health.updateHere")
+            }
             Button { sending = .health } label: {
                 Label { Text("beforeVisit.health.ask") } icon: { Image(icon: .send) }
             }
@@ -156,6 +166,23 @@ struct BeforeVisitCareCard: View {
             return
         }
         signHere = ClientModeRequest(clientID: client.id, clientName: client.name, form: form)
+    }
+
+    /// D252: the health form in client mode, with the client's last answers in place. Free, like the health form.
+    private func updateHere() {
+        guard let vault, let links else { return }
+        let localization = AppLocalization(locale: locale)
+        let source = HealthUpdateSource(vault: vault, links: links)
+        Task {
+            guard let snapshot = await source.read(
+                clientID: client.id, professions: profile?.profile?.professions ?? [], localization: localization
+            ), let health = ClientModeHealth.make(
+                snapshot,
+                title: LocalizedStringResource("formSend.choice.health").resolved(in: locale),
+                noneLabel: LocalizedStringResource("health.answer.none").resolved(in: locale), now: Date()
+            ) else { return }
+            signHere = ClientModeRequest(clientID: client.id, clientName: client.name, health: health)
+        }
     }
 
     @ViewBuilder

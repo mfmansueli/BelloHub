@@ -68,6 +68,7 @@ final class ClientModeViewModel {
         page = PublicForm(request.form)
         steps = ClientModeRules.steps(of: page)
         stage = request.isConsent ? .consent : .question(0)
+        answers = request.health?.prefill ?? ClientModeAnswers()
         self.saver = saver
         self.confirmOwner = confirmOwner
         self.locale = locale
@@ -106,7 +107,7 @@ final class ClientModeViewModel {
 
     /// "Start over": what was done is forgotten and the first screen shows again, for the client.
     func startOver() {
-        answers = ClientModeAnswers()
+        answers = request.health?.prefill ?? ClientModeAnswers()
         consentState = ClientModeConsentState()
         problem = nil
         stage = request.isConsent ? .consent : .question(0)
@@ -239,21 +240,6 @@ final class ClientModeViewModel {
         }
     }
 
-    func setAgrees(_ value: Bool) {
-        consentState.agrees = value
-        answered()
-    }
-
-    func setAllowsImageUse(_ value: Bool) {
-        consentState.allowsImageUse = value
-        answered()
-    }
-
-    func setName(_ name: String) {
-        consentState.name = String(name.prefix(FormSignatureAnswer.maxNameCharacters))
-        answered()
-    }
-
     /// A page of her document, for the consent screen.
     func pageImage(sha256: String) async -> Data? {
         await saver.consentPage(sha256: sha256)
@@ -278,6 +264,12 @@ final class ClientModeViewModel {
     /// After the last question: the answer, its photos and its files go into the client's record.
     func finishForm() async {
         guard saveState != .saving else { return }
+        if let health = request.health {
+            // D252: the health form is kept as a new health form, its last answers confirmed or changed.
+            let form = health.filing(answers, clientID: request.clientID, id: UUID(), now: now())
+            await file { try await saver.save(form) }
+            return
+        }
         let filing = ClientModeFiling.form(
             request.form, clientID: request.clientID, answers: answers, locale: locale, now: now()
         )
@@ -303,7 +295,8 @@ final class ClientModeViewModel {
 
     // MARK: - Private
 
-    private func answered() {
+    /// Something was answered: the problem under the question goes, and the client is active.
+    func answered() {
         problem = nil
         noteActivity()
     }
