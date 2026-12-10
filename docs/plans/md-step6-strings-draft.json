@@ -98,6 +98,11 @@
    "Open Bello Hub on your %@. You'll see a request with this number."
   ],
   [
+   "deviceAccess.approve.openOther",
+   "Draft by the server agent for D348, for the copywriter pass. K4 before her other device opens the request: no number yet (D348). %@ is the list of her other devices, as in deviceAccess.approve.message, which shows once the number is there.",
+   "Open Bello Hub on your %@. The same number will appear on both screens."
+  ],
+  [
    "deviceAccess.approve.numberHint",
    "K4, under the big 6-digit number: compare, never type.",
    "Nothing to type: just check that the numbers match."
@@ -106,6 +111,11 @@
    "deviceAccess.approve.waiting",
    "K4, status line; %lld is minutes left (plural variants).",
    "Waiting for approval · expires in %lld min"
+  ],
+  [
+   "deviceAccess.approve.waitingForOther",
+   "Draft by the server agent for D348, for the copywriter pass. K4 status line before the join, where the number will be (D348); %lld is minutes left (plural variants), as deviceAccess.approve.waiting.",
+   "Waiting for your other device · expires in %lld min"
   ],
   [
    "deviceAccess.approve.keychainNote",
@@ -176,6 +186,16 @@
    "deviceApproval.compare.hint",
    "K7, under the number.",
    "If it's different, tap “It's not me”."
+  ],
+  [
+   "deviceApproval.gettingNumber",
+   "Draft by the server agent for D348, for the copywriter pass. K7 on her device, the second or two between opening the request and the number (D348), in place of the number.",
+   "Getting the number…"
+  ],
+  [
+   "deviceApproval.checkFailed",
+   "Draft by the server agent for D348, for the copywriter pass. K7, the new device revealed a key that does not match what it promised (D348): her device refuses it as “It's not me” on its own. Replaces the number and the buttons; the sheet closes with common.done.",
+   "This request failed the security check, so it was refused. If the new device is yours, ask again from it."
   ],
   [
    "deviceApproval.approve",
@@ -511,6 +531,11 @@
    "deviceAccess.expired.newNumber",
    "K20, primary button.",
    "Get a new number"
+  ],
+  [
+   "deviceAccess.expired.askAgain",
+   "Draft by the server agent for D348, for the copywriter pass. K20, the one button when 10 minutes passed before her other device opened the request, so no number was shown (D348). Asks again at once.",
+   "Ask again"
   ],
   [
    "deviceAccess.rateLimited",

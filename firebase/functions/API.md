@@ -1096,7 +1096,7 @@ names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_E
 
 ---
 
-### 6.9 Her vault key on a new device (multi-device step 6, D340-D347)
+### 6.9 Her vault key on a new device (multi-device step 6, D340-D348)
 
 **Deploys only with the W6 app, never alone** (master plan rule). Nothing calls these functions before W6. What ships
 alone would break today's app: Replace form key (`updateInboxKey`) answers `RECENT_SIGN_IN_REQUIRED` until the app
@@ -1108,27 +1108,55 @@ got the key (K16 "Approved today by…", K17 "How it got the key"); a key reques
 either keeps that on the device or adds a field here.
 
 ```ts
-createKeyRequest:  req { deviceId: Uuid; publicKey: X25519 /* 43 base64url chars, 32 bytes */; model: string }
+createKeyRequest:  req { deviceId: Uuid; commitment: Bytes32; model: string }
                    res { requestId: Uuid; expiresAt: Instant }
 getKeyRequests:    req { deviceId: Uuid /* the device that will answer */ }
                    res { requests: { requestId; deviceId; model; signedInWith: "apple.com" | "phone" | "other";
-                                     publicKey; createdAt; expiresAt }[] }
+                                     commitment; joinedBy?: Uuid; publicKey?; nonce? /* once revealed */;
+                                     createdAt; expiresAt }[] }
+joinKeyRequest:    req { requestId: Uuid; deviceId: Uuid /* her device */; nonce: Bytes32 }      res { ok: true }
+revealKeyRequest:  req { requestId: Uuid; deviceId: Uuid /* the device that asked */; publicKey: X25519; nonce: Bytes32 }
+                   res { ok: true }
 getKeyRequest:     req { requestId: Uuid; deviceId: Uuid /* the device that asked */ }
-                   res { status: "pending" | "approved" | "refused" | "expired"; expiresAt: Instant; envelope?: KeyEnvelope }
+                   res { status: "pending" | "approved" | "refused" | "expired"; expiresAt: Instant;
+                         approverNonce?: Bytes32 /* pending, once joined */; envelope?: KeyEnvelope }
 answerKeyRequest:  req { requestId: Uuid; deviceId: Uuid; answer: "approve" | "refuse"; envelope?: KeyEnvelope /* with approve only */ }
                    res { status: "approved" | "refused" }
 setSeedFingerprint: req { fingerprint: string /* 64 lower-case hex */; replace?: boolean }   res { fingerprint: string }
 
 KeyEnvelope = { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; enc: string /* 43 */; ct: string /* 22...256 */ }
+Bytes32 = 43 base64url characters, 32 bytes; X25519 = a raw X25519 public key as Bytes32
 ```
 
 How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por dentro"):
 
-- **K4, the new device** makes a temporary X25519 key pair and calls `createKeyRequest`. Both devices compute the 6
-  digits from `requestId` and `publicKey` (returned byte for byte as sent). The server picks `requestId` after the
-  caller committed to its key, so a session thief posing as her new iPhone shows another number. **Honest limit:** the
-  number does not protect against our own server; a malicious server could try ids until its key matches the digits
-  (docs/06 section 4.6). The request lives **10 minutes** (D343), checked at every read and answer; the cleanup job deletes it after.
+- **The number, with a commitment (D348).** Numeric comparison as in Bluetooth pairing, so that neither a session thief
+  nor our own server, even compromised, can make the two screens show the same 6 digits:
+  1. **K4, the new device (N)** makes a temporary X25519 key pair `pkN` and a 32-byte random value `rN` (a secure
+     generator), and sends only `commitment = SHA-256("BelloHub key request commitment v1" ‖ pkN ‖ rN)` with
+     `createKeyRequest` (ASCII tag, raw 32-byte values; every part has a fixed length). The server picks `requestId`.
+  2. **K7, her other device (O)** opens the request (push or foreground), reads `commitment` from `getKeyRequests`,
+     keeps it, and calls `joinKeyRequest` with its own fresh 32-byte `rO`. The first device to join is the only one
+     that can approve; another device gets `ALREADY_ANSWERED` (it shows `inbox.answeredElsewhere`, and can still
+     refuse). The same device and value again is a retry. O never takes `rO` or the commitment back from the server.
+  3. **N** polls `getKeyRequest`; once it carries `approverNonce`, N calls `revealKeyRequest` with `pkN` and `rN` and
+     shows the number. Before the join: `CONFLICT` (keep waiting); values that do not match the commitment:
+     `KEY_MISMATCH` (the server checks as a courtesy); revealed once (the same values again are a retry).
+  4. **O** polls `getKeyRequests` until the request carries `publicKey` and `nonce`, recomputes the commitment and
+     compares it with **the one it kept at step 2** (not one read again: a server could swap both). A mismatch is
+     treated as "It's not me". Then it shows the number.
+  5. **Both show** `number = u32be(SHA-256("BelloHub key request number v1" ‖ requestId ‖ commitment ‖ pkN ‖ rN ‖ rO)[0..4]) mod 1 000 000`,
+     zero-padded to 6 digits (`requestId` as its 36 lower-case ASCII characters). N uses the `approverNonce` it
+     received; O uses its own `rO`. Test vector: `pkN` = 32 × 0x01, `rN` = 32 × 0x02, `rO` = 32 × 0x03,
+     `requestId` = `00000000-0000-4000-8000-000000000001` give `commitment` = `o9_AbWilHosGNoEP1C1ecOl-bfLiYgQdlV8LILJNNns`
+     and `878415` (`test/unit/keyRequests.test.ts`; reference code in `test/support/keyRequestNumber.ts`).
+
+  Why it holds: N's key and value are fixed (committed) before O picks `rO`, and `rO` is fixed before N reveals. A
+  server that puts its own key in front of O must commit to it before it sees `rO`, and the value it hands N instead
+  is chosen before it knows `pkN` and `rN`: the two numbers agree only by chance, once in a million, one try per
+  request, inside the request limits below. She sees two different numbers and taps "It's not me".
+  `test/integration/mdServer.test.ts` replays each substitution.
+- The request lives **10 minutes** (D343), checked at every read, join, reveal and answer; the cleanup job deletes it after.
   A device has one open request (a new one replaces it), an account at most 3 open (`RATE_LIMITED` above that).
   Rate limits: 5 an hour and 10 a day per account, 10 an hour per IP. A removed device gets `DEVICE_REMOVED`.
   `signedInWith` comes from the caller's ID token (`firebase.sign_in_provider`), never from the request; `model` is
@@ -1136,12 +1164,14 @@ How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por
 - **K6**: her other devices get one push, kind `keyRequest`, id `requestId`, `push.device.keyRequest` (section 7). It
   always rings, whatever her switches and quiet hours say (D346), and never goes to the asking device.
 - **K7-K10, her device** (registered in 6.6 and not removed; else `FORBIDDEN` / `DEVICE_REMOVED`) lists the open
-  requests with `getKeyRequests` (never its own), shows the number, and after Face ID calls `answerKeyRequest`:
-  `approve` with her vault seed sealed to `publicKey` (HPKE, docs/06 section 3.1; `ct` at most 256 characters, room
+  requests with `getKeyRequests` (never its own), joins, shows the number once the key is revealed and checked, and
+  after Face ID calls `answerKeyRequest`: `approve` (only the device that joined, `FORBIDDEN` from another; only
+  after the reveal, `CONFLICT` before) with her vault seed sealed to the revealed `publicKey` (HPKE, docs/06 section 3.1; `ct` at most 256 characters, room
   for a 32-byte seed and its tag, so **no record can travel this way**), or `refuse` ("It's not me"), which removes the
   asking device at once (`removeDevice`, 6.6). Answered once: `ALREADY_ANSWERED` after; `TOKEN_EXPIRED` after the 10
   minutes; `FORBIDDEN` from the asking device itself; `NOT_FOUND` for another account's request.
-- **K5, K20, K21, the new device** polls `getKeyRequest` (every few seconds; the owner-call rate allows it) until
+- **K5, K20, K21, the new device** polls `getKeyRequest` (every 2 seconds, so the number shows on both screens at about
+  the same moment; two devices polling stay well inside the owner-call rate of 120 a minute) until
   `approved` (with the envelope; an approved request stays 10 more minutes so the device can collect it), `refused`
   (it was removed: sign out, erase) or `expired`. Only the device that asked can read it (`NOT_FOUND` otherwise). The
   server relays an envelope it cannot open. The device keeps the seed only if it opens her existing records and its
@@ -1253,7 +1283,7 @@ Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice` `removeDevice`
-`createKeyRequest` `getKeyRequests` `getKeyRequest` `answerKeyRequest` `setSeedFingerprint`
+`createKeyRequest` `getKeyRequests` `getKeyRequest` `joinKeyRequest` `revealKeyRequest` `answerKeyRequest` `setSeedFingerprint`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

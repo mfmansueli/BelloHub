@@ -72,7 +72,7 @@ async function fillAccount(): Promise<{ aBooking: string; aToken: string; large:
   // WEB-05: an old link of a purged booking still leads to her page.
   await env.deps.db.collection('lapsedLinks').doc('hash-of-an-old-link').set({ slug: pro.slug, ownerUid: pro.uid, expiresAt: ts(Date.UTC(2027, 3, 1)) });
   // D346: a new device asking for her key (10 minutes; the deletion takes it at once).
-  await env.call(createKeyRequest, { deviceId: '00000000-0000-4000-8000-000000000002', publicKey: `${'Q'.repeat(42)}A`, model: 'iPhone17,1' }, ownerContext(pro.uid));
+  await env.call(createKeyRequest, { deviceId: '00000000-0000-4000-8000-000000000002', commitment: `${'Q'.repeat(42)}A`, model: 'iPhone17,1' }, ownerContext(pro.uid));
   return { aBooking: first.bookingId, aToken: first.manageToken, large: large.itemId };
 }
 

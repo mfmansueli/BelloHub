@@ -40,6 +40,8 @@ import { answerKeyRequest } from '../owner/answerKeyRequest.js';
 import { createKeyRequest } from '../owner/createKeyRequest.js';
 import { getKeyRequest } from '../owner/getKeyRequest.js';
 import { getKeyRequests } from '../owner/getKeyRequests.js';
+import { joinKeyRequest } from '../owner/joinKeyRequest.js';
+import { revealKeyRequest } from '../owner/revealKeyRequest.js';
 import { setSeedFingerprint } from '../owner/setSeedFingerprint.js';
 import { suggestBookingTime } from '../owner/suggestBookingTime.js';
 import { syncPlan } from '../owner/syncPlan.js';
@@ -81,7 +83,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, createFormLink, cancelFormLink, getFormLinkOpens, putConsentPages, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, removeDevice, setNotificationPrefs,
-  createKeyRequest, getKeyRequests, getKeyRequest, answerKeyRequest, setSeedFingerprint, deleteClientServerData,
+  createKeyRequest, getKeyRequests, getKeyRequest, joinKeyRequest, revealKeyRequest, answerKeyRequest, setSeedFingerprint, deleteClientServerData,
   previewAccountDeletion, deleteAccount
 ];
 

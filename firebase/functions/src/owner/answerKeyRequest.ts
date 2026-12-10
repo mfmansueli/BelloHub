@@ -11,8 +11,9 @@ import { dataOf, ms, refs, ts } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
 /**
- * K8-K10 (D343, D346): one of her other registered devices answers a request, once. Approve carries her vault seed sealed
- * to the asking device's public key (HPKE): the server keeps an envelope it cannot open until that device collects it
+ * K8-K10 (D343, D346, D348): one of her other registered devices answers a request, once. Approve comes only from the
+ * device that joined, after the asking device revealed its key (D348; CONFLICT before, FORBIDDEN from another device),
+ * and carries her vault seed sealed to that revealed public key (HPKE): the server keeps an envelope it cannot open until that device collects it
  * (the request then stays 10 more minutes). Refuse ("It's not me") removes the asking device at once (D345): no more
  * pushes, and its next registration answers DEVICE_REMOVED, so its app signs out.
  */
@@ -34,6 +35,10 @@ export const answerKeyRequest = defineUseCase({
       if (status === 'expired') throw new AppError('TOKEN_EXPIRED');
       if (status !== 'pending') throw new AppError('ALREADY_ANSWERED');
       const answered = { answeredBy: input.deviceId, answeredAt: ts(now) };
+      if (input.answer === 'approve') {
+        if (!doc.approverDeviceId || !doc.publicKey) throw new AppError('CONFLICT');
+        if (doc.approverDeviceId !== input.deviceId) throw new AppError('FORBIDDEN');
+      }
       if (input.answer === 'approve' && input.envelope) {
         tx.update(r.keyRequest(input.requestId), {
           ...answered,

@@ -1,6 +1,9 @@
 // Key requests (D343, D346): the shapes the functions hand out, and when a request still counts. Pure where it can be.
 
+import { createHash } from 'node:crypto';
+
 import { iso } from '../contracts/common.js';
+import { base64url, fromBase64url } from './crypto.js';
 import type { KeyRequestDoc } from './docs.js';
 import { ms } from './store.js';
 
@@ -21,14 +24,29 @@ export function signedInWith(provider: string | undefined): KeyRequestDoc['signe
   return 'other';
 }
 
-/** One open request as her other devices see it (K7). */
+const COMMITMENT_TAG = 'BelloHub key request commitment v1';
+
+/**
+ * D348: SHA-256(tag ‖ publicKey ‖ nonce) over the raw bytes (32 each), base64url. The server checks it at reveal as a
+ * courtesy; the check that protects her is the one her joined device makes against the commitment it kept itself.
+ */
+export function keyRequestCommitment(publicKey: string, nonce: string): string {
+  const key = fromBase64url(publicKey);
+  const value = fromBase64url(nonce);
+  if (key?.length !== 32 || value?.length !== 32) throw new Error('keyRequestCommitment: 32-byte values expected');
+  return base64url(createHash('sha256').update(COMMITMENT_TAG, 'ascii').update(key).update(value).digest());
+}
+
+/** One open request as her other devices see it (K7): the key and random value only once revealed (D348). */
 export function pendingView(id: string, doc: KeyRequestDoc) {
   return {
     requestId: id,
     deviceId: doc.deviceId,
     model: doc.model,
     signedInWith: doc.signedInWith,
-    publicKey: doc.publicKey,
+    commitment: doc.commitment,
+    ...(doc.approverDeviceId ? { joinedBy: doc.approverDeviceId } : {}),
+    ...(doc.publicKey && doc.nonce ? { publicKey: doc.publicKey, nonce: doc.nonce } : {}),
     createdAt: iso(ms(doc.createdAt)),
     expiresAt: iso(ms(doc.expiresAt))
   };

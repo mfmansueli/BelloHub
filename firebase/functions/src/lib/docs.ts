@@ -570,8 +570,16 @@ export interface KeyRequestDoc {
   deviceId: string;
   model: string;
   signedInWith: 'apple.com' | 'phone' | 'other';
-  /** Its temporary X25519 public key, base64url, byte for byte as sent. */
-  publicKey: string;
+  /** D348: SHA-256 over its temporary key and random value, sent first; the key itself comes later (`publicKey`). */
+  commitment: string;
+  /** D348: the device of hers that joined and its random value; only that device can approve. */
+  approverDeviceId?: string;
+  approverNonce?: string;
+  joinedAt?: Timestamp;
+  /** D348: its temporary X25519 public key and random value, base64url, byte for byte, revealed after the join. */
+  publicKey?: string;
+  nonce?: string;
+  revealedAt?: Timestamp;
   status: 'pending' | 'approved' | 'refused';
   createdAt: Timestamp;
   expiresAt: Timestamp;

@@ -12,10 +12,12 @@ import { runTransaction } from '../lib/tx.js';
 import { notifyOwner } from '../push/notifyOwner.js';
 
 /**
- * K4 (D343, D346): a device without her vault key asks her other devices for it. It posts a temporary X25519 public key;
- * both devices compute the 6 digits from the request id and that key, so a session thief posing as her new iPhone shows
- * another number (it cannot pick the id). A malicious server could still match the digits (docs/06 section 4.6). The request lives 10 minutes; a device has one at a time (a new one replaces it) and an account at most 3.
- * Her other devices get one generic push (`push.device.keyRequest`): the event only.
+ * K4 (D343, D346, D348): a device without her vault key asks her other devices for it. It posts only a commitment to a
+ * temporary X25519 public key and a random value; her other device joins with its own random value
+ * (`joinKeyRequest`), and only then does this device reveal the key (`revealKeyRequest`). Both show 6 digits from
+ * both random values, the key and the request id, so neither a session thief nor our own server can make them match
+ * (API.md 6.9, docs/06 section 4.6). The request lives 10 minutes; a device has one at a time (a new one replaces it)
+ * and an account at most 3. Her other devices get one generic push (`push.device.keyRequest`): the event only.
  */
 export const createKeyRequest = defineUseCase({
   name: 'createKeyRequest',
@@ -31,8 +33,6 @@ export const createKeyRequest = defineUseCase({
     await refuseRemovedDevice(deps, uid, input.deviceId);
     const r = refs(deps.db);
     const now = deps.now();
-    // The server picks the id after the caller committed to its public key: with an id of the caller's choosing, a session
-    // holder could read her open request (getKeyRequests) and try ids offline until its own number matched hers.
     const requestId = deps.random.uuid();
     const expiresAt = now + KEY_REQUEST_MINUTES * 60_000;
     await runTransaction(deps.db, async (tx) => {
@@ -49,7 +49,7 @@ export const createKeyRequest = defineUseCase({
         deviceId: input.deviceId,
         model: input.model,
         signedInWith: signedInWith(ctx.signInProvider),
-        publicKey: input.publicKey,
+        commitment: input.commitment,
         status: 'pending',
         createdAt: ts(now),
         expiresAt: ts(expiresAt)

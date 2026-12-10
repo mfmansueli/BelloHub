@@ -193,21 +193,25 @@ local-only erase cannot exist while the store syncs, since the next import would
 confirmation says so (`otherWorkspace.erase.confirmMessage`); the zone itself is left alone. Deleting one client's
 data deletes her items, mirrored the same way.
 
-### 4.6 Her key on a new device (multi-device step 6, D340-D347; server built, ships with W6)
+### 4.6 Her key on a new device (multi-device step 6, D340-D348; server built, ships with W6)
 
-- **Approval from a device she uses** (D343, D346): the new device posts a temporary X25519 public key in a key request
-  (10 minutes). Her other devices get one generic push (the event only); after Face ID one of them seals the **vault seed
+- **Approval from a device she uses** (D343, D346, D348): the new device asks with a key request (10 minutes) for a
+  temporary X25519 key pair it made. Her other devices get one generic push (the event only); after Face ID one of them seals the **vault seed
   and nothing else** to that key (HPKE, the suite of §3.1). The server keeps and relays an envelope it cannot open; its
   ciphertext is capped at 256 base64url characters, room for a 32-byte seed and its tag, so **no record, answer or photo
-  can travel this way**. Both devices show 6 digits derived from the request id and that public key, for comparing only;
-  the server picks the id after the device committed to its key, so a session thief posing as her new iPhone shows
-  another number. "It's not me" refuses and removes the asking device at once.
-- **Honest limit, like §6:** the number does not protect against our own server. A compromised server could make its
-  own key, try request ids (about a million hashes) until the digits match, get the seed from her approval and re-seal
-  it to the real new iPhone, and nothing would look wrong. The seed derives every inbox key (§4.1), so that server
-  could open every sealed envelope of hers, past and future, as well as the vault. Real protection needs a
-  commit-and-reveal step (her other device adds a value before the number is shown), which changes the approved canvas
-  (K4 shows the number only after her other device opened the request): the owner's decision, open.
+  can travel this way**. "It's not me" refuses and removes the asking device at once.
+- **The number, protected even from our own server** (D348, numeric comparison with a commitment, as in Bluetooth
+  pairing; exact bytes in API.md 6.9). The new device first sends only a commitment (a SHA-256 of its public key and a
+  random value); her other device, on opening the request, adds a random value of its own; only then does the new
+  device reveal its key and value, and her device checks them against the commitment it kept. Both show 6 digits from
+  the key, both random values and the request id, for comparing only (never typed). **What is protected now:** a
+  session thief, and a compromised Bello Hub server too, cannot make the two numbers match: whoever sits in the middle
+  has to fix its key before seeing her device's value, and pick the value shown on the new device before seeing that
+  device's key, so a swap matches once in a million, one try per request, inside the request limits. A mismatch is
+  "It's not me", and the seed is never sealed to a key she did not compare. **What is not:** the server can still
+  refuse to relay (she waits, or uses the recovery key), and the protection holds only if she really compares the
+  numbers; the screens say so ("If it's different, tap “It's not me”"). The seed derives every inbox key (§4.1), so
+  this check guards the vault and every sealed envelope of hers.
 - **One key per account** (plan option A): the account keeps a seed fingerprint (a SHA-256 the app computes, never the
   key). A device whose key has another fingerprint seals, files and publishes nothing and waits for the right key;
   replacing the fingerprint (K23, "Start with a new key") needs a sign-in of the last 5 minutes.
@@ -217,8 +221,7 @@ data deletes her items, mirrored the same way.
 - **Remove device** (D342, D345): no more pushes at once; its app signs out and erases its copy of the records at its
   next call. The vault key is not changed. Limit: Firebase Auth has no session per device, so the sign-out is done by
   that app; a lost or stolen iPhone is locked or erased through Find My.
-- **Left for the build:** the BREACH-PLAN entry for this transfer path (plan option B), the commit-and-reveal decision
-  above, and the app side (W6).
+- **Left for the build:** the BREACH-PLAN entry for this transfer path (plan option B) and the app side (W6).
 
 ## 5. Authentication and sessions
 

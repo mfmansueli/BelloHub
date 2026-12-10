@@ -69,10 +69,9 @@ The why behind the English master in `md-step6-strings-draft.json`. Sources: the
   - `ALREADY_ANSWERED` reuses `inbox.answeredElsewhere`.
 
 ## For the owner or W6, not decided here
-- **"Bello Hub can't see it" / "never sees it"** (K7 footer, K11 point 3, K22). These are kept as approved on the
-  canvas. But docs/06 4.6 records the approval number's honest limit: it does not protect against a malicious server.
-  The key stays unreadable to us in transit, so the line is true as written. Whether it needs a qualifier is a security
-  claim for the owner.
+- **"Bello Hub can't see it" / "never sees it"** (K7 footer, K11 point 3, K22). Kept as approved on the canvas. Since
+  D348 the approval number holds against a compromised server too (docs/06 4.6), so the line needs no qualifier, as
+  long as she compares the numbers.
 - **"Erases its copy when it next opens"** (K17, K18, D342) really means when it next opens *and reaches the server*
   (`registerDevice` at launch). A phone kept offline keeps its sealed copy; Find My is the real answer, and K17 points
   there.
@@ -82,3 +81,27 @@ The why behind the English master in `md-step6-strings-draft.json`. Sources: the
   with your phone number", not which number.
 - **Apple names** (iCloud Keychain, Passwords, Find My, Apple Account) have no glossary rows. The translator needs
   Apple's exact localized names per market in W6.
+
+## W6: the number with a commitment (D348, server agent, 2026-12-10)
+The owner chose the protection for the 6-digit number (D348, API.md 6.9). What changes on the screens, for the W6 build
+and the copywriter pass (the five new keys in the draft are marked "Draft by the server agent for D348"):
+- **K4, the new iPhone, opens with no number.** It first says to open Bello Hub on her other device
+  (`deviceAccess.approve.openOther`, status `deviceAccess.approve.waitingForOther`). The number cannot exist yet: it
+  needs a random value from her other device. `deviceAccess.approve.message` ("You'll see a request with this
+  number") shows only once the number is there; the copywriter may merge the two.
+- **The number appears on both screens at the same moment, like pairing AirPods.** When she taps the push (or opens
+  the app) on her other device, it joins at once; the new iPhone reveals its key within a poll (every 2 seconds) and
+  both screens fill in together. Her device shows `deviceApproval.gettingNumber` for that second or two, never an
+  empty sheet. No extra tap: opening the request is the join.
+- **If 10 minutes pass, one button asks again** (K20). With no number ever shown (she never opened the request on the
+  other device), the button is `deviceAccess.expired.askAgain` and the "Expired" badge has no number to sit on; after
+  a number was shown, today's "Get a new number" still reads right. The copywriter may settle on one label for both;
+  `deviceApproval.expired` names that button and must follow.
+- **A failed check is "It's not me", done for her.** If the revealed key does not match what the new device promised
+  (only a tampered server can cause it), her device refuses the request on its own and says so
+  (`deviceApproval.checkFailed`). No question to answer.
+- **Another device of hers already opened it** (she opened the push on her iPad and her iPhone): the second one shows
+  `inbox.answeredElsewhere` and keeps "It's not me".
+- **Still as easy for someone new to apps.** Same steps as the approved canvas: open Bello Hub on the other device,
+  compare the two numbers, approve with Face ID. Nothing to type, nothing new to learn; the order changes only in
+  that the number shows after she opens the request, which is when she looks for it anyway.

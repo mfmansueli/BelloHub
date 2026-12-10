@@ -100,7 +100,7 @@ service cloud.firestore {
     }
 
     // No client access, ever: slugs, availability, intakeForms, businessLocations, holds, portal, contacts, calendarLocks, emailCodes,
-    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks, keyRequests (D346: read through getKeyRequest(s)) and devices/{uid}/removed
+    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks, keyRequests (D346, D348: read through getKeyRequest(s)) and devices/{uid}/removed
     // (D345). They fall under the default deny above and are listed here so a
     // reader (and the test) sees that the omission is on purpose.
   }
