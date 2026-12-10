@@ -75,9 +75,22 @@ extension FormSendViewModel {
         guard let link else { return }
         Task {
             await recordShare(of: link, via: FormLinkChannel(sent))
-            // A share that was not kept stays on screen to say so; otherwise the sheet's work is done (D220).
-            if errorMessage == nil { markSent() }
+            // A share that was not kept shows its status to say so; otherwise the sheet's work is done (D220).
+            if errorMessage == nil { markSent() } else { reveal(link) }
         }
+    }
+
+    /// Her chat opens straight from the list, so no "link ready" screen flashes on the way (D220): the link's status
+    /// only shows when the chat did not open. When it opened, `didSend` keeps how it left and closes the sheet.
+    func openChat(with made: FormLink) async {
+        sendingLinkID = made.id
+        await loadAddressAsync()
+        guard let message else {
+            reveal(made)
+            return
+        }
+        await sender.sendAsync(message.text, to: recipient)
+        if sender.chatsFailed { reveal(made) }
     }
 
     /// Kept, or said: the steps under it would go on saying it was not sent.
