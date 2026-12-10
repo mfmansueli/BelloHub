@@ -170,8 +170,7 @@
             }
           },
           "required": [
-            "token",
-            "email"
+            "token"
           ],
           "additionalProperties": false
         }
@@ -6939,6 +6938,10 @@
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+        },
         "email": {
           "type": "string",
           "maxLength": 254,
@@ -6948,11 +6951,20 @@
         "code": {
           "type": "string",
           "pattern": "^\\d{6}$"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "booking",
+            "find"
+          ]
         }
       },
       "required": [
+        "slug",
         "email",
-        "code"
+        "code",
+        "purpose"
       ],
       "additionalProperties": false
     },
