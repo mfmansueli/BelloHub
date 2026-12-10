@@ -53,6 +53,8 @@ final class FormSendViewModel {
     let context: FormSendContext
     /// Her chat opened with the link, or she shared it: the sheet closes, there is no "link ready" screen (D220).
     private(set) var hasSent = false
+    /// The link just made, on its way to her chat: the list stays on screen until the chat opens (D220).
+    var sendingLinkID: UUID?
     /// The client's visits still to come (D188, H2.2), soonest first.
     var visits: [Appointment] = []
     /// The visit the link goes to; nil for none. Starts on the next one.
@@ -264,9 +266,18 @@ final class FormSendViewModel {
         do {
             let made = try await links.create(for: clientID, target: choice.target, visit: chosenVisit)
             problem = nil
-            show(made, reused: wasOpen)
-            await loadAddressAsync()
-            if !wasOpen, let message { await sender.sendAsync(message.text, to: recipient) }
+            // A new link with a chat to open goes there from the list. One already open is only shown; with no
+            // number the share sheet is shown from the status, which stays on the link until she shares (D220).
+            guard !wasOpen, case .chat = sender.main(for: recipient) else {
+                show(made, reused: wasOpen)
+                await loadAddressAsync()
+                if !wasOpen, let message { await sender.sendAsync(message.text, to: recipient) }
+                return
+            }
+            reusedOpenLink = false
+            address = nil
+            errorMessage = nil
+            await openChat(with: made)
         } catch {
             if error == .needsPro { showsPro = true } else { problem = Self.problem(for: error) }
         }
@@ -275,6 +286,13 @@ final class FormSendViewModel {
     /// The link left this iPhone: the sheet closes.
     func markSent() {
         hasSent = true
+    }
+
+    /// Shows the status of a link that was on its way to her chat and did not get there (no chat app opened, its
+    /// address did not come, or the share was not kept), keeping its address and what went wrong.
+    func reveal(_ link: FormLink) {
+        sendingLinkID = nil
+        phase = .link(link.id)
     }
 
     /// Back from a link to the list (to send another form).
@@ -289,6 +307,7 @@ final class FormSendViewModel {
     // MARK: - Private
 
     private func show(_ link: FormLink, reused: Bool) {
+        sendingLinkID = nil
         reusedOpenLink = reused
         address = nil
         errorMessage = nil
