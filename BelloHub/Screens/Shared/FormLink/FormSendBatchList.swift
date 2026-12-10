@@ -44,7 +44,7 @@ struct FormSendBatchList: View {
         .buttonStyle(.belloRow)
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
-        .accessibilityIdentifier("formSend.batch.choice.\(choice.target.isHealth ? "health" : choice.id)")
+        .accessibilityIdentifier("formSend.choice.\(choice.target.isHealth ? "health" : choice.id)")
     }
 
     /// "Other": the rest of her forms and consents.

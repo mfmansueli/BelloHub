@@ -1489,11 +1489,12 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 
 - **Send several from the record (F8a, D250).** From a client's record the send sheet is "Send to Ana" with one
   section, "What" (`formSend.batch`): a native list with check marks (`ChoiceMark`, rows
-  `formSend.batch.choice.<health|id>`). The health form and the chosen service's suggested consent start ticked when
+  `formSend.choice.<health|id>`, the same ids as the one-form list). The health form and the chosen service's suggested consent start ticked when
   `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail); "Other" (`formSend.batch.other`) shows
   every other form and consent. The visit row, the message preview (one greeting, then one line per item with its link)
   and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
-  Nothing is sent when one link fails (the notice says why). `Screens/Shared/FormLink/FormSendBatchList`,
+  Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status; with
+  several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendBatchList`,
   `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
 - **Suggested in services (F6, D251).** A consent's page lists, under "Suggested in services" (`formPage.suggestedIn`),
   the services whose suggested consent it is, sorted by name, "Turned off" under a service that is off; each row opens
