@@ -25,7 +25,7 @@ Refined the same day after the owner's review: one amber "Sem valor" chip; no dr
 | 3. Editor: options and the rest | E7 options, E8 new option, E10 the rest of the form, E11 "Adicionar ao serviço", E13 errors, E14 discard, E16 delete with future visits | With options, the value moves to each option and the card reads "A partir de" from the lowest one. Only what exists is drawn: options and extra time come in through an Add. Contraindications become a value on the row instead of capsules. Delete gains "Desativar em vez disso". |
 | 4. Categories, package, add-on | C5, C4, P0 today, P1, P2, A1 | The Categories screen (C1) is gone. C5: with a single category (D181 hides the title, so no "···"), rename and delete live in the editor's Categoria list. C4: the delete confirmation, now from the block menu. The package uses the same price card. The add-on is opened from the list; its preview becomes the "Na página" line, and its Save moves to the corner. |
 | 5. Onboarding | O1, O2 today, O3, O4 | Fast, with no warning tone (owner, 2026-12-10). O1: one tap picks, one calm line ("Valores e detalhes você ajusta depois, em Serviços."), the pencil stays. O3: name, duration and category (list with a check) only; the suggestion's defaults (follow-up, photos, aftercare, "Mostrar valor" with no value) apply silently. O4: Services reads as the next step ("Defina os valores antes de entrar no ar"), neutral, with no chip; Começar stays free. |
-| 6. Booking page and Home | B1 today, B2, B3, B4, B5, B6, B7, H1 today, H2 | "Ver o que falta" scrolls to the list and highlights what is missing (approved 2026-12-10). The services row reads as a review: "Defina os valores dos seus serviços" plus the "Sem valor" chip. Home H2: "Definir valores" opens Services (L3) when that is all that is missing. |
+| 6. Booking page and Home | B1 today, B2, B3, B4, B5, B6, B7, H1 today, H2 | "Entrar no ar" never changes (owner, 2026-12-10): same words and style, never disabled. With something required missing, a tap validates in place like a form's submit: no publish, no jump; it scrolls to "Antes de entrar no ar", lights up what is missing (2 s outline; Reduce Motion: no animation, outline stays) and shows one warning line above the list, "Falta 1 item / Faltam 2 itens para entrar no ar", which VoiceOver announces before moving focus to the first missing row. No toast. A quiet borderless "Ver o que falta" link under the page status lets her look first (B2, B3, B4). The services row reads as a review: "Defina os valores dos seus serviços" plus the "Sem valor" chip. Home H2: "Definir valores" opens Services (L3) when that is all that is missing; the Home card can name the next step because it is a notice, not the publish control. |
 | 7. Client's web page | W1 to W5 | Unchanged, except that a service in Mostrar / A partir de with no value no longer reaches the page (decision 1). |
 | 8. Inside the app | N1 | The one service chooser. It never warns about price; only the price words change. |
 
@@ -39,7 +39,7 @@ Not drawn on purpose: the Packages block inside the Services list (its rows look
 ## Gaps against the standard (fixed in the drawing)
 
 1. The price sat three cards away from how it shows. The package put the value before the mode. *Not carried to onboarding:* the shared price card. The owner wants onboarding fast (pick with the basics, no price); the card lives in the editor and the package, and the values are reviewed in Services before going online (O3, L3).
-2. No reason was given. With active services that have no price, Booking page marked Services "4 serviços · Obrigatório" without saying why: the row counts active services, while the rule counts priced ones. Ready showed Services as done, Home said only "Faltam alguns itens", and "Entrar no ar" sent her to another screen.
+2. No reason was given. With active services that have no price, Booking page marked Services "4 serviços · Obrigatório" without saying why: the row counts active services, while the rule counts priced ones. Ready showed Services as done, Home said only "Faltam alguns itens", and "Entrar no ar" sent her to another screen (now it stays and validates in place).
 3. The list and the editors were on a plain background, not the mist.
 4. The list had two controls in the corner (Edit and +).
 5. Capsules and colour: the "Desativado" badge becomes a grey line (her own choice); what is missing gets one chip, the amber "Sem valor", never red (red is errors and expired); contraindication chips in a row become a value on the row.
@@ -79,7 +79,7 @@ One per row: the existing amber warn chip (`.chip.warn`) with exclamationmark.ci
   - The list gains a "···" menu per category (with matching accessibility actions on the header), the Add-ons block and "Novo adicional"; `ServiceCategoriesView`, the Add-ons screen and the Produtos row leave Services. Tapping a "Sem valor" row opens the editor with the value field focused.
   - `GoOnlineMinimums.bookable` changes (decision 2), and `PublishPayloads` treats Mostrar / A partir de with no value as switched off (decision 1).
   - `BookingReadiness` gives the reason (none, all off, no value).
-  - `BookingLinkCard` gets "Ver o que falta" with scroll and highlight. With Reduce Motion it doesn't animate, and
+  - `BookingLinkCard` keeps "Entrar no ar"; with something missing it validates (scroll, highlight, one inline line, VoiceOver announcement) and gains a borderless "Ver o que falta" link. With Reduce Motion it doesn't animate, and
     VoiceOver focus moves to the first missing row.
   - `HomePageOfflineCard` gives the reason and the same action.
   - The list gets one Add and "Reordenar" in the long-press menu.
@@ -88,5 +88,5 @@ One per row: the existing amber warn chip (`.chip.warn`) with exclamationmark.ci
   - Then DESIGN.md, the snapshot suites for the rows, and the UI tests of each flow.
 - **Web:** nothing is required. The page already renders a service with no price and never receives `hide`.
 - **Server:** nothing. The contract already has an optional price.
-- **Copy:** the four modes and their lines, "Falta o valor", "Sem valor", "Ver o que falta", "Definir valores", "Defina os valores…", L3's invitation, the category menu, the readiness reasons, "Adicionar ao
+- **Copy:** the four modes and their lines, "Falta o valor", "Sem valor", "Ver o que falta", "Falta 1 item / Faltam N itens para entrar no ar", "Definir valores", "Defina os valores…", L3's invitation, the category menu, the readiness reasons, "Adicionar ao
   serviço" and "Desativar em vez disso" go to the copywriter and translator (14 localizations) before building.
