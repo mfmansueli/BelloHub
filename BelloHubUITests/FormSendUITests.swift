@@ -153,7 +153,9 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(health.isSelected, "the due health form does not start ticked")
         XCTAssertTrue(consent.isSelected, "the suggested consent does not start ticked")
         XCTAssertTrue(consent.label.contains("Suggested"), consent.label)
-        XCTAssertTrue(app.element("formSend.message").exists, "no message before the links")
+        // D264: one line says the message opens ready in her chat; no bubble between the list and Send.
+        XCTAssertTrue(app.element("formSend.batch.messageNote").exists, "no line about the message")
+        XCTAssertFalse(app.element("formSend.message").exists, "the message bubble is back")
         app.tapButton("formSend.batch.other")
         XCTAssertTrue(app.buttons["formSend.create.blank"].waitToExist(timeout: 5) || app.scrollUntilExists(
             app.buttons["formSend.create.blank"]

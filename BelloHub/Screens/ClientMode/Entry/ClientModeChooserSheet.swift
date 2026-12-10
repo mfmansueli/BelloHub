@@ -15,6 +15,8 @@ struct ClientModeChooserSheet: View {
     let kind: CustomFormKind
     @State private var request: ClientModeRequest?
     @State private var showsPro = false
+    /// Her health form ready to hand over, read when the sheet opens; nil hides the row (no health form, vault closed).
+    @State private var healthRequest: ClientModeRequest?
     @Environment(FormsService.self) private var forms
     @Environment(VaultService.self) private var vault: VaultService?
     @Environment(FormLinkService.self) private var links: FormLinkService?
@@ -25,7 +27,7 @@ struct ClientModeChooserSheet: View {
     private var offered: [CustomForm] { ClientModeEntryRules.offered(forms.forms, kind: kind) }
 
     /// Her health form is a form of questions she can hand over too; consents stay consents.
-    private var offersHealth: Bool { kind == .questions && vault != nil && links != nil }
+    private var offersHealth: Bool { kind == .questions && healthRequest != nil }
 
     var body: some View {
         NavigationStack {
@@ -40,7 +42,10 @@ struct ClientModeChooserSheet: View {
                     }
                 }
         }
-        .task { if !forms.hasLoaded { try? await forms.load() } }
+        .task {
+            if !forms.hasLoaded { try? await forms.load() }
+            await readHealth()
+        }
         .clientMode($request) { _ in dismiss() }
         .belloSheet(isPresented: $showsPro) { FormsProSheet() }
     }
@@ -105,13 +110,15 @@ struct ClientModeChooserSheet: View {
 
     /// Free, like the health form: no plan rule.
     private func pickHealth() {
-        guard let vault, let links else { return }
-        Task {
-            request = await ClientModeHealthStart.request(
-                clientID: clientID, clientName: clientName, source: HealthUpdateSource(vault: vault, links: links),
-                professions: profile?.profile?.professions ?? [], locale: locale
-            )
-        }
+        request = healthRequest
+    }
+
+    private func readHealth() async {
+        guard kind == .questions, let vault, let links else { return }
+        healthRequest = await ClientModeHealthStart.request(
+            clientID: clientID, clientName: clientName, source: HealthUpdateSource(vault: vault, links: links),
+            professions: profile?.profile?.professions ?? [], locale: locale
+        )
     }
 
     private func pick(_ form: CustomForm) {

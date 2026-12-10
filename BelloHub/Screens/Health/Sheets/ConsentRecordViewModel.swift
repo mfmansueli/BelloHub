@@ -114,9 +114,10 @@ final class ConsentRecordViewModel: Identifiable {
 
     // MARK: - Which consent
 
-    /// The consent this paper is, nil when it is none of hers.
+    /// The consent this paper is, nil when it is none of hers. A health form is never tied (`ConsentRecordRules.record`),
+    /// so with that kind the Signed switch comes back.
     var chosenConsentID: UUID? {
-        get { draft.consentFormID }
+        get { draft.kind == .healthForm ? nil : draft.consentFormID }
         set { ConsentRecordRules.choose(consents.first { $0.formID == newValue }, in: &draft, consents: consents) }
     }
 

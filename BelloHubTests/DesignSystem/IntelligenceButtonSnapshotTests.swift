@@ -23,6 +23,12 @@ struct IntelligenceButtonSnapshotTests {
             .state("without Apple Intelligence") { context in
                 door(title: context.string("formsStart.ownForm"), showsIntelligence: false)
             }
+            .state("with its line, with Apple Intelligence") { context in
+                door(
+                    title: context.string("formsStart.ownForm"), detail: context.string("formsStart.ownForm.detail"),
+                    showsIntelligence: true
+                )
+            }
             .state("with Apple Intelligence, Reduce Motion") { context in
                 door(title: context.string("formsStart.ownForm"), showsIntelligence: true)
                     .environment(\.isMotionDisabled, true)
@@ -31,9 +37,9 @@ struct IntelligenceButtonSnapshotTests {
     }
 
     /// The face as `IntelligenceButton` shows it: the label, the turning border and the shine.
-    private func door(title: String, showsIntelligence: Bool) -> some View {
+    private func door(title: String, detail: String? = nil, showsIntelligence: Bool) -> some View {
         let shape = RoundedRectangle(cornerRadius: Radius.button, style: .continuous)
-        return IntelligenceButtonLabel(title: title, showsIntelligence: showsIntelligence)
+        return IntelligenceButtonLabel(title: title, detail: detail, showsIntelligence: showsIntelligence)
             .rotatingGradientBorder(
                 in: shape, colors: IntelligencePalette.colors, glow: IntelligencePalette.glow,
                 isActive: showsIntelligence

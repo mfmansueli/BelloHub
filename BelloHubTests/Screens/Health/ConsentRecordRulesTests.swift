@@ -94,6 +94,12 @@ struct ConsentRecordRulesTests {
         ConsentRecordRules.choose(peel, in: &draft, consents: [peel, laser])
         #expect(draft.consentFormID == peel.formID && draft.textVersion == 3 && draft.isSigned)
         #expect(draft.kind == .treatment && draft.label == "Peel consent")
+        var asHealthForm = draft
+        asHealthForm.kind = .healthForm
+        let untied = ConsentRecordRules.record(
+            from: asHealthForm, clientID: clientID, id: UUID(), createdAt: TestClock.now, now: TestClock.now
+        )
+        #expect(untied.consentFormID == nil && untied.textVersion == nil, "a health form is never tied")
         ConsentRecordRules.choose(laser, in: &draft, consents: [peel, laser])
         #expect(draft.label == "Laser consent", "a name that was the consent's follows the new one")
         draft.label = "Laser, both arms"

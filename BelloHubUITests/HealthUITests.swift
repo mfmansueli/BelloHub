@@ -50,9 +50,9 @@ final class HealthUITests: XCTestCase {
         app.typeIntoField("Inner arm", identifier: "patch.areaField")
         app.dismissKeyboard()
         app.chooseSegment("patch.hoursPicker", index: 1) // 48 h
-        // No result is chosen for her (CLI-05): the sheet waits for the one she saw.
-        XCTAssertTrue(app.element("patch.result.choose").exists)
-        XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs the result she saw")
+        // A new test starts on "See later" with its reminder time (D265), never on a result she did not pick (CLI-05).
+        XCTAssertTrue(app.element("patch.reminder").exists, "no reminder time on See later")
+        XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled, "See later saves once the product is there")
         // The result is the shared segmented choice (SEG-1): "See later" first (D188), so option 2 is "Mild reaction".
         app.chooseSegment("patch.resultPicker", index: 2)
         XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled)
