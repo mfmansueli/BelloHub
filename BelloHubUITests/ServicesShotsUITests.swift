@@ -28,17 +28,11 @@ final class ServicesShotsUITests: XCTestCase {
         locales = environment["SHOTS_LOCALES"]?.split(separator: ",").map(String.init) ?? ["pt-BR"]
     }
 
-    func testServicesShots() {
-        for locale in locales {
-            for theme in ["light", "dark"] {
-                let prefix = "\(locale)-\(theme)"
-                pricesTour(locale: locale, theme: theme, prefix: prefix)
-                listTour(locale: locale, theme: theme, prefix: prefix)
-                bookingTour(locale: locale, theme: theme, prefix: prefix)
-                setupTour(locale: locale, theme: theme, prefix: prefix)
-            }
-        }
-    }
+    // One test per tour, so each stays inside the plan's time allowance.
+    func testPricesShots() { everyLook(pricesTour) }
+    func testListShots() { everyLook(listTour) }
+    func testBookingShots() { everyLook(bookingTour) }
+    func testSetupShots() { everyLook(setupTour) }
 
     // MARK: - Tours
 
@@ -109,7 +103,7 @@ final class ServicesShotsUITests: XCTestCase {
     /// E1 (a new service), E7 (options, one without a value), E14 (discard).
     private func newServiceShots(_ app: XCUIApplication, _ prefix: String) {
         if app.textFields["serviceEditor.nameField"].waitToExist(timeout: 5) {
-            save(app, "\(prefix)-E1-new-service")
+            saveScreen(app, "\(prefix)-E1-new-service")
             app.type("Laser", intoField: "serviceEditor.nameField")
             app.scrollToAndTap("serviceEditor.addToMenu")
             app.tapButton("serviceEditor.addTo.options")
@@ -195,6 +189,12 @@ final class ServicesShotsUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private func everyLook(_ tour: (String, String, String) -> Void) {
+        for locale in locales {
+            for theme in ["light", "dark"] { tour(locale, theme, "\(locale)-\(theme)") }
+        }
+    }
 
     private func launch(locale: String, theme: String, seed: String, extra: [String] = []) -> XCUIApplication {
         XCUIApplication.launchedForUITests(
