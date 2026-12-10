@@ -5,14 +5,18 @@
 
 import SwiftUI
 
-/// The forms to choose from (D188, A4; canvas formularios-refino item 5): "Recently sent" first,
-/// the forms she sent most
-/// recently, then "All", each a card with a row and its circle (the one she just made first, with "New"); at the end
-/// "Or create one now", Blank or From a template, without another sheet in between. With nothing sent yet it is one
+/// The forms to choose from (D188, A4; canvas formularios-refino item 5): "Recently sent" first, the forms she sent
+/// most recently, then "All", each a card with a row and its circle (the one she just made first, with "New"); at the
+/// end "Or create one now", Blank or From a template, without another sheet in between. With nothing sent yet it is one
 /// card.
+///
+/// `ticks`: the record's Send of several (F8a, D250). Each row has a tick instead of a circle. What the client needs
+/// starts ticked and shows alone, the service's consent with "Suggested for the service" under it; "Other" opens the
+/// whole list above, "Or create one now" too, and a form made there comes back ticked.
 struct FormSendFormList: View {
     @Bindable var viewModel: FormSendViewModel
     let offersNewForm: Bool
+    var ticks = false
 
     @Environment(\.locale) private var locale
 
@@ -22,6 +26,25 @@ struct FormSendFormList: View {
 
     @ViewBuilder
     private var list: some View {
+        if ticks, viewModel.showsTickedFirst || viewModel.recentChoices.isEmpty {
+            SectionHeader(title: "formSend.batch.what")
+        }
+        if ticks, viewModel.showsTickedFirst { tickedFirst } else { whole }
+    }
+
+    /// F8a: what the client needs, ticked, then "Other".
+    private var tickedFirst: some View {
+        ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
+            ForEach(viewModel.batchChoices) { choiceRow($0) }
+            if viewModel.offersOther { other }
+        }
+        .environment(\.isOnMist, false)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("formSend.batch")
+    }
+
+    @ViewBuilder
+    private var whole: some View {
         if viewModel.choices.isEmpty, !viewModel.formsFailed {
             // Asking for a signature lists her consents only: with none yet it says so in its own words.
             let isSignature = viewModel.purpose == .signature
@@ -58,13 +81,10 @@ struct FormSendFormList: View {
     }
 
     private func choiceRow(_ choice: FormSendChoice) -> some View {
-        let isOn = viewModel.selectedID == choice.id
-        return Button { viewModel.select(choice) } label: {
-            FormSendRow(
-                title: title(of: choice), details: Text(verbatim: FormLinkWords.details(of: choice, locale: locale)),
-                wordIsTag: !choice.needsPro
-            ) {
-                ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
+        let isOn = ticks ? viewModel.ticked.contains(choice.id) : viewModel.selectedID == choice.id
+        return Button { if ticks { viewModel.toggle(choice) } else { viewModel.select(choice) } } label: {
+            FormSendRow(title: title(of: choice), details: details(of: choice), wordIsTag: !choice.needsPro) {
+                ChoiceMark(kind: ticks ? .any : .one, isOn: isOn, size: FormSendRowMetrics.mark)
             } word: {
                 if choice.needsPro {
                     proBadge
@@ -77,6 +97,19 @@ struct FormSendFormList: View {
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier("formSend.choice.\(choice.target.isHealth ? "health" : choice.id)")
+    }
+
+    /// "Other": the rest of her forms and consents.
+    private var other: some View {
+        Button { viewModel.showEveryChoice() } label: {
+            FormSendRow(title: Text("formSend.batch.other"), details: Text("formSend.batch.other.detail")) {
+                IconTile(icon: .plus, area: .forms)
+            } word: {
+                EmptyView()
+            }
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityIdentifier("formSend.batch.other")
     }
 
     private var noMatch: some View {
@@ -130,6 +163,16 @@ struct FormSendFormList: View {
     private func title(of choice: FormSendChoice) -> Text {
         guard let title = choice.title else { return Text("formSend.choice.health") }
         return Text(verbatim: title)
+    }
+
+    /// "Suggested for the service" on the service's consent when she ticks several; the version and count otherwise.
+    private func details(of choice: FormSendChoice) -> Text {
+        let words = FormLinkWords.details(of: choice, locale: locale)
+        guard ticks, viewModel.isSuggested(choice) else { return Text(verbatim: words) }
+        let suggested = LocalizedStringResource("formSend.batch.suggested").resolved(in: locale)
+        return Text(spoken: LocalizedStringResource(
+            "formSend.batch.suggestedLine", defaultValue: "\(suggested) · \(words)"
+        ), locale: locale)
     }
 
     /// "Pro" with its lock: the tap asks for Pro.

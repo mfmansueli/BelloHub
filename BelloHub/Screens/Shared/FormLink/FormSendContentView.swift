@@ -162,7 +162,7 @@ struct FormSendContentView<NewForm: View>: View {
             if viewModel.isBatch { batch } else { single }
         }
         .accessibilityIdentifier("formSend.choose")
-        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch && !viewModel.isBatch)
+        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch && !viewModel.showsTickedFirst)
         .safeAreaInset(edge: .bottom) { createButton }
     }
 
@@ -175,8 +175,10 @@ struct FormSendContentView<NewForm: View>: View {
             }
             FormSendFormsNotice(viewModel: viewModel)
                 .padding(.top, Spacing.sm)
-            FormSendBatchList(viewModel: viewModel)
-                .disabled(viewModel.isWorking)
+            FormSendFormList(
+                viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms, ticks: true
+            )
+            .disabled(viewModel.isWorking)
             if let problem = viewModel.problem {
                 FormSendProblemNotice(problem: problem) { fix = $0 }
                     .padding(.top, Spacing.row)

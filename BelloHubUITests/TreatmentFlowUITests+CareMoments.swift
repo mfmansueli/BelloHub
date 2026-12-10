@@ -23,6 +23,18 @@ extension TreatmentFlowUITests {
         XCTAssertTrue(app.buttons["treatmentFlow.form.saveButton"].isEnabled, "the suggestion blocks the visit")
     }
 
+    /// P9 (F15a, D252): her health form is 8 months old, so Before you start offers Update here, which hands the iPhone
+    /// to the client on the health form.
+    func testUpdateHereOpensTheHealthFormInClientMode() {
+        let app = XCUIApplication.launchedOnTreatmentFlow(extraArguments: ["-uiClientMode", "-uiCareMoments"])
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        let update = app.buttons["visitForm.care.health.updateHere"]
+        XCTAssertTrue(update.waitToExist(timeout: 15) || app.scrollUntilExists(update), "no Update here")
+        app.scrollUntilHittable(update)
+        update.tap()
+        XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
+    }
+
     /// P8 (F14, D248): with a form that asks for photos, What now plans the follow-up photos on the day she picks.
     func testWhatNowPlansTheFollowUpPhotos() {
         let app = XCUIApplication.launchedOnTreatmentFlow(extraArguments: ["-uiClientMode", "-uiCareMoments"])

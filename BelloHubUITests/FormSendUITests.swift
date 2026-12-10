@@ -73,6 +73,7 @@ final class FormSendUITests: XCTestCase {
 
     func testANewFormMadeFromTheSheetComesBackChosen() {
         let app = launchedOnChoice(arguments: ["-uiPlan", "active"])
+        app.openOtherFormChoices()
         app.tapButton("formSend.create.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
@@ -139,7 +140,9 @@ final class FormSendUITests: XCTestCase {
     func testTheRecordSendTicksWhatTheVisitNeedsAndSendsThemTogether() {
         let app = XCUIApplication.launchedForUITests(
             locale: "en",
-            arguments: XCUIApplication.boardArguments("plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active"])
+            arguments: XCUIApplication.boardArguments(
+                "plain", ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active", "-uiInbox", "fixtures"]
+            )
         )
         app.openBoardClient("Renata")
         app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.batch")
@@ -152,8 +155,11 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(consent.label.contains("Suggested"), consent.label)
         XCTAssertTrue(app.element("formSend.message").exists, "no message before the links")
         app.tapButton("formSend.batch.other")
-        XCTAssertTrue(app.button(withPrefix: "formSend.choice.").waitToExist(timeout: 5))
+        XCTAssertTrue(app.buttons["formSend.create.blank"].waitToExist(timeout: 5) || app.scrollUntilExists(
+            app.buttons["formSend.create.blank"]
+        ), "Other does not open the whole list")
         XCTAssertFalse(app.buttons["formSend.batch.other"].exists, "Other stays after opening the rest")
+        XCTAssertTrue(health.isSelected && consent.isSelected, "opening the rest changed the ticks")
         app.tapButton("formSend.createLinkButton")
         app.expectFormLinkSent()
     }

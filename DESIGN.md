@@ -1489,12 +1489,14 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 
 - **Send several from the record (F8a, D250).** From a client's record the send sheet is "Send to Ana" with one
   section, "What" (`formSend.batch`): a native list with check marks (`ChoiceMark`, rows
-  `formSend.choice.<health|id>`, the same ids as the one-form list). The health form and the chosen service's suggested consent start ticked when
-  `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail); "Other" (`formSend.batch.other`) shows
-  every other form and consent. The visit row, the message preview (one greeting, then one line per item with its link)
+  `formSend.choice.<health|id>`, the same ids as the one-form list). The health form and the chosen service's
+  suggested consent start ticked when `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail)
+  and show alone; a row she unticks stays. "Other" (`formSend.batch.other`) opens the whole list of the one-form
+  sheet, with ticks: "Recently sent", "All", search on a long list and "Or create one now" (a form made there comes
+  back ticked). With nothing to tick at the start the whole list shows at once. The visit row, the message preview (one greeting, then one line per item with its link)
   and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
   Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status; with
-  several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendBatchList`,
+  several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
   `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
 - **Suggested in services (F6, D251).** A consent's page lists, under "Suggested in services" (`formPage.suggestedIn`),
   the services whose suggested consent it is, sorted by name, "Turned off" under a service that is off; each row opens

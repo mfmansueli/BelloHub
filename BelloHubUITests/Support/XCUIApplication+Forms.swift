@@ -37,6 +37,14 @@ extension XCUIApplication {
         if status.exists { closeShareSheet() }
     }
 
+    /// The record's Send of several (F8a, D250) shows what the client needs alone: "Other" opens the whole list.
+    /// Nothing to do when it is already whole.
+    @MainActor
+    func openOtherFormChoices() {
+        let other = buttons["formSend.batch.other"]
+        if other.waitToExist(timeout: 3) { other.tap() }
+    }
+
     /// "New form" (F1), then Blank in the gallery (A20a): the builder opens. With no template the builder opens at
     /// once.
     @MainActor

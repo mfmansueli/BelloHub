@@ -16,11 +16,16 @@ extension FormSendViewModel {
 
     /// The ticked ones first; "Other" opens the rest.
     var batchChoices: [FormSendChoice] {
-        FormSendBatchRules.shown(choices, ticked: ticked, showsEvery: showsEveryChoice)
+        FormSendBatchRules.shown(choices, ticked: startTicked, showsEvery: showsEveryChoice)
     }
 
     var offersOther: Bool {
-        FormSendBatchRules.offersOther(choices, ticked: ticked, showsEvery: showsEveryChoice)
+        FormSendBatchRules.offersOther(choices, ticked: startTicked, showsEvery: showsEveryChoice)
+    }
+
+    /// What started ticked shows alone, with "Other"; else the whole list, "Recently sent" first.
+    var showsTickedFirst: Bool {
+        isBatch && offersOther
     }
 
     /// What the message will carry, in the list's order.
@@ -62,6 +67,7 @@ extension FormSendViewModel {
     func toggle(_ choice: FormSendChoice) {
         guard !isWorking else { return }
         guard !choice.needsPro else {
+            wantedID = choice.id
             showsPro = true
             return
         }
@@ -71,6 +77,13 @@ extension FormSendViewModel {
     }
 
     func showEveryChoice() {
+        showsEveryChoice = true
+    }
+
+    /// A form made from the sheet, or one Pro just opened: ticked, with the whole list in sight.
+    func tick(_ id: String) {
+        ticked.insert(id)
+        ticksChanged = true
         showsEveryChoice = true
     }
 
@@ -88,6 +101,7 @@ extension FormSendViewModel {
         batchCare = care
         guard !ticksChanged else { return }
         ticked = care.map { FormSendBatchRules.ticked(choices, care: $0) } ?? []
+        startTicked = ticked
     }
 
     // MARK: - Sending

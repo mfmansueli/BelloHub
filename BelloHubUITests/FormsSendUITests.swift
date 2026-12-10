@@ -35,6 +35,7 @@ final class FormsSendUITests: XCTestCase {
         row.tap()
         app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
         XCTAssertFalse(app.element("formSend.client").exists, "the record already said who: no To row (F8a)")
+        app.openOtherFormChoices()
         XCTAssertTrue(app.element("formSend.recent").waitToExist(timeout: 10), "the forms sent last are not first")
         app.scrollUntilHittable(app.buttons["formSend.create.template"])
         XCTAssertTrue(app.buttons["formSend.create.template"].isHittable, "no From a template")

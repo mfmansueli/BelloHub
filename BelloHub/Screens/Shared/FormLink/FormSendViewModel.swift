@@ -35,9 +35,9 @@ final class FormSendViewModel {
     /// The status shows a link that was already open: nothing new was made.
     private(set) var reusedOpenLink = false
     /// The form she just made from here: first in the list, with "New".
-    private(set) var newFormID: UUID?
+    var newFormID: UUID?
     /// Opened with the form already chosen: only that one shows until she asks for the others.
-    private(set) var showsOnlySelected: Bool
+    var showsOnlySelected: Bool
     /// Her own form needs Pro to send (D121): the Pro sheet.
     var showsPro = false
     /// "Or create one now" (Pro): Blank or From a template, then the builder, which comes back with the new form
@@ -61,6 +61,8 @@ final class FormSendViewModel {
     let isBatch: Bool
     /// What she ticked, by choice id (`FormSendBatchRules`).
     var ticked: Set<String> = []
+    /// What started ticked: it shows alone until "Other" (`FormSendBatchRules.shown`), so a row she unticks stays.
+    var startTicked: Set<String> = []
     /// "Other" opened the rest of the list.
     var showsEveryChoice = false
     /// What "Before you start" would ask for, which decides the first ticks; nil until read.
@@ -73,7 +75,7 @@ final class FormSendViewModel {
     let careReader: @MainActor (VaultService, UUID, UUID?) async -> BeforeVisitCare?
 
     /// The form she tapped that needs Pro: chosen for her when Pro comes back (12E).
-    private var wantedID: String?
+    var wantedID: String?
 
     private let initialLinkID: UUID?
     let links: FormLinkService
@@ -239,32 +241,6 @@ final class FormSendViewModel {
         }
         // From Forms the form is already chosen: picking her makes the link and opens her chat (F6-para).
         if context == .forms, selected != nil { createLink() }
-    }
-
-    /// "Create new form" came back with a saved form: it is first and chosen, for the same client.
-    func formCreated(_ form: CustomForm) {
-        Task { await formCreatedAsync(form) }
-    }
-
-    func formCreatedAsync(_ form: CustomForm) async {
-        newFormID = form.formID
-        showsOnlySelected = false
-        problem = nil
-        await reloadChoices(preferredID: form.formID.uuidString)
-    }
-
-    /// Pro came back (or ended) while the sheet is open: the same point, with the form she had tapped ready to send.
-    func accessChanged() {
-        Task { await accessChangedAsync() }
-    }
-
-    func accessChangedAsync() async {
-        let previous = selectedID
-        await reloadChoices(preferredID: wantedID ?? previous)
-        if selected?.needsPro == true, wantedID != nil { await reloadChoices(preferredID: previous) }
-        guard let wantedID, selectedID == wantedID else { return }
-        self.wantedID = nil
-        showsOnlySelected = true
     }
 
     // MARK: - Creating the link
