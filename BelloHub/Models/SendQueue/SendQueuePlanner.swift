@@ -22,6 +22,8 @@ enum SendQueuePlanner {
         var reactionNotes: [IncidentFollowUpMark] = []
         /// Her form links (P6): the ones sent and still not answered call for a reminder.
         var formLinks: [FormLink] = []
+        /// P8: the follow-up photos she planned after her visits.
+        var photoPlans: [FollowUpPhotoPlan] = []
         var messageLogs: [MessageLog] = []
         var decisions: [String: SendQueueDecision] = [:]
         /// "Don't send this to her again": `optOutKey(clientID:kind:)` pairs.
@@ -54,7 +56,7 @@ enum SendQueuePlanner {
         let clients = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let visits = Dictionary(input.appointments.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let candidates = (visitItems(input, clients: clients) + dateItems(input, clients: clients)
-            + formReminders(input, clients: clients))
+            + formReminders(input, clients: clients) + followUpPhotos(input, clients: clients))
             .filter { isWanted($0, input: input) }
         let calendar = input.calendar
         let today = calendar.startOfDay(for: input.now)
@@ -161,7 +163,11 @@ enum SendQueuePlanner {
 
     /// One item per client and day: the most urgent kind gives the words, the others ride along in `occurrences`.
     static func merged(_ items: [SendQueueItem], calendar: Calendar) -> [SendQueueItem] {
-        let groups = Dictionary(grouping: items) { "\($0.client.id.uuidString)|\(calendar.startOfDay(for: $0.due))" }
+        // A form link goes alone: its row opens a send sheet, not the day's message.
+        let groups = Dictionary(grouping: items) { item in
+            let day = "\(item.client.id.uuidString)|\(calendar.startOfDay(for: item.due))"
+            return item.kind.opensFormLink ? "\(day)|\(item.occurrence)" : day
+        }
         return groups.values.map { group in
             let ordered = group.sorted { ($0.kind.priority, $0.occurrence) < ($1.kind.priority, $1.occurrence) }
             var primary = ordered[0]

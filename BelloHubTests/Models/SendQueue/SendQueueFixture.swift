@@ -15,6 +15,7 @@ struct SendQueueFixture {
     var services: [Service] = []
     var reactionNotes: [IncidentFollowUpMark] = []
     var formLinks: [FormLink] = []
+    var photoPlans: [FollowUpPhotoPlan] = []
     var messageLogs: [MessageLog] = []
     var decisions: [String: SendQueueDecision] = [:]
     var optOuts: Set<String> = []
@@ -30,8 +31,8 @@ struct SendQueueFixture {
     var input: SendQueuePlanner.Input {
         SendQueuePlanner.Input(
             appointments: appointments, clients: clients, services: services, reactionNotes: reactionNotes,
-            formLinks: formLinks, messageLogs: messageLogs, decisions: decisions, optOuts: optOuts, prefs: prefs,
-            workdays: workdays, now: now, calendar: calendar
+            formLinks: formLinks, photoPlans: photoPlans, messageLogs: messageLogs, decisions: decisions,
+            optOuts: optOuts, prefs: prefs, workdays: workdays, now: now, calendar: calendar
         )
     }
 

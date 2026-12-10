@@ -23,6 +23,8 @@ final class SendQueueService {
         var channels: [String: MessageChannel] = [:]
         /// `SendQueuePlanner.optOutKey` pairs.
         var optOuts: Set<String> = []
+        /// P8 (D248): follow-up photos she planned, by the visit's record id.
+        var photoPlans: [String: FollowUpPhotoPlan] = [:]
     }
 
     private(set) var stored = Stored()
@@ -32,6 +34,7 @@ final class SendQueueService {
     @ObservationIgnored private let decisionList: SharedValueList<SendQueueDecision>
     @ObservationIgnored private let channelList: SharedValueList<MessageChannel>
     @ObservationIgnored private let optOutList: SharedValueList<Bool>
+    @ObservationIgnored private let photoPlanList: SharedValueList<FollowUpPhotoPlan>
 
     /// Decisions older than this are forgotten, so the list never grows without end.
     static let keepDays = 60
@@ -45,10 +48,12 @@ final class SendQueueService {
         decisionList = SharedValueList(namespace: "sendQueue.decision", vault: vault, now: now)
         channelList = SharedValueList(namespace: "sendQueue.channel", vault: vault, now: now)
         optOutList = SharedValueList(namespace: "sendQueue.optOut", vault: vault, now: now)
+        photoPlanList = SharedValueList(namespace: "sendQueue.photoPlan", vault: vault, now: now)
     }
 
     var decisions: [String: SendQueueDecision] { stored.decisions }
     var optOuts: Set<String> { stored.optOuts }
+    var photoPlans: [FollowUpPhotoPlan] { Array(stored.photoPlans.values) }
 
     // MARK: - Session
 
@@ -59,6 +64,7 @@ final class SendQueueService {
         decisionList.start { [weak self] in self?.adoptDecisions($0) }
         channelList.start { [weak self] in self?.adopt(\.channels, $0) }
         optOutList.start { [weak self] in self?.adopt(\.optOuts, Set($0.keys)) }
+        photoPlanList.start { [weak self] in self?.adoptPhotoPlans($0) }
     }
 
     /// Reads her decisions again from the vault (Alerts' pull to refresh; iCloud's import already does it by itself).
@@ -66,6 +72,7 @@ final class SendQueueService {
         await decisionList.reload()
         await channelList.reload()
         await optOutList.reload()
+        await photoPlanList.reload()
     }
 
     /// Waits until what she did here is in the vault (tests).
@@ -73,6 +80,7 @@ final class SendQueueService {
         await decisionList.settle()
         await channelList.settle()
         await optOutList.settle()
+        await photoPlanList.settle()
     }
 
     /// Forgets everything in memory (the vault keeps it for the next unlock).
@@ -82,6 +90,7 @@ final class SendQueueService {
         decisionList.stop()
         channelList.stop()
         optOutList.stop()
+        photoPlanList.stop()
     }
 
     // MARK: - Decisions
@@ -153,6 +162,20 @@ final class SendQueueService {
         optOutList.set([key: true])
     }
 
+    // MARK: - Follow-up photos (P8, F14)
+
+    /// "Ask for follow-up photos" after a visit: on its day the request shows in "To send". Planning the same visit
+    /// again moves the day.
+    func planPhotos(_ plan: FollowUpPhotoPlan) {
+        stored.photoPlans[plan.recordID.uuidString] = plan
+        photoPlanList.set([plan.recordID.uuidString: plan])
+    }
+
+    /// The plan of this visit, if she made one.
+    func photoPlan(recordID: UUID) -> FollowUpPhotoPlan? {
+        stored.photoPlans[recordID.uuidString]
+    }
+
     /// The channel she used last with this client; nil when she never sent one from the queue.
     func channel(for clientID: UUID) -> MessageChannel? {
         stored.channels[clientID.uuidString]
@@ -180,6 +203,16 @@ final class SendQueueService {
         if !expired.isEmpty { decisionList.forget(Array(expired.keys)) }
         let kept = value.filter { expired[$0.key] == nil }
         if stored.decisions != kept { stored.decisions = kept }
+    }
+
+    /// Plans whose day is past `keepDays` are forgotten here, like the decisions.
+    private func adoptPhotoPlans(_ value: [String: FollowUpPhotoPlan]) {
+        guard userID != nil else { return }
+        let cutoff = now().addingTimeInterval(-Double(Self.keepDays) * 86_400)
+        let expired = value.filter { $0.value.dueDay < cutoff }
+        if !expired.isEmpty { photoPlanList.forget(Array(expired.keys)) }
+        let kept = value.filter { expired[$0.key] == nil }
+        if stored.photoPlans != kept { stored.photoPlans = kept }
     }
 
     private func adopt<Field: Equatable>(_ field: WritableKeyPath<Stored, Field>, _ value: Field) {

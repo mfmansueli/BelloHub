@@ -48,6 +48,11 @@ enum MessageOccurrence {
         "formReminder:\(linkID.uuidString)"
     }
 
+    /// P8: the follow-up photos planned after one visit.
+    static func followUpPhotos(recordID: UUID) -> String {
+        "followUpPhotos:\(recordID.uuidString)"
+    }
+
     static func birthday(clientID: UUID, year: Int) -> String {
         "birthday:\(clientID.uuidString):\(year)"
     }

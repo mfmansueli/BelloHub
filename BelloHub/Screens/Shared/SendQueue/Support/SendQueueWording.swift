@@ -45,22 +45,26 @@ struct SendQueueWording {
             resource = LocalizedStringResource("sendQueue.line.reaction", defaultValue: "Check in after a reaction")
         case .returnDue: resource = returnLine(item, service: service)
         case .notBack: resource = LocalizedStringResource("sendQueue.line.notBack", defaultValue: "Not back in a while")
-        case .noShow:
-            resource = LocalizedStringResource(
-                "sendQueue.line.noShow", defaultValue: "Missed visit · offer another day"
-            )
-        case .cancelled:
-            resource = LocalizedStringResource(
-                "sendQueue.line.cancelled", defaultValue: "Canceled visit · offer another time"
-            )
+        case .noShow, .cancelled: resource = rebookLine(item.kind)
         case .formReminder:
             return formReminderLine(item)
+        case .followUpPhotos:
+            resource = LocalizedStringResource(
+                "sendQueue.line.followUpPhotos", defaultValue: "Follow-up photos · \(service)"
+            )
         case .birthday:
             resource = item.isBelated(now: now, calendar: calendar)
                 ? LocalizedStringResource("sendQueue.line.birthdayBelated", defaultValue: "Belated birthday")
                 : LocalizedStringResource("sendQueue.line.birthday", defaultValue: "Happy birthday")
         }
         return resource.resolved(in: locale)
+    }
+
+    /// A visit that did not happen: offer another day or time.
+    private func rebookLine(_ kind: SendQueueKind) -> LocalizedStringResource {
+        kind == .noShow
+            ? LocalizedStringResource("sendQueue.line.noShow", defaultValue: "Missed visit · offer another day")
+            : LocalizedStringResource("sendQueue.line.cancelled", defaultValue: "Canceled visit · offer another time")
     }
 
     /// "Late", "Waiting for 5 days", or nil while it is on time.

@@ -65,16 +65,7 @@ enum SendQueueMessage {
             return LocalizedStringResource("sendQueue.message.cancelled", defaultValue: """
                 Hi {name}! Your {service} was canceled, no problem. Would you like to book another time? {link}
                 """).resolved(in: locale)
-        case .formReminder:
-            // The link is already in her chat with the client, above this message: the reminder only points to it.
-            guard item.formLink?.isConsent == true else {
-                return LocalizedStringResource("sendQueue.message.formReminder", defaultValue: """
-                    Hi {name}! A quick reminder about the form I sent you. It only takes a couple of minutes.
-                    """).resolved(in: locale)
-            }
-            return LocalizedStringResource("sendQueue.message.consentReminder", defaultValue: """
-                Hi {name}! A quick reminder about the consent I sent you to read and sign.
-                """).resolved(in: locale)
+        case .formReminder, .followUpPhotos: return formWords(for: item, locale: locale)
         case .birthday:
             guard item.isBelated(now: context.now, calendar: context.formatters.calendar) else {
                 return ClientMessageComposer.template(for: .birthday, comeBack: nil, localization: context.localization)
@@ -83,6 +74,26 @@ enum SendQueueMessage {
                 Happy belated birthday, {name}! I hope your day was lovely. Whenever you want a little care, I’m here.
                 """).resolved(in: locale)
         }
+    }
+
+    /// The words about a form link: the reminder to answer, or the follow-up photos.
+    private static func formWords(for item: SendQueueItem, locale: Locale) -> String {
+        if item.kind == .followUpPhotos {
+            // Its row sends her form's link from the send sheet, with the link's own sentence; this is only the words
+            // for a chat opened without it.
+            return LocalizedStringResource("sendQueue.message.followUpPhotos", defaultValue: """
+                Hi {name}! How is it going after your {service}? I'll send you a link for a few photos.
+                """).resolved(in: locale)
+        }
+        // The link is already in her chat with the client, above this message: the reminder only points to it.
+        guard item.formLink?.isConsent == true else {
+            return LocalizedStringResource("sendQueue.message.formReminder", defaultValue: """
+                Hi {name}! A quick reminder about the form I sent you. It only takes a couple of minutes.
+                """).resolved(in: locale)
+        }
+        return LocalizedStringResource("sendQueue.message.consentReminder", defaultValue: """
+            Hi {name}! A quick reminder about the consent I sent you to read and sign.
+            """).resolved(in: locale)
     }
 
     /// Her stored reply for a built-in message, else the built-in text in the business language.

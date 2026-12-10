@@ -29,7 +29,7 @@ extension TreatmentFlowViewModel {
     func savedSteps(canRemind: Bool) -> [SavedNextSteps.Step] {
         SavedNextSteps.make(
             hasPair: postRequest != nil, hasBooking: visitAppointmentID != nil, withReaction: savedWithReaction,
-            canRemind: savedProgress.setReminder || canRemind
+            canRemind: savedProgress.setReminder || canRemind, asksPhotos: photoForm != nil
         )
     }
 

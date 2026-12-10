@@ -21,8 +21,9 @@ struct SendQueue: Equatable, Sendable {
 
     static let empty = SendQueue()
 
-    /// What "Send one by one" walks: the messages due now that have a number.
-    var oneByOne: [SendQueueItem] { now.filter(\.hasPhone) }
+    /// What "Send one by one" walks: the messages due now that have a number. A form link (follow-up photos) is sent
+    /// from its own sheet.
+    var oneByOne: [SendQueueItem] { now.filter { $0.hasPhone && !$0.kind.opensFormLink } }
 
     /// The next message that is not due yet, for "Next: 17:30".
     var next: SendQueueItem? {

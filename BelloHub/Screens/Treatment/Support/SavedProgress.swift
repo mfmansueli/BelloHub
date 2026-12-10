@@ -16,6 +16,8 @@ struct SavedProgress: Equatable, Sendable {
     var setReminder = false
     /// The reaction is written down for this visit.
     var wroteReaction = false
+    /// P8: the day the follow-up photos go to "To send", once she planned them.
+    var photosDue: Date?
 
     var done: Set<SavedNextSteps.Step> {
         var done: Set<SavedNextSteps.Step> = []
@@ -24,6 +26,7 @@ struct SavedProgress: Equatable, Sendable {
         if savedPost { done.insert(.createPost) }
         if setReminder { done.insert(.remindTomorrow) }
         if wroteReaction { done.insert(.logReaction) }
+        if photosDue != nil { done.insert(.followUpPhotos) }
         return done
     }
 

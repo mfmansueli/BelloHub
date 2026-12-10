@@ -15,6 +15,8 @@ struct AlertsContentView: View {
     @State private var recordSheet: RecordSheet?
     @State private var clientChoice: ClientChoice?
     @State private var oneByOne: SendQueueRun?
+    /// A "Follow-up photos" row: its form's send sheet (P8).
+    @State private var formLinkItem: SendQueueItem?
     @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -51,6 +53,7 @@ struct AlertsContentView: View {
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
         .sendOneByOne(item: $oneByOne)
+        .sendQueueFormLink($formLinkItem)
         .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
@@ -267,7 +270,9 @@ struct AlertsContentView: View {
             onSeeAll: { navigation?.alertsPath.append(AgendaRoute.sendQueue) },
             onOneByOne: { oneByOne = SendQueueRun(items: queue.oneByOne) },
             onRow: { item in
-                if item.hasPhone {
+                if item.kind.opensFormLink, item.hasPhone {
+                    formLinkItem = item
+                } else if item.hasPhone {
                     oneByOne = SendQueueRun(items: SendQueueRun.starting(with: item, in: queue.oneByOne))
                 } else {
                     navigation?.openClientEdit(item.client.id)

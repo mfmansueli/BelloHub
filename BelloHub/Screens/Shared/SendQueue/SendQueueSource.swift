@@ -31,7 +31,7 @@ struct SendQueueSource {
         return SendQueuePlanner.make(SendQueuePlanner.Input(
             appointments: service.appointments, clients: service.clients, services: service.services,
             recordMarks: service.recordMarks, plans: service.sessionPlans, reactionNotes: followUps.openFollowUps,
-            formLinks: formLinks?.links ?? [],
+            formLinks: formLinks?.links ?? [], photoPlans: queue.photoPlans,
             messageLogs: followUps.messageLogs, decisions: queue.decisions, optOuts: queue.optOuts,
             prefs: digest.prefs.load(), workdays: workdays, now: now, calendar: calendar
         ))

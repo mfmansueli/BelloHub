@@ -17,6 +17,8 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
     case cancelled
     /// P6 (D230, A28): a form, consent or health form she sent 2 days ago that is still not answered.
     case formReminder
+    /// P8 (D248, F14): the follow-up photos she planned after a visit; its row opens the chat with her form's link.
+    case followUpPhotos
     case birthday
     case returnDue
     case notBack
@@ -52,7 +54,9 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .reminder: .reminderHour
         case .aftercare: .afterEnd
         case .noShow: .afterStart
-        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .birthday, .returnDue, .notBack: .clock
+        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .followUpPhotos, .birthday, .returnDue,
+             .notBack:
+            .clock
         }
     }
 
@@ -64,7 +68,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .aftercare: 120
         case .noShow: 60
         case .birthday: 9 * 60
-        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .returnDue, .notBack: 10 * 60
+        case .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .followUpPhotos, .returnDue, .notBack: 10 * 60
         }
     }
 
@@ -75,7 +79,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         switch self {
         case .reminder: .beforeVisit(minutes: 120)
         case .aftercare: .days(2)
-        case .howDidItGo, .noShow, .cancelled, .formReminder: .days(3)
+        case .howDidItGo, .noShow, .cancelled, .formReminder, .followUpPhotos: .days(3)
         case .birthday: .daysAfterDate(2)
         case .reactionFollowUp, .returnDue, .notBack: nil
         }
@@ -91,6 +95,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .noShow: "noShowRebook"
         case .cancelled: "cancelledRebook"
         case .formReminder: "formReminder"
+        case .followUpPhotos: "followUpPhotos"
         case .birthday: "birthday"
         case .returnDue: "followUp"
         case .notBack: "winBack"
@@ -102,6 +107,9 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
     var templates: Set<String> {
         var own: Set<String> = [logTemplate]
         if let followUp { own.formUnion(followUp.messageTemplates) }
+        // Follow-up photos go as a form link: the chat its send sheet opens counts
+        // (`FormSendViewModel.messageTemplate`).
+        if opensFormLink { own.insert("formLink") }
         return own
     }
 
@@ -112,7 +120,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .returnDue: .returnDue
         case .notBack: .notBack
         case .birthday: .birthday
-        case .noShow, .aftercare, .howDidItGo, .reactionFollowUp, .cancelled, .formReminder: nil
+        case .noShow, .aftercare, .howDidItGo, .reactionFollowUp, .cancelled, .formReminder, .followUpPhotos: nil
         }
     }
 
@@ -120,9 +128,13 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
     var isAboutVisit: Bool {
         switch self {
         case .reminder, .noShow, .aftercare, .howDidItGo, .cancelled: true
-        case .reactionFollowUp, .formReminder, .birthday, .returnDue, .notBack: false
+        case .reactionFollowUp, .formReminder, .followUpPhotos, .birthday, .returnDue, .notBack: false
         }
     }
+
+    /// Its row opens the client's chat with a new link of her form (`FormSendSheet`), not a message of the queue's:
+    /// "Send one by one" skips it and it never merges with another message of the day.
+    var opensFormLink: Bool { self == .followUpPhotos }
 
     /// Its name in the settings and in a merged row ("Reminder + Birthday").
     var label: LocalizedStringResource {
@@ -136,6 +148,8 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .cancelled: LocalizedStringResource("sendQueue.kind.cancelled", defaultValue: "Canceled visit")
         case .formReminder:
             LocalizedStringResource("sendQueue.kind.formReminder", defaultValue: "Reminder to answer")
+        case .followUpPhotos:
+            LocalizedStringResource("sendQueue.kind.followUpPhotos", defaultValue: "Follow-up photos")
         case .birthday: LocalizedStringResource("sendQueue.kind.birthday", defaultValue: "Birthday")
         case .returnDue: LocalizedStringResource("sendQueue.kind.returnDue", defaultValue: "Time to come back")
         case .notBack: LocalizedStringResource("sendQueue.kind.notBack", defaultValue: "Not back in a while")
