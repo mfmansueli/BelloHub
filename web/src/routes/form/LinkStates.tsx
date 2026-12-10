@@ -2,17 +2,20 @@
 // that is gone or expired. No appointment is behind a form link, so nothing here points to one: the honest last step
 // is "you can close this page".
 
-import type { JSX } from 'preact';
+import type { ComponentChildren, JSX } from 'preact';
 
 import { api } from '../../api/client';
 import type { ProfessionalLite } from '../../api/types';
+import { useFormatter } from '../../app/context';
 import { useAsync } from '../../app/useAsync';
 import { FullState, Seal, SkeletonScreen } from '../../components/Feedback';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessagePro } from '../../components/MessagePro';
-import { useI18n } from '../../i18n';
+import { useI18n, usePart } from '../../i18n';
+import { deviceTimeZone } from '../../lib/datetime';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { BackToChat } from './BackToChat';
+import { receivedWhen } from './visitTime';
 
 function Top({ professional }: { professional: ProfessionalLite }): JSX.Element {
   return (
@@ -26,7 +29,7 @@ function Top({ professional }: { professional: ProfessionalLite }): JSX.Element 
  * Sent: the answers (or the signed consent) left this device sealed, and only she can open them. The way back to the
  * chat she came from is the next step when she has WhatsApp (refino canvas item 6).
  */
-export function LinkDone({ professional, kind = 'form' }: { professional: ProfessionalLite; kind?: 'form' | 'consent' }): JSX.Element {
+export function LinkDone({ professional, kind = 'form', children }: { professional: ProfessionalLite; kind?: 'form' | 'consent'; children?: ComponentChildren }): JSX.Element {
   const { t } = useI18n();
   const title = kind === 'consent' ? t('cl11.done.title') : t('cl10.done.title');
   useDocumentTitle(title);
@@ -38,6 +41,8 @@ export function LinkDone({ professional, kind = 'form' }: { professional: Profes
         <p class="lead" data-testid="sealed-message">
           {kind === 'consent' ? t('cl11.done.text', { name: professional.firstName }) : t('cl10.done.text', { name: professional.firstName })}
         </p>
+        {/* P9 (W7f): the signed consent offers the client her own copy, made on this device. */}
+        {children}
         <p class="meta">{t('cl10.close')}</p>
       </div>
     </Screen>
@@ -46,9 +51,10 @@ export function LinkDone({ professional, kind = 'form' }: { professional: Profes
 
 /**
  * One answer per link (W8b): a second visit, or a second device, finds the first answer already with her. A consent
- * says it was signed, a form that it was answered; there is nothing to do again either way.
+ * says it was signed, a form that it was answered; there is nothing to do again either way. P9 (D254): with the time
+ * the answer arrived, "{name} received it on 8 Dec at 9:30" (in the lazy `forms` words; nothing until they arrive).
  */
-export function LinkAnswered({ professional, kind = 'form' }: { professional: ProfessionalLite; kind?: 'form' | 'consent' }): JSX.Element {
+export function LinkAnswered({ professional, kind = 'form', answeredAt }: { professional: ProfessionalLite; kind?: 'form' | 'consent'; answeredAt?: string | undefined }): JSX.Element {
   const { t } = useI18n();
   const title = kind === 'consent' ? t('cl11.answered.title') : t('cl10.answered.title');
   useDocumentTitle(title);
@@ -57,9 +63,22 @@ export function LinkAnswered({ professional, kind = 'form' }: { professional: Pr
       <div class="state" data-testid="form-link-answered">
         <Title>{title}</Title>
         <p class="lead">{kind === 'consent' ? t('cl11.answered.text', { name: professional.firstName }) : t('cl10.answered.text', { name: professional.firstName })}</p>
+        <AnsweredWhen name={professional.firstName} answeredAt={answeredAt} />
         <p class="meta">{t('cl10.close')}</p>
       </div>
     </Screen>
+  );
+}
+
+/** P9 (W8b, D254): "{name} received it on 8 Dec at 9:30", in the reader's time zone; nothing without the time. */
+function AnsweredWhen({ name, answeredAt }: { readonly name: string; readonly answeredAt: string | undefined }): JSX.Element | null {
+  const t = usePart('forms');
+  const when = receivedWhen(useFormatter(), answeredAt, deviceTimeZone());
+  if (t === null || when === null) return null;
+  return (
+    <p class="meta" data-testid="form-link-answered-when">
+      {t('flink.answeredWhen', { name, date: when.date, time: when.time })}
+    </p>
   );
 }
 

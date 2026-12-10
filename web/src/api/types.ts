@@ -555,6 +555,8 @@ export interface WireFormLinkContext {
   readonly inboxKey: InboxKey;
   readonly expiresAt: string;
   readonly answered: boolean;
+  /** P9 (W8b, D254): when the one answer arrived, a time only. */
+  readonly answeredAt?: string;
   readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
@@ -716,6 +718,8 @@ export interface FormLinkContext {
   readonly expiresAt: string;
   /** The server holds an answer for this link already (one answer per link). */
   readonly answered: boolean;
+  /** P9 (W8b, D254): when that answer arrived (absent from an older server). */
+  readonly answeredAt?: string;
   /** D188: the appointment the link was sent for, when it was sent for one. */
   readonly visit?: LinkVisit;
   readonly content:

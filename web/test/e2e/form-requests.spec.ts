@@ -497,6 +497,34 @@ test.describe('a consent by link (D223: one page, the signature on its own scree
     expect(pngSize((await signature(mock, slug))['signaturePng'])).toEqual([900, 300]);
   });
 
+  test('the signed page offers her own copy, made in the browser and printed as a PDF, never sent (W7f, W7g)', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    await openLink(page, mock, slug, 'consent');
+    await page.evaluate(() => {
+      window.print = () => { (window as unknown as { __printed: number }).__printed = ((window as unknown as { __printed?: number }).__printed ?? 0) + 1; };
+    });
+    await page.getByTestId('cl11-signer-name').fill('Ana Souza');
+    await tap(page, 'cl11-agree');
+    await signOnScreen(page, 'typed');
+    await page.getByTestId('cl11-sign').click();
+    await expect(page.getByTestId('form-link-done')).toBeVisible();
+    const before = guard.requests.length;
+    await page.getByTestId('consent-copy-save').click();
+    expect(await page.evaluate(() => (window as unknown as { __printed?: number }).__printed)).toBe(1);
+    // The copy is a child of <body>, hidden on screen: her words, the tick, her name and the time she signed.
+    const copy = page.locator('body > .print-copy');
+    await expect(copy).toBeHidden();
+    await expect(copy).toContainText(CONSENT.title);
+    await expect(copy).toContainText(words('cl11.agree'));
+    await expect(copy).toContainText('Signed by Ana Souza on');
+    await expect(copy.locator('img')).toHaveCount(1);
+    // Printing it asks the server nothing.
+    expect(guard.requests.slice(before).filter((request) => request.url.includes('/api/'))).toEqual([]);
+    await page.emulateMedia({ media: 'print' });
+    await expect(copy).toBeVisible();
+    await expect(page.getByTestId('form-link-done')).toBeHidden();
+  });
+
   test('a failed send keeps the same sealed signature for the next try, so she signs once', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     let cut = true;

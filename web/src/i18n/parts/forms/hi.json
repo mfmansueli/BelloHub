@@ -1,0 +1,8 @@
+{
+  "flink.answeredWhen": "{name} को यह {date} को {time} बजे मिला।",
+  "flink.copy.save": "मेरी कॉपी डाउनलोड करें (PDF)",
+  "flink.copy.hint": "अगली स्क्रीन पर Save as PDF चुनें।",
+  "flink.copy.initials": "हर पेज पर इनिशियल",
+  "flink.copy.signedBy": "{name} ने {date} को {time} बजे हस्ताक्षर किए।",
+  "flink.copy.footer": "यह कॉपी इसी डिवाइस पर बनी है। Bello Hub इसे नहीं रखता।"
+}

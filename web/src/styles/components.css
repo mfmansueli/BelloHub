@@ -120,6 +120,19 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
   .mist { display: none; }
 }
 
+/* P9 (W7f, W7g, D255): the client's copy of a consent she signed, made on her device and printed by the browser
+   ("Save as PDF"). It is a child of <body> only while the "signed" page is on screen; on paper it is all there is. */
+.print-copy { display: none; }
+@media print {
+  body:has(> .print-copy) > :not(.print-copy) { display: none !important; }
+  .print-copy { display: block; color: black; background: white; font-size: 12pt; line-height: 1.5; }
+  .print-copy h1 { font-size: 18pt; margin: 0 0 4pt; }
+  .print-copy .print-text { white-space: pre-wrap; margin: 12pt 0; }
+  .print-copy img { display: block; max-inline-size: 100%; margin: 8pt 0; break-inside: avoid; }
+  .print-copy .print-signature { max-block-size: 3cm; }
+  .print-copy .print-foot { margin-block-start: 16pt; font-size: 9pt; }
+}
+
 /* Brand and avatar */
 /* Initials on one of eight gradients (D159, lib/avatarPair.ts), from the top where reading starts to the bottom where it
    ends, with a thin light rim at the top and a soft shade at the bottom instead of a ring. The initials follow the

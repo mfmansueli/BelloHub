@@ -1,0 +1,8 @@
+{
+  "flink.answeredWhen": "{name} bunu {date}, {time} saatinde aldı.",
+  "flink.copy.save": "Kopyamı indir (PDF)",
+  "flink.copy.hint": "Sonraki ekranda PDF olarak kaydet'i seçin.",
+  "flink.copy.initials": "Her sayfada paraf",
+  "flink.copy.signedBy": "{name} tarafından {date}, {time} saatinde imzalandı.",
+  "flink.copy.footer": "Bu cihazda oluşturuldu. Bello Hub kopya saklamaz."
+}

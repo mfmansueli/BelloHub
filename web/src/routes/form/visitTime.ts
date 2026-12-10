@@ -17,6 +17,16 @@ function knownZone(timeZone: string): boolean {
   }
 }
 
+/**
+ * P9 (W8b, D254): when an answer arrived, as "8 Dec" and "9:30" in the reader's own time zone (the device's; the
+ * formatter's when the device gives none). Null without a readable time.
+ */
+export function receivedWhen(format: Formatter, at: string | undefined, deviceZone: string | null): VisitWhen | null {
+  if (at === undefined || Number.isNaN(Date.parse(at))) return null;
+  const zoned = deviceZone !== null && deviceZone !== format.timeZone && knownZone(deviceZone) ? format.withTimeZone(deviceZone) : format;
+  return { date: zoned.dayMonth(at), time: zoned.time(at) };
+}
+
 /** The visit's date and time as the page prints them, or null without a readable start. */
 export function visitWhen(format: Formatter, startsAt: string | null | undefined, timeZone?: string): VisitWhen | null {
   if (startsAt === null || startsAt === undefined || Number.isNaN(Date.parse(startsAt))) return null;

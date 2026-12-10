@@ -548,6 +548,7 @@ export function parseWireFormLink(raw: unknown): WireFormLinkContext {
     text(visit['startsAt']);
     text(visit['timeZone']);
   }
+  if (value['answeredAt'] !== undefined && (typeof value['answeredAt'] !== 'string' || Number.isNaN(Date.parse(value['answeredAt'])))) bad();
   return value as unknown as WireFormLinkContext;
 }
 
@@ -611,6 +612,7 @@ export function formLinkView(wire: WireFormLinkContext, profile: ProfessionalLit
     inboxKey: wire.inboxKey,
     expiresAt: wire.expiresAt,
     answered: wire.answered,
+    ...(wire.answeredAt === undefined ? {} : { answeredAt: wire.answeredAt }),
     ...(wire.visit ? { visit: wire.visit } : {}),
     content:
       wire.content.kind === 'custom'

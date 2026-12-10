@@ -312,6 +312,8 @@ test.describe('the ends of a form link', () => {
     const answered = await mock.seedFormLink(slug, 'custom', { answered: true });
     await open(page, `/f/${answered.token}`);
     await expect(page.getByTestId('form-link-answered')).toContainText('Maria already has your answers');
+    // W8b (P9, D254): when it arrived, a time only.
+    await expect(page.getByTestId('form-link-answered-when')).toContainText('Maria received it on');
     const health = await mock.seedFormLink(slug, 'health', { answered: true });
     await open(page, `/f/${health.token}`);
     await expect(page.getByTestId('form-link-answered')).toBeVisible();

@@ -161,6 +161,8 @@ interface FormLink {
   items?: Map<string, { kind: string; ct: string }>;
   /** The one answer: its item id and bytes, so the same envelope again is a retry and another one is refused. */
   answer?: { itemId: string; ct: string };
+  /** P9 (W8b): when the answer arrived. */
+  answeredAt?: number;
 }
 
 export interface InboxItem {
@@ -1124,6 +1126,7 @@ export class MockApi {
       inboxKey: this.keyOf(link.slug).key,
       expiresAt: iso(link.expiresAt),
       answered: link.answer !== undefined,
+      ...(link.answeredAt === undefined ? {} : { answeredAt: iso(link.answeredAt) }),
       ...(link.visit === undefined ? {} : { visit: link.visit }),
       content:
         link.kind === 'custom'
@@ -1173,6 +1176,8 @@ export class MockApi {
       throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
     }
     link.answer = { itemId: envelope.itemId, ct: envelope.ct };
+    // P9 (W8b): the time the answer arrived.
+    link.answeredAt = now;
     this.inbox.push({ slug: link.slug, bookingId: '', formLinkId: link.linkId, kind: envelope.kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
     return { ok: true };
   }
@@ -1229,7 +1234,7 @@ export class MockApi {
       ...(input.selfie === true ? { selfie: true } : {}),
       ...(input.document === true ? { document: true } : {}),
       ...(input.visit === true ? { visit: { startsAt: '2026-12-10T17:00:00.000Z', timeZone: 'America/Sao_Paulo' } } : {}),
-      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
+      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' }, answeredAt: Date.parse('2026-12-08T09:30:00.000Z') } : {}),
     });
     return { token: value, linkId };
   }

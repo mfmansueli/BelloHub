@@ -17,7 +17,7 @@ export interface KeyUse {
 export const NAMESPACES = [
   'common', 'lang', 'err', 'state', 'landing', 'info', 'price', 'cal', 'wait', 'wa', 'ics', 'legal', 'loc',
   'br', 'bk1', 'bk2', 'bk4', 'bk5', 'bk6', 'bk7', 'bk8', 'bk9', 'bk10', 'bk11',
-  'cl2', 'cl3', 'cl4', 'cl5', 'cl6', 'cl7', 'cl9', 'cl10', 'cl11', 'where', 'phone', 'photo', 'addr',
+  'cl2', 'cl3', 'cl4', 'cl5', 'cl6', 'cl7', 'cl9', 'cl10', 'cl11', 'where', 'phone', 'photo', 'addr', 'flink',
 ] as const;
 
 const KEY = new RegExp(`^(?:${NAMESPACES.join('|')})(?:\\.[A-Za-z0-9]+)+$`);
