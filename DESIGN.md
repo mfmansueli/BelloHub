@@ -1484,6 +1484,33 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **Kept.** A consent signed here reads "Signed here · date" on its row, "Signed here" in the history, "Signed here:
   Ana Costa" on its detail and "Signed in person" on the signed copy, which opens like one by link.
 
+
+### Forms P9: the canvas items left for later (D250 to D255)
+
+- **Send several from the record (F8a, D250).** From a client's record the send sheet is "Send to Ana" with one
+  section, "What" (`formSend.batch`): a native list with check marks (`ChoiceMark`, rows
+  `formSend.batch.choice.<health|id>`). The health form and the chosen service's suggested consent start ticked when
+  `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail); "Other" (`formSend.batch.other`) shows
+  every other form and consent. The visit row, the message preview (one greeting, then one line per item with its link)
+  and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
+  Nothing is sent when one link fails (the notice says why). `Screens/Shared/FormLink/FormSendBatchList`,
+  `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
+- **Suggested in services (F6, D251).** A consent's page lists, under "Suggested in services" (`formPage.suggestedIn`),
+  the services whose suggested consent it is, sorted by name, "Turned off" under a service that is off; each row opens
+  that service (`formPage.suggestedIn.<id>`). Rule `Screens/Forms/Page/Support/ConsentServiceRules`.
+- **Update here (D252).** When "Before you start" says the client's health form is due for an update, its row offers
+  "Update here" (`<prefix>.care.health.updateHere`): client mode asks her current health form one question per screen
+  with the last answers in place, and files a new health form on the iPhone. Nothing leaves it.
+  `ClientMode/Support/ClientModeHealth`, `Managers/Forms/HealthUpdateSource`.
+- **The prefill by link (W9, D253) is not built**: a proposal for the owner (forms-link-contract.md 9.1). By link the
+  health form opens empty.
+- **Booking web, a link already answered (W8b, D254):** under "Already answered", "Maria received it on December 8 at
+  9:30" (`form-link-answered-when`), in the reader's time zone; nothing without the time.
+- **Booking web, the client's copy (W7f, W7g, D255):** the signed consent page offers "Download my copy (PDF)"
+  (`consent-copy-save`, secondary) with "On the next screen, choose Save as PDF." The copy (the consent's words or
+  pages, the ticks, the signature, "Signed by … on … at …", "Made on this device. Bello Hub keeps no copy.") is a
+  hidden child of `<body>` that only print shows; the browser makes the PDF, so every script and right to left draw.
+
 ### Care moments (forms P8, D246 to D249; canvas F13, F14, F15a, F15b, F17, F18)
 
 - **Before you start (F13, F15a, F15b).** One card, `Screens/Shared/BeforeVisit/BeforeVisitCareCard`, from one rule

@@ -94,6 +94,8 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
+| Menu "Send form" from the record, several at once (F8a, P9, D250) | "Send to Ana": "What" with the health form and the service's suggested consent ticked when due, "Other" for the rest; one message with every link opens her chat once (SMS fallback) | yes | 🔧 P9 | `FormSendBatchList`, `FormSendViewModel+Batch`, `FormSendBatchRules` |
+| Before you start, health form due: "Update here" (P9, D252) | client mode with her current health form and the last answers in place; files a new health form on the iPhone | yes | 🔧 P9 | By link the form opens empty: the prefill by link is a proposal (D253) |
 | (missing) Session plan, No-show history in the menu | - | - | 💡 | 🔧 D173: Health and consents is gone; her papers are on Documents and a health form opens its answer page |
 | Pull to refresh (`:129`) | reload | yes | ✅ | |
 States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with Go back (🔧 cd6e9e02, wave 5 FT-11) 🟡: after a merge the kept profile is not linked (nothing records which profile kept the merged one) · empty sections - each has its own line (below) ✅ · offline - n/a.
