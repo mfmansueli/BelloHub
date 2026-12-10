@@ -143,7 +143,7 @@ entropy E (128 bits, SecRandomCopyBytes)   // the seed, in her iCloud Keychain
 | Scenario | What happens |
 |---|---|
 | New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; nothing to type. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
-| New iPhone, iCloud Keychain **off** or Apple ID changed | Records stay sealed and Locked waits for her key. Planned (multi-device plan): approval from an iPhone she already uses, and an optional recovery key in Apple's Passwords app. Until then, without her key the data is **unrecoverable by design**; "Continue without them" lets her work on with this iPhone's key. |
+| New iPhone, iCloud Keychain **off** or Apple ID changed | Records stay sealed and Locked waits for her key. Planned (multi-device step 6, D340-D347, §4.6): approval from a device she already uses, and an optional recovery key in Apple's Passwords app; the server part is built and ships with the W6 app. Until then, without her key the data is **unrecoverable by design**; "Continue without them" lets her work on with this iPhone's key. |
 | No key from iCloud Keychain and no other iPhone | Unrecoverable. Bello cannot help; said plainly but calmly in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
 | She rotates the inbox key (Privacy > Advanced > Replace form key, marked as a compromise, D51) | New generation `g+1` becomes current after the server took it; the generation number is a second Keychain item next to the seed (`seed.v1.inboxGeneration`, same sync), so a new iPhone publishes the same key; old generations stay for pending items; a page serving a later generation of hers is adopted before the first publish. |
 | Advanced Data Protection on/off | Works either way; recommend ADP in `Privacy` help text as optional. |
@@ -193,11 +193,31 @@ local-only erase cannot exist while the store syncs, since the next import would
 confirmation says so (`otherWorkspace.erase.confirmMessage`); the zone itself is left alone. Deleting one client's
 data deletes her items, mirrored the same way.
 
+### 4.6 Her key on a new device (multi-device step 6, D340-D347; server built, ships with W6)
+
+- **Approval from a device she uses** (D343, D346): the new device posts a temporary X25519 public key in a key request
+  (10 minutes). Her other devices get one generic push (the event only); after Face ID one of them seals the **vault seed
+  and nothing else** to that key (HPKE, the suite of §3.1). The server keeps and relays an envelope it cannot open; its
+  ciphertext is capped at 256 base64url characters, room for a 32-byte seed and its tag, so **no record, answer or photo
+  can travel this way**. Both devices show 6 digits derived from the request id and that public key, for comparing only
+  (a key swapped in the middle shows another number). "It's not me" refuses and removes the asking device at once.
+- **One key per account** (plan option A): the account keeps a seed fingerprint (a SHA-256 the app computes, never the
+  key). A device whose key has another fingerprint seals, files and publishes nothing and waits for the right key;
+  replacing the fingerprint (K23, "Start with a new key") needs a sign-in of the last 5 minutes.
+- **The recovery key is the seed itself** (D340, D341), saved as a password for bellohub.app in Apple's Passwords app,
+  optional and offered once (D344). No copy of it, sealed or not, is ever kept on our server; no copy, print or export
+  in the app.
+- **Remove device** (D342, D345): no more pushes at once; its app signs out and erases its copy of the records at its
+  next call. The vault key is not changed. Limit: Firebase Auth has no session per device, so the sign-out is done by
+  that app; a lost or stolen iPhone is locked or erased through Find My.
+- **Left for the build:** the BREACH-PLAN entry for this transfer path (plan option B), and the app side (W6).
+
 ## 5. Authentication and sessions
 
 - **Professional:** Sign in with Apple through Firebase Auth (behind `AuthProvider`, D44); the phone code is the planned alternative, offered only by a provider that can send codes (`AuthProvider.supportsPhoneSignIn`; the v1 Firebase provider cannot, so the Welcome screen shows Apple only). The Firebase ID token is used only for the booking/mailbox functions. Face ID unlock is local. Sign-out clears the session, queues, caches and **keeps the vault** (it is her data; deleting the account is a separate, confirmed action).
 - **Client:** no account. Identity = possession of the **personal link** `…/m/{token}` (128-bit random, stored hashed on the server, valid until the visit ends + 7 days) plus, for "Find my appointment", a code sent to the phone she booked with. Tokens are never logged and never ride in a query string: the calendar file is built in the browser (the old `getIcs?token=` is removed, SEC-13, D266), and a waiting-list offer key rides in the fragment (`/{slug}/time#offer=…`, SEC-22, D269; the app still writes `?offer=` until its iOS change, and the page moves such a key to the fragment). Pages set `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`.
 - **E-mail codes and proofs** (SEC-10, SEC-27, D268): a code is per address, page and purpose; resending keeps the wrong guesses; 10 wrong guesses a day lock that address for that page and purpose; the proof a code turns into works only for that page and purpose. A trusted device (returning clients skip the code) is kept in the browser as the token and a SHA-256 of the page, the token and the address, never the address, and removed once expired (SEC-21, D269).
+- **Key changes need a recent sign-in** (SEC-07, D347): `updateInboxKey`, a published profile that would make another inbox key current, and replacing the seed fingerprint need an ID token whose `auth_time` is at most 5 minutes old, so a stolen session cannot put its own key on her page. Her devices (D345): one document per app install, at most 10 per account, written only by the functions; a removed device answers `DEVICE_REMOVED` and its app signs out.
 - **Portal** tokens (`Cl-2-Portal`) are per client and professional, revocable by the professional, expire after 180 days of inactivity, and expose only what she chose to publish.
 
 ## 6. Web hardening and honesty about E2EE
@@ -208,7 +228,7 @@ The honest limit: **the server serves the code that encrypts.** A compromised or
 
 ## 7. Server hardening
 
-- Firestore rules deny by default; owner-scoped reads; **no client writes** to `bookings`, `inbox`, `portal`, `rescheduleRequests`, `waitlist` (Functions only). `publicProfiles` writes only by the owner and validated by shape.
+- Firestore rules deny by default; owner-scoped reads; **no client writes** to `bookings`, `inbox`, `portal`, `rescheduleRequests`, `waitlist`, `devices` (SEC-16, D345: her device list is read-only for her; the cap and the sweep of a token kept in another account cannot be skipped) or `keyRequests` (function-only, not even readable) (Functions only). A push goes to at most 500 devices per FCM call. `publicProfiles` writes only by the owner and validated by shape.
 - **Rate limits** are sliding windows (this window plus the weighed share of the previous one, SEC-27, D268), so no edge lets twice a limit through. Abuse caps of the SEC track (D267): an unproven WhatsApp request takes no health form or check-in until she approves it; a check-in only while its page is open; one mailbox alert per 10 minutes and one waiting-list alert per hour per professional, the rest silent wake-ups (a data request always rings); 20 new waiting-list entries a day, within her booking horizon; client deletions 60 calls an hour. Browser calls are allowed only from `bellohub.app`, `bello-hub.web.app` (and its preview channels) and `bello-hub.firebaseapp.com` (SEC-26).
 - **Owner calls:** no account is made for a uid whose Auth user is gone (a token replayed after deletion, SEC-18); handing out a client link writes an audit kind without values (SEC-19); a sealed envelope is checked against its schema before it is handed to the app (SEC-20).
 - **App Check:** enforcement is **off** by decision (D43; the web page sends no App Check token by design, D46); the providers are post-v1 (docs/14 H5). Until then the e-mail code, the per-token and per-IP rate limits and approval mode are the protection (wave 5 SC-01 checks the limits against launch traffic).
@@ -219,7 +239,7 @@ The honest limit: **the server serves the code that encrypts.** A compromised or
 ## 8. AI, notifications, messages
 
 - **AI** is on-device (D23, `12-AI-AND-VOICE.md`). No transcript or text leaves the phone. There is no cloud AI in v1; the interface that could host it is disabled by a flag and any future use must ask the professional first and exclude identifying data.
-- **Push and local notifications:** generic text and ids only ("New booking", "A client sent a form"). Lock-screen names are never shown (also not when she turns the privacy toggle off; the toggle only controls whether names show **inside** the app's alerts list).
+- **Push and local notifications:** generic text and ids only ("New booking", "A client sent a form"; a key request says only that a new device wants to open her records, D346). Lock-screen names are never shown (also not when she turns the privacy toggle off; the toggle only controls whether names show **inside** the app's alerts list).
 - **Her own forms (wave 8):** testing a form uses sample answers in memory only: never a response, a count, a write, a request, a notification or an export, gone when she leaves the test, locks or signs out. A form's draft is her own words, in the vault like her forms, never sent; it leaves memory on sign-out. Answers are counted without opening them. `PublicForm` stays the only thing published: no points, ranges, notes or results.
 - **WhatsApp/SMS/email to clients:** booking facts only (service, date, time, link, rules). Never allergies, results, anything from the client's record or photos. The one exception is the aftercare text she wrote for the service itself (D66): the same words for every client of that service, never what her record says about this client. When the service has none, the message carries no care tips: the app gives no procedure advice of its own.
 - **Logs/crashes:** `os.Logger` with `.private`; no analytics SDK; MetricKit only.
@@ -271,6 +291,7 @@ Cross-cutting engineering requirements that follow:
 7. **Web**: a Playwright test intercepts every request while a health form is submitted and asserts the only request carrying form content contains an envelope, never an answer string; another asserts no `localStorage`/`sessionStorage`/cookie holds an answer.
 8. **Lock and covers** (SEC-2): `PrivacyCoverPresenterTests` (the cover's window is above the Locked window, follows the scene, takes no touch), `LockCoverPresenterTests` (the app's window is out of reach of VoiceOver, touches and keys under the Locked window, and is given back even after a teardown), `RootGateTests` (a lock left in the background releases the app under it), `PushAlertStringsTests` (no `push.*` or `notification.*` text takes a text argument in any localization), `LockUITests`.
 9. **SEC server track** (D266 to D269): `test/integration/secTrack.test.ts` (an unproven request takes no form or check-in, the check-in window, one ring per burst, waiting-list caps and horizon, wrong guesses kept across codes and the daily lock, a find proof never books, sliding windows at an edge, `registerManualBooking` NOT_FOUND and live-only with stored timing, audit kinds without values, no account for a deleted sign-in, a malformed stored envelope is NOT_FOUND, the client-deletion limit); `libraries.test.ts` (exact CORS sites); `web/test/unit/verify-fallback.test.ts` (no address in the trusted-device entry, expired entries removed); `scripts/check-privacy.sh` rules 3, 3b and 3c (SEC-31).
+10. **MD server part** (D340 to D347): `test/integration/mdServer.test.ts` (a stale sign-in cannot change a key through `updateInboxKey` or `publishProfile`; one document per install, the sweep across accounts, 10 per account, removal and `DEVICE_REMOVED`, a removed note forgotten after 365 days; key requests: one generic push to her other devices that always rings, list, read only by the asker, answered once by another registered device, the 10 minutes at read and answer, refusal removes the asker, open and rate caps, a strict public key and a seed-sized envelope; the seed fingerprint set once, `SEED_MISMATCH`, replaced only with a recent sign-in); `test/unit/devices.test.ts` (eviction, FCM in 500s); the rules suite (devices read-only, `keyRequests` and `devices/{uid}/removed` closed).
 9. **Static checks**: a script fails if `print(` or logging of interpolated client fields appears outside DEBUG tools, if any Firebase module is imported outside `Managers/Booking`, or if SwiftData/CloudKit is imported outside `Managers/Persistence`.
 
 ## 12. Copy rules
