@@ -35,7 +35,50 @@ the language, kept); the send queue pointer (K8, `fila-envio-2026-12`), Messages
 Aftercare; Allergies, Sensitivities, Preferences, Recurring requests) plus the Products link. The first proposal made them "Listas prontas"
 inside What to record; the refinement below replaces that with one thing per row (section "One place for the record").
 
-## Boards (109, of which 8 are pointers)
+## How the canvas is organized (for review, 2026-12-10)
+
+The owner found 100+ boards in before/after pairs hard to review. The canvas now follows the app's own navigation:
+an index at the top that looks like the More screen (one row per item, with its icon and a status pill: Igual, Muda · N
+telas, Junta com X, Novo, Sai), a summary table under it, and one section per item (`#s-<key>`) in the order and groups
+of the approved More index. Each section opens with the item's path in the app, its pill, up to 3 bullets of what changes,
+"Veio de" when something was merged into it, and Anterior / Índice / Próxima links; then its screens in the order she
+meets them. "Hoje" boards are hidden by default behind a per-section "Ver como é hoje" button and a global toggle; boards
+that absorbed another item carry an "unificado" tag. Filters at the top: Tudo, Só o que muda, Só o que juntou/saiu. A
+fixed "Índice" button returns to the top. The flow map, the approved "Para decidir" list and the tables are collapsed at
+the end (`#fim`). No board was removed. URL options for checks: `?only=s-<key>`, `?hoje=1`, `?filtro=muda|junta`.
+
+| Group | Item | Status | Boards | Ids |
+|---|---|---|---|---|
+| Regras | Regras que valem para todas | Muda · 11 telas | 11 | MR-R1, MR-R2, MR-R3, MR-R4, MR-R5, MR-R6, MR-R7, MR-R8, MR-R9, MR-R10, MR-R11 |
+| Mais | A tela Mais | Muda · 7 telas | 8 | MR-M1h, MR-M1, MR-M2, MR-M2b, MR-M6, MR-M7, MR-X5, MR-X8 |
+| Início | Acesso rápido | Muda · 1 tela | 3 | MR-K6, MR-M4h, MR-M5 |
+| Negócio | Página de agendamento | Muda · 12 telas | 16 | MR-B1h, MR-B4, MR-B2, MR-B3, MR-B10, MR-B3b, MR-B5, MR-B6, MR-B7, MR-B8h, MR-B9, MR-X2, MR-X4, MR-X7, MR-O6, MR-O7 |
+| Negócio | Cancelamentos e faltas | Junta: 2 telas em 1 | 5 | MR-P0h, MR-P0h2, MR-P1, MR-P2, MR-P3 |
+| Negócio | Formação e certificados | Junta com Página | 3 | MR-T0h, MR-T1, MR-T2 |
+| Negócio | Serviços | Muda · canvas próprio | 1 | MR-K1 |
+| Negócio | Disponibilidade | Muda · 7 telas | 8 | MR-H0h, MR-H1, MR-H1b, MR-H2, MR-H3, MR-H4, MR-H5, MR-H6 |
+| Clientes | Formulários e consentimentos | Muda · canvas próprio | 1 | MR-K2 |
+| Clientes | O que anotar | Muda · 16 telas | 19 | MR-C1h, MR-C4h, MR-K7, MR-C2, MR-C2b, MR-C3, MR-C3b, MR-C4, MR-C10, MR-C14, MR-C5, MR-C13, MR-C8, MR-C11, MR-C12, MR-C15, MR-C16, MR-O9, MR-O10 |
+| Clientes | Produtos | Junta com O que anotar | 2 | MR-S1, MR-S2 |
+| Clientes | Opções salvas | Junta com O que anotar | — (no section; links to O que anotar) |  |
+| Clientes | Etiquetas | Muda · 1 tela | 1 | MR-C6 |
+| Clientes | Importar clientes | Muda · 1 tela | 2 | MR-C7, MR-X3 |
+| Mensagens | Respostas rápidas | Muda · 1 tela | 1 | MR-G4 |
+| Mensagens | Mensagens para enviar | Muda · 2 telas | 5 | MR-K8, MR-G1h, MR-G2, MR-G3, MR-O8 |
+| Preferências | Seu plano | Igual · canvas próprio | 1 | MR-K4 |
+| Preferências | Aparência | Igual · canvas próprio | 1 | MR-K5 |
+| Preferências | Idioma e região | Muda · 2 telas | 2 | MR-A3, MR-X6 |
+| Preferências | Calendário do iPhone | Novo | 2 | MR-F2h, MR-F2 |
+| Preferências | Integrações | Sai → Calendário | — (no section; links to Calendário do iPhone) |  |
+| Preferências | Notificações | Muda · 1 tela | 2 | MR-F1h, MR-F1 |
+| Preferências | Privacidade e segurança | Muda · 1 tela | 2 | MR-F3, MR-K3 |
+| Preferências | Ajuda e suporte | Igual | 0 | — |
+| Conta | Conta | Muda · 3 telas | 7 | MR-M3, MR-A1h, MR-A1, MR-A2h, MR-A2, MR-A4, MR-A5 |
+| Conta | Bloquear agora | Igual · no fim de Mais | — (no section; links to A tela Mais) |  |
+| Fora de Mais | Começo (onboarding) | Muda · 6 telas | 6 | MR-O1, MR-O2, MR-O3, MR-O4, MR-O5, MR-O11 |
+| Fora de Mais | Estados de várias telas | Muda · 1 tela | 1 | MR-X1 |
+
+## Boards by original series (110, of which 8 are pointers)
 
 | Section | Count | Boards |
 |---|---|---|
@@ -47,7 +90,7 @@ inside What to record; the refinement below replaces that with one thing per row
 | P · Cancelamentos e faltas | 5 | MR-P0h Cancelamentos e alterações hoje (hoje); MR-P0h2 Proteção contra faltas hoje (hoje); MR-P1 Cancelamentos e faltas: começo (muda); MR-P2 Cancelamentos e faltas: faltas (muda); MR-P3 Cancelamentos e faltas: fim (muda) |
 | H · Disponibilidade | 8 | MR-H0h Disponibilidade hoje (hoje); MR-H1 Disponibilidade (muda); MR-H1b Disponibilidade: pausas e folgas (muda); MR-H2 Quarta (folha do dia) (muda); MR-H3 Nova pausa (folha) (muda); MR-H4 Folga ou férias (folha) (muda); MR-H5 Já agendados (muda); MR-H6 Disponibilidade: primeira vez (muda) |
 | S · Produtos | 2 | MR-S1 Produtos e ativos (folha: os produtos são as sugestões) (muda); MR-S2 Novo produto (folha) (muda) |
-| C · Seus clientes | 17 | MR-C1h O que anotar hoje (hoje); MR-C4h Opções salvas hoje (hoje); MR-C2 O que anotar: depois do atendimento (muda); MR-C2b O que anotar: depois do atendimento (fim) (novo); MR-C3 O que anotar: sobre a cliente (muda); MR-C4 Tipo de pele (folha de um item de escolha) (muda); MR-C10 A prévia acompanha (novo); MR-C14 Falha ao salvar (muda); MR-C5 Alergias (folha de um item que vem com o app) (muda); MR-C13 Pedidos frequentes: ainda sem sugestões (novo); MR-C8 Reação (folha de um item escrito, com sugestões) (novo); MR-C11 Reação: as arquivadas (muda); MR-C12 O que anotar: primeira vez (novo); MR-C15 Texto grande (AX): O que anotar (muda); MR-C16 Palavras novas, no atendimento (novo); MR-C6 Etiquetas (muda); MR-C7 Importar clientes (muda) |
+| C · Seus clientes | 18 | MR-C1h O que anotar hoje (hoje); MR-C4h Opções salvas hoje (hoje); MR-C2 O que anotar: depois do atendimento (muda); MR-C2b O que anotar: depois do atendimento (fim) (novo); MR-C3 O que anotar: sobre a cliente (muda); MR-C3b O que anotar: sobre a cliente (fim) (muda); MR-C4 Tipo de pele (folha de um item de escolha) (muda); MR-C10 A prévia acompanha (novo); MR-C14 Falha ao salvar (muda); MR-C5 Alergias (folha de um item que vem com o app) (muda); MR-C13 Pedidos frequentes: ainda sem sugestões (novo); MR-C8 Reação (folha de um item escrito, com sugestões) (novo); MR-C11 Reação: as arquivadas (muda); MR-C12 O que anotar: primeira vez (novo); MR-C15 Texto grande (AX): O que anotar (muda); MR-C16 Palavras novas, no atendimento (novo); MR-C6 Etiquetas (muda); MR-C7 Importar clientes (muda) |
 | G · Mensagens | 4 | MR-G1h Mensagens para enviar hoje (hoje); MR-G2 Mensagens para enviar (muda); MR-G3 Alertas › Para enviar: a porta (novo); MR-G4 Resposta rápida (folha) (muda) |
 | F · Preferências | 5 | MR-F1h Notificações hoje (hoje); MR-F1 Notificações (muda); MR-F2h Integrações hoje (hoje); MR-F2 Calendário do iPhone (novo); MR-F3 Privacidade e segurança (muda) |
 | A · Conta | 7 | MR-A1h Conta hoje (hoje); MR-A1 Conta (muda); MR-A2h Profissão hoje (e no começo) (hoje); MR-A2 Profissão (muda); MR-A3 Idioma e região (em Preferências) (muda); MR-A4 Outro espaço de trabalho (fica); MR-A5 Apagar o outro espaço? (fica) |
