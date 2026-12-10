@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "valueMissing.chip",
+   "Amber status chip (exclamation symbol + this word) on a service, an option or the Booking page's services row when the service's price mode shows a price and none is set (D256). Very short: 1-2 words, never cut. pt-BR is the owner's canvas word \"Sem valor\".",
+   "No price",
+   "Sem valor",
+   "Sem preço",
+   "Sin precio",
+   "Sin precio",
+   "Senza prezzo",
+   "Sans prix",
+   "Kein Preis",
+   "Fiyat yok",
+   "Tanpa harga",
+   "कीमत नहीं",
+   "بلا سعر"
+  ]
+ ]
+}
