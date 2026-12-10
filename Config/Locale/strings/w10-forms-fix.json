@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "consent.which",
+   "Signed paper sheet: the row where she picks which of her own consents this paper is.",
+   "Which consent",
+   "Qual consentimento",
+   "Qual consentimento",
+   "Qué consentimiento",
+   "Qué consentimiento",
+   "Quale consenso",
+   "Quel consentement",
+   "Welche Einwilligung",
+   "Hangi onam",
+   "Persetujuan yang mana",
+   "कौन-सी सहमति",
+   "أي موافقة"
+  ],
+  [
+   "consent.which.none",
+   "Signed paper sheet, 'Which consent' row: the paper is none of her consents.",
+   "None of yours",
+   "Nenhum dos seus",
+   "Nenhum dos seus",
+   "Ninguno de los tuyos",
+   "Ninguno de los tuyos",
+   "Nessuno dei tuoi",
+   "Aucun des vôtres",
+   "Keine von Ihren",
+   "Sizinkilerden hiçbiri",
+   "Bukan salah satu milik Anda",
+   "आपकी कोई नहीं",
+   "ليست من موافقاتك"
+  ],
+  [
+   "consent.which.note",
+   "Signed paper sheet, under 'Which consent' once one is chosen: the paper now counts as that consent signed in 'Before you start' (the visit's checklist).",
+   "Counts as signed in Before you start.",
+   "Conta como assinado em Antes de começar.",
+   "Conta como assinado em Antes de começar.",
+   "Cuenta como firmado en Antes de empezar.",
+   "Cuenta como firmado en Antes de empezar.",
+   "Vale come firmato in Prima di iniziare.",
+   "Compte comme signé dans Avant de commencer.",
+   "Zählt als unterschrieben unter Vor dem Start.",
+   "Başlamadan önce bölümünde imzalı sayılır.",
+   "Dihitung sudah ditandatangani di Sebelum mulai.",
+   "शुरू करने से पहले में हस्ताक्षरित गिना जाता है।",
+   "تُحتسب موقّعة في «قبل البدء»."
+  ]
+ ]
+}

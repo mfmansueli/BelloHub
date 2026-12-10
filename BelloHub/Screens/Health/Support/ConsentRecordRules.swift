@@ -29,10 +29,14 @@ enum ConsentRecordRules {
     static func record(
         from draft: ConsentRecordDraft, clientID: UUID, id: UUID, createdAt: Date, now: Date
     ) -> ConsentRecord {
-        ConsentRecord(
-            id: id, clientID: clientID, kind: draft.kind, isSigned: draft.isSigned,
-            signedAt: draft.isSigned ? draft.signedAt : nil, createdAt: createdAt, recordID: draft.recordID,
-            label: optional(draft.label), note: optional(draft.note), document: draft.document
+        // A paper tied to one of her consents is that consent signed: there is no unsigned paper of it.
+        let tied = draft.kind != .healthForm ? draft.consentFormID : nil
+        let isSigned = draft.isSigned || tied != nil
+        return ConsentRecord(
+            id: id, clientID: clientID, kind: draft.kind, isSigned: isSigned,
+            signedAt: isSigned ? draft.signedAt : nil, createdAt: createdAt, recordID: draft.recordID,
+            label: optional(draft.label), note: optional(draft.note), document: draft.document,
+            consentFormID: tied, textVersion: tied == nil ? nil : draft.textVersion
         )
     }
 
@@ -46,7 +50,26 @@ enum ConsentRecordRules {
         draft.note = record.note ?? ""
         draft.document = record.document
         draft.recordID = record.recordID
+        draft.consentFormID = record.consentFormID
+        draft.textVersion = record.textVersion
         return draft
+    }
+
+    /// "Which consent" (A21b): the paper becomes that consent, in the version she has now, signed. Its name follows
+    /// the consent while she has not written one of her own; "None" unties it and keeps what she wrote.
+    static func choose(_ consent: CustomForm?, in draft: inout ConsentRecordDraft, consents: [CustomForm]) {
+        let label = trimmed(draft.label)
+        let previousTitle = consents.first { $0.formID == draft.consentFormID }?.title
+        let followsConsent = label.isEmpty || label == previousTitle.map(trimmed)
+        draft.consentFormID = consent?.formID
+        draft.textVersion = consent?.version
+        guard let consent else {
+            if followsConsent, previousTitle != nil { draft.label = "" }
+            return
+        }
+        draft.isSigned = true
+        if draft.kind == .healthForm { draft.kind = .treatment }
+        if followsConsent { draft.label = consent.title }
     }
 
     // MARK: - Documents

@@ -14,6 +14,16 @@ import UIKit
 struct ConsentCopyPDFRenderer: Sendable {
     private static let page = CGRect(x: 0, y: 0, width: 595, height: 842) // A4 at 72 dpi
     private static let margin: CGFloat = 48
+    /// A paper is light and its type a fixed size: the system colors and text styles would follow her iPhone (dark
+    /// mode drew white words on the white page, F17 #3, and a large text size would grow the paper's type).
+    static var paperTraits: UITraitCollection {
+        UITraitCollection(userInterfaceStyle: .light).modifyingTraits { traits in
+            traits.preferredContentSizeCategory = .large
+        }
+    }
+
+    /// A system color as it reads on paper, whatever the iPhone's appearance.
+    static func ink(_ color: UIColor) -> UIColor { color.resolvedColor(with: paperTraits) }
 
     func render(_ copy: ConsentCopy) -> Data {
         let renderer = UIGraphicsPDFRenderer(bounds: Self.page, format: Self.format(for: copy))
@@ -95,7 +105,7 @@ struct ConsentCopyPDFRenderer: Sendable {
     private func attributed(
         _ text: String, style: UIFont.TextStyle, bold: Bool = false, color: UIColor = .label
     ) -> NSAttributedString {
-        var font = UIFont.preferredFont(forTextStyle: style)
+        var font = UIFont.preferredFont(forTextStyle: style, compatibleWith: Self.paperTraits)
         if bold, let descriptor = font.fontDescriptor.withSymbolicTraits(.traitBold) {
             font = UIFont(descriptor: descriptor, size: font.pointSize)
         }
@@ -103,7 +113,7 @@ struct ConsentCopyPDFRenderer: Sendable {
         paragraph.baseWritingDirection = .natural
         paragraph.alignment = .natural
         return NSAttributedString(string: text, attributes: [
-            .font: font, .foregroundColor: color, .paragraphStyle: paragraph
+            .font: font, .foregroundColor: Self.ink(color), .paragraphStyle: paragraph
         ])
     }
 

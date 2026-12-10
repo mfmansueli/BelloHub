@@ -14,6 +14,9 @@ enum ConsentCopyRules {
     static func copy(
         of record: ConsentRecord, form: CustomForm?, professionalName: String, locale: Locale, timeZone: TimeZone
     ) -> ConsentCopy? {
+        // Her name sits inside Arabic words in the version line and the footer: isolated, a Latin name keeps the
+        // sentence in its order (docs/07 section 2.5).
+        let professionalName = BidiIsolate.wrap(professionalName)
         guard record.source.isSignedByClient, let signature = record.signature, let hash = record.textHash else {
             return nil
         }

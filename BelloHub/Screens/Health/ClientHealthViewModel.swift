@@ -33,6 +33,8 @@ final class ClientHealthViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
     private(set) var visits: [TreatmentRecord] = []
+    /// Her consents (current versions), so a signed paper can say which one it is (A21b).
+    private(set) var consentForms: [CustomForm] = []
     /// The health form whose answers the answer page shows (D173); nil where no single form is shown (Documents).
     let formID: UUID?
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
@@ -44,6 +46,7 @@ final class ClientHealthViewModel {
     private let records: (any TreatmentRepository)?
     private let fileStore: (any ClientFileRepository)?
     private let catalogStore: (any CatalogRepository)?
+    private let formStore: (any CustomFormRepository)?
     private let profile: ProfileService
     private let catalogProvider: any HealthFormCatalogProviding
     private let photos: any PhotoProcessing
@@ -62,6 +65,7 @@ final class ClientHealthViewModel {
         records: (any TreatmentRepository)? = nil,
         fileStore: (any ClientFileRepository)? = nil,
         catalogStore: (any CatalogRepository)? = nil,
+        formStore: (any CustomFormRepository)? = nil,
         profile: ProfileService,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
@@ -77,6 +81,7 @@ final class ClientHealthViewModel {
         self.records = records
         self.fileStore = fileStore
         self.catalogStore = catalogStore
+        self.formStore = formStore
         self.profile = profile
         self.catalogProvider = catalogProvider
         self.photos = photos
@@ -119,6 +124,9 @@ final class ClientHealthViewModel {
             // Files and products only add to the screen: one that cannot be read never hides the papers.
             clientFiles = (try? await fileStore?.clientFiles(for: clientID)) ?? []
             products = (try? await catalogStore?.products()) ?? []
+            consentForms = ClientModeEntryRules.offered(
+                CustomFormRules.currentVersions(of: (try? await formStore?.customForms()) ?? []), kind: .consent
+            )
             // A visit list that cannot be read only costs the optional link, never the screen.
             // Finalized visits only: a draft may still be discarded, which would leave the document pointing nowhere.
             visits = ((try? await records?.records(for: clientID)) ?? [])
@@ -271,8 +279,8 @@ final class ClientHealthViewModel {
     func startConsent(kind: ConsentKind = .treatment) {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
-            clientID: clientID, kind: kind, repository: repository, visits: visits, photos: photos, files: files,
-            toasts: toasts, now: now, makeID: makeID
+            clientID: clientID, kind: kind, repository: repository, visits: visits, consents: consentForms,
+            photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
     }
 
@@ -298,8 +306,8 @@ final class ClientHealthViewModel {
     func open(_ consent: ConsentRecord) {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
-            clientID: clientID, existing: consent, repository: repository, visits: visits, photos: photos,
-            files: files, toasts: toasts, now: now, makeID: makeID
+            clientID: clientID, existing: consent, repository: repository, visits: visits, consents: consentForms,
+            photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
     }
 }

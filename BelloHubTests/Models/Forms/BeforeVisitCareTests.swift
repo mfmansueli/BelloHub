@@ -60,6 +60,20 @@ struct BeforeVisitCareTests {
         #expect(result.actionable.map(\.form.formID) == [peel.formID])
     }
 
+    @Test("A signed paper tied to her consent (A21b) counts as signed, like a signature by link or here")
+    func paperTiedToConsent() {
+        let cleansing = consent(802)
+        var draft = ConsentRecordDraft(signedAt: TestClock.date("2026-03-02 15:00", zone: zone))
+        ConsentRecordRules.choose(cleansing, in: &draft, consents: [cleansing])
+        let paper = ConsentRecordRules.record(
+            from: draft, clientID: clientID, id: UUID(), createdAt: now, now: now
+        )
+        #expect(paper.source == .paper && paper.consentFormID == cleansing.formID && paper.textVersion == 1)
+        let result = care(suggesting: cleansing, versions: [cleansing], records: [paper])
+        #expect(result.consents.first?.state == .signed(signedAt: TestClock.date("2026-03-02 15:00", zone: zone)))
+        #expect(result.actionable.isEmpty)
+    }
+
     @Test("A later version that asks again makes New version; one that does not keeps it signed (F15b)")
     func newVersion() {
         let first = consent(802, version: 1)
