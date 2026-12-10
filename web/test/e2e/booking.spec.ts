@@ -161,11 +161,13 @@ test.describe('the waiting-list offer link (docs/10 section 3, API.md 5.4)', () 
   test('opens on her details with the kept time, and booking with it converts the hold', async ({ page, mock, slugFor, guard }) => {
     const slug = slugFor('maria');
     const offer = await mock.seedOffer(slug);
-    await open(page, `/${slug}/time?offer=${offer.holdKey}`);
+    // SEC-22: the key rides in the fragment, which no server or log sees.
+    await open(page, `/${slug}/time#offer=${offer.holdKey}`);
     await expect(page.getByTestId('name')).toBeVisible();
     // The key leaves the address bar once read: a refresh or a shared screenshot does not carry it.
     expect(new URL(page.url()).pathname).toBe(`/${slug}/you`);
     expect(new URL(page.url()).search).toBe('');
+    expect(new URL(page.url()).hash).toBe('');
     await fillYou(page);
     await verify(page);
     await confirmFirstVisit(page);
@@ -181,11 +183,14 @@ test.describe('the waiting-list offer link (docs/10 section 3, API.md 5.4)', () 
     expect(guard.requests.filter((request) => request.url.endsWith('/api/holdSlot'))).toHaveLength(0);
   });
 
-  test('an offer that ended says so and leads to the free times', async ({ page, mock, slugFor }) => {
+  test('an offer that ended says so and leads to the free times (an older ?offer= link still reads)', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     const offer = await mock.seedOffer(slug, true);
     await open(page, `/${slug}/time?offer=${offer.holdKey}`);
     await expect(page.getByTestId('offer-gone')).toBeVisible();
+    // SEC-22: the key moved from the query to the fragment of the same entry.
+    expect(new URL(page.url()).search).toBe('');
+    expect(new URL(page.url()).hash).toBe(`#offer=${offer.holdKey}`);
     await expect(page.getByTestId('offer-gone')).toContainText('This offer has ended.');
     await page.getByTestId('offer-gone').getByRole('button').click();
     await expect(page).toHaveURL(new RegExp(`/${slug}/service$`));

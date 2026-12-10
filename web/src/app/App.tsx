@@ -30,7 +30,7 @@ import type * as TokenPagesModule from './tokenPages';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
-import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } from './router';
+import { navigate, offerKeyFromLocation, slugRoute, useRoute, type Route, type SlugStep } from './router';
 import { SlugLayout } from './pageData';
 import { TokenLayout } from './TokenLayout';
 
@@ -50,7 +50,7 @@ function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugSte
       // One professional in v1 (D5): the screen exists in the design and sends her on.
       return <Redirect to={slugRoute(profile.slug, 'service')} />;
     case 'time': {
-      const offer = offerKeyOf(window.location.search);
+      const offer = offerKeyFromLocation();
       return offer === null ? <TimeStep profile={profile} /> : <OfferStep profile={profile} holdKey={offer} />;
     }
     case 'you':
