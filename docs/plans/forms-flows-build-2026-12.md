@@ -23,7 +23,8 @@ Design, as built:
 
 - [x] 0. Plan: this list, D246 to D249.
 - [x] 1. App: rules, F13/F15a/F15b card (visit and appointment), F18 Suggested, F14 follow-up photos (planner, queue, Saved step, To send row), F17 print and choices, strings (forms-p8.json), UI-test seed `-uiCareMoments`.
-- [ ] 2. Tests: unit (BeforeVisitCare, TreatmentFlowCare, SendQueueFollowUpPhotos, ConsentCopyChoices, health 6-month boundary), UI (BeforeVisitUITests, TreatmentFlowUITests, HealthUITests), fast, check-warnings.
+- [x] 2. Tests: unit (BeforeVisitCare, TreatmentFlowCare, SendQueueFollowUpPhotos, ConsentCopyChoices, AppointmentDetailRules, health 6-month boundary; 90 in the touched suites), UI (BeforeVisitUITests, TreatmentFlowUITests, HealthUITests: 21 pass, 3 new), fast 5973 passed (1 known issue; `importTwoThousand` took 60.7 s of 60 on a busy Mac and passed alone), check-strings clean, check-warnings zero on simulator, device, Release, tests. Merged flow/forms-copy's copy pass (c180cab21).
+  Found on the way: the signed copy hid the words of a consent with image use (D249); the day dialog had to be anchoredConfirmation.
 - [x] 3. DESIGN.md, docs/flows (daily-work, business-settings, clients).
 
 Left for later: W9 (previous answers filled in: needs a sealed prefill and the web), "Update here" for the health form (it has no client mode, P4), F8a multi-select, F6 "Suggested in services"; the copywriter and translator passes on forms-p8.json.
