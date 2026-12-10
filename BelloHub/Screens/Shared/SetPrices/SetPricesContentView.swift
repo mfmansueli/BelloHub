@@ -92,15 +92,17 @@ struct SetPricesContentView: View {
     private func rowView(_ row: SetPricesRow, index: Int) -> some View {
         let isInvalid = viewModel.isInvalid(row)
         return VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(alignment: .center, spacing: Spacing.md) {
+            // The field under the name, not beside it: a long service name (German, Turkish, the largest sizes) beside
+            // a field was squeezed letter by letter (ROW-1), and stacked every row reads the same at every size.
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: row.serviceName).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: details(row)).font(Typography.meta).foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .multilineTextAlignment(.leading)
                 .accessibilityHidden(true)
-                Spacer(minLength: Spacing.sm)
                 PriceField(
                     text: Binding(get: { viewModel.binding(for: row) }, set: { viewModel.set($0, for: row) }),
                     label: Text(verbatim: spokenName(row)), prompt: Text(verbatim: formatters.moneyTotal(0)),
@@ -108,7 +110,7 @@ struct SetPricesContentView: View {
                 )
                 .font(Typography.bodyStrong)
                 .padding(.horizontal, Spacing.row)
-                .frame(minWidth: 96, maxWidth: 140, minHeight: Spacing.touchTarget)
+                .frame(minWidth: 96, maxWidth: 200, minHeight: Spacing.touchTarget, alignment: .leading)
                 .fieldBorder(focused: focused == row.id, error: isInvalid)
                 .focused($focused, equals: row.id)
                 .accessibilityHint(isInvalid ? Text("services.editor.priceInvalid") : Text(verbatim: ""))

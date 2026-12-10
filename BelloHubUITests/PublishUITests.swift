@@ -198,7 +198,7 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(link.waitToExist(timeout: 5))
         XCTAssertTrue(link.label.contains("Required"), "the link row says: \(link.label)")
         XCTAssertTrue(app.scrollUntilExists(hours))
-        // The seed has her studio's address: the place is done; unset it would say Optional (ChecklistRowTests).
+        // The seed has her studio's address: the place is done; unset it would say Required (D215).
         XCTAssertFalse(place.label.contains("Required"), "the place is never required: \(place.label)")
         XCTAssertFalse(services.label.contains("Required"), "the seeded services are set: \(services.label)")
         XCTAssertTrue(hours.label.contains("Check"), "the starter hours say: \(hours.label)")

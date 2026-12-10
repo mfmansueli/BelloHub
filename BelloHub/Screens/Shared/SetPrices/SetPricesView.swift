@@ -35,7 +35,7 @@ struct SetPricesView: View {
 #Preview {
     let vault = VaultService(repository: InMemoryClientRecordRepository())
     return Color.clear
-        .sheet(isPresented: .constant(true)) { SetPricesView() }
+        .belloSheet(isPresented: .constant(true)) { SetPricesView() }
         .environment(vault)
         .environment(ProfileService(vault: vault))
         .environment(ToastService())

@@ -17,10 +17,11 @@ struct SlotPreviewBuilderTests {
         SlotPreviewBuilder.preview(settings: settings, services: [], now: TestClock.now)
     }
 
+    /// Priced, so her page lists it (D256): a service waiting for its value is never previewed.
     private func makeTimedService(
         _ name: String, minutes: Int, position: Int = 0, timing: VisitTiming? = nil
     ) -> Service {
-        Service(name: name, durationMinutes: minutes, position: position, timing: timing)
+        Service(name: name, durationMinutes: minutes, priceAmount: 50, position: position, timing: timing)
     }
 
     @Test("The sample day is her next working day after today, at its start")
