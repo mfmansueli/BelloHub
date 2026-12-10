@@ -261,20 +261,22 @@ struct ClientRegistrationServiceTests {
         #expect(rig.service.usage.used == 40)
     }
 
-    @Test("A plan imports 2,000 clients through the gate in a reasonable time (the duplicate check is not quadratic)",
+    // No timer here: each saved row comes back to the main actor, which the other suites share, so on a busy Mac the
+    // same import took 7 s or 70 s (the in-memory vault slower than SwiftData). That it never goes quadratic is checked
+    // by counting the work (`ClientRegistrationImportWorkTests`) and timing the pure duplicate check
+    // (`ClientDuplicateRulesTests.partitionIsLinear`).
+    @Test("A plan imports 2,000 clients through the gate, each saved and counted once",
           arguments: RepositoryFlavor.allCases)
     func importTwoThousand(flavor: RepositoryFlavor) async throws {
         let rig = try makeRig(flavor, hasPlan: true)
         let batch = (1...2_000).map { makePerson($0) }
-        let clock = ContinuousClock()
-        let started = clock.now
 
         let result = try await rig.service.importClients(batch)
-        let elapsed = clock.now - started
 
-        #expect(result.registered == 2_000)
+        #expect(result == ClientImportResult(registered: 2_000, duplicates: 0, malformed: 0, blocked: 0))
         #expect(try await rig.repository.allClients().count == 2_000)
-        #expect(elapsed < .seconds(60), "took \(elapsed)")
+        #expect(try await rig.repository.registrationLedger().count == 2_000)
+        #expect(rig.service.usage.used == 2_000)
     }
 
     @Test("An empty import changes nothing", arguments: RepositoryFlavor.allCases)

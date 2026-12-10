@@ -1266,7 +1266,9 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   consent editor on the words (D226). Saving opens the item's page (the health form's detail for the health form).
   Reading a long document and Apple Intelligence's
   check show `TaskProgressBar` (form import fidelity, C10) above the screen's button, never a spinner instead of it:
-  "Reading page 4 of 13" and the whole percent (`formImport.reading`, `formImport.buildProgress`), while the orange
+  "Reading page 4 of 13" and the whole percent (`formImport.reading`, `formImport.buildProgress`): one percent for the
+  whole import (reading 0 to 60%, putting in order to 70%, Apple Intelligence's check to 100%) that never goes back
+  (`FormImportProgress`), while the orange
   button under it reads Stop (`formImport.reading.stop`, `formImport.buildProgress.stop`; D212). The review
   says how many questions the document asks, then "9 sections · 2 photo requests · signature at the end ·
   5 to check" (`formImport.review.summary`); a row the import kept but was unsure of carries the orange "Check this"

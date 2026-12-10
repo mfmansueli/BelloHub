@@ -139,7 +139,7 @@ final class ImportClientsViewModel {
         do {
             text = try await files.readText(at: url)
         } catch {
-            problem = .fileUnreadable
+            problem = .opening(error)
             return
         }
         // Parsing a big file is the one slow thing here, so it runs off the main actor.

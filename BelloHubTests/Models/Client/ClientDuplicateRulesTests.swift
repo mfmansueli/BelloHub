@@ -171,4 +171,32 @@ struct ClientDuplicateRulesTests {
 
         #expect(fresh.count == 5 && duplicates.isEmpty)
     }
+
+    // The import's guard against going quadratic (it once compared every row with every client). A ratio of two sizes,
+    // each the fastest of a few runs, holds on a busy Mac where a fixed limit did not: linear is about 10x, quadratic
+    // about 100x.
+    @Test("Ten times the rows takes about ten times as long to split, never about a hundred times")
+    func partitionIsLinear() {
+        let clock = ContinuousClock()
+        func fastestSplit(_ size: Int) -> Duration {
+            // Half the batch repeats existing phones, so both the fresh and the duplicate paths run.
+            let existing = (0..<size).map { makePerson(phone: String(format: "+55119%08d", $0)) }
+            let batch = (size / 2..<size * 3 / 2).map { makePerson(phone: String(format: "+55119%08d", $0)) }
+            var fastest = Duration.seconds(3_600)
+            for _ in 1...5 {
+                var fresh = 0
+                let elapsed = clock.measure {
+                    fresh = ClientDuplicateRules.partition(batch, existing: existing).fresh.count
+                }
+                #expect(fresh == size / 2)
+                fastest = min(fastest, elapsed)
+            }
+            return fastest
+        }
+
+        let small = fastestSplit(2_000)
+        let large = fastestSplit(20_000)
+
+        #expect(large / small < 40, "2,000 rows: \(small), 20,000 rows: \(large)")
+    }
 }

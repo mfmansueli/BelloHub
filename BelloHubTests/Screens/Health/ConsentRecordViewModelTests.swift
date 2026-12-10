@@ -125,15 +125,21 @@ struct ConsentRecordViewModelTests {
         #expect(try await rig.repository.consents(for: rig.clientID).first?.document == photo)
     }
 
-    @Test("A file that is too large, unreadable or cancelled leaves the draft as it was")
+    @Test("A file that is too large, unreadable, still in iCloud or cancelled leaves the draft as it was")
     func fileProblems() async throws {
-        let tooLarge = try await makeRig(files: FakeConsentDocumentReader(failure: .tooLarge))
+        let tooLarge = try await makeRig(files: FakeConsentDocumentReader(failure: ConsentDocumentError.tooLarge))
         await tooLarge.model.attachFile(.success(URL(fileURLWithPath: "/tmp/scan.pdf")))
         #expect(tooLarge.model.draft.document == nil && tooLarge.model.errorMessage != nil)
 
         let unreadable = try await makeRig(files: FakeConsentDocumentReader())
         await unreadable.model.attachFile(.success(URL(fileURLWithPath: "/tmp/missing.pdf")))
         #expect(unreadable.model.draft.document == nil && unreadable.model.errorMessage != nil)
+
+        let stuck = FakeConsentDocumentReader(failure: CoordinatedFileError.notOnThisIPhone)
+        let inICloud = try await makeRig(files: stuck)
+        await inICloud.model.attachFile(.success(URL(fileURLWithPath: "/tmp/scan.pdf")))
+        #expect(inICloud.model.draft.document == nil)
+        #expect(inICloud.model.errorMessage == String(interface: CoordinatedFileError.notOnThisIPhone.notice))
 
         let cancelled = try await makeRig()
         await cancelled.model.attachFile(.failure(CocoaError(.userCancelled)))
