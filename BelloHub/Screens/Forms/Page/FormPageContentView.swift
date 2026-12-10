@@ -11,6 +11,8 @@ import SwiftUI
 /// client's view stays open. "Fill in here" sits beside Send: client mode on her iPhone (P4).
 struct FormPageContentView: View {
     @State private var viewModel: FormPageViewModel
+    /// The service she tapped under "Suggested in services": its editor opens (`serviceChoiceActions`).
+    @State private var serviceRequest: CatalogChoiceRequest?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
 
@@ -28,6 +30,7 @@ struct FormPageContentView: View {
                     }
                     if let usage = viewModel.usage { FormUsageSection(usage: usage, isConsent: form.kind == .consent) }
                     moreRows(form)
+                    if form.kind == .consent, !viewModel.suggestingServices.isEmpty { suggestedServices }
                     FormPageLine(answers: viewModel.answers, links: viewModel.linkList) { row in
                         viewModel.host.route = .review(clientID: row.clientID, responseID: row.id)
                     } openLink: { link in
@@ -56,6 +59,9 @@ struct FormPageContentView: View {
         .refreshable { await viewModel.load() }
         .onChange(of: viewModel.isDeleted) { _, isDeleted in if isDeleted { dismiss() } }
         .formsHost(viewModel.host)
+        .serviceChoiceActions($serviceRequest, idPrefix: "formPage.services") {
+            Task { await viewModel.loadServices() }
+        }
     }
 
     // MARK: - Header
@@ -137,6 +143,30 @@ struct FormPageContentView: View {
             }
             .environment(\.isOnMist, false)
         }
+    }
+
+    /// F6 "Suggested in services" (D251): each service whose "Suggested" consent is this one opens its editor, where
+    /// she changes the suggestion.
+    private var suggestedServices: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "formPage.suggestedIn")
+            ListCard {
+                ForEach(viewModel.suggestingServices) { service in
+                    Button { serviceRequest = .edit(service.id) } label: {
+                        SettingsRow(
+                            icon: .scissors, area: .rest, title: Text(verbatim: service.name),
+                            subtitle: service.isActive ? nil : Text("formPage.suggestedIn.off"), showsChevron: true
+                        )
+                    }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("formPage.suggestedIn.hint"))
+                    .accessibilityIdentifier("formPage.suggestedIn.\(service.id.uuidString)")
+                }
+            }
+            .environment(\.isOnMist, false)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("formPage.suggestedIn")
     }
 
     private var archivedNotice: some View {
