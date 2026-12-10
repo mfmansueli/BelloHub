@@ -17,6 +17,25 @@ struct OnboardingServiceListTests {
         return draft
     }
 
+    @Test("The sheet's categories: every row's, in the order on screen, each once, cleaned, then the sheet's own")
+    func categories() throws {
+        var draft = draft()
+        draft.customServices = [
+            DraftService(name: "Mine", category: "  Brows  "), DraftService(name: "Twin", category: "brows"),
+            DraftService(name: "Loose", category: " ")
+        ]
+        let list = catalog.list(for: draft)
+        let suggested = try #require(list.row(.suggestion("est.glow"))).service.category
+
+        let categories = list.categories()
+        #expect(categories.first == "Brows", "hers come first, as on screen")
+        #expect(categories.filter { OnboardingRules.comparisonKey($0) == "brows" } == ["Brows"])
+        #expect(categories.contains(suggested) && !categories.contains(""))
+        #expect(Set(categories.map(OnboardingRules.comparisonKey)).count == categories.count)
+        #expect(list.categories(including: "Lashes") == categories + ["Lashes"])
+        #expect(list.categories(including: "BROWS") == categories, "one she has already, in another case")
+    }
+
     @Test("One profession needs no heading; two have one each")
     func headings() {
         #expect(catalog.list(for: draft()).groups.map(\.title) == [nil])
@@ -43,10 +62,10 @@ struct OnboardingServiceListTests {
         var draft = draft()
         let row = try #require(catalog.list(for: draft).row(.suggestion("est.glow")))
         var edited = row.service
-        edited.priceAmount = 150
+        edited.minutes = 150
         draft.store(edited, for: row)
         let now = try #require(catalog.list(for: draft).groups.first?.rows.first)
-        #expect(now.source == .suggestion("est.glow") && now.service.priceAmount == 150 && !now.isHers)
+        #expect(now.source == .suggestion("est.glow") && now.service.minutes == 150 && !now.isHers)
         #expect(now.suggestion?.minutes == 60)
     }
 

@@ -106,7 +106,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 
 ### Local to this iPhone (UserDefaults, per user, never synced or sent)
 Ids, dates and flags only, nothing clinical; removed with the account (`DefaultsKey.prefixesClearedOnAccountDeletion`).
-- **OnboardingProgress**: the unfinished setup's step and draft (her name, business name, professions, services), so it resumes after a relaunch; cleared at the end of the setup. The services by country added only optional fields: `serviceEdits?`, `switchedOffOwnServices?`, `servicesRegionCode?`, `droppedPicks?` (key and name). A draft without `serviceEdits` is from before and is read by `OnboardingServiceMigration`. Suggestion keys stay in the draft; a saved `Service` never has one.
+- **OnboardingProgress**: the unfinished setup's step and draft (her name, business name, professions, services), so it resumes after a relaunch; cleared at the end of the setup. Its services hold no value (D259: every service is saved in "Show" with none and gets its value in Services). Suggestion keys stay in the draft; a saved `Service` never has one.
 - **Suggested services** (bundled data, never stored per user): `Resources/Services/service-markets.json` (which services, order, minutes and what starts chosen, per business country) and `service-names-<localization>.json` (the words). See `07-LOCALIZATION.md` section 5.1.
 - **FollowUpDecision** by occurrence: `snoozedUntil?`, `dismissedAt?`, `markedSentAt?` (a new visit is a new occurrence).
 - **VisitClosing** by record id: `clientID`, `appointmentID?`, `serviceName`, `recordCreatedAt`, settled steps (`photos`, `aftercare`, `nextVisit`), `isDeferred` ("Finish later"). The record itself, its lock and its corrections are unchanged.

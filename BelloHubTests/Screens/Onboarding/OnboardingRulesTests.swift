@@ -50,13 +50,10 @@ struct OnboardingRulesTests {
         #expect(OnboardingRules.acceptedName(String(repeating: "x", count: 61), existing: []) == nil)
     }
 
-    @Test("A custom service needs a name and cannot have a negative price")
+    @Test("A custom service needs a name of its own")
     func serviceIssues() {
         #expect(OnboardingRules.issues(in: DraftService(name: "Brazilian Glow")).isEmpty)
         #expect(OnboardingRules.issues(in: DraftService(name: "  ")) == [.nameMissing])
-        #expect(OnboardingRules.issues(in: DraftService(name: "X", priceAmount: -1)) == [.priceNegative])
-        #expect(OnboardingRules.issues(in: DraftService(name: "", priceAmount: -1)) == [.nameMissing, .priceNegative])
-        #expect(OnboardingRules.issues(in: DraftService(name: "Free", priceAmount: 0)).isEmpty)
         #expect(OnboardingRules.issues(in: DraftService(name: "hidratacao"), among: ["Hidratação"]) == [.nameTaken])
         let long = String(repeating: "x", count: CatalogNameRules.maximumLength + 1)
         #expect(OnboardingRules.issues(in: DraftService(name: long)) == [.nameTooLong])

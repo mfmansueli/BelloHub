@@ -8,5 +8,4 @@ enum ServiceDraftIssue: Equatable, Sendable {
     case nameMissing
     case nameTooLong
     case nameTaken
-    case priceNegative
 }

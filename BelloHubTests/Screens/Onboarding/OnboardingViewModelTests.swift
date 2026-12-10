@@ -118,11 +118,11 @@ struct OnboardingViewModelTests {
         let row = try #require(model.serviceList.row(.suggestion("est.glow")))
         var edited = row.service
         edited.minutes = 75
-        edited.priceAmount = 120
+        edited.followUpWeeks = 8
         #expect(model.saveService(edited, for: row))
 
         let changed = try #require(model.serviceList.row(.suggestion("est.glow")))
-        #expect(changed.service.minutes == 75 && changed.service.priceAmount == 120 && changed.isChosen)
+        #expect(changed.service.minutes == 75 && changed.service.followUpWeeks == 8 && changed.isChosen)
         #expect(changed.service.name == "Glow Facial" && changed.suggestion?.minutes == 60)
 
         #expect(model.saveService(row.service, for: changed))
@@ -161,7 +161,7 @@ struct OnboardingViewModelTests {
     func customServices() {
         let model = makeRig(professions: [.esthetician]).model
         #expect(!model.addCustomService(DraftService(name: " ")))
-        let service = DraftService(name: "Brazilian Glow", priceAmount: 120, minutes: 90)
+        let service = DraftService(name: "Brazilian Glow", minutes: 90)
         #expect(model.addCustomService(service))
         #expect(model.draft.customServices.map(\.name) == ["Brazilian Glow"])
         let second = DraftService(name: "Lash Bath")

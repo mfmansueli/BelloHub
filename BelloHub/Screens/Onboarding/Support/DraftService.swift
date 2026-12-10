@@ -6,11 +6,11 @@
 import Foundation
 
 /// The values of a service in the setup before it becomes a `Service`: one she created, or a suggestion as she sees it.
+/// The setup asks no value: every service is saved in "Show" with none, and she sets the values in Services (D259).
 struct DraftService: Identifiable, Equatable, Codable, Sendable {
     var id: UUID
     var name: String
     var category: String
-    var priceAmount: Decimal?
     var minutes: Int
     var followUpWeeks: Int?
     var remindsPhotos: Bool
@@ -21,14 +21,13 @@ struct DraftService: Identifiable, Equatable, Codable, Sendable {
     var optionChoice: OptionChoice?
 
     init(
-        id: UUID = UUID(), name: String = "", category: String = "", priceAmount: Decimal? = nil, minutes: Int = 60,
+        id: UUID = UUID(), name: String = "", category: String = "", minutes: Int = 60,
         followUpWeeks: Int? = 4, remindsPhotos: Bool = true, sharesAftercare: Bool = true,
         options: [DraftOption]? = nil, optionChoice: OptionChoice? = nil
     ) {
         self.id = id
         self.name = name
         self.category = category
-        self.priceAmount = priceAmount
         self.minutes = minutes
         self.followUpWeeks = followUpWeeks
         self.remindsPhotos = remindsPhotos
@@ -37,7 +36,7 @@ struct DraftService: Identifiable, Equatable, Codable, Sendable {
         self.optionChoice = optionChoice
     }
 
-    /// A suggestion's values, with its options. Its price is hers to type and its aftercare starts off. The id is not
+    /// A suggestion's values, with its options. Its aftercare starts off. The id is not
     /// kept: the saved service gets its own (`OnboardingBuilder`).
     init(_ suggestion: SuggestedService, id: UUID = DraftService.suggestionID) {
         let options = suggestion.options.map { DraftOption(name: $0.name, minutes: $0.minutes) }

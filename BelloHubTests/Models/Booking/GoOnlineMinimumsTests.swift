@@ -94,46 +94,38 @@ struct GoOnlineMinimumsTests {
         #expect(ServiceOptionRules.priceLabel(unpriced) == .hidden)
     }
 
-    @Test("What the setup saves: a suggestion counts once she typed its price; with options, once an option has one")
+    @Test("What the setup saves is bookable only once a value is set: on the service, or on one of its options")
     func fromTheSetup() throws {
         let catalog = SetupCatalog(
             professions: try ProfessionCatalog.loadBundled(localization: .en),
             services: try ServiceCatalog.loadBundled(localization: .en)
         )
         var draft = makeDraft(professions: [.esthetician])
-        draft.selectedServiceKeys = ["esthetician.deep", "esthetician.hydra", "esthetician.waxing", "esthetician.laser"]
+        draft.selectedServiceKeys = ["esthetician.deep", "esthetician.waxing"]
         let list = catalog.list(for: draft)
-        var names: [String: String] = [:]
-        for key in draft.selectedServiceKeys {
-            let row = try #require(list.row(.suggestion(key)))
-            names[key] = row.service.name
-            guard key == "esthetician.hydra" || key == "esthetician.waxing" else { continue }
-            var typed = row.service
-            typed.priceAmount = 150
-            draft.store(typed, for: row)
-        }
         let services = OnboardingBuilder.build(draft: draft, catalog: catalog, now: TestClock.now).services
         func saved(_ key: String) throws -> Service {
-            try #require(services.first { $0.name == names[key] })
+            let name = try #require(list.row(.suggestion(key))).service.name
+            return try #require(services.first { $0.name == name })
         }
-        let untouched = try saved("esthetician.deep")
-        let typed = try saved("esthetician.hydra")
+        let plain = try saved("esthetician.deep")
         let areas = try saved("esthetician.waxing")
-        let areasUntouched = try saved("esthetician.laser")
 
-        #expect(services.allSatisfy { $0.isActive && GoOnlineMinimums.hasDuration($0) })
-        // The setup asks no price: a suggestion she only switched on has none.
-        #expect(untouched.priceAmount == nil && !GoOnlineMinimums.hasPrice(untouched))
-        #expect(GoOnlineMinimums.hasPrice(typed))
-        // With options the setup keeps her one price on the service, and its options have none: the page shows none.
-        #expect(ServiceOptionRules.hasOptions(areas) && areas.priceAmount == 150)
-        #expect(areas.options?.allSatisfy { $0.priceAmount == nil } == true)
-        #expect(!GoOnlineMinimums.hasPrice(areas) && !GoOnlineMinimums.hasPrice(areasUntouched))
-        #expect(GoOnlineMinimums.bookable(services).map(\.id) == [typed.id])
+        // D259: the setup asks no value, so nothing it saves is bookable yet, and the row says why (D256).
+        #expect(services.count == 2)
+        #expect(services.allSatisfy { $0.isActive && GoOnlineMinimums.hasDuration($0) && $0.priceDisplay == .show })
+        #expect(GoOnlineMinimums.bookable(services).isEmpty)
+        #expect(GoOnlineMinimums.servicesGap(services) == .noValue)
 
+        var priced = plain
+        priced.priceAmount = 150
+        #expect(GoOnlineMinimums.bookable([priced, areas]).map(\.id) == [priced.id])
+
+        // D258: a value on one option is enough for a service with options.
+        #expect(ServiceOptionRules.hasOptions(areas))
         var pricedOption = areas
         pricedOption.options?[0].priceAmount = 40
-        #expect(GoOnlineMinimums.hasPrice(pricedOption))
+        #expect(GoOnlineMinimums.bookable([plain, pricedOption]).map(\.id) == [pricedOption.id])
     }
 
     @Test("Every service the rule counts goes on the page with a price or price on request, unless she hides it")

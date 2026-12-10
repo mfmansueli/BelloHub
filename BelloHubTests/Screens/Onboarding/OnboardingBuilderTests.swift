@@ -56,16 +56,24 @@ struct OnboardingBuilderTests {
         #expect(services[0].followUpWeeks == 4)
         #expect(services[0].remindBeforeAfterPhotos)
         #expect(services[1].followUpWeeks == nil)
-        #expect(services.allSatisfy { $0.priceAmount == nil && $0.isActive })
+        #expect(services.allSatisfy(\.isActive))
     }
 
-    @Test("A setup started before the list still saves its first service first")
-    func firstService() {
+    @Test("D259: every service, suggested or hers, is saved in Show with no value, so it waits for one in Services")
+    func noValue() {
         var draft = makeDraft(professions: [.esthetician])
         draft.selectedServiceKeys = ["est.glow", "est.consult"]
-        draft.firstServiceKey = "est.consult"
+        draft.customServices = [DraftService(
+            name: "Laser", options: [DraftOption(name: "Underarm", minutes: 15)], optionChoice: .oneOrMore
+        )]
 
-        #expect(build(draft).services.map(\.name) == ["Consultation", "Glow Facial"])
+        let services = build(draft).services
+
+        #expect(services.count == 3)
+        #expect(services.allSatisfy { $0.priceAmount == nil && $0.priceDisplay == .show })
+        #expect(services.allSatisfy { ($0.options ?? []).allSatisfy { $0.priceAmount == nil } })
+        #expect(services.allSatisfy(ServiceValue.isMissing))
+        #expect(ServiceValue.waiting(services).count == 3)
     }
 
     @Test("What she edited in a suggestion is what is saved, and the minutes are the country's otherwise")
@@ -76,16 +84,14 @@ struct OnboardingBuilderTests {
         var edited = row.service
         edited.name = "Skin talk"
         edited.minutes = 45
-        edited.priceAmount = Decimal(string: "80.50")
         edited.followUpWeeks = 8
         draft.store(edited, for: row)
 
         let services = build(draft).services
 
         #expect(services.map(\.name) == ["Glow Facial", "Skin talk"])
-        #expect(services[1].durationMinutes == 45 && services[1].priceAmount == Decimal(string: "80.50"))
-        #expect(services[1].followUpWeeks == 8)
-        #expect(services[0].durationMinutes == 60 && services[0].priceAmount == nil)
+        #expect(services[1].durationMinutes == 45 && services[1].followUpWeeks == 8)
+        #expect(services[0].durationMinutes == 60)
         #expect(services[0].aftercareTemplate == nil, "a suggestion starts with no aftercare")
     }
 
@@ -101,11 +107,11 @@ struct OnboardingBuilderTests {
         #expect(build(draft).services.map(\.id) == [on.id])
     }
 
-    @Test("A custom service keeps her price and turns aftercare into an empty template")
+    @Test("A custom service keeps her values and turns aftercare into an empty template")
     func customService() {
         var draft = makeDraft(professions: [.esthetician])
         let custom = DraftService(
-            id: UUID(), name: " Brazilian  Glow ", category: "Facial", priceAmount: 120, minutes: 90,
+            id: UUID(), name: " Brazilian  Glow ", category: "Facial", minutes: 90,
             followUpWeeks: 4, remindsPhotos: true, sharesAftercare: true
         )
         let quiet = DraftService(name: "Quiet", remindsPhotos: false, sharesAftercare: false)
@@ -114,8 +120,7 @@ struct OnboardingBuilderTests {
         let services = build(draft).services
 
         #expect(services.map(\.name) == ["Brazilian Glow", "Quiet"])
-        #expect(services[0].priceAmount == 120)
-        #expect(services[0].durationMinutes == 90)
+        #expect(services[0].category == "Facial" && services[0].durationMinutes == 90)
         #expect(services[0].aftercareTemplate == "")
         #expect(services[1].aftercareTemplate == nil)
         #expect(!services[1].remindBeforeAfterPhotos)

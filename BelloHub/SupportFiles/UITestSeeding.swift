@@ -20,9 +20,12 @@ enum UITestSeeding {
     /// hundreds of tests look for.
     private static let services = [
         DraftService(name: "Glow Facial", category: "Facial", minutes: 60, sharesAftercare: false),
-        // Priced, so the seeded page meets the go-online minimums (D215: a service with a time and a price).
-        DraftService(name: "Deep Cleansing", category: "Facial", priceAmount: 180, minutes: 75, sharesAftercare: false)
+        DraftService(name: "Deep Cleansing", category: "Facial", minutes: 75, sharesAftercare: false)
     ]
+
+    /// The setup saves every service with no value (D259); this one gets its value as she would set it in Services, so
+    /// the seeded page meets the go-online minimums (D215, D256: a switched-on service with a time and a value).
+    private static let pricedService = (name: "Deep Cleansing", amount: Decimal(180))
 
     /// A signed-in professional with her workspace set up, so a test can start on the locked screen or the app.
     /// `clientWithHealth` adds one client with nothing in her health record yet; `clients` adds the demo clients.
@@ -64,8 +67,17 @@ enum UITestSeeding {
         draft.customServices = Self.services
         draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: professions)
             .filter(\.selected).map(\.key))
-        let result = OnboardingBuilder.build(
+        let built = OnboardingBuilder.build(
             draft: draft, catalog: SetupCatalog(professions: professions, services: suggestions), now: Date()
+        )
+        let result = OnboardingResult(
+            profile: built.profile,
+            services: built.services.map { service in
+                var priced = service
+                if service.name == pricedService.name { priced.priceAmount = pricedService.amount }
+                return priced
+            },
+            tags: built.tags, template: built.template
         )
         try? dependencies.keyManager.prepare(createIfMissing: true)
         try? await dependencies.vault.repository?.saveOnboarding(result)
