@@ -1,5 +1,7 @@
 # Client and visit canvas (2026-12)
 
+> **Approved by the owner, 2026-12-10:** every section, the corrections, and the 10 decisions as recommended.
+
 Canvas: `design/prototype/cliente-atendimento-2026-12/index.html` (branch `design/client-visit-canvas`). Source inventory: `docs/plans/client-visit-inventory-2026-12.md`. Base and rules: `design/prototype/mais-2026-12` (MR-R1..R11, approved 2026-12-10).
 
 "Today" boards are read from the code at b2843efa7 (no device capture in this pass). UI copy on the boards is a pt-BR draft: the copywriter and translator passes come before any build, in all 14 localizations.
