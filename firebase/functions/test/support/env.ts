@@ -36,6 +36,8 @@ export interface TestEnv {
   logs: MemoryLogSink;
   /** Runs a use case through the same gate the deployed function uses (access, strict input, output schema). */
   call(useCase: AnyUseCase, data: unknown, who?: { uid?: string; authPhone?: string; ip?: string; appCheck?: boolean }): Promise<unknown>;
+  /** SEC-18: forget which uids were signed up (after the Auth emulator was cleared or a user deleted). */
+  forgetSignUps(): void;
   /** An "ID token" for a phone that just signed in by SMS. */
   phoneToken(phoneE164: string): string;
 }
@@ -77,6 +79,19 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
     log: createLogger(logs)
   };
 
+  // SEC-18: an owner call only makes an account for a uid that exists in Auth, as in production, so every uid a test
+  // calls with is signed up first (once per uid until the emulators are reset).
+  const signedUp = new Set<string>();
+  const signUp = async (uid: string | undefined): Promise<void> => {
+    if (uid === undefined || signedUp.has(uid)) return;
+    try {
+      await deps.auth.createUser({ uid });
+    } catch (error) {
+      if ((error as { code?: unknown }).code !== 'auth/uid-already-exists') throw error;
+    }
+    signedUp.add(uid);
+  };
+
   return {
     deps,
     clock,
@@ -87,15 +102,18 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
     apple,
     appStore,
     logs,
-    call: (useCase, data, who = {}) =>
-      invokeUseCase(deps, useCase, {
+    forgetSignUps: () => signedUp.clear(),
+    call: async (useCase, data, who = {}) => {
+      await signUp(who.uid);
+      return invokeUseCase(deps, useCase, {
         data,
         uid: who.uid,
         authPhone: who.authPhone,
         appCheck: who.appCheck ?? true,
         // As production keys it (lib/clientIp.ts, SEC-02): an IPv6 address by its /64.
         ipHash: keyedHash(PEPPER, 'ip', rateKeyOfIp(who.ip ?? '203.0.113.7'))
-      }),
+      });
+    },
     phoneToken: (phoneE164) => phone.verified(phoneE164, clock.now())
   };
 }
@@ -104,6 +122,7 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
 export async function resetEmulators(env: TestEnv, options: { storage?: boolean; auth?: boolean } = {}): Promise<void> {
   await clearFirestore();
   if (options.auth) await clearAuth();
+  env.forgetSignUps();
   if (!options.storage) return;
   let page: string | undefined;
   do {

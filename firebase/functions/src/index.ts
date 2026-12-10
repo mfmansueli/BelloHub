@@ -13,9 +13,6 @@ import { FUNCTION_SECRETS } from './config/params.js';
 import { FUNCTIONS_REGION } from './config/region.js';
 import { handleAppStoreNotification } from './http/appStoreHandler.js';
 import { defineCallable } from './http/callable.js';
-import { handleIcs } from './http/icsHandler.js';
-import { keyedHash } from './lib/crypto.js';
-import { clientIpFrom } from './lib/clientIp.js';
 import type { BookingDoc, InboxItemDoc } from './lib/docs.js';
 import { runReminders } from './jobs/sendReminders.js';
 import { runCleanup } from './jobs/cleanup.js';
@@ -98,19 +95,6 @@ export const previewAccountDeletion = defineCallable(useCase('previewAccountDele
 export const deleteAccount = defineCallable(useCase('deleteAccount'), { timeoutSeconds: 540 });
 
 // MARK: - Plain HTTPS
-
-/** `GET getIcs?token=&locale=`: the calendar file of a booking (API.md section 5.17). */
-export const getIcs = onRequest({ cors: false, secrets: FUNCTION_SECRETS, memory: '256MiB' }, async (request, response) => {
-  if (request.method !== 'GET') {
-    response.status(405).end();
-    return;
-  }
-  const deps = createDeps();
-  const forwarded = request.headers['x-forwarded-for'];
-  const ip = clientIpFrom(Array.isArray(forwarded) ? forwarded.join(',') : forwarded, request.socket.remoteAddress, deps.settings.trustedProxyHops);
-  const result = await handleIcs(deps, request.query, keyedHash(deps.pepper, 'ip', ip));
-  response.status(result.status).set(result.headers).send(result.body);
-});
 
 /** App Store Server Notifications V2 (docs/11 section 3). Apple POSTs `{ "signedPayload": "<JWS>" }`. */
 export const appStoreNotifications = onRequest({ cors: false, secrets: FUNCTION_SECRETS }, async (request, response) => {

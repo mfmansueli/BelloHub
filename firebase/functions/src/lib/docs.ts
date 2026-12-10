@@ -583,7 +583,8 @@ export interface RateDoc {
 }
 
 export interface AuditDoc {
-  kind: 'inboxKeyChanged' | 'accountDeleted' | 'portalRevoked' | 'clientDataDeleted' | 'slugChanged';
+  /** SEC-19: `manageLinkMinted` and `manualBookingRegistered` record that she handed out a client link (no booking, no client). */
+  kind: 'inboxKeyChanged' | 'accountDeleted' | 'portalRevoked' | 'clientDataDeleted' | 'slugChanged' | 'manageLinkMinted' | 'manualBookingRegistered';
   actor: string;
   at: Timestamp;
   expiresAt: Timestamp;

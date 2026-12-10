@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { PublicProfileInput } from '../../src/contracts/profile.js';
-import { handleIcs } from '../../src/http/icsHandler.js';
 import type { BusinessLocationDoc, PublicProfileDoc } from '../../src/lib/docs.js';
 import { refs } from '../../src/lib/store.js';
 import { moveBookingByOwner } from '../../src/owner/moveBookingByOwner.js';
@@ -143,17 +142,4 @@ describe('e-mails and the calendar file', () => {
     expect(await env.call(getBooking, { token: movedToken })).toMatchObject({ bookingId: request.bookingId });
   });
 
-  it('the calendar file has the address and the map, and her page instead of the manage link (D50)', async () => {
-    await publish({ ...LOCATION, visibility: 'confirmed' });
-    const booked = asBooked(await book(env, pro));
-
-    const ics = await handleIcs(env.deps, { token: booked.manageToken }, 'ip-hash');
-    const unfolded = ics.body.replace(/\r\n /g, '');
-
-    expect(ics.status).toBe(200);
-    expect(unfolded).toContain('LOCATION:Rua Augusta 1200\\, São Paulo 01304-001');
-    expect(unfolded).toContain(LOCATION.maps.google);
-    expect(unfolded).toContain(`URL:${env.deps.settings.webBaseUrl}/${pro.slug}`);
-    expect(unfolded).not.toContain(booked.manageToken);
-  });
 });

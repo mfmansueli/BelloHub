@@ -92,7 +92,6 @@
       { "source": "/api/cancelBooking", "function": { "functionId": "cancelBooking", "region": "europe-west1" } },
       { "source": "/api/rebook", "function": { "functionId": "rebook", "region": "europe-west1" } },
       { "source": "/api/getHold", "function": { "functionId": "getHold", "region": "europe-west1" } },
-      { "source": "/api/getIcs", "function": { "functionId": "getIcs", "region": "europe-west1" } },
       { "source": "**", "destination": "/index.html" }
     ]
   }

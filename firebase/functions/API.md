@@ -55,7 +55,7 @@ A function that has several normal outcomes (booked, needs approval, time taken,
 `status` field of a **successful** response, not as an error. Errors are for things the caller cannot expect.
 
 ### Same-origin option (what the web app uses)
-`firebase/firebase.json` (`hosting.rewrites`) exposes every public and token function, plus `getIcs`, under
+`firebase/firebase.json` (`hosting.rewrites`) exposes every public and token function under
 `/api/<name>` of the web origin: no CORS, and the page's CSP stays `connect-src 'self'`. Owner functions have no
 rewrite (the iPhone calls them through the Functions SDK). The function names and payloads do not change; the same
 list is mirrored in `web/hosting.json` (the mock server and the Playwright suite read it) and a unit test keeps the
@@ -91,7 +91,7 @@ A Hosting site whose id does not start with `bellohub` or `bello-hub` is refused
 | `public` | App Check token | no login, no token in the input |
 | `token` | App Check token + a secret token in the input | the client's manage link or portal link |
 | `owner` | App Check token + Firebase Auth ID token of the professional (Sign in with Apple, or phone; **no phone number is required on the token**, D44) | everything under section 6 |
-| `http` | none (see each) | `getIcs`, `appStoreNotifications` |
+| `http` | none (see each) | `appStoreNotifications` |
 
 App Check enforcement is a deploy-time parameter (`ENFORCE_APP_CHECK`, default `false`; a human turns it on after
 staging passes, H5). With it off, a missing token is accepted and the call is still rate limited. **The browser sends no
@@ -467,7 +467,7 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   at the professional's place); `studio` or no mode refuses `atClientHome: true` with `INVALID_ARGUMENT`
   (`fields: ["atClientHome"]`). A home visit is stored with `atClientHome: true` (section 8) and answered with it.
   **No client address is sent, accepted or stored anywhere**: the professional messages the client for it. Her own
-  address is never shown for a home visit (`getBooking.location`, the e-mails, `getIcs`); the e-mails say instead,
+  address is never shown for a home visit (`getBooking.location`, the e-mails, the calendar file the page builds); the e-mails say instead,
   under "Where", that she will message the client for the address (on WhatsApp when her page has a number). Book again
   (5.13) repeats an earlier home visit while the page still offers it and drops the choice when it no longer does.
   The idempotency fingerprint includes `atClientHome: true`, so a retry that changes the place is `CONFLICT`.
@@ -638,13 +638,10 @@ res: {
 ```
 Errors: `NOT_FOUND`, `TOKEN_EXPIRED` (a revoked or idle portal; once the cleanup job has removed a revoked one it is `NOT_FOUND`, so treat both as "this link no longer works"). Only what the professional published is returned.
 
-### 5.17 `getIcs`  (http GET)
-`GET <base>/getIcs?token=<manageToken>&locale=<LocaleId>` -> `200 text/calendar; charset=utf-8`, `Content-Disposition: attachment; filename="appointment.ics"`,
-`Cache-Control: no-store`, `Referrer-Policy: no-referrer`. One `VEVENT` in UTC, `UID` stable per booking,
-`SUMMARY`/`DESCRIPTION` in the client's locale (bidi isolates in Arabic), reminder 24 h before. `URL` and the
-description carry her public booking page, never the manage link (D50); `LOCATION` is her address on one line (and the
-description adds its Google Maps link) when the booking may see it (6.2), else the page's city; a home visit (D116) has no `LOCATION` and no map link. Errors are plain
-`404`/`410`/`429` with an empty body.
+### 5.17 (removed: `getIcs`)
+SEC-13 (D266): the calendar file is built in the browser from `getBooking` (`web/src/lib/ics.ts`). The old
+`GET getIcs?token=` carried the manage token in a query string (docs/06 section 5) and nothing called it, so the
+function and its `/api/getIcs` rewrite are gone.
 
 ### 5.18 `forgetDevice`  (public)
 "Forget this device" on the management page: the browser sends its trusted-device token (5.8) and the server deletes it.
@@ -772,7 +769,7 @@ location?: PublicLocation & { visibility: "confirmed" | "public" }   // "confirm
 The address always goes to the function-only `businessLocations/{uid}` (no client rule); with `public` a copy without
 `visibility` also goes into `publicProfiles/{slug}.location`. A publish without `location` removes both. **Who sees it**
 (`lib/location.ts`, one rule): with `public` everybody; with `confirmed` only a booking whose status is `confirmed`
-(`getBooking.location`, the confirmation, approval and change e-mails, `getIcs`), so a request still waiting for her
+(`getBooking.location`, the confirmation, approval and change e-mails), so a request still waiting for her
 never reveals what may be her home. Account deletion removes it. A home visit (D116) never shows it.
 
 She must have claimed a slug. The server validates and size-limits everything (whole document <= 700 KB), strips
@@ -1158,7 +1155,7 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`

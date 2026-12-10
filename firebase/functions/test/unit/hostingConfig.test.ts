@@ -37,9 +37,9 @@ describe('the Hosting block of firebase.json', () => {
     expect(hosting.predeploy).toEqual(['npm --prefix ../web ci --no-audit --no-fund', 'npm --prefix ../web run build']);
   });
 
-  it('rewrites /api/<name> to every public and token function plus getIcs, in the functions region, and nothing else', () => {
+  it('rewrites /api/<name> to every public and token function (SEC-13: no getIcs), in the functions region, and nothing else', () => {
     const webFacing = USE_CASES.filter((useCase) => useCase.access === 'public' || useCase.access === 'token').map((useCase) => useCase.name);
-    expect([...rewritten].sort()).toEqual([...webFacing, 'getIcs'].sort());
+    expect([...rewritten].sort()).toEqual([...webFacing].sort());
     for (const rewrite of functionRewrites) {
       expect(rewrite.source).toBe(`/api/${rewrite.function.functionId}`);
       expect(rewrite.function.region).toBe(FUNCTIONS_REGION);

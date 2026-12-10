@@ -45,7 +45,6 @@ export const RATE = {
   tokenActionsToken: perHour(20),
   sealedBooking: perHour(5),
   sealedIp: perHour(20),
-  icsIp: perMinute(30),
   slugCheckOwner: perMinute(30),
   publishOwner: perMinute(30),
   mailboxOwner: perMinute(120),
@@ -62,7 +61,13 @@ export const RATE = {
   sealedFormLink: perHour(50),
   /** D229: her consent pages go up once per page whatever the number of links; a few documents an hour, with retries. */
   consentPagesOwner: perHour(60),
-  deleteOwnerDay: perDay(20)
+  deleteOwnerDay: perDay(20),
+  /**
+   * SEC-08: `deleteClientServerData` reads and deletes up to 200 bookings with their items per call, so it has its own
+   * limit instead of the general 120 a minute: about 30 clients an hour (one client can take two calls, its bookings and
+   * its form links). The app's outbound queue retries a refused call later, so a long clean-up only takes longer.
+   */
+  deleteClientOwner: perHour(60)
 } as const;
 
 /** Seconds between two verification emails to the same address. */

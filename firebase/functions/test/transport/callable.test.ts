@@ -93,13 +93,6 @@ describe('the whole booking journey, as the web app makes it', () => {
     const view = await callOk<{ status: string; professional: { displayName: string }; actions: { cancel: string } }>('getBooking', { token: booked.manageToken });
     expect(view).toMatchObject({ status: 'confirmed', professional: { displayName: 'Maria Souza' }, actions: { cancel: 'free' } });
 
-    const ics = await fetch(`${FUNCTIONS_BASE}/getIcs?token=${booked.manageToken}&locale=pt-BR`);
-    expect(ics.status).toBe(200);
-    expect(ics.headers.get('content-type')).toContain('text/calendar');
-    expect(ics.headers.get('cache-control')).toBe('no-store');
-    const body = await ics.text();
-    expect(body).toContain('BEGIN:VEVENT');
-    expect(body).toContain(`DTSTART:${instant.replaceAll('-', '').replaceAll(':', '').replace('.000', '')}`);
 
     const after = await callOk<{ days: { slots: string[]; more?: string[] }[] }>('getSlots', { slug, serviceId: SERVICE.glowFacial, from: date, to: date });
     expect([...(after.days[0]?.slots ?? []), ...(after.days[0]?.more ?? [])]).not.toContain(instant);
@@ -206,11 +199,8 @@ describe('the triggers run in the emulator', () => {
 });
 
 describe('plain HTTPS functions', () => {
-  it('answers the calendar download with 404 for a bad or unknown link, 405 for POST', async () => {
-    expect((await fetch(`${FUNCTIONS_BASE}/getIcs?token=not-a-token`)).status).toBe(404);
+  it('has no calendar download any more (SEC-13): getIcs is not a function', async () => {
     expect((await fetch(`${FUNCTIONS_BASE}/getIcs?token=${'a'.repeat(22)}`)).status).toBe(404);
-    expect((await fetch(`${FUNCTIONS_BASE}/getIcs`)).status).toBe(404);
-    expect((await fetch(`${FUNCTIONS_BASE}/getIcs?token=${'a'.repeat(22)}`, { method: 'POST' })).status).toBe(405);
   });
 
   it('answers Apple\'s webhook with 503 while the verifier is not configured, and 405 for GET', async () => {

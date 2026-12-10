@@ -8,7 +8,7 @@ schemas the server validates with, and checked for staleness by a test).
 
 ```
 src/
-  index.ts          exports every function by name (callables, getIcs, appStoreNotifications, triggers, jobs)
+  index.ts          exports every function by name (callables, appStoreNotifications, triggers, jobs)
   app/              Deps (everything outside the process, injected), UseCase, registry, createDeps (the real wiring)
   contracts/        zod request and response schemas, shared primitives, generated schemas
   public/ token/ owner/   one use case per file; `access` says who may call it
@@ -18,7 +18,7 @@ src/
                     and the email texts in 14 localizations
   push/             PushSender (+ FCM and emulator senders), the FCM payload builder
   auth/ billing/    PhoneVerifier (Firebase Auth phone provider), AppStoreVerifier (Apple adapter; Unconfigured until the certs of H14 exist)
-  http/             invokeUseCase (the transport-independent gate), callable wrapper, getIcs and Apple webhook handlers
+  http/             invokeUseCase (the transport-independent gate), callable wrapper, Apple webhook handler
   triggers/ jobs/   onBookingWritten / onInboxItemCreated handlers, cleanupJob steps, sendReminders
 test/
   unit/             pure code, no emulator (715 tests, ~4 s)

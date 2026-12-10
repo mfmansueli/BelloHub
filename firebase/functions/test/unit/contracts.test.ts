@@ -22,7 +22,8 @@ const api = read('API.md');
 const index = read('src/index.ts');
 
 const NOT_CALLABLE = ['onBookingWritten', 'onInboxItemCreated', 'cleanupJob', 'sendReminders', 'appStoreNotifications'];
-const PLAIN_HTTP = ['getIcs'];
+// SEC-13 (D266): getIcs is gone, the web builds the calendar file in the browser; no plain HTTP function is left but Apple's webhook.
+const PLAIN_HTTP: string[] = [];
 
 function backticked(line: string): string[] {
   return [...line.matchAll(/`(\w+)`/g)].map((match) => match[1] ?? '');
