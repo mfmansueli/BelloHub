@@ -1,0 +1,156 @@
+# Forms and consents: capture pass vs the approved canvas (2026-12-10)
+
+Branch `qa/forms-capture`, from `flow/forms-p8` (P0 to P9).
+- Canvas: `design/prototype/formularios-fluxos-2026-12/index.html` (worktree w36-forms-canvas).
+- Capture test: `BelloHubUITests/FormsShotsUITests*.swift`. It is excluded from Full like the other *Shots tests.
+- Shots: pt-BR, dark, default text size and AX3 (`UICTContentSizeCategoryAccessibilityXL`), on the iPhone 17 simulator.
+- Output: `build/shots/forms/<canvas id>-<variant>.png`. The PNGs are not committed.
+
+Rule used for the comparison (owner): take only the best of the canvas.
+- Where the canvas is wrong and the app is right, the screen is not a defect. It goes under "Canvas wrong, app keeps the right way".
+- Changes recorded in D-rows or plan notes are not defects. They go under "Deferred or decided".
+- Copy wording is not compared.
+
+Nothing was fixed in this pass.
+
+## Summary
+
+| Severity | Count |
+|---|---|
+| High | 4 |
+| Medium | 14 |
+| Low | 14 |
+| **Total** | **32** |
+
+Captured: 75 app screens or states, each in both variants unless noted.
+- Not captured at AX3: A22b, A23a, A23c to A23f and F17. The first record run stopped on a tap at AX3, and the re-run is noted at the end.
+- Not reachable: listed below.
+- Web (W*) screens: skipped (optional in this pass).
+
+## The owner's question: Documents › Add on a client, and everything after it
+
+The answer is no, not fully.
+- **The sheet (F7)** has the two blocks, "No celular do cliente" and "No seu iPhone", and the in-person doors open client mode directly. That matches the canvas.
+  - The Apple Intelligence door "Do seu papel" is missing from the top (#2).
+  - The icons do not tell the doors apart (#20).
+- **Enviar formulário (F8a)** has the multi-select from D250.
+  - The choices use square checkboxes and no kind icon (#8).
+  - The sheet scrolls past a large message bubble.
+- **Pedir assinatura** opens a different, single-choice sheet with radio circles (#9).
+- **Preencher um formulário / Assinar um consentimento (F9)** is built and close to the canvas: one question per screen, the signature, the selfie, hand back with Face ID, and the idle lock. The gaps:
+  - The health form is not offered there, and a session holds one item, so health form plus consent means two hand-overs (#10).
+  - The bar takes three lines at AX3.
+  - The consent ticks are small.
+- **Papel assinado (A21b)** files the scan without saying which consent it is. A paper signature therefore never counts for "Antes de começar" (#3, high).
+- **Arquivo (A22a)** and **Teste de alergia (A22b)** are the older generic sheets. Their fields match.
+  - A22b does not show when it will remind her.
+- **After saving (A23a, A23c to A23f, F17):**
+  - The kept rows carry chips.
+  - The kept items open edit sheets or the bare PDF instead of read-only details.
+  - The signed PDF is unreadable in dark mode (#4, high).
+
+## Defects
+
+Ordered by severity. The file column is where the fix most likely goes.
+
+| # | Canvas id | Canvas shows | App shows | Severity | File to change |
+|---|---|---|---|---|---|
+| 1 | A29b | Offline send: a short sheet "Enviar para Ana" with "Sem internet: O link fica pronto e sai quando a internet voltar. Você vê em Documentos", Tentar agora and Fechar; nothing is lost, the send waits in a queue and retries by itself | The full old send sheet comes back: "Para Marina Costa · Trocar", the form with "Trocar", the message preview, and "Sem conexão: Nada foi enviado. Ao tentar de novo, é o mesmo link" with "Tentar de novo"; nothing is queued, she must retry by hand, and the Para/Trocar rows D220 removed reappear | high | BelloHub/Screens/Shared/FormLink/FormSendContentView.swift, FormSendViewModel+Errors.swift, FormSendProblemNotice.swift |
+| 2 | F7 | At the top of "Adicionar documento", before the two blocks, the paper door "Do seu papel" (scan tile, "Escaneie um papel da Ana e envie ou faça agora", the Apple Intelligence mark), opening the same native menu as F1-ia (Escanear, Fotos, Arquivos) | No paper door at all: the sheet starts with "No celular do cliente". The plan (decision 7, decision 16, P2 "in F1 and in F7") and D225 put IntelligenceButton in F7; only F1 has it (FormsCreateButtons/FormsNewCard) | high | BelloHub/Screens/Clients/Profile/Documents/ClientDocumentsSection.swift (addGroups / AddChoicesPresenter), DesignSystem/Components/IntelligenceButton.swift, Screens/Shared/AddChoices/AddChoicesSheet.swift (needs a header slot) |
+| 3 | A21b | After the scan: the pages, "O que é" (Consentimento / Ficha de saúde / Outro), "De qual consentimento" (one of her consents) and "Assinado em"; the note says the paper counts as signed for "Antes de começar" | No "De qual consentimento": the paper is filed with a generic "Sobre o quê" (Consentimento de tratamento) and a free name, so a consent signed on paper is not tied to her consent and "Antes de começar" (F13) keeps asking the client to sign it; an "Assinado" switch repeats what "Papel assinado" already says | high | BelloHub/Screens/Health/Sheets/ConsentRecordSheet.swift, ConsentRecordViewModel.swift, Models/Forms/BeforeVisitCare.swift |
+| 4 | F17 | The signed copy is a white page with dark text: title, "Consentimento · versão 2", her words, the ticks, the signature, name, selfie, and the line "Assinado em mãos … · versão 2" | In dark mode the copy is a white page whose text is almost invisible: the renderer draws with UIColor.label / .secondaryLabel and nothing forces a light trait, so they resolve to white and light grey; only the signature stroke reads. The shared or printed PDF carries the same text _(fix: fixed dark colors (or resolve with a light trait collection) for anything drawn into the PDF; a unit/snapshot test of the PDF in dark mode)_ | high | BelloHub/Managers/Print/ConsentCopyPDFRenderer.swift (lines ~96-112: color: UIColor = .label) |
+| 5 | F12 | Alerts: "Respostas para revisar" is the first section under Avisos, rows with the chip "Para revisar" | An "Avisos" heading shows with nothing under it, then "Respostas para revisar" as a separate section further down, below "Para enviar"; the section starts below the fold | medium | BelloHub/Screens/Alerts/AlertsContentView.swift |
+| 6 | A30 | After accepting a new client, "Próximo passo" sits right under the client card with "Enviar ficha de saúde" as the orange primary button and "Depois" beside it | The next step is under "Abrir atendimento" and "Mensagem para Ana" (two full-width buttons), below the fold; its Send is a grey secondary button and "Depois" a text link under it, so the step the canvas makes obvious is the least prominent | medium | BelloHub/Screens/Alerts/Rows/BookingRequestAlertRow.swift (request detail) + Shared/FormLink/HealthFormNextStepCard.swift |
+| 7 | F13 | "Antes de começar": each missing item has its two actions as compact buttons side by side under the row ("Assinar aqui" with the phone icon, "Enviar" with the send icon); the answered line is relative ("Respondido há 2 meses") | At the default size the two actions are full-width stacked buttons (each row about three times as tall, the card runs under the bottom bar); the line is an absolute date ("Respondido em 14 de abr. de 2026") _(stacked is right at AX sizes only (ViewThatFits))_ | medium | BelloHub/Screens/Shared/BeforeVisit/BeforeVisitCareCard.swift |
+| 8 | F8a | Each choice shows its kind tile (shield for the health form, signature for a consent) and a trailing checkmark; ticked rows say why ("Grátis · já marcado", "Sugerido no serviço · já marcado"); "Outro" is the last row | Leading square checkboxes (not an iOS pattern: iOS multi-select uses circular checkmarks or a trailing check) and no kind tile, so a form and a consent look the same; the ticked line does not say why it is ticked ("Grátis · versão 1") | medium | BelloHub/Screens/Shared/FormLink/FormSendRow.swift, FormSendFormList.swift |
+| 9 | F8a-signature | F7 › "Consentimento: um dos seus, assinado por link" opens the same "O quê" list (several at once, D250) with her consents | "Pedir assinatura" is a different sheet: single choice with radio circles, the section "Outros formulários" lists consents, and the health form batch rule does not apply; two different send sheets from the same Add block | medium | BelloHub/Screens/Shared/FormLink/FormSendFormList.swift, FormSendViewModel+Batch.swift |
+| 10 | F9b/F7 | In person, the health form is the first thing she hands over ("Parte 1 de 3 · Sua saúde"); the session counts several items ("1 de 2", then the consent "2 de 2") | "Preencher um formulário" lists only her own forms: the health form is never offered there (it reaches client mode only through "Atualizar aqui" in the visit), and a session holds one form or one consent, so the health form + consent visit needs two hand-overs _(The health form in client mode exists only from the before-visit card when due (D252); A19-detalhe "Fill in here" was left for later in P4 and not picked up in P9)_ | medium | BelloHub/Screens/ClientMode/Entry/ClientModeChooserSheet.swift, Models/Forms/ClientModeEntryRules.swift, Screens/ClientMode/Support/ClientModeHealth.swift |
+| 11 | A23a | Inside "Guardados" no row has a chip; the line says how it came ("Consentimento · assinado aqui · 12 nov", "Respondido por link · 3 out"); the title carries the count ("Guardados · 7") | Kept consent rows carry a green "Assinado" chip, and a paper consent's line says only "Assinado · 30 de nov." (not how: here, by link or on paper); the Kept title has no count _(D230 says under Kept no chip)_ | medium | BelloHub/Screens/Clients/Profile/Documents/ClientDocumentRow.swift (ConsentRecordRow), ClientDocumentsSection.swift |
+| 12 | A23c | A signed consent opens its detail: title with "Guardado" and "versão 2", rows Assinado (date and time), Como (em mãos / por link), Uso de imagem, Nome, the signature and selfie thumbnails, then "Ver PDF" | The row opens the PDF ("Cópia assinada") straight away: no summary of version, how it was signed, image use or name outside the PDF | medium | BelloHub/Screens/Clients/Profile/Documents/ClientDocumentsSection.swift (open → openConsentCopy), the consent copy screen |
+| 13 | A23d | A signed paper opens a read-only detail: its pages, the consent it belongs to, "Assinado em", "Guardado: Escaneado no seu iPhone" | It opens the edit sheet ("Consentimento" with Escanear/Foto/Arquivo tiles, Sobre o quê, Nome, the Assinado switch, Salvar); the scanned pages are not shown as pages | medium | BelloHub/Screens/Health/Sheets/ConsentRecordSheet.swift |
+| 14 | A23e | A kept file opens a read-only detail: its preview, Tipo, Data, Tamanho, and "Abrir" | It opens the edit sheet ("Arquivo" with the type chips, Nome, Salvar, Excluir arquivo); no "Abrir" to view or share the file itself | medium | BelloHub/Screens/Health/Sheets/ClientFileSheet.swift |
+| 15 | F9 (all steps) | The client-mode top is one compact capsule: lock, "Para Ana · Devolver no fim", the count on the right | At AX3 the plum bar wraps "Para Ana · Devolva no final" to three lines with "Devolver" squeezed beside it: about a fifth of the screen on every step, before the question | medium | BelloHub/Screens/ClientMode/Components/ClientModeHeader.swift |
+| 16 | F9e | The two ticks ("Li e concordo com o procedimento", image use) sit together in one card, body-size text, the ticked box filled orange | Bare square boxes with small grey labels ("Li e concordo" in footnote size), loose on the page: the act she signs for is the least visible text on the screen | medium | BelloHub/Screens/ClientMode (consent step view) |
+| 17 | F1 | Under the two create buttons, a highlighted "Do seu papel" card: what it does ("Foto, PDF ou scanner: vira formulário ou consentimento") and the Apple Intelligence mark | A plain one-line row "Do seu próprio formulário": no line saying what it does and no Apple Intelligence mark, so the fastest way to start reads like a third ordinary option | medium | BelloHub/Screens/Forms/Components (FormsCreateButtons / FormsNewCard), FormsLibraryContentView.swift |
+| 18 | A20a / A29b (AX3) | No word is split at any text size (CLAUDE.md, component snapshot rule) | At AX3 "Acompanhamento da pele" breaks inside the word ("Acompanhament / o da pele") in the gallery row and in the offline send sheet | medium | BelloHub/Screens/Forms/Sheets/FormGallerySheet.swift (template row), Screens/Shared/FormLink/FormSendContentView.swift |
+| 19 | F15a | "Atualizar aqui" (phone icon) and "Pedir pelo link" (send icon), both with icons | "Atualizar aqui" has no icon while "Pedir pelo link" has one, in the same pair | low | BelloHub/Screens/Shared/BeforeVisit/BeforeVisitCareCard.swift |
+| 20 | F7 | Each row has its own icon: "Preencher um formulário" a phone (done on her iPhone), "Papel assinado" a scan tile | "Preencher um formulário" uses the form (document) icon and "Papel assinado" the signature icon, so three rows of the sheet ("Pedir assinatura", "Assinar um consentimento", "Papel assinado") share one icon and nothing marks the in-person rows | low | BelloHub/Screens/Clients/Profile/Documents/ClientDocumentsSection.swift (addGroups pictures) |
+| 21 | F8a | Under the list only a one-line note about WhatsApp, then the button | A large "Mensagem" bubble with the whole text sits between the list and the button (the text she can still change in WhatsApp), pushing the choices up and making the sheet scroll | low | BelloHub/Screens/Shared/FormLink/FormSendMessagePreview.swift / FormSendContentView.swift |
+| 22 | F8a | "Outro" opens the rest of her forms and consents | "Outro(s)" opens the list under "Outros formulários", which also holds her consents ("Microneedling consent"); "De um modelo" wraps to two lines inside its half-width capsule at the default size | low | BelloHub/Screens/Shared/FormLink/FormSendFormList.swift, FormSendNewFormView.swift |
+| 23 | A22b | The result starts on "Ver depois" and the "Me lembrar" row shows when (Quinta, 10 dez, 14:00) from the 24/48/72 h choice | No result is chosen at first, so Salvar is disabled until she picks one, and no reminder row shows the time she will be reminded | low | BelloHub/Screens/Health/Sheets/PatchTestSheet.swift, PatchTestViewModel.swift |
+| 24 | A23a | A consent signed by link and not opened yet sits in "Esperando"/"Guardados" with one chip at most | Under "Para ver" the row carries two chips, "Para revisar" and "Assinado" | low | BelloHub/Screens/Clients/Profile/Documents/ClientDocumentRow.swift |
+| 25 | A23f | A patch test opens a read-only detail: the result chip ("Sem reação"), Produto, Onde, Feito, Visto, and the note that a reaction becomes the allergy line | It opens the editor ("Editar teste de alergia"); reading a result means opening a form with fields | low | BelloHub/Screens/Health/Sheets/PatchTestSheet.swift |
+| 26 | F9e-selfie | After "Pronto" the front camera opens with the face oval, and "Tirar selfie" takes it | A text-only step ("Agora uma selfie") with "Tirar a selfie", which then opens the camera: one more screen and tap, no framing guide before the camera | low | BelloHub/Screens/ClientMode/Components/ClientModeCameraModifier.swift |
+| 27 | F9f | The end screen has no client-mode bar: just the check, "Tudo certo, Ana", the Face ID line and Devolver | The plum bar with its own "Devolver" stays on top, so Devolver shows twice (bar and primary); at AX3 the bar takes three lines | low | BelloHub/Screens/ClientMode/Components/ClientModeHeader.swift |
+| 28 | F1 / F5a / F6 | Two short actions sit side by side at the default size ("Novo formulário" + "Novo consentimento"; "Escanear papel" + "De um arquivo"; "Enviar" + "Preencher aqui" on one line each) | The create buttons and the paper buttons are stacked full width at the default size, where they fit side by side; on F6 "Preencher aqui" wraps to two lines inside its half-width button | low | BelloHub/Screens/Forms/Components/FormsCreateButtons.swift, Screens/Forms/Consent (consent editor source buttons), Screens/Forms/Page (FormDetailActions) |
+| 29 | A20a | Compact rows: name and one summary line ("2 seções · 7 itens · fotos do rosto"); search in the bar; the note "Você edita uma cópia. O modelo não muda." | Each row also lists its first two questions, so a row is 3 to 5 lines and only 4 templates fit; no search button; no copy note | low | BelloHub/Screens/Forms/Sheets/FormGallerySheet.swift |
+| 30 | F3b | While the paper is read, the items appear one by one with "lido" (sections, questions, photo request, signature "procurando…") | The screen stays empty above the progress bar until the reading ends (seen with the slow fixture: 13 pages, nothing listed at 18%) _(check with the real model before fixing: the fixture may only delay)_ | low | BelloHub/Screens/Forms/Import (reading view) |
+| 31 | A23a | The allergy line under the name reads in full ("Alergia anotada: látex") | With two allergies the line in the bar is cut ("Alergias: Fragrância · Sensi…") at the default size; the part cut is the safety note | low | BelloHub/Screens/Clients/Profile (record navigation title / allergy line) |
+| 32 | A19-detalhe | Uso counts Respondidos, Esperando and "Para atualizar" (clients whose health form is older than 6 months) | Respondidos, Aguardando, Expirados: no count of clients due for an update (D246 knows them) | low | BelloHub/Screens/Forms/Health (health detail usage) |
+
+## Canvas wrong, app keeps the right way
+
+| Canvas id | Why the app's way stays |
+|---|---|
+| A30 (saved client) | The canvas makes "Enviar ficha de saúde" orange on the record; the app keeps it secondary because "Agendar" already holds the one primary action of that screen (CLAUDE.md: one primary style per screen). |
+| F9b, F9e, F9c (client-mode bar) | The canvas top is a label only; the app bar also has "Devolver", so she can take the iPhone back at any step, not only at the end (the AX3 wrap is still listed as a defect). |
+| F9h | The canvas makes "Continuar com Face ID" grey; the app makes it the orange primary: it is the one obvious next step. |
+| F6, F1, F13 at AX3 | Pairs of buttons stack at accessibility sizes instead of squeezing side by side; that is the Dynamic Type layout. |
+| F1, F7, F6-para (titles at AX3) | Inline navigation titles end in "…" at AX3 ("Formulários e consentim…"): system navigation-bar behaviour. The large text stays in the content. |
+| F1-ia, F4, F3c-mais menus at AX3 | The native menu drops its icons at accessibility sizes: system Menu behaviour. |
+| F6-para | The canvas has a search field inside the sheet; the app uses the bar search button and the native search field, the same pattern as F1s. |
+| A22a | The canvas uses a 4-segment picker for the file type; the app uses wrapping chips, which hold "Declaração do médico" and grow with Dynamic Type. A segmented control cannot. |
+| F8a, F8a-other at AX3 | The pinned send button covers the end of the scrolling message. A pinned bottom action over scrolling content is the normal sheet pattern, and everything scrolls clear of it. |
+| F9e-assinar | The canvas draws the signature in landscape. The app asks iOS for landscape on that screen only (D241); the simulator in UI tests does not rotate, so this is checked on the device, not here. |
+
+## Deferred or decided (not defects)
+
+| Item | Where it is recorded |
+|---|---|
+| A19-detalhe "Preencher aqui" | P4 "Left for later": `HealthForm` has its own answer model. In P9 the health form reached client mode only through "Atualizar aqui" on the before-visit card (D252). |
+| A20b (consent templates) | P1 "Left for later: consent templates (A20b) content"; not in P9. "Novo consentimento" opens the blank consent editor directly. |
+| W9 (previous answers by link) | D253: not built, a proposal for the owner (the link would become a bearer credential). |
+| Links last 30 days | FORM_LINK_DAYS; the canvas "7 dias" was not chosen (plan item 13). |
+| "Link pronto" screen | Removed by D220: Send opens her WhatsApp chat directly. |
+| F1 section notes, "{done} of {total}" | Dropped by the plan. |
+| F8a "Outro" | D250: "Outro" opens the whole one-form list with ticks. |
+| F13 chips | Plan item 18: no chips on "Antes de começar". |
+| F14 day | D248: the follow-up photos day is picked in a dialog. |
+| Pro rule | D242: filling in here follows Send's plan rule. |
+| Wording | The canvas pt-BR is a draft; the copywriter owns the words, so wording differences are not listed. |
+
+Seed limits (not flagged):
+- F8a: The primary reads "Compartilhar link" (share icon), not "Enviar pelo WhatsApp": the seeded Ana has no phone number, so this is the share-sheet fallback (D220), not a defect
+- F8a: No suggested consent ticked: the record door has no service context in the seed; D250 ticks it only when a service suggests one
+- A23e: Empty file preview: the seed file is an 8-byte stub, not a real PDF
+- F14: No aftercare send row in "E agora": the seeded service has no aftercare text (unverified, not flagged)
+
+## Not reachable in this pass
+
+| Canvas id | Why |
+|---|---|
+| A21a | The system document scanner (VisionKit) has no simulator UI |
+| A27 | Lock-screen push: not drawn by the app, needs a device |
+| A29a | The loading skeleton shows for a moment only; no slow-load hook for Forms |
+| A29c (error) | No failure hook for the library load; only its empty state was captured |
+| F9d | No seed has a form that asks for a file |
+| F15b | No seed has a client whose consent has a newer version that asks again |
+| F9e-assinar | UI tests do not turn the simulator (OrientationLock.simulatesRotation): the shot is the portrait fallback with the test-only "landscape" marker; landscape is checked in the owner device session |
+| F9c camera | The camera is scripted in UI tests (-uiCamera scripted): the photo arrives without the camera screen, so its label and face frame were not compared |
+| W* | Web screens skipped (optional in this pass) |
+| A20c-filtro | The gallery's FilterMenu opened, but its options carry no identifier in the UI snapshot, so the walk could not wait on them |
+| A23b-filtro, A23a-link | The filter and the waiting-link seed (Marina, `-uiFormBoards`) did not reach those states; Marina has no waiting link |
+
+## Screens captured
+
+`A19-detalhe` (ax3, default), `A19a` (ax3, default), `A20a` (ax3, default), `A20a-preview` (ax3, default), `A21b` (ax3, default), `A22a` (ax3, default), `A22b` (default), `A23a` (default), `A23a-empty` (ax3, default), `A23a-signedByLink` (ax3, default), `A23a-waiting` (default), `A23c` (default), `A23d` (default), `A23e` (default), `A23f` (default), `A24a` (ax3, default), `A24b` (ax3, default), `A25` (ax3, default), `A28` (ax3, default), `A28-alerts` (ax3, default), `A29b` (ax3, default), `A30` (ax3, default), `A30-saved` (ax3, default), `F1` (ax3, default), `F1-ia` (ax3, default), `F12` (ax3, default), `F13` (ax3, default), `F13-appointment` (ax3, default), `F14` (ax3, default), `F14-days` (ax3, default), `F14-steps` (ax3, default), `F15a` (ax3, default), `F16` (ax3, default), `F17` (default), `F18` (ax3, default), `F1e` (ax3, default), `F1s` (ax3, default), `F3b` (ax3, default), `F3c` (ax3, default), `F3c-mais` (default), `F3c-tipo` (ax3, default), `F4` (ax3, default), `F4-empty` (ax3, default), `F5a` (ax3, default), `F5b` (ax3, default), `F5c` (ax3, default), `F6` (ax3, default), `F6-consent` (ax3, default), `F6-para` (ax3, default), `F6-suggestedIn` (ax3, default), `F7` (ax3, default), `F7-empty` (ax3, default), `F7-fillForm` (ax3, default), `F7-signConsent` (ax3, default), `F8a` (ax3, default), `F8a-other` (ax3, default), `F8a-signature` (ax3, default), `F9b` (ax3, default), `F9b-signature` (ax3, default), `F9b-signed` (ax3, default), `F9b-text` (ax3, default), `F9c` (ax3, default), `F9c-photo` (ax3, default), `F9c-taken` (ax3, default), `F9e` (ax3, default), `F9e-assinar` (ax3, default), `F9e-assinar-drawn` (ax3, default), `F9e-feito` (ax3, default), `F9e-ready` (ax3, default), `F9e-selfie` (ax3, default), `F9f` (ax3, default), `F9f-form` (ax3, default), `F9f-kept` (ax3, default), `F9h` (ax3, default), `M1` (ax3, default).
+
+## How to run it again
+
+```
+TEST_RUNNER_FORMS_SHOTS_DIR=$PWD/build/shots/forms scripts/test.sh only BelloHubUITests/FormsShotsUITests/testRecordDocuments
+```
+- The methods are testRecordDocuments, testClientMode, testLibrary, testPaper, testCareMoments and testAlertsAndStates.
+- `TEST_RUNNER_FORMS_SHOTS_VARIANTS=ax3` (or `default`) runs one text size.
+- Each method takes about 15 to 30 minutes for both variants.
+- Each area writes `missed-forms-<area>.txt` next to the shots, listing the steps it could not reach.

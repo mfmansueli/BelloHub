@@ -159,6 +159,9 @@ extension FormsShotsUITests {
     func addDocument(_ choice: String?, _ screen: PrototypeWalk) -> Bool {
         guard screen.tap("clientRecord.documents.add") else { return false }
         guard let choice else { return screen.waits("clientRecord.documents.add.sheet") }
+        // At AX3 the last doors sit far below the sheet's fold, and the walk's own scroll lost the patch-test row
+        // mid-drag once (the whole test stopped); bringing it up first leaves that scroll nothing to do.
+        screen.app.scrollUntilHittable(screen.app.buttons[choice].firstMatch, limit: 8)
         return screen.tap(choice)
     }
 
