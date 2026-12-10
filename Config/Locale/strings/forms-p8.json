@@ -39,11 +39,11 @@
    "Es solo una sugerencia: puedes empezar la cita de todos modos.",
    "Es solo una sugerencia: puedes empezar la cita igualmente.",
    "È solo un suggerimento: puoi iniziare comunque.",
-   "Ce n’est qu’une suggestion : tu peux commencer quand même.",
+   "Ce n’est qu’une suggestion : vous pouvez commencer quand même.",
    "Nur ein Vorschlag: Du kannst trotzdem beginnen.",
    "Yalnızca bir öneri: Yine de başlayabilirsiniz.",
    "Hanya saran: kamu tetap bisa mulai.",
-   "यह सिर्फ़ सुझाव है: आप फिर भी शुरू कर सकती हैं।",
+   "यह सिर्फ़ सुझाव है: आप फिर भी शुरू कर सकते हैं।",
    "مجرد اقتراح: يمكنك البدء على أي حال."
   ],
   [
@@ -92,7 +92,7 @@
    "Bağlantıyla iste",
    "Minta lewat tautan",
    "लिंक से माँगें",
-   "اطلب عبر رابط"
+   "الطلب عبر رابط"
   ],
   [
    "beforeVisit.consent.suggested",
@@ -395,7 +395,7 @@
    "Hallo {name}! Wie geht es Ihnen nach {service}? Ich schicke Ihnen einen Link für ein paar Fotos.",
    "Merhaba {name}! {service} sonrası nasılsınız? Birkaç fotoğraf için size bir bağlantı göndereceğim.",
    "Halo {name}! Bagaimana kabarnya setelah {service}? Saya kirim tautan untuk beberapa foto.",
-   "नमस्ते {name}! {service} के बाद कैसा लग रहा है? मैं कुछ फ़ोटो के लिए एक लिंक भेज रही हूँ।",
+   "नमस्ते {name}! {service} के बाद कैसा लग रहा है? कुछ फ़ोटो के लिए आपको एक लिंक भेजा जा रहा है।",
    "مرحبًا {name}! كيف حالك بعد {service}؟ سأرسل لك رابطًا لبعض الصور."
   ],
   [

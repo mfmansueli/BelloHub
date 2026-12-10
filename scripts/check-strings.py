@@ -37,7 +37,7 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
                            r"clientMessage\.(birthday|general|healthForm|bookingLink)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
                            r"waitlist\.offerMessage$|formLink\.message\.|bookingRequest\.suggest\.shareMessage$|clientText\.|"
-                           r"sendQueue\.message\.(noShow|cancelled|birthdayBelated|formReminder|consentReminder)$|"
+                           r"sendQueue\.message\.(noShow|cancelled|birthdayBelated|formReminder|consentReminder|followUpPhotos)$|"
                            # The welcome loop's sample booking page and her follow-up quote what a client reads (D194).
                            r"onb\.welcome\.loop\.sample\.(chooseTime|question|signHint|followUpMessage)$)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the

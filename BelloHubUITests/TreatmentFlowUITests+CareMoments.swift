@@ -8,8 +8,8 @@ import XCTest
 extension TreatmentFlowUITests {
     private var consentID: String { "C0FFEE00-0000-4000-8000-0000000D0001" }
 
-    /// P8 (F13, D247): the consent her service suggests comes first in "Before you start", with Sign here and Send, and
-    /// the health form is offered beside it; neither stops the visit.
+    /// P8 (F13, D247): the consent her service suggests comes first in "Before you start", with Sign here and Send; it
+    /// never stops the visit.
     func testBeforeYouStartPutsTheServiceConsentFirst() {
         let app = XCUIApplication.launchedOnTreatmentFlow(
             extraArguments: ["-uiClientMode", "-uiCareMoments", "-uiPlan", "active"]
@@ -35,7 +35,8 @@ extension TreatmentFlowUITests {
         app.scrollAboveBottomBar(step)
         let before = step.label
         step.tap()
-        let week = app.buttons["treatmentFlow.saved.followUpPhotos.7"]
+        // A confirmation dialog's button shows twice in the tree (the sheet's and its own), with one identifier.
+        let week = app.buttons["treatmentFlow.saved.followUpPhotos.7"].firstMatch
         XCTAssertTrue(week.waitToExist(timeout: 10), "no day to choose")
         week.tap()
         let planned = XCUIElement.poll(timeout: 10) { step.exists && step.label != before }

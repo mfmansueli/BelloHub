@@ -40,7 +40,7 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(form.label.contains("Signed"), form.label)
         let review = app.element("health.review")
         XCTAssertTrue(review.waitToExist(timeout: 10) || app.scrollUntilExists(review), "no review line")
-        XCTAssertTrue(review.label.contains("12"), "the default review period is 12 months")
+        XCTAssertTrue(review.label.contains(" 6 "), "the default review period is 6 months (D246): \(review.label)")
 
         // A patch test is kept too.
         app.addDocument("clientRecord.documents.recordPatchTest")

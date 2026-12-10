@@ -37448,13 +37448,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce n’est qu’une suggestion : tu peux commencer quand même."
+            "value" : "Ce n’est qu’une suggestion : vous pouvez commencer quand même."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह सिर्फ़ सुझाव है: आप फिर भी शुरू कर सकती हैं।"
+            "value" : "यह सिर्फ़ सुझाव है: आप फिर भी शुरू कर सकते हैं।"
           }
         },
         "id" : {
@@ -37946,7 +37946,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب عبر رابط"
+            "value" : "الطلب عبر رابط"
           }
         },
         "de" : {
@@ -365486,7 +365486,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! {service} के बाद कैसा लग रहा है? मैं कुछ फ़ोटो के लिए एक लिंक भेज रही हूँ।"
+            "value" : "नमस्ते {name}! {service} के बाद कैसा लग रहा है? कुछ फ़ोटो के लिए आपको एक लिंक भेजा जा रहा है।"
           }
         },
         "id" : {
