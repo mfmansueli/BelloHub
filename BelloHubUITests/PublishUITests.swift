@@ -58,9 +58,9 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Offline"))
     }
 
-    /// D215: Go online with her own place chosen and no address yet opens the address step instead of publishing, and
-    /// Back returns to the booking page, still not online.
-    func testGoOnlineWithoutAddressOpensTheAddressStep() {
+    /// D261: Go online with her own place chosen and no address yet publishes nothing and opens no screen: the place
+    /// row is shown missing in the list, and the row opens the address step; Back returns, still not online.
+    func testGoOnlineWithoutAddressShowsThePlaceRow() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboardedNoAddress", "-uiOnline", "fake"]
         )
@@ -76,7 +76,13 @@ final class PublishUITests: XCTestCase {
 
         app.tapButton("bookingSettings.goOnlineButton")
 
-        XCTAssertTrue(app.buttons["workplace.saveButton"].waitToExist(timeout: 5), "the address step opened")
+        XCTAssertTrue(app.element("bookingSettings.requirements.missingLine").waitToExist(timeout: 5), "no warning")
+        XCTAssertFalse(app.buttons["workplace.saveButton"].exists, "Go online opened another screen")
+        let place = app.buttons["bookingSettings.requirements.placeRow"]
+        XCTAssertTrue(place.waitToExist(timeout: 5) && place.label.contains("Required"), "place: \(place.label)")
+        app.bringIntoView(place)
+        place.tap()
+        XCTAssertTrue(app.buttons["workplace.saveButton"].waitToExist(timeout: 5), "the address step did not open")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 5), "nothing was published")
     }
@@ -159,14 +165,15 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.buttons["shareLink.goOnlineButton"].exists)
     }
 
-    /// Every readiness row opens what fixes it (SET-03): services and hours, before the page is online.
+    /// Every readiness row opens what fixes it (SET-03): services and hours, before the page is online. The seed has a
+    /// service waiting for its value, so the services row opens Set prices (V1); Cancel returns.
     func testReadinessRowsOpenWhatFixesThem() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.servicesRow"]))
         app.tapButton("bookingSettings.requirements.servicesRow")
-        XCTAssertTrue(app.addButton(of: "services").waitToExist(timeout: 5))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["setPrices.saveButton"].waitToExist(timeout: 5), "Set prices did not open")
+        app.tapButton("setPrices.cancelButton")
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.hoursRow"]))
         app.tapButton("bookingSettings.requirements.hoursRow")

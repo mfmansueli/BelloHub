@@ -178,7 +178,9 @@ struct GoOnlineMinimumsTests {
 
     @Test("Home offers to finish the page instead of Go online while something is missing")
     func homeOffer() {
-        #expect(HomePageOffer.step(.notOnline, slug: "ana", missing: [.place]) == .incomplete)
+        #expect(HomePageOffer.step(.notOnline, slug: "ana", missing: [.place], mode: .studio) == .incomplete(
+            HomePageOffer.Missing(items: [.place], mode: .studio, servicesGap: nil)
+        ))
         #expect(HomePageOffer.step(.notOnline, slug: "ana", missing: []) == .goOnline)
         #expect(HomePageOffer.step(.notOnline, slug: nil, missing: [.link]) == .needsLink)
     }

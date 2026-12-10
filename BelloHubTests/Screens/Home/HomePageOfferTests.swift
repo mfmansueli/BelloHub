@@ -37,6 +37,31 @@ struct HomePageOfferTests {
         #expect(HomePageOffer.step(.error(.needsService, wasOnline: false), slug: "maria") == .failed)
     }
 
+    @Test("Only values missing: the card offers Set prices; anything else missing: it names what (H2, D261)")
+    func missing() {
+        let prices = HomePageOffer.step(.notOnline, slug: "maria", missing: [.services], servicesGap: .noValue)
+        #expect(prices == .setPrices)
+        let noService = HomePageOffer.step(.notOnline, slug: "maria", missing: [.services], servicesGap: .allOff)
+        #expect(noService == .incomplete(HomePageOffer.Missing(items: [.services], mode: nil, servicesGap: .allOff)))
+        let two = HomePageOffer.step(
+            .notOnline, slug: "maria", missing: [.services, .place], servicesGap: .noValue, mode: .clientHomes
+        )
+        #expect(two == .incomplete(HomePageOffer.Missing(
+            items: [.services, .place], mode: .clientHomes, servicesGap: .noValue
+        )))
+    }
+
+    @Test("The card names the missing items in her language's list form")
+    @MainActor
+    func missingText() {
+        let missing = HomePageOffer.Missing(items: [.place, .hours], mode: .studio, servicesGap: nil)
+        #expect(HomePageOfflineCard.missingText(missing, locale: Locale(identifier: "en")) ==
+            "Still missing: your address and your hours.")
+        let area = HomePageOffer.Missing(items: [.services, .place], mode: .clientHomes, servicesGap: .noValue)
+        #expect(HomePageOfflineCard.missingText(area, locale: Locale(identifier: "en")) ==
+            "Still missing: your services' prices and the area you cover.")
+    }
+
     @Test("A page she took offline herself shows no card")
     func stoppedByHer() {
         #expect(!HomePageOffer.shows(.stopped, confirming: false))

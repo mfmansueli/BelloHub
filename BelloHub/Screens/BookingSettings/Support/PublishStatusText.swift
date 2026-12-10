@@ -44,20 +44,25 @@ enum PublishStatusText {
     static func blocked(_ reason: PublishFailure) -> LocalizedStringResource {
         switch reason {
         case .needsService:
+            // Switched off or waiting for a value (D256): either way no service can be booked.
             LocalizedStringResource(
-                "publish.blocked.needsService",
-                defaultValue: """
-                Online, but no service is switched on, so clients can't book.
-                """
+                "publish.blocked.noBookable",
+                defaultValue: "Online, but no service can be booked, so clients can't book."
             )
         default:
             failure(reason, wasOnline: true)
         }
     }
 
-    /// The status line on the link card and under the QR code: what clients will find at the link.
-    static func linkStatus(_ state: PublishState) -> LocalizedStringResource {
-        switch state {
+    /// The status line on the link card and under the QR code: what clients will find at the link. Before her page is
+    /// online, with `missing` required items, it counts them ("Not online yet · 1 item missing", D261).
+    static func linkStatus(_ state: PublishState, missing: Int = 0) -> LocalizedStringResource {
+        if !state.isLive, state != .stopped, missing > 0 {
+            return LocalizedStringResource(
+                "bookingSettings.link.notOnlineMissing", defaultValue: "Not online yet · \(missing) items missing"
+            )
+        }
+        return switch state {
         case .online:
             LocalizedStringResource(
                 "publish.status.online", defaultValue: "Online. Clients can book you with this link."
@@ -73,7 +78,7 @@ enum PublishStatusText {
             )
         case .blocked:
             LocalizedStringResource(
-                "publish.status.blocked", defaultValue: "Online, but clients cannot book: no service is switched on."
+                "publish.status.cantBook", defaultValue: "Online, but clients can't book: no service can be booked yet."
             )
         case .notOnline, .error(_, wasOnline: false):
             LocalizedStringResource(

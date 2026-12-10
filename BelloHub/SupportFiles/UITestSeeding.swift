@@ -24,6 +24,14 @@ enum UITestSeeding {
         DraftService(name: "Deep Cleansing", category: "Facial", priceAmount: 180, minutes: 75, sharesAftercare: false)
     ]
 
+    /// `-uiSeed onboardedNoPrices`: the same services, none with a value yet, and her link saved, so the only thing
+    /// her page misses is the prices (D256, D261: Set prices, Go online validating in place).
+    private static let servicesWithoutPrices = services.map { service in
+        var waiting = service
+        waiting.priceAmount = nil
+        return waiting
+    }
+
     /// A signed-in professional with her workspace set up, so a test can start on the locked screen or the app.
     /// `clientWithHealth` adds one client with nothing in her health record yet; `clients` adds the demo clients.
     @MainActor
@@ -42,8 +50,12 @@ enum UITestSeeding {
     /// The onboarded workspace (`-uiSeed onboarded` and the seeds built on it), then the single features' seeds.
     @MainActor
     private static func seedWorkspaceIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
-        // "onboardedNoAddress": her own place chosen, no address yet (D215's Go online routing).
-        let seeds = ["onboarded", "onboardedNoAddress", "clientWithHealth", "clients", "doubledClient", "appointments"]
+        // "onboardedNoAddress": her own place chosen, no address yet. "onboardedNoPrices": her link saved and no
+        // service with a value (D261: what Go online shows in place).
+        let seeds = [
+            "onboarded", "onboardedNoAddress", "onboardedNoPrices", "clientWithHealth", "clients", "doubledClient",
+            "appointments"
+        ]
         guard let seed = options.seed, seeds.contains(seed), !options.keepsState
         else { return }
         let defaults = dependencies.defaults
@@ -61,7 +73,7 @@ enum UITestSeeding {
         var draft = OnboardingDraft(preset: preset, timeZoneID: "America/Sao_Paulo", localization: localization)
         draft.displayName = "Maria Silva"
         draft.professions = [.esthetician]
-        draft.customServices = Self.services
+        draft.customServices = seed == "onboardedNoPrices" ? Self.servicesWithoutPrices : Self.services
         draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: professions)
             .filter(\.selected).map(\.key))
         let result = OnboardingBuilder.build(
@@ -75,6 +87,7 @@ enum UITestSeeding {
         setup.location = seed == "onboardedNoAddress" ? nil : BusinessLocation(
             street: "Rua Augusta 1200", postalCode: "01304-001", city: "São Paulo", countryCode: "BR"
         )
+        if seed == "onboardedNoPrices" { setup.slug = "maria-silva" }
         try? await dependencies.bookingSetup.saveSetup(setup)
         if seed == "clientWithHealth" {
             let client = Client(id: healthClientID, name: "Ana Costa", createdAt: Date())

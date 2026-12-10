@@ -121,7 +121,8 @@ final class HomeViewModel {
 
     var pageOfferStep: HomePageOffer.Step {
         HomePageOffer.step(
-            publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug, missing: publishing?.missingMinimums ?? []
+            publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug, missing: publishing?.missingMinimums ?? [],
+            servicesGap: publishing?.servicesGap, mode: bookingSetup.setup.workplaceMode
         )
     }
 

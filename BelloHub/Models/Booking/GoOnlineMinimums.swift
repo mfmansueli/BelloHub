@@ -7,11 +7,12 @@ import Foundation
 
 /// What her booking page must have before it first goes online (D215, the owner's minimums of 2026-12-07): a page a
 /// client can actually book and find. Pure and the one owner of the rule: the "Before going online" list on Booking
-/// page, the Go online buttons (which open the first missing item instead of publishing), the Home offer and the
-/// publisher's own check (`PublishPayloads.blocker`) all ask it. A page already online is never taken offline by it:
-/// a live page that misses an item only gets a gentle line asking to complete it.
+/// page, the Go online buttons, the Home offer and the publisher's own check (`PublishPayloads.blocker`) all ask it.
+/// Go online never renames or disables (D261): with an item missing it validates in place, like a form's submit, and
+/// Booking page scrolls to the list and lights the missing rows instead of publishing or opening another screen. A page
+/// already online is never taken offline by it: a live page that misses an item only gets one line with the reason.
 ///
-/// Required, in the order Go online opens them:
+/// Required, in this order:
 /// 1. `name`: her name or her business name.
 /// 2. `link`: her link, claimed.
 /// 3. `services`: one switched-on service with a duration and the value its price mode needs (D256, D257).
@@ -21,7 +22,7 @@ import Foundation
 /// Optional: her photo, the policies (they keep their defaults) and the forms.
 enum GoOnlineMinimums {
     /// Why the services item is missing.
-    enum ServicesGap: Equatable, Sendable {
+    enum ServicesGap: Hashable, Sendable {
         case noServices
         /// Every service is switched off.
         case allOff

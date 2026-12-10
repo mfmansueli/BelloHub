@@ -149,12 +149,12 @@ struct OnboardingViewModelTests {
         for _ in 0..<3 { model.goNext() }
         #expect(model.step == .services && model.canContinue)
         for row in model.serviceList.chosen { model.toggleService(row) }
-        #expect(!model.canContinue && model.readyServiceCount == 0)
+        #expect(!model.canContinue && model.readyServices.active == 0)
         model.goNext()
         #expect(model.step == .services)
 
         #expect(model.addCustomService(DraftService(name: "Mine")))
-        #expect(model.canContinue && model.readyServiceCount == 1)
+        #expect(model.canContinue && model.readyServices.active == 1)
     }
 
     @Test("Custom services are added only when valid, and can be removed")

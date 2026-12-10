@@ -7,7 +7,8 @@ import SwiftUI
 
 /// What her booking page needs, as one list of `ChecklistRow`s (D115): the setup's Ready step shows it before she
 /// has a workspace, Booking page shows it until her page is online, and both read the same `BookingReadiness`. Every
-/// row opens the screen (or sheet) that sets it; the screen says which (`opens`).
+/// row opens the screen (or sheet) that sets it; the screen says which (`opens`). Booking page lights the rows a Go
+/// online found missing (`lit`, D261) and moves VoiceOver to the first (`focus`); each row's scroll id is its item.
 struct ReadinessChecklist: View {
     /// What a row opens: an action (a sheet, a pushed screen), a More route, or nothing.
     enum Opens {
@@ -21,7 +22,8 @@ struct ReadinessChecklist: View {
         var link: String?
         var linkCheck = BookingReadiness.LinkCheck.unknown
         var setup: BookingSetup
-        var serviceCount: Int
+        /// Her services, counted and with the reason when none can be booked (`ServicesReadiness`).
+        var services: ServicesReadiness
         /// "Mon to Fri · 09:00 – 18:00".
         var hours: String
         /// Her WhatsApp number as clients read it; nil: none.
@@ -32,6 +34,9 @@ struct ReadinessChecklist: View {
     let values: Values
     /// `onboarding.ready` or `bookingSettings.requirements`: rows are `<prefix>.<item>Row`.
     let identifierPrefix: String
+    var lit: Set<BookingReadiness.Item> = []
+    /// Where VoiceOver goes after a Go online found something missing; nil where nothing moves it (Ready).
+    var focus: AccessibilityFocusState<BookingReadiness.Item?>.Binding?
     let opens: (BookingReadiness.Item) -> Opens?
 
     @Environment(\.locale) private var locale
@@ -39,13 +44,23 @@ struct ReadinessChecklist: View {
     var body: some View {
         ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
             ForEach(readiness.entries, id: \.item) { entry in
-                wrapped(entry.item) { row(entry) }
+                focusable(entry.item) { wrapped(entry.item) { row(entry) } }
+                    .id(entry.item)
             }
         }
         .accessibilityElement(children: .contain)
     }
 
     // MARK: - Rows
+
+    @ViewBuilder
+    private func focusable(_ item: BookingReadiness.Item, @ViewBuilder content: () -> some View) -> some View {
+        if let focus {
+            content().accessibilityFocused(focus, equals: item)
+        } else {
+            content()
+        }
+    }
 
     @ViewBuilder
     private func wrapped(_ item: BookingReadiness.Item, @ViewBuilder label: () -> ChecklistRow) -> some View {
@@ -63,13 +78,19 @@ struct ReadinessChecklist: View {
     private func row(_ entry: BookingReadiness.Entry) -> ChecklistRow {
         let status = Self.status(entry.state)
         let opensSomething = opens(entry.item) != nil
+        let isLit = lit.contains(entry.item)
         switch entry.item {
+        case .name:
+            return ChecklistRow(
+                icon: .user, area: .agenda, title: Text("readiness.name"), note: Text("readiness.name.hint"),
+                noteColor: Palette.roseText, status: status, showsChevron: opensSomething, isLit: isLit
+            )
         case .link:
             return ChecklistRow(
                 icon: .link, area: .agenda, title: Text("readiness.link"),
                 value: values.link.map { Text(verbatim: $0) },
                 note: linkNote?.text, noteColor: linkNote?.color ?? Palette.ink2, status: status,
-                showsChevron: opensSomething
+                showsChevron: opensSomething, isLit: isLit
             )
         case .place:
             let mode = values.setup.resolvedWorkplaceMode
@@ -77,21 +98,23 @@ struct ReadinessChecklist: View {
                 icon: mode == .clientHomes ? .homeVisit : .mapPin, area: .agenda, title: Text("readiness.place"),
                 value: placeValue.map { Text(verbatim: $0) },
                 note: placeValue == nil ? Text(Self.placeHint(mode)) : nil, status: status,
-                showsChevron: opensSomething
+                showsChevron: opensSomething, isLit: isLit
             )
         case .services:
+            let words = ReadinessServicesWords(services: values.services, state: entry.state)
             return ChecklistRow(
                 icon: .scissors, area: .rest, title: Text("readiness.services"),
-                value: values.serviceCount > 0 ? Text("readiness.services.count \(values.serviceCount)") : nil,
-                note: values.serviceCount > 0 ? nil : Text("bookingSettings.requirements.servicesMissing"),
-                noteColor: Palette.roseText, status: status, showsChevron: opensSomething
+                value: words.count.map { Text("readiness.services.count \($0)") },
+                note: words.note.map { Text($0.localized(in: locale)) },
+                noteColor: words.noteIsWarning ? Palette.roseText : Palette.ink2,
+                status: words.status, showsChevron: opensSomething, isLit: isLit
             )
         case .hours:
             return ChecklistRow(
                 icon: .clock, area: .agenda, title: Text("readiness.hours"),
                 value: Text(spoken: values.hours, locale: locale),
                 note: entry.state == .attention ? Text("readiness.hours.suggested") : nil, status: status,
-                showsChevron: opensSomething
+                showsChevron: opensSomething, isLit: isLit
             )
         case .whatsApp:
             return ChecklistRow(
@@ -131,6 +154,7 @@ struct ReadinessChecklist: View {
         case .attention: .attention
         case .missing: .missing
         case .open: .open
+        case .nextStep: .nextStep
         }
     }
 }

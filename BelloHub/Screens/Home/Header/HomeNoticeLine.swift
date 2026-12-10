@@ -16,6 +16,8 @@ struct HomeNoticeLine: View {
     let onRetry: () -> Void
     let onGoOnline: () -> Void
     let onOpenBookingPage: () -> Void
+    let onSetPrices: () -> Void
+    let onSeeMissing: () -> Void
 
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
@@ -40,7 +42,10 @@ struct HomeNoticeLine: View {
                         identifier: "home.hoursError", action: onRetry
                     )
                 case .page(let step):
-                    HomePageOfflineCard(step: step, onGoOnline: onGoOnline, onOpenBookingPage: onOpenBookingPage)
+                    HomePageOfflineCard(
+                        step: step, onGoOnline: onGoOnline, onOpenBookingPage: onOpenBookingPage,
+                        onSetPrices: onSetPrices, onSeeMissing: onSeeMissing
+                    )
                 case .sync(let sync):
                     SyncNoticeLine(notice: sync, onOpenBookingPage: onOpenBookingPage)
                 }

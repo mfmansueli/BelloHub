@@ -22,6 +22,9 @@ struct ChecklistRowTests {
         #expect(ChecklistRow.chip(for: .open)?.style.foreground == StatusPalette.completed.foreground)
         #expect(ChecklistRow.chip(for: .attention)?.label == "checklist.check")
         #expect(ChecklistRow.chip(for: .attention)?.style.foreground == StatusPalette.pending.foreground)
+        // Its own component (`ValueMissingChip`), and the next step of Ready shows none (O4).
+        #expect(ChecklistRow.chip(for: .missingValue) == nil)
+        #expect(ChecklistRow.chip(for: .nextStep) == nil)
     }
 
     /// The chip sits under the row's words on an iPhone SE: its word holds one line in the room the row leaves.
@@ -37,6 +40,11 @@ struct ChecklistRowTests {
             #expect(free.width <= room, "\(status) in \(localization.rawValue): \(free.width) pt for \(room)")
             #expect(fitted.height == free.height, "\(status) in \(localization.rawValue) wraps")
         }
+        let chip = ValueMissingChip()
+        let free = size(of: chip, width: nil, localization: localization)
+        let fitted = size(of: chip, width: room, localization: localization)
+        #expect(free.width <= room, "No price in \(localization.rawValue): \(free.width) pt for \(room)")
+        #expect(fitted.height == free.height, "No price in \(localization.rawValue) wraps")
     }
 
     // MARK: - Helpers

@@ -31,7 +31,8 @@ enum SlotPreviewBuilder {
         guard let day = nextWorkingDay(after: now, settings: settings, calendar: calendar) else { return nil }
 
         // Packages are booked as their service; a service with options previews its shortest option (D183, D184).
-        let active = services.filter { $0.isActive && !$0.isPackage }
+        // What her page lists (D256): a service waiting for its value is not on the page, so it is not previewed.
+        let active = services.filter { ServiceValue.isListed($0) && !$0.isPackage }
         let previewed = active.first { $0.id == serviceID } ?? defaultService(in: active)
         let duration = previewed.map(ServiceOptionRules.shortestMinutes) ?? fallbackMinutes
         let sample = sampleVisit(on: day, settings: settings, services: active, calendar: calendar)

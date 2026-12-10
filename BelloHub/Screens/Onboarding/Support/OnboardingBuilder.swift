@@ -38,8 +38,8 @@ enum OnboardingBuilder {
     // MARK: - Parts
 
     /// The chosen rows in their order. Her own service keeps the id it had in the setup; a suggestion gets its own, and
-    /// so does each of its options.
-    private static func services(draft: OnboardingDraft, catalog: SetupCatalog, makeID: () -> UUID) -> [Service] {
+    /// so does each of its options. Ready asks it too, so its services row reads the services as they will be saved.
+    static func services(draft: OnboardingDraft, catalog: SetupCatalog, makeID: () -> UUID) -> [Service] {
         catalog.list(for: draft).chosen.enumerated().map { index, row in
             let item = row.service
             let options = (item.options ?? []).enumerated().map { position, option in

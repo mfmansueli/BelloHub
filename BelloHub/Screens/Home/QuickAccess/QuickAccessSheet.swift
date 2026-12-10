@@ -92,11 +92,27 @@ struct QuickAccessSheet: View {
         BookingLinkCard(
             link: link, shareMessage: shareMessage, isCopied: viewModel.copiedLink, state: publishing.state,
             onCopy: { if let link { viewModel.copy(link, toasts: toasts) } },
-            onGoOnline: { viewModel.goOnline(publishing, toasts: toasts) },
+            onGoOnline: goOnline, missingCount: publishing.missingMinimums.count,
+            onSeeMissing: { openMissing(warns: false) },
             chooseAddress: {
                 Button { open(QuickAccessItem.bookingPage.path) } label: { Text("bookingSettings.link.noAddress") }
             }
         )
+    }
+
+    /// The same Go online as Booking page (D261): with something missing it publishes nothing and shows the list, on
+    /// Booking page, where each missing row opens what fixes it.
+    private func goOnline() {
+        if publishing.missingMinimums.isEmpty {
+            viewModel.goOnline(publishing, toasts: toasts)
+        } else {
+            openMissing(warns: true)
+        }
+    }
+
+    private func openMissing(warns: Bool) {
+        navigation?.bookingPageReveal = MissingReveal(warns: warns)
+        open(QuickAccessItem.bookingPage.path)
     }
 
     private func section(_ sectionTitle: LocalizedStringKey, items: [QuickAccessItem]) -> some View {
