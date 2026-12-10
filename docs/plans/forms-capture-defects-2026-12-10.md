@@ -208,7 +208,7 @@ Triage: the rows on screens the client-and-visit canvas redraws go to W4 (C1/C2)
 | 23 | Fixed (D265): a new patch test starts on "See later" with its reminder time. |
 | 26 | Fixed (D265), checked by build only (the UI tests script the camera): the front camera opens by itself once after "Done". The face oval of the canvas is not drawn: the system camera has no overlay (native first). |
 | 27 | Fixed (D265): no bar on the end screen. |
-| 28 | Fixed on F6 (`FormDetailActions` uses `FittingRow`). F1 and F5a stay stacked: `FittingRow` measures that "New consent" with its icon does not fit whole in half the width at the default size (canvas wrong: its labels are smaller than the app's type). |
+| 28 | Fixed on F6 (`FormDetailActions` uses `FittingRow`). F1 and F5a already use `FittingRow`, which puts the two side by side only while each label fits whole in half the width; where they stack, the label does not fit (see the re-run below). |
 | 29 | Fixed: one summary line per template, native search in the bar (`FormGalleryRules.matching`). The copy note was already there under the list ("You edit a copy. The template stays as it is."). |
 | 30 | Deferred: needs the real model on a device (the slow fixture may only delay); owner session. |
 | 33 | Not web-only, so not built. Server needs: a cancelled link answers `LINK_CANCELLED` with her public `slug` (like `LINK_EXPIRED`, W8a) instead of `NOT_FOUND`; then the page shows her name and photo, "{name} cancelled this request" and the WhatsApp button through the same named page as W8a. Deploy: functions + hosting. |
