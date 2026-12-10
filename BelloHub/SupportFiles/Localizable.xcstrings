@@ -372644,7 +372644,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के लिए विकल्प"
+            "value" : "%@ की कार्रवाइयाँ"
           }
         },
         "id" : {
@@ -372764,7 +372764,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buraya yeni hizmet"
+            "value" : "Buraya hizmet ekle"
           }
         }
       }
@@ -374498,7 +374498,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإيقاف بدلًا من ذلك"
+            "value" : "الإيقاف بدلًا من الحذف"
           }
         },
         "de" : {
@@ -374546,7 +374546,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसके बजाय बंद करें"
+            "value" : "सिर्फ़ बंद करें"
           }
         },
         "id" : {
@@ -374558,25 +374558,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disattiva invece"
+            "value" : "Meglio disattivarlo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desativar em vez disso"
+            "value" : "Só desativar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desativar em vez disso"
+            "value" : "Apenas desativar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bunun yerine kapat"
+            "value" : "Silmek yerine kapat"
           }
         }
       }
@@ -375812,19 +375812,19 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preparación, limpieza y tiempo de reposo"
+            "value" : "Preparación, limpieza y tiempo de pose"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preparación, limpieza y tiempo de reposo"
+            "value" : "Preparación, limpieza y tiempo de pose"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Préparation, nettoyage et temps de pose"
+            "value" : "Préparation, rangement et temps de pose"
           }
         },
         "hi" : {
@@ -375836,7 +375836,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persiapan, beres-beres, dan waktu tunggu"
+            "value" : "Persiapan, bersih-bersih, dan waktu tunggu"
           }
         },
         "it" : {
@@ -375950,7 +375950,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her biri kendi fiyatıyla boyutlar, bölgeler veya uzunluklar"
+            "value" : "Boyut, bölge veya uzunluk; her birinin kendi fiyatı var"
           }
         }
       }
@@ -376508,7 +376508,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sichern"
+            "value" : "Speichern"
           }
         },
         "en" : {
@@ -377132,13 +377132,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حدّد الأسعار وعدّل ما تريد: المتابعة والصور والعناية بعد الجلسة."
+            "value" : "يمكن تحديد الأسعار وتعديل ما يناسبك: المتابعة والصور والعناية اللاحقة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leg die Preise fest und pass den Rest an: Folgetermin, Fotos, Nachpflege."
+            "value" : "Leg die Preise fest und pass den Rest an: Folgetermin, Fotos, Nachsorge."
           }
         },
         "en" : {
@@ -377174,43 +377174,43 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fixez les prix et ajustez le reste : suivi, photos, soins après."
+            "value" : "Fixez les prix et ajustez le reste : suivi, photos, conseils après-soin."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कीमतें तय करें और बाकी अपने हिसाब से बदलें: फ़ॉलो-अप, फ़ोटो, बाद की देखभाल।"
+            "value" : "कीमतें तय करें और बाकी अपने हिसाब से बदलें: फ़ॉलो-अप, फ़ोटो, ट्रीटमेंट के बाद की देखभाल।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atur harga dan sesuaikan sisanya: tindak lanjut, foto, perawatan setelahnya."
+            "value" : "Atur harga dan sesuaikan sisanya: tindak lanjut, foto, perawatan lanjutan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Imposta i prezzi e regola il resto: richiamo, foto, cura dopo il trattamento."
+            "value" : "Imposta i prezzi e regola il resto: richiamo, foto, indicazioni post-trattamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os valores e ajuste o que quiser: retorno, fotos, cuidados pós."
+            "value" : "Defina os valores e ajuste o que quiser: retorno, fotos, cuidados pós-atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Defina os preços e ajuste o que quiser: seguimento, fotos, cuidados pós."
+            "value" : "Defina os preços e ajuste o que quiser: seguimento, fotos, cuidados pós-tratamento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatları belirleyin, gerisini dilediğiniz gibi ayarlayın: kontrol, fotoğraf, bakım."
+            "value" : "Fiyatları belirleyin, gerisini dilediğiniz gibi ayarlayın: takip, fotoğraf, bakım önerileri."
           }
         }
       }
@@ -377354,7 +377354,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos prestations ont l'essentiel"
+            "value" : "Vos prestations ont déjà l'essentiel"
           }
         },
         "hi" : {
@@ -377390,7 +377390,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetleriniz temel bilgilerle geldi"
+            "value" : "Hizmetleriniz temel ayarlarla hazır"
           }
         }
       }
@@ -380834,7 +380834,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sorulunca"
+            "value" : "Talep üzerine"
           }
         }
       }
@@ -381116,7 +381116,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لن يرى العملاء هذه الخدمة حتى تضيف سعرًا."
+            "value" : "لن يرى العملاء هذه الخدمة قبل إضافة سعر لها."
           }
         },
         "de" : {
@@ -381320,19 +381320,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio bajo consulta"
+            "value" : "Precio a consultar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio bajo consulta"
+            "value" : "Precio a consultar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precio bajo consulta"
+            "value" : "Precio a consultar"
           }
         },
         "fr" : {
@@ -381374,7 +381374,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyat sorulunca"
+            "value" : "Fiyat talep üzerine"
           }
         }
       }
@@ -381734,7 +381734,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontrol ve bakım"
+            "value" : "Takip ve bakım"
           }
         }
       }
