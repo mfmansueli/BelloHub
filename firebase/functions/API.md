@@ -364,17 +364,19 @@ res: { resendAfterSeconds: 30; expiresInSeconds: 1800 }
 With `purpose: "booking"` and the browser's `holdKey`, a live soft hold under that key is extended to
 10 minutes (the code itself lasts 30; never shortened, never revived once expired, offer holds untouched), so waiting for the e-mail does not
 lose the time.
-Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; 40/day per professional; the e-mail
-budget of section 2, SEC-01),
+Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 20/hour per IP (SEC-27: carrier NAT); 40/day per
+professional; the e-mail budget of section 2, SEC-01),
 `NOT_CONFIGURED` (no email provider in this environment: show SMS only). The response is identical whether or not the
-email is known. In the emulator the code is the fixed `123456`.
+email is known. In the emulator the code is the fixed `123456`. SEC-10 (D268): one code per address, page and purpose; a
+new code keeps the wrong guesses of the live one.
 
 ### 5.6 `verifyEmailCode`  (public)
 ```ts
-req: { email: string; code: string }
-res: { proof: string; expiresInSeconds: 1800 }       // single use
+req: { slug: Slug; email: string; code: string; purpose: "booking" | "find" }   // SEC-10, SEC-27: the page and purpose of the code
+res: { proof: string; expiresInSeconds: 1800 }       // single use, for that page and purpose only
 ```
-Errors: `INVALID_CODE`, `RATE_LIMITED`.
+Errors: `INVALID_CODE` (also once 10 wrong codes in a day locked the address for that page and purpose, D268),
+`RATE_LIMITED` (10/hour per IP and address). A `booking` proof never finds bookings and a `find` proof never books.
 
 ### 5.7 Verifying a phone  (**not used by the web page**, D46)
 The server still accepts `verification: { method: "phone", idToken }` on `createBooking` / `findBookings`: a Firebase Auth
@@ -491,7 +493,9 @@ Limits: 10/hour per IP, 5/hour per phone.
 req: { slug: Slug; serviceId?: Uuid; name: string; phone: NewPhone; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
 res: { ok: true }
 ```
-Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day per phone, 100 waiting per professional.
+Same person, service and range twice is one entry. `dayTo` at most her `maxDaysAhead` from today (SEC-11, else
+`INVALID_ARGUMENT`). Limits: 5/hour per IP, 3/day per phone, 20 new entries a day and 100 waiting per professional. One
+waiting-list alert an hour reaches her; the entries after it only wake the app (D267).
 
 ### 5.11 `getBooking`  (token)  -> Bk-9
 ```ts
@@ -524,7 +528,7 @@ res: {
   };
   clientConfirmedAt?: Instant; lateByMinutes?: number; rescheduleCount: number;
   pendingReschedule?: { requestedStart: Instant; status: "pending" | "declined" };
-  intakeRequired: boolean;            // first visit, or the last sealed form is older than 12 months
+  intakeRequired: boolean;            // first visit, or the last sealed form is older than 12 months; never for an unanswered WhatsApp request (SEC-09)
   location?: PublicLocation;          // where she works: a confirmed booking, or any booking when she made it public (6.2); never a home visit
   atClientHome?: true;                // D116: a home visit; she messages the client for the address (none is stored)
   tokenExpiresAt: Instant;            // visit end + 7 days
@@ -597,7 +601,10 @@ Storage. `keyId` must be the professional's current key or one retired less than
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
 purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kind`, `sizeBytes`, `createdAt`, `expiresAt` = +30 days) and
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
-mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form`, `formPhoto` and
+mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). SEC-09 (D267): a
+WhatsApp request she has not answered takes no `intake` or `checkin` (`BOOKING_NOT_ACTIVE`), and a `checkin` is taken
+only while `getFormContext.checkIn.available`; one mailbox alert per 10 minutes reaches her, the items after it only
+wake the app (a `datarequest` always rings). `form`, `formPhoto` and
 `formFile` and `consentSignature` never travel through a booking link (`KIND_MISMATCH`): the booking page never asks for a
 signature (D235).
 
@@ -921,7 +928,8 @@ registerManualBooking: req { appointmentId: UUID; serviceName: string /* <= 400 
                        res { bookingId: string; url: string; expiresAt: Instant }
 ```
 Registers an appointment created by the professional in the iPhone app, creating or updating an active `BookingDoc`
-with origin `manual`, contact hashes and a client manage token. Returns the client's exclusive manage link (`/m/<token>`).
+(SEC-17: another professional's id is `NOT_FOUND`; a booking that is no longer pending or confirmed is
+`BOOKING_NOT_ACTIVE`; timing is stored as on a new booking) with origin `manual`, contact hashes and a client manage token. Returns the client's exclusive manage link (`/m/<token>`).
 The optional offer fields support older app versions. When present, `serviceMinutes × (1 + guestCount) + add-on minutes`
 must equal the booked interval; the service, add-ons, guests and timing are snapshotted, so later catalog edits do not
 change this visit's occupancy.
@@ -1013,7 +1021,7 @@ would cancel, and `devices` (L3), how many of her devices are signed in, one per
 e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
-`deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
+`deleteClientServerData` (60 calls an hour per professional, SEC-08): removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
 entries, portal, a note of a paused try (`bookingAttempts`, 8) and the stored contact row for the phone (her no-show
 marks, last form date, "stopped" flag). Before that, the client is e-mailed about each visit that disappears with the
 data while it is still ahead (J4 step 6): a confirmed visit gets `bookingCancelled`, a request still waiting for her

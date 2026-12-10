@@ -35,10 +35,18 @@ function parse(text: string | null): Stored | null {
 
 const normalize = (email: string): string => email.trim().toLowerCase();
 
-/** SHA-256 (hex) of the page, the token and the address: what is kept instead of the address (SEC-21). */
-export async function deviceEmailHash(slug: string, token: string, email: string): Promise<string> {
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${slug}|${token}|${normalize(email)}`)));
-  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+/**
+ * SHA-256 (hex) of the page, the token and the address: what is kept instead of the address (SEC-21). Null where the
+ * browser has no Web Crypto (an old in-app browser, a page that is not https): then no device is kept or used, like
+ * blocked storage, and the client gets a code.
+ */
+export async function deviceEmailHash(slug: string, token: string, email: string): Promise<string | null> {
+  try {
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${slug}|${token}|${normalize(email)}`)));
+    return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return null;
+  }
 }
 
 /** The entry for this page while it is valid; an unreadable or expired one is removed on the way (SEC-21). */
@@ -58,7 +66,8 @@ function liveEntry(slug: string, now: number): Stored | null {
 export async function trustedDeviceFor(slug: string, email: string, now: number = Date.now()): Promise<string | null> {
   const stored = liveEntry(slug, now);
   if (stored === null) return null;
-  return stored.emailHash === (await deviceEmailHash(slug, stored.token, email)) ? stored.token : null;
+  const hash = await deviceEmailHash(slug, stored.token, email);
+  return hash !== null && stored.emailHash === hash ? stored.token : null;
 }
 
 /** The valid token kept for this page (the paused gate on Bk-1, JOURNEY-08: the server knows its address). */
@@ -74,7 +83,9 @@ export function storedDeviceToken(slug: string): string | null {
 
 export async function rememberDevice(slug: string, email: string, token: string, expiresAt: string): Promise<void> {
   if (!TOKEN.test(token)) return;
-  const value: Stored = { v: 2, emailHash: await deviceEmailHash(slug, token, email), token, expiresAt };
+  const emailHash = await deviceEmailHash(slug, token, email);
+  if (emailHash === null) return;
+  const value: Stored = { v: 2, emailHash, token, expiresAt };
   writeLocal(STORAGE_KEYS.trustedDevice(slug), JSON.stringify(value));
 }
 

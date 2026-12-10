@@ -96,7 +96,7 @@ Storage rules: deny all client access (Functions and Admin SDK only; the app dow
 
 ## 6. Abuse and limits
 
-App Check enforced on all public functions; per-IP and per-token limits (token bucket in `rate/`); body size limits (functions `maxRequestSize` plus app-level checks); `submitSealed` also checks the booking is within its valid window; bot protection on verification endpoints; per-owner daily caps on emails/SMS to protect cost; budget alerts configured by a human (H4). Never reveal whether a phone belongs to an existing client.
+App Check enforcement off (D43, docs/06 §7); per-IP, per-token and per-professional limits as sliding windows in `rate/` (`lib/rateLimit.ts`: this window plus the weighed share of the previous one, SEC-27, D268; every number in `config/limits.ts`); body size limits (functions `maxRequestSize` plus app-level checks); `submitSealed` also checks the booking is within its valid window; bot protection on verification endpoints; per-owner daily caps on emails/SMS to protect cost; budget alerts configured by a human (H4). Never reveal whether a phone belongs to an existing client.
 
 ## 7. Push
 
