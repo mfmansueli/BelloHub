@@ -209,7 +209,8 @@ struct ServicesContentView: View {
             }
             ForEach(found) { service in
                 ServiceListRow(
-                    service: service, title: title(of: service), formatters: formatters, onOpen: { open(service) }, onDelete: { pendingDeletion = service },
+                    service: service, title: title(of: service), formatters: formatters, onOpen: { open(service) },
+                    onDelete: { pendingDeletion = service },
                     onSetActive: { viewModel.setActive($0, for: service) }
                 )
             }

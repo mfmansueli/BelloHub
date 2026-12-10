@@ -54,6 +54,7 @@ struct ReadyStepView: View {
     /// later in Booking page, so that row opens nothing here.
     private func opens(_ item: BookingReadiness.Item) -> ReadinessChecklist.Opens? {
         switch item {
+        case .name: .action { viewModel.goBack(to: .about) }
         case .link: viewModel.keepsReturningLink ? nil : .action { showsLinkSheet = true }
         case .place: .action { viewModel.goBack(to: .workplace) }
         case .services: .action { viewModel.goBack(to: .services) }

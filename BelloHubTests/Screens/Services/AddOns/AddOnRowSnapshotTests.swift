@@ -17,7 +17,8 @@ struct AddOnRowSnapshotTests {
         await ComponentSnapshot("AddOnRow")
             .state("with a price and two services") { context in
                 AddOnRow(
-                    addOn: Self.addOn(price: 25), showsWith: ["Brow shaping", "Lash lift"], formatters: context.formatters
+                    addOn: Self.addOn(price: 25), showsWith: ["Brow shaping", "Lash lift"],
+                    formatters: context.formatters
                 )
             }
             .state("with every service") { context in

@@ -26,6 +26,11 @@ struct ServiceListRow: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Actions(service: service, place: .swipe, onDelete: onDelete, onSetActive: onSetActive)
         }
+        // The swipe's two for VoiceOver, wherever the row is (list or search results).
+        .accessibilityAction(named: Text(service.isActive ? "services.switchOff" : "services.switchOn")) {
+            onSetActive(!service.isActive)
+        }
+        .accessibilityAction(named: Text("services.delete.action"), onDelete)
         .accessibilityIdentifier("services.row.\(service.id.uuidString)")
         .confirmationRow(service.id)
         .accessibilityHint(Text("services.row.hint"))
