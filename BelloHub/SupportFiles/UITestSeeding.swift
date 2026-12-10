@@ -27,6 +27,16 @@ enum UITestSeeding {
     /// the seeded page meets the go-online minimums (D215, D256: a switched-on service with a time and a value).
     private static let pricedService = (name: "Deep Cleansing", amount: Decimal(180))
 
+    /// The setup's result with `pricedService` valued.
+    private static func priced(_ built: OnboardingResult) -> OnboardingResult {
+        let services = built.services.map { service in
+            var priced = service
+            if service.name == pricedService.name { priced.priceAmount = pricedService.amount }
+            return priced
+        }
+        return OnboardingResult(profile: built.profile, services: services, tags: built.tags, template: built.template)
+    }
+
     /// A signed-in professional with her workspace set up, so a test can start on the locked screen or the app.
     /// `clientWithHealth` adds one client with nothing in her health record yet; `clients` adds the demo clients.
     @MainActor
@@ -67,18 +77,9 @@ enum UITestSeeding {
         draft.customServices = Self.services
         draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: professions)
             .filter(\.selected).map(\.key))
-        let built = OnboardingBuilder.build(
+        let result = priced(OnboardingBuilder.build(
             draft: draft, catalog: SetupCatalog(professions: professions, services: suggestions), now: Date()
-        )
-        let result = OnboardingResult(
-            profile: built.profile,
-            services: built.services.map { service in
-                var priced = service
-                if service.name == pricedService.name { priced.priceAmount = pricedService.amount }
-                return priced
-            },
-            tags: built.tags, template: built.template
-        )
+        ))
         try? dependencies.keyManager.prepare(createIfMissing: true)
         try? await dependencies.vault.repository?.saveOnboarding(result)
         var setup = dependencies.bookingSetup.setup

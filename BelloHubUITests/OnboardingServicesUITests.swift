@@ -148,8 +148,10 @@ final class OnboardingServicesUITests: XCTestCase {
         category.tap()
         XCTAssertTrue(app.element("customService.category.list").waitToExist(timeout: 5))
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'customService.category.'"))
-        XCTAssertTrue(rows.matching(NSPredicate(format: "label CONTAINS 'Face'")).firstMatch.exists, "the suggestions'")
-        XCTAssertTrue(rows.matching(NSPredicate(format: "label CONTAINS 'Brows'")).firstMatch.isSelected, "hers, chosen")
+        let face = rows.matching(NSPredicate(format: "label CONTAINS 'Face'")).firstMatch
+        let brows = rows.matching(NSPredicate(format: "label CONTAINS 'Brows'")).firstMatch
+        XCTAssertTrue(face.exists, "the suggestions' categories are offered")
+        XCTAssertTrue(brows.isSelected, "hers is there, chosen")
     }
 
     /// E10: removing one of hers is inside the sheet, asks nothing, and Undo puts it back.

@@ -62,6 +62,7 @@ enum OnboardingFeedback: CaseIterable, Equatable {
             LocalizedStringResource(
                 "toast.onboarding.suggestionsUpdated",
                 defaultValue: "Suggestions updated. What you added or edited stays."
-            )        }
+            )
+        }
     }
 }
