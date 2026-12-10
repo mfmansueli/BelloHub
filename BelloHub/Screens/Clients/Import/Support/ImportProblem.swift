@@ -3,7 +3,7 @@
 //  BelloHub
 //
 
-import SwiftUI
+import Foundation
 
 /// What went wrong in the import, in the words she sees: a line that says what happened and one that says what to do
 /// next (docs/01-PRODUCT.md voice), never a system error. Which vault error becomes which problem is
@@ -11,6 +11,8 @@ import SwiftUI
 enum ImportProblem: Equatable, Sendable {
     /// The file could not be opened or is too large to be a client list.
     case fileUnreadable
+    /// The file is in iCloud and not on this iPhone yet: the same words as every importer (`CoordinatedFileError`).
+    case fileInICloud(CoordinatedFileError)
     /// The file opened but has no rows under the header.
     case fileEmpty
     /// A restriction on this iPhone keeps apps out of the contacts.
@@ -26,9 +28,9 @@ enum ImportProblem: Equatable, Sendable {
     /// The vault is not open, or the region table did not load. Should never happen in a built app.
     case unavailable
 
-    var title: LocalizedStringKey {
+    var title: LocalizedStringResource {
         switch self {
-        case .fileUnreadable: "import.problem.fileUnreadable.title"
+        case .fileUnreadable, .fileInICloud: "import.problem.fileUnreadable.title"
         case .fileEmpty: "import.problem.fileEmpty.title"
         case .contactsRestricted: "import.problem.contactsRestricted.title"
         case .storageFull, .saveFailed: "import.problem.importFailed.title"
@@ -37,9 +39,10 @@ enum ImportProblem: Equatable, Sendable {
         }
     }
 
-    var message: LocalizedStringKey {
+    var message: LocalizedStringResource {
         switch self {
         case .fileUnreadable: "import.problem.fileUnreadable.message"
+        case .fileInICloud(let reason): reason.notice
         case .fileEmpty: "import.problem.fileEmpty.message"
         case .contactsRestricted: "import.problem.contactsRestricted.message"
         case .storageFull: "import.problem.importFailed.message"

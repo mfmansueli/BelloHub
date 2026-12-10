@@ -17,6 +17,12 @@ extension ImportProblem {
         }
     }
 
+    /// What a spreadsheet that did not open shows: a file still in iCloud says so, as in every importer; anything else
+    /// (unreadable, too large) is the file's own problem.
+    static func opening(_ error: any Error) -> ImportProblem {
+        CoordinatedFileError(error).map(ImportProblem.fileInICloud) ?? .fileUnreadable
+    }
+
     /// What reading her list for the preview shows, before anything is saved. Only the problems importing would hit
     /// too: a passing one (the app locking for a moment) says nothing, since Import reads the list again.
     static func reading(_ error: any Error) -> ImportProblem? {

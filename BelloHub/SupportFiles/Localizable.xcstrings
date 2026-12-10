@@ -161102,7 +161102,7 @@
       }
     },
     "formImport.error.needsInternet" : {
-      "comment" : "Notice when the file is in iCloud, not on the iPhone yet, and could not be downloaded (no internet, or too slow).",
+      "comment" : "Notice in every import (a form, the client list, a consent's document, a client file) when the file is in iCloud, not on the iPhone yet, and could not be downloaded (no internet, or too slow).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -161372,7 +161372,7 @@
       }
     },
     "formImport.error.notOnThisIPhone" : {
-      "comment" : "Notice in the form import when the file she picked from Files is listed in iCloud but is not on this iPhone yet (still syncing, for example because her iCloud is full). Says what helps: free up space, or duplicate the file in the Files app.",
+      "comment" : "Notice in every import (a form, the client list, a consent's document, a client file) when the file she picked from Files is listed in iCloud but is not on this iPhone yet (still syncing, for example because her iCloud is full). Says what helps: free up space, or duplicate the file in the Files app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

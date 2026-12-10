@@ -105,10 +105,8 @@ final class ClientFileViewModel: Identifiable {
         defer { isPreparingDocument = false }
         do {
             draft.document = try await prepare()
-        } catch ConsentDocumentError.tooLarge {
-            errorMessage = String(interface: LocalizedStringResource("consent.document.tooLarge"))
         } catch {
-            errorMessage = String(interface: LocalizedStringResource("consent.document.error"))
+            errorMessage = String(interface: PaperDocumentWording.error(error))
         }
     }
 

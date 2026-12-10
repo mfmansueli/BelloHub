@@ -122,7 +122,7 @@ struct ImportChooseView: View {
     private var actionBar: some View {
         VStack(spacing: Spacing.sm) {
             if let problem = viewModel.problem {
-                InlineNotice(style: .warning, title: problem.title, message: problem.message)
+                InlineNotice(style: .warning, title: Text(problem.title), message: Text(problem.message))
                     .accessibilityIdentifier("importClients.problem")
             }
             if !viewModel.readyEntries.isEmpty { selectionCount }

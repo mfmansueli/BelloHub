@@ -63,7 +63,7 @@ struct ImportSourcesView: View {
     @ViewBuilder
     private func problemNotice(_ problem: ImportProblem) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            InlineNotice(style: .warning, title: problem.title, message: problem.message)
+            InlineNotice(style: .warning, title: Text(problem.title), message: Text(problem.message))
                 .accessibilityIdentifier("importClients.problem")
             if problem == .contactsRestricted {
                 Button { viewModel.openSettings() } label: { Text("import.openSettings") }

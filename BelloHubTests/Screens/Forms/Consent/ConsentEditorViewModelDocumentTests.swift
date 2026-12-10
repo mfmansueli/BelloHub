@@ -15,14 +15,15 @@ struct ConsentEditorViewModelDocumentTests {
 
     private func makeModel(
         form: CustomForm? = nil, renderer: FakeConsentDocumentRenderer = FakeConsentDocumentRenderer(),
-        repository: InMemoryClientRecordRepository = InMemoryClientRecordRepository()
+        repository: InMemoryClientRecordRepository = InMemoryClientRecordRepository(),
+        failure: (any Error)? = nil
     ) async throws -> ConsentEditorViewModel {
         let forms = FormsService(repository: repository, access: { FormsAccess(hasPro: true) })
         if let form { try await repository.save(form) }
         try await forms.load()
         let reader = FakeConsentDocumentReader(files: ["termo-peeling.pdf": FakeConsentDocumentReader.pdf(
             named: "termo-peeling.pdf"
-        )])
+        )], failure: failure)
         return ConsentEditorViewModel(
             form: form ?? ConsentEditorRules.blank(now: formsNow, rule: .off), rule: .off, forms: forms,
             files: reader, renderer: renderer
@@ -59,6 +60,14 @@ struct ConsentEditorViewModelDocumentTests {
         let cancelled = try await makeModel()
         await cancelled.attachAsync(.failure(CocoaError(.userCancelled)))
         #expect(cancelled.attachProblem == nil)
+    }
+
+    @Test("A document still syncing with iCloud says so, as the form import does, and attaches nothing")
+    func stillInICloud() async throws {
+        let viewModel = try await makeModel(failure: CoordinatedFileError.notOnThisIPhone)
+        await viewModel.attachAsync(.success(file))
+        #expect(viewModel.attachProblem == .fileInICloud(.notOnThisIPhone) && viewModel.attachment == nil)
+        #expect(viewModel.attachProblem?.message.key == "formImport.error.notOnThisIPhone")
     }
 
     @Test("Image use on with none of her words is not saved; with them it is part of what is signed")

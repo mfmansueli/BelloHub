@@ -7,10 +7,11 @@
 import Foundation
 import UniformTypeIdentifiers
 
-/// A document reader with the bytes in memory, keyed by the URL's last path component, or one that fails.
+/// A document reader with the bytes in memory, keyed by the URL's last path component, or one that fails (with the
+/// reader's own error, or the coordinated read's, `CoordinatedFileError`).
 struct FakeConsentDocumentReader: ConsentDocumentReading {
     var files: [String: ConsentDocumentFile] = [:]
-    var failure: ConsentDocumentError?
+    var failure: (any Error)?
 
     var allowedContentTypes: [UTType] { [.pdf, .image] }
 
