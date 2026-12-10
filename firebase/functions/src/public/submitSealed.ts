@@ -1,4 +1,4 @@
-import { FieldPath, FieldValue } from 'firebase-admin/firestore';
+import { FieldPath } from 'firebase-admin/firestore';
 import type { Transaction } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
@@ -108,8 +108,7 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
 /**
  * FORMS-B: one answer per form link. The first envelope sets `answeredAt` (with its item id and ciphertext hash);
  * the same envelope again is a success, also after the app collected it; any other is ALREADY_ANSWERED. Nothing else
- * is written: the server does not know the client, so there is no booking or contact to touch. P9 (W9, D253): the
- * same write deletes the link's sealed `prefill`: once answered, nothing serves the previous answers any more.
+ * is written: the server does not know the client, so there is no booking or contact to touch.
  */
 async function formLinkTarget(deps: Deps, token: string, envelope: Envelope, now: number): Promise<SealedTarget> {
   const link = await findFormLinkByToken(plainReader, deps.db, token, now);
@@ -133,12 +132,7 @@ async function formLinkTarget(deps: Deps, token: string, envelope: Envelope, now
       if (!current) throw new AppError('NOT_FOUND');
       if (answeredBy(current, ctHash) !== 'open') throw new AppError('ALREADY_ANSWERED');
       return (tx) => {
-        tx.update(link.ref, {
-          answeredAt: ts(now),
-          answeredItemId: envelope.itemId,
-          answeredCtHash: ctHash,
-          prefill: FieldValue.delete()
-        });
+        tx.update(link.ref, { answeredAt: ts(now), answeredItemId: envelope.itemId, answeredCtHash: ctHash });
       };
     }
   };

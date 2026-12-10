@@ -218,17 +218,6 @@ export const REQUEST = {
 } as const;
 
 /** D188 (G): a consent by link. Her words, copied as they are, up to about ten printed pages (`FormConsentText`). */
-/**
- * Forms plan P9 (W9, D253): the previous answers of a health form link, sealed by the app with AES-256-GCM and a key
- * the server never receives (it travels in the address's fragment). The plaintext is padded to 1 KiB blocks and at
- * most `plainBytes`; the server stores the ciphertext (plus its 16-byte tag) and the 12-byte nonce, opaque.
- */
-export const PREFILL = {
-  plainBytes: 32 * 1024,
-  ivBytes: 12,
-  tagBytes: 16
-} as const;
-
 export const CONSENT = {
   textChars: 20_000,
   /** D191: what the page sends at most, decoded: the drawn signature and the selfie. */

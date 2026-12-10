@@ -943,31 +943,6 @@
             "timeZone"
           ],
           "additionalProperties": false
-        },
-        "prefill": {
-          "type": "object",
-          "properties": {
-            "v": {
-              "type": "number",
-              "const": 1
-            },
-            "iv": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{16}$"
-            },
-            "ct": {
-              "type": "string",
-              "minLength": 22,
-              "maxLength": 43712,
-              "pattern": "^[A-Za-z0-9_-]+$"
-            }
-          },
-          "required": [
-            "v",
-            "iv",
-            "ct"
-          ],
-          "additionalProperties": false
         }
       },
       "required": [
@@ -2112,31 +2087,6 @@
         "answeredAt": {
           "type": "string",
           "format": "date-time"
-        },
-        "prefill": {
-          "type": "object",
-          "properties": {
-            "v": {
-              "type": "number",
-              "const": 1
-            },
-            "iv": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{16}$"
-            },
-            "ct": {
-              "type": "string",
-              "minLength": 22,
-              "maxLength": 43712,
-              "pattern": "^[A-Za-z0-9_-]+$"
-            }
-          },
-          "required": [
-            "v",
-            "iv",
-            "ct"
-          ],
-          "additionalProperties": false
         },
         "visit": {
           "type": "object",

@@ -21,9 +21,7 @@ import { runTransaction } from '../lib/tx.js';
  * active plan (`PRO_REQUIRED`, `serverKnowsPlan`), the health form never. D188: a consent by link (`consent`) is Pro like
  * her forms (Q5); a form's photo and file requests become the link's slots (SEC-09); `visit` keeps only the time of the
  * visit it was sent for. D229: a consent with a document needs every page stored first (`putConsentPages`), else
- * NOT_FOUND. The document never holds anything about the client. P9 (W9, D253): a health link may carry `prefill`, the
- * client's previous answers sealed by the app with a key the server never receives; it is stored opaque, and the same
- * link asked again keeps the prefill it was first made with (`isSameFormLink` ignores it). Logs ids only; the token and the URL
+ * NOT_FOUND. The document never holds anything about the client. Logs ids only; the token and the URL
  * never leave the response.
  */
 export const createFormLink = defineUseCase({
@@ -73,7 +71,6 @@ export const createFormLink = defineUseCase({
         ...(input.consent === undefined ? {} : { consent: input.consent }),
         formVersion,
         ...(input.visit ? { visit: { startsAt: ts(Date.parse(input.visit.startsAt)), timeZone: input.visit.timeZone } } : {}),
-        ...(kind === 'health' && input.prefill ? { prefill: input.prefill } : {}),
         ...(slots.photos > 0 ? { photoSlots: slots.photos } : {}),
         ...(slots.files > 0 ? { fileSlots: slots.files } : {}),
         createdAt: ts(now),

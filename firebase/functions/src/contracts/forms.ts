@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 
-import { CONSENT, FORM, PREFILL, REQUEST } from '../config/limits.js';
+import { CONSENT, FORM, REQUEST } from '../config/limits.js';
 import { sha256Hex } from '../lib/crypto.js';
 import { looseText, text } from './common.js';
 
@@ -245,21 +245,3 @@ export const PublicConsentSchema = z
   });
 
 export type PublicConsentWire = z.output<typeof PublicConsentSchema>;
-
-/**
- * Forms plan P9 (W9, D253): the client's previous answers on a health form link, sealed by her app with AES-256-GCM
- * and a key the server never receives (it travels only in the address's fragment). Opaque here: the shape and the size
- * are all the server checks; it never holds anything it could open. `iv` is the 12-byte nonce, `ct` the ciphertext
- * with its 16-byte tag, both base64url without padding.
- */
-export const PrefillSchema = z.strictObject({
-  v: z.literal(1),
-  iv: z.string().regex(/^[A-Za-z0-9_-]{16}$/),
-  ct: z
-    .string()
-    .min(22)
-    .max(Math.ceil(((PREFILL.plainBytes + PREFILL.tagBytes) * 4) / 3))
-    .regex(/^[A-Za-z0-9_-]+$/)
-});
-
-export type PrefillWire = z.output<typeof PrefillSchema>;

@@ -12,13 +12,13 @@ the canvas is a draft.
 ## P9 progress (flow/forms-p8, w43-forms-p8)
 
 Resume from the first unticked line. Built on flow/forms-p8 (P0 to P8). The approved-canvas items the phases left out ("Left for later" under P8, P1 and P5), so the canvas is complete. D-rows: D250 to D255. Strings: `Config/Locale/strings/forms-p9.json` (app) and the web part `forms` (`web/src/i18n/parts/forms`), drafts by the implementation agent: `bellohub-copywriter` and `bellohub-translator` still owe their pass.
-Release order: **server, then the page, then the app** (the server's strict input schema refuses `prefill` until it ships; an older page ignores `prefill` and `answeredAt`; an older app never sends a prefill).
+Release order: **functions, then the page, then the app** (an older page ignores `answeredAt`; the app's P9 items need no server change).
 
 - [x] 0. Plan: this list, D250 to D255.
-- [ ] 1. F8a multi-select (D250): from the record, "What" only, the health form and the service's suggested consent ticked; one message with every link, her chat once, SMS as the fallback.
-- [ ] 2. F6 "Suggested in services" (D251): a consent's detail lists the services that suggest it, each opening that service.
-- [ ] 3. "Update here" for the health form (D252): client mode for the health form, prefilled with her last answers, from the before-visit card when it is due.
-- [ ] 4. W9 sealed prefill (D253): design in forms-link-contract.md and docs/06 first; server (`prefill` on a health link, served, deleted at the answer), page (key from the fragment, AES-256-GCM in the browser), app (sealed key on the link, the fragment on every address).
+- [x] 1. F8a multi-select (D250): from the record, "What" only, the health form and the service's suggested consent ticked; one message with every link, her chat once, SMS as the fallback.
+- [x] 2. F6 "Suggested in services" (D251): a consent's detail lists the services that suggest it, each opening that service.
+- [x] 3. "Update here" for the health form (D252): client mode for the health form, prefilled with her last answers, from the before-visit card when it is due.
+- [x] 4. W9 prefill by link (D253): **not built, a proposal for the owner** (coordinator, 2026-12-10): any prefill by link makes the link a bearer credential for her client's earlier health answers. Design, threat model and three options in forms-link-contract.md 9.1 and docs/06 3.7. The prefill exists only in person (item 3). Code written for it was reverted before merge.
 - [ ] 5. W8b "received on … at …" (D254): `answeredAt` (a time only) in the link context; the page says it.
 - [ ] 6. W7f/W7g the client's own copy (D255): made in the page, on her device, never stored on the server.
 - [ ] 7. Strings (forms-p9.json, web part), DESIGN.md, docs/flows.

@@ -681,8 +681,6 @@ res: {
   expiresAt: Instant;                 // the link takes answers until then (made + 30 days)
   answered: boolean;                  // an answer already arrived (one per link)
   answeredAt?: Instant;               // P9 (W8b, D254): when it arrived, a time only
-  prefill?: { v: 1; iv: string; ct: string }; // P9 (W9, D253): a health link's previous answers, sealed by her app;
-                                      // served only while unanswered; the key is in the address's fragment, never here
   content: { kind: "custom"; form: PublicFormWire }                                  // the version published into the link
          | { kind: "health"; formVersion: number; template: object };              // her CURRENT health form
 }
@@ -1037,8 +1035,7 @@ data is deleted in every case**; the app may tell her to revoke in Settings when
 ### 6.8 Form links (FORMS-B, D132)
 
 ```ts
-createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */;
-                      prefill?: { v: 1; iv: string /* base64url, 12 bytes */; ct: string /* base64url, ≤ 32 KiB + 16 */ } }
+createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */ }
                 res { url: string /* <web>/f/<token> */; expiresAt: Instant /* made + 30 days */ }
 cancelFormLink: req { linkId: Uuid }   res { ok: true }
 getFormLinkOpens: req { linkIds: Uuid[] /* 1 to 100 */ }   res { links: { linkId: Uuid; openedAt: Instant }[] }
@@ -1052,12 +1049,6 @@ through `putConsentPages`: each JPEG (≤ 600 KiB, checked against its hash) is 
 `consentPages/{uid}/{sha256}.jpg`; a page sent without data is a question, answered in `missing`. `createFormLink`
 refuses a document whose pages are not all stored (`NOT_FOUND`). Pro like her consents (`PRO_REQUIRED`); 60 calls an
 hour; logs counts only. Her pages are deleted with her account.
-
-P9 (W9, D253; forms-link-contract.md 9.1): a health form link (no `form`, no `consent`, else `INVALID_ARGUMENT`) may
-carry `prefill`, the client's previous answers sealed by the app with AES-256-GCM and a key the server never receives
-(the app puts it in the address's fragment). Stored opaque on the link, served by `getFormLinkContext` while the link
-is unanswered, deleted in the transaction that records the answer, gone with the link. The same link asked again keeps
-the prefill it was first made with. Never logged.
 One individual link per client and form version (`docs/plans/forms-link-contract.md`). The app makes the `linkId` and
 keeps, in its vault, which client and version it is for: **the server never learns the client**. `formLinks/{linkId}`
 (function-only) holds her uid, the SHA-256 of the token, `kind` (`custom` | `health`), the published `form` (custom

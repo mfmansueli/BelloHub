@@ -4,7 +4,7 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { LocaleId } from '../contracts/common.js';
-import type { PrefillWire, PublicConsentWire, PublicFormWire } from '../contracts/forms.js';
+import type { PublicConsentWire, PublicFormWire } from '../contracts/forms.js';
 import type { VisitMode } from '../contracts/profile.js';
 import type { NotificationPrefsDoc } from './notificationPrefs.js';
 import type { OptionSnapshot, PublishedOption } from './serviceOptions.js';
@@ -439,11 +439,6 @@ export interface FormLinkDoc {
    * before P6.
    */
   openedAt?: Timestamp;
-  /**
-   * P9 (W9, D253): only on a health link, the client's previous answers sealed by the app (AES-256-GCM); the key never
-   * reaches the server (the address's fragment). Opaque; deleted in the transaction that sets `answeredAt`.
-   */
-  prefill?: PrefillWire;
 }
 
 export interface PortalDoc {
