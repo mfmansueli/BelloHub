@@ -113,7 +113,7 @@ Same tokens as the app (generated into CSS variables by a script that reads the 
 Every link in a message she sends is the full `https://` address on its own line (`ClientLinkText`). A message about
 a visit booked through the page carries the client's own link to change or cancel (`mintManageLink`, API.md 6.3);
 a visit she added by hand, a cancelled or past one, or a failed call carries her booking page, and the sheet says
-which. The calendar file (browser and `getIcs`) has her address as `LOCATION` and its map link in the description when
+which. The calendar file (built in the browser; `getIcs` is removed, D266) has her address as `LOCATION` and its map link in the description when
 the booking may see it, and her booking page as the link (D50).
 
 
