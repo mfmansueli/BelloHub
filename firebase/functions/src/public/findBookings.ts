@@ -45,7 +45,7 @@ export const findBookings = defineUseCase({
     // The caller's address pays first; the contact's allowance only once the proof looks real (see peekEmailProof).
     await consumeRate(deps, 'findIp', ctx.ipHash, RATE.findBookingsIp);
     if (input.verification.method === 'email' && proofEmail) {
-      await peekEmailProof(deps.db, deps.pepper, input.verification.proof, proofEmail, now);
+      await peekEmailProof(deps.db, deps.pepper, input.verification.proof, proofEmail, { slug: input.slug, purpose: 'find' }, now);
     }
     await consumeRate(deps, 'findContact', hash, RATE.findBookingsPhone);
 
@@ -53,7 +53,7 @@ export const findBookings = defineUseCase({
       const reader = txReader(tx);
       const release =
         input.verification.method === 'email' && proofEmail
-          ? await useEmailProof(tx, deps.db, deps.pepper, input.verification.proof, proofEmail, now)
+          ? await useEmailProof(tx, deps.db, deps.pepper, input.verification.proof, proofEmail, { slug: input.slug, purpose: 'find' }, now)
           : undefined;
       const found = await reader.query(r.bookings().where('ownerUid', '==', claim.ownerUid).where(field, '==', hash));
       const upcoming = found.docs

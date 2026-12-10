@@ -549,6 +549,9 @@ export interface EmailCodeDoc {
 
 export interface EmailProofDoc {
   emailHash: string;
+  /** SEC-27: the page and the purpose the code was sent for; the proof works for those only. */
+  slug: string;
+  purpose: 'booking' | 'find';
   expiresAt: Timestamp;
   usedAt?: Timestamp;
 }

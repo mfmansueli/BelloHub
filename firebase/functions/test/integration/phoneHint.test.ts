@@ -42,7 +42,7 @@ async function emailProof(email: string): Promise<string> {
   env.clock.advance(31_000);
   await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose: 'booking' }, { ip: '198.51.100.40' });
   const code = /\b(\d{6})\b/.exec(env.mail.sent.at(-1)?.text ?? '')?.[1] ?? '';
-  return ((await env.call(verifyEmailCode, { email, code }, { ip: '198.51.100.40' })) as { proof: string }).proof;
+  return ((await env.call(verifyEmailCode, { slug: pro.slug, email, code, purpose: 'booking' }, { ip: '198.51.100.40' })) as { proof: string }).proof;
 }
 
 /** Ana books by SMS (her phone proven), so she is one of the professional's clients. */

@@ -118,7 +118,8 @@ export const sendEmailCode = {
 };
 
 export const verifyEmailCode = {
-  input: z.strictObject({ email: Email, code: z.string().regex(/^\d{6}$/) }),
+  // SEC-10, SEC-27: a code is for one page and one purpose, and so is the proof it turns into.
+  input: z.strictObject({ slug: SlugSchema, email: Email, code: z.string().regex(/^\d{6}$/), purpose: z.enum(['booking', 'find']) }),
   output: z.strictObject({ proof: z.string(), expiresInSeconds: z.literal(1800) })
 };
 
@@ -193,7 +194,8 @@ export const forgetDevice = {
  * typed phone, so nobody can test numbers. A page paused for everyone is already on getPublicPage and is not repeated.
  */
 export const checkBookingGate = {
-  input: z.strictObject({ slug: SlugSchema, device: z.strictObject({ token: Token, email: Email }) }),
+  // SEC-21: the token alone (the page no longer keeps the address); an address, when sent, must still be the token's.
+  input: z.strictObject({ slug: SlugSchema, device: z.strictObject({ token: Token, email: Email.optional() }) }),
   output: z.strictObject({ paused: z.boolean(), cause: z.literal('noShows').optional() })
 };
 

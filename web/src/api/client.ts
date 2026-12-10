@@ -72,12 +72,14 @@ export interface Api {
   getHold(slug: string, holdKey: string): Promise<OfferedHold>;
   sendEmailCode(request: SendEmailCodeRequest): Promise<SendCodeResponse>;
   /** Returns the single-use proof for `verification: { method: 'email', proof }`. */
-  verifyEmailCode(email: string, code: string): Promise<string>;
+  /** SEC-10, SEC-27: the code and the proof are for one page and one purpose. */
+  verifyEmailCode(request: { email: string; code: string; slug: string; purpose: 'booking' | 'find' }): Promise<string>;
   createBooking(request: CreateBookingRequest): Promise<BookingOutcome>;
   /** "Forget this device": the server deletes the trusted-device token (5.18); the same answer for an unknown one. */
   forgetDevice(token: string): Promise<void>;
   /** JOURNEY-08: before the code, whether online booking is paused for this browser's own client (5.19). */
-  checkBookingGate(slug: string, device: { token: string; email: string }): Promise<BookingGate>;
+  /** SEC-21: the token alone; the server knows the address it was issued for. */
+  checkBookingGate(slug: string, device: { token: string }): Promise<BookingGate>;
   joinWaitlist(request: WaitlistRequest): Promise<void>;
   findBookings(request: FindBookingsRequest): Promise<FoundBooking[]>;
   getBooking(token: string): Promise<BookingView>;
@@ -130,7 +132,7 @@ export function createApi(transport: Transport): Api {
     holdSlot: async (request) => parseHold(await transport.call('holdSlot', request)),
     getHold: async (slug, holdKey) => parseOfferedHold(await transport.call('getHold', { slug, holdKey })),
     sendEmailCode: async (request) => parseSendCode(await transport.call('sendEmailCode', request)),
-    verifyEmailCode: async (email, code) => parseProof(await transport.call('verifyEmailCode', { email, code })),
+    verifyEmailCode: async (request) => parseProof(await transport.call('verifyEmailCode', request)),
     createBooking: async (request) => parseBookingOutcome(await transport.call('createBooking', request)),
     forgetDevice: async (token) => {
       await transport.call('forgetDevice', { token });

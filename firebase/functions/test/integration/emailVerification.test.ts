@@ -42,8 +42,8 @@ async function send(email = EMAIL, purpose: 'booking' | 'find' = 'booking') {
   return env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose });
 }
 
-async function verify(code: string, email = EMAIL) {
-  return (await env.call(verifyEmailCode, { email, code })) as { proof: string; expiresInSeconds: number };
+async function verify(code: string, email = EMAIL, purpose: 'booking' | 'find' = 'booking') {
+  return (await env.call(verifyEmailCode, { slug: pro.slug, email, code, purpose })) as { proof: string; expiresInSeconds: number };
 }
 
 describe('sendEmailCode', () => {
@@ -261,7 +261,7 @@ describe('findBookings', () => {
     asBooked(await book(env, pro, { client: { ...ANA, email: EMAIL }, verification: { method: 'email', proof: proof0 } }));
     env.clock.advance(31_000);
     await send(EMAIL, 'find');
-    const proof = (await verify(lastCode())).proof;
+    const proof = (await verify(lastCode(), EMAIL, 'find')).proof;
 
     const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof } })) as { bookings: unknown[] };
 

@@ -48,10 +48,10 @@ beforeEach(async () => {
 });
 
 /** A proof of `email`, obtained the way the browser does it. */
-async function proofFor(email: string): Promise<string> {
-  await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose: 'booking' });
+async function proofFor(email: string, purpose: 'booking' | 'find' = 'booking'): Promise<string> {
+  await env.call(sendEmailCode, { slug: pro.slug, email, locale: 'pt-BR', purpose });
   const code = /\b(\d{6})\b/.exec(env.mail.sent.at(-1)?.text ?? '')?.[1] ?? '';
-  return ((await env.call(verifyEmailCode, { email, code })) as { proof: string }).proof;
+  return ((await env.call(verifyEmailCode, { slug: pro.slug, email, code, purpose })) as { proof: string }).proof;
 }
 
 function envelope(overrides: Record<string, unknown> = {}, ctBytes = 600) {
@@ -120,7 +120,7 @@ describe('rate limits: a caller without a credential cannot spend someone else a
       expect(codeOf(outcome)).toBe('VERIFICATION_FAILED');
     }
 
-    const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof: await proofFor(EMAIL) } }, { ip: '198.51.100.99' })) as { bookings: unknown[] };
+    const found = (await env.call(findBookings, { slug: pro.slug, email: EMAIL, verification: { method: 'email', proof: await proofFor(EMAIL, 'find') } }, { ip: '198.51.100.99' })) as { bookings: unknown[] };
     expect(found.bookings).toHaveLength(1);
   });
 

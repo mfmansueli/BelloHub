@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PublicProfile } from '../../src/api/types';
 import { allowedStep, emptyDraft, initialState, proofTarget, reduce, type BookingEvent, type BookingState } from '../../src/app/booking/machine';
-import { forgetDeviceLocally, rememberDevice, storedDevice, storedDeviceToken, trustedDeviceFor } from '../../src/lib/trustedDevice';
+import { deviceEmailHash, forgetDeviceLocally, rememberDevice, storedDevice, storedDeviceToken, trustedDeviceFor } from '../../src/lib/trustedDevice';
 import { buildCreateRequest } from '../../src/routes/booking/submit';
 
 const TOKEN = 'AbCdEfGhIjKlMnOpQrStUv';
@@ -40,45 +40,56 @@ describe('trusted device storage', () => {
     vi.unstubAllGlobals();
   });
 
-  it('gives the token back only for the same page and the same address (any case), before it expires', () => {
-    rememberDevice('maria', 'Helena@Example.com ', TOKEN, LATER);
+  it('gives the token back only for the same page and the same address (any case), before it expires', async () => {
+    await rememberDevice('maria', 'Helena@Example.com ', TOKEN, LATER);
 
-    expect(trustedDeviceFor('maria', 'helena@example.com', NOW)).toBe(TOKEN);
-    expect(trustedDeviceFor('maria', ' HELENA@example.com', NOW)).toBe(TOKEN);
-    expect(trustedDeviceFor('maria', 'other@example.com', NOW)).toBeNull();
-    expect(trustedDeviceFor('bruna', 'helena@example.com', NOW)).toBeNull();
-    expect(trustedDeviceFor('maria', 'helena@example.com', Date.parse(LATER))).toBeNull();
+    expect(await trustedDeviceFor('maria', 'helena@example.com', NOW)).toBe(TOKEN);
+    expect(await trustedDeviceFor('maria', ' HELENA@example.com', NOW)).toBe(TOKEN);
+    expect(await trustedDeviceFor('maria', 'other@example.com', NOW)).toBeNull();
+    expect(await trustedDeviceFor('bruna', 'helena@example.com', NOW)).toBeNull();
+    expect(await trustedDeviceFor('maria', 'helena@example.com', Date.parse(LATER))).toBeNull();
   });
 
-  it('stores the token under bh.device.<slug> with the address, and nothing else', () => {
-    rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
+  it('stores the token under bh.device.<slug> with a hash of the address, never the address (SEC-21)', async () => {
+    await rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
 
-    const raw = window.localStorage.getItem('bh.device.maria');
-    expect(JSON.parse(raw ?? '{}')).toEqual({ v: 1, email: 'helena@example.com', token: TOKEN, expiresAt: LATER });
+    const raw = window.localStorage.getItem('bh.device.maria') ?? '';
+    expect(raw).not.toContain('helena');
+    expect(JSON.parse(raw)).toEqual({ v: 2, emailHash: await deviceEmailHash('maria', TOKEN, 'helena@example.com'), token: TOKEN, expiresAt: LATER });
     expect(window.localStorage.length).toBe(1);
   });
 
-  it('ignores a malformed or tampered entry and a token of the wrong shape', () => {
-    window.localStorage.setItem('bh.device.maria', '{"v":1,"email":"helena@example.com","token":"short","expiresAt":"x"}');
-    expect(trustedDeviceFor('maria', 'helena@example.com', NOW)).toBeNull();
+  it('removes an expired or unreadable entry when it reads it (SEC-21)', async () => {
+    await rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
+    expect(await trustedDeviceFor('maria', 'helena@example.com', Date.parse(LATER))).toBeNull();
+    expect(window.localStorage.getItem('bh.device.maria')).toBeNull();
+
+    window.localStorage.setItem('bh.device.maria', '{"v":1,"email":"helena@example.com","token":"AbCdEfGhIjKlMnOpQrStUv","expiresAt":"2099-01-01T00:00:00Z"}');
+    expect(storedDevice('maria', NOW)).toBeNull();
+    expect(window.localStorage.getItem('bh.device.maria')).toBeNull();
+  });
+
+  it('ignores a malformed or tampered entry and a token of the wrong shape', async () => {
+    window.localStorage.setItem('bh.device.maria', '{"v":2,"emailHash":"00","token":"short","expiresAt":"x"}');
+    expect(await trustedDeviceFor('maria', 'helena@example.com', NOW)).toBeNull();
     window.localStorage.setItem('bh.device.maria', 'not json');
     expect(storedDeviceToken('maria')).toBeNull();
 
-    rememberDevice('maria', 'helena@example.com', 'bad token', LATER);
+    await rememberDevice('maria', 'helena@example.com', 'bad token', LATER);
     expect(storedDeviceToken('maria')).toBeNull();
   });
 
-  it('hands the paused gate the valid token with its address, and nothing once it expired (JOURNEY-08)', () => {
-    rememberDevice('maria', ' Helena@Example.com ', TOKEN, LATER);
+  it('hands the paused gate the valid token only, and nothing once it expired (JOURNEY-08, SEC-21)', async () => {
+    await rememberDevice('maria', ' Helena@Example.com ', TOKEN, LATER);
 
-    expect(storedDevice('maria', NOW)).toEqual({ token: TOKEN, email: 'helena@example.com' });
+    expect(storedDevice('maria', NOW)).toEqual({ token: TOKEN });
     expect(storedDevice('maria', Date.parse(LATER))).toBeNull();
     expect(storedDevice('bruna', NOW)).toBeNull();
   });
 
-  it('forgets the token of one page', () => {
-    rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
-    rememberDevice('bruna', 'helena@example.com', TOKEN, LATER);
+  it('forgets the token of one page', async () => {
+    await rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
+    await rememberDevice('bruna', 'helena@example.com', TOKEN, LATER);
 
     forgetDeviceLocally('maria');
 
@@ -86,7 +97,7 @@ describe('trusted device storage', () => {
     expect(storedDeviceToken('bruna')).toBe(TOKEN);
   });
 
-  it('works without storage (an in-app browser that blocks it): nothing is kept and nothing throws', () => {
+  it('works without storage (an in-app browser that blocks it): nothing is kept and nothing throws', async () => {
     const blocked = {
       get localStorage(): Storage {
         throw new DOMException('blocked', 'SecurityError');
@@ -94,10 +105,8 @@ describe('trusted device storage', () => {
     };
     vi.stubGlobal('window', blocked);
 
-    expect(() => {
-      rememberDevice('maria', 'helena@example.com', TOKEN, LATER);
-    }).not.toThrow();
-    expect(trustedDeviceFor('maria', 'helena@example.com', NOW)).toBeNull();
+    await expect(rememberDevice('maria', 'helena@example.com', TOKEN, LATER)).resolves.toBeUndefined();
+    expect(await trustedDeviceFor('maria', 'helena@example.com', NOW)).toBeNull();
     expect(() => {
       forgetDeviceLocally('maria');
     }).not.toThrow();

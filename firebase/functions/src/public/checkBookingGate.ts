@@ -26,7 +26,8 @@ export const checkBookingGate = defineUseCase({
     const now = deps.now();
     const r = refs(deps.db);
     const device = dataOf<TrustedDeviceDoc>(await plainReader.doc(r.trustedDevice(deviceTokenHash(input.device.token))));
-    if (device?.slug !== input.slug || device.emailHash !== emailHashOf(deps.pepper, input.device.email) || ms(device.expiresAt) <= now) {
+    const sentEmail = input.device.email;
+    if (device?.slug !== input.slug || (sentEmail !== undefined && device.emailHash !== emailHashOf(deps.pepper, sentEmail)) || ms(device.expiresAt) <= now) {
       return { paused: false };
     }
     const [availabilitySnap, contactSnap] = await Promise.all([

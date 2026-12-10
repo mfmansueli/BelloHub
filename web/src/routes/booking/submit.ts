@@ -119,7 +119,7 @@ async function send(
   }
   const result: BookingResult = outcome.status === 'paused' ? { ...outcome, scope: await pauseScope(profile.slug) } : outcome;
   if (result.status === 'confirmed' && result.deviceToken !== undefined && result.deviceTokenExpiresAt !== undefined && request.client.email !== undefined) {
-    rememberDevice(profile.slug, request.client.email, result.deviceToken, result.deviceTokenExpiresAt);
+    await rememberDevice(profile.slug, request.client.email, result.deviceToken, result.deviceTokenExpiresAt);
   }
   dispatch({ type: 'result', result });
   // WEB-16: the screen of the answer survives a reload and Back-then-Forward (app/booking/recall.ts). The trusted-device

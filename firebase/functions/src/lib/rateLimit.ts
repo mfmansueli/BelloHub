@@ -32,6 +32,16 @@ function rateWindow(deps: Deps, scope: string, subject: string, rate: RateLimit,
 }
 
 /**
+ * Whether the allowance of this subject is used up right now, without spending any (SEC-10: a lock that is counted
+ * elsewhere, on failures). A plain read.
+ */
+export async function rateSpent(deps: Deps, scope: string, subject: string, rate: RateLimit): Promise<boolean> {
+  const { ref } = rateWindow(deps, scope, subject, rate, deps.now());
+  const snapshot = await ref.get();
+  return snapshot.exists && (snapshot.data() as RateDoc).count >= rate.limit;
+}
+
+/**
  * Applies several limits in one transaction (one read of every counter, one commit), checked in the order given: the
  * first that is exceeded stops the call with its own `retryAfterSeconds` and `onRefused(scope)`, and then no counter
  * is spent. On the e-mail code path this replaces five transactions in a row (about ten round trips) with one

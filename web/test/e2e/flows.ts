@@ -1,5 +1,7 @@
 // The booking flow as a person walks it, in small steps so each spec can stop where it needs to.
 
+import { createHash } from 'node:crypto';
+
 import { expect, tap, open, timesLoaded } from './support';
 import type { Page } from '@playwright/test';
 
@@ -94,4 +96,10 @@ export async function bookEverything(page: Page, slug: string, input: BookingInp
   const startsAt = await bookUntilResult(page, slug, input);
   await expect(page.getByTestId('booking-card')).toBeVisible();
   return startsAt;
+}
+
+/** SEC-21: what the page keeps for a trusted device: a hash of the page, the token and the address, never the address. */
+export function deviceEntry(slug: string, device: { token: string; expiresAt: string }, email: string = DEFAULTS.email): string {
+  const emailHash = createHash('sha256').update(`${slug}|${device.token}|${email.trim().toLowerCase()}`).digest('hex');
+  return JSON.stringify({ v: 2, emailHash, token: device.token, expiresAt: device.expiresAt });
 }

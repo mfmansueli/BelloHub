@@ -3,7 +3,7 @@ import { EMAIL_CODE_HOLD_SECONDS, EMAIL_CODE_TTL_SECONDS, EMAIL_RESEND_SECONDS }
 import * as contract from '../contracts/public.js';
 import { keyedHash } from '../lib/crypto.js';
 import type { EmailCodeDoc, HoldDoc, PublicProfileDoc, SlugDoc } from '../lib/docs.js';
-import { emailHashOf } from '../lib/emailProof.js';
+import { emailCodeKey, emailHashOf } from '../lib/emailProof.js';
 import { AppError } from '../lib/errors.js';
 import { findHoldsByKey } from '../lib/holds.js';
 import { spendCodeEmail } from '../lib/emailBudget.js';
@@ -41,17 +41,20 @@ export const sendEmailCode = defineUseCase({
 
     const now = deps.now();
     const code = deps.settings.fixedEmailCode ?? deps.random.code6();
-    const ref = r.emailCode(emailHash);
+    // SEC-10: one code per address, page and purpose: a send for another page cannot replace this one.
+    const ref = r.emailCode(emailCodeKey(emailHash, input.slug, input.purpose));
     await runTransaction(deps.db, async (tx) => {
       const previous = dataOf<EmailCodeDoc>(await tx.get(ref));
       if (previous && now - ms(previous.sentAt) < EMAIL_RESEND_SECONDS * 1000) {
         const wait = Math.ceil((EMAIL_RESEND_SECONDS * 1000 - (now - ms(previous.sentAt))) / 1000);
         throw new AppError('RATE_LIMITED', { retryAfterSeconds: wait });
       }
+      // SEC-10: a new code keeps the wrong guesses of the live one, so sending again never buys more tries.
+      const carried = previous && ms(previous.expiresAt) > now ? previous.attempts : 0;
       tx.set(ref, {
         codeHash: emailCodeHash(deps.pepper, emailHash, code),
         purpose: input.purpose,
-        attempts: 0,
+        attempts: carried,
         sentAt: ts(now),
         expiresAt: ts(now + EMAIL_CODE_TTL_SECONDS * 1000)
       } satisfies EmailCodeDoc);

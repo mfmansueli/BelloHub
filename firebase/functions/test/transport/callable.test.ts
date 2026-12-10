@@ -123,7 +123,7 @@ describe('the whole booking journey, as the web app makes it', () => {
   it('uses the fixed code of the emulator for the email path (the test hook), then books with the proof', async () => {
     const send = await callFunction('sendEmailCode', { slug, email: 'ana@example.com', locale: 'pt-BR', purpose: 'booking' });
     expect(send.status).toBe(200);
-    const verified = await callOk<{ proof: string }>('verifyEmailCode', { email: 'ana@example.com', code: '123456' });
+    const verified = await callOk<{ proof: string }>('verifyEmailCode', { slug, email: 'ana@example.com', code: '123456', purpose: 'booking' });
 
     const booked = await callOk<{ status: string; emailSent: boolean }>('createBooking', {
       slug, serviceId: SERVICE.brazilianGlow, startsAt: '2026-12-01T17:00:00.000Z'.replace('2026-12-01', date),

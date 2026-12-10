@@ -69,6 +69,11 @@ export function checkInAvailable(booking: Pick<BookingDoc, 'status' | 'endsAt' |
   return now >= ms(booking.endsAt) && now < ms(booking.purgeAt);
 }
 
+/** SEC-09: an unverified request (WhatsApp, D58) she has not answered yet: nobody proved the phone or the address. */
+export function unproven(booking: Pick<BookingDoc, 'status' | 'verification'>): boolean {
+  return booking.status === 'pendingApproval' && booking.verification === 'whatsapp';
+}
+
 /** The hashes after adding one: at most five tokens stay valid, the oldest is dropped (findBookings mints more). */
 export function withNewTokenHash(hashes: readonly string[], newHash: string): string[] {
   return [...hashes, newHash].slice(-MAX_MANAGE_TOKENS_PER_BOOKING);

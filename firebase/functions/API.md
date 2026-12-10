@@ -658,7 +658,7 @@ for that client by hand. Only that client is answered (the token's phone hash), 
 cannot test phones. D82: and only when the token's address is one proven for that client (`contacts.emailHashes`);
 otherwise `{ paused: false }`. A page paused for everyone is already on `getPublicPage` and is not repeated here.
 ```ts
-req: { slug: Slug, device: { token: Token, email: Email } }
+req: { slug: Slug, device: { token: Token, email?: Email } }   // SEC-21: the page sends the token alone; an e-mail, when sent, must be the token's
 res: { paused: boolean, cause?: "noShows" }   // cause only when the no-show limit is the reason (as 5.8 paused)
                                               // an unknown, expired or other-page token answers { paused: false }
 ```

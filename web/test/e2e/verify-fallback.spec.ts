@@ -3,7 +3,7 @@
 
 import type { Page } from '@playwright/test';
 
-import { bookEverything, chooseService, chooseSlot, confirmFirstVisit, DEFAULTS, EMAIL_CODE, fillYou, verify } from './flows';
+import { bookEverything, chooseService, chooseSlot, confirmFirstVisit, DEFAULTS, deviceEntry, EMAIL_CODE, fillYou, verify } from './flows';
 import { expect, noHorizontalScroll, open, test } from './support';
 
 const REFERENCE = /^[2-9A-HJKMNP-Z]{5}$/;
@@ -122,7 +122,8 @@ test.describe('trusted device (returning clients skip the code)', () => {
     const slug = slugFor('maria');
     await bookEverything(page, slug);
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), `bh.device.${slug}`);
-    expect(stored).toContain(DEFAULTS.email);
+    expect(stored).toContain('"v":2');
+    expect(stored).not.toContain(DEFAULTS.email);
 
     await chooseService(page, slug);
     await chooseSlot(page, 1);
@@ -149,7 +150,7 @@ test.describe('trusted device (returning clients skip the code)', () => {
     const device = await mock.seedDevice(slug, DEFAULTS.email);
     await page.context().addInitScript(
       ([key, value]) => { window.localStorage.setItem(key ?? '', value ?? ''); },
-      [`bh.device.${slug}`, JSON.stringify({ v: 1, email: DEFAULTS.email, token: device.token, expiresAt: device.expiresAt })],
+      [`bh.device.${slug}`, deviceEntry(slug, device)],
     );
     await chooseService(page, slug);
     await chooseSlot(page);

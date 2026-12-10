@@ -19,6 +19,8 @@ export const RATE = {
   /** SEC-01: under the project's daily e-mail budget (D77), so one page cannot spend every professional's codes. */
   emailCodeOwnerDay: perDay(40),
   emailCodeVerifyEmail: perHour(10),
+  /** SEC-10: wrong codes one address may type for one page and purpose in a day, across new codes; then it is locked. */
+  emailCodeFailDay: perDay(10),
   createBookingIp: perHour(10),
   createBookingPhone: perHour(5),
   createBookingOwnerDay: perDay(300),
@@ -40,6 +42,8 @@ export const RATE = {
   findBookingsPhone: perHour(5),
   waitlistIp: perHour(5),
   waitlistPhoneDay: perDay(3),
+  /** SEC-11: new waiting-list entries one professional receives a day; nobody proves who joins, so a script cannot fill her list. */
+  waitlistOwnerDay: perDay(20),
   tokenCallsToken: perMinute(60),
   tokenCallsIp: perMinute(120),
   tokenActionsToken: perHour(20),
@@ -244,6 +248,11 @@ export const CONSENT = {
   /** D227: the image-use words she writes for the separate tick (D55: never Bello Hub's). */
   imageUseChars: 500
 } as const;
+
+/** SEC-09: one mailbox alert per professional in this window; the items after it only wake the app. */
+export const MAILBOX_RING_MINUTES = 10;
+/** SEC-11: one waiting-list alert per professional in this window; the entries after it only wake the app. */
+export const WAITLIST_RING_MINUTES = 60;
 
 /** Rows handled per cleanup pass; the job loops until a pass finds nothing. */
 export const CLEANUP_BATCH = 200;

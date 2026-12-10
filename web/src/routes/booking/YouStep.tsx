@@ -132,7 +132,7 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
     const details = await check();
     if (details === null) return;
     dispatch({ type: 'setDetails', ...details });
-    const device = trustedDeviceFor(profile.slug, details.email);
+    const device = await trustedDeviceFor(profile.slug, details.email);
     if (device !== null) {
       // A returning client: the server decides whether the device may stand in for the code (it never does when the
       // booking would wait for her); if not, the page comes back to the code.

@@ -2,8 +2,29 @@ import type { Deps } from '../app/Deps.js';
 import type { AccountDoc, DeviceDoc } from '../lib/docs.js';
 import type { PushContext } from '../lib/notificationPrefs.js';
 import { pushDelivery } from '../lib/notificationPrefs.js';
+import { isAppError } from '../lib/errors.js';
+import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, refs } from '../lib/store.js';
 import type { PushMessage } from './PushSender.js';
+
+/** SEC-09, SEC-11: at most one alert of this scope per professional in `minutes`; the others are only wake-ups. */
+export interface PushCoalescing {
+  scope: 'mailbox' | 'waitlist';
+  minutes: number;
+}
+
+/**
+ * Whether an alert of this scope already went to her inside the window (a one-call counter in the rate collection, so
+ * nothing new is stored and it expires on its own). A failure to tell is "no": the push rings as it did before.
+ */
+async function rangRecently(deps: Deps, ownerUid: string, coalesce: PushCoalescing): Promise<boolean> {
+  try {
+    await consumeRate(deps, `pushRang.${coalesce.scope}`, ownerUid, { limit: 1, windowSeconds: coalesce.minutes * 60 });
+    return false;
+  } catch (error) {
+    return isAppError(error) && error.code === 'RATE_LIMITED';
+  }
+}
 
 /**
  * Pushes a kind and an id to every device of the professional (docs/11 section 7). Best effort: a failed push never
@@ -12,7 +33,13 @@ import type { PushMessage } from './PushSender.js';
  * quiet hours is passive. `context.today` says the push is about a visit today, which always rings. Returns how many
  * devices were targeted.
  */
-export async function notifyOwner(deps: Deps, ownerUid: string, message: PushMessage, context: PushContext = {}): Promise<number> {
+export async function notifyOwner(
+  deps: Deps,
+  ownerUid: string,
+  message: PushMessage,
+  context: PushContext = {},
+  coalesce?: PushCoalescing
+): Promise<number> {
   try {
     const r = refs(deps.db);
     const [account, snapshot] = await Promise.all([r.account(ownerUid).get(), r.devices(ownerUid).get()]);
@@ -23,11 +50,15 @@ export async function notifyOwner(deps: Deps, ownerUid: string, message: PushMes
     }
     const targets = snapshot.docs.map((doc) => ({ id: doc.id, fcmToken: (doc.data() as DeviceDoc).fcmToken }));
     if (targets.length === 0) return 0;
+    // SEC-09, SEC-11: one ring per window; the ones after it only wake the app (it still collects every item).
+    const rang = delivery === 'silent' || !coalesce ? false : await rangRecently(deps, ownerUid, coalesce);
     const sent: PushMessage =
-      delivery === 'passive' ? { ...message, passive: true } : delivery === 'silent' ? { ...message, silent: true } : message;
+      rang ? { ...message, silent: true } : delivery === 'passive' ? { ...message, passive: true } : delivery === 'silent' ? { ...message, silent: true } : message;
     const result = await deps.push.send(targets, sent);
     await Promise.all(result.invalidTargetIds.map((id) => r.device(ownerUid, id).delete()));
-    deps.log.info('push.sent', { ownerUid, kind: message.kind, count: targets.length, failed: result.invalidTargetIds.length });
+    deps.log.info('push.sent', {
+      ownerUid, kind: message.kind, count: targets.length, failed: result.invalidTargetIds.length, ...(rang ? { reason: 'coalesced' } : {})
+    });
     return targets.length;
   } catch {
     deps.log.warn('push.failed', { ownerUid, kind: message.kind });
