@@ -78,6 +78,8 @@ final class TreatmentFlowViewModel {
     var photos: [FlowPhoto] = []
     /// A signed photo consent is on record (D55): shown under the photos, it decides nothing (D143m).
     var hasPhotoConsent = false
+    /// The client's consents on record, for "Sign here" on her consents not signed yet (P4, D243).
+    var consents: [ConsentRecord] = []
     var isProcessingPhoto = false
     var nextWeeks = NextSessionRules.fallbackWeeks
     /// The names in her product list, offered while she fills in the products used.
@@ -244,7 +246,8 @@ final class TreatmentFlowViewModel {
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = allServices.first { $0.id == serviceID } }
             takeServiceOfAutoLink()
-            hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id)) != nil
+            consents = try await repository.consents(for: loaded.id)
+            hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(consents) != nil
             products = (try? await repository.products()) ?? []
             productNames = products.map(\.name)
             rememberPastVisits(records, serviceID: service?.id ?? serviceID)

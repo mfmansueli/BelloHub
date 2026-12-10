@@ -9,11 +9,14 @@ import Foundation
 /// she has must hash to the record's `textHash`, else the copy says the words are not on this iPhone and the text
 /// code still proves which version was signed.
 enum ConsentCopyRules {
-    /// Nil for a paper consent or one with no signature: their copy is the photo of the sheet.
+    /// Nil for a paper consent or one with no signature: their copy is the photo of the sheet. One signed in person
+    /// (client mode, P4) has the same copy as one signed by link, and says where it was signed.
     static func copy(
         of record: ConsentRecord, form: CustomForm?, professionalName: String, locale: Locale, timeZone: TimeZone
     ) -> ConsentCopy? {
-        guard record.source == .link, let signature = record.signature, let hash = record.textHash else { return nil }
+        guard record.source.isSignedByClient, let signature = record.signature, let hash = record.textHash else {
+            return nil
+        }
         let title = record.label.flatMap { $0.isEmpty ? nil : $0 } ?? form?.title ?? ""
         let version = record.textVersion ?? form?.version ?? 1
         return ConsentCopy(
@@ -23,7 +26,9 @@ enum ConsentCopyRules {
                     "consentCopy.version", defaultValue: "Version \(version) · text by \(professionalName)"
                 ), locale
             ),
-            source: words("consentCopy.signedByLink", locale),
+            source: words(
+                record.source == .inPerson ? "consentCopy.signedInPerson" : "consentCopy.signedByLink", locale
+            ),
             lines: lines(of: record, hash: hash, locale: locale, timeZone: timeZone),
             agreement: words("consentCopy.agreed", locale),
             textHeading: words("consentCopy.text", locale),

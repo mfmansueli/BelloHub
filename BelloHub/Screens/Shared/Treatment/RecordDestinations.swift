@@ -53,6 +53,8 @@ extension View {
             NavigationStack {
                 ConsentCopyScreen(clientID: clientID, consentID: consentID, showsClose: true)
             }
+        case .fillHere(let clientID, let clientName, let kind):
+            ClientModeChooserSheet(clientID: clientID, clientName: clientName, kind: kind)
         case .askSignature(let clientID):
             FormSendSheet(clientID: clientID, purpose: .signature) { name, start, onSaved in
                 FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)

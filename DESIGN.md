@@ -1446,6 +1446,44 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **Reminder to answer** in "To send": the row's line is "Skin check · sent Monday" or "… · opened, not answered"
   ("not signed" for a consent).
 
+### Client mode: in person on her iPhone (P4, D240 to D243, `Screens/ClientMode/`)
+
+- **The cover.** `View.clientMode(_:onEnd:)` presents `ClientModeView` with `belloFullScreenCover`: no tab bar, no
+  record, no sheet reachable. `ClientModeHeader` on the forms wash: "For Ana · Hand back at the end"
+  (`clientMode.header`, `Text(spoken:)`) and a `belloLink` "Hand back" (`clientMode.handBack`). Before the end Hand
+  back asks first (a confirmation dialog, "What Ana did is not kept."); at the end it asks her Face ID at once. When
+  something was filed, her app comes back with the toast "Kept in Ana's record".
+- **A form** (F9b to F9d, `ClientModeQuestionView`): one question per screen, a progress bar, "Part 1 of 2 · About
+  you · Question 1 of 3 · Required" (`clientMode.position`), the question as a title, then the native answer
+  (field, options as `ChoiceRow`, photo tiles "Photo 1 · Front" with Redo, file rows with Remove and two secondary
+  buttons, or a name field plus the signature row). The floating dock holds Continue / Finish (`.belloPrimary`) and
+  Back; a missing answer says why under the question (`clientMode.problem`).
+- **A consent** (F9e, `ClientModeConsentView`): version eyebrow, title, her words in a card or her document's pages
+  with "Initial" under each (secondary, then a green "Initialled"), `TickBoxRow` "I have read and agree", her
+  image-use tick "(optional)", the full name, and `ClientModeSignatureRow` ("Signature and selfie", a row with a
+  chevron; once done, the signature on paper and the selfie as thumbnails with Redo each). "Sign" in the dock stays
+  dimmed with one footnote "Missing: your full name and your signature." (`clientMode.missing`).
+- **The signature** (F9e-assinar, `ClientModeSignatureView` + `SignaturePad`): its own screen, landscape-only
+  (`OrientationLock.lockLandscape`). The pad is always light paper (`SignaturePalette`: ivory, ink 0x141414 at 17:1,
+  a guide line and edge at 4.4:1, the caption at 8.6:1), 3:1, a line with her name under it, "Sign here with your
+  finger" while empty. Beside it: Cancel and "I can't draw: type my name" (links), Clear (secondary), Done (primary,
+  dimmed until there is ink). VoiceOver: "Signature area", value Empty/Signed, with a hint to type the name instead.
+- **The selfie** (F9e-selfie, `ClientModeSelfieView`): "Signature ready" (success), "Now a selfie", "So Marina knows
+  it was you who signed.", "Take selfie" in the dock (front camera, `CameraPhotoPicker`).
+- **The end** (F9f, `ClientModeDoneView`): `SuccessSeal`, "All set, Ana", "Your signature is kept." / "Your answers
+  are kept.", "Hand the iPhone back to Marina.", Hand back (primary) and "Marina's Face ID opens the app again.";
+  a failed check says "Not confirmed. Try again with Face ID or the passcode."
+- **Locked** (F9h, `ClientModeLockedView`): over everything after 2 minutes without a touch (none while a camera or
+  file picker is open): lock glyph, "Locked", "It was idle for 2 minutes…", "Continue with Face ID" (primary) and
+  "Start over" (secondary).
+- **Entries.** F6: `FormDetailActions`, Send and "Fill in here" side by side (stacked when the words do not fit),
+  then "Who is it for?" (`ClientModeWhoSheet`, `ClientPickerList`). F7: Documents › Add › On your iPhone: "Fill in a
+  form" and "Sign a consent" first (`ClientModeChooserSheet`, her forms or consents in a `ListCard`). F13: Register
+  visit, under the photos, "Not signed yet" with one row per unsigned consent ("Sign here, on your iPhone",
+  `VisitSignHereCard`). Without Pro each opens the plan (D242).
+- **Kept.** A consent signed here reads "Signed here · date" on its row, "Signed here" in the history, "Signed here:
+  Ana Costa" on its detail and "Signed in person" on the signed copy, which opens like one by link.
+
 ### Send queue on Alerts (D176, canvas design/prototype/fila-envio-2026-12)
 
 - **Alerts in two parts.** On top, "To send" (`SendQueueAlertsSection`): a `SectionHeader` with "See all"
