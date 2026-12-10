@@ -1434,11 +1434,15 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 - **The line under a link** (`FormLinkLine`): "Sent yesterday · opened today, 9:12", "Not sent yet", "Expired
   yesterday". The link's steps add "Opened by the client" between Shared and the answer.
 - **Answers to review** (`AnswersToReviewSection`, `alerts.answers`, count `alerts.answers.count`, rows
-  `alerts.answers.<responseID>` and `alerts.answers.health.<itemID>`): first under the notices; a `PersonRow` with the
-  form ("Health form" for one) and when it came, the "To review" chip and a chevron; a tap opens the review or the
-  health form's answers. The health forms filed by link live here, no longer in "From your clients". Opening an answer reviews it, so the review's bar offers the
+  `alerts.answers.<responseID>`, `alerts.answers.health.<itemID>` and `alerts.answers.consent.<consentID>`): first
+  under the notices; a `PersonRow` with the form ("Health form" for one; a consent's label, or its kind's title) and
+  when it came, the "To review" chip and a chevron; a tap opens the review, the health form's answers or the consent's
+  signed copy (pushed, D231). The health forms filed by link live here, no longer in "From your clients". Opening an answer reviews it, so the review's bar offers the
   next answer (or saves a changed note) and never says "Finish review" on arrival. History's answer rows use the
   same chip while new and none once reviewed.
+- **A consent signed by link** (D231) is "To review" until she opens its signed copy: Documents lists it under "To
+  see" with the shared chip before "Signed", and it leaves for "Kept" once the copy was shown (from Documents, the
+  link's screen or Alerts). A paper, and a consent signed in person, are kept at once.
 - **Reminder to answer** in "To send": the row's line is "Skin check · sent Monday" or "… · opened, not answered"
   ("not signed" for a consent).
 

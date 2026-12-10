@@ -18,7 +18,7 @@ Design, as built:
 - **Opened**: `getFormLinkContext` records `openedAt` on the first opening (a time only); `getFormLinkOpens` (contracts/owner.ts) gives the app her opened links; `FormLinkService` asks at most once a minute after a load. Links last 30 days (unchanged).
 - **Expired** links stay 7 days in Documents with the chip; tapping one opens its screen with "Send another". W8a: the expired page names her and offers "Ask on WhatsApp" (`LINK_EXPIRED` details carry the slug; no new web strings: hi is at its budget).
 - **Opening an answer reviews it** (D231); Alerts "Answers to review" (`AnswersToReviewSection`): the answers to her forms and the health forms filed by link (they left "From your clients"); a tapped notice of a filed answer opens its review over the record (F16), a health form its answers; push text unchanged.
-- **Open (owner):** F12 also lists a consent signed by link as "To review" until opened; not built (no seen mark on a signed consent yet), it is Kept at once. See D231.
+- **Consents signed by link** (D231, amended 2026-12-10): "To review" until she opens the signed copy (`ConsentRecord.seenAt`, `ConsentReviewRules`; seen wins across iPhones; in person counts as seen at once); under Documents' "To see" and Alerts' "Answers to review", which opens the copy.
 - **Reminder to answer** (A28): `SendQueueKind.formReminder`, 2 days after sharing, 3-day window, never past the link.
 - Release order: **server, then the page, then the app**.
 
@@ -31,6 +31,7 @@ Design, as built:
 - [x] 4. Tests: unit (status rules, reminder rules, opened/merged, review on open, openings, send-queue reminder, routes, AnswersToReview, FormLinkLine), UI (MailboxAlertsUITests, SendQueueUITests, FormAnswerReviewUITests, FormsReviewUITests), fast, check-warnings.
 - [x] 5. DESIGN.md, docs/flows.
 - [x] 6. Review fixes: health forms under "Answers to review" (the imported card left "From your clients"), History's answer chip is the shared one (no "Reviewed" chip).
+- [x] 7. Open item closed (D231 amended): a consent signed by link is To review until its signed copy opens; seen mark on the consent, one rule, Alerts row, Documents To see, link status; unit + UI (MailboxAlertsUITests, ConsentByLinkUITests), fast, check-warnings.
 
 ## P3 progress (flow/forms-copy, w40-forms-copy)
 
