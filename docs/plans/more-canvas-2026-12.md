@@ -120,7 +120,7 @@ Naming a category or tag keeps the approved services canvas (native alert with a
 
 ## To decide (with recommendation)
 
-Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, see below). Items 19 to 26: new, waiting for the owner. Item 27 (Booking page, proposal A or B; added 2026-12-10): waiting for the owner.
+Items 1 to 18: **approved 2026-12-10** as recommended, except item 5 (changed, see below). Items 19 to 26: **approved 2026-12-10** as recommended. Item 27 (Booking page): the owner chose proposal B (2026-12-10).
 
 1. **The mist on every More screen (R1)** *Approved.* Reopens D166 / more-map.md, which kept ~30 screens plain. Recommended: Yes: the background stops switching on and off as she taps; Plain (D174) still means plain everywhere.
 2. **"Salvar" written in the corner, dimmed until something changed (R2, R3)** *Approved.* Partly reopens D107 (the system ✓ in sheets and Account). Recommended: Yes: a word is easier to see than a ✓ for someone new to apps, and the services canvas already uses it (E1, E8). One word, no object.
@@ -371,8 +371,8 @@ respostas; every new status line of the More index (with plurals); the Arabic li
 ## Not settled here
 
 - Lock now: bottom of More (recommended) or inside Privacy.
-- Items 19 to 26 (one place for the record) wait for the owner.
-- Item 27 (Booking page, proposal A or B) waits for the owner; recommended B.
+- Items 19 to 26 (one place for the record): approved 2026-12-10.
+- Item 27 (Booking page): proposal B, chosen by the owner on 2026-12-10.
 - Empty blocks inside a longer screen (Availability's breaks and days off, Training's registration): rule 13 is read as
   "brand-art empty state for a whole empty screen or list"; an empty block inside a longer screen is not drawn and Adicionar
   offers it ("only what exists"). Overrule if every empty block should get the art.

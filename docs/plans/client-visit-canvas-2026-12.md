@@ -66,7 +66,7 @@ Path: Clientes › (cliente) › Sobre. Status: Muda · 5 telas. Veio de: Conhec
 
 - Cada linha de Sobre abre a sua própria folha, na névoa dela, com "Salvar" no canto; nada empurra nem esconde as abas (I5).
 - "Adicionar" abre um menu nativo do que ainda está vazio + "Novo campo" (MR-R5, I4); telefone e e-mail abrem Ligar, Mensagem, Copiar (I15).
-- Os grupos "Importante saber" e "O que lembrar" e o link "Ajustar esta ficha" vêm de MR-O10 (Mais, itens 19–26, pendentes).
+- Os grupos "Importante saber" e "O que lembrar" e o link "Ajustar esta ficha" vêm de MR-O10 (Mais, itens 19–26, aprovados em 10/12).
 
 Boards: CV-SO1 (proposal): Sobre; CV-SO2 (proposal): Adicionar em Sobre: menu nativo; CV-SO3 (proposal): Alergias (folha); CV-SO4 (proposal): Alergias: falhou ao salvar; CV-SO5 (proposal): Contato: a linha abre; CV-SO6 (proposal): Sobre com texto grande; CV-SO7 (proposal): Plano de tratamento; CV-SO3h (today): As quatro listas hoje; CV-SOp (pointer): Já aprovado: nota, campo, novo campo.
 
@@ -213,7 +213,7 @@ Boards: CV-CX0 (pointer): As portas do Novo agendamento; CV-CX1 (proposal): Um h
 
 Path: Mais › O que anotar. Status: Igual · ponteiro.
 
-- Não redesenhado aqui: Mais, seção C e itens 19–26 (pendentes).
+- Não redesenhado aqui: Mais, seção C e itens 19–26 (aprovados em 10/12).
 - Sai: "O que a cliente responde antes da primeira visita" (IntakeItem): nada no lado da cliente lê esses botões (MR-R11).
 - O período de revisão do formulário de saúde tem uma casa: Mais › Formulários; Documentos e Antes de começar só leem.
 
@@ -294,7 +294,7 @@ Boards: CV-OAp (pointer): Ponteiro: O que anotar; CV-OAs (pointer): Sai: as perg
 9. **Horário fora das regras dela.** Hoje o app só oferece os horários livres. Recomendo permitir com uma linha calma dizendo qual regra ficou de fora; nunca travar (é a agenda dela).
 10. **O cartão do formulário de saúde e a foto nova contam como aviso.** D161: no máximo dois avisos; o código não conta esses dois. Recomendo contar: esperam a vez atrás da alergia e do "Para ver".
 
-Not re-asked: More items 19–26 (MR-O9, MR-O10, MR-C3/C5, MR-C8, MR-C16) are pending; boards that use them carry "depende de Mais 19–26".
+Not re-asked: More items 19–26 (MR-O9, MR-O10, MR-C3/C5, MR-C8, MR-C16) were approved on 2026-12-10, so the boards marked "depende de Mais 19–26" are approved too. Decision 7 settles W9: option (3) ships, and D253 is amended (build plan).
 
 ## Words for the copywriter
 
