@@ -7,9 +7,9 @@ import XCTest
 
 /// The business catalog: add a service with a contraindication and a patch test, add an add-on from the one "Add" menu
 /// (D262), and see both are still there, with their settings, when she leaves the screen and comes back (the screen
-/// reads them from the vault again). Stage S5, screens 6.1, 6.2 and 6.3. The vault of a UI-test launch is in memory, so a relaunch would start empty;
-/// that the settings survive a real store is proven by the contract tests against SwiftData
-/// (`RepositoryCatalogContractTests`).
+/// reads them from the vault again). Stage S5, screens 6.1, 6.2 and 6.3. The vault of a UI-test launch is in memory, so
+/// a relaunch would start empty; that the settings survive a real store is proven by the contract tests against
+/// SwiftData (`RepositoryCatalogContractTests`).
 @MainActor
 final class ServicesUITests: XCTestCase {
     override func setUp() async throws {

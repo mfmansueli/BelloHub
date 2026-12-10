@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// One add-on in the Add-ons block of Services (canvas L12): its name, then "+15 min · +$25 · with Brows" (what her page
-/// shows, `AddOnLine`), and a grey line when it is switched off. One element for VoiceOver; the caller makes it the
-/// button that opens the add-on and gives it the swipe and the long-press menu (switch off or on, delete, move).
+/// One add-on in the Add-ons block of Services (canvas L12): its name, then "+15 min · +$25 · with Brows" (what her
+/// page shows, `AddOnLine`), and a grey line when it is switched off. One element for VoiceOver; the caller makes it
+/// the button that opens the add-on and gives it the swipe and the long-press menu (switch off or on, delete, move).
 struct AddOnRow: View {
     let addOn: AddOn
     /// What "Shows with" names (`AddOnRules.showsWithNames`); empty for every service.
@@ -36,8 +36,7 @@ struct AddOnRow: View {
 
     private var details: String {
         AddOnLine.details(
-            minutes: addOn.minutes, price: addOn.priceAmount, showsWith: showsWith, formatters: formatters,
-            locale: locale
+            minutes: addOn.minutes, price: addOn.priceAmount, showsWith: showsWith, formatters: formatters
         )
         .joined(separator: " · ")
     }

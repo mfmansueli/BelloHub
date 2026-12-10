@@ -6,10 +6,10 @@
 import Foundation
 
 /// The rules of the one price card (service, package, canvas E1-E7, P1, D256-D260): what the live line under the menu
-/// says while she types or picks, when the value carries the "No price yet" chip, how the value's label reads, and which
-/// ways of showing a service with options offers. Pure. Whether a mode needs a value belongs to `ServiceValue`; what a
-/// shown price reads like belongs to `Pricing.label`: this type only asks them, so the card, the list and her page
-/// never disagree.
+/// says while she types or picks, when the value carries the "No price yet" chip, how the value's label reads, and
+/// which ways of showing a service with options offers. Pure. Whether a mode needs a value belongs to `ServiceValue`;
+/// what a shown price reads like belongs to `Pricing.label`: this type only asks them, so the card, the list and her
+/// page never disagree.
 enum PriceCardRules {
     /// What the live line under the card's menu says.
     enum Line: Equatable, Sendable {
@@ -33,7 +33,9 @@ enum PriceCardRules {
     }
 
     /// The value carries the amber "No price yet" chip: saved, and its mode needs a value it has not got (E4).
-    static func showsMissingChip(amount: Decimal?, display: PriceDisplay, hasOptions: Bool = false, isNew: Bool) -> Bool {
+    static func showsMissingChip(
+        amount: Decimal?, display: PriceDisplay, hasOptions: Bool = false, isNew: Bool
+    ) -> Bool {
         line(amount: amount, display: display, hasOptions: hasOptions, isNew: isNew) == .offUntilValue
     }
 

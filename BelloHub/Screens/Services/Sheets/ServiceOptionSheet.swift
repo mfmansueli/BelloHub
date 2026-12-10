@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// "New option" (D183): only a name, a length and a price, with Save in the corner like every editor (E8). Checked while she types by the same rule that decides on
-/// Add (`ServiceOptionFormRules`), so a name another option has says so under the field. An option she opens can be
-/// changed or removed. Nothing is stored here: the service form keeps the options until she saves the service.
+/// "New option" (D183): only a name, a length and a price, with Save in the corner like every editor (E8). Checked
+/// while she types by the same rule that decides on Add (`ServiceOptionFormRules`), so a name another option has says
+/// so under the field. An option she opens can be changed or removed. Nothing is stored here: the service form keeps
+/// the options until she saves the service.
 ///
 /// Identifiers: `serviceOption.nameField`, `.durationMenu`, `.priceField`, `.nameError`, `.priceError`,
 /// `.cancelButton`, `.saveButton`, `.deleteButton`.

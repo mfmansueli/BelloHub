@@ -5,12 +5,12 @@
 
 import SwiftUI
 
-/// The sheet for one add-on (canvas A1): "New add-on" (name, extra price, extra time, what it shows with) or an existing
-/// one (change it or delete it), opened from the Add-ons block of Services or from Add › New add-on. An add-on has a
-/// free extra price and no ways of showing it, so it keeps one optional field instead of the price card; under the card
-/// one line says how it reads on her page ("On your page: Henna · +15 min · +$25 · with Brows"), the same words as its
-/// row in the list. Save in the corner, over the mist. The name and the price are checked while she types by the same
-/// rule that decides on save (`AddOnRules`).
+/// The sheet for one add-on (canvas A1): "New add-on" (name, extra price, extra time, what it shows with) or an
+/// existing one (change it or delete it), opened from the Add-ons block of Services or from Add › New add-on. An add-on
+/// has a free extra price and no ways of showing it, so it keeps one optional field instead of the price card; under
+/// the card one line says how it reads on her page ("On your page: Henna · +15 min · +$25 · with Brows"), the same
+/// words as its row in the list. Save in the corner, over the mist. The name and the price are checked while she types
+/// by the same rule that decides on save (`AddOnRules`).
 ///
 /// Identifiers: `addOnEditor.nameField`, `.priceField`, `.minutesMenu`, `.showsWithRow`, `.onPage`, `.nameError`,
 /// `.priceError`, `.cancelButton`, `.discardButton`, `.saveButton`, `.deleteButton`, `.deleteConfirmButton`,
@@ -189,8 +189,7 @@ struct AddOnEditorSheet: View {
     private var onPage: String {
         let words = AddOnLine.words(
             name: draft.name.trimmingCharacters(in: .whitespacesAndNewlines), minutes: draft.minutes,
-            price: PriceInput(draft.priceText, locale: locale).amount, showsWith: names, formatters: formatters,
-            locale: locale
+            price: PriceInput(draft.priceText, locale: locale).amount, showsWith: names, formatters: formatters
         )
         return LocalizedStringResource("addOns.editor.onPage", defaultValue: "On your page: \(words)")
             .resolved(in: locale)

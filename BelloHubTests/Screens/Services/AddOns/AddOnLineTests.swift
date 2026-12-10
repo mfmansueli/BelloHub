@@ -17,7 +17,7 @@ struct AddOnLineTests {
     @Test("An add-on reads its name, extra time, extra price and the services it shows with")
     func full() {
         let words = AddOnLine.words(
-            name: "Henna", minutes: 15, price: 25, showsWith: ["Brows"], formatters: formatters, locale: locale
+            name: "Henna", minutes: 15, price: 25, showsWith: ["Brows"], formatters: formatters
         )
         #expect(words.hasPrefix("Henna · +"))
         #expect(words.contains("+$25"))
@@ -26,14 +26,16 @@ struct AddOnLineTests {
 
     @Test("Without a price the price part is left out; without services it shows with every one")
     func minimal() {
-        let parts = AddOnLine.details(minutes: 10, price: nil, showsWith: [], formatters: formatters, locale: locale)
+        let parts = AddOnLine.details(minutes: 10, price: nil, showsWith: [], formatters: formatters)
         #expect(parts.count == 2)
         #expect(parts.last == "with every service")
     }
 
     @Test("A name not typed yet leaves no empty part")
     func noName() {
-        let words = AddOnLine.words(name: "", minutes: 10, price: nil, showsWith: [], formatters: formatters, locale: locale)
+        let words = AddOnLine.words(
+            name: "", minutes: 10, price: nil, showsWith: [], formatters: formatters
+        )
         #expect(words.hasPrefix("+"))
     }
 }

@@ -9,17 +9,17 @@ import Foundation
 /// "… · with every service". The Add-ons block's rows and the form's "On your page" line both say it with these words,
 /// so they never differ. The names come from `AddOnRules.showsWithNames`.
 enum AddOnLine {
+    /// In the formatters' language.
     static func words(
-        name: String, minutes: Int, price: Decimal?, showsWith names: [String], formatters: Formatters, locale: Locale
+        name: String, minutes: Int, price: Decimal?, showsWith names: [String], formatters: Formatters
     ) -> String {
-        let parts = details(minutes: minutes, price: price, showsWith: names, formatters: formatters, locale: locale)
+        let parts = details(minutes: minutes, price: price, showsWith: names, formatters: formatters)
         return ([name].filter { !$0.isEmpty } + parts).joined(separator: " · ")
     }
 
     /// "+15 min", "+$25" (when it has a price) and "with Brows".
-    static func details(
-        minutes: Int, price: Decimal?, showsWith names: [String], formatters: Formatters, locale: Locale
-    ) -> [String] {
+    static func details(minutes: Int, price: Decimal?, showsWith names: [String], formatters: Formatters) -> [String] {
+        let locale = formatters.locale
         let time = LocalizedStringResource("addOns.row.extra", defaultValue: "+\(formatters.minutes(minutes))")
             .resolved(in: locale)
         let money = price.map { amount in

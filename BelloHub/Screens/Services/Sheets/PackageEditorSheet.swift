@@ -8,12 +8,12 @@ import SwiftUI
 /// "New package" (D184, canvas P1, P2): which service, how many sessions and how often, then the same price card as a
 /// service (`PriceCard`, D260: the package price first, how it shows on her page in four ways, and the live line
 /// "Clients see: 6 sessions · $900"). It is information only: nothing is charged and no balance of paid sessions is
-/// kept; when a client books it, her record gets a treatment plan of that many sessions (one note says both). Save in the
-/// corner, over the mist. Checked while she types by `PackageRules`, the rule that decides on save.
+/// kept; when a client books it, her record gets a treatment plan of that many sessions (one note says both). Save in
+/// the corner, over the mist. Checked while she types by `PackageRules`, the rule that decides on save.
 ///
 /// Identifiers: `packageEditor.serviceRow` (its list `packageEditor.service.<index>`), `.sessionsStepper`,
-/// `.intervalMenu`, the price card's `.priceField`, `.priceModeMenu`, `.priceLine`, `.priceError`,
-/// `.duplicateError`, `.cancelButton`, `.saveButton`, `.deleteButton`, `.saveError`.
+/// `.intervalMenu`, the price card's `.priceField`, `.priceModeMenu`, `.priceLine`, `.priceError`, `.duplicateError`,
+/// `.cancelButton`, `.saveButton`, `.deleteButton`, `.saveError`.
 struct PackageEditorSheet: View {
     let mode: PackageEditorMode
     let viewModel: ServicesViewModel
@@ -159,7 +159,8 @@ struct PackageEditorSheet: View {
 
     /// "6 sessions": what the live line says before the price (P1).
     private var sessions: String {
-        LocalizedStringResource("services.row.sessions", defaultValue: "\(draft.sessions) sessions").resolved(in: locale)
+        LocalizedStringResource("services.row.sessions", defaultValue: "\(draft.sessions) sessions")
+            .resolved(in: locale)
     }
 
     /// "Every week", "Every 2 weeks".

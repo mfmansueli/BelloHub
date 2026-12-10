@@ -118,8 +118,8 @@ struct ServicesContentView: View {
             if !isSearching, !addOns.addOns.isEmpty {
                 AddOnsBlockSection(
                     viewModel: addOns, blocks: viewModel.blocks, opened: $opened, isEditing: editMode.isEditing,
-                    formatters: formatters, onOpen: { addOnEditor = .edit($0) }, onDelete: { pendingAddOnDeletion = $0 },
-                    onReorder: startReordering
+                    formatters: formatters, onOpen: { addOnEditor = .edit($0) },
+                    onDelete: { pendingAddOnDeletion = $0 }, onReorder: startReordering
                 )
             }
         }
@@ -210,9 +210,7 @@ struct ServicesContentView: View {
             }
             ForEach(found) { service in
                 ServiceListRow(
-                    service: service,
-                    title: service.isPackage ? PackageRules.title(of: service, among: viewModel.services) : service.name,
-                    formatters: formatters, onOpen: { open(service) }, onDelete: { pendingDeletion = service },
+                    service: service, title: title(of: service), formatters: formatters, onOpen: { open(service) }, onDelete: { pendingDeletion = service },
                     onSetActive: { viewModel.setActive($0, for: service) }
                 )
             }
@@ -290,6 +288,10 @@ struct ServicesContentView: View {
         } else if let first = ServiceValue.waiting(viewModel.services).first {
             open(first)
         }
+    }
+
+    private func title(of service: Service) -> String {
+        service.isPackage ? PackageRules.title(of: service, among: viewModel.services) : service.name
     }
 
     private var formatters: Formatters {

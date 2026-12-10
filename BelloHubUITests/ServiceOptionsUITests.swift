@@ -6,7 +6,8 @@
 import XCTest
 
 /// Services by category (D182-D184, D262): a service with options made in the form, a package from the "Add" menu, and
-/// a new category from the same menu, which stays in the list as an empty block. The vault of a UI-test launch is in memory, so each test builds what it checks.
+/// a new category from the same menu, which stays in the list as an empty block. The vault of a UI-test launch is in
+/// memory, so each test builds what it checks.
 @MainActor
 final class ServiceOptionsUITests: XCTestCase {
     override func setUp() async throws {

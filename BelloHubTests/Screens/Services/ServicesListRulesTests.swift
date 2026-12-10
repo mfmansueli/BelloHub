@@ -68,7 +68,9 @@ struct ServicesListRulesTests {
     @Test("The add-ons block closes like a block of services, and opens with See all")
     func addOns() {
         let blocks = ServiceCategoryBlocks.blocks(of: services, order: nil)
-        let addOns = (0..<5).map { AddOn(id: UUID(), name: "\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0) }
+        let addOns = (0..<5).map {
+            AddOn(id: UUID(), name: "\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0)
+        }
         #expect(ServicesListRules.visibleAddOns(addOns, among: blocks, opened: [], isEditing: false).hidden == 2)
         let opened: Set<String> = [ServicesListRules.addOnsBlockID]
         #expect(ServicesListRules.visibleAddOns(addOns, among: blocks, opened: opened, isEditing: false).hidden == 0)

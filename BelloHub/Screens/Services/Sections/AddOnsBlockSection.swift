@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// Add-ons, the last block of the Services list (D262, canvas L12; the Add-ons screen is gone): each add-on as
-/// "Henna · +15 min · +$25 · with Brows" that opens its form (A1), swipe or long press to switch it off or on, delete it
-/// or move it. Under the title, one quiet line when more are switched on than her page offers (SET-15). It closes with
-/// "See all N" when the service blocks start closed; it does not count towards that rule (her page has no such block).
+/// Add-ons, the last block of the Services list (D262, canvas L12; the Add-ons screen is gone): each add-on as "Henna ·
+/// +15 min · +$25 · with Brows" that opens its form (A1), swipe or long press to switch it off or on, delete it or move
+/// it. Under the title, one quiet line when more are switched on than her page offers (SET-15). It closes with "See all
+/// N" when the service blocks start closed; it does not count towards that rule (her page has no such block).
 ///
 /// Identifiers: `services.addOnsBlock`, rows `addOns.row.<id>`, `addOns.limitNotice`, `addOns.deleteAction.<id>`,
 /// `addOns.activeAction.<id>`, `services.seeAll.addOns`.

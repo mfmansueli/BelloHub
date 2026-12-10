@@ -46,9 +46,9 @@ struct ServiceBlockHeader: View {
         HStack(spacing: Spacing.xs) {
             Text(count, format: .number)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityLabel(Text(spoken: LocalizedStringResource(
+                .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
                     "serviceCategories.count", defaultValue: "\(count) services"
-                ), locale: locale))
+                ).resolved(in: locale))))
             if let actions { menu(actions) }
         }
     }
@@ -82,9 +82,9 @@ struct ServiceBlockHeader: View {
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Rectangle())
         }
-        .accessibilityLabel(Text(spoken: LocalizedStringResource(
+        .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
             "services.blockMenu.label", defaultValue: "Actions for \(title)"
-        ), locale: locale))
+        ).resolved(in: locale))))
         .accessibilityIdentifier("services.blockMenu.\(blockID)")
     }
 
@@ -92,8 +92,12 @@ struct ServiceBlockHeader: View {
     private var titleActions: [SectionHeader.TitleAction] {
         guard let actions else { return [] }
         var all = [
-            SectionHeader.TitleAction(id: "new", title: Text("services.blockMenu.newService"), perform: actions.newService),
-            SectionHeader.TitleAction(id: "rename", title: Text("services.category.rename.action"), perform: actions.rename)
+            SectionHeader.TitleAction(
+                id: "new", title: Text("services.blockMenu.newService"), perform: actions.newService
+            ),
+            SectionHeader.TitleAction(
+                id: "rename", title: Text("services.category.rename.action"), perform: actions.rename
+            )
         ]
         if actions.canMoveUp {
             all.append(.init(id: "up", title: Text(ReorderStep.up.title.resolved(in: locale)), perform: actions.moveUp))

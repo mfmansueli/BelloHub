@@ -47,8 +47,8 @@ enum CategoryOrderRules {
     /// `names` after the "···" menu moved `category` one place (`offset` -1 up, +1 down, L10); nil when it cannot go
     /// there (already first or last, or not one of them), so the menu greys that step out.
     static func moving(_ category: String, by offset: Int, in names: [String]) -> [String]? {
-        guard let index = names.firstIndex(where: { ServiceCategoryBlocks.key($0) == ServiceCategoryBlocks.key(category) })
-        else { return nil }
+        let key = ServiceCategoryBlocks.key(category)
+        guard let index = names.firstIndex(where: { ServiceCategoryBlocks.key($0) == key }) else { return nil }
         let target = index + offset
         guard offset != 0, names.indices.contains(target) else { return nil }
         var moved = names

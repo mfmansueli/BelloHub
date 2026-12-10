@@ -44,8 +44,8 @@ struct SectionHeader: View {
     var identifier: String?
     /// The title opens something (a visit's photos open the visit): a button with a chevron.
     var opening: Opening?
-    /// What the section's own menu does, as named actions on the title, so VoiceOver's actions rotor, Switch Control and
-    /// Voice Control reach them from the heading without finding the menu (a block's "···" in Services, L13).
+    /// What the section's own menu does, as named actions on the title, so VoiceOver's actions rotor, Switch Control
+    /// and Voice Control reach them from the heading without finding the menu (a block's "···" in Services, L13).
     var titleActions: [TitleAction] = []
 
     /// One named action of the title.
