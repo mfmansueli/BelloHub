@@ -5,10 +5,14 @@
 
 import SwiftUI
 
-/// 6.2 ServiceEdit: "New service" or an existing one (change it, switch it off, delete it). Opens as a native sheet
-/// with its own navigation stack, because the contraindication picker is pushed inside it. The form is a `ServiceDraft`
-/// that is checked while she types by the same rule that decides on save (`ServiceRules`), so a name that is taken or
-/// a price that is not a number says so under the field instead of failing after the tap.
+/// 6.2 ServiceEdit (canvas `servicos-editor-2026-12`, E1-E16): "New service" or an existing one (change it, switch it
+/// off, delete it). A native sheet over the mist with its own navigation stack, because the category list and the
+/// contraindication picker are pushed inside it, and Save in the corner, dimmed until the service has a name. In the
+/// order she thinks: the name; the price card (the value, how it shows on her page and the live "Clients see" line,
+/// `PriceCard`); the length and the category; then only what exists (options and extra time come in through "Add to
+/// service", E10, E11); "Suggested"; "Reminders"; and, when editing, "Offer this service" and Delete. The form is a
+/// `ServiceDraft` checked while she types by the same rule that decides on save (`ServiceRules`), so a name that is
+/// taken or a price that is not a number says so where it is instead of failing after the tap.
 struct ServiceEditorSheet: View {
     let mode: ServiceEditorMode
     let viewModel: ServicesViewModel
@@ -21,6 +25,8 @@ struct ServiceEditorSheet: View {
     @State private var categories: [String]
     @State private var isSaving = false
     @State private var pendingDeletion: Service?
+    /// The parts she brought in through "Add to service" that hold nothing yet (E11).
+    @State private var added: Set<ServiceEditorPart> = []
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -34,6 +40,9 @@ struct ServiceEditorSheet: View {
         _categories = State(initialValue: viewModel.categories(including: start.category))
     }
 
+    private var shownParts: [ServiceEditorPart] { ServiceEditorParts.shown(in: draft, added: added) }
+    private var offeredParts: [ServiceEditorPart] { ServiceEditorParts.offered(in: draft, added: added) }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -41,38 +50,36 @@ struct ServiceEditorSheet: View {
                     if let message = viewModel.saveErrorMessage {
                         ErrorNotice(message: message).accessibilityIdentifier("serviceEditor.saveError")
                     }
-                    ServiceBasicsSection(draft: $draft, formatters: formatters, nameError: nameError)
-                    ServiceCategorySection(draft: $draft, categories: $categories, viewModel: viewModel)
-                    ServiceOptionsSection(draft: $draft, formatters: formatters)
-                    ServiceTimingSection(draft: $draft, formatters: formatters)
-                    pageAndFollowUp
-                    ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
+                    ServiceBasicsSection(draft: $draft, nameError: nameError)
+                    priceCard
+                    lengthAndCategory
+                    if shownParts.contains(.options) {
+                        ServiceOptionsSection(draft: $draft, formatters: formatters) { remove(.options) }
+                    }
+                    if shownParts.contains(.extraTime) {
+                        ServiceTimingSection(draft: $draft, formatters: formatters) { remove(.extraTime) }
+                    }
                     ServiceSuggestedSection(draft: $draft)
-                    ServiceRemindersSection(draft: $draft, formatters: formatters)
-                    offered
-                    if let service = mode.service { deleteButton(for: service) }
+                    ServiceRemindersSection(
+                        draft: $draft, formatters: formatters, groups: viewModel.contraindicationGroups
+                    )
+                    if !offeredParts.isEmpty { addToService }
+                    if let service = mode.service {
+                        offered
+                        deleteButton(for: service)
+                    }
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            // Immediately, unlike the short sheets: the form is three screens long and its price field has a number
-            // pad with no return key, so scrolling to the settings below must put the keyboard away.
+            // Immediately, unlike the short sheets: the form is long and its price field has a number pad with no
+            // return key, so scrolling to the settings below must put the keyboard away.
             .scrollDismissesKeyboard(.immediately)
-            .background(Palette.bg)
+            .environment(\.isOnMist, true)
+            .background { MistBackdrop() }
             .navigationTitle(Text(mode.service == nil ? "services.editor.addTitle" : "services.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: cancel)
-                        .accessibilityIdentifier("serviceEditor.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "serviceEditor.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .toolbar { toolbar }
             .task { viewModel.loadContraindicationOptions() }
             .onDisappear { viewModel.dismissSaveError() }
         }
@@ -84,37 +91,50 @@ struct ServiceEditorSheet: View {
 
     // MARK: - Parts
 
-    /// The price on her page (four ways) and the follow-up (five lengths or none): fixed options, so the native menu
-    /// on a row each (D108).
-    private var pageAndFollowUp: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            ListCard(dividerInset: Spacing.md) {
+    /// The value first, then how it shows, then the live line (E1-E7). With options the value is the lowest option's.
+    private var priceCard: some View {
+        PriceCard(
+            amount: draft.options.isEmpty
+                ? .typed($draft.priceText) : .fromOptions(draft.options.compactMap(\.priceAmount).min()),
+            display: $draft.priceDisplay, isNew: mode.service == nil, formatters: formatters,
+            focusesOnAppear: mode.focusesValue && draft.options.isEmpty, idPrefix: "serviceEditor"
+        )
+    }
+
+    /// The length (a menu, from 5 min to 8 h, so it is never zero) and the category, under the price (E1). With options
+    /// each option has its own length, so only the category stays.
+    private var lengthAndCategory: some View {
+        ListCard(dividerInset: Spacing.md) {
+            if draft.options.isEmpty {
                 MenuRow(
-                    title: "services.editor.priceVisibility", selection: $draft.priceDisplay,
-                    value: text(draft.priceDisplay.label)
+                    title: "onb.service.duration", selection: $draft.minutes, value: formatters.minutes(draft.minutes)
                 ) {
-                    ForEach(PriceDisplay.allCases, id: \.self) { mode in
-                        Text(mode.label.localized(in: locale)).tag(mode)
+                    ForEach(ServiceRules.durationOptions(including: draft.minutes), id: \.self) { minutes in
+                        Text(verbatim: formatters.minutes(minutes)).tag(minutes)
                     }
                 }
                 .padding(.horizontal, Spacing.md)
-                .accessibilityIdentifier("serviceEditor.priceModeMenu")
-                MenuRow(title: "onb.service.followUp", selection: $draft.followUpWeeks, value: followUpValue) {
-                    Text("choice.none").tag(Int?.none)
-                    ForEach(ServiceRules.followUpOptions(including: draft.followUpWeeks), id: \.self) { weeks in
-                        Text(verbatim: formatters.weeks(weeks)).tag(Int?.some(weeks))
-                    }
-                }
-                .padding(.horizontal, Spacing.md)
-                .accessibilityIdentifier("serviceEditor.followUpMenu")
+                .accessibilityIdentifier("serviceEditor.durationMenu")
             }
-            Text("onb.service.followUpHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            ServiceCategorySection(draft: $draft, categories: $categories, viewModel: viewModel)
         }
     }
 
-    private var followUpValue: String {
-        draft.followUpWeeks.map(formatters.weeks)
-            ?? LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
+    /// "Add to service": a native menu with what the service has not got yet (E11).
+    private var addToService: some View {
+        Menu {
+            ForEach(offeredParts) { part in
+                Button { added.insert(part) } label: {
+                    Text(title(of: part))
+                    Text(detail(of: part))
+                }
+                .accessibilityIdentifier("serviceEditor.addTo.\(part.rawValue)")
+            }
+        } label: {
+            AddRowLabel(title: "services.editor.addTo").padding(.horizontal, Spacing.md)
+        }
+        .belloCard(cornerRadius: Radius.tile)
+        .accessibilityIdentifier("serviceEditor.addToMenu")
     }
 
     private var offered: some View {
@@ -132,21 +152,25 @@ struct ServiceEditorSheet: View {
             .accessibilityIdentifier("serviceEditor.deleteButton")
             .serviceDeletionDialog(
                 $pendingDeletion, viewModel: viewModel, identifier: "serviceEditor.deleteConfirmButton",
-                onConfirm: delete
+                onSwitchOff: { _ in switchOff() }, onConfirm: delete
             )
     }
 
-    private var saveButton: some View {
-        Button(action: save) {
-            Text("services.editor.save")
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .cancel, action: cancel)
+                .accessibilityIdentifier("serviceEditor.cancelButton")
+                .keyboardShortcut(.cancelAction)
+                .discardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "serviceEditor.discardButton", onDiscard: { dismiss() }
+                )
         }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .disabled(!canSave)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("serviceEditor.saveButton")
+        ToolbarItem(placement: .confirmationAction) {
+            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
+                .disabled(!canSave || isSaving)
+                .accessibilityIdentifier("serviceEditor.saveButton")
+        }
     }
 
     // MARK: - Rules
@@ -162,7 +186,32 @@ struct ServiceEditorSheet: View {
         return nil
     }
 
+    // MARK: - Text
+
+    private func title(of part: ServiceEditorPart) -> LocalizedStringKey {
+        switch part {
+        case .options: "services.options.title"
+        case .extraTime: "services.timing.title"
+        }
+    }
+
+    private func detail(of part: ServiceEditorPart) -> LocalizedStringKey {
+        switch part {
+        case .options: "services.editor.addTo.optionsDetail"
+        case .extraTime: "services.editor.addTo.extraTimeDetail"
+        }
+    }
+
+    private func text(_ key: LocalizedStringResource) -> String {
+        String(localized: key.localized(in: locale))
+    }
+
     // MARK: - Actions
+
+    private func remove(_ part: ServiceEditorPart) {
+        added.remove(part)
+        draft = ServiceEditorParts.removing(part, from: draft)
+    }
 
     private func cancel() {
         if draft != initialDraft { asksDiscard = true } else { dismiss() }
@@ -178,14 +227,16 @@ struct ServiceEditorSheet: View {
         }
     }
 
+    /// "Switch off instead" (E16): the form is saved switched off, with what else she changed.
+    private func switchOff() {
+        draft.isActive = false
+        save()
+    }
+
     private func delete(_ service: Service) {
         Task {
             if await viewModel.delete(service, inEditor: true) { dismiss() }
         }
-    }
-
-    private func text(_ key: LocalizedStringResource) -> String {
-        String(localized: key.localized(in: locale))
     }
 }
 

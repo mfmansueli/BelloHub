@@ -6,13 +6,13 @@
 import Foundation
 
 extension PriceDisplay {
-    /// The choice as the service form words it: "Show price", "Starting from", "Price on request", "Hide price".
+    /// The choice as the price card's menu words it (D260): "Show price", "From", "On request", "Don't show".
     var label: LocalizedStringResource {
         switch self {
-        case .show: "services.priceMode.show"
-        case .startingFrom: "services.priceMode.startingFrom"
-        case .onRequest: "services.priceMode.onRequest"
-        case .hide: "services.priceMode.hide"
+        case .show: "services.priceCard.mode.show"
+        case .startingFrom: "services.priceCard.mode.startingFrom"
+        case .onRequest: "services.priceCard.mode.onRequest"
+        case .hide: "services.priceCard.mode.hide"
         }
     }
 }

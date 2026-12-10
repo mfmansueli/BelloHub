@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "New option" (D183): only a name, a length and a price. Checked while she types by the same rule that decides on
+/// "New option" (D183): only a name, a length and a price, with Save in the corner like every editor (E8). Checked while she types by the same rule that decides on
 /// Add (`ServiceOptionFormRules`), so a name another option has says so under the field. An option she opens can be
 /// changed or removed. Nothing is stored here: the service form keeps the options until she saves the service.
 ///
@@ -15,6 +15,8 @@ struct ServiceOptionSheet: View {
     let mode: ServiceOptionEditorMode
     /// Every option of the service, this one included when it is being changed.
     let options: [ServiceOption]
+    /// How the service shows its price: under "On request" or "Don't show" the value is hers only (E8).
+    let display: PriceDisplay
     let formatters: Formatters
     /// The service's options after the change.
     let onChange: ([ServiceOption]) -> Void
@@ -24,11 +26,12 @@ struct ServiceOptionSheet: View {
     @Environment(\.locale) private var locale
 
     init(
-        mode: ServiceOptionEditorMode, options: [ServiceOption], formatters: Formatters,
+        mode: ServiceOptionEditorMode, options: [ServiceOption], display: PriceDisplay, formatters: Formatters,
         onChange: @escaping ([ServiceOption]) -> Void
     ) {
         self.mode = mode
         self.options = options
+        self.display = display
         self.formatters = formatters
         self.onChange = onChange
         let start = mode.option.map { ServiceOptionDraft($0, locale: formatters.locale) }
@@ -60,7 +63,8 @@ struct ServiceOptionSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.immediately)
-            .background(Palette.bg)
+            .environment(\.isOnMist, true)
+            .background { MistBackdrop() }
             .navigationTitle(Text(mode.option == nil ? "services.option.addTitle" : "services.option.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -89,9 +93,9 @@ struct ServiceOptionSheet: View {
                 }
                 .accessibilityIdentifier("serviceOption.durationMenu")
             }
-            LabeledFieldRow(label: "onb.service.price") {
+            LabeledFieldRow(label: priceLabel) {
                 PriceField(
-                    text: $draft.priceText, label: "onb.service.price", prompt: "onb.service.pricePrompt",
+                    text: $draft.priceText, label: priceLabel, prompt: Text.prompt(verbatim: formatters.moneyTotal(0)),
                     isInvalid: issues.contains(.priceInvalid)
                 )
                 .accessibilityIdentifier("serviceOption.priceField")
@@ -106,7 +110,9 @@ struct ServiceOptionSheet: View {
                 .accessibilityIdentifier("serviceOption.cancelButton")
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(action: save) { Text(mode.option == nil ? "optionAdd.add" : "services.editor.save") }
+            ToolbarConfirmButton(
+                title: Text(mode.option == nil ? "optionAdd.add" : "services.editor.saveAction"), action: save
+            )
                 .disabled(!issues.isEmpty)
                 .accessibilityIdentifier("serviceOption.saveButton")
         }
@@ -119,6 +125,11 @@ struct ServiceOptionSheet: View {
         } label: { Text("services.option.delete") }
         .buttonStyle(.belloDestructive)
         .accessibilityIdentifier("serviceOption.deleteButton")
+    }
+
+    /// "Price", or "Price, just for you (optional)" when the service never shows its value (E8).
+    private var priceLabel: LocalizedStringKey {
+        PriceCardRules.isJustForYou(display) ? "services.priceCard.priceJustForYou" : "services.priceCard.price"
     }
 
     /// Shown only for a name that is wrong, not for an empty field she has not typed in yet.

@@ -113,7 +113,7 @@ row in the same commit that changes the screen.
 | Booking preview | service previewed | single | grows | menu | row → list | done | n.a. (only picks the sample) | n.a. | |
 | Where you work | country | single | ~250 | `MenuRow` | row → searchable list | done | n.a. | n.a. | |
 | Where you work | who sees it | single | 2 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
-| Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management: Services → Categories (`ServiceCategoriesView`) |
+| Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management: each block's "···" menu in Services (D262) |
 | Service editor | price shown, follow-up | single | fixed 4 / 6 | chips | `MenuRow`s | done | n.a. | n.a. | |
 | Service editor | duration, timing | single | fixed | menus | same | already right | n.a. | n.a. | |
 | Service editor | contraindications | multi | catalog | pushed ✓ list | same | already right | n.a. | n.a. | |

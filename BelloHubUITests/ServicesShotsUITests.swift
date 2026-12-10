@@ -29,6 +29,8 @@ final class ServicesShotsUITests: XCTestCase {
         app.tapButton("services.addButton")
         app.tapButton("services.add.service")
         app.type("Laser hair removal", intoField: "serviceEditor.nameField")
+        app.scrollToAndTap("serviceEditor.addToMenu")
+        app.tapButton("serviceEditor.addTo.options")
         for (name, price) in [("Underarm", "60"), ("Upper lip", "40"), ("Full legs", "150")] {
             app.scrollToAndTap("serviceEditor.addOptionButton")
             app.type(name, intoField: "serviceOption.nameField")

@@ -44,4 +44,45 @@ struct ServicesListRulesTests {
         #expect(moved.map(\.name) == ["Drain", "D", "A", "B", "C", "Gel"])
         #expect(moved.map(\.position) == [0, 1, 2, 3, 4, 5])
     }
+
+    @Test("Blocks follow her category order, with an empty category as its own block")
+    func sections() {
+        let blocks = ServiceCategoryBlocks.blocks(of: services, order: nil)
+        let sections = ServicesListRules.sections(blocks, categories: ["Body", "Hands", "Face", "Nails"])
+        #expect(sections.map(\.categoryName) == ["Body", "Hands", "Face", "Nails"])
+        #expect(sections[1] == .emptyCategory("Hands"))
+        #expect(ServicesListRules.showsTitles(sections))
+    }
+
+    @Test("Blocks of no category stay after her categories; one block alone has no title")
+    func uncategorized() {
+        let loose = [Service(name: "Loose", durationMinutes: 30)]
+        let blocks = ServiceCategoryBlocks.blocks(of: loose + [makeService("A", "Face", position: 1)], order: nil)
+        let sections = ServicesListRules.sections(blocks, categories: ["Face"])
+        #expect(sections.first?.categoryName == "Face")
+        #expect(sections.count == 2)
+        let single = ServicesListRules.sections(ServiceCategoryBlocks.blocks(of: loose, order: nil), categories: [])
+        #expect(!ServicesListRules.showsTitles(single))
+    }
+
+    @Test("The add-ons block closes like a block of services, and opens with See all")
+    func addOns() {
+        let blocks = ServiceCategoryBlocks.blocks(of: services, order: nil)
+        let addOns = (0..<5).map { AddOn(id: UUID(), name: "\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0) }
+        #expect(ServicesListRules.visibleAddOns(addOns, among: blocks, opened: [], isEditing: false).hidden == 2)
+        let opened: Set<String> = [ServicesListRules.addOnsBlockID]
+        #expect(ServicesListRules.visibleAddOns(addOns, among: blocks, opened: opened, isEditing: false).hidden == 0)
+        let few = ServiceCategoryBlocks.blocks(of: Array(services.prefix(1)), order: nil)
+        #expect(ServicesListRules.visibleAddOns(addOns, among: few, opened: [], isEditing: false).hidden == 0)
+    }
+
+    @Test("The invitation shows while two or more switched-on services wait for a value")
+    func invitation() {
+        let waiting = Service(name: "Glow", durationMinutes: 60, priceDisplay: .show)
+        let alsoWaiting = Service(name: "Peel", durationMinutes: 60, priceDisplay: .startingFrom)
+        let priced = Service(name: "Brows", durationMinutes: 30, priceAmount: 20)
+        let off = Service(name: "Old", durationMinutes: 30, priceDisplay: .show, isActive: false)
+        #expect(ServicesListRules.showsInvitation([waiting, alsoWaiting]))
+        #expect(!ServicesListRules.showsInvitation([waiting, priced, off]))
+    }
 }

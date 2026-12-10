@@ -116,9 +116,12 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
             screen.shot("MA-22", prefix: "services.row.")
-            screen.tap("services.editButton")
-            screen.shot("MA-98", prefix: "services.row.")
-            screen.tap("services.editButton")
+            // Reorder lives in a row's long-press menu (L8); Done in the corner ends it.
+            screen.app.chooseContextMenuItem(
+                "services.reorderAction", englishLabel: "Reorder", on: screen.app.element(withPrefix: "services.row.")
+            )
+            screen.shot("MA-98", "services.doneButton")
+            screen.tap("services.doneButton")
             screen.tap("services.addButton")
             screen.tap("services.add.service")
             screen.shot("MA-23", "serviceEditor.nameField")
@@ -133,9 +136,11 @@ extension PrototypeShotsUITests {
             screen.shot("MA-100", screen.app.buttons.firstMatch, named: "delete the service")
         }
         walk(Self.more) { screen in
+            // The Categories screen is gone (D262): her categories are the form's Category list and each block's menu.
             screen.settings("more.servicesRow")
-            screen.tap("services.categoriesLink")
-            screen.shot("MA-27", prefix: "serviceCategories.")
+            screen.tap(prefix: "services.row.")
+            screen.tap("serviceEditor.categoryRow")
+            screen.shot("MA-27", "serviceEditor.category.list")
         }
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
@@ -145,9 +150,9 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
-            screen.tap("services.addOnsLink")
-            screen.shot("MA-28", "addOns.empty")
-            screen.tap(screen.app.addButton(of: "addOns"), named: "addOns.addButton")
+            // Add-ons are the last block of Services (no screen of their own, so no MA-28): New add-on is in Add.
+            screen.tap("services.addButton")
+            screen.tap("services.add.addOn")
             screen.shot("MA-29", "addOnEditor.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-101", "addOnEditor.minutesMenu")

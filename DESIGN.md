@@ -838,7 +838,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 HealthFormAnswer: one health form's answers (pushed from a health form on Documents or History, Alerts, the send sheet; D173 replaced the "Health and consents" folder). The patch test and record sheets open from Documents, from the answer page (guardian consent) and from the visit's "Before you start" line (`HealthStartSheets`) | `Screens/Health/Answer/` (`HealthFormAnswerView`, `HealthFormAnswerContentView`, `HealthMinorLine`), `Health/Components/HealthAnswersLine`, `Health/Sheets/`, shared header `Screens/Shared/Client/ClientAnswerHeader` | `ClientHealthViewModel` (one owner for the papers, the sheets, the review rule and one form's answers), `PatchTestViewModel`, `ConsentRecordViewModel` | `healthAnswer[.header, .minor, .minor.recordConsent, .answer.<key>, .minorName, .reportedBy, .loading, .error, .missing, .page]`, `patch.*`, `consent.*` (D55, D60, D173) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
-| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*` (`services.duplicates`, `.mergeButton`, `.keepButton`, D211), `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
+| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 add-on form; categories and add-ons are blocks of the list, D262) | `Screens/Services/ServicesView` -> `ServicesContentView` (`Sections/`, `Rows/`), `AddOns/`, `Categories/` (alerts and dialogs) | `ServicesViewModel`, `AddOnsViewModel` | `services.*` (`services.duplicates`, `.mergeButton`, `.keepButton`, D211; `services.addButton`, `services.add.*`, `services.blockMenu.*`, `services.invitation*`), `serviceEditor.*`, `packageEditor.*`, `addOnEditor.*`, `addOns.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
@@ -906,7 +906,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to finish → visit form (fullScreenCover)
-    └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
+    └── More      → MoreTab → MoreView: Business (Services with its category and add-on blocks, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Legal notice,
                      Help; S10), Account (profile card or row → Account → Language and region,
@@ -934,7 +934,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Changes from the prototype (S5)
 
-- **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
+- **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a grey "Switched off" line; add-ons are the last block of Services (D262).
 - **Services by category (D182-D190, canvas servicos-2026-12)**: the list is a native inset list of blocks, one per category, in
   her order (`ServiceCategoryBlocks`): up to 2 blocks all open (a title only with 2), more start closed with 3 rows and
   "See all N" in `roseText`; packages are the last block. Rows are lean (`ServiceRow`): name, then "60 min · $150",
@@ -1823,8 +1823,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 
 ### Smart slots (D56)
 
-- **6.2 ServiceEdit, "Time around the visit"** (`ServiceTimingSection`, right after the basics card; since routine
-  item 10 a disclosure "Extra time (optional)", see below): native menu rows
+- **6.2 ServiceEdit, "Time around the visit"** (`ServiceTimingSection`, "Extra time"; drawn only once the service has
+  some or she adds it from "Add to service", D262 E11): native menu rows
   "Prep before" and "Clean-up after" (None, 5 to 60 min; `serviceEditor.prepMenu`, `serviceEditor.cleanupMenu`), a
   "Processing time" switch with its hint ("You're free while it works…", `serviceEditor.processingToggle`) and, only
   while it is on, "Processing lasts" and "Starts after" (`serviceEditor.processingMenu`,
@@ -1944,9 +1944,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   selected-chip pair; not buttons; one VoiceOver element reading the list), "Also bookable, one tap away: …" in
   `ink2`, and a footnote that notice and window are not applied. Empty: "No free times…"; no hours: "Add your
   working hours…". Recomputed on the phone at each change.
-- **6.2 Service editor**: "Extra time (optional)" is a native `DisclosureGroup` (`serviceEditor.timingDisclosure`),
-  closed unless the service has prep, clean-up or processing; under the card, the owner's example ("a 75-minute
-  color with 30 minutes of processing lets you fit a 20-minute bangs trim inside it").
+- **6.2 Service editor**: "Extra time" is drawn only when the service has prep, clean-up or processing, or she added it
+  from "Add to service" (`serviceEditor.addToMenu`); its Remove (`serviceEditor.timing.remove`) clears it (D262 E11).
 - **5.8 Camera, framing reference**: see "5.8 Camera" below (D143). Evaluation of the framing reference:
   `docs/agent-notes/photo-framing.md`.
 - No new tokens and no new text/background pairs (every pair above is an existing measured one).
@@ -2622,7 +2621,7 @@ of a list she may have scrolled away from. Previews and tests without a toast se
   was confirmed, so no Undo. A failed save keeps the sheet open with its problem toast. The closing-hours review
   closes only when the hours were saved ("Hours saved · booked visits stay"; "Couldn't save your hours" otherwise).
   When her booked visits cannot be read, the change is not saved blind: "Couldn't check your booked visits", Try again.
-- **Services (6.1) and Add-ons (6.3)**: "Service saved" / "Add-on saved" after the form; a confirmed delete says
+- **Services (6.1) and add-ons (6.3, a block of Services)**: "Service saved" / "Add-on saved" after the form; a confirmed delete says
   "Service deleted" ("· booked visits stay" when visits use it) or "Add-on deleted", no Undo. List switches, drags and
   deletes that fail are problem toasts with Try again; inside the form the error stays in the form. The delete dialog
   says "We couldn't check your booked visits…" when the count could not be read, instead of reading as none.
@@ -2814,6 +2813,41 @@ One screen, native skeleton, the brand on top. From top to bottom:
   option of brow shaping. The row's line says "6 options" (`onb.services.options`) instead of the minutes. Option
   names live in `service-names-*.json` `options`; the saved service gets each option with its own id and order.
 
+### Services list and editor (D256-D262, canvas `servicos-editor-2026-12`, 2026-12-10)
+
+- **6.1 list (L1-L14)**: one native `List` (inset grouped) over the mist. The corner holds one native "Add" menu
+  (`services.addButton`): New service, New package (once she has a service), New add-on (with a subtitle), New
+  category (`services.add.service`, `.package`, `.addOn`, `.category`). It replaced Edit and "+". Reorder is in each
+  row's long-press menu (`services.reorderAction`, after Move up/down and before the swipe's twins); while reordering the
+  corner shows Done (`services.doneButton`) and nothing else.
+- **Blocks**: her categories in her order, then no category, then packages, then add-ons. Titles show with more than one
+  block (D181). Each of her categories has a "···" native menu (`ServiceBlockHeader`, `services.blockMenu.<block id>`):
+  New service here, Rename, Move up, Move down, Delete category (the C4 dialog). The same actions are named actions of the
+  heading for VoiceOver. A category with no service is its own block with "No services yet" and Add service (L12,
+  `services.emptyCategory.addButton.<key>`). With one category, rename and delete live in the form's Category list (C5).
+  The Categories screen is gone.
+- **Rows** (`ServiceRow`, at most three lines): the name, then "30 min · $60" from `ServicePriceLine`, then either the
+  amber "No price" chip (`ValueMissingChip`, when `ServiceValue.isMissing`) or a grey "Switched off" line. There are no
+  badges. A row with the chip opens the form with the price field in focus (E3, `ServiceEditorMode.opening`).
+- **Add-ons block** (last): rows read "Henna · +15 min · +$25 · with Brows" (`AddOnLine`, `AddOnRow`). The 30-add-on note
+  goes under the block title. Each row opens the add-on form (A1); swipe or long press switches it off or on, deletes or
+  moves it. The Add-ons screen is gone; the Products row lives only in More.
+- **Invitation (L3)**: while two or more switched-on services wait for a value, a card on top says "Your services came
+  with the basics" with "Set prices" (`services.invitation.setPricesButton`, `ServicesContentView.onSetPrices`).
+- **Price card (E1-E8, P1, `Screens/Shared/Pricing/PriceCard`)**: one card for services, packages and options. It holds
+  Price (prompt "$0" in her currency; the chip beside it while it waits), then "How it shows on your page" (Show price,
+  From, On request, Don't show; `.priceModeMenu`), then the live line "Clients see: …" (`.priceLine`,
+  `PriceCardRules`). An empty value in a shown mode says the page leaves the service out until it has one. With On
+  request or Don't show the label reads "Price · just for you (optional)" and the value is never sent. Errors stay inside
+  the card. With options the value is the cheapest option's, read-only, and the menu has no "Show price" (E7).
+- **6.2 form**: name; the price card; length and category; Options and Extra time only when the service has them or she
+  adds them from "Add to service" (each with Remove); Suggested; "Follow-up and care" (follow-up, photos, patch test,
+  Contraindications as a row value "A, B +2"). Save sits in the corner (`ToolbarConfirmButton`). Cancel with changes asks
+  natively (E14). Deleting a service with future visits offers "Switch off instead" (E16, `<id>.switchOff`). The
+  package form (P1/P2) and the add-on form (A1, with its "On your page" line) follow the same pattern.
+- **Choosers (N1)**: the service chooser shows her own price words: a value kept under "Don't show" shows, a service
+  with no value shows only its time, and it never warns about price.
+
 ### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
 
 **D220 (2026-12-09):** from Forms the sheet asks only "Who is it for?" (`FormSendClientStep`, with the line saying her chat opens) and picking her sends at once; from the record there is no "To"/"Change" row (`FormSendContext`). Once her chat opened, or she shared, the sheet closes: the link's status shows only while the share sheet is up, for a link already open, or when opened from a link.
@@ -2911,13 +2945,13 @@ state, error with retry; precedence is one rule in `ScreenPhase`). An empty day 
 Every `.centeredOnScreen()` state floats on the mist (D166), once: a screen already on the mist keeps its own; the black
 camera and the storage screen stay without it. A sheet starts on its own page (`belloSheet` turns `isOnMist` off).
 When the empty, missing or error state is the whole screen it sits in `CenteredScreen` (2026-11-29, owner's Proposal A for
-the Clients tab): Clients (empty and error), Services' add-ons, products, tags, categories and choice lists, Alerts and
+the Clients tab): Clients (empty and error), products, tags and choice lists, Alerts and
 Follow-ups with nothing to show (their notice or requests row stays on top), the waitlist with nobody waiting, block
 list, Reschedule not found, booking and reschedule requests that are gone, the record, visit, client and appointment
 "missing" and error states, the camera unavailable or denied, the storage screen, the photo viewers and the Calendar's day
 off with nothing booked (under the day header; its `EmptyState` uses the neutral artwork, a day off being neither good nor
 bad news, with "Book anyway" secondary and "Change working days" tertiary). Services keeps its
-empty state inline, above the add-ons and products rows, with the mist behind the screen while it is empty. The Clients empty list (canvas Cv-B "CL-02") offers its ways to
+empty state inline, on the mist it always has (D262). The Clients empty list (canvas Cv-B "CL-02") offers its ways to
 start as one card of rows (`EmptyStateAction.choice`, drawn as `SettingsRow`s): "Import clients" with the "Fastest"
 badge, "Add client" (both with her term), then "Share your link" when she has a booking link; under the card, "We only
 read the contacts you choose." While it is empty the toolbar shows only the +.

@@ -79,38 +79,6 @@
    "حذف «%@»؟"
   ],
   [
-   "addOns.dismiss",
-   "Button of the save-error notice: close it.",
-   "Dismiss",
-   "Fechar",
-   "Fechar",
-   "Cerrar",
-   "Cerrar",
-   "Chiudi",
-   "Fermer",
-   "Schließen",
-   "Kapat",
-   "Tutup",
-   "बंद करें",
-   "إغلاق"
-  ],
-  [
-   "addOns.editor.add",
-   "Primary button of the new-add-on form. Same words as addOns.editor.save, as the service and package editors save with one button.",
-   "Save add-on",
-   "Salvar adicional",
-   "Guardar extra",
-   "Guardar adicional",
-   "Guardar complemento",
-   "Salva extra",
-   "Enregistrer le supplément",
-   "Zusatzleistung speichern",
-   "Ek hizmeti kaydet",
-   "Simpan tambahan",
-   "अतिरिक्त सेवा सहेजें",
-   "حفظ الإضافة"
-  ],
-  [
    "addOns.editor.addTitle",
    "Title of the new-add-on form.",
    "New add-on",
@@ -175,22 +143,6 @@
    "المدة"
   ],
   [
-   "addOns.editor.nameHint",
-   "Under the add-on fields.",
-   "Offered with every service.",
-   "Oferecido em todos os serviços.",
-   "Disponível em todos os serviços.",
-   "Se ofrece con todos los servicios.",
-   "Se ofrece con todos los servicios.",
-   "Disponibile con tutti i servizi.",
-   "Proposé avec toutes les prestations.",
-   "Wird bei jeder Leistung angeboten.",
-   "Her hizmette sunulur.",
-   "Ditawarkan di setiap layanan.",
-   "हर सेवा के साथ उपलब्ध।",
-   "تُعرض مع كل خدمة."
-  ],
-  [
    "addOns.editor.namePrompt",
    "Placeholder of the add-on name field.",
    "Add-on name",
@@ -205,54 +157,6 @@
    "Nama tambahan",
    "अतिरिक्त सेवा का नाम",
    "اسم الإضافة"
-  ],
-  [
-   "addOns.editor.save",
-   "Primary button of the edit-add-on form.",
-   "Save add-on",
-   "Salvar adicional",
-   "Guardar extra",
-   "Guardar adicional",
-   "Guardar complemento",
-   "Salva extra",
-   "Enregistrer le supplément",
-   "Zusatzleistung speichern",
-   "Ek hizmeti kaydet",
-   "Simpan tambahan",
-   "अतिरिक्त सेवा सहेजें",
-   "حفظ الإضافة"
-  ],
-  [
-   "addOns.empty.message",
-   "Empty state message of the Add-ons screen.",
-   "Extras clients pick when they book, like a brow tint.",
-   "Extras que o cliente escolhe ao agendar, como henna.",
-   "Extras que o cliente escolhe ao marcar, como uma massagem às mãos.",
-   "Extras que el cliente elige al reservar, como un tinte de cejas.",
-   "Extras que el cliente elige al reservar, como un tinte de cejas.",
-   "Extra che il cliente sceglie quando prenota, come la tinta sopracciglia.",
-   "Des suppléments à choisir en réservant, comme une teinture des sourcils.",
-   "Extras zum Dazubuchen, etwa eine Augenbrauenfärbung.",
-   "Randevu alırken seçilen ekstralar, örneğin kaş boyası.",
-   "Ekstra yang dipilih klien saat memesan, misalnya pewarnaan alis.",
-   "क्लाइंट बुकिंग के समय इन्हें चुनते हैं, जैसे भौं की टिंटिंग।",
-   "إضافات يختارها العملاء عند الحجز، مثل صبغ الحاجبين."
-  ],
-  [
-   "addOns.empty.title",
-   "Empty state title of the Add-ons screen.",
-   "No add-ons yet",
-   "Nenhum adicional ainda",
-   "Ainda sem extras",
-   "Aún no hay adicionales",
-   "Todavía no hay complementos",
-   "Ancora nessun extra",
-   "Aucun supplément pour l'instant",
-   "Noch keine Zusatzleistungen",
-   "Henüz ek hizmet yok",
-   "Belum ada tambahan",
-   "अभी कोई अतिरिक्त सेवा नहीं",
-   "لا توجد إضافات بعد"
   ],
   [
    "addOns.error.load",
@@ -303,22 +207,6 @@
    "تعذّر حفظ التغيير. يُرجى التحقق من سعة التخزين في iPhone والمحاولة مرة أخرى."
   ],
   [
-   "addOns.footer",
-   "Footnote under the add-on list.",
-   "Clients see the prices; nothing is charged in the app.",
-   "Os clientes veem os preços; nada é cobrado no app.",
-   "Os clientes veem os preços; nada é cobrado na app.",
-   "Tus clientes ven los precios; en la app no se cobra nada.",
-   "Tus clientes ven los precios; en la app no se cobra nada.",
-   "I clienti vedono i prezzi; nell’app non si addebita nulla.",
-   "Vos clients voient les prix ; rien n’est facturé dans l’app.",
-   "Deine Kundschaft sieht die Preise. In der App wird nichts abgerechnet.",
-   "Müşteriler fiyatları görür; uygulamada ödeme alınmaz.",
-   "Klien melihat harganya; tidak ada yang ditagih di aplikasi.",
-   "क्लाइंट कीमतें देखते हैं; ऐप में कुछ भी चार्ज नहीं होता।",
-   "يرى العملاء الأسعار، ولا يُحصَّل أي مبلغ داخل التطبيق."
-  ],
-  [
    "addOns.new",
    "Row and button: add a new add-on.",
    "New add-on",
@@ -333,70 +221,6 @@
    "Tambahan baru",
    "नई अतिरिक्त सेवा",
    "إضافة جديدة"
-  ],
-  [
-   "addOns.preview.chip",
-   "A chip in the client's-side card: add-on name and its extra time. %1$@ is the name, %2$@ the time such as 15 min.",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@",
-   "%1$@ +%2$@"
-  ],
-  [
-   "addOns.preview.message",
-   "Text of the card that shows the client's side of the add-ons.",
-   "They add extras to the service and see the new time and price.",
-   "Eles somam extras ao serviço e já veem o novo tempo e preço.",
-   "Juntam extras ao serviço e veem logo o novo tempo e preço.",
-   "Agregan extras al servicio y ven el nuevo tiempo y precio.",
-   "Añaden extras al servicio y ven el nuevo tiempo y precio.",
-   "Aggiungono extra al servizio e vedono subito nuova durata e prezzo.",
-   "Ils ajoutent des suppléments et voient la nouvelle durée et le nouveau prix.",
-   "Die Kundschaft wählt Extras dazu und sieht gleich neue Dauer und Preis.",
-   "Hizmete ekstra eklerler ve yeni süre ve fiyatı görürler.",
-   "Mereka menambah ekstra dan langsung melihat waktu serta harga barunya.",
-   "वे अतिरिक्त सेवाएँ जोड़ते हैं और नया समय और नई कीमत देखते हैं।",
-   "يضيفون ما يريدون ويرون المدة والسعر الجديدين."
-  ],
-  [
-   "addOns.preview.title",
-   "Title of the sage card that shows the client's side of the add-ons.",
-   "What clients see",
-   "O que os clientes veem",
-   "O que os clientes veem",
-   "Lo que ven los clientes",
-   "Lo que ven los clientes",
-   "Cosa vedono i clienti",
-   "Ce que voient les clients",
-   "Das sieht die Kundschaft",
-   "Müşterilerin gördüğü",
-   "Yang dilihat klien",
-   "क्लाइंट क्या देखते हैं",
-   "ما يراه العملاء"
-  ],
-  [
-   "addOns.retry",
-   "Button of the error notice: read the add-ons again.",
-   "Try again",
-   "Tentar novamente",
-   "Tentar de novo",
-   "Reintentar",
-   "Reintentar",
-   "Riprova",
-   "Réessayer",
-   "Erneut versuchen",
-   "Tekrar dene",
-   "Coba lagi",
-   "फिर कोशिश करें",
-   "إعادة المحاولة"
   ],
   [
    "addOns.row.extra",
@@ -429,22 +253,6 @@
    "Membuka tambahan untuk diubah.",
    "अतिरिक्त सेवा को बदलने के लिए खोलता है।",
    "يفتح الإضافة لتعديلها."
-  ],
-  [
-   "addOns.subtitle",
-   "Line under the title of the Add-ons screen.",
-   "Extras clients can add when they book.",
-   "Extras que os clientes podem adicionar ao agendar.",
-   "Extras que os clientes podem acrescentar ao marcar.",
-   "Extras que tus clientes pueden agregar al reservar.",
-   "Extras que tus clientes pueden añadir al reservar.",
-   "Extra che i clienti possono aggiungere quando prenotano.",
-   "Des suppléments que vos clients ajoutent en réservant.",
-   "Extras, die deine Kundschaft beim Buchen dazubuchen kann.",
-   "Müşterilerin randevu alırken ekleyebileceği ekstralar.",
-   "Tambahan yang bisa dipilih klien saat memesan.",
-   "अतिरिक्त चीज़ें जो क्लाइंट बुकिंग के समय जोड़ सकते हैं।",
-   "إضافات يمكن للعملاء اختيارها عند الحجز."
   ],
   [
    "addOns.title",
@@ -1535,93 +1343,6 @@
    "قالب العناية"
   ],
   [
-   "services.badge.aftercare",
-   "Badge under a service: aftercare is shared after the visit.",
-   "Aftercare",
-   "Cuidados pós-atendimento",
-   "Cuidados pós-tratamento",
-   "Cuidados posteriores",
-   "Cuidados posteriores",
-   "Indicazioni post-trattamento",
-   "Conseils après-soin",
-   "Nachsorge",
-   "Bakım sonrası",
-   "Perawatan lanjutan",
-   "बाद की देखभाल",
-   "العناية اللاحقة"
-  ],
-  [
-   "services.badge.contraindications",
-   "Badge under a service: how many contraindications it warns about. %lld is the number.",
-   {
-    "one": "%lld contraindication",
-    "other": "%lld contraindications"
-   },
-   {
-    "one": "%lld contraindicação",
-    "other": "%lld contraindicações"
-   },
-   {
-    "one": "%lld contraindicação",
-    "other": "%lld contraindicações"
-   },
-   {
-    "one": "%lld contraindicación",
-    "other": "%lld contraindicaciones"
-   },
-   {
-    "one": "%lld contraindicación",
-    "other": "%lld contraindicaciones"
-   },
-   {
-    "one": "%lld controindicazione",
-    "other": "%lld controindicazioni"
-   },
-   {
-    "one": "%lld contre-indication",
-    "other": "%lld contre-indications"
-   },
-   {
-    "one": "%lld Kontraindikation",
-    "other": "%lld Kontraindikationen"
-   },
-   {
-    "one": "%lld kontrendikasyon",
-    "other": "%lld kontrendikasyon"
-   },
-   {
-    "other": "%lld kontraindikasi"
-   },
-   {
-    "one": "%lld सावधानी",
-    "other": "%lld सावधानियाँ"
-   },
-   {
-    "zero": "بلا موانع استعمال",
-    "one": "مانع استعمال واحد",
-    "two": "مانعا استعمال",
-    "few": "%lld موانع استعمال",
-    "many": "%lld مانع استعمال",
-    "other": "%lld مانع استعمال"
-   }
-  ],
-  [
-   "services.badge.followUp",
-   "Badge under a service: follow-up after this long. %@ is a duration such as 4 wk.",
-   "Follow-up %@",
-   "Retorno em %@",
-   "Seguimento em %@",
-   "Seguimiento en %@",
-   "Seguimiento en %@",
-   "Richiamo dopo %@",
-   "Suivi après %@",
-   "Folgetermin nach %@",
-   "Takip: %@",
-   "Tindak lanjut %@",
-   "फ़ॉलो-अप: %@",
-   "متابعة بعد %@"
-  ],
-  [
    "services.badge.inactive",
    "Badge on a service that is switched off.",
    "Switched off",
@@ -1638,38 +1359,6 @@
    "متوقفة"
   ],
   [
-   "services.badge.patchTest",
-   "Badge under a service: a patch test is asked before the first visit.",
-   "Patch test",
-   "Teste de alergia",
-   "Teste de alergia",
-   "Prueba de alergia",
-   "Prueba de alergia",
-   "Patch test",
-   "Test cutané",
-   "Allergietest",
-   "Alerji testi",
-   "Uji alergi",
-   "एलर्जी टेस्ट",
-   "اختبار الحساسية"
-  ],
-  [
-   "services.badge.photos",
-   "Badge under a service: reminds her to take before and after photos.",
-   "Photos",
-   "Fotos",
-   "Fotografias",
-   "Fotos",
-   "Fotos",
-   "Foto",
-   "Photos",
-   "Fotos",
-   "Fotoğraflar",
-   "Foto",
-   "तस्वीरें",
-   "صور"
-  ],
-  [
    "services.category.name",
    "Label of the field where she types a new category.",
    "New category",
@@ -1684,38 +1373,6 @@
    "Kategori baru",
    "नई श्रेणी",
    "فئة جديدة"
-  ],
-  [
-   "services.contra.change",
-   "Row that opens the contraindication picker when some are chosen.",
-   "Change",
-   "Alterar",
-   "Alterar",
-   "Cambiar",
-   "Cambiar",
-   "Modifica",
-   "Modifier",
-   "Ändern",
-   "Değiştir",
-   "Ubah",
-   "बदलें",
-   "تغيير"
-  ],
-  [
-   "services.contra.choose",
-   "Row that opens the contraindication picker when none is chosen.",
-   "Choose what to warn about",
-   "Escolher sobre o que avisar",
-   "Escolher sobre o que avisar",
-   "Elegir de qué avisar",
-   "Elegir de qué avisar",
-   "Scegli di cosa avvisare",
-   "Choisir ce qui déclenche un avertissement",
-   "Auswählen, wovor gewarnt wird",
-   "Neyle ilgili uyarılacağını seçin",
-   "Pilih hal yang diberi peringatan",
-   "चुनें कि किस पर चेतावनी मिले",
-   "اختيار ما يستحق التحذير"
   ],
   [
    "services.contra.group.client",
@@ -1990,38 +1647,6 @@
    "يلزم إدخال السعر كرقم."
   ],
   [
-   "services.editor.priceVisibility",
-   "Label of the choices for how the price shows on her booking page.",
-   "Price on your booking page",
-   "Preço na sua página de agendamento",
-   "Preço na sua página de marcações",
-   "Precio en tu página de reservas",
-   "Precio en tu página de reservas",
-   "Prezzo sulla tua pagina di prenotazione",
-   "Prix sur votre page de réservation",
-   "Preis auf deiner Buchungsseite",
-   "Randevu sayfanızdaki fiyat",
-   "Harga di halaman pemesanan kamu",
-   "आपके बुकिंग पेज पर कीमत",
-   "السعر في صفحة الحجز"
-  ],
-  [
-   "services.editor.save",
-   "Primary button of the service form.",
-   "Save service",
-   "Salvar serviço",
-   "Guardar serviço",
-   "Guardar servicio",
-   "Guardar servicio",
-   "Salva servizio",
-   "Enregistrer la prestation",
-   "Leistung speichern",
-   "Hizmeti kaydet",
-   "Simpan layanan",
-   "सेवा सहेजें",
-   "حفظ الخدمة"
-  ],
-  [
    "services.empty.message",
    "Empty state message of the Services screen.",
    "Add what you offer: length, price and follow-up.",
@@ -2118,70 +1743,6 @@
    "تعذّر حفظ التغيير. يُرجى التحقق من سعة التخزين في iPhone والمحاولة مرة أخرى."
   ],
   [
-   "services.link.addOns",
-   "Row on the Services screen that opens the add-ons.",
-   "Add-ons",
-   "Adicionais",
-   "Extras",
-   "Adicionales",
-   "Complementos",
-   "Extra",
-   "Suppléments",
-   "Zusatzleistungen",
-   "Ek hizmetler",
-   "Tambahan",
-   "अतिरिक्त सेवाएँ",
-   "الإضافات"
-  ],
-  [
-   "services.link.addOns.subtitle",
-   "Line under the Add-ons row of the Services screen.",
-   "Extras clients can add to a visit",
-   "Extras que os clientes podem somar ao atendimento",
-   "Extras que os clientes podem juntar ao atendimento",
-   "Extras que los clientes pueden sumar a la cita",
-   "Extras que los clientes pueden añadir a la cita",
-   "Extra che i clienti possono aggiungere alla visita",
-   "Suppléments que les clients peuvent ajouter à un rendez-vous",
-   "Extras, die Kundschaft zu einem Termin dazubuchen kann",
-   "Müşterilerin randevuya ekleyebileceği ekstralar",
-   "Tambahan yang bisa dipilih klien untuk kunjungan",
-   "अतिरिक्त चीज़ें जो क्लाइंट विज़िट में जोड़ सकते हैं",
-   "إضافات يمكن للعملاء إضافتها إلى الزيارة"
-  ],
-  [
-   "services.link.products",
-   "Row on the Services screen that opens the products.",
-   "Products",
-   "Produtos",
-   "Produtos",
-   "Productos",
-   "Productos",
-   "Prodotti",
-   "Produits",
-   "Produkte",
-   "Ürünler",
-   "Produk",
-   "उत्पाद",
-   "المنتجات"
-  ],
-  [
-   "services.link.products.subtitle",
-   "Line under the Products row of the Services screen.",
-   "What you use and recommend",
-   "O que você usa e indica",
-   "O que usa e recomenda",
-   "Lo que usas y recomiendas",
-   "Lo que usas y recomiendas",
-   "Ciò che usi e consigli",
-   "Ce que vous utilisez et recommandez",
-   "Was du verwendest und empfiehlst",
-   "Kullandığınız ve önerdiğiniz ürünler",
-   "Yang kamu pakai dan rekomendasikan",
-   "जो आप इस्तेमाल करते हैं और सुझाते हैं",
-   "المنتجات المستخدمة والموصى بها"
-  ],
-  [
    "services.patch.hint",
    "Under the patch-test switch. %@ is how long before, such as 48 hr.",
    "Ask new clients for a patch test at least %@ ahead",
@@ -2246,22 +1807,6 @@
    "ابتداءً من %@"
   ],
   [
-   "services.price.hidden",
-   "A service whose price she hides on her booking page.",
-   "Price hidden",
-   "Preço oculto",
-   "Preço oculto",
-   "Precio oculto",
-   "Precio oculto",
-   "Prezzo nascosto",
-   "Prix masqué",
-   "Preis ausgeblendet",
-   "Fiyat gizli",
-   "Harga disembunyikan",
-   "कीमत छिपी है",
-   "السعر مخفي"
-  ],
-  [
    "services.price.onRequest",
    "A service price shown as 'on request'.",
    "On request",
@@ -2276,70 +1821,6 @@
    "Sesuai permintaan",
    "पूछने पर",
    "عند الطلب"
-  ],
-  [
-   "services.priceMode.hide",
-   "Price visibility choice: do not show the price.",
-   "Hide price",
-   "Ocultar preço",
-   "Ocultar preço",
-   "Ocultar precio",
-   "Ocultar precio",
-   "Nascondi prezzo",
-   "Masquer le prix",
-   "Preis ausblenden",
-   "Fiyatı gizle",
-   "Sembunyikan harga",
-   "कीमत छिपाएँ",
-   "إخفاء السعر"
-  ],
-  [
-   "services.priceMode.onRequest",
-   "Price visibility choice: say the price is on request.",
-   "Price on request",
-   "Preço sob consulta",
-   "Preço sob consulta",
-   "Precio bajo consulta",
-   "Precio bajo consulta",
-   "Prezzo su richiesta",
-   "Prix sur demande",
-   "Preis auf Anfrage",
-   "Fiyat sorulunca",
-   "Harga sesuai permintaan",
-   "कीमत पूछने पर",
-   "السعر عند الطلب"
-  ],
-  [
-   "services.priceMode.show",
-   "Price visibility choice: show the price.",
-   "Show price",
-   "Mostrar preço",
-   "Mostrar preço",
-   "Mostrar precio",
-   "Mostrar precio",
-   "Mostra prezzo",
-   "Afficher le prix",
-   "Preis anzeigen",
-   "Fiyatı göster",
-   "Tampilkan harga",
-   "कीमत दिखाएँ",
-   "إظهار السعر"
-  ],
-  [
-   "services.priceMode.startingFrom",
-   "Price visibility choice: show the price as a starting price.",
-   "Starting from",
-   "A partir de",
-   "A partir de",
-   "Desde",
-   "Desde",
-   "A partire da",
-   "À partir de",
-   "Ab",
-   "Başlangıç fiyatı",
-   "Mulai dari",
-   "से शुरू",
-   "ابتداءً من"
   ],
   [
    "services.retry",

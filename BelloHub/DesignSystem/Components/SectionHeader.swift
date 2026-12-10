@@ -44,6 +44,16 @@ struct SectionHeader: View {
     var identifier: String?
     /// The title opens something (a visit's photos open the visit): a button with a chevron.
     var opening: Opening?
+    /// What the section's own menu does, as named actions on the title, so VoiceOver's actions rotor, Switch Control and
+    /// Voice Control reach them from the heading without finding the menu (a block's "···" in Services, L13).
+    var titleActions: [TitleAction] = []
+
+    /// One named action of the title.
+    struct TitleAction: Identifiable {
+        let id: String
+        let title: Text
+        let perform: () -> Void
+    }
 
     /// What the title opens, and what VoiceOver says about it.
     struct Opening {
@@ -119,6 +129,11 @@ struct SectionHeader: View {
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityActions {
+                ForEach(titleActions) { action in
+                    Button(action: action.perform) { action.title }
+                }
+            }
     }
 
     @ViewBuilder

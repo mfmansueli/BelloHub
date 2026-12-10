@@ -45,9 +45,18 @@ struct CategoryOrderRulesTests {
 
     @Test("Moving, renaming and removing")
     func changes() {
-        #expect(CategoryOrderRules.moving(["A", "B", "C"], from: [2], to: 0) == ["C", "A", "B"])
+        #expect(CategoryOrderRules.moving("c", by: -1, in: ["A", "B", "C"]) == ["A", "C", "B"])
+        #expect(CategoryOrderRules.moving("A", by: 1, in: ["A", "B", "C"]) == ["B", "A", "C"])
         #expect(CategoryOrderRules.renaming("B", to: "Body", in: ["A", "B"]) == ["A", "Body"])
         #expect(CategoryOrderRules.renaming("B", to: "a", in: ["A", "B"]) == ["A"])
         #expect(CategoryOrderRules.removing("b", from: ["A", "B"]) == ["A"])
+    }
+
+    @Test("The block menu cannot move the first category up, the last down, or one she does not have")
+    func movingAtTheEnds() {
+        #expect(CategoryOrderRules.moving("A", by: -1, in: ["A", "B"]) == nil)
+        #expect(CategoryOrderRules.moving("B", by: 1, in: ["A", "B"]) == nil)
+        #expect(CategoryOrderRules.moving("Nails", by: 1, in: ["A", "B"]) == nil)
+        #expect(CategoryOrderRules.moving("A", by: 0, in: ["A", "B"]) == nil)
     }
 }

@@ -86,4 +86,13 @@ struct ContraindicationOptionsTests {
         #expect(ContraindicationOptions.toggling("minor", in: ["pregnancy", "minor"]) == ["pregnancy"])
         #expect(ContraindicationOptions.toggling("minor", in: []) == ["minor"])
     }
+
+    @Test("The form's row shows the first two names and how many more")
+    func rowValue() {
+        #expect(ContraindicationOptions.rowValue([]) == nil)
+        let one = ContraindicationOptions.rowValue(["Pregnancy"])
+        #expect(one?.names == ["Pregnancy"] && one?.more == 0)
+        let four = ContraindicationOptions.rowValue(["A", "B", "C", "D"])
+        #expect(four?.names == ["A", "B"] && four?.more == 2)
+    }
 }

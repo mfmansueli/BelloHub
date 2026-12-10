@@ -5,11 +5,15 @@
 
 import Foundation
 
-/// The Categories screen (D182): her categories in her order, add, reorder, rename and delete. The writes themselves
-/// live in `ServicesViewModel`, next to the state they change.
+/// Her categories (D182, D262): in her order, added from Add, moved, renamed and deleted from each block's "···" menu
+/// (or, with one category, from the editor's category list, C5). The writes themselves live in `ServicesViewModel`,
+/// next to the state they change.
 extension ServicesViewModel {
-    /// Her categories in her order, one she made with no service yet included: the rows of the Categories screen.
+    /// Her categories in her order, one she made with no service yet included.
     var categories: [String] { CategoryOrderRules.names(of: services, order: categoryOrder) }
+
+    /// The blocks of the list, an empty category in its place (L12).
+    var sections: [ServicesListSection] { ServicesListRules.sections(blocks, categories: categories) }
 
     /// Adds a category at the end of her order (D182). Returns its name; nil for an empty name, one she has, or a
     /// write that failed (which says so).
@@ -19,19 +23,22 @@ extension ServicesViewModel {
         return await writeCategoryOrder(added) ? name : nil
     }
 
-    /// Entry point for the drag handles of the Categories screen; `moveCategoryAsync` is what tests await.
-    func moveCategory(from source: IndexSet, to destination: Int) {
-        Task { await moveCategoryAsync(from: source, to: destination) }
+    /// Whether the "···" menu can move `category` one place (`offset` -1 up, +1 down).
+    func canMoveCategory(_ category: String, by offset: Int) -> Bool {
+        CategoryOrderRules.moving(category, by: offset, in: categories) != nil
     }
 
-    func moveCategoryAsync(from source: IndexSet, to destination: Int) async {
-        let after = CategoryOrderRules.moving(categories, from: source, to: destination)
-        guard after != categories else { return }
+    /// Entry point for Move up / Move down of a block's "···" menu; `moveCategoryAsync` is what tests await.
+    func moveCategory(_ category: String, by offset: Int) {
+        Task { await moveCategoryAsync(category, by: offset) }
+    }
+
+    func moveCategoryAsync(_ category: String, by offset: Int) async {
+        guard let after = CategoryOrderRules.moving(category, by: offset, in: categories) else { return }
         _ = await writeCategoryOrder(after)
     }
 
-    /// How many of her services are in `category`: a row of the Categories screen and "N services will have no
-    /// category".
+    /// How many of her services are in `category`: a block's count and "N services will have no category".
     func serviceCount(in category: String) -> Int {
         ServiceCategoryRules.count(of: category, among: services)
     }

@@ -50,12 +50,20 @@ struct ServicesViewModelOrderTests {
         let loaded = await makeLoaded()
         let model = loaded.model
         let store = loaded.store
-        await model.moveCategoryAsync(from: [1], to: 0)
+        await model.moveCategoryAsync("Body", by: -1)
         #expect(store.categoryOrder == ["Body", "Face"])
         #expect(model.blocks.map(\.categoryName) == ["Body", "Face"])
     }
 
-    @Test("A new category waits for its first service at the end")
+    @Test("The block menu says when a category can move")
+    func canMove() async {
+        let model = await makeLoaded().model
+        #expect(!model.canMoveCategory("Face", by: -1))
+        #expect(model.canMoveCategory("Face", by: 1))
+        #expect(!model.canMoveCategory("Body", by: 1))
+    }
+
+    @Test("A new category waits for its first service at the end, as an empty block")
     func addCategory() async {
         let loaded = await makeLoaded()
         let model = loaded.model
@@ -65,6 +73,7 @@ struct ServicesViewModelOrderTests {
         #expect(model.categories == ["Face", "Body", "Nails"])
         #expect(model.serviceCount(in: "Nails") == 0)
         #expect(store.categoryOrder == ["Face", "Body", "Nails"])
+        #expect(model.sections.last == .emptyCategory("Nails"))
         #expect(await model.addCategory("nails") == nil)
     }
 
@@ -74,7 +83,7 @@ struct ServicesViewModelOrderTests {
         let model = loaded.model
         let store = loaded.store
         store.failsSaving = true
-        await model.moveCategoryAsync(from: [1], to: 0)
+        await model.moveCategoryAsync("Body", by: -1)
         #expect(model.categories == ["Face", "Body"])
         #expect(model.saveErrorMessage != nil)
     }

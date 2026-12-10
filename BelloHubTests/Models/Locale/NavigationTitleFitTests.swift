@@ -70,7 +70,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
-        "serviceCategories.title", "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.fillField.title", "clientRecord.remember.note",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 

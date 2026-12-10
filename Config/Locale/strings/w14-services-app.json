@@ -237,22 +237,6 @@
       "الباقات"
     ],
     [
-      "services.link.categories.order",
-      "Services list: line under the 'Categories' link; that screen changes their order and names.",
-      "Order and names",
-      "Ordem e nomes",
-      "Ordem e nomes",
-      "Orden y nombres",
-      "Orden y nombres",
-      "Ordine e nomi",
-      "Ordre et noms",
-      "Reihenfolge und Namen",
-      "Sıra ve adlar",
-      "Urutan dan nama",
-      "क्रम और नाम",
-      "الترتيب والأسماء"
-    ],
-    [
       "services.options.title",
       "Service form: title of the section with the options inside one service (body areas, hair lengths, massage lengths).",
       "Options",
@@ -418,22 +402,6 @@
       "Pakai opsi untuk area, panjang, atau ukuran, masing-masing dengan durasi dan harganya sendiri.",
       "एरिया, लंबाई या साइज़ के लिए विकल्प इस्तेमाल करें, हर एक का अपना समय और अपनी कीमत।",
       "يمكن استخدام الخيارات للمناطق أو الأطوال أو الأحجام، ولكل خيار وقته وسعره."
-    ],
-    [
-      "services.options.hintFrom",
-      "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price. Quote the booking page's own words for a 'from' price (web/src/i18n price.from), since that is what she will see there.",
-      "Your booking page shows “From %@”.",
-      "Sua página de agendamento mostra “A partir de %@”.",
-      "A sua página de marcações mostra “A partir de %@”.",
-      "Tu página de reservas muestra “Desde %@”.",
-      "Tu página de reservas muestra “Desde %@”.",
-      "La tua pagina di prenotazione mostra “Da %@”.",
-      "Votre page de réservation affiche « À partir de %@ ».",
-      "Deine Buchungsseite zeigt „Ab %@“.",
-      "Randevu sayfanızda “%@ ile başlayan” yazar.",
-      "Halaman pemesananmu menampilkan “Mulai dari %@”.",
-      "आपके बुकिंग पेज पर “%@ से शुरू” दिखता है।",
-      "تعرض صفحة الحجز «ابتداءً من %@»."
     ],
     [
       "services.option.addTitle",
@@ -683,54 +651,6 @@
       "سعر الباقة"
     ],
     [
-      "services.package.onPage",
-      "Package form: row title of a menu, how the package price shows on her booking page; its values are the service price choices (Show price, Starting from, Price on request). Short: it shares the row with the value.",
-      "On your page",
-      "Na página",
-      "Na página",
-      "En tu página",
-      "En tu página",
-      "Sulla pagina",
-      "Sur votre page",
-      "Auf deiner Seite",
-      "Sayfanızda",
-      "Di halamanmu",
-      "आपके पेज पर",
-      "في صفحة الحجز"
-    ],
-    [
-      "services.package.priceHint",
-      "Package form: note under the price fields. The app never charges for a package and keeps no balance of paid sessions; say so plainly, no promise beyond that.",
-      "For information only: the app doesn't charge clients or track paid sessions.",
-      "É só informação: o app não cobra dos clientes nem controla sessões pagas.",
-      "É apenas informativo: a app não cobra nada aos clientes nem controla sessões pagas.",
-      "Es solo informativo: la app no les cobra a los clientes ni lleva la cuenta de sesiones pagadas.",
-      "Es solo informativo: la app no cobra nada a los clientes ni lleva la cuenta de las sesiones pagadas.",
-      "Solo a titolo informativo: l’app non fa pagare nulla ai clienti e non tiene il conto delle sedute pagate.",
-      "À titre indicatif : l’app ne facture rien aux clients et ne suit pas les séances payées.",
-      "Nur zur Information: Die App verlangt kein Geld von der Kundschaft und zählt keine bezahlten Sitzungen.",
-      "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz ve ödenen seansları takip etmez.",
-      "Hanya sebagai informasi: aplikasi tidak menagih klien dan tidak mencatat sesi yang sudah dibayar.",
-      "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता और चुकाए गए सेशन का हिसाब नहीं रखता।",
-      "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء ولا يتتبّع الجلسات المدفوعة."
-    ],
-    [
-      "services.package.planHint",
-      "Package form: note under the fields. %lld is the number of sessions (2 to 50). 'Treatment plan' is the glossary term. The client is any gender (en uses they).",
-      "When a client books it, their record gets a treatment plan of %lld sessions. You'll see which one they're on.",
-      "Quando um cliente agenda este pacote, a ficha dele ganha um plano de tratamento de %lld sessões. Você vê em qual sessão ele está.",
-      "Quando um cliente marca este pacote, a ficha dele recebe um plano de tratamento de %lld sessões. Vê em que sessão ele vai.",
-      "Cuando un cliente agenda este paquete, su ficha recibe un plan de tratamiento de %lld sesiones. Verás en qué sesión va.",
-      "Cuando un cliente reserva este bono, su ficha recibe un plan de tratamiento de %lld sesiones. Verás en qué sesión va.",
-      "Quando un cliente prenota questo pacchetto, la sua scheda riceve un piano di trattamento di %lld sedute. Vedrai a che seduta è arrivato.",
-      "Quand un client réserve ce forfait, son dossier reçoit un programme de soins de %lld séances. Vous voyez à quelle séance il en est.",
-      "Bucht jemand dieses Paket, bekommt die Akte der Person einen Behandlungsplan mit %lld Sitzungen. Du siehst, bei welcher Sitzung sie gerade ist.",
-      "Bir müşteri bu paketten randevu aldığında müşteri dosyasına %lld seanslık bir seans planı eklenir. Hangi seansta olduğunu görürsünüz.",
-      "Saat klien memesan paket perawatan ini, berkas kliennya mendapat rencana perawatan %lld sesi. Kamu bisa melihat klien sudah sampai sesi ke berapa.",
-      "जब कोई क्लाइंट यह पैकेज बुक करते हैं, तो उनके रिकॉर्ड में %lld सेशन का ट्रीटमेंट प्लान जुड़ जाता है। आप देख सकते हैं कि वे किस सेशन पर हैं।",
-      "عند حجز العميل لهذه الباقة، تُضاف إلى سجل العميل خطة جلسات عددها %lld، ويظهر رقم الجلسة التي وصل إليها."
-    ],
-    [
       "services.package.duplicate",
       "Package form: error when she already has a package of this service with as many sessions.",
       "You already have a package with this service and number of sessions.",
@@ -761,22 +681,6 @@
       "Hapus paket perawatan",
       "पैकेज हटाएँ",
       "حذف الباقة"
-    ],
-    [
-      "serviceCategories.intro",
-      "Categories screen: one line at the top (one line on an iPhone 15 Pro). Dragging changes the order in the app and on her booking page.",
-      "Drag to reorder, here and on your booking page.",
-      "Arraste para mudar a ordem aqui e na sua página.",
-      "Arraste para mudar a ordem aqui e na sua página.",
-      "Arrastra para cambiar el orden aquí y en tu página.",
-      "Arrastra para cambiar el orden aquí y en tu página.",
-      "Trascina per riordinare, qui e sulla tua pagina.",
-      "Glissez pour réordonner, ici et sur votre page.",
-      "Ziehe zum Sortieren, hier und auf deiner Seite.",
-      "Sürükleyerek sıralayın; sayfanızda da bu sıra görünür.",
-      "Seret untuk mengurutkan, di sini dan di halamanmu.",
-      "क्रम बदलने के लिए खींचें, यहाँ और आपके पेज पर।",
-      "يُغيّر السحب الترتيب هنا وفي صفحة الحجز."
     ],
     [
       "serviceCategories.noServices",
@@ -960,22 +864,6 @@
       "Opsi",
       "विकल्प",
       "الخيارات"
-    ],
-    [
-      "services.package.save",
-      "Save button of the New package / Edit package sheet.",
-      "Save package",
-      "Salvar pacote",
-      "Guardar pacote",
-      "Guardar paquete",
-      "Guardar bono",
-      "Salva pacchetto",
-      "Enregistrer le forfait",
-      "Paket speichern",
-      "Paketi kaydet",
-      "Simpan paket perawatan",
-      "पैकेज सहेजें",
-      "حفظ الباقة"
     ]
   ]
 }
