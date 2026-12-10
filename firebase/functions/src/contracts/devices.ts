@@ -63,10 +63,10 @@ export const getKeyRequest = {
 };
 
 export const answerKeyRequest = {
-  input: z.discriminatedUnion('answer', [
-    z.strictObject({ requestId: Uuid, deviceId: Uuid, answer: z.literal('approve'), envelope: KeyEnvelopeSchema }),
-    z.strictObject({ requestId: Uuid, deviceId: Uuid, answer: z.literal('refuse') })
-  ]),
+  /** `envelope` comes with `approve` and never with `refuse`. */
+  input: z
+    .strictObject({ requestId: Uuid, deviceId: Uuid, answer: z.enum(['approve', 'refuse']), envelope: KeyEnvelopeSchema.optional() })
+    .refine((value) => (value.answer === 'approve') === (value.envelope !== undefined), { path: ['envelope'] }),
   output: z.strictObject({ status: z.enum(['approved', 'refused']) })
 };
 

@@ -33,6 +33,8 @@ export type PushDelivery = 'skip' | 'alert' | 'passive' | 'silent';
 export interface PushContext {
   today?: boolean;
   mailboxKind?: MailboxKind;
+  /** D346: the device that caused the push (a new device asking for her key) is not told about itself. */
+  exceptDeviceId?: string;
 }
 
 /** Minutes from local midnight of the instant `ms` in `timeZone`. */
@@ -70,6 +72,9 @@ export function isToday(startsAt: number, timeZone: string, now: number): boolea
  */
 export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: PushMessage, now: number, context: PushContext = {}): PushDelivery {
   if (message.kind === 'bookingLate') return 'alert';
+  // D346: a new device asking for her key always rings, whatever her switches and quiet hours say: it is about her
+  // records, and only she can approve or refuse it within its 10 minutes.
+  if (message.kind === 'keyRequest') return 'alert';
   if (message.kind === 'booking' && context.today === true) return 'alert';
   if (message.kind === 'mailbox' && context.mailboxKind === 'checkin' && prefs?.clientCheckIns === false) return 'silent';
   // D177: a client's photo of herself is not worth a ring (D67 notice levels): it only wakes the app, at any hour.

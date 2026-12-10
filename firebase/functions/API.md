@@ -121,7 +121,7 @@ sends nothing.
 | `APP_CHECK_REQUIRED` | 401 | Enforcement is on and the App Check token is missing or invalid | |
 | `FORBIDDEN` | 403 | Signed in but not allowed (not the owner of the resource) | |
 | `NOT_FOUND` | 404 | Unknown slug, token, id | |
-| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked) | A manage link: `slug`, the professional's public address (WEB-05), also for 180 days after the booking was purged (`lapsedLinks`); nothing about the client |
+| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked); a key request answered after its 10 minutes (6.9) | A manage link: `slug`, the professional's public address (WEB-05), also for 180 days after the booking was purged (`lapsedLinks`); nothing about the client |
 | `RATE_LIMITED` | 429 | Too many calls | `{ retryAfterSeconds }` |
 | `VERIFICATION_FAILED` | 403 | The phone ID token, the email proof or the trusted-device token is missing, wrong, used, expired or for another contact or page | |
 | `VERIFICATION_REQUIRED` | 400 | `createBooking` with a trusted-device token (`device`) for a booking that would not be confirmed at once (approval needed, no-show limit): verify by e-mail code instead | |
@@ -1096,6 +1096,60 @@ names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_E
 
 ---
 
+### 6.9 Her vault key on a new device (multi-device step 6, D340-D347)
+
+**Deploys only with the W6 app, never alone.** Nothing calls these functions before W6, and two changes of the same
+track break today's build if they ship without it: the rules stop direct writes to `devices` (6.6) and
+`updateInboxKey` needs a recent sign-in (SEC-07, below). The push key `push.device.keyRequest` must be in the app's
+catalog first (section 7).
+
+```ts
+createKeyRequest:  req { deviceId: Uuid; publicKey: X25519 /* 43 base64url chars, 32 bytes */; model: string }
+                   res { requestId: Uuid; expiresAt: Instant }
+getKeyRequests:    req { deviceId: Uuid /* the device that will answer */ }
+                   res { requests: { requestId; deviceId; model; signedInWith: "apple.com" | "phone" | "other";
+                                     publicKey; createdAt; expiresAt }[] }
+getKeyRequest:     req { requestId: Uuid; deviceId: Uuid /* the device that asked */ }
+                   res { status: "pending" | "approved" | "refused" | "expired"; expiresAt: Instant; envelope?: KeyEnvelope }
+answerKeyRequest:  req { requestId: Uuid; deviceId: Uuid; answer: "approve" | "refuse"; envelope?: KeyEnvelope /* with approve only */ }
+                   res { status: "approved" | "refused" }
+setSeedFingerprint: req { fingerprint: string /* 64 lower-case hex */; replace?: boolean }   res { fingerprint: string }
+
+KeyEnvelope = { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; enc: string /* 43 */; ct: string /* 22...256 */ }
+```
+
+How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por dentro"):
+
+- **K4, the new device** makes a temporary X25519 key pair and calls `createKeyRequest`. Both devices compute the 6
+  digits from `requestId` and `publicKey` (returned byte for byte as sent), so a key swapped in the middle shows another
+  number. The request lives **10 minutes** (D343), checked at every read and answer; the cleanup job deletes it after.
+  A device has one open request (a new one replaces it), an account at most 3 open (`RATE_LIMITED` above that).
+  Rate limits: 5 an hour and 10 a day per account, 10 an hour per IP. A removed device gets `DEVICE_REMOVED`.
+  `signedInWith` comes from the caller's ID token (`firebase.sign_in_provider`), never from the request; `model` is
+  an Apple model identifier only (6.6), so no words of a session holder reach her approval sheet.
+- **K6**: her other devices get one push, kind `keyRequest`, id `requestId`, `push.device.keyRequest` (section 7). It
+  always rings, whatever her switches and quiet hours say (D346), and never goes to the asking device.
+- **K7-K10, her device** (registered in 6.6 and not removed; else `FORBIDDEN` / `DEVICE_REMOVED`) lists the open
+  requests with `getKeyRequests` (never its own), shows the number, and after Face ID calls `answerKeyRequest`:
+  `approve` with her vault seed sealed to `publicKey` (HPKE, docs/06 section 3.1; `ct` at most 256 characters, room
+  for a 32-byte seed and its tag, so **no record can travel this way**), or `refuse` ("It's not me"), which removes the
+  asking device at once (`removeDevice`, 6.6). Answered once: `ALREADY_ANSWERED` after; `TOKEN_EXPIRED` after the 10
+  minutes; `FORBIDDEN` from the asking device itself; `NOT_FOUND` for another account's request.
+- **K5, K20, K21, the new device** polls `getKeyRequest` (every few seconds; the owner-call rate allows it) until
+  `approved` (with the envelope; an approved request stays 10 more minutes so the device can collect it), `refused`
+  (it was removed: sign out, erase) or `expired`. Only the device that asked can read it (`NOT_FOUND` otherwise). The
+  server relays an envelope it cannot open. The device keeps the seed only if it opens her existing records and its
+  fingerprint is the account's.
+- **Seed fingerprint** (plan option A): `accounts/{uid}.seedFingerprint`, a SHA-256 the app computes from the seed,
+  never the key. The first device sets it; the same value again is `ok`; another value is `SEED_MISMATCH` (wait for
+  the key; do not seal or publish meanwhile). `replace: true` is K23, "Start with a new key", and needs a sign-in of
+  the last 5 minutes (`RECENT_SIGN_IN_REQUIRED`, D347). Written in a transaction, with an audit kind on a replacement.
+- **SEC-07 (D347)**: `updateInboxKey`, and a `publishProfile` that would make another inbox key current, need an ID
+  token whose `auth_time` is at most 5 minutes old; the first key of an account and republishing the current key do
+  not. The app answers `RECENT_SIGN_IN_REQUIRED` with a fresh Sign in with Apple and calls again.
+
+Audit kinds without values: `keyRequestApproved`, `keyRequestRefused`, `seedFingerprintChanged`, `deviceRemoved`.
+
 ## 7. Push messages (FCM -> APNs), D31 and `docs/06` section 8
 
 Notification payloads contain **only a kind, ids, an event word and a localization key**; the app resolves the text,
@@ -1113,6 +1167,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
 | `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
+| `keyRequest` | none | key request id | `push.device.keyRequest` | D346 (K6): a new device wants to open her records. Never to the asking device; always rings, whatever her switches and quiet hours say. The event only: no model, no number (6.9) |
 | `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). A client's photo (`avatar`, D177) and the address of a home visit (`address`, D236) are always a plain background wake-up too: no alert, whatever her choices. The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
@@ -1138,7 +1193,7 @@ Authenticated owner, own data only; **no client write anywhere except `accounts.
 
 | Path | Read | Contents (selected fields) |
 |---|---|---|
-| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
+| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `seedFingerprint?`, `seedFingerprintAt?` (D346, `setSeedFingerprint`), `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `atClientHome?: true` (D116: a home visit; no client address is ever stored), `createdAt`, `updatedAt`, `purgeAt` |
@@ -1166,6 +1221,8 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | A paused client's try (`bookingAttempts`) | 30 days after the last try, or when she starts the count again, opens booking to the client again, or deletes the client |
 | Portal | revoked, or 180 days without use |
 | Form link (`formLinks`, FORMS-B) | when she cancels it, with her account, and in any case 7 days after it expired (made + 37 days) |
+| Key request (`keyRequests`, D346) | 10 minutes after it was made (an approved one 10 minutes after the answer), by the cleanup job and a TTL policy |
+| Removed device note (`devices/{uid}/removed`, D345) | 365 days, or with her account |
 | Rate counters | when their window ends |
 | Audit events (no personal data) | 400 days |
 | Account and everything under it | `deleteAccount`, within 30 days at the latest |
@@ -1175,7 +1232,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
-portals, waitlist, audit, form links past `purgeAt`, unfinished deletions, dead retired inbox keys),
+portals, waitlist, audit, form links past `purgeAt`, key requests, removed-device notes, unfinished deletions, dead retired inbox keys),
 `sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
@@ -1190,6 +1247,7 @@ Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice` `removeDevice`
+`createKeyRequest` `getKeyRequests` `getKeyRequest` `answerKeyRequest` `setSeedFingerprint`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`
