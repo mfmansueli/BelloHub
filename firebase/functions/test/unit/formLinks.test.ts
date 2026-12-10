@@ -1,12 +1,20 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 
-import { CONSENT, FORM } from '../../src/config/limits.js';
-import { NO_OPTION_ID, PublicConsentSchema, PublicFormSchema, YES_OPTION_ID, consentContentHash, consentTextHash } from '../../src/contracts/forms.js';
+import { CONSENT, FORM, PREFILL } from '../../src/config/limits.js';
+import {
+  NO_OPTION_ID,
+  PrefillSchema,
+  PublicConsentSchema,
+  PublicFormSchema,
+  YES_OPTION_ID,
+  consentContentHash,
+  consentTextHash
+} from '../../src/contracts/forms.js';
 import { FORM_LINK_OPENS_PER_CALL, createFormLink, getFormLinkOpens, putConsentPages } from '../../src/contracts/owner.js';
 import { consentPagePath, pageProblem } from '../../src/lib/consentPages.js';
 import { sha256Hex, sha256HexBytes } from '../../src/lib/crypto.js';
-import { submitSealed } from '../../src/contracts/public.js';
+import { getFormLinkContext, submitSealed } from '../../src/contracts/public.js';
 import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isFirstOpening, isSameFormLink, openedLinks } from '../../src/lib/formLinks.js';
 import { pushDelivery } from '../../src/lib/notificationPrefs.js';
 import { buildFcmMessage } from '../../src/push/fcmMessage.js';
@@ -127,6 +135,37 @@ describe('PublicFormWire (the published form)', () => {
     expect(createFormLink.input.parse({ linkId, form: makeForm() }).linkId).toBe(linkId.toLowerCase());
     expect(createFormLink.input.safeParse({ linkId }).success).toBe(true);
     expect(createFormLink.input.safeParse({ linkId, form: makeForm(), clientName: 'Ana' }).success).toBe(false);
+  });
+});
+
+describe('the sealed prefill on the wire (P9, W9, D253)', () => {
+  const linkId = 'E1E2E3E4-0000-4000-8000-000000000001';
+  const b64url = (bytes: number) => Buffer.alloc(bytes, 7).toString('base64url');
+  const prefill = (ctBytes = 1040) => ({ v: 1, iv: b64url(PREFILL.ivBytes), ct: b64url(ctBytes) });
+
+  it('takes an opaque prefill on a health link only', () => {
+    expect(createFormLink.input.safeParse({ linkId, prefill: prefill() }).success).toBe(true);
+    expect(createFormLink.input.safeParse({ linkId, form: makeForm(), prefill: prefill() }).success).toBe(false);
+  });
+
+  it('checks its shape and size, never what is inside', () => {
+    expect(PrefillSchema.safeParse(prefill(PREFILL.plainBytes + PREFILL.tagBytes)).success).toBe(true);
+    expect(PrefillSchema.safeParse(prefill(PREFILL.plainBytes + PREFILL.tagBytes + 3)).success).toBe(false);
+    expect(PrefillSchema.safeParse({ ...prefill(), iv: b64url(16) }).success).toBe(false);
+    expect(PrefillSchema.safeParse({ ...prefill(), v: 2 }).success).toBe(false);
+    expect(PrefillSchema.safeParse({ ...prefill(), ct: 'not base64url!' }).success).toBe(false);
+    expect(PrefillSchema.safeParse({ ...prefill(), key: b64url(32) }).success).toBe(false);
+  });
+
+  it('is served in the context with the time of the answer', () => {
+    const shape = getFormLinkContext.output.shape;
+    expect(shape.prefill.safeParse(prefill()).success).toBe(true);
+    expect(shape.answeredAt.safeParse('2026-12-08T09:30:00.000Z').success).toBe(true);
+    expect(shape.answeredAt.safeParse(undefined).success).toBe(true);
+  });
+
+  it('is ignored when the same link is asked again (the first one stays)', () => {
+    expect(isSameFormLink({ ownerUid: 'u', kind: 'health' }, 'u', undefined)).toBe(true);
   });
 });
 

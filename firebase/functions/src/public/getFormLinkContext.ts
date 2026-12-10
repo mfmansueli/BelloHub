@@ -17,6 +17,8 @@ import { dataOf, ms, plainReader, refs } from '../lib/store.js';
  * LINK_EXPIRED (with her public `slug`, W8a); her page or health form taken down is NOT_FOUND. Rate limited like `getFormContext`.
  * P6 (D230): the first opening of a link nobody answered yet is recorded as `openedAt`, a time only, for her app's
  * "opened" and reminder (`getFormLinkOpens`); a failed write never stops the page.
+ * P9: `answeredAt` says when the one answer arrived (W8b, D254); a health link still open serves its `prefill` (W9,
+ * D253), ciphertext the server cannot open: the key is in the address's fragment, which never reaches it.
  */
 export const getFormLinkContext = defineUseCase({
   name: 'getFormLinkContext',
@@ -68,6 +70,8 @@ export const getFormLinkContext = defineUseCase({
       inboxKey: profile.inboxKey,
       expiresAt: iso(ms(link.data.expiresAt)),
       answered: link.data.answeredAt !== undefined,
+      ...(link.data.answeredAt ? { answeredAt: iso(ms(link.data.answeredAt)) } : {}),
+      ...(link.data.kind === 'health' && link.data.answeredAt === undefined && link.data.prefill ? { prefill: link.data.prefill } : {}),
       ...(link.data.visit ? { visit: { startsAt: iso(ms(link.data.visit.startsAt)), timeZone: link.data.visit.timeZone } } : {}),
       content
     };

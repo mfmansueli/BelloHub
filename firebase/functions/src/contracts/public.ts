@@ -27,7 +27,7 @@ import {
   text
 } from './common.js';
 import { CONSENT } from '../config/limits.js';
-import { PublicConsentSchema, PublicFormSchema } from './forms.js';
+import { PrefillSchema, PublicConsentSchema, PublicFormSchema } from './forms.js';
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
 const RulesText = z.partialRecord(LocaleSchema, z.string());
@@ -403,6 +403,13 @@ export const getFormLinkContext = {
     inboxKey: InboxKeySchema,
     expiresAt: Instant,
     answered: z.boolean(),
+    /** P9 (W8b, D254): when the one answer arrived, a time only; absent while the link is open. */
+    answeredAt: Instant.optional(),
+    /**
+     * P9 (W9, D253): a health link's previous answers, sealed by the professional's app; the key is in the address's
+     * fragment, never here. Served only while the link has no answer.
+     */
+    prefill: PrefillSchema.optional(),
     /** D188 (D): the visit the link was sent for (a time and her time zone), so the page names the appointment. */
     visit: z.strictObject({ startsAt: Instant, timeZone: z.string() }).optional(),
     content: z.discriminatedUnion('kind', [

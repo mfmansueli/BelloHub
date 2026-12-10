@@ -24,7 +24,7 @@ import {
   CountryCode
 } from './common.js';
 import { CONSENT } from '../config/limits.js';
-import { PublicConsentSchema, PublicFormSchema, Sha256Hex } from './forms.js';
+import { PrefillSchema, PublicConsentSchema, PublicFormSchema, Sha256Hex } from './forms.js';
 import { AvailabilityInputSchema, PublicProfileInputSchema } from './profile.js';
 
 const Decision = z.enum(['allowed', 'needsSubscription']);
@@ -220,11 +220,20 @@ export const createFormLink = {
        * D188 (D, H2.2): the visit the link is sent for, so the page says which appointment it is about. A time and her
        * time zone only: never the client or the service.
        */
-      visit: z.strictObject({ startsAt: Instant, timeZone: TimeZoneId }).optional()
+      visit: z.strictObject({ startsAt: Instant, timeZone: TimeZoneId }).optional(),
+      /**
+       * P9 (W9, D253): the client's previous answers, sealed by the app with a key the server never receives. Only on a
+       * health form link (no `form`, no `consent`); stored and served opaque, deleted with the answer.
+       */
+      prefill: PrefillSchema.optional()
     })
     .refine((input) => input.form === undefined || input.consent === undefined, {
       error: 'a link is for a form or for a consent, not both',
       path: ['consent']
+    })
+    .refine((input) => input.prefill === undefined || (input.form === undefined && input.consent === undefined), {
+      error: 'only a health form link carries previous answers',
+      path: ['prefill']
     }),
   output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
 };

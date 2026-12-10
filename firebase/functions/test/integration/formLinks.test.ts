@@ -398,6 +398,80 @@ describe('submitSealed through a form link', () => {
   });
 });
 
+describe('the sealed prefill and the time of the answer (P9, D253, D254)', () => {
+  const prefill = () => ({ v: 1, iv: base64url(randomBytes(12)), ct: base64url(randomBytes(1024 + 16)) });
+  const makeHealth = async (linkId: string, sealed: Record<string, unknown>) =>
+    (await env.call(createFormLink, { linkId, prefill: sealed }, owner())) as Made;
+
+  it('stores a health link\'s prefill opaque and serves it while the link has no answer', async () => {
+    await publishProfileWithIntake(env, pro);
+    const linkId = randomUUID();
+    const sealed = prefill();
+
+    const made = await makeHealth(linkId, sealed);
+
+    expect((await linkDoc(linkId))?.prefill).toEqual(sealed);
+    const opened = await context(tokenOf(made.url));
+    expect(opened.prefill).toEqual(sealed);
+    expect(opened.answeredAt).toBeUndefined();
+    // The page's address never carries the key: the server makes the address, the app adds the fragment.
+    expect(made.url).not.toContain('#');
+  });
+
+  it('keeps the first prefill when the same link is asked again (a retry seals with another nonce)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const linkId = randomUUID();
+    const first = prefill();
+    const made = await makeHealth(linkId, first);
+
+    expect(await makeHealth(linkId, prefill())).toEqual(made);
+    expect((await linkDoc(linkId))?.prefill).toEqual(first);
+  });
+
+  it('refuses a prefill on her own form or a consent, and a malformed or oversized one', async () => {
+    await giveActivePlan();
+    await publishProfileWithIntake(env, pro);
+    await expect(env.call(createFormLink, { linkId: randomUUID(), form: makeForm(), prefill: prefill() }, owner())).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT'
+    });
+    await expect(makeHealth(randomUUID(), { v: 1, iv: 'short', ct: base64url(randomBytes(64)) })).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(makeHealth(randomUUID(), { v: 2, iv: base64url(randomBytes(12)), ct: base64url(randomBytes(64)) })).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT'
+    });
+    await expect(makeHealth(randomUUID(), { v: 1, iv: base64url(randomBytes(12)), ct: base64url(randomBytes(32 * 1024 + 17)) })).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT'
+    });
+    expect(await makeHealth(randomUUID(), { v: 1, iv: base64url(randomBytes(12)), ct: base64url(randomBytes(32 * 1024 + 16)) })).toMatchObject({
+      url: expect.any(String)
+    });
+  });
+
+  it('deletes the prefill with the answer and says when the answer arrived (a time only)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const linkId = randomUUID();
+    const token = tokenOf((await makeHealth(linkId, prefill())).url);
+    env.clock.advance(60_000);
+    const answeredAt = env.clock.now();
+
+    await submit(token, envelope('intake'), 'form');
+
+    expect((await linkDoc(linkId))?.prefill).toBeUndefined();
+    const opened = await context(token);
+    expect(opened).toMatchObject({ answered: true, answeredAt: new Date(answeredAt).toISOString() });
+    expect(opened.prefill).toBeUndefined();
+  });
+
+  it('never logs the prefill', async () => {
+    await publishProfileWithIntake(env, pro);
+    const sealed = prefill();
+    const token = tokenOf((await makeHealth(randomUUID(), sealed)).url);
+    await context(token);
+
+    expect(JSON.stringify(env.logs.entries)).not.toContain(sealed.ct);
+    expect(JSON.stringify(env.logs.entries)).not.toContain(sealed.iv);
+  });
+});
+
 describe('retention', () => {
   it('purges a link seven days after it expired, not before', async () => {
     await giveActivePlan();
