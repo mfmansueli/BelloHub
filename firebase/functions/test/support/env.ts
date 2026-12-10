@@ -102,7 +102,9 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
     apple,
     appStore,
     logs,
-    forgetSignUps: () => signedUp.clear(),
+    forgetSignUps: () => {
+      signedUp.clear();
+    },
     call: async (useCase, data, who = {}) => {
       await signUp(who.uid);
       return invokeUseCase(deps, useCase, {
