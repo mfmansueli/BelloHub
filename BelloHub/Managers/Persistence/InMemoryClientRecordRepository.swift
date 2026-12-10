@@ -53,6 +53,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var failsPhotoWrites = false
     /// The same for a client's writes.
     var failsClientWrites = false
+    /// What the vault was asked to do, for the import's scale test (`VaultCallCounts`).
+    private(set) var calls = VaultCallCounts()
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
         self.clock = clock
@@ -66,12 +68,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func drainWrites() {}
 
-    func setFailsClientWrites(_ fails: Bool) {
-        failsClientWrites = fails
-    }
-
     func allClients() -> [Client] {
-        clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        calls.clientListReads += 1
+        return clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     func client(id: UUID) -> Client? {
@@ -84,6 +83,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         #if DEBUG
         try VaultWriteTestHook.beforeSavingClient()
         #endif
+        calls.clientSaves += 1
         var stored = client
         stored.updatedAt = clock()
         clientsByID[client.id] = stored
@@ -119,7 +119,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func registrationLedger() -> [RegistrationLedgerEntry] {
-        ledger.values.sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
+        calls.ledgerReads += 1
+        return ledger.values
+            .sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
     }
 
     func healthForms(for clientID: UUID) -> [HealthForm] {
