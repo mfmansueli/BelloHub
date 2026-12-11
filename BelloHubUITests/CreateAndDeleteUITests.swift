@@ -167,7 +167,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.scrollAboveBottomBar(renamed)
         renamed.press(forDuration: 1.0)
         app.tapButton("optionChips.deleteButton")
-        app.tapButton("products.deleteConfirmButton")
+        app.tapButton("productEditor.deleteConfirmButton")
         XCTAssertTrue(renamed.waitToVanish(timeout: 5), "Delete did not take the product out")
     }
 
@@ -176,19 +176,25 @@ final class CreateAndDeleteUITests: XCTestCase {
     /// in a closed flow, not Home, so this half starts from Home.
     func testCancelKeepsAProductAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedOnHome()
+        // Products live in the products field of What to record (MR-S1, D292).
         app.openBusinessScreen(row: "more.productsRow")
-        app.tapAdd(in: "products")
+        let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
+        XCTAssertTrue(app.scrollUntilExists(field), "no products field in What to record")
+        field.tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"]))
+        app.tapButton("fieldEditor.products.addButton")
         app.type("Peptide Serum UI", intoField: "productEditor.nameField")
         app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
-        // Products has no search: a list builds only the rows near the screen.
-        app.scrollUntilVisible(row)
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
-        swipeDeleteProduct(row, in: app, screenshot: "product-swipe")
-        app.cancelDeletion(confirm: "products.deleteConfirmButton")
-        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product on the list")
-        swipeDeleteProduct(row, in: app, screenshot: "product-swipe-again")
-        app.tapButton("products.deleteConfirmButton")
+        XCTAssertTrue(app.scrollUntilExists(row), "the product made on the form is not in the field's sheet")
+        row.tap()
+        app.scrollToAndTap("productEditor.deleteButton")
+        app.cancelDeletion(confirm: "productEditor.deleteConfirmButton")
+        app.tapButton("productEditor.cancelButton")
+        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product")
+        row.tap()
+        app.scrollToAndTap("productEditor.deleteButton")
+        app.tapButton("productEditor.deleteConfirmButton")
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
     }
 
@@ -301,18 +307,6 @@ extension CreateAndDeleteUITests {
         let delete = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND identifier ENDSWITH '.deleteAction'", prefix
         )).firstMatch
-        XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
-        save(app, screenshot)
-        delete.tap()
-    }
-
-    /// Opens a Products row's trailing swipe and taps its Delete (`products.deleteAction.<id>`).
-    private func swipeDeleteProduct(_ row: XCUIElement, in app: XCUIApplication, screenshot: String) {
-        XCTAssertTrue(row.waitToExist(timeout: 5), "no row to delete")
-        app.scrollUntilVisible(row)
-        row.swipeLeft()
-        let delete = app.buttons
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'products.deleteAction.'")).firstMatch
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()
