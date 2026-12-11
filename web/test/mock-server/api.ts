@@ -1345,8 +1345,7 @@ export class MockApi {
   getPreviewSlots(input: Json, now = Date.now()): Json {
     this.maybeFail('getPreviewSlots');
     const preview = this.previewOf(input, now);
-    const { token: _token, ...query } = input;
-    return this.getSlots({ ...query, slug: preview.slug }, now);
+    return this.getSlots({ ...input, token: undefined, slug: preview.slug }, now);
   }
 
   seedExpired(slug: string): string {
