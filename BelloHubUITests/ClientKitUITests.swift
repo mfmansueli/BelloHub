@@ -38,8 +38,11 @@ final class ClientKitUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(allergies), "no Allergies in What to record")
         allergies.tap()
         app.scrollToAndTap("fieldEditor.suggestions.addButton")
-        app.type("Kit Word UI", intoField: "fieldEditor.suggestions.newField")
-        app.tapButton("fieldEditor.suggestions.newSave")
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
+        alert.textFields.firstMatch.tap()
+        alert.textFields.firstMatch.typeText("Kit Word UI")
+        alert.buttons.element(boundBy: 1).tap()
         let option = app.buttons["fieldEditor.suggestion.Kit Word UI"]
         XCTAssertTrue(option.waitToExist(timeout: 5), "the new word is not on the list")
         option.tap()

@@ -28,7 +28,11 @@ struct FieldEditorSheet: View {
     private static let topID = "fieldEditor.top"
     /// The list rounds the corners of every section, also with no card behind it: a label at the very edge lost its
     /// first letter.
-    private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
+    /// A sliver at the sides: a grouped list clips a row to its cell's rounded shape, and at 0 the first letter of a
+    /// line was cut.
+    static let clearInsets = EdgeInsets(
+        top: Spacing.lg, leading: Spacing.xxs, bottom: Spacing.lg, trailing: Spacing.xxs
+    )
 
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: RecordFieldDraft

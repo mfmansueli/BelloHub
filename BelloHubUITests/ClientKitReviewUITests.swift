@@ -75,8 +75,11 @@ final class ClientKitReviewUITests: XCTestCase {
                 _ = app.scrollUntilExists(allergies)
                 allergies.tap()
                 app.scrollToAndTap("fieldEditor.suggestions.addButton")
-                app.type("Niacinamida", intoField: "fieldEditor.suggestions.newField")
-                app.tapButton("fieldEditor.suggestions.newSave")
+                let alert = app.alerts.firstMatch
+                XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
+                alert.textFields.firstMatch.tap()
+                alert.textFields.firstMatch.typeText("Niacinamida")
+                alert.buttons.element(boundBy: 1).tap()
                 let option = app.buttons["fieldEditor.suggestion.Niacinamida"]
                 _ = option.waitToExist(timeout: 5)
                 option.tap()

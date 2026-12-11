@@ -35,6 +35,9 @@ struct BuiltInThingSheet: View {
         _archived = State(initialValue: archived)
     }
 
+    /// As the field sheet's (`FieldEditorSheet.clearInsets`): a sliver at the sides so no first letter is cut.
+    private static let rowInsets = EdgeInsets(top: 0, leading: Spacing.xxs, bottom: 0, trailing: Spacing.xxs)
+
     private var name: String { thing.name.resolved(in: locale) }
     private var hasChanges: Bool { active != initialActive || archived != initialArchived }
 
@@ -44,19 +47,19 @@ struct BuiltInThingSheet: View {
                 Section {
                     ThingPreview(name: name, words: active)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                        .listRowInsets(Self.rowInsets)
                 }
                 Section {
                     ReadOnlyField(title: "fieldEditor.name", value: Text(verbatim: name),
                                   identifier: "fieldEditor.catalogName")
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                        .listRowInsets(Self.rowInsets)
                     if thing.isAlwaysImportant {
                         Text("recordField.status.alwaysImportant")
                             .font(Typography.footnote)
                             .foregroundStyle(Palette.ink2)
                             .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets())
+                            .listRowInsets(Self.rowInsets)
                             .accessibilityIdentifier("fieldEditor.alwaysImportant")
                     }
                 }
@@ -67,7 +70,7 @@ struct BuiltInThingSheet: View {
                             .buttonStyle(.belloSecondary)
                             .disabled(isSaving)
                             .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets())
+                            .listRowInsets(Self.rowInsets)
                             .accessibilityIdentifier("recordTemplate.answers.restore")
                     }
                 }
