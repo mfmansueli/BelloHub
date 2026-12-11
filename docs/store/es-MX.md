@@ -1,19 +1,17 @@
 # App Store metadata: Español (México) (`es-MX`)
 
 App Store Connect localization: **Spanish (Mexico)**. Markets: México and, through es-419, Spanish-speaking Latin America (wave 3, D65); US Spanish speakers too.
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
-the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
-docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
+Rewritten for 1.0 on 2026-12-11 by bellohub-marketing-writer (branch copy/track-masters) for the build that closes the master build plan (docs/plans/master-build-plan-2026-12.md, W8). Adapted from the English master (`en.md`): same idea, claims and order, in this market's words.
+State: `needs_review` (D41). **Paste it only when the W8 release candidate is the build under review:** several claims rest on tracks not built yet (claim table in `en.md`). Terms follow `docs/strings/glossary.csv` and docs/07 §4; screen names are the app's own (`Localizable.xcstrings`). Counts are Unicode characters, computed by script; recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: Citas y Clientes | 27 / 30 |
-| Subtitle | Enlace de reservas y fichas | 27 / 30 |
+| Subtitle | Agenda, fichas, consentimiento | 30 / 30 |
 | Keywords | esteticista,estética,uñas,manicurista,pestañas,cejas,barbería,microblading,estilista,masaje,salón | 97 / 100 |
-| Promotional text | “¿Tienes espacio para mañana?” Ahora solo mandas tu enlace. Tus clientes reservan en cualquier navegador; cada cita, foto y nota queda en una ficha privada en tu iPhone. | 169 / 170 |
+| Promotional text | “¿Tienes espacio para mañana?” Ahora solo mandas tu enlace. Tus clientes reservan en cualquier navegador y llenan su cuestionario de salud; cada ficha queda privada. | 165 / 170 |
 
-## Description (3459 / 4000)
+## Description (3838 / 4000)
 
 ```text
 Bello Hub, contigo en cada paso.
@@ -25,40 +23,39 @@ Para quien trabaja por su cuenta en belleza y estética: estética, estilismo, u
 TU DÍA DE UN VISTAZO
 • Las citas de hoy, las solicitudes por responder y los recordatorios por enviar, en Inicio
 • Agenda del día y de la semana con tus horarios libres; horario, descansos y días libres, configurados una vez
-• Recordatorios listos la víspera: cada uno abre WhatsApp con el texto escrito, y tú solo tocas enviar
+• Por enviar: recordatorios, cuidados posteriores, un “¿cómo te fue?” al día siguiente y cumpleaños, cada uno a su hora. Un toque abre el chat de ese cliente con el texto escrito, y tú lo mandas
 • Tus citas también en Calendario de Apple, con los nombres ocultos si prefieres
-• ¿Marcaste una cita como completada sin querer? Toca Deshacer
 
 UN ENLACE QUE RESERVA MIENTRAS TRABAJAS
 • Tus clientes reservan desde tu enlace en cualquier navegador: sin app y sin contraseña
+• Tus servicios por categoría, con opciones y paquetes; a domicilio, la dirección llega con la reserva
 • Reserva directa o con tu aprobación, con tus propias reglas de cancelación
 • Confirmación por correo y recordatorio un día antes
 • Lista de espera para los espacios que se liberan, y protección contra inasistencias con el límite que tú pongas
-• Comparte el enlace o su código QR donde te encuentren tus clientes
+• Revisa tu página completa antes de publicarla y comparte el enlace o su código QR
 
 UNA FICHA QUE RECUERDA A CADA CLIENTE
 • Antes de empezar: lo que anotaste, como una alergia, y la última cita, en una sola pantalla
 • Historial de citas, notas, hábitos y planes de tratamiento
 • Fotos de antes y después guardadas con la cita, no en tu carrete
-• Ficha de salud llenada antes de la cita, que llega sellada a tu iPhone
-• El registro de la cita se puede editar durante 24 horas; después, los cambios se añaden como correcciones con fecha
+• Convierte un antes y después en una publicación (lado a lado, carrusel, progreso o historia) con tu nombre y tu @, y guárdala o compártela
 • Seguimientos según el intervalo de cada servicio, y quienes no han vuelto
 • Importa desde tus contactos o una hoja de cálculo; exporta una ficha en PDF, o todos tus datos
 
+FORMULARIOS Y CONSENTIMIENTOS
+• El cuestionario de salud, llenado antes de la cita, llega sellado a tu iPhone
+• Con Bello Hub Pro, tus propios formularios y consentimientos: desde cero, con una plantilla o desde tu formulario en papel, que el iPhone lee para que lo revises
+• Con Pro, tus clientes firman tus consentimientos por enlace o ahí mismo en tu iPhone, y tú te quedas con el PDF firmado para compartir o imprimir
+
 PRIVACIDAD DESDE EL DISEÑO
 • Tus fichas se quedan en tu iPhone y en tu iCloud, cifradas por la app, y se abren en un iPhone nuevo con la misma Cuenta de Apple
-• La ficha de salud se sella en el navegador del cliente: Bello Hub no puede leerla
+• El cuestionario de salud se sella en el navegador del cliente: Bello Hub no puede leerlo
 • Bloqueo con Face ID; la pantalla bloqueada nunca muestra el nombre de un cliente
 • Sin anuncios, sin rastreo, sin analítica
 • Bello Hub organiza lo que registras. Nunca da consejo médico
 
-PARA CADA FORMA DE USAR EL IPHONE
-VoiceOver con rotores, Control por voz, los tamaños de texto más grandes, Negritas, Aumentar el contraste, Mostrar bordes, Reducir movimiento y Modo obscuro.
-
-SIN DINERO DE POR MEDIO
-Bello Hub no gestiona cobros ni emite facturas. Mostrar el precio de tus servicios es opcional.
-
 BELLO HUB PRO
+Pro te da clientes sin límite, reservas en línea de clientes nuevos día y noche y tus propios formularios y consentimientos. El cuestionario de salud siempre es gratis.
 Tus primeros 10 registros de clientes son gratis; los clientes eliminados también cuentan. Después, Bello Hub Pro, mensual o anual, quita el límite, y nada de lo que ya tienes se bloquea. El cargo se hace a tu Cuenta de Apple cuando confirmas la compra. La suscripción se renueva automáticamente, a menos que la desactives por lo menos 24 horas antes de que termine el periodo actual. Adminístrala o cancélala en las opciones de tu cuenta de App Store.
 
 Ayuda: https://bellohub.app/help
@@ -67,15 +64,17 @@ Términos de uso: https://bellohub.app/terms
 Aviso de privacidad: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (313 / 4000)
+## What's new in 1.0 (360 / 4000)
 
 App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Te damos la bienvenida a Bello Hub. Esta primera versión trae tu agenda, un enlace de reservas que tus clientes abren en cualquier navegador, una ficha privada de cada cliente con fotos de antes y después, la ficha de salud llenada antes de la cita y Bello Hub Pro para cuando se terminen tus 10 registros gratis.
+Te damos la bienvenida a Bello Hub. Esta primera versión trae tu agenda, un enlace de reservas que tus clientes usan en cualquier navegador, recordatorios listos para mandar, una ficha privada de cada cliente con fotos de antes y después, formularios y consentimientos que tus clientes llenan y firman, y Bello Hub Pro cuando se acaben tus 10 registros gratis.
 ```
 
 ## TestFlight: what to test (1753 / 4000)
+
+> Kept from ST-01 (2026-11-27), not part of the listing. Step 6 still says More › Integrations, which track E removes (W5): refresh this block on the release candidate with the release checklist (W8, R2-07).
 
 ```text
 Gracias por probar Bello Hub. Sigue estos pasos en este orden y cuéntanos dónde dudaste o qué esperabas encontrar:
@@ -110,17 +109,21 @@ No free trial and no introductory offer (D33, D42): the first 10 client registra
 | Yearly: display name | Anual | 5 / 30 |
 | Description (both plans) | Registros de clientes ilimitados | 32 / 45 |
 
-## Screenshot captions
+> Live in App Store Connect since 2026-11-25. Pro now also opens her own forms and consents (D121, D178); a new description waits for the owner (README, "1.0 listing").
 
-One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
-(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+## Screenshot captions (1.0)
+
+One line over each screenshot, in this order. What each screen shows, and the captures still to add, are in `README.md` "Screenshots for 1.0".
 
 | # | Screen | Caption | Length |
 |---|---|---|---|
 | 1 | booking-page | “¿Tienes espacio para mañana?” Manda tu enlace. | 47 |
 | 2 | booking-request | Reservas a cualquier hora. Tú decides. | 38 |
 | 3 | home | Tu día de un vistazo | 20 |
-| 4 | calendar (week) | Cada cita, cada espacio libre | 29 |
-| 5 | client | Recuerda a cada cliente | 23 |
-| 6 | privacy | Tus fichas se quedan en tu iPhone | 33 |
-| 7 | before you start (new capture) | Lo que anotaste, antes de empezar | 33 |
+| 4 | before-you-start | Lo que anotaste, antes de empezar | 33 |
+| 5 | client-profile | Recuerda a cada cliente | 23 |
+| 6 | send-queue | Recordatorio escrito. Solo tocas y mandas. | 42 |
+| 7 | consent-sign | Consentimiento firmado por enlace o aquí | 40 |
+| 8 | post-editor | Antes y después, listo para publicar | 36 |
+| 9 | calendar | Cada cita, cada espacio libre | 29 |
+| 10 | privacy | Tus fichas se quedan en tu iPhone | 33 |

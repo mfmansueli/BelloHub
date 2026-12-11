@@ -15,7 +15,7 @@ Each file has the name (≤ 30 characters), subtitle (≤ 30), keywords (≤ 100
 repeated from the name or subtitle, no duplicates), promotional text (≤ 170, editable without a new build), the
 description (≤ 4000), "What's new" (App Store Connect asks for it only from the first update; keep the 1.0 text for
 1.0.1 or the launch e-mail), the TestFlight "What to test" notes, the Bello Hub Pro localization (group name, display
-names ≤ 30, description ≤ 45) and seven screenshot captions. Every length was computed by script when the files were
+names ≤ 30, description ≤ 45) and ten screenshot captions (1.0). Every length was computed by script when the files were
 written; the counts are in the files. If you edit a field, recount (App Store Connect shows the counter). The keyword
 field keeps Latin commas in every language, Arabic included (App Store Connect's separator).
 
@@ -25,8 +25,13 @@ Rules the texts follow:
   iCloud" now that iCloud sync ships at launch, D102),
   "Bello Hub can't read your clients' health forms", "encrypted"; never "GDPR compliant", "unhackable" or an absolute
   claim about Apple or iCloud.
-- Only features in this build. Voice notes are not claimed (the app's voice capture is unavailable in v1); the portal and
-  check-ins are not claimed either.
+- Only features of the build under review. The 1.0 texts (2026-12-11) describe the build that closes the master build plan
+  (W8) and list each claim with its source in `en.md` ("Claims and where they rest"). Not claimed: voice notes, dictation,
+  AI, the client check-in and "my data" pages, approving a new device. "How did it go?" is a To send message.
+- Pro is named wherever a Pro feature is (App Review 2.3.2): the Forms and consents section, the Pro paragraph and the
+  consent screenshot's mark.
+- No other company's name in the listing (App Review 2.3.7): the client's chat, not WhatsApp or Messages; posts, not
+  Instagram. Apple's own (iPhone, iCloud, Apple Calendar, Face ID, Photos) stay. The TestFlight notes are not public.
 - Product rule 1: no payments, no invoices; the only charge is Bello Hub Pro, described with the auto-renewal sentence
   Apple expects (first 10 clients free, D42; no trial).
 - The description opens with the approved marketing phrase in that language (`docs/MARKETING.md`, 2026-10-11); it is a
@@ -48,6 +53,57 @@ Open before submission (updated 2026-11-26; the rewrite of the 14 files is wave 
    gained step 7 (a second iPhone with the same Apple Account); pt-BR opens with the owner's line (D105a). Swapped
    sentences: `docs/agent-notes/w5-st1.md` §3, notes `docs/agent-notes/w5-icl.md`. These texts are true only with the
    LP-08 build: do not paste them into App Store Connect before it is the build under review.
+
+## 1.0 listing (2026-12-11, branch copy/track-masters)
+
+The 13 files were rewritten for the build that closes the master build plan (W8): the English master first (`en.md`,
+with the claim table), then each market adapted from it. Against ST-01:
+
+- Subtitle: the consents join the calendar and the records (en "Calendar, records & consents"). pt-BR names the
+  anamnese instead, its own version (`docs/MARKETING.md`, "In the store drafts").
+- Keywords changed in en, en-GB, pt-BR and pt-PT only (no word of the new subtitles repeated); the others stand.
+- Promotional text: the client's question stays and the health form joins it.
+- Description, new: To send, services by category with options and packages, home visits, the page preview, posts, a
+  Forms and consents section that says what is Pro, and a Pro paragraph that names what Pro opens (the three benefits of
+  the Pro screen, D178). Out, to stay under 4000 characters in the longest languages (fr 3,981 / 4000): the accessibility
+  paragraph (the Accessibility URL stays in the links; the Nutrition Labels carry it only once they are declared, item 3
+  below), "No money in the middle", the
+  24-hour editing line and Undo. The health form's name follows the glossary now (LANG-33: pt-BR, pt-PT, es, es-MX, it,
+  fr no longer say ficha, scheda or fiche for it).
+- "What's new" for 1.0 names the new features; App Store Connect asks for it only from 1.0.1.
+- Kept as they were: the names, the opening phrase, the hook, who it is for, the privacy lines, the Pro legal sentences,
+  the links, the TestFlight notes (marked pre-W5) and the subscription localization.
+
+### Screenshots for 1.0
+
+Ten per localization, 6.9-inch iPhone portrait (1320 × 2868; App Store Connect scales them down), in the order of each
+file's caption table; the caption sits above the screen. Raw screens from `LocalizationScreenshotUITests`
+(`<localization>-<screen>.png`): each language's seeded clients and services, its region's currency and clock (12-hour
+for en and hi, 24-hour elsewhere), Arabic right to left, light appearance, no notifications on screen. Screen 7 carries a
+small "Bello Hub Pro" mark under its caption (2.3.2). Take them on the W8 release candidate, after the canvas tracks.
+
+| # | Screen | What it shows | Capture |
+|---|---|---|---|
+| 1 | `booking-page` | More › Booking page, online, the page thumbnail (track A) | exists; retake after track A (booking page B) |
+| 2 | `booking-request` | Alerts, a booking request that came in late at night | exists |
+| 3 | `home` | Home, the next-visit card | exists; retake after C2 |
+| 4 | `before-you-start` | Register visit › Before you start: an allergy she noted, a consent still to sign | new capture to add |
+| 5 | `client-profile` | A client record: cover and visit history | exists; retake after C1 |
+| 6 | `send-queue` | Alerts › To send, three messages due | new capture to add |
+| 7 | `consent-sign` | Client mode, a consent being signed (Sign here); the caption carries the small “Bello Hub Pro” mark | new capture to add |
+| 8 | `post-editor` | Create post, a before and after side by side | new capture to add |
+| 9 | `calendar` | Calendar, week view with open slots | exists (day); add the Week capture |
+| 10 | `privacy` | More › Privacy and security | exists; retake after E and W6 |
+
+### For the owner before pasting (publishing)
+
+1. The subscription's description in App Store Connect still says "Unlimited client registrations" (13 locales, set
+   2026-11-25). Pro now also opens her own forms and consents; a new line such as "Unlimited clients and your own forms"
+   (36 / 45) would need the 13 locales updated in App Store Connect.
+2. The listing is true only for the W8 release candidate; pasting it earlier would promise the page preview (track A)
+   and the screens of C1, C2 and E before they exist.
+3. Declare the Accessibility Nutrition Labels at 1.0 (OW-05 above): the description no longer lists the accessibility
+   features, so the labels are where the product page shows them.
 
 ## Accessibility Nutrition Labels (draft; publishing waits for the owner's yes, OW-05)
 

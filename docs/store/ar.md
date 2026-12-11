@@ -1,19 +1,17 @@
 # App Store metadata: العربية (`ar`)
 
 App Store Connect localization: **Arabic**. Markets: Saudi Arabia and the UAE (wave 3, storefronts closed until the residency opinion, docs/16), other Arabic storefronts.
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
-the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
-docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
+Rewritten for 1.0 on 2026-12-11 by bellohub-marketing-writer (branch copy/track-masters) for the build that closes the master build plan (docs/plans/master-build-plan-2026-12.md, W8). Adapted from the English master (`en.md`): same idea, claims and order, in this market's words.
+State: `needs_review` (D41). **Paste it only when the W8 release candidate is the build under review:** several claims rest on tracks not built yet (claim table in `en.md`). Terms follow `docs/strings/glossary.csv` and docs/07 §4; screen names are the app's own (`Localizable.xcstrings`). Counts are Unicode characters, computed by script; recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: المواعيد والعملاء | 28 / 30 |
-| Subtitle | التقويم ورابط الحجز والسجلات | 28 / 30 |
+| Subtitle | التقويم والسجلات والموافقات | 27 / 30 |
 | Keywords | تجميل,صالون,أظافر,رموش,حواجب,حلاق,باربر,مكياج دائم,مساج,عناية بالبشرة,استمارة صحية,مشغل | 87 / 100 |
-| Promotional text | «هل يوجد موعد متاح غدًا؟» الآن يكفي إرسال رابطك. يحجز العملاء من أي متصفح، ويبقى كل موعد وكل صورة وكل ملاحظة في سجل خاص على iPhone. | 131 / 170 |
+| Promotional text | «هل يوجد موعد متاح غدًا؟» الآن يكفي إرسال رابطك. يحجز العملاء من أي متصفح ويملؤون الاستمارة الصحية، ويبقى كل سجل خاصًا على iPhone. | 130 / 170 |
 
-## Description (2833 / 4000)
+## Description (3090 / 4000)
 
 ```text
 Bello Hub معك في كل خطوة.
@@ -25,25 +23,29 @@ Bello Hub معك في كل خطوة.
 يومك في لمحة
 • مواعيد اليوم، والطلبات التي تنتظر الرد، والتذكيرات الجاهزة للإرسال، في الرئيسية
 • عرض اليوم والأسبوع مع الأوقات المتاحة؛ ساعات العمل والاستراحات وأيام الإجازة تُضبط مرة واحدة
-• تذكيرات جاهزة من مساء اليوم السابق: كل تذكير يفتح WhatsApp والنص مكتوب، ولا يبقى إلا الضغط على إرسال
+• للإرسال: التذكيرات، والعناية اللاحقة، و«كيف كانت التجربة؟» في اليوم التالي، وأعياد الميلاد، كلٌّ في وقته. بلمسة واحدة تُفتح محادثة العميل والنص جاهز، ويبقى الإرسال بيدك
 • مواعيدك في تقويم Apple أيضًا، مع إمكانية إخفاء الأسماء
-• تمييز موعد كمكتمل عن طريق الخطأ؟ يكفي الضغط على تراجع
 
 رابط يستقبل الحجوزات أثناء العمل
 • يحجز العملاء من رابطك في أي متصفح: بلا تطبيق وبلا كلمة سر
+• الخدمات حسب الفئة، مع خيارات وباقات؛ وفي الخدمة المنزلية يصل العنوان مع الحجز
 • حجز فوري أو بعد الموافقة، مع قواعد الإلغاء الخاصة بك
 • تأكيد بالبريد الإلكتروني وتذكير قبل الموعد بيوم
 • قائمة انتظار للأوقات التي تتاح من جديد، وحماية من عدم الحضور بحدٍّ من اختيارك
-• مشاركة الرابط أو رمز QR الخاص به حيثما يجدك العملاء
+• معاينة الصفحة كاملة قبل نشرها، ثم مشاركة الرابط أو رمز QR الخاص به
 
 سجل يتذكر كل عميل
 • قبل أن تبدأ: الملاحظات المدوّنة، مثل حساسية، وآخر موعد، في شاشة واحدة
 • سجل المواعيد والملاحظات والعادات وخطط الجلسات
 • صور قبل وبعد محفوظة مع الموعد، لا في ألبوم الكاميرا
-• استمارة صحية تُملأ قبل الموعد وتصل مختومة إلى iPhone
-• يمكن تعديل سجل الجلسة خلال 24 ساعة؛ بعدها تُضاف التغييرات كتصحيحات مؤرخة
+• تحويل صور قبل وبعد إلى منشور (جنبًا إلى جنب، كاروسيل، تقدّم أو قصة) مع الاسم والحساب، ثم حفظه أو مشاركته
 • متابعات حسب الفترة المحددة لكل خدمة، والعملاء الذين لم يعودوا
 • استيراد من جهات الاتصال أو من جدول بيانات؛ وتصدير سجل بصيغة PDF أو كل البيانات
+
+النماذج والموافقات
+• استمارة صحية تُملأ قبل الموعد وتصل مختومة إلى iPhone
+• مع Bello Hub Pro: نماذجك وموافقاتك الخاصة، من الصفر أو من قالب أو من نموذجك الورقي الذي يقرؤه iPhone لتتم مراجعته
+• مع Pro يوقّع العملاء على موافقاتك عبر الرابط أو مباشرة على iPhone، ويبقى ملف PDF الموقّع جاهزًا للمشاركة أو الطباعة
 
 الخصوصية من الأساس
 • تبقى سجلات العملاء على iPhone وفي iCloud الخاص بك، مشفّرة بواسطة التطبيق، وتُفتح على iPhone جديد بحساب Apple نفسه
@@ -52,13 +54,8 @@ Bello Hub معك في كل خطوة.
 • بلا إعلانات، بلا تتبّع، بلا تحليلات
 • ينظّم Bello Hub ما يُسجَّل فيه، ولا يقدّم أي نصيحة طبية
 
-لكل طريقة في استخدام iPhone
-التعليق الصوتي مع الدوّار، والتحكم بالصوت، وأكبر أحجام النص، ونص غامق، وزيادة التباين، وإظهار الحدود، وتقليل الحركة، والنمط الداكن.
-
-لا معاملات مالية
-لا يستقبل Bello Hub أي مدفوعات ولا يصدر فواتير. عرض الأسعار على الخدمات اختياري.
-
 BELLO HUB PRO
+يمنح Pro عملاء بلا حدود، وحجزًا عبر الإنترنت للعملاء الجدد ليلًا ونهارًا، ونماذجك وموافقاتك الخاصة. أما الاستمارة الصحية فمجانية دائمًا.
 أول 10 عملاء يتم تسجيلهم مجانًا، والعملاء المحذوفون يُحتسبون أيضًا. بعد ذلك يزيل Bello Hub Pro، شهريًا أو سنويًا، هذا الحد، ولا يُقفل أي شيء موجود لديك. يُخصم المبلغ من حساب Apple عند تأكيد الشراء. يتجدد الاشتراك تلقائيًا ما لم يُلغَ التجديد قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكن إدارة الاشتراك أو إلغاؤه من إعدادات حساب App Store.
 
 المساعدة: https://bellohub.app/help
@@ -67,15 +64,17 @@ BELLO HUB PRO
 سياسة الخصوصية: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (226 / 4000)
+## What's new in 1.0 (245 / 4000)
 
 App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-مرحبًا بك في Bello Hub. يجمع هذا الإصدار الأول التقويم، ورابط حجز يفتحه العملاء في أي متصفح، وسجلًا خاصًا لكل عميل مع صور قبل وبعد، والاستمارة الصحية التي تُملأ قبل الموعد، وBello Hub Pro بعد استخدام التسجيلات العشرة المجانية.
+أهلًا في Bello Hub. يجمع هذا الإصدار الأول التقويم، ورابط حجز يفتحه العملاء من أي متصفح، وتذكيرات جاهزة للإرسال، وسجلًا خاصًا لكل عميل مع صور قبل وبعد، ونماذج وموافقات يملؤها العملاء ويوقّعونها، و Bello Hub Pro بعد استخدام أول 10 تسجيلات مجانية.
 ```
 
 ## TestFlight: what to test (1552 / 4000)
+
+> Kept from ST-01 (2026-11-27), not part of the listing. Step 6 still says More › Integrations, which track E removes (W5): refresh this block on the release candidate with the release checklist (W8, R2-07).
 
 ```text
 شكرًا على تجربة Bello Hub. يُرجى تنفيذ هذه الخطوات بالترتيب، ثم إخبارنا أين حدث التردد أو ما الذي كان متوقعًا:
@@ -110,17 +109,21 @@ No free trial and no introductory offer (D33, D42): the first 10 client registra
 | Yearly: display name | سنوي | 4 / 30 |
 | Description (both plans) | تسجيل عدد غير محدود من العملاء | 30 / 45 |
 
-## Screenshot captions
+> Live in App Store Connect since 2026-11-25. Pro now also opens her own forms and consents (D121, D178); a new description waits for the owner (README, "1.0 listing").
 
-One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
-(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+## Screenshot captions (1.0)
+
+One line over each screenshot, in this order. What each screen shows, and the captures still to add, are in `README.md` "Screenshots for 1.0".
 
 | # | Screen | Caption | Length |
 |---|---|---|---|
 | 1 | booking-page | «هل يوجد موعد متاح غدًا؟» يكفي إرسال رابطك. | 43 |
 | 2 | booking-request | حجوزات في أي ساعة، والقرار لك. | 30 |
 | 3 | home | يومك في لمحة | 12 |
-| 4 | calendar (week) | كل موعد وكل وقت متاح | 20 |
-| 5 | client | كل عميل في الذاكرة | 18 |
-| 6 | privacy | سجلات العملاء تبقى على iPhone | 29 |
-| 7 | before you start (new capture) | الملاحظات المدوّنة، قبل أن تبدأ | 31 |
+| 4 | before-you-start | الملاحظات المدوّنة، قبل أن تبدأ | 31 |
+| 5 | client-profile | كل عميل في الذاكرة | 18 |
+| 6 | send-queue | التذكير مكتوب. يكفي إرساله. | 27 |
+| 7 | consent-sign | موافقة بالرابط أو هنا | 21 |
+| 8 | post-editor | قبل وبعد، جاهز للنشر | 20 |
+| 9 | calendar | كل موعد وكل وقت متاح | 20 |
+| 10 | privacy | سجلات العملاء تبقى على iPhone | 29 |
