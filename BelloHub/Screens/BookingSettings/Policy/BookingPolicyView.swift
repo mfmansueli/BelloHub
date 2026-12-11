@@ -84,7 +84,9 @@ struct BookingPolicyView: View {
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("bookingPolicy.windowMenu")
             LiveResultLine(
-                text: Text("bookingSettings.live.quote \(viewModel.freeWindowLine)"),
+                text: Text(LocalizedStringResource(
+                    "bookingSettings.live.quote", defaultValue: "Clients see: “\(viewModel.freeWindowLine)”"
+                )),
                 identifier: "bookingPolicy.freeLive"
             )
             ToggleRow(

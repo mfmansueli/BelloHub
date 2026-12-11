@@ -45,7 +45,7 @@ struct PageThumbnailCard: View {
     // MARK: - Miniature
 
     private func miniature(_ page: PageThumbnail) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             if let link = page.link {
                 part(.link, page) {
                     Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -85,10 +85,12 @@ struct PageThumbnailCard: View {
                 part(.book, page) { pageButton(Text("bookingSettings.thumbnail.book"), filled: true) }
             }
             part(.whatsApp, page) {
-                pageButton(Text("bookingSettings.thumbnail.whatsApp \(page.firstName)"), filled: false)
+                pageButton(Text(LocalizedStringResource(
+                    "bookingSettings.thumbnail.whatsApp", defaultValue: "Message \(page.firstName) on WhatsApp"
+                )), filled: false)
             }
         }
-        .padding(Spacing.md)
+        .padding(Spacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard()
         .accessibilityElement(children: .contain)
@@ -143,7 +145,8 @@ struct PageThumbnailCard: View {
         _ part: PageThumbnail.Part, _ page: PageThumbnail, @ViewBuilder content: () -> Content
     ) -> some View {
         Button { onOpen(part) } label: {
-            content().frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            // The inset keeps the attention outline off the words.
+            content().padding(Spacing.xs).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .litOutline(page.attention.contains(part))
