@@ -1297,22 +1297,6 @@
    "الخدمة"
   ],
   [
-   "newAppointment.service.none",
-   "New appointment: shown when no service is switched on.",
-   "No active services. Switch one on in Services.",
-   "Nenhum serviço ativo. Ative um em Serviços.",
-   "Nenhum serviço ativo. Ative um em Serviços.",
-   "No hay servicios activos. Activa uno en Servicios.",
-   "No hay servicios activos. Activa uno en Servicios.",
-   "Nessun servizio attivo. Attivane uno in Servizi.",
-   "Aucune prestation active. Activez-en une dans Prestations.",
-   "Keine aktive Leistung. Aktiviere eine unter Leistungen.",
-   "Etkin hizmet yok. Hizmetler'den birini açın.",
-   "Tidak ada layanan aktif. Aktifkan satu di Layanan.",
-   "कोई सक्रिय सेवा नहीं। सेवाएँ में एक चालू करें।",
-   "لا توجد خدمات مفعّلة. يمكن تفعيل واحدة من «الخدمات»."
-  ],
-  [
    "newAppointment.duration",
    "New appointment: row title, the total length of the visit.",
    "Duration",
@@ -1457,22 +1441,6 @@
    "التاريخ والوقت"
   ],
   [
-   "newAppointment.confirm",
-   "New appointment: primary button.",
-   "Confirm appointment",
-   "Confirmar agendamento",
-   "Confirmar marcação",
-   "Confirmar cita",
-   "Confirmar cita",
-   "Conferma appuntamento",
-   "Confirmer le rendez-vous",
-   "Termin bestätigen",
-   "Randevuyu onayla",
-   "Konfirmasi janji temu",
-   "अपॉइंटमेंट की पुष्टि करें",
-   "تأكيد الموعد"
-  ],
-  [
    "newAppointment.bookAnyway",
    "New appointment: primary button when a warning is about the time. Booking stays her decision.",
    "Book anyway",
@@ -1524,7 +1492,7 @@
    "newAppointment.error.load",
    "New appointment: clients and services could not be read.",
    "Couldn't open your clients and services. Unlock your iPhone and try again.",
-   "Não foi possível abrir seus clientes e serviços. Desbloqueie o iPhone e tente de novo.",
+   "Não deu para abrir seus clientes e serviços. Desbloqueie o iPhone e tente de novo.",
    "Não foi possível abrir os seus clientes e serviços. Desbloqueie o iPhone e tente de novo.",
    "No se pudieron abrir tus clientes y servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
    "No se han podido abrir tus clientes y servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
@@ -1647,22 +1615,6 @@
    "Konfirmasi waktu baru",
    "नए समय की पुष्टि करें",
    "تأكيد الوقت الجديد"
-  ],
-  [
-   "reschedule.confirmAnyway",
-   "Reschedule: primary button when a warning is about the chosen time.",
-   "Move anyway",
-   "Remarcar mesmo assim",
-   "Remarcar mesmo assim",
-   "Reprogramar de todos modos",
-   "Cambiar de todos modos",
-   "Sposta comunque",
-   "Déplacer quand même",
-   "Trotzdem verschieben",
-   "Yine de ertele",
-   "Tetap jadwalkan ulang",
-   "फिर भी समय बदलें",
-   "إعادة الجدولة على أي حال"
   ],
   [
    "reschedule.done.title",
@@ -2065,22 +2017,6 @@
    "يمكنك حجزه على أي حال، مثلًا لزيارة سابقة."
   ],
   [
-   "scheduling.warning.overlap.title",
-   "Warning: the time overlaps an appointment. %@ is that appointment's client.",
-   "Overlaps with %@.",
-   "Sobrepõe o agendamento de %@.",
-   "Sobrepõe a marcação de %@.",
-   "Se cruza con la cita de %@.",
-   "Se cruza con la cita de %@.",
-   "Si sovrappone all'appuntamento di %@.",
-   "Chevauche le rendez-vous de %@.",
-   "Überschneidet sich mit dem Termin von %@.",
-   "%@ kişisinin randevusuyla çakışıyor.",
-   "Bertabrakan dengan janji temu %@.",
-   "%@ के अपॉइंटमेंट से टकराता है।",
-   "يتداخل مع موعد %@."
-  ],
-  [
    "scheduling.warning.overlap.titleGeneric",
    "Warning: the time overlaps an appointment that cannot be named.",
    "Overlaps with another appointment.",
@@ -2097,22 +2033,6 @@
    "يتداخل مع موعد آخر."
   ],
   [
-   "scheduling.warning.overlap.message",
-   "Warning message under the overlap title.",
-   "Two appointments would be at the same time.",
-   "Dois agendamentos ficariam no mesmo horário.",
-   "Duas marcações ficariam à mesma hora.",
-   "Dos citas quedarían a la misma hora.",
-   "Dos citas quedarían a la misma hora.",
-   "Due appuntamenti sarebbero alla stessa ora.",
-   "Deux rendez-vous seraient au même moment.",
-   "Zwei Termine lägen zur gleichen Zeit.",
-   "İki randevu aynı saatte olurdu.",
-   "Dua janji temu akan berada di waktu yang sama.",
-   "दो अपॉइंटमेंट एक ही समय पर होंगे।",
-   "سيكون هناك موعدان في الوقت نفسه."
-  ],
-  [
    "scheduling.warning.blocked.title",
    "Warning: the time is inside a block she created.",
    "This time is blocked.",
@@ -2127,22 +2047,6 @@
    "Waktu ini diblokir.",
    "यह समय ब्लॉक है।",
    "هذا الوقت محظور."
-  ],
-  [
-   "scheduling.warning.blocked.message",
-   "Warning message under the blocked title.",
-   "You closed it in your calendar.",
-   "Você o fechou na sua agenda.",
-   "Fechou-o na sua agenda.",
-   "Lo cerraste en tu agenda.",
-   "Lo cerraste en tu agenda.",
-   "L'hai chiuso nella tua agenda.",
-   "Vous l'avez fermé dans votre agenda.",
-   "Du hast diese Zeit in deinem Kalender gesperrt.",
-   "Takviminizde kapattınız.",
-   "Kamu menutupnya di kalender.",
-   "आपने इसे अपने कैलेंडर में बंद किया है।",
-   "أغلقته في تقويمك."
   ],
   [
    "scheduling.warning.dayOff.title",
@@ -2207,38 +2111,6 @@
    "Ini di luar jam mingguan kamu.",
    "यह आपके साप्ताहिक समय के बाहर है।",
    "إنه خارج ساعات عملك الأسبوعية."
-  ],
-  [
-   "scheduling.warning.outside.before",
-   "Warning: the visit starts before her opening time.",
-   "Starts before your working hours.",
-   "Começa antes do seu horário de trabalho.",
-   "Começa antes do seu horário de trabalho.",
-   "Empieza antes de tu horario de trabajo.",
-   "Empieza antes de tu horario de trabajo.",
-   "Inizia prima del tuo orario di lavoro.",
-   "Commence avant vos heures de travail.",
-   "Beginnt vor deinen Arbeitszeiten.",
-   "Çalışma saatlerinizden önce başlıyor.",
-   "Dimulai sebelum jam kerja kamu.",
-   "आपके काम के समय से पहले शुरू होता है।",
-   "يبدأ قبل ساعات عملك."
-  ],
-  [
-   "scheduling.warning.outside.after",
-   "Warning: the visit ends after her closing time.",
-   "Ends after your working hours.",
-   "Termina depois do seu horário de trabalho.",
-   "Termina depois do seu horário de trabalho.",
-   "Termina después de tu horario de trabajo.",
-   "Termina después de tu horario de trabajo.",
-   "Finisce dopo il tuo orario di lavoro.",
-   "Se termine après vos heures de travail.",
-   "Endet nach deinen Arbeitszeiten.",
-   "Çalışma saatlerinizden sonra bitiyor.",
-   "Berakhir setelah jam kerja kamu.",
-   "आपके काम के समय के बाद ख़त्म होता है।",
-   "ينتهي بعد ساعات عملك."
   ],
   [
    "scheduling.warning.outside.between",

@@ -79,22 +79,6 @@
    "ما تتم إضافته يظهر هنا."
   ],
   [
-   "newAppointment.recent.title",
-   "New appointment (D108): small heading above up to three recent clients, one tap books for her. Shown only before a client is chosen.",
-   "Recent",
-   "Recentes",
-   "Recentes",
-   "Recientes",
-   "Recientes",
-   "Recenti",
-   "Récents",
-   "Zuletzt",
-   "Son müşteriler",
-   "Terbaru",
-   "हाल के",
-   "الأحدث"
-  ],
-  [
    "newAppointment.clientList.empty.message",
    "New appointment, client list (D108): empty state when she has no clients yet; the button under it adds one, who is then chosen.",
    "Add your first client to book this visit.",

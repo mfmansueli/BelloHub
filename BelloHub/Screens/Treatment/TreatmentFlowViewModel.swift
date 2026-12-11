@@ -323,7 +323,7 @@ final class TreatmentFlowViewModel {
         let professions = profile.profile?.professions ?? []
         fields = TreatmentFormFields.withVisitFields(
             template, aftercareName: names.aftercare, reactionName: names.reaction, reminderName: names.reminder,
-            tags: TreatmentFormFields.visitTags(professions: professions, catalog: catalog)
+            tags: TreatmentFormFields.visitTags(professions: professions, catalog: catalog), asking: profile.template
         )
         reviewFields = TreatmentFormFields.withRecommendation(fields, name: names.recommendation)
         prefillAftercare()

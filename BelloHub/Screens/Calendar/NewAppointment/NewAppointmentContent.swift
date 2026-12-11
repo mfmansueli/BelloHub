@@ -5,19 +5,19 @@
 
 import SwiftUI
 
-/// The body of the New appointment sheet, short and fixed (D108), on the client's mist (D170): the Client row (recent
-/// clients above it until one is chosen), one card of what is booked (the plan when she has one, Service, Add-ons,
-/// Visit type, Duration, guests), then when. Each choice among many pushes its own list on this sheet's stack. Warnings
-/// appear under the time; an occupied time asks her to choose another.
+/// The body of the New appointment sheet on the client's mist (D170), one long page in the order she thinks (CV-NA1,
+/// CV-R9): the Client (with what is important to know about her), one card of what is booked (the plan when she has
+/// one, Service, Add-ons, Visit type, Duration, guests), Date and time with its lines, then the note for this visit
+/// (decision 6). "Book" sits in the corner (decision 2) and never dims: a tap with something missing scrolls to it and
+/// says what (CV-NA3). No line blocks the booking (decision 9).
 struct NewAppointmentContent: View {
     @State private var viewModel: NewAppointmentViewModel
     private let settings: CalendarSettings
 
     @State private var showsNewClient = false
-    /// Services opened from "No active services": the sheet is not a dead end for a new professional.
-    @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
-    /// "New service" and "New add-on" on the pushed lists: the editors of Services, opened in place (D108).
+    /// "New service" and "New add-on" on the pushed lists and the empty state: the editors of Services, in place
+    /// (D108).
     @State private var addsService = false
     @State private var addsAddOn = false
     @State private var asksDiscard = false
@@ -28,7 +28,9 @@ struct NewAppointmentContent: View {
     @Environment(ProfileService.self) private var profile
     @Environment(ClientRegistrationService.self) private var registration
 
-    private static let timeSectionID = "newAppointment.timeSection"
+    private enum Anchor: Hashable {
+        case client, service, time
+    }
 
     init(viewModel: NewAppointmentViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -46,25 +48,10 @@ struct NewAppointmentContent: View {
                    let start = viewModel.start,
                    let endsAt = viewModel.endsAt {
                     BookingConfirmationView(
-                        client: client,
-                        service: service,
-                        visitType: viewModel.visitType,
-                        addOns: viewModel.chosenAddOns,
-                        guestNames: viewModel.guestNames,
-                        startsAt: start,
-                        endsAt: endsAt,
-                        totalMinutes: viewModel.totalMinutes,
-                        location: viewModel.bookingSetup.setup.location,
+                        client: client, serviceName: service.name, startsAt: start, endsAt: endsAt,
                         messageText: viewModel.confirmationMessageText(formatters: formatters),
                         formatters: formatters,
-                        onSendWhatsApp: {
-                            let text = viewModel.confirmationMessageText(formatters: formatters)
-                            Task { await viewModel.sendConfirmationWhatsApp(messageText: text) }
-                        },
-                        onSendSMS: {
-                            let text = viewModel.confirmationMessageText(formatters: formatters)
-                            Task { await viewModel.sendConfirmationSMS(messageText: text) }
-                        },
+                        onSend: { text in Task { await viewModel.sendConfirmationWhatsApp(messageText: text) } },
                         onDone: { dismiss() },
                         outcome: viewModel.confirmationOutcome,
                         pageRegistration: viewModel.pageRegistration
@@ -82,7 +69,9 @@ struct NewAppointmentContent: View {
                     Button(role: viewModel.didBook ? .close : .cancel, action: cancel)
                         .accessibilityIdentifier(cancelID)
                         .keyboardShortcut(.cancelAction)
-                        // W10: a half-filled form asks before it is dropped, as every editor does.
+                        // W10: a half-filled form asks before it is dropped. Not `editorToolbar`: that dims its button
+                        // until something changes, and a door that fills everything in (a tap on a free time) must
+                        // open with Book ready.
                         .discardChangesDialog(
                             isPresented: $asksDiscard, identifier: "newAppointment.discardButton",
                             onDiscard: { dismiss() }
@@ -91,8 +80,6 @@ struct NewAppointmentContent: View {
             }
             .task { await viewModel.loadAsync() }
             .belloSheet(isPresented: $showsNewClient) { newClientSheet }
-            // Back from Services: a service switched on or added is offered at once.
-            .belloSheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
             .belloSheet(isPresented: $addsService) {
                 NewServiceSheet { _ in Task { await viewModel.servicesDidChange() } }
@@ -113,29 +100,45 @@ struct NewAppointmentContent: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    if let message = viewModel.errorMessage {
-                        ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
-                            .padding(.top, Spacing.md)
-                            .accessibilityIdentifier("newAppointment.error")
+                    failure
+                    if viewModel.hasLoaded {
+                        NewAppointmentClientSection(
+                            viewModel: viewModel, tags: profile.tags, onNewClient: { showsNewClient = true }
+                        )
+                        .id(Anchor.client)
+                        serviceSection.id(Anchor.service)
+                        timeSection.id(Anchor.time)
+                        warningsSection(scrollTo: { scroll(proxy, to: .time) })
+                        noteSection
+                    } else {
+                        loading
                     }
-                    NewAppointmentClientSection(
-                        viewModel: viewModel, tags: profile.tags, onNewClient: { showsNewClient = true }
-                    )
-                    serviceSection
-                    timeSection.id(Self.timeSectionID)
-                    warningsSection
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.bottom, Spacing.lg)
             }
             .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom) {
-                actionBar(scrollTo: {
-                    withAnimation(MotionChange.animation(.settle, policy: policy)) {
-                        proxy.scrollTo(Self.timeSectionID)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    ToolbarConfirmButton(title: Text("clientRecord.action.book")) {
+                        if let missing = viewModel.book() { scroll(proxy, to: anchor(of: missing)) }
                     }
-                })
+                    .disabled(viewModel.isSaving)
+                    .accessibilityIdentifier("newAppointment.confirmButton")
+                }
             }
+        }
+    }
+
+    private func scroll(_ proxy: ScrollViewProxy, to anchor: Anchor) {
+        withAnimation(MotionChange.animation(.settle, policy: policy)) { proxy.scrollTo(anchor, anchor: .top) }
+    }
+
+    private func anchor(of missing: NewAppointmentMissing) -> Anchor {
+        switch missing {
+        case .client: .client
+        case .service: .service
+        case .time: .time
         }
     }
 }
@@ -143,24 +146,54 @@ struct NewAppointmentContent: View {
 // MARK: - Sections
 
 extension NewAppointmentContent {
+    /// CV-NA6: what failed to open, or to save, in the screen's one notice slot, with "Try again".
+    @ViewBuilder
+    private var failure: some View {
+        if let message = viewModel.errorMessage {
+            FailureNotice(message: message, retry: viewModel.load)
+                .padding(.top, Spacing.md)
+                .accessibilityIdentifier("newAppointment.error")
+        } else if let message = viewModel.saveErrorMessage {
+            FailureNotice(message: message) { _ = viewModel.book() }
+                .padding(.top, Spacing.md)
+                .accessibilityIdentifier("newAppointment.saveError")
+        }
+    }
 
-    /// "No active services" leads to Services (a switched-off one is switched on there); otherwise one card of rows.
+    /// CV-NA9: the shape of what comes, never a spinner (CV-R5).
+    private var loading: some View {
+        VStack(spacing: Spacing.row) {
+            Skeleton(height: 56, cornerRadius: Radius.tile)
+            Skeleton(height: 168, cornerRadius: Radius.card)
+            Skeleton(height: 44)
+            Skeleton(height: 44)
+        }
+        .padding(.top, Spacing.md)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("scheduling.loading"))
+        .accessibilityIdentifier("newAppointment.loading")
+    }
+
+    /// CV-NA6: with no service yet, the brand's empty state adds the first one in place; otherwise one card of rows.
+    @ViewBuilder
     private var serviceSection: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            if viewModel.services.isEmpty && viewModel.hasLoaded {
-                Text("newAppointment.service.none")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("newAppointment.service.none")
-                Button { showsServices = true } label: { Text("newAppointment.service.open") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("newAppointment.service.openButton")
-            }
+        if viewModel.services.isEmpty && viewModel.errorMessage == nil {
+            EmptyState(
+                icon: .sparkle, title: "newAppointment.serviceList.empty.title",
+                message: "newAppointment.empty.addFirst",
+                actions: [.primary(Text("onb.service.add"), icon: .plus, id: "newAppointment.service.addButton") {
+                    addsService = true
+                }]
+            )
+            .padding(.top, Spacing.md)
+            .accessibilityIdentifier("newAppointment.service.none")
+        } else {
             NewAppointmentServiceCard(
                 viewModel: viewModel, formatters: formatters,
                 onNewService: { addsService = true }, onNewAddOn: { addsAddOn = true }
             )
+            .padding(.top, Spacing.md)
         }
-        .padding(.top, Spacing.md)
     }
 
     private var timeSection: some View {
@@ -171,73 +204,38 @@ extension NewAppointmentContent {
                 slots: viewModel.slots, moreSlots: viewModel.moreSlots, onSelectDay: viewModel.selectDay,
                 onSelectStart: viewModel.selectStart, onSelectMinutes: viewModel.selectTime
             )
+            .fieldError(
+                viewModel.showsTimeHint ? "newAppointment.hint.pickTime" : nil, identifier: "newAppointment.timeHint",
+                inset: 0
+            )
         }
     }
 
     @ViewBuilder
-    private var warningsSection: some View {
+    private func warningsSection(scrollTo: @escaping () -> Void) -> some View {
         let entries = warningText.entries(for: viewModel.warnings)
         if !entries.isEmpty || viewModel.contextIsIncomplete {
             // D125: "Some checks are missing" is one more status line in the warnings' stack.
             SchedulingWarningsView(
-                entries: entries, idPrefix: "newAppointment", isIncomplete: viewModel.contextIsIncomplete
+                entries: entries, idPrefix: "newAppointment", isIncomplete: viewModel.contextIsIncomplete,
+                onPickAnother: scrollTo,
+                onBookAnyway: { _ = viewModel.book() },
+                onBlock: { agendaSheet = .blockTime(day: viewModel.day) }
             )
             .padding(.top, Spacing.md)
         }
     }
 
-    // MARK: - Actions
-
-    private func actionBar(scrollTo: @escaping () -> Void) -> some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                if let message = viewModel.saveErrorMessage {
-                    ErrorNotice(message: message).accessibilityIdentifier("newAppointment.saveError")
-                }
-                Button(action: viewModel.hasOccupiedTime ? scrollTo : book) {
-                    if viewModel.hasOccupiedTime {
-                        Text("newAppointment.chooseAnother")
-                    } else {
-                        Text(viewModel.hasScheduleConflict ? "newAppointment.bookAnyway" : "newAppointment.confirm")
-                    }
-                }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(viewModel.isSaving)
-                // canBook is false while saving; the loading button already ignores taps, so it is not greyed out too.
-                .disabled(!viewModel.isSaving && !viewModel.canBook && !viewModel.hasOccupiedTime)
-                .accessibilityIdentifier("newAppointment.confirmButton")
-                if viewModel.hasScheduleConflict && !viewModel.hasOccupiedTime { conflictChoices(scrollTo: scrollTo) }
-            }
-        }
-    }
-
-    private func conflictChoices(scrollTo: @escaping () -> Void) -> some View {
-        FittingRow {
-            Button(action: scrollTo) { Text("newAppointment.chooseAnother") }
-                .buttonStyle(.belloTertiary)
-                .accessibilityIdentifier("newAppointment.chooseAnotherButton")
-            Button { agendaSheet = .blockTime(day: viewModel.day) } label: { Text("newAppointment.blockInstead") }
-                .buttonStyle(.belloTertiary)
-                .accessibilityIdentifier("newAppointment.blockInsteadButton")
-        }
-    }
-
-    private func book() {
-        Task {
-            _ = await viewModel.bookAsync()
-        }
-    }
-
-    private var servicesSheet: some View {
-        NavigationStack {
-            ServicesView()
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        ToolbarConfirmButton { showsServices = false }
-                            .accessibilityIdentifier("newAppointment.services.doneButton")
-                    }
-                }
-        }
+    /// Decision 6 (D318): her note for this visit, with the live line that says where she reads it again.
+    private var noteSection: some View {
+        BelloNoteField(
+            title: Text("newAppointment.note.title"), text: $viewModel.note, prompt: "newAppointment.note.prompt",
+            isSensitive: true, identifier: "newAppointment.noteField",
+            appearsIn: Text(verbatim: NoteShowsInLine.text(
+                day: viewModel.start.map(formatters.weekdayDayMonth), byClient: false, locale: locale
+            ))
+        )
+        .padding(.top, Spacing.lg)
     }
 
     private var newClientSheet: some View {
@@ -258,7 +256,7 @@ extension NewAppointmentContent {
     private var warningText: SchedulingWarningText {
         SchedulingWarningText(
             clientName: viewModel.selectedClient?.name ?? "", serviceName: viewModel.selectedService?.name ?? "",
-            neighbourName: { viewModel.clientName(for: $0) }, catalog: viewModel.context.catalog,
+            neighbour: { viewModel.neighbour(for: $0) }, catalog: viewModel.context.catalog,
             formatters: formatters
         )
     }

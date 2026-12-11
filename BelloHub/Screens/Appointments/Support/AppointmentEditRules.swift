@@ -76,6 +76,8 @@ enum AppointmentEditRules {
     static func edited(_ appointment: Appointment, change: Change) -> Appointment {
         var result = appointment
         result.privateNote = storedNote(change.note)
+        // D278: a note the client wrote on the page is hers until the professional changes it; then it is her own.
+        if result.privateNote != appointment.privateNote { result.noteByClient = nil }
         if case .set(let planID) = change.plan { result.sessionPlanID = planID }
         let extras = canChangeExtras(appointment)
         let names = change.guests.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }

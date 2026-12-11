@@ -54,7 +54,9 @@ enum SchedulingWarningEngine {
         for other in holding where clash(mine, segments(of: other, timings: timings), buffer: 0) {
             found.append(.overlap(with: other.id))
         }
-        if input.blocks.contains(where: { overlaps(interval, $0.interval) }) { found.append(.blocked) }
+        if let block = input.blocks.first(where: { overlaps(interval, $0.interval) }) {
+            found.append(.blocked(label: block.reason, interval: block.interval))
+        }
         found += hoursWarnings(input)
         found += bufferWarnings(input, holding: holding, mine: mine, timings: timings)
         return found
@@ -72,9 +74,9 @@ enum SchedulingWarningEngine {
         var found: [SchedulingWarning] = []
         if !windows.contains(where: { $0.start <= input.interval.start && input.interval.end <= $0.end }) {
             if input.interval.start < first.start {
-                found.append(.outsideHours(.beforeOpening))
+                found.append(.outsideHours(.beforeOpening(start: input.interval.start, opensAt: first.start)))
             } else if input.interval.end > last.end {
-                found.append(.outsideHours(.afterClosing))
+                found.append(.outsideHours(.afterClosing(start: input.interval.start, closesAt: last.end)))
             } else {
                 found.append(.outsideHours(.betweenStretches))
             }

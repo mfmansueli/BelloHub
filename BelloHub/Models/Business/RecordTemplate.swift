@@ -19,17 +19,24 @@ struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
     /// words, and the profession's words are no longer mixed in (`ThingSuggestionRules`). "Restore your profession's
     /// suggestions" takes a list out again.
     var ownedLists: [OptionContext]
+    /// The app's own things she switched off in What to record (D293, D336), by their key (`BuiltInThing` raw
+    /// values): the record no longer asks them; what records already hold stays.
+    var switchedOffThings: [String]
     var updatedAt: Date
 
-    init(fields: [RecordFieldSetting], ownedLists: [OptionContext] = [], updatedAt: Date) {
+    init(
+        fields: [RecordFieldSetting], ownedLists: [OptionContext] = [], switchedOffThings: [String] = [],
+        updatedAt: Date
+    ) {
         self.id = Self.singletonID
         self.fields = fields
         self.ownedLists = ownedLists
+        self.switchedOffThings = switchedOffThings
         self.updatedAt = updatedAt
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, fields, ownedLists, updatedAt
+        case id, fields, ownedLists, switchedOffThings, updatedAt
     }
 
     init(from decoder: any Decoder) throws {
@@ -37,7 +44,13 @@ struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
         id = try container.decode(UUID.self, forKey: .id)
         fields = try container.decode([RecordFieldSetting].self, forKey: .fields)
         ownedLists = try container.decodeIfPresent([OptionContext].self, forKey: .ownedLists) ?? []
+        switchedOffThings = try container.decodeIfPresent([String].self, forKey: .switchedOffThings) ?? []
         updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+    }
+
+    /// Whether the record asks one of the app's own things (D336): on until she switches it off.
+    func asksThing(_ key: String) -> Bool {
+        !switchedOffThings.contains(key)
     }
 
     /// The visit fields of one profession, in the catalog's order: what the treatment record asks. Client fields

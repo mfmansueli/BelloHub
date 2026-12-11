@@ -1,7 +1,7 @@
 {
  "_note": {
   "track": "D. New appointment, reschedule, block time, the booking request accept path (master plan W5 D)",
-  "status": "Draft: English master + all 12 authored localizations (pt-BR by the copywriter; pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar by bellohub-translator; es-419 and en-GB are derived). Rows marked CHANGE at the end restate the existing keys in changesToExistingKeys. Stays outside Config/Locale/strings until the build track moves it there and scripts/merge-strings.py runs; the CHANGE rows are applied to the existing rows in their own batch files, not added as second rows.",
+  "status": "Draft: English master + all 12 authored localizations (pt-BR by the copywriter; pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar by bellohub-translator; es-419 and en-GB are derived). Rows marked CHANGE at the end restate the existing keys in changesToExistingKeys. Stays outside Config/Locale/strings until the build track moves it there and scripts/merge-strings.py runs; the CHANGE rows are applied to the existing rows in their own batch files, not added as second rows. Moved into Config/Locale/strings by track D (2026-12-11); the CHANGE row was applied to s6-calendar.json; newAppointment.message.notNow and newAppointment.hint.pickClient added by track D (docs/plans/w5-d-new-strings.md).",
   "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
   "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
   "reuses": [
@@ -174,8 +174,8 @@
    "%1$@ is after your hours (until %2$@). You can still book it; your page doesn't offer this time to clients.",
    "%1$@ é depois do seu horário (até %2$@). Dá para agendar; sua página não oferece este horário aos clientes.",
    "%1$@ é depois do seu horário (até %2$@). Pode marcar na mesma; a sua página não oferece esta hora aos clientes.",
-   "%1$@ es después de tu horario (hasta las %2$@). Aun así puedes agendarlo; tu página no ofrece este horario a los clientes.",
-   "%1$@ es después de tu horario (hasta las %2$@). Aun así puedes reservarla; tu página no ofrece esta hora a los clientes.",
+   "%1$@ es después de tu horario (hasta %2$@). Aun así puedes agendarlo; tu página no ofrece este horario a los clientes.",
+   "%1$@ es después de tu horario (hasta %2$@). Aun así puedes reservarla; tu página no ofrece esta hora a los clientes.",
    "%1$@ è dopo il tuo orario (fino alle %2$@). Puoi comunque fissarlo; la tua pagina non offre quest’orario ai clienti.",
    "%1$@ est après vos horaires (jusqu’à %2$@). Vous pouvez quand même le réserver ; votre page ne propose pas cet horaire aux clients.",
    "%1$@ liegt nach deinen Zeiten (bis %2$@). Du kannst trotzdem buchen; deine Seite bietet diese Zeit der Kundschaft nicht an.",
@@ -190,8 +190,8 @@
    "%1$@ is before your hours (from %2$@). You can still book it; your page doesn't offer this time to clients.",
    "%1$@ é antes do seu horário (a partir de %2$@). Dá para agendar; sua página não oferece este horário aos clientes.",
    "%1$@ é antes do seu horário (a partir das %2$@). Pode marcar na mesma; a sua página não oferece esta hora aos clientes.",
-   "%1$@ es antes de tu horario (desde las %2$@). Aun así puedes agendarlo; tu página no ofrece este horario a los clientes.",
-   "%1$@ es antes de tu horario (desde las %2$@). Aun así puedes reservarla; tu página no ofrece esta hora a los clientes.",
+   "%1$@ es antes de tu horario (desde %2$@). Aun así puedes agendarlo; tu página no ofrece este horario a los clientes.",
+   "%1$@ es antes de tu horario (desde %2$@). Aun así puedes reservarla; tu página no ofrece esta hora a los clientes.",
    "%1$@ è prima del tuo orario (dalle %2$@). Puoi comunque fissarlo; la tua pagina non offre quest’orario ai clienti.",
    "%1$@ est avant vos horaires (à partir de %2$@). Vous pouvez quand même le réserver ; votre page ne propose pas cet horaire aux clients.",
    "%1$@ liegt vor deinen Zeiten (ab %2$@). Du kannst trotzdem buchen; deine Seite bietet diese Zeit der Kundschaft nicht an.",
@@ -329,20 +329,36 @@
    "عند القبول: تنتقل إلى قبل البدء، مع علامة «كتبها العميل»."
   ],
   [
-   "newAppointment.error.load",
-   "CHANGE of an existing key (edit that row in its own batch file; do not add this one): new text in every localization. See _note.changesToExistingKeys.",
-   "Couldn't open your clients and services. Unlock your iPhone and try again.",
-   "Não deu para abrir seus clientes e serviços. Desbloqueie o iPhone e tente de novo.",
-   "Não foi possível abrir os seus clientes e serviços. Desbloqueie o iPhone e tente de novo.",
-   "No se pudieron abrir tus clientes y servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
-   "No se han podido abrir tus clientes y servicios. Desbloquea tu iPhone e inténtalo de nuevo.",
-   "Impossibile aprire clienti e servizi. Sblocca l’iPhone e riprova.",
-   "Impossible d’ouvrir vos clients et prestations. Déverrouillez votre iPhone et réessayez.",
-   "Kundschaft und Leistungen konnten nicht geöffnet werden. Entsperre dein iPhone und versuche es erneut.",
-   "Müşterileriniz ve hizmetleriniz açılamadı. iPhone’unuzun kilidini açıp tekrar deneyin.",
-   "Klien dan layananmu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi.",
-   "आपके क्लाइंट और सेवाएँ नहीं खुल सकीं। iPhone अनलॉक करें और फिर कोशिश करें।",
-   "تعذّر فتح عملائك وخدماتك. يُرجى فتح قفل iPhone والمحاولة مرة أخرى."
+   "newAppointment.message.notNow",
+   "CV-NA5. After booking: the second button under Send on WhatsApp; closes the sheet without sending (the visit is booked). Same words as noShowMark.notNow.",
+   "Not now",
+   "Agora não",
+   "Agora não",
+   "Ahora no",
+   "Ahora no",
+   "Non ora",
+   "Pas maintenant",
+   "Jetzt nicht",
+   "Şimdi değil",
+   "Nanti saja",
+   "अभी नहीं",
+   "ليس الآن"
+  ],
+  [
+   "newAppointment.hint.pickClient",
+   "CV-NA3. New appointment: line under the Client row when she taps Book with no client chosen (sibling of hint.pickTime; the corner Book never dims).",
+   "Pick a client.",
+   "Escolha o cliente.",
+   "Escolha o cliente.",
+   "Elige al cliente.",
+   "Elige al cliente.",
+   "Scegli il cliente.",
+   "Choisissez le client.",
+   "Wähle eine Person.",
+   "Müşteriyi seçin.",
+   "Pilih klien.",
+   "क्लाइंट चुनें।",
+   "يُرجى اختيار العميل."
   ]
  ]
 }

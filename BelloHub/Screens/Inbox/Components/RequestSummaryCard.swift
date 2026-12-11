@@ -15,6 +15,10 @@ struct RequestSummaryCard<Times: View>: View {
     let clientID: UUID?
     let serviceLine: String
     let note: String?
+    /// The note's label: "Note" for a reschedule; "Written by the client" on a booking request (D319).
+    var noteTitle: LocalizedStringKey = "inbox.note"
+    /// A line under the note that says where it goes (a booking request before her answer); nil draws none.
+    var noteFooter: Text?
     let identifier: String
     @ViewBuilder var times: Times
     @Environment(\.locale) private var locale
@@ -37,7 +41,7 @@ struct RequestSummaryCard<Times: View>: View {
                 .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             if let note, !note.isEmpty {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text("inbox.note").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                    Text(noteTitle).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                     Text(verbatim: note)
                         .font(Typography.body).foregroundStyle(Palette.sageText)
                         .textSelection(.enabled)
@@ -46,6 +50,10 @@ struct RequestSummaryCard<Times: View>: View {
                         .background(
                             Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
                         )
+                    if let noteFooter {
+                        noteFooter.font(Typography.footnote).foregroundStyle(Palette.ink2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("\(identifier).note")

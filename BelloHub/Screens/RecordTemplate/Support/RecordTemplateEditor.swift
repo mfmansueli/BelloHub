@@ -296,4 +296,19 @@ enum RecordTemplateEditor {
         let cleaned = OnboardingRules.cleaned(draft.unit)
         return cleaned.isEmpty ? nil : cleaned
     }
+
+    // MARK: - The app's own things
+
+    /// `template` with one of the app's own things asked or not (D336). Unchanged when it already is.
+    static func settingThing(_ key: String, on: Bool, in template: RecordTemplate, now: Date) -> RecordTemplate {
+        guard template.asksThing(key) != on else { return template }
+        var updated = template
+        if on {
+            updated.switchedOffThings.removeAll { $0 == key }
+        } else {
+            updated.switchedOffThings.append(key)
+        }
+        updated.updatedAt = now
+        return updated
+    }
 }

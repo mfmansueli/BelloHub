@@ -91,7 +91,11 @@ struct VisitLineField: View {
     private var isRepeated: Bool { viewModel.extras.isRepeated(field.key, in: viewModel.draft) }
 
     /// "Repeated from 1 Dec".
+    /// "✦ from dictation" until she changes it (CV-DT9), or where a repeated answer came from.
     private var note: String? {
+        if viewModel.extras.dictatedKeys.contains(field.key) {
+            return LocalizedStringResource("visitForm.field.fromDictation").resolved(in: locale)
+        }
         guard isRepeated, let date = viewModel.extras.repeatedFrom else { return nil }
         let day = viewModel.formatters.dayMonth(date)
         return LocalizedStringResource("visitForm.row.repeated", defaultValue: "Repeated from \(day)")

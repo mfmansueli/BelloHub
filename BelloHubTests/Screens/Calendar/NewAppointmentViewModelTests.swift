@@ -132,7 +132,7 @@ struct NewAppointmentViewModelTests {
 
     // MARK: - Warnings
 
-    @Test("An occupied time warns and cannot be booked")
+    @Test("Decision 9: an occupied time warns with the other visit's name and time, and she can still book it")
     func overlapIsHerDecision() async throws {
         let world = try await CalendarWorld.make()
         let existing = makeVisit(clientID: world.beatriz.id, start: friday("10:00"))
@@ -140,14 +140,10 @@ struct NewAppointmentViewModelTests {
         let model = makeModel(world, clientID: world.ana.id, startsAt: friday("10:30"))
         await model.loadAsync()
         #expect(model.warnings.contains(.overlap(with: existing.id)))
-        #expect(model.hasScheduleConflict && !model.canBook)
-        #expect(model.clientName(for: existing.id) == "Beatriz Lima")
-        #expect(await model.bookAsync() == false)
-        #expect(try await world.appointments.appointments(for: world.ana.id).isEmpty)
-        let sameClient = makeModel(world, clientID: world.beatriz.id, startsAt: friday("10:30"))
-        await sameClient.loadAsync()
-        #expect(!sameClient.canBook)
-        #expect(await sameClient.bookAsync() == false)
+        #expect(model.neighbour(for: existing.id) == .init(name: "Beatriz Lima", startsAt: friday("10:00")))
+        #expect(model.canBook)
+        #expect(await model.bookAsync())
+        #expect(try await world.appointments.appointments(for: world.ana.id).count == 1)
     }
 
     @Test("A contraindication that matches the client's health form warns; the form of another client does not")
@@ -308,6 +304,6 @@ extension NewAppointmentViewModelTests {
         #expect(times.allSatisfy { zones.days.isSameDay($0, zones.day) })
         model.selectTime(minutes: 9 * 60)
         #expect(model.start == zones.at("09:00"))
-        #expect(model.warnings.filter(\.isScheduleConflict).isEmpty, "09:00 is inside her hours")
+        #expect(model.warnings.isEmpty, "09:00 is inside her hours")
     }
 }

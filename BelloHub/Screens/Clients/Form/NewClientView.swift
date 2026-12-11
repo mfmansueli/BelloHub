@@ -60,6 +60,7 @@ struct NewClientView: View {
                         onDeleted: viewModel.tagDeleted
                     )
                     allergiesList
+                    fieldLines
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         BelloNoteField(
                             title: Text("clientForm.note"), text: $model.draft.importantNote,
@@ -141,6 +142,26 @@ struct NewClientView: View {
             ) { name, _ in viewModel.toggleAllergy(name) }
         )
         .task { await options?.loadIfNeeded() }
+    }
+
+    /// Decision 4 (D336): her What to record lines about the client, each answered the way About answers it.
+    @ViewBuilder
+    private var fieldLines: some View {
+        let rows = viewModel.fieldLines(template: profile.template, professions: profile.profile?.professions ?? [])
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                SectionHeader(title: Text(RecordFieldPlace.client.title))
+                ForEach(rows) { row in
+                    TreatmentFieldInput(
+                        field: ClientFieldRows.formField(for: row),
+                        value: Binding(get: { viewModel.answer(for: row) }, set: { viewModel.setAnswer($0, for: row) }),
+                        idPrefix: "newClient"
+                    )
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("newClient.fieldLines")
+        }
     }
 
     private var saveBar: some View {

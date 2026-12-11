@@ -19,6 +19,8 @@ struct ClientFormDraft: Equatable, Sendable {
     var importantNote = ""
     /// AL-02 (D301): what she is allergic to, chosen from the allergies list or typed, on the new-client form.
     var allergies: [String] = []
+    /// Decision 4 (D336): her What to record lines about the client, answered on the new-client form.
+    var fieldEntries: [RecordFieldEntry] = []
     var birthday = BirthdayInput()
     var onlineBookingStopped = false
     var stopReason = ""
@@ -34,6 +36,7 @@ struct ClientFormDraft: Equatable, Sendable {
         copy.importantNote = importantNote.trimmingCharacters(in: .whitespacesAndNewlines)
         copy.allergies = OptionNameRules.unique(allergies.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) })
             .filter { !$0.isEmpty }
+        copy.fieldEntries = fieldEntries.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         copy.stopReason = stopReason.trimmingCharacters(in: .whitespacesAndNewlines)
         return copy
     }

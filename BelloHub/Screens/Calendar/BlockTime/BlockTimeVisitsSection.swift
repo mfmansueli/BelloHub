@@ -21,32 +21,44 @@ struct BlockTimeVisitsSection: View {
                 }
             }
             .environment(\.isOnMist, false)
-            VStack(spacing: Spacing.sm) {
-                ChoiceCard(
-                    title: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.title", defaultValue: "Keep them for now", locale: locale
-                    )),
-                    subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.subtitle",
-                        defaultValue: "The appointments stay booked. You decide later.", locale: locale
-                    )),
-                    isSelected: viewModel.visitChoice == .keep, identifier: "blockTime.choice.keep"
-                ) { viewModel.visitChoice = .keep }
-                ChoiceCard(
-                    title: String(localized: LocalizedStringResource(
-                        "blockTime.choice.cancel.title", defaultValue: "Cancel and invite to rebook", locale: locale
-                    )),
-                    subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.cancel.subtitle",
-                        defaultValue: "Canceled by you, so it never counts against a client.", locale: locale
-                    )),
-                    isSelected: viewModel.visitChoice == .cancelAndInvite,
-                    identifier: "blockTime.choice.cancelAndInvite"
-                ) { viewModel.visitChoice = .cancelAndInvite }
-            }
+            // A checked list in place (D274), not option cards.
+            InlineChoiceList(
+                options: Self.options, isSelected: { viewModel.visitChoice == $0.choice },
+                title: { Text($0.title) }, subtitle: { Text($0.subtitle) },
+                identifier: { "blockTime.choice.\($0.id)" }, onSelect: { viewModel.visitChoice = $0.choice }
+            )
+            .environment(\.isOnMist, false)
             .padding(.top, Spacing.row)
         }
     }
+
+    /// One way to treat the visits inside the block.
+    private struct Option: Identifiable {
+        let choice: BlockPlanner.VisitChoice
+        let id: String
+        let title: LocalizedStringResource
+        let subtitle: LocalizedStringResource
+    }
+
+    private static let options = [
+        Option(
+            choice: .keep, id: "keep",
+            title: LocalizedStringResource("blockTime.choice.keep.title", defaultValue: "Keep them for now"),
+            subtitle: LocalizedStringResource(
+                "blockTime.choice.keep.subtitle", defaultValue: "The appointments stay booked. You decide later."
+            )
+        ),
+        Option(
+            choice: .cancelAndInvite, id: "cancelAndInvite",
+            title: LocalizedStringResource(
+                "blockTime.choice.cancel.title", defaultValue: "Cancel and invite to rebook"
+            ),
+            subtitle: LocalizedStringResource(
+                "blockTime.choice.cancel.subtitle",
+                defaultValue: "Canceled by you, so it never counts against a client."
+            )
+        )
+    ]
 
     private func visitRow(_ visit: Appointment, index: Int) -> some View {
         PersonRow(name: viewModel.clientName(for: visit), person: .client(visit.clientID)) {

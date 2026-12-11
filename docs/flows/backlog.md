@@ -188,7 +188,14 @@ a flow it changes there, and lists here what it opened, fixed or left).
 ### Track B: Record setup and options (W3)
 
 <!-- track B: begin. Only track B writes between these two lines. -->
-_Nothing yet._
+| ID | Area | Fix | Pri | Status | Files |
+|---|---|---|---|---|---|
+| B-DT | Visit | Dictation per CV-DT1–9 (D303): nothing heard stays on Listening and listens again; a failed organize is one notice with Try again plus Keep my words as notes; Check what I understood is one row per field with a check, before → now, new words for this visit only; Add to visit never dims, nothing checked goes back to the visit with nothing written; "from dictation" note on the form | P1 | ✅ track B | `Treatment/Steps/`, `Treatment/Rows/ReviewRow`, `Treatment/Support/ReviewMerge` |
+| B-RM | Visit | ReviewMerge: words not in the list are kept as new words (not dropped); a filled field shows its previous value; nothing kept is said, not silent | P1 | ✅ track B | `Treatment/Support/ReviewMerge`, `TreatmentFlowViewModel+Review` |
+| B-SW | Setup | The visit's own things switch off and on from their row (swipe and long press) in What to record (D336); the visit form and Next visit follow | P2 | ✅ track B | `RecordTemplate/`, `Models/Business/BuiltInThing` |
+| B-CL | Clients | The new-client form asks her About lines beside the allergies (decision 4, D336) | P2 | ✅ track B | `Clients/Form/` |
+| B-O10 | Clients | Edit what to record on the client record's About (MR-O10, D337) | P2 | ✅ track B | `Shared/RecordFields/`, `Clients/Profile/Info/AboutClientCard` |
+| B-gap | Setup | Not as on the canvas: preferences and recurring requests have no switch until C1's About reads `asksThing`; no "In use" toggle inside the thing's sheet (switch is on the row); the 3-minute "plenty" line and CV-CL3/CL4 failure states are unit-tested, not captured; DT1's "language not supported" note is not shown (D298: no door) | P3 | open | — |
 <!-- track B: end -->
 
 ### Track C1: Client record, documents, answers (W4)
@@ -206,7 +213,12 @@ _Nothing yet._
 ### Track D: New appointment, reschedule, block time (W5)
 
 <!-- track D: begin. Only track D writes between these two lines. -->
-_Nothing yet._
+| D-NA1 | New appointment | "Book" in the corner, never dims; missing parts said in place; note for this visit; Important to know | P1 | ✅ track D (D316, D318) | `Calendar/NewAppointment/` |
+| D-NA2 | Choose the client | Recent clients first in the checked list; "Add" in the corner (also `ClientPickerList`) | P2 | ✅ track D (D316) | `NewAppointmentClientSection`, `Shared/ClientRecord/ClientPickerList` |
+| D-CX1 | Times outside her rules | Nothing blocks; overlap with Pick another / Book anyway / Block; calm lines name the rule | P1 | ✅ track D (D317) | `Calendar/Support/SchedulingWarning*`, `Calendar/Shared/SchedulingWarningsView` |
+| D-NA5 | After Book | "Ana gets:" bubble, Edit text, Send on WhatsApp + Not now | P2 | ✅ track D (D320) | `BookingConfirmationView` |
+| D-NA8 | Edit appointment | editorToolbar, failureNotice, skeleton, the visit note with its live line | P2 | ✅ track D (D318); inline Date and time open | `Appointments/Edit/` |
+| D-NT13 | Client's booking note | Becomes the visit note "written by the client" when the visit enters the calendar | P1 | ✅ track D (D319) | `Models/Inbox/BookingImporter`, `Inbox/BookingRequest` |
 <!-- track D: end -->
 
 ### Track E: More, settings, quick access (W5)

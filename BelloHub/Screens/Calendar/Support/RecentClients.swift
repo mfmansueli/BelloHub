@@ -5,9 +5,9 @@
 
 import Foundation
 
-/// The clients New appointment offers as one-tap shortcuts before one is chosen (D108): the ones she saw last, most
-/// recent first, then the ones she added last, so a new professional's first clients show up too. Archived clients
-/// and cancelled visits do not count. Pure.
+/// The clients New appointment puts first in its client list (D108, CV-NA2): the ones she saw last, most recent
+/// first, then the ones she added last, so a new professional's first clients show up too. Archived clients and
+/// cancelled visits do not count. Pure.
 enum RecentClients {
     static let limit = 3
 

@@ -15,7 +15,8 @@ struct SchedulingWarningTextTests {
 
     private func text(neighbour: String? = "Beatriz Lima") -> SchedulingWarningText {
         SchedulingWarningText(
-            clientName: "Ana Costa", serviceName: "Brazilian Glow", neighbourName: { _ in neighbour },
+            clientName: "Ana Costa", serviceName: "Brazilian Glow",
+            neighbour: { _ in neighbour.map { .init(name: $0, startsAt: friday("14:30")) } },
             catalog: makeHealthCatalog(), formatters: formatters
         )
     }
@@ -28,7 +29,8 @@ struct SchedulingWarningTextTests {
     func keys() {
         let match = ContraindicationReport.Match(token: "pregnancy", questionKey: "pregnancy", optionKey: nil)
         let all: [SchedulingWarning] = [
-            .inThePast, .overlap(with: UUID()), .blocked, .dayOff, .closedDay, .outsideHours(.afterClosing),
+            .inThePast, .overlap(with: UUID()), .blocked(label: nil, interval: DateInterval()), .dayOff, .closedDay,
+            .outsideHours(.afterClosing(start: friday("19:30"), closesAt: friday("19:00"))),
             .insideBreak(label: "Lunch"), .buffer(minutes: 15, neighbour: UUID()), .missingPatchTest(hoursBefore: 48),
             .patchTestReaction, .contraindicated([match]), .noHealthForm, .cancelsOften(cancelled: 2, noShows: 1)
         ]
@@ -38,12 +40,25 @@ struct SchedulingWarningTextTests {
         #expect(entries.allSatisfy { !resolved($0.title).isEmpty })
     }
 
-    @Test("An overlap names the other visit's client, or says another appointment when it cannot")
+    @Test("An overlap names the other visit's client and time, or says another appointment when it cannot")
     func overlapNames() {
         let named = text().entry(for: .overlap(with: UUID()))
-        #expect(resolved(named.title).contains("Beatriz Lima"))
+        #expect(resolved(named.title).contains("Beatriz Lima") && resolved(named.title).contains("2:30"))
+        #expect(named.message == nil, "CV-NA4: one line, its ways out beside it")
         let unknown = text(neighbour: nil).entry(for: .overlap(with: UUID()))
         #expect(resolved(unknown.title) == "Overlaps with another appointment.")
+    }
+
+    @Test("CV-CX1: outside her hours names the time and her edge, and says she can still book; a block names itself")
+    func outsideHoursAndBlock() {
+        let after = text().entry(for: .outsideHours(.afterClosing(start: friday("19:30"), closesAt: friday("19:00"))))
+        #expect(resolved(after.title).contains("7:30") && resolved(after.title).contains("7:00"))
+        #expect(resolved(after.title).contains("You can still book it"))
+        let before = text().entry(for: .outsideHours(.beforeOpening(start: friday("08:00"), opensAt: friday("09:00"))))
+        #expect(resolved(before.title).contains("8:00") && resolved(before.title).contains("9:00"))
+        let lunch = DateInterval(start: friday("12:00"), duration: 3_600)
+        #expect(resolved(text().entry(for: .blocked(label: "Lunch", interval: lunch)).title).contains("Lunch"))
+        #expect(resolved(text().entry(for: .blocked(label: " ", interval: lunch)).title) == "This time is blocked.")
     }
 
     @Test("The patch-test message says how long before the visit it is asked for")

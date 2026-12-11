@@ -82,7 +82,10 @@ struct BookingRequestContentView: View {
                 RequestSummaryCard(
                     clientName: booking.client.name, clientID: viewModel.historyClientID,
                     serviceLine: "\(booking.serviceName) · \(formatters.minutes(booking.totalMinutes))",
-                    note: booking.note, identifier: "bookingRequest"
+                    note: booking.note, noteTitle: "bookingRequest.writtenByClient",
+                    // Decision 8 (D319): on accept the note becomes the visit note; the line says so before an answer.
+                    noteFooter: viewModel.phase.canAnswer ? Text("bookingRequest.writtenByClient.line") : nil,
+                    identifier: "bookingRequest"
                 ) {
                     timeLine(booking)
                     if viewModel.cancelsOften { CancelsOftenBadge(identifier: "bookingRequest.cancelsOften") }

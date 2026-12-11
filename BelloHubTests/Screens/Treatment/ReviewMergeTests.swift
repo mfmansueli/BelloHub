@@ -30,11 +30,50 @@ struct ReviewMergeTests {
         #expect(found.rejectedCount == 0)
     }
 
-    @Test("A choice she did not list or a number that is not one is turned away and counted")
+    @Test("A number that is not one is turned away and counted; a choice she did not list is kept as new (MR-C16)")
     func invalidValuesAreRejected() {
         let found = proposals(["x.skin": "Combination", "x.depth": "deep", "notes": "ok"])
-        #expect(found.items.map(\.field.key) == ["notes"])
-        #expect(found.rejectedCount == 2)
+        #expect(found.items.map(\.field.key) == ["notes", "x.skin"])
+        #expect(found.rejectedCount == 1)
+        #expect(found.items[1].proposed == "Combination" && found.items[1].newWords == ["Combination"])
+    }
+
+    @Test("A choice is written the way her list writes it, and is not new")
+    func knownChoiceIsNotNew() {
+        let item = proposals(["x.skin": "dry"]).items[0]
+        #expect(item.proposed == "Dry" && item.newWords.isEmpty)
+    }
+
+    @Test("A field that held something shows before → now; the same answer shows no before (CV-DT6)")
+    func previousValue() {
+        var current = TreatmentDraft()
+        current.set("Oily", for: "x.skin")
+        current.set("Light", for: "x.technique")
+        let found = ReviewMerge.proposals(
+            from: StructuredRecordDraft(values: ["x.skin": "Dry", "x.technique": "Light"], summary: nil),
+            fields: fields, current: current, locale: Locale(identifier: "en_US")
+        )
+        #expect(found.items.first { $0.field.key == "x.skin" }?.previous == "Oily")
+        #expect(found.items.first { $0.field.key == "x.technique" }?.previous == nil)
+    }
+
+    @Test("A product she never listed reads as new; one she has does not")
+    func newProducts() {
+        let productFields = [TreatmentFormField(key: "x.products", name: "Products", input: .products, role: .generic)]
+        let found = ReviewMerge.proposals(
+            from: StructuredRecordDraft(values: ["x.products": "Mandelic acid\nTranexamic acid"], summary: nil),
+            fields: productFields, products: ["mandelic acid"], locale: Locale(identifier: "en_US")
+        )
+        #expect(found.items.first?.newWords == ["Tranexamic acid"])
+    }
+
+    @Test("Nothing used once every row is unchecked (CV-DT7)")
+    func nothingUsed() {
+        var items = proposals(["notes": "Sensitive", "x.technique": "Light"]).items
+        #expect(!ReviewMerge.nothingUsed(items))
+        items[0].decision = .dropped
+        items[1].decision = .dropped
+        #expect(ReviewMerge.nothingUsed(items))
     }
 
     @Test("Every card starts on Use (D129d)")

@@ -5,24 +5,20 @@
 
 import SwiftUI
 
-/// The confirmation screen shown after a professional books a visit from New appointment (3.1). It shows the details of
-/// what was booked (client, service, day, time, duration, add-ons and guests) and a ready-to-send message the
-/// professional can open in WhatsApp or Messages with one tap. She always reads it before it leaves (D14).
+/// What follows Book in New appointment (CV-NA5): the visit in one line, then the live result, the message the client
+/// gets in her chat's bubble (MR-R10), which "Edit text" changes for this time only. "Send on WhatsApp" opens this
+/// client's chat with the text ready (D220, SMS when there is no WhatsApp); she always reads it before it leaves (D14).
+/// A client with no number to open gets the share sheet instead.
 struct BookingConfirmationView: View {
     let client: Client
-    let service: Service
-    let visitType: VisitType
-    let addOns: [AddOn]
-    let guestNames: [String]
+    let serviceName: String
     let startsAt: Date
     let endsAt: Date
-    let totalMinutes: Int
-    let location: BusinessLocation?
     let messageText: String
     let formatters: Formatters
 
-    let onSendWhatsApp: () -> Void
-    let onSendSMS: () -> Void
+    /// Opens the chat with the text she approved.
+    let onSend: (String) -> Void
     let onDone: () -> Void
 
     /// How the last send ended; nil before she taps.
@@ -30,21 +26,23 @@ struct BookingConfirmationView: View {
     /// W07: the booking page does not hold this visit yet (waiting to go out, or refused).
     var pageRegistration: NewAppointmentViewModel.PageRegistration?
 
+    /// Her words for this time only; nil keeps the message as written.
+    @State private var editedText: String?
     @Environment(\.locale) private var locale
 
     private let title = LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked.")
 
+    private var text: String { editedText ?? messageText }
+
+    /// A number no link can open offers no dead button; Share stays.
+    private var canMessage: Bool { MessageLinks.digits(ofE164: client.phoneE164) != nil }
+
     var body: some View {
         ScrollView {
-            VStack(spacing: Spacing.md) {
-                SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen(title)
-                Text(title)
-                    .font(Typography.title).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("newAppointment.booked.title")
-                summaryCard
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                header
                 pageRegistrationNotice
-                messageSection
+                message
                 outcomeView
             }
             .padding(.horizontal, Spacing.gutter)
@@ -53,110 +51,62 @@ struct BookingConfirmationView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
     }
 
-    // MARK: - Summary
+    // MARK: - Parts
 
-    private var summaryCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            // Client
-            HStack(spacing: Spacing.row) {
-                PhotoAvatar(name: client.name, ownerID: client.id, size: 44)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: client.name)
-                        .font(Typography.subtitle).foregroundStyle(Palette.ink)
-                    Text(verbatim: service.name)
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(Spacing.md)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("newAppointment.booked.client")
-
-            Divider().overlay(Palette.hairline)
-
-            // Date / time / duration
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                detailRow(
-                    icon: .calendar,
-                    text: formatters.weekdayDayMonth(startsAt)
-                )
-                let timeRange = "\(formatters.time(startsAt)) – \(formatters.time(endsAt))"
-                let duration = formatters.duration(minutes: totalMinutes)
-                detailRow(
-                    icon: .clock,
-                    text: "\(timeRange) · \(duration)"
-                )
-            }
-            .padding(Spacing.md)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("newAppointment.booked.schedule")
-
-            // Add-ons
-            if !addOns.isEmpty {
-                Divider().overlay(Palette.hairline)
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    ForEach(addOns, id: \.id) { addOn in
-                        LabeledValueRow(label: Text("+ \(addOn.name)"), placement: .inset) {
-                            Text(verbatim: formatters.minutes(addOn.minutes))
-                        }
-                    }
-                }
-                .padding(Spacing.md)
-                .accessibilityIdentifier("newAppointment.booked.addOns")
-            }
-
-            // Guests
-            if !guestNames.filter({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }).isEmpty {
-                Divider().overlay(Palette.hairline)
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text("newAppointment.section.guests")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    Text(
-                        verbatim: guestNames.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-                            .joined(separator: ", ")
-                    )
-                    .font(Typography.body).foregroundStyle(Palette.ink)
-                }
-                .padding(Spacing.md)
-                .accessibilityIdentifier("newAppointment.booked.guests")
-            }
-
-            // Location
-            if let location, BusinessLocationFormat.isComplete(location) {
-                Divider().overlay(Palette.hairline)
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    ForEach(BusinessLocationFormat.lines(location), id: \.self) { line in
-                        Text(verbatim: line)
-                            .font(Typography.body).foregroundStyle(Palette.ink)
-                    }
-                    let directions = BusinessLocationFormat.clean(location.directions)
-                    if !directions.isEmpty {
-                        Text(verbatim: directions)
-                            .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    }
-                }
-                .padding(Spacing.md)
-                .accessibilityIdentifier("newAppointment.booked.location")
-            }
+    private var header: some View {
+        VStack(spacing: Spacing.sm) {
+            SuccessSeal(size: 56).padding(.top, Spacing.lg).announcesScreen(title)
+            Text(title)
+                .font(Typography.title).foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("newAppointment.booked.title")
+            Text(spoken: summary, locale: locale)
+                .font(Typography.body).foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("newAppointment.booked.schedule")
         }
-        .belloCard()
-        .environment(\.isOnMist, false)
+        .frame(maxWidth: .infinity)
     }
 
-    private func detailRow(icon: Icon, text: String) -> some View {
-        HStack(spacing: Spacing.row) {
-            Image(icon: icon).foregroundStyle(Palette.ink2).frame(width: 20)
-                .accessibilityHidden(true)
-            Text(spoken: text, locale: locale)
-                .font(Typography.body).foregroundStyle(Palette.ink)
+    /// "Ana Costa · Thu, 10 Dec · 14:00–15:00".
+    private var summary: String {
+        [BidiIsolate.wrap(client.name), formatters.weekdayDayMonth(startsAt),
+         formatters.timeSpan(from: startsAt, to: endsAt)].joined(separator: " · ")
+    }
+
+    private var message: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text(spoken: LocalizedStringResource(
+                "newAppointment.message.leadIn", defaultValue: "\(BidiIsolate.wrap(firstName)) gets:"
+            ), locale: locale)
+            .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+            if editedText != nil {
+                BelloNoteField(
+                    title: Text("newAppointment.message.editText"),
+                    text: Binding(get: { text }, set: { editedText = $0 }), showsTitle: false,
+                    identifier: "newAppointment.booked.messageField"
+                )
+            } else {
+                MessageBubble {
+                    Text(verbatim: text)
+                        .font(Typography.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("newAppointment.booked.messagePreview")
+                }
+                Button { editedText = messageText } label: { Text("newAppointment.message.editText") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("newAppointment.booked.editTextButton")
+            }
         }
     }
 
-    // MARK: - Booking page
+    private var firstName: String {
+        client.name.split(separator: " ").first.map(String.init) ?? client.name
+    }
 
     /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet. D125:
-    /// waiting resolves by itself (a clock line); a refusal is a line in the failure tone, since this screen has no
-    /// retry of its own (the appointment has it).
+    /// waiting resolves by itself (a clock line, level 1); a refusal is a line in the failure tone, since this screen
+    /// has no retry of its own (the appointment has it).
     @ViewBuilder
     private var pageRegistrationNotice: some View {
         switch pageRegistration {
@@ -170,64 +120,6 @@ struct BookingConfirmationView: View {
             EmptyView()
         }
     }
-
-    // MARK: - Message
-
-    /// A number no link can open offers no dead button; Share stays.
-    private var canMessage: Bool { MessageLinks.digits(ofE164: client.phoneE164) != nil }
-
-    private var messageSection: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            SectionHeader(title: "messageClient.preview")
-            MessageBubble {
-                Text(verbatim: messageText)
-                    .font(Typography.callout)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("newAppointment.booked.messagePreview")
-            }
-            VStack(spacing: Spacing.sm) {
-                if canMessage {
-                    // Side by side only while both labels fit whole; otherwise one under the other (ROW-1).
-                    FittingRow(spacing: Spacing.sm, fillsWidth: true) {
-                        Button(action: onSendWhatsApp) {
-                            Label {
-                                Text(
-                                    LocalizedStringResource("newAppointment.booked.whatsApp", defaultValue: "WhatsApp")
-                                )
-                            } icon: {
-                                Image(icon: .share)
-                            }
-                        }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("newAppointment.booked.whatsAppButton")
-
-                        Button(action: onSendSMS) {
-                            Label {
-                                Text(
-                                    LocalizedStringResource("newAppointment.booked.sms", defaultValue: "iMessage / SMS")
-                                )
-                            } icon: {
-                                Image(icon: .share)
-                            }
-                        }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("newAppointment.booked.smsButton")
-                    }
-                }
-                ShareLink(item: messageText) {
-                    Label {
-                        Text("appointment.share.button")
-                    } icon: {
-                        Image(icon: .share)
-                    }
-                }
-                .buttonStyle(canMessage ? .belloTertiary : .belloSecondary)
-                .accessibilityIdentifier("newAppointment.booked.shareButton")
-            }
-        }
-    }
-
-    // MARK: - Outcome
 
     @ViewBuilder
     private var outcomeView: some View {
@@ -249,11 +141,25 @@ struct BookingConfirmationView: View {
 
     // MARK: - Bottom bar
 
+    /// The task's one button (CV-R1): send, or share when no chat can open; "Not now" closes without sending.
     private var bottomBar: some View {
         FloatingDock {
-            Button(action: onDone) { Text("common.done") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("newAppointment.booked.doneButton")
+            VStack(spacing: Spacing.sm) {
+                if canMessage {
+                    Button { onSend(text) } label: { Text("newAppointment.message.sendWhatsApp") }
+                        .buttonStyle(.belloPrimary)
+                        .accessibilityIdentifier("newAppointment.booked.whatsAppButton")
+                } else {
+                    ShareLink(item: text) {
+                        Label { Text("appointment.share.button") } icon: { Image(icon: .share) }
+                    }
+                    .buttonStyle(.belloPrimary)
+                    .accessibilityIdentifier("newAppointment.booked.shareButton")
+                }
+                Button(action: onDone) { Text("newAppointment.message.notNow") }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("newAppointment.booked.doneButton")
+            }
         }
     }
 }

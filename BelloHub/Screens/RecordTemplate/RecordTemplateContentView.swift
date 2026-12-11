@@ -212,6 +212,8 @@ struct RecordTemplateContentView: View {
                                 deleteAction(field, place: .menu)
                             }
                         )
+                } else if case .builtIn(let builtIn) = thing, builtIn.canSwitchOff {
+                    thingRow(thing).thingSwitch(builtIn, isOn: true) { viewModel.setThing(builtIn, on: false) }
                 } else {
                     thingRow(thing)
                 }
@@ -236,6 +238,8 @@ struct RecordTemplateContentView: View {
                                 switchAction(field)
                                 deleteAction(field, place: .menu)
                             }
+                    } else if case .builtIn(let builtIn) = thing {
+                        thingRow(thing).thingSwitch(builtIn, isOn: false) { viewModel.setThing(builtIn, on: true) }
                     }
                 }
             } header: {
@@ -252,10 +256,10 @@ struct RecordTemplateContentView: View {
     private func thingRow(_ thing: RecordThing, isMovable: Bool = false) -> some View {
         let row = TemplateFieldRow(
             name: viewModel.name(of: thing), details: viewModel.details(of: thing), isMovable: isMovable,
-            opensSheet: opensSheet(thing)
+            opensSheet: thing.opensSheet
         )
         Group {
-            if opensSheet(thing) {
+            if thing.opensSheet {
                 Button { editor = ThingSheetMode(thing) } label: { row }
                     .buttonStyle(.belloRow)
                     .accessibilityHint(Text("recordTemplate.field.hint"))
@@ -267,10 +271,6 @@ struct RecordTemplateContentView: View {
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .confirmationRow(thing.id)
         .accessibilityIdentifier("recordTemplate.field.\(thing.key)")
-    }
-
-    private func opensSheet(_ thing: RecordThing) -> Bool {
-        if case .builtIn(let builtIn) = thing { builtIn.opensSheet } else { true }
     }
 
     /// "Switch off" or "Switch on": the quick way, without opening the sheet (rule 6: the switch lives in the sheet).

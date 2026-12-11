@@ -3332,7 +3332,10 @@ Components.
 - **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Archive, long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
 - **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link) under New field and in each field's long press.
 - **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
-_Nothing yet._
+- **Dictation** (W3 B2, D303): Listening, Organizing and Check what I understood are titled Dictate. Listening: the breathing ring (still under Reduce Motion), the time, the live words in a card, a level-1 `StatusLine` for "plenty of detail" (3 min) or "Nothing heard" (stays, same button). Organizing: the step line (`TimelineRow`), one secondary dock button "Keep my words as notes"; a failure is `ErrorNotice` with Try again inside. Review: one `ListCard`, one `ReviewRow` per field (name; value, or before → now; "New: … · just this time"; a checkbox on the trailing side, moved under the words at the accessibility sizes); "Not dictated, left empty: …" and the lock footer; the primary "Add to visit" never dims. Back on the form a dictated row reads "✦ from dictation" under its answer until she edits it.
+- **Switches** (D336): the visit's own things (notes, reaction, aftercare, Come back in) have the same swipe/long-press "Switch off" as her fields and join the Off section.
+- **New client** (D336): her About-the-client lines under the allergies, a `SectionHeader` "About the client" and one `TreatmentFieldInput` per line.
+- **Client record** (D337): `EditWhatToRecordLink` ("Edit what to record", link style) under About's card opens `WhatToRecordSheet` at About the client; the visit's O9 opens the same sheet at After the visit.
 <!-- track B: end -->
 
 ### Track C1: Client record, documents, answers (W4)
@@ -3350,7 +3353,37 @@ _Nothing yet._
 ### Track D: New appointment, reschedule, block time (W5)
 
 <!-- track D: begin. Only track D writes between these two lines. -->
-_Nothing yet._
+- **New appointment** (`Calendar/NewAppointment`, D316): one long page on the client's mist in the order she thinks
+  (CV-NA1, CV-R9): the Client row (avatar; "Important to know: …", the one line of `ImportantToKnow`, under it), the
+  service card, Date and time, the scheduling lines, then **Note for this visit** (`BelloNoteField` with the live line
+  `NoteShowsInLine`, D318). **"Book" sits in the corner** (`ToolbarConfirmButton`, decision 2) and never dims or
+  renames: a tap with something missing scrolls there and a coral `fieldError` says what ("Pick a client.", "Pick a
+  day and time.", CV-NA3). The bottom dock is gone. Loading is the form's shape (`Skeleton`, CV-NA9); no service yet
+  is the brand `EmptyState` with "Add service" (opens New service in place, CV-NA6); a failure to open or to save is
+  one `FailureNotice` with Try again at the top. Cancel with choices asks (CV-NA7, by hand: `editorToolbar` would dim
+  Book on a door that fills everything in).
+- **Client list** (pushed from the Client row, CV-NA2): the checked `ChoiceListView`, her recent clients as its first
+  rows (`pickerClients`), "Add" in the corner (`newAppointment.client.newButton`); with nobody yet the empty state
+  offers New client. `ClientPickerList` (Home › Register, Send form) also says "Add" in the corner instead of a plus.
+- **Scheduling lines** (`SchedulingWarningsView`, D317): nothing blocks (decision 9). An overlap is the amber card
+  "Overlaps Beatriz Moura at 14:30." with "Pick another time" (scrolls to the times) and, in New appointment, "Book
+  anyway" and "Block time instead" under it (CV-NA4). Outside her hours, a block and the rest are level-1 status lines
+  ("19:30 is after your hours (until 19:00). You can still book it; …", "Overlaps your block: Lunch, 12:00–13:00.",
+  CV-CX1). Reschedule's button keeps the name "Confirm new time" whatever the lines say.
+- **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Appointment booked.", one line "Ana Costa · Thu, 10
+  Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
+  (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
+  (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".
+- **Edit appointment** (`Appointments/Edit`, CV-NA8): `editorToolbar` (Save dimmed until a change, Cancel asks),
+  `failureNotice` instead of the alert, a skeleton while it loads, and the note as **Note for this visit** with the
+  same live line; "Only you see it." is left out while the note is still the client's own words (D278).
+- **Booking request** (`Inbox/BookingRequest`, CV-NT13, D319): the client's note is labelled "Written by the client";
+  before she answers, the line under it says it goes to Before you start on accept.
+- **Block time**: what happens to the visits inside the block is an `InlineChoiceList` (D274), no more choice cards.
+- **Differs from the canvas**: Edit appointment keeps its own rows and opens Reschedule for the time (Reschedule is
+  not folded into Edit; CV-NA8's inline Date and time is left for a later pass); the client list has no "Recent" /
+  "Everyone" headers (the shared `ChoiceListView` has one section; the recent clients are its first rows); the
+  "Important to know" line leaves out her own marked record fields (this screen does not read the record template).
 <!-- track D: end -->
 
 ### Track E: More, settings, quick access (W5)

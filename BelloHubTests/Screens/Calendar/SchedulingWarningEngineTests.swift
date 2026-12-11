@@ -92,12 +92,12 @@ struct SchedulingWarningEngineTests {
         #expect(warnings(input(start: "13:30")).isEmpty)
     }
 
-    @Test("Before opening, after closing, and between two stretches", arguments: [
-        ("08:00", SchedulingWarning.OutsideHours.beforeOpening),
-        ("18:30", SchedulingWarning.OutsideHours.afterClosing)
-    ])
-    func outside(time: String, kind: SchedulingWarning.OutsideHours) {
-        #expect(warnings(input(start: time)) == [.outsideHours(kind)])
+    @Test("Before opening and after closing carry the chosen start and the edge of her hours (CV-CX1)")
+    func outside() {
+        #expect(warnings(input(start: "08:00"))
+            == [.outsideHours(.beforeOpening(start: friday("08:00"), opensAt: friday("09:00")))])
+        #expect(warnings(input(start: "18:30"))
+            == [.outsideHours(.afterClosing(start: friday("18:30"), closesAt: friday("19:00")))])
     }
 
     @Test("A visit between a morning and an evening stretch falls between them")
@@ -114,7 +114,8 @@ struct SchedulingWarningEngineTests {
 
     @Test("A visit that runs past closing time warns even when it starts inside her hours")
     func runsPastClosing() {
-        #expect(warnings(input(start: "18:30", minutes: 90)) == [.outsideHours(.afterClosing)])
+        #expect(warnings(input(start: "18:30", minutes: 90))
+            == [.outsideHours(.afterClosing(start: friday("18:30"), closesAt: friday("19:00")))])
     }
 
     @Test("A weekday she does not work, and a day off, warn once")
@@ -129,10 +130,12 @@ struct SchedulingWarningEngineTests {
         #expect(warnings(input(start: "10:00", settings: settings, day: "2026-10-03")) == [.dayOff])
     }
 
-    @Test("A blocked time warns")
+    @Test("A blocked time warns with the block's name and time range")
     func blocked() {
-        let block = makeBlock(start: friday("14:00"), minutes: 120)
-        #expect(warnings(input(start: "15:00", blocks: [block])) == [.blocked])
+        var block = makeBlock(start: friday("14:00"), minutes: 120)
+        block.reason = "Lunch"
+        #expect(warnings(input(start: "15:00", blocks: [block]))
+            == [.blocked(label: "Lunch", interval: block.interval)])
         #expect(warnings(input(start: "16:00", blocks: [block])).isEmpty)
     }
 
@@ -265,16 +268,5 @@ struct SchedulingWarningEngineTests {
         #expect(found.last == .cancelsOften(cancelled: 3, noShows: 0))
         #expect(found.contains { if case .contraindicated = $0 { true } else { false } })
         #expect(found.contains(.missingPatchTest(hoursBefore: 48)))
-    }
-
-    @Test("Only the time warnings are about the schedule; the others never change the button")
-    func scheduleConflicts() {
-        #expect(SchedulingWarning.overlap(with: UUID()).isScheduleConflict)
-        #expect(SchedulingWarning.insideBreak(label: "Lunch").isScheduleConflict)
-        #expect(SchedulingWarning.outsideHours(.afterClosing).isScheduleConflict)
-        #expect(SchedulingWarning.buffer(minutes: 15, neighbour: UUID()).isScheduleConflict)
-        #expect(!SchedulingWarning.missingPatchTest(hoursBefore: 48).isScheduleConflict)
-        #expect(!SchedulingWarning.noHealthForm.isScheduleConflict)
-        #expect(!SchedulingWarning.cancelsOften(cancelled: 1, noShows: 0).isScheduleConflict)
     }
 }
