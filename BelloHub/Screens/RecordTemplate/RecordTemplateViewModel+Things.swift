@@ -13,7 +13,8 @@ extension RecordTemplateViewModel {
     /// hers, then observations, reaction, aftercare (unless her profession has its own) and when to come back.
     func rows(for place: RecordFieldPlace, profession: ProfessionID) -> [RecordThing] {
         let fields = fieldsOf(place, profession: profession).filter(\.isOn).map(RecordThing.field)
-        let builtIns = BuiltInThing.things(in: place).filter { shows($0, profession: profession) }
+        let builtIns = BuiltInThing.things(in: place)
+            .filter { shows($0, profession: profession) && template.asksThing($0.rawValue) }
         switch place {
         case .client:
             let lists = builtIns.filter { $0 != .importantNote }.map(RecordThing.builtIn)
@@ -23,11 +24,14 @@ extension RecordTemplateViewModel {
         }
     }
 
-    /// The fields of one moment she switched off ("Off", at the end): what records hold for them stays.
+    /// The fields and the app's own things of one moment she switched off ("Off", at the end): what records hold for
+    /// them stays.
     func switchedOffRows(for place: RecordFieldPlace, profession: ProfessionID) -> [RecordThing] {
-        fieldsOf(place, profession: profession).filter { !$0.isOn }.map(RecordThing.field)
+        let things = BuiltInThing.things(in: place)
+            .filter { shows($0, profession: profession) && !template.asksThing($0.rawValue) }
+        return fieldsOf(place, profession: profession).filter { !$0.isOn }.map(RecordThing.field)
+            + things.map(RecordThing.builtIn)
     }
-
     /// The name of a row, in the interface language.
     func name(of thing: RecordThing) -> String {
         switch thing {

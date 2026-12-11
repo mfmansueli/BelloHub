@@ -58,6 +58,11 @@ enum BuiltInThing: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Whether she can switch it off (D336). The things of the visit can: the visit form follows at once. Allergies,
+    /// sensitivities and the note stay on (a noted allergy never leaves the record, MR-C5); preferences and recurring
+    /// requests wait for the client record to read the switch (track C1), so their rows offer none yet.
+    var canSwitchOff: Bool { place == .visit }
+
     /// Whether the profession brings words for it (`ProfessionEntry.reactionTags`, `aftercareTags`), so its sheet
     /// can restore them.
     var hasProfessionWords: Bool { self == .reaction || self == .aftercare }

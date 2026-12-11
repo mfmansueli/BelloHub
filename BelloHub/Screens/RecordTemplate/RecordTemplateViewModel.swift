@@ -213,6 +213,15 @@ final class RecordTemplateViewModel {
         }
     }
 
+    /// One of the app's own things of the visit switched off or on again (D336): the visit form follows at once; what
+    /// records hold stays.
+    func setThing(_ thing: BuiltInThing, on: Bool) {
+        guard thing.canSwitchOff else { return }
+        change(saying: (on ? RecordTemplateToast.fieldOn : .fieldOff).message) { [now] in
+            RecordTemplateEditor.settingThing(thing.rawValue, on: on, in: $0, now: now())
+        }
+    }
+
     /// Keeps only `answers` as the field's quick answers (SET-23: the profession's she does not use, removed).
     func setAnswers(_ key: String, _ answers: [String]) {
         guard let profession = selectedProfession else { return }

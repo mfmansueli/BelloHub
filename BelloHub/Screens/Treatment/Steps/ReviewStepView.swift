@@ -87,7 +87,7 @@ struct ReviewStepView: View {
                 "treatmentFlow.review.notDictated", defaultValue: "Not dictated, left empty: \(list)."
             ), locale: locale)
             .font(Typography.footnote).foregroundStyle(Palette.ink2)
-            .accessibilityIdentifier("treatmentFlow.review.notMentioned")
+            .accessibilityIdentifier("treatmentFlow.review.notDictated")
         }
     }
 

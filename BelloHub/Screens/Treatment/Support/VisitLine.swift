@@ -69,10 +69,11 @@ struct VisitLine: Equatable, Sendable {
     // MARK: - Making
 
     /// `missing`: the keys of needed fields to mark. `showsMore`: the fields folded for this service are on the line.
-    /// `saidNoReturn`: she chose "No return visit", which leaves no words in the record.
+    /// `saidNoReturn`: she chose "No return visit", which leaves no words in the record. `asksReturn`: "Come back in"
+    /// is on in What to record (D336).
     static func make(
         _ sections: VisitFormSections, draft: TreatmentDraft, missing: Set<String> = [], showsMore: Bool = false,
-        saidNoReturn: Bool = false
+        saidNoReturn: Bool = false, asksReturn: Bool = true
     ) -> VisitLine {
         func entry(_ field: TreatmentFormField) -> Entry {
             Entry(id: field.key, kind: .field(field), isFilled: isFilled(field.key, in: draft),
@@ -92,10 +93,12 @@ struct VisitLine: Equatable, Sendable {
         ))
         entries += sections.result.filter { $0.role != .reaction }.map(entry)
         entries += sections.guidance.map(entry)
-        entries.append(Entry(
-            id: nextVisitID, kind: .nextVisit,
-            isFilled: saidNoReturn || isFilled(TreatmentFormField.nextSessionKey, in: draft), isMissing: false
-        ))
+        if asksReturn {
+            entries.append(Entry(
+                id: nextVisitID, kind: .nextVisit,
+                isFilled: saidNoReturn || isFilled(TreatmentFormField.nextSessionKey, in: draft), isMissing: false
+            ))
+        }
         return VisitLine(entries: entries)
     }
 

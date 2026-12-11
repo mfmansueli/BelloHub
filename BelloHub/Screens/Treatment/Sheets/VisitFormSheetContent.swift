@@ -43,15 +43,9 @@ struct VisitFormSheetContent: View {
 
     /// The form follows at once: the visit reads the same template.
     private var whatToRecord: some View {
-        NavigationStack {
-            RecordTemplateView(profile: viewModel.profile, tab: .visit)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .close) { dismiss() }
-                            .accessibilityIdentifier("visitForm.whatToRecord.closeButton")
-                    }
-                }
-        }
+        WhatToRecordSheet(
+            profile: viewModel.profile, tab: .visit, closeIdentifier: "visitForm.whatToRecord.closeButton"
+        )
     }
 
     @ViewBuilder

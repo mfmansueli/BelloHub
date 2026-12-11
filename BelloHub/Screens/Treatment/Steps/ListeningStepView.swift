@@ -37,7 +37,7 @@ struct ListeningStepView: View {
                         .accessibilityIdentifier("treatmentFlow.listening.heardNothing")
                 } else if viewModel.listeningPhase == .askToWrapUp {
                     StatusLine(text: Text("treatmentFlow.listening.plenty"), icon: .info)
-                        .accessibilityIdentifier("treatmentFlow.listening.wrapUp")
+                        .accessibilityIdentifier("treatmentFlow.listening.plenty")
                 }
                 transcriptCard
             }

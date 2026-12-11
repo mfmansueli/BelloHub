@@ -3332,7 +3332,10 @@ Components.
 - **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Archive, long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
 - **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link) under New field and in each field's long press.
 - **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
-_Nothing yet._
+- **Dictation** (W3 B2, D303): Listening, Organizing and Check what I understood are titled Dictate. Listening: the breathing ring (still under Reduce Motion), the time, the live words in a card, a level-1 `StatusLine` for "plenty of detail" (3 min) or "Nothing heard" (stays, same button). Organizing: the step line (`TimelineRow`), one secondary dock button "Keep my words as notes"; a failure is `ErrorNotice` with Try again inside. Review: one `ListCard`, one `ReviewRow` per field (name; value, or before → now; "New: … · just this time"; a checkbox on the trailing side, moved under the words at the accessibility sizes); "Not dictated, left empty: …" and the lock footer; the primary "Add to visit" never dims. Back on the form a dictated row reads "✦ from dictation" under its answer until she edits it.
+- **Switches** (D336): the visit's own things (notes, reaction, aftercare, Come back in) have the same swipe/long-press "Switch off" as her fields and join the Off section.
+- **New client** (D336): her About-the-client lines under the allergies, a `SectionHeader` "About the client" and one `TreatmentFieldInput` per line.
+- **Client record** (D337): `EditWhatToRecordLink` ("Edit what to record", link style) under About's card opens `WhatToRecordSheet` at About the client; the visit's O9 opens the same sheet at After the visit.
 <!-- track B: end -->
 
 ### Track C1: Client record, documents, answers (W4)

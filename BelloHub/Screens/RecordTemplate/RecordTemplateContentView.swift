@@ -212,6 +212,10 @@ struct RecordTemplateContentView: View {
                                 deleteAction(field, place: .menu)
                             }
                         )
+                } else if case .builtIn(let builtIn) = thing, builtIn.canSwitchOff {
+                    thingRow(thing)
+                        .swipeActions(edge: .leading) { thingSwitchAction(builtIn, isOn: true) }
+                        .contextMenu { thingSwitchAction(builtIn, isOn: true) }
                 } else {
                     thingRow(thing)
                 }
@@ -236,6 +240,10 @@ struct RecordTemplateContentView: View {
                                 switchAction(field)
                                 deleteAction(field, place: .menu)
                             }
+                    } else if case .builtIn(let builtIn) = thing {
+                        thingRow(thing)
+                            .swipeActions(edge: .leading) { thingSwitchAction(builtIn, isOn: false) }
+                            .contextMenu { thingSwitchAction(builtIn, isOn: false) }
                     }
                 }
             } header: {
@@ -284,6 +292,19 @@ struct RecordTemplateContentView: View {
         }
         .tint(SwipePalette.neutral)
         .accessibilityIdentifier("recordTemplate.switchAction.\(field.key)")
+    }
+
+    /// The same switch for one of the app's own things of the visit (D336).
+    private func thingSwitchAction(_ thing: BuiltInThing, isOn: Bool) -> some View {
+        Button { viewModel.setThing(thing, on: !isOn) } label: {
+            Label {
+                Text(isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
+            } icon: {
+                Image(icon: .power)
+            }
+        }
+        .tint(SwipePalette.neutral)
+        .accessibilityIdentifier("recordTemplate.switchAction.\(thing.rawValue)")
     }
 
     /// Delete, asked first, for a field of hers.
