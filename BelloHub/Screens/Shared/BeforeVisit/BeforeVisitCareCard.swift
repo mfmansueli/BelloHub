@@ -43,6 +43,7 @@ struct BeforeVisitCareCard<Extra: View>: View {
     @Environment(FormLinkService.self) private var links: FormLinkService?
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// What "Send" opens: the consent's link, or the health form's.
     private enum BeforeVisitSend: Identifiable {
@@ -181,7 +182,7 @@ struct BeforeVisitCareCard<Extra: View>: View {
     }
 
     private var upToDateRow: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+        iconLineLayout {
             Image(icon: .check)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
@@ -198,6 +199,14 @@ struct BeforeVisitCareCard<Extra: View>: View {
         .accessibilityIdentifier("\(identifierPrefix).care.upToDate")
     }
 
+    /// At the accessibility sizes the icon goes over the words, as on Home's summary: beside them it takes the width a
+    /// long word needs ("Anamnesebogen").
+    private var iconLineLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
+    }
+
     /// One row: the tile, the title and what is missing, read as one element, with its steps under it: side by side
     /// while they fit (#16), one under the other only when a label would not (`FittingRow`).
     private func row(
@@ -211,8 +220,10 @@ struct BeforeVisitCareCard<Extra: View>: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
+            // Under the text beside the tile; at the accessibility sizes the tile sits above, so the steps take the
+            // whole width and a long label ("Hier unterschreiben") never breaks inside a word.
             FittingRow { buttons() }
-                .padding(.leading, IconTile.side + Spacing.row)
+                .padding(.leading, typeSize.isAccessibilitySize ? 0 : IconTile.side + Spacing.row)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

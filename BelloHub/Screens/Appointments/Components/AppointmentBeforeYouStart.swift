@@ -20,6 +20,7 @@ struct AppointmentBeforeYouStart: View {
     let now: Date
     let actions: Actions
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// What its parts and rows do.
     struct Actions {
@@ -119,8 +120,16 @@ struct AppointmentBeforeYouStart: View {
         .accessibilityIdentifier("preVisit.line.consentWaiting")
     }
 
+    /// At the accessibility sizes the icon goes over the words, as on Home's summary: beside them it takes the width a
+    /// long word needs ("Anamnesebogen").
+    private var iconLineLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
+    }
+
     private func rowLayout(icon: Icon, @ViewBuilder content: () -> some View) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+        iconLineLayout {
             Image(icon: icon)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
