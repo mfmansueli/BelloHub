@@ -29,7 +29,8 @@ struct ClientDocumentRow: View {
 
     var body: some View {
         if let end {
-            RowWithEnd(title: title, leadingWidth: IconTile.side + Spacing.row) {
+            // The line's words are measured too ("Kedaluwarsa 29 Sep"): the end goes under before any of them breaks.
+            RowWithEnd(title: "\(title) \(line)", leadingWidth: IconTile.side + Spacing.row) {
                 openButton(showsChevron: false)
             } end: {
                 endButton(end)

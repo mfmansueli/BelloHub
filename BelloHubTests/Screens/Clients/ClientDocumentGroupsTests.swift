@@ -51,7 +51,8 @@ struct ClientDocumentGroupsTests {
         let document = ConsentDocument(kind: .file, fileName: "a.pdf", contentType: "com.adobe.pdf", data: Data([1]))
         // An hour after the patch test was read, so the two never tie on the day.
         let sent = ClientFile(
-            clientID: UUID(), createdAt: TestClock.days(-1).addingTimeInterval(3600), fromClient: true, document: document
+            clientID: UUID(), createdAt: TestClock.days(-1).addingTimeInterval(3600), fromClient: true,
+            document: document
         )
         let opened = ClientFile(
             clientID: UUID(), createdAt: TestClock.days(-4), fromClient: true, seenAt: TestClock.now, document: document
