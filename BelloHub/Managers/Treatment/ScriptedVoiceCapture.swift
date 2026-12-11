@@ -7,19 +7,34 @@
 import Foundation
 
 /// `-uiVoice scripted`: a voice capture that "hears" a fixed sentence, a few words at a time, so a UI test can walk the
-/// listening, organizing and review screens without a microphone. DEBUG only; it never ships.
+/// listening, organizing and review screens without a microphone. `-uiVoice silent` hears nothing (CV-DT3) and
+/// `-uiVoice denied` has no microphone permission (CV-DT1). DEBUG only; it never ships.
 @MainActor
 final class ScriptedVoiceCapture: VoiceCapturing {
     static let transcript = "Today I did the Brazilian Glow. Her skin was a little sensitive around the cheeks, so I "
         + "reduced the intensity there. I used the calming serum and she responded well. She should come back in "
         + "about four weeks."
 
+    enum Mode: String {
+        case speaks = "scripted"
+        case silent
+        case denied
+    }
+
+    private let mode: Mode
     private var heard = ""
 
-    func availability(for locale: Locale) async -> VoiceAvailability { .available }
+    init(mode: Mode = .speaks) {
+        self.mode = mode
+    }
+
+    func availability(for locale: Locale) async -> VoiceAvailability {
+        mode == .denied ? .permissionDenied : .available
+    }
 
     func start(locale: Locale) throws -> AsyncStream<String> {
         heard = ""
+        guard mode == .speaks else { return AsyncStream { _ in } }
         let words = Self.transcript.split(separator: " ").map(String.init)
         return AsyncStream { continuation in
             let task = Task { @MainActor in
@@ -38,7 +53,8 @@ final class ScriptedVoiceCapture: VoiceCapturing {
     }
 
     func stop() async -> String {
-        heard.isEmpty ? Self.transcript : heard
+        guard mode == .speaks else { return "" }
+        return heard.isEmpty ? Self.transcript : heard
     }
 }
 #endif

@@ -122,4 +122,14 @@ struct RecordTemplateEditorTests {
         let keys = second.fields.filter(\.isCustom).map(\.key)
         #expect(Set(keys).count == 2 && keys.allSatisfy { $0.hasPrefix("custom-") })
     }
+
+    @Test("One of the app's own things is switched off and on again (D336); a second switch changes nothing")
+    func switchesAThing() {
+        let template = Fixtures.makeTemplate()
+        let off = RecordTemplateEditor.settingThing("reaction", on: false, in: template, now: later)
+        #expect(!off.asksThing("reaction") && off.asksThing("notes") && off.updatedAt == later)
+        #expect(RecordTemplateEditor.settingThing("reaction", on: false, in: off, now: later) == off)
+        let on = RecordTemplateEditor.settingThing("reaction", on: true, in: off, now: later)
+        #expect(on.asksThing("reaction") && on.switchedOffThings.isEmpty)
+    }
 }

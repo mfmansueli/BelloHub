@@ -13,7 +13,8 @@ extension RecordTemplateViewModel {
     /// hers, then observations, reaction, aftercare (unless her profession has its own) and when to come back.
     func rows(for place: RecordFieldPlace, profession: ProfessionID) -> [RecordThing] {
         let fields = fieldsOf(place, profession: profession).filter(\.isOn).map(RecordThing.field)
-        let builtIns = BuiltInThing.things(in: place).filter { shows($0, profession: profession) }
+        let builtIns = BuiltInThing.things(in: place)
+            .filter { shows($0, profession: profession) && template.asksThing($0.rawValue) }
         switch place {
         case .client:
             let lists = builtIns.filter { $0 != .importantNote }.map(RecordThing.builtIn)
@@ -23,9 +24,21 @@ extension RecordTemplateViewModel {
         }
     }
 
-    /// The fields of one moment she switched off ("Off", at the end): what records hold for them stays.
+    /// The fields and the app's own things of one moment she switched off ("Off", at the end): what records hold for
+    /// them stays.
     func switchedOffRows(for place: RecordFieldPlace, profession: ProfessionID) -> [RecordThing] {
-        fieldsOf(place, profession: profession).filter { !$0.isOn }.map(RecordThing.field)
+        let things = BuiltInThing.things(in: place)
+            .filter { shows($0, profession: profession) && !template.asksThing($0.rawValue) }
+        return fieldsOf(place, profession: profession).filter { !$0.isOn }.map(RecordThing.field)
+            + things.map(RecordThing.builtIn)
+    }
+    /// One of the app's own things of the visit switched off or on again (D336): the visit form follows at once; what
+    /// records hold stays.
+    func setThing(_ thing: BuiltInThing, on: Bool) {
+        guard thing.canSwitchOff else { return }
+        change(saying: (on ? RecordTemplateToast.fieldOn : .fieldOff).message) { [now] in
+            RecordTemplateEditor.settingThing(thing.rawValue, on: on, in: $0, now: now())
+        }
     }
 
     /// The name of a row, in the interface language.

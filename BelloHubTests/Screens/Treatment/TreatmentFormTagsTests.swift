@@ -108,4 +108,15 @@ struct TreatmentFormTagsTests {
         let names = ["None", "none ", "Mild  redness", "Mild redness", ""]
         #expect(OptionNameRules.unique(names) == ["None", "Mild  redness"])
     }
+
+    @Test("The app's own things she switched off leave the visit form (D336)")
+    func switchedOffThingsLeave() {
+        let template = RecordTemplate(fields: [], switchedOffThings: ["reaction", "aftercare"], updatedAt: Date())
+        let notes = TreatmentFormField(key: TreatmentFormField.notesKey, name: "Notes", input: .text, role: .notes)
+        let fields = TreatmentFormFields.withVisitFields(
+            [notes], aftercareName: "Aftercare", reactionName: "Reaction", reminderName: "Next time",
+            asking: template
+        )
+        #expect(fields.map(\.role) == [.notes, .nextVisitReminder])
+    }
 }

@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// 5.4 Tx-4-Review, "Check what I understood" (the approved prototype): what the dictation filled, one dot per field
-/// on a line (D163, R10), each with "Use" or "Don't use". "Add to the record" puts what she uses into the visit form
-/// as a draft; she edits there, and finalizing and the lock happen there (docs/12 section 4, D129d). The fields that
-/// were not mentioned are listed as empty: they are not guessed.
+/// 5.4 "Check what I understood" (CV-DT6–DT8): what the dictation filled, one row per field with a check (checked =
+/// use). "Add to visit" puts what she uses into the visit form as a draft; she edits there, and finalizing and the lock
+/// happen there (docs/12 section 4, D129d). The button never dims or renames (CV-R2): with nothing checked the line
+/// above it says she fills the visit herself, and it goes back there (CV-DT7). What was not dictated stays empty, not
+/// guessed.
 struct ReviewStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     /// What closing asks, put on Cancel so the question opens from it.
@@ -26,20 +27,19 @@ struct ReviewStepView: View {
                         .accessibilityIdentifier("treatmentFlow.review.rejected")
                 }
                 if !viewModel.proposals.isEmpty {
-                    VStack(alignment: .leading, spacing: 0) {
+                    ListCard {
                         ForEach(viewModel.proposals) { proposal in
-                            ReviewRow(proposal: proposal, isLast: proposal.id == viewModel.proposals.last?.id) {
-                                viewModel.setUse(proposal.field.key, $0)
-                            }
+                            ReviewRow(proposal: proposal) { viewModel.setUse(proposal.field.key, $0) }
                         }
                     }
+                    .environment(\.isOnMist, false)
                 }
-                StatusLine(text: Text("treatmentFlow.review.footer"), icon: .lock)
-                notMentioned
-                if viewModel.reviewIsEmptyAfterDecisions {
-                    StatusLine(text: Text("treatmentFlow.review.nothingKept"), icon: .info)
-                        .accessibilityIdentifier("treatmentFlow.review.nothingKept")
+                if viewModel.nothingChecked {
+                    StatusLine(text: Text("treatmentFlow.review.nothingChecked"), icon: .info)
+                        .accessibilityIdentifier("treatmentFlow.review.nothingChecked")
                 }
+                notDictated
+                StatusLine(text: Text("treatmentFlow.review.organizedHere"), icon: .lock)
                 if let failure = viewModel.failure {
                     TreatmentFailureNotice(failure: failure) { viewModel.saveReviewTapped() }
                 }
@@ -79,23 +79,22 @@ struct ReviewStepView: View {
     }
 
     @ViewBuilder
-    private var notMentioned: some View {
+    private var notDictated: some View {
         let names = viewModel.notMentioned.filter { $0.role != .nextSession }.map(\.name)
         if !names.isEmpty {
             let list = names.formatted(.list(type: .and, width: .narrow).locale(locale))
             Text(spoken: LocalizedStringResource(
-                "treatmentFlow.review.notMentioned",
-                defaultValue: "Not mentioned, so they stay empty instead of guessed: \(list)."
+                "treatmentFlow.review.notDictated", defaultValue: "Not dictated, left empty: \(list)."
             ), locale: locale)
             .font(Typography.footnote).foregroundStyle(Palette.ink2)
-            .accessibilityIdentifier("treatmentFlow.review.notMentioned")
+            .accessibilityIdentifier("treatmentFlow.review.notDictated")
         }
     }
 
     private var saveBar: some View {
         FloatingDock {
             Button { viewModel.saveReviewTapped() } label: {
-                Text("treatmentFlow.review.toRecord")
+                Text("treatmentFlow.review.addToVisit")
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSaveReview)

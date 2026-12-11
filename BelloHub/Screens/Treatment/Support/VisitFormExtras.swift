@@ -10,6 +10,8 @@ import Foundation
 struct VisitFormExtras: Equatable, Sendable {
     /// She chose "No return visit", which leaves no words in the record.
     var saidNoReturn = false
+    /// The fields "Add to visit" filled: each says "from dictation" until she changes it (CV-DT9).
+    var dictatedKeys: Set<String> = []
     /// The day of the return, when she picked one; the note holds it as she reads it.
     var returnDay: Date?
     /// The answers "Repeat" copied, by field key, the day they come from, and the form as it was before, for Undo.

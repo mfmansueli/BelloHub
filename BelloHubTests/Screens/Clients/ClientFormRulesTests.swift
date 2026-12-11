@@ -107,6 +107,19 @@ struct ClientFormRulesTests {
         #expect(created.allergies == ["Latex", "Nickel"])
     }
 
+    @Test("What to record lines answered on the new-client form are saved with her; a blank one is not (D336)")
+    func fieldLinesOnNewClient() throws {
+        var draft = ClientFormDraft(
+            name: "Ana", phone: .typed("11 98123-4410"), confirmPhone: .typed("11 98123-4410")
+        )
+        draft.fieldEntries = [
+            RecordFieldEntry(key: "custom-skin", name: "Skin type", kind: .text, value: "Mixed"),
+            RecordFieldEntry(key: "custom-call", name: "Calls her", kind: .text, value: "  ")
+        ]
+        let created = try #require(brazil.newClient(from: draft, id: UUID(), now: TestClock.now, calendar: calendar))
+        #expect(created.fieldEntries?.map(\.key) == ["custom-skin"])
+    }
+
     @Test("A new client without an e-mail saves with none (D62-2), and an edit without one keeps nil")
     func blankEmail() throws {
         let newDraft = ClientFormDraft(

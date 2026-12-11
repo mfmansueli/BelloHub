@@ -47,7 +47,7 @@ final class RecordTemplateViewModel {
     private let serviceSource: (any AgendaRepository)?
     /// What she just did, said once (docs/plans/toasts.md S50-S54); nil in previews and in tests that do not look.
     let toasts: ToastService?
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
     init(
@@ -296,7 +296,7 @@ extension RecordTemplateViewModel {
     /// Applies a change to the working copy at once and writes it in the background. A new change clears the error of
     /// the last one that failed; if this one fails too, the error comes back. `message` is said once the vault has it
     /// (only for a change made from a sheet that closed).
-    private func change(
+    func change(
         saying message: String? = nil, _ edit: @escaping @MainActor (RecordTemplate) -> RecordTemplate
     ) {
         let updated = edit(template)

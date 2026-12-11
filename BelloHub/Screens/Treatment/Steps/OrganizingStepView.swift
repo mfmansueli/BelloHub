@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// 5.3 Tx-3-Organizing: the transcript is being turned into the fields of her record. The progress is honest (a
-/// spinner, not a made-up percentage), she can cancel at any time and her words are kept as notes, and nothing is saved
-/// from here: the review step comes next. If the technology fails or returns nothing usable she goes to the form with
-/// her words as notes.
+/// 5.3 Organizing (CV-DT4, DT5): the transcript is being turned into the fields of her record. The progress is honest
+/// (a line of steps, not a made-up percentage), she can cancel at any time and her words are kept as notes, and nothing
+/// is saved from here: the review step comes next. A failure is one notice with Try again inside; the button under it
+/// keeps its name (CV-R2): her words as a note, so nothing she said is lost.
 struct OrganizingStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
 
@@ -29,7 +29,7 @@ struct OrganizingStepView: View {
                         .multilineTextAlignment(.center)
                 }
                 if let failure = viewModel.failure {
-                    TreatmentFailureNotice(failure: failure)
+                    TreatmentFailureNotice(failure: failure) { viewModel.organize() }
                 } else {
                     progress
                 }
@@ -40,6 +40,7 @@ struct OrganizingStepView: View {
         }
         .onClientMist(viewModel.clientID)
         .navigationBarBackButtonHidden()
+        .navigationTitle(Text("visitForm.dictate"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -72,25 +73,11 @@ struct OrganizingStepView: View {
         .accessibilityIdentifier("treatmentFlow.organizing.progress")
     }
 
-    @ViewBuilder
     private var actions: some View {
-        if viewModel.failure != nil {
-            FloatingDock {
-                VStack(spacing: Spacing.xs) {
-                    Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.register.manual") }
-                        .buttonStyle(.belloPrimary)
-                        .accessibilityIdentifier("treatmentFlow.organizing.manualButton")
-                    Button { viewModel.organize() } label: { Text("treatmentFlow.retry") }
-                        .buttonStyle(.belloTertiary)
-                        .accessibilityIdentifier("treatmentFlow.organizing.retryButton")
-                }
-            }
-        } else {
-            FloatingDock {
-                Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.organizing.keepAsNotes") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("treatmentFlow.organizing.keepButton")
-            }
+        FloatingDock {
+            Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.organizing.keepAsNotes") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("treatmentFlow.organizing.keepButton")
         }
     }
 }

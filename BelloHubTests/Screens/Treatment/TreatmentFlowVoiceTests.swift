@@ -52,9 +52,42 @@ struct TreatmentFlowVoiceTests {
         await world.model.finishListening()
         await Wait.untilMain { world.model.path == [.review] }
         world.model.setUse(TreatmentFormField.notesKey, false)
-        #expect(world.model.reviewIsEmptyAfterDecisions)
+        #expect(world.model.nothingChecked)
+        #expect(world.model.canSaveReview, "the button never dims (CV-DT7)")
         await world.model.saveReview()
+        #expect(world.model.path.isEmpty, "Add to visit still goes back to the visit")
         #expect(world.model.savedRecord == nil)
+        #expect(world.model.extras.dictatedKeys.isEmpty)
+    }
+
+    @Test("Nothing heard keeps her on Listening and listens again with the same button (CV-DT3)")
+    func nothingHeardListensAgain() async throws {
+        let voice = FakeVoiceCapture()
+        voice.transcript = ""
+        let world = try await TreatmentFlowWorld.make(voice: voice)
+        world.model.startListening()
+        await world.model.finishListening()
+        #expect(world.model.path == [.listening])
+        #expect(world.model.heardNothing && world.model.isListening)
+        #expect(voice.startCount == 2)
+    }
+
+    @Test("What the dictation filled says so until she changes it (CV-DT9)")
+    func dictatedMarks() async throws {
+        let world = try await TreatmentFlowWorld.make(
+            voice: FakeVoiceCapture(),
+            structuring: FakeRecordStructuring(draft: StructuredRecordDraft(
+                values: ["notes": "Skin a little sensitive."], summary: nil
+            ))
+        )
+        world.model.startListening()
+        await Wait.untilMain { !world.model.transcript.isEmpty }
+        await world.model.finishListening()
+        await Wait.untilMain { world.model.path == [.review] }
+        await world.model.saveReview()
+        #expect(world.model.extras.dictatedKeys == [TreatmentFormField.notesKey])
+        world.model.set("Mine now", for: TreatmentFormField.notesKey)
+        #expect(world.model.extras.dictatedKeys.isEmpty)
     }
 
     @Test("Without structuring, her words open the form as notes and the record says it came from voice")

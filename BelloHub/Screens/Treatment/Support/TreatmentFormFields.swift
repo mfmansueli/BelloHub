@@ -56,10 +56,11 @@ enum TreatmentFormFields {
 
     /// The form's fields plus the ones every visit offers: aftercare (when her template has none of its own), the
     /// client's reaction and what to remember next time. They are optional like every other field. The reaction and
-    /// the aftercare come with her professions' quick answers (`visitTags`).
+    /// the aftercare come with her professions' quick answers (`visitTags`). The app's own things she switched off in
+    /// What to record (`template`, D336) are left out.
     static func withVisitFields(
         _ fields: [TreatmentFormField], aftercareName: String, reactionName: String, reminderName: String,
-        tags: VisitTags = VisitTags()
+        tags: VisitTags = VisitTags(), asking template: RecordTemplate? = nil
     ) -> [TreatmentFormField] {
         var all = fields
         if !fields.contains(where: { $0.role == .aftercare }) {
@@ -74,7 +75,19 @@ enum TreatmentFormFields {
         all.append(reaction)
         all.append(TreatmentFormField(key: TreatmentFormField.reminderKey, name: reminderName, input: .text,
                                       role: .nextVisitReminder))
-        return all
+        return all.filter { field in
+            thing(forKey: field.key).map { template?.asksThing($0.rawValue) ?? true } ?? true
+        }
+    }
+
+    /// The app's own thing a visit field is, by its key; nil for the profession's fields and hers.
+    static func thing(forKey key: String) -> BuiltInThing? {
+        switch key {
+        case TreatmentFormField.notesKey: .notes
+        case TreatmentFormField.reactionKey: .reaction
+        case TreatmentFormField.aftercareKey: .aftercare
+        default: nil
+        }
     }
 
     /// Quick answers of the fields every visit has, gathered over her professions in her order, each once.

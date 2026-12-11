@@ -19,6 +19,11 @@ enum RecordThing: Identifiable, Hashable, Sendable {
     }
 
     /// The accessibility identifier's last part: a field's key, or the thing's name.
+    /// Whether its row opens a sheet: every field does; one of the app's own things only when it has words.
+    var opensSheet: Bool {
+        if case .builtIn(let builtIn) = self { builtIn.opensSheet } else { true }
+    }
+
     var key: String {
         switch self {
         case .field(let field): field.key

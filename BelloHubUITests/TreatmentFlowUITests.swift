@@ -261,18 +261,18 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.listening").waitToExist(timeout: 10))
         app.tapButton("treatmentFlow.listening.finishButton")
 
-        // Check what I understood: every card starts on Use; one is set to Don't use and back.
+        // Check what I understood (CV-DT6): every row starts checked; one is unchecked.
         XCTAssertTrue(app.element("treatmentFlow.review").waitToExist(timeout: 20))
         let save = app.buttons["treatmentFlow.review.saveButton"]
         XCTAssertTrue(save.waitToExist(timeout: 10))
         XCTAssertTrue(save.isEnabled)
-        let dontUse = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH 'treatmentFlow.review.card.' AND identifier ENDSWITH '.drop'"
-        )).firstMatch
-        XCTAssertTrue(dontUse.waitToExist(timeout: 8))
-        app.scrollAboveBottomBar(dontUse)
-        dontUse.tap()
-        XCTAssertTrue(dontUse.isSelected)
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'treatmentFlow.review.card.'"))
+            .firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 8))
+        XCTAssertTrue(row.isSelected, "a row starts checked")
+        app.scrollAboveBottomBar(row)
+        row.tap()
+        XCTAssertFalse(row.isSelected, "unchecked")
         save.tap()
 
         // The kept answers go back into the form; she reads them and finalizes herself.
