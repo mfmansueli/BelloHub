@@ -8,8 +8,9 @@ import SwiftUI
 /// 4.4 ClientKnowledge, the lists of About (the approved prototype's editor, owner 2026-11-30, IMG_7885): allergies,
 /// sensitivities, preferences and recurring requests, each one a list: her saved answers, the ones on this client
 /// chosen with a check, and "New option" at the end, which asks for a word for this client only (D297: a word about
-/// one client becomes a suggestion in What to record, not here) (the kit's `OptionCheckList`, D126). One way to add: no separate text field or pushed list. A word on this
-/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until
+/// one client becomes a suggestion in What to record, not here) (the kit's `OptionCheckList`, D126). One way to
+/// add: no separate text field or pushed list. A word on this client that is not among her saved answers still
+/// shows, chosen, so tapping it removes it. Nothing is saved until
 /// Done. The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
