@@ -29,7 +29,9 @@ extension XCUIApplication {
     func addOwnService(_ name: String, category: String? = nil) {
         let add = buttons["onboarding.services.addCustomButton"]
         XCTAssertTrue(scrollUntilExists(add))
-        if !add.isHittable { scrollAboveBottomBar(add) }
+        // Always: hittable is true under the floating Continue bar, so a tap there continued the setup (W2's checked
+        // list made the rows shorter and put the button right under the bar).
+        scrollAboveBottomBar(add)
         add.tap()
         typeServiceName(name)
         if let category { chooseServiceCategory(category) }
