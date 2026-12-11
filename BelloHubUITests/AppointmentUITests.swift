@@ -79,8 +79,13 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
         let note = app.element("appointmentEdit.noteField")
         XCTAssertTrue(note.waitToExist(timeout: 5))
-        note.tap()
-        note.typeText("Bring the serum")
+        // The note now sits low on the form, under its Shows in line (D318): bring it up before the tap.
+        app.bringIntoView(note)
+        // In the form's row the field reads as one element with the title above it: its text view takes the tap.
+        let input = note.textViews.firstMatch.exists ? note.textViews.firstMatch : note
+        input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "the note did not take the keyboard")
+        app.typeText("Bring the serum")
         app.tapButton("appointmentEdit.saveButton")
 
         // TS-02 W21: the sheet closed on save, so the toast lands on the visit beneath.
