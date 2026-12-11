@@ -249,7 +249,7 @@ Gate: services merged. Extract from what services built; don't build anew.
   - Removes the Personalization screens.
   - Decision 4: allergies and the "O que anotar" lines in the new-client form (AL-02).
   - Decision 5: Dictate in the Registrar bar corner.
-- [ ] **Agent 2 after B codes:**
+- [x] **Agent 2 after B codes:** (2026-12-11, branch feat/w3-web-preview: D280–D282; strings in docs/plans/w3-web-strings-2026-12.md)
   - BB11 full-page preview: a draft preview token (functions + web route; opus high, 6 h).
   - **F web** (CV-LK1 check-in after the visit, CV-LK2 My data; opus high, 6 h).
 - [ ] Closing (§6). Owner deploys functions + hosting (preview token, F).
