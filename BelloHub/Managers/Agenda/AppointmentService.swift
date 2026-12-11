@@ -128,14 +128,6 @@ final class AppointmentService {
             .sorted { $0.startsAt < $1.startsAt }
     }
 
-    /// Remove only the unlinked manual visit just created when the server definitively rejects its time.
-    func discardUnlinkedManualBooking(id: UUID) async throws {
-        let repository = try requireRepository()
-        guard let visit = try await repository.appointment(id: id), visit.origin == .manual,
-              visit.bookingID == nil else { return }
-        try await repository.deleteAppointment(id: id)
-    }
-
     /// Throws `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
     func reschedule(id: UUID, to start: Date, now: Date = Date()) async throws -> Appointment {
