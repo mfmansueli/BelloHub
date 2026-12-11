@@ -7,7 +7,8 @@ import { consumeRate } from '../lib/rateLimit.js';
 
 /**
  * "Remove device" in her device list (K16-K19, D342, D345): the device stops getting pushes at once, and its next call
- * to `registerDevice` answers DEVICE_REMOVED, so the app signs out and erases its copy of the records. The vault key is
+ * to `registerDevice` answers DEVICE_REMOVED, so the app signs out and drops its local copy of the records (never item
+ * deletions, which iCloud would mirror to her other devices). Its key requests close with it. The vault key is
  * not changed. Firebase Auth has no session per device, so the sign-out itself is done by that app; a lost or stolen
  * iPhone is locked or erased through Find My. Removing an id that is not there is still `ok` (a retry).
  */

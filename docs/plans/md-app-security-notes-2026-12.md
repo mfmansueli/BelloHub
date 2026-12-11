@@ -12,12 +12,17 @@ That is accepted as denial of service **only if removal is harmless to her data*
 - On `DEVICE_REMOVED` (from `registerDevice`, `createKeyRequest`, `revealKeyRequest`) or a `refused` request, the
   app signs out and **drops its local copy only**: stop the CloudKit mirroring, tear the `ModelContainer` down, delete
   the store files (and their external storage and mirroring metadata), lock `KeyManager`.
-- **Never** `VaultWipingRepository.wipeEverything(_:)` on this path: both `VaultWipeScope`s delete item by item, and
+- **Never** `AccountService.eraseWorkspaceOnThisIPhone()` or `AccountService.eraseDeletedAccount()` on this path (both
+  go through `wipeDevice`), and never `VaultWipingRepository.wipeEverything(_:)`: both `VaultWipeScope`s delete item by item, and
   CloudKit mirrors every deletion, so it would empty her records on every device.
 - **Never** `KeychainKeyStore.deleteSeed()` on this path: `seed.v1` is synchronizable, so deleting it removes her key
   from every device on her Apple Account. (It stays where it is; a removed device that shares her Apple Account keeps
   the key, which docs/06 §4.6 says.)
+- The mirrored container is not opened again until she signs in again on that device (a reopen would import her
+  records back, which is fine then, and only then).
 - A new device id at the next sign-in.
+- docs/06 §4.5's "a local-only erase cannot exist while the store syncs" is about erasing another Apple ID's workspace,
+  whose records must not come back; it does not apply here.
 - Tests: the removal path calls neither `wipeEverything` nor `deleteSeed` (fakes that record calls); the records are
   back after a sign-in on the same iPhone.
 

@@ -41,25 +41,36 @@ export async function requireRegisteredDevice(deps: Deps, uid: string, deviceId:
 
 /**
  * Removes a device (D342, D345): its token stops getting pushes at once, and a note keeps its id for a year so that
- * install's next registration answers DEVICE_REMOVED; the app then signs out and erases its copy of the records.
+ * install's next registration answers DEVICE_REMOVED; the app then signs out and drops its local copy (never deleting
+ * items, which iCloud would mirror to her other devices; docs/plans/md-app-security-notes-2026-12.md item 1).
  * Its key requests close with it (MD security review, 2026-12-11): one she removes from her list while it waits can no
  * longer be approved, and an envelope already sealed to it is deleted before it is collected.
  */
 export async function removeDeviceOf(deps: Deps, uid: string, deviceId: string): Promise<void> {
   const r = refs(deps.db);
   const now = deps.now();
-  // Equality on the owner only, like createKeyRequest: an account holds a handful at most.
-  const requests = await r.keyRequests().where('ownerUid', '==', uid).get();
   const batch = deps.db.batch();
-  for (const request of requests.docs) {
-    if ((request.data() as KeyRequestDoc).deviceId === deviceId) batch.update(request.ref, { status: 'refused', envelope: FieldValue.delete() });
-  }
   batch.delete(r.device(uid, deviceId));
   batch.set(r.removedDevice(uid, deviceId), {
     removedAt: ts(now),
     expiresAt: ts(now + REMOVED_DEVICE_DAYS * 86_400_000)
   } satisfies RemovedDeviceDoc);
   await batch.commit();
+  // After the note, on its own: a request the cleanup job or a replacement deletes meanwhile must not undo the removal
+  // (getKeyRequest reads the note too, so a request missed here still never hands its envelope to this device).
+  // Equality on the owner only, like createKeyRequest: an account holds a handful at most.
+  const requests = await r.keyRequests().where('ownerUid', '==', uid).get();
+  const live = requests.docs.filter((request) => {
+    const data = request.data() as KeyRequestDoc;
+    return data.deviceId === deviceId && (data.status === 'pending' || data.envelope !== undefined);
+  });
+  await Promise.all(
+    live.map((request) =>
+      request.ref.update({ status: 'refused', envelope: FieldValue.delete() }).catch((error: unknown) => {
+        if ((error as { code?: unknown }).code !== 5) throw error; // NOT_FOUND: already gone, which is the aim
+      })
+    )
+  );
 }
 
 /**

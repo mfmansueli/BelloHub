@@ -38,7 +38,8 @@ help her with facts.
 
 ## 4. What the app can do
 
-- **Rotate the inbox key** if the key on the page may have been swapped or her private key exposed: the function
+- **Rotate the inbox key** if the key on the page may have been swapped or one inbox private key exposed (not when the
+  seed itself may have leaked: see the last bullet): the function
   `updateInboxKey(compromised: true)` makes a new generation current; old envelopes still open on her phone, new forms
   are sealed to the new key. She does it herself in Privacy > Advanced > **Replace form key** (one confirmation; wave 5
   SC-03): the old key stops accepting forms at once, and the Form key row then shows the new code. The app also refuses to publish while the page serves a key it did not derive
@@ -62,7 +63,10 @@ help her with facts.
   2. Revoke her sessions (the bullet above): a session is what reaches her mailbox and her device list.
   3. What that seed opens: the sealed envelopes still in her mailbox (at most 30 days, and every inbox key derives
      from the seed, so Replace form key does **not** help: the next generation comes from the same seed), her iCloud
-     copy only together with her Apple Account, and an iPhone backup only together with that backup. Our server holds
+     copy only together with her Apple Account, and an iPhone backup only together with that backup. A device she
+     approved while it was signed in to another Apple ID also put the seed in that Apple ID's iCloud Keychain and
+     mirrors her records into that Apple ID's CloudKit: removal does not reach either, so that copy is exposed as long
+     as that Apple ID is. Our server holds
      no record. Tell her that plainly (§3, template: facts only).
   4. A new key is not a fix today: "Start with a new key" (K23) leaves what the old key sealed unreadable for her too,
      and nothing re-seals the vault under a new key (D342). If an incident ever needs it, re-sealing is new work for
