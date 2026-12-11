@@ -77,7 +77,7 @@ final class ClientKitReviewUITests: XCTestCase {
                 app.scrollToAndTap("fieldEditor.suggestions.addButton")
                 let alert = app.alerts.firstMatch
                 XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
-                // The question's field is not reachable by type in a SwiftUI alert: a tap where it sits gives it the keyboard.
+                // A SwiftUI alert's field is not reachable by type: a tap where it sits gives it the keyboard.
                 alert.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.43)).tap()
                 app.typeText("Niacinamida")
                 alert.buttons.element(boundBy: 1).tap()
