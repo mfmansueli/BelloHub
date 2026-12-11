@@ -138,8 +138,8 @@ final class CreateAndDeleteUITests: XCTestCase {
         )).firstMatch.exists)
     }
 
-    /// The visit form shows products as a list with a check (D163, R3): "New option" saves the product to her list and
-    /// chooses it. By touch, a long press renames it and the visit keeps it chosen; Delete asks and takes it out.
+    /// The visit form shows products as a list with a check (D163, R3): "New option" chooses the product, and "Save to
+    /// suggestions" under it saves it to her list (D297). By touch, a long press renames it and the visit keeps it chosen; Delete asks and takes it out.
     func testAProductIsCreatedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -154,6 +154,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[field + ".Peptide Serum UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not on the form")
         XCTAssertTrue(chip.isSelected, "the new product is not chosen")
+        app.scrollToAndTap("visitForm.saveToSuggestions.esthetician.products")
 
         app.scrollAboveBottomBar(chip)
         chip.press(forDuration: 1.0)
@@ -198,9 +199,9 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
     }
 
-    /// Skin condition's quick answers are a list on the visit form: "New option" saves the answer to reuse
-    /// (the sheet's default) and chooses it; a long press offers Delete from list (D137), which asks the question of
-    /// the place that keeps it and takes it off the form.
+    /// Skin condition's quick answers are a list on the visit form: "New option" chooses the answer for this visit,
+    /// "Save to suggestions" under it keeps it (D297); a long press offers Delete from list (D137), which asks the
+    /// question of the place that keeps it and takes it off the form.
     func testASavedFieldAnswerIsCreatedAndDeletedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -215,6 +216,11 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[prefix + "Glass Skin UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not on the form")
         XCTAssertTrue(chip.isSelected, "the new answer is not chosen")
+        app.scrollToAndTap("visitForm.saveToSuggestions.esthetician.skinCondition")
+        XCTAssertTrue(
+            app.buttons["visitForm.saveToSuggestions.esthetician.skinCondition"].waitToVanish(timeout: 5),
+            "Save to suggestions is offered once"
+        )
 
         chip.press(forDuration: 1.0)
         app.tapButton("optionChips.deleteButton")
