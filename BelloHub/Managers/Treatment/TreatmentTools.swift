@@ -20,9 +20,12 @@ struct TreatmentTools {
         #if DEBUG
         var tools = TreatmentTools()
         if let voice = options.uiVoice {
-            // "scriptedFails" speaks, then organizing fails (CV-DT5).
+            // "scriptedFails" speaks, then organizing stays on screen a few seconds (CV-DT4) and fails (CV-DT5).
+            let fails = voice == "scriptedFails"
             tools.voiceCapture = ScriptedVoiceCapture(mode: ScriptedVoiceCapture.Mode(rawValue: voice) ?? .speaks)
-            tools.recordStructuring = ScriptedRecordStructuring(fails: voice == "scriptedFails")
+            tools.recordStructuring = ScriptedRecordStructuring(
+                delay: fails ? .seconds(4) : .milliseconds(700), fails: fails
+            )
         }
         if options.uiCamera == "scripted" {
             tools.cameraCapture = ScriptedCameraCapture(state: ScriptedCameraState(option: options.uiCameraState))

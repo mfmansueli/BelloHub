@@ -31,7 +31,7 @@ extension PrototypeShotsUITests {
             screen.tap("treatmentFlow.register.voiceButton")
             screen.shot("CV-DT2", "treatmentFlow.listening.transcript")
             screen.tap("treatmentFlow.listening.finishButton")
-            screen.shot("CV-DT4", "treatmentFlow.organizing.progress", timeout: 3)
+            screen.shot("CV-DT4", "treatmentFlow.organizing.progress", timeout: 2)
             screen.shot("CV-DT5", "treatmentFlow.failure")
         }
     }
@@ -88,7 +88,7 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiRecordSetup", "full"]) { screen in
             screen.settings("more.productsRow")
             screen.tap(prefix: "recordTemplate.field.esthetician.products")
-            screen.shot("MR-S1", bringing: "fieldEditor.products.addButton")
+            screen.shot("MR-S1", bringing: "products.row.B2000000-0000-4000-8000-0000000000A2")
         }
         walk(Self.more + ["-uiRecordSetup", "thingOff"]) { screen in
             screen.settings("more.recordFieldsRow")

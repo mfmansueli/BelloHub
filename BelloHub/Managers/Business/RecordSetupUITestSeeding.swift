@@ -15,6 +15,8 @@ enum RecordSetupUITestSeeding {
     static let argument = "-uiRecordSetup"
     static let nameLineKey = RecordFieldSetting.customKeyPrefix + "B2000000-0000-4000-8000-000000000001"
     static let skinLineKey = RecordFieldSetting.customKeyPrefix + "B2000000-0000-4000-8000-000000000002"
+    /// The last product on the list, so MR-S1 can bring the list into view.
+    static let lastProductID = UUID(uuidString: "B2000000-0000-4000-8000-0000000000A2") ?? UUID()
 
     @MainActor
     static func seedIfRequested(
@@ -46,7 +48,7 @@ enum RecordSetupUITestSeeding {
         try? await repository.save(allergies)
         try? await repository.save([
             Product(name: "Ácido mandélico", category: .serum, position: 0),
-            Product(name: "Sérum calmante", category: .serum, position: 1)
+            Product(id: Self.lastProductID, name: "Sérum calmante", category: .serum, position: 1)
         ])
     }
 }
