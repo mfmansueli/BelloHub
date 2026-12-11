@@ -1,0 +1,564 @@
+{
+ "_note": {
+  "track": "C1. Client record, documents, answers, photos, history, export, send to a client (master plan W4 C1)",
+  "status": "Draft: English master + pt-BR only. Stays outside Config/Locale/strings until bellohub-translator adds pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar (es-419 and en-GB are derived). Then it moves to Config/Locale/strings/client-c1.json and scripts/merge-strings.py runs; merge-strings.py refuses it until all 12 authored languages are there. The same translator pass re-adapts all 12 localizations of every key in changesToExistingKeys, in that key's own batch file: its English changes too, so the other languages must follow.",
+  "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
+  "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
+  "reuses": [
+   "clientProfile.important.title (s4-clients-ui.json): \"Important to know\" / \"Importante saber\". CV-SO1: first group header \"Important to know\"",
+   "clientProfile.plan.progress (s4-clients-ui.json): \"Session %1$lld of %2$lld · every %3$@\" / \"Sessão %1$lld de %2$lld · a cada %3$@\". CV-SO1: plan row \"Session {n} of {total} · every {interval}\" (%3$@ = the formatted interval, \"3 weeks\")",
+   "organizePhotos.place (client-record.json): \"Place in visit\" / \"Colocar no atendimento\". CV-HI3: action \"Place in visit\"",
+   "clientRecord.documents.kept (w8-record-cover.json): \"On file\" / \"Guardados\". CV-DO1: \"On file\" where no count is shown",
+   "exportRecord.notes (s7-record.json): \"Internal notes\" / \"Notas internas\". CV-DO8: \"Internal notes\" switch",
+   "exportRecord.title (s7-record.json): \"Export record\" / \"Exportar ficha\". CV-DO*: \"Export record\" (one home: Documents)",
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-*: \"Try again\" on every level-3 failure notice of this track",
+   "rememberAlways.write.label (records-w8.json): \"What to remember\" / \"O que lembrar\". CV-SO1: second About group header \"What to remember\"",
+   "sessionPlan.book (w4-plans.json): \"Book session %lld\" / \"Agendar sessão %lld\". CV-SO7: row action \"Book session {n}\"",
+   "health.consent.signedHereOn (forms-p4.json): \"Signed here · %@\" / \"Assinado aqui · %@\". CV-DO1: subtitle \"Signed here · {date}\"",
+   "clientRecord.documents.add.part.phone (f4-documents.json): \"On the client's phone\" / \"No celular do cliente\". CV-DO2: Add menu section \"On the client's phone\"",
+   "formSend.batch.title (forms-p9.json): \"Send to %@\" / \"Enviar para %@\". CV-PE1: send sheet title \"Send to {name}\""
+  ],
+  "fromOtherDrafts": [
+   "visitForm.editWhatToRecord (strings-drafts/more-b.json). CV-SO1: quiet link \"Edit what to record\" at the end of About",
+   "visitForm.newWord.justThisTime (strings-drafts/more-b.json). CV-RE3: if the sheet offers \"Just this time\""
+  ],
+  "changesToExistingKeys": [
+   "exportRecord.treatments (s7-record.json). CV-DO8: pt-BR \"Atendimentos\" becomes \"Tratamentos\" (en \"Treatments\" stays); matches \"Com saúde e tratamentos\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "clients.filter.dueToReturn (s4-clients-ui.json). CV settled: pt-BR \"Para retorno\" becomes \"Para voltar\" (en \"Due to return\" stays); the filter and the list band say the same as catalog.sample.filterDue. Edit it in its own batch file in this track; don't add a second row for it.",
+   "clientRecord.documents.add.part.here (f4-documents.json). CV-DO2: en \"On your iPhone\" becomes \"Now, on your iPhone\"; pt-BR \"No seu iPhone\" becomes \"Agora, no seu iPhone\". Edit it in its own batch file in this track; don't add a second row for it."
+  ],
+  "supersedes": [
+   "formRemember.title / rememberAlways.* (one Keep on record sheet)",
+   "clientRecord.unlinked.title as the section title (its count form stays if the card keeps a count)",
+   "clientRecord.documents.waiting (the header now carries the count: clientRecord.documents.waitingCount)",
+   "linkStatus.expired / linkStatus.expiredOn on the Documents rows (\"Vencido\" / \"Venceu em\", the canvas words)"
+  ],
+  "notInThisFile": [
+   "CV-LK1 and CV-LK2 are web strings for track F (web/src/i18n, existing cl5.* / cl7.* / cl10.sealedNote plus the new \"I want to talk to {name}\"), not an app batch.",
+   "CV-TP6 Arabic board: translator (docs/07 §4.1).",
+   "CV-CX0, CX2, CX3 are developer tables (no UI). MR-O10 is the pair \"Important to know · What to remember\" (rows CV-SO1)."
+  ]
+ },
+ "languages": [
+  "en",
+  "pt-BR"
+ ],
+ "strings": [
+  [
+   "clients.add.import",
+   "CV-CL2. Clients list: Add menu item; opens Import. Generic plural (LANG-01).",
+   "Import many at once",
+   "Importar vários de uma vez"
+  ],
+  [
+   "clients.add.import.subtitle",
+   "CV-CL2. Clients list: subtitle of \"Import many at once\".",
+   "From Contacts or a spreadsheet",
+   "Dos Contatos ou de uma planilha"
+  ],
+  [
+   "clientRecord.cover.lastTime",
+   "CV-TP1. Record cover: line about the last visit. %1$@ = the date; %2$@ = the service. Same lead word as home.next.lastTime.",
+   "Last time: %1$@ · %2$@",
+   "Última vez: %1$@ · %2$@"
+  ],
+  [
+   "clientRecord.cover.followUp",
+   "CV-TP1. Record cover: line with the planned follow-up. %@ = the month (or date). Glossary follow-up.",
+   "Follow-up in %@",
+   "Retorno em %@"
+  ],
+  [
+   "clientRecord.cover.newAnswer",
+   "CV-TP1. Record cover: notice of a new health form answer (at most two notices, D161). %lld = new changes in the answer.",
+   "New health form answer · +%lld",
+   "Resposta nova do formulário de saúde · +%lld"
+  ],
+  [
+   "clientRecord.cover.appointmentConfirmed",
+   "CV-TP1. Record cover: next appointment line. %@ = the service.",
+   "%@ · confirmed",
+   "%@ · confirmado"
+  ],
+  [
+   "clientRecord.cover.sinceToday",
+   "CV-TP2. Record cover of a client added today.",
+   "Client since today",
+   "Cliente desde hoje"
+  ],
+  [
+   "clientRecord.healthForm.sendFirst",
+   "CV-TP2. Record: subtitle of the health form card for a new client. Glossary first visit.",
+   "Send it before the first visit",
+   "Mande antes da primeira visita"
+  ],
+  [
+   "clientRecord.history.empty",
+   "CV-TP2. Record: History empty state line.",
+   "No visits yet: what you register shows here.",
+   "Nenhum atendimento ainda: o que você registrar aparece aqui."
+  ],
+  [
+   "clientRecord.menu.reaction",
+   "CV-TP3. Record ⋯ menu item; opens the reaction form. Glossary register.",
+   "Register a reaction",
+   "Registrar reação"
+  ],
+  [
+   "clientProfile.call.unavailable",
+   "CV-TP7. Record: notice when a call cannot start on this iPhone.",
+   "This iPhone can't make calls right now.",
+   "Este iPhone não faz ligações agora."
+  ],
+  [
+   "clientProfile.field.empty",
+   "CV-SO2. Record › About: value of an item with nothing written yet.",
+   "Not filled in yet",
+   "Ainda vazio"
+  ],
+  [
+   "clientProfile.allergies.title",
+   "CV-SO3. Allergies sheet: title. %@ = client name.",
+   "%@'s allergies",
+   "Alergias de %@"
+  ],
+  [
+   "clientProfile.allergies.other",
+   "CV-SO3. Allergies sheet: last row of the checked list; opens a field. pt agrees with alergia.",
+   "Other…",
+   "Outra…"
+  ],
+  [
+   "clientProfile.allergies.live",
+   "CV-SO3. Allergies sheet: live line; ⚠ is the flag the record shows (VoiceOver reads the words). %@ = the checked allergies, joined with the locale's list separator. Her record, no judgment.",
+   "On the record and in the visit: ⚠ Allergy: %@",
+   "Na ficha e no atendimento: ⚠ Alergia: %@"
+  ],
+  [
+   "clientProfile.allergies.saveFailed",
+   "CV-SO4. Allergies sheet: failed save, level-3 notice with \"Try again\" (toast.action.tryAgain).",
+   "Couldn't save. What you checked is still here.",
+   "Não deu para salvar. O que você marcou continua aqui."
+  ],
+  [
+   "clientProfile.contact.title",
+   "CV-SO5. Record › About: section title over phone, e-mail, birthday… (one title for \"Dados\" / \"Contato e dados\").",
+   "Contact and details",
+   "Contato e dados"
+  ],
+  [
+   "sessionPlan.every",
+   "CV-SO7. Plan editor: label of the interval picker (\"Every 3 weeks\").",
+   "Every",
+   "A cada"
+  ],
+  [
+   "sessionPlan.session.around",
+   "CV-SO7. Plan editor: date of a planned session. %@ = the expected date.",
+   "around %@",
+   "por volta de %@"
+  ],
+  [
+   "sessionPlan.session.toBeSet",
+   "CV-SO7. Plan editor: date of a session with no date yet.",
+   "to be set",
+   "a combinar"
+  ],
+  [
+   "recordHistory.canceledByClient",
+   "CV-HI1. History: status of an appointment the client canceled. LANG-01.",
+   "Canceled by the client",
+   "Cancelado pelo cliente"
+  ],
+  [
+   "recordHistory.answeredThroughLink",
+   "CV-HI1. History: subtitle of a form answered from the link. %@ = the date.",
+   "%@ · answered through the link",
+   "%@ · respondido pelo link"
+  ],
+  [
+   "recordHistory.cancel.withinFree",
+   "CV-HI2. History: line on a canceled appointment inside her free changes window. Says the fact from her rule, no fee claim. %lld = days before the appointment.",
+   {
+    "one": "Canceled through your link, %lld day before: within your free changes.",
+    "other": "Canceled through your link, %lld days before: within your free changes."
+   },
+   {
+    "one": "Cancelado pelo seu link, %lld dia antes: dentro das alterações sem custo.",
+    "other": "Cancelado pelo seu link, %lld dias antes: dentro das alterações sem custo."
+   }
+  ],
+  [
+   "recordHistory.cancel.afterFree",
+   "CV-HI2. History: same line when the cancel came after her free changes window. %lld = days before the appointment.",
+   {
+    "one": "Canceled through your link, %lld day before: after your free changes.",
+    "other": "Canceled through your link, %lld days before: after your free changes."
+   },
+   {
+    "one": "Cancelado pelo seu link, %lld dia antes: depois das alterações sem custo.",
+    "other": "Cancelado pelo seu link, %lld dias antes: depois das alterações sem custo."
+   }
+  ],
+  [
+   "clientRecord.unlinked.sectionTitle",
+   "CV-HI3. Record: section title of photos that belong to no visit.",
+   "Photos without a visit",
+   "Fotos sem atendimento"
+  ],
+  [
+   "clientRecord.unlinked.footer",
+   "CV-HI3. Record, photos without a visit: footer (no Save button).",
+   "Each choice saves right away.",
+   "Cada escolha já fica salva."
+  ],
+  [
+   "clientRecord.unlinked.photoFrom",
+   "CV-HI3. Record, photos without a visit: row. %@ = the date the photo was taken.",
+   "Photo from %@",
+   "Foto de %@"
+  ],
+  [
+   "clientRecord.photos.useLine",
+   "CV-FO1. Record › Photos: line from her consent record, no judgment. %1$@ = client name; %2$@ = the consent date.",
+   "Photo use: progress only. %1$@ didn't allow social media (consent of %2$@).",
+   "Uso de imagem: só para acompanhamento. %1$@ não autorizou redes sociais (consentimento de %2$@)."
+  ],
+  [
+   "photoViewer.whoCanSee",
+   "CV-FO2. Photo viewer: privacy line.",
+   "Who can see: only you",
+   "Quem pode ver: só você"
+  ],
+  [
+   "photoViewer.progressOnly",
+   "CV-FO2. Photo viewer: line from her consent record. %@ = client name.",
+   "%@ allowed photos for progress only.",
+   "%@ autorizou fotos só para acompanhamento."
+  ],
+  [
+   "clientRecord.photos.chooseFromPhotos",
+   "CV-FO3. Record › Photos: Add menu item; opens the iPhone Photos picker. Glossary Photos (iPhone app).",
+   "Choose from Photos",
+   "Escolher das Fotos"
+  ],
+  [
+   "clientRecord.documents.waitingCount",
+   "CV-DO1. Record › Documents: group header of what the client still has to answer or sign. %lld = how many. LANG-01.",
+   "Waiting on the client · %lld",
+   "Esperando o cliente · %lld"
+  ],
+  [
+   "clientRecord.documents.sentAgo",
+   "CV-DO1. Record › Documents: subtitle part after the document name (joined with \" · \"). %lld = days since it was sent; one = sent yesterday.",
+   {
+    "one": "sent yesterday",
+    "other": "sent %lld days ago"
+   },
+   {
+    "one": "enviado ontem",
+    "other": "enviado há %lld dias"
+   }
+  ],
+  [
+   "clientRecord.documents.expiredYesterday",
+   "CV-DO1. Record › Documents: subtitle of a link that expired yesterday.",
+   "Expired yesterday",
+   "Venceu ontem"
+  ],
+  [
+   "clientRecord.documents.expiredOn",
+   "CV-DO1. Record › Documents: subtitle of a link that expired earlier. %@ = the date.",
+   "Expired %@",
+   "Venceu em %@"
+  ],
+  [
+   "clientRecord.documents.expired",
+   "CV-DO1. Record › Documents: chip on an expired link.",
+   "Expired",
+   "Vencido"
+  ],
+  [
+   "clientRecord.documents.sendAgain",
+   "CV-DO1. Record › Documents: action on an expired link.",
+   "Send again",
+   "Reenviar"
+  ],
+  [
+   "clientRecord.documents.keptCount",
+   "CV-DO1. Record › Documents: group header of what is on file. %lld = how many. Same word as clientRecord.documents.kept.",
+   "On file · %lld",
+   "Guardados · %lld"
+  ],
+  [
+   "clientRecord.documents.answered",
+   "CV-DO1. Record › Documents: subtitle of an answered form. %1$@ = when it was answered (\"in March\", \"yesterday\"); %2$@ = the month to review it.",
+   "Answered %1$@ · review in %2$@",
+   "Respondido %1$@ · revisar em %2$@"
+  ],
+  [
+   "clientRecord.documents.patchNoReaction",
+   "CV-DO1. Record › Documents: subtitle of a patch test; her recorded result, no judgment. %@ = the product.",
+   "%@ · no reaction",
+   "%@ · sem reação"
+  ],
+  [
+   "clientRecord.documents.exportPDF",
+   "CV-DO1. Record › Documents: quiet link at the end; opens Export record.",
+   "Export record (PDF)",
+   "Exportar ficha (PDF)"
+  ],
+  [
+   "clientRecord.documents.add.fromPaper",
+   "CV-DO2. Record › Documents: native Add menu, first item; scans a paper form. Replaces \"Do seu papel\" (read as \"your role\").",
+   "From paper",
+   "De um papel"
+  ],
+  [
+   "clientRecord.documents.openFailed",
+   "CV-DO4. Record › Documents: level-3 notice when a file cannot open. %@ = the file name.",
+   "Couldn't open “%@”. The file is still saved.",
+   "Não deu para abrir “%@”. O arquivo continua guardado."
+  ],
+  [
+   "patch.areaField",
+   "CV-DO6. Patch test detail: field label for where on the skin it was done.",
+   "Area",
+   "Local"
+  ],
+  [
+   "patch.resultIn",
+   "CV-DO6. Patch test detail: value of when to read the result. %lld = hours.",
+   "Result in %lld h",
+   "Resultado em %lld h"
+  ],
+  [
+   "patch.live",
+   "CV-DO6. Patch test detail: live line when a reaction is recorded; her record, no judgment. %@ = the product. Glossary patch test.",
+   "At the top of the record: ⚠ Patch test reaction: %@",
+   "No topo da ficha: ⚠ Reação no teste: %@"
+  ],
+  [
+   "clientRecord.documents.signedVersion",
+   "CV-DO7. Signed copy detail: subtitle. %1$@ = the date; %2$lld = the consent text version.",
+   "Signed here · %1$@ · version %2$lld",
+   "Assinado aqui · %1$@ · versão %2$lld"
+  ],
+  [
+   "exportRecord.forWhom",
+   "CV-DO8. Export record: group header of the two audiences.",
+   "For whom",
+   "Para quem"
+  ],
+  [
+   "exportRecord.forClient",
+   "CV-DO8. Export record: option. %@ = client name.",
+   "For %@",
+   "Para %@"
+  ],
+  [
+   "exportRecord.forClient.subtitle",
+   "CV-DO8. Export record: subtitle of the client option. Same words as exportRecord.notes.",
+   "Without your internal notes",
+   "Sem suas notas internas"
+  ],
+  [
+   "exportRecord.forProfessional",
+   "CV-DO8. Export record: option.",
+   "For another professional",
+   "Para outro profissional"
+  ],
+  [
+   "exportRecord.forProfessional.subtitle",
+   "CV-DO8. Export record: subtitle of the professional option.",
+   "With health and treatments",
+   "Com saúde e tratamentos"
+  ],
+  [
+   "exportRecord.included",
+   "CV-DO8. Export record: group header over the switches.",
+   "What's included",
+   "O que vai"
+  ],
+  [
+   "healthAnswer.header",
+   "CV-RE1. Answer page: header line. %1$@ = the form name; %2$@ = when it was answered.",
+   "%1$@ · %2$@ · through the link",
+   "%1$@ · %2$@ · pelo link"
+  ],
+  [
+   "healthAnswer.allergies",
+   "CV-RE1. Answer page: group header over the allergies the client wrote. LANG-01 (no \"que ela anotou\").",
+   "Allergies in the answer",
+   "Alergias na resposta"
+  ],
+  [
+   "healthAnswer.changed",
+   "CV-RE1. Answer page: group header over what changed since the previous answer.",
+   "Changed since last time",
+   "Mudou desde a última vez"
+  ],
+  [
+   "healthAnswer.seeAll",
+   "CV-RE1. Answer page: link to every answer. %lld = how many answers. pt \"as\" agrees with respostas.",
+   "See all %lld",
+   "Ver as %lld"
+  ],
+  [
+   "healthAnswer.yourPart",
+   "CV-RE1. Answer page: group header over the fields only she fills in.",
+   "Your part",
+   "Sua parte"
+  ],
+  [
+   "healthAnswer.privacy",
+   "CV-RE1. Answer page: privacy footer.",
+   "Only you see this. Opening it marks it as seen.",
+   "Só você vê. Abrir já marca como visto."
+  ],
+  [
+   "keepOnRecord.title",
+   "CV-RE3. Keep on record sheet (one sheet; replaces FormRememberSheet and RememberAlways): title and the action that opens it.",
+   "Keep on record",
+   "Guardar na ficha"
+  ],
+  [
+   "keepOnRecord.where",
+   "CV-RE3. Keep on record: row that picks the place on the record.",
+   "Where",
+   "Onde"
+  ],
+  [
+   "keepOnRecord.preview",
+   "CV-RE3. Keep on record: lead-in over the sample.",
+   "It will look like this",
+   "Vai ficar assim"
+  ],
+  [
+   "keepOnRecord.source",
+   "CV-RE3. Keep on record: source line. %1$@ = the source (form name, visit); %2$@ = when.",
+   "From: %1$@, %2$@.",
+   "Veio de: %1$@, %2$@."
+  ],
+  [
+   "keepOnRecord.footer",
+   "CV-RE3. Keep on record: footer. No colour words (colour is not a message).",
+   "Shows at the top of the record and in every visit.",
+   "Aparece no topo da ficha e em cada atendimento."
+  ],
+  [
+   "keepOnRecord.live",
+   "CV-NT7. Keep on record and Important to know: live line. %1$@ and %2$@ = the two places (\"About › Important to know\", \"Before you start\"); %3$@ = client name.",
+   "Shows in: %1$@ and %2$@, at every visit of %3$@.",
+   "Aparece em: %1$@ e em %2$@, em todo atendimento de %3$@."
+  ],
+  [
+   "healthAnswer.openFailed",
+   "CV-RE4. Answer page: level-3 notice when the answer cannot open.",
+   "Couldn't open this answer. It's still saved on this iPhone; try again in a moment.",
+   "Não deu para abrir esta resposta. Ela continua guardada neste iPhone; tente de novo em instantes."
+  ],
+  [
+   "healthAnswer.note.live",
+   "CV-NT8. Answer page: live line under her note on an answer. %@ = the path to it (e.g. \"Documents › Health form\").",
+   "Shows in: this answer (%@). For every visit: Keep on record.",
+   "Aparece em: esta resposta (%@). Para todo atendimento: Guardar na ficha."
+  ],
+  [
+   "clientProfile.important.live",
+   "CV-NT1. Record › About: live line under Important to know.",
+   "Shows in: About › Important to know, and at the top of Before you start, at every visit.",
+   "Aparece em: Sobre › Importante saber e no topo de Antes de começar, em todo atendimento."
+  ],
+  [
+   "visitDetail.reaction.none",
+   "CV-DP2. Visit details: reaction section when none was recorded; her record, no judgment.",
+   "No reaction recorded.",
+   "Nenhuma reação registrada."
+  ],
+  [
+   "visitDetail.consentSignedHere",
+   "CV-DP2. Visit details: consent line.",
+   "Consent · signed here",
+   "Consentimento · assinado aqui"
+  ],
+  [
+   "visitDetail.live.andVisit",
+   "CV-DP3. Reaction prefilled from the check-in: the end of its live line, after the places it shows in. %@ = the visit date.",
+   "and in the visit of %@.",
+   "e no atendimento de %@."
+  ],
+  [
+   "visitDetail.editUntil",
+   "CV-DP4. Visit details: edit window line. %@ = when the record locks (recordHistory lock rule).",
+   "You can edit until %@. After that, only as a correction.",
+   "Dá para editar até %@. Depois, só com correção."
+  ],
+  [
+   "recordHistory.correction.whichField",
+   "CV-DP5. Correction sheet: field label.",
+   "Which field",
+   "Qual campo"
+  ],
+  [
+   "recordHistory.correction.shouldSay",
+   "CV-DP5. Correction sheet: field label for the corrected text.",
+   "Should say",
+   "Deve dizer"
+  ],
+  [
+   "recordHistory.correction.footer",
+   "CV-DP5. Correction sheet: footer (nothing is erased).",
+   "What was written stays saved beside it.",
+   "O que estava escrito fica guardado ao lado."
+  ],
+  [
+   "recordHistory.correction.live",
+   "CV-NT10. Correction sheet: live line.",
+   "Shows in: Visit details › Change history, beside what was written.",
+   "Aparece em: Detalhes do atendimento › Histórico de mudanças, ao lado do que estava escrito."
+  ],
+  [
+   "sessionPlan.note.live",
+   "CV-NT11. Plan editor: live line under the plan note. %lld = the session number the appointment shows.",
+   "Shows in: About › Plans, and on the appointment's “Session %lld” line.",
+   "Aparece em: Sobre › Planos e na linha “Sessão %lld” do agendamento."
+  ],
+  [
+   "exportRecord.pdf.header",
+   "CV-NT15. Exported PDF: header on every page. %1$@ = her business name; %2$@ = the export date.",
+   "Record exported by %1$@ · %2$@",
+   "Ficha exportada por %1$@ · %2$@"
+  ],
+  [
+   "clientSend.suggestedConsent",
+   "CV-PE1. Send sheet: option for the consent suggested for the service.",
+   "Suggested consent",
+   "Consentimento sugerido"
+  ],
+  [
+   "clientSend.other",
+   "CV-PE1. Send sheet: option that opens the full list. pt agrees with documento.",
+   "Other…",
+   "Outro…"
+  ],
+  [
+   "clientSend.message",
+   "CV-PE1. Message she sends to the client (WhatsApp or Messages); address rules for clients (Sie / Anda / siz). %1$@ = client first name; %2$@ = the appointment day (\"Friday\"); %3$@ = the link.",
+   "Hi %1$@! Before %2$@, please fill in your form and sign the consent: %3$@",
+   "Oi, %1$@! Antes de %2$@, preencha seu formulário e assine o consentimento: %3$@"
+  ],
+  [
+   "clientSend.offline",
+   "CV-PE2. Send sheet: error when offline (one sentence, nothing sent).",
+   "Nothing was sent: no connection.",
+   "Nada foi enviado: sem conexão."
+  ],
+  [
+   "clientSend.withMessages",
+   "CV-PE2. Send sheet: fallback button; opens the iPhone Messages app.",
+   "Send with Messages",
+   "Enviar por Mensagens"
+  ]
+ ]
+}

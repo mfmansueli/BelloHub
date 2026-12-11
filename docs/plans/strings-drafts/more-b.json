@@ -1,0 +1,373 @@
+{
+ "_note": {
+  "track": "B. Record setup and options: What to record, suggestions, Products, new-client and edit-client forms, the visit (Treatment, VisitFormStepView, dictation) (master plan W3 B)",
+  "status": "Draft: English master + pt-BR only. Stays outside Config/Locale/strings until bellohub-translator adds pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar (es-419 and en-GB are derived). Then it moves to Config/Locale/strings/more-b.json and scripts/merge-strings.py runs; merge-strings.py refuses it until all 12 authored languages are there. The same translator pass re-adapts all 12 localizations of every key in changesToExistingKeys, in that key's own batch file: its English changes too, so the other languages must follow.",
+  "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
+  "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
+  "reuses": [
+   "recordField.place.client (records-w8.json): \"About the client\" / \"Sobre o cliente\". MR-C2: first segment \"About the client\"",
+   "recordTemplate.kind.number (s4-tags-record-template.json): \"Number\" / \"Número\". MR-C2: answer kind \"Number\"",
+   "fieldEditor.important (w5-more.json): \"Show in Important to know\" / \"Mostrar em Importante saber\". MR-C4: switch \"Show in Important to know\"",
+   "recordTemplate.detail.important (w5-more.json): \"in Important to know\" / \"em Importante saber\". MR-C4: status-line part \"in Important to know\"",
+   "recordTemplate.services.all (record-followups.json): \"Every service\" / \"Todos os serviços\". MR-C8: value of \"Shows in\"",
+   "forms.action.restore (w8-forms.json): \"Restore\" / \"Restaurar\". MR-C11: Restore on an archived suggestion",
+   "visitForm.finalizeShort (w5-visit.json): \"Finalize\" / \"Finalizar\". MR-R6: the Finalize button the status line names",
+   "treatmentFlow.review.dontUse (w5-visit.json): \"Don't use\" / \"Não usar\". CV-DT6: line action \"Don't use\"",
+   "treatmentFlow.listening.finish (s7-flow.json): \"Done talking\" / \"Terminei de falar\". CV-DT3: the \"Done talking\" button",
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-*: \"Try again\" on every level-3 failure notice of this track",
+   "recordTemplate.detail.mine (w5-more.json): \"added by you\" / \"criado por você\". MR-C2b: status-line part \"added by you\"",
+   "clientRecord.about.title (records-w8.json): \"About %@\" / \"Sobre %@\". CV-NT2: new-client section title \"About {name}\"",
+   "visitForm.autosave.savedDraft (visit-form.json): \"Draft saved at %@\" / \"Rascunho salvo às %@\". CV-DT9: \"Draft saved at {time}\"",
+   "recordField.error.save (records-w8.json): \"Couldn't save the field. What you typed is still here. Check your iPhone's storage and try again.\" / \"Não foi possível salvar o campo. O que você escreveu continua aqui. Verifique o armazenamento do iPhone e tente de novo.\". MR-C14: failed save of an item (see the flag on MR-C14)"
+  ],
+  "fromOtherDrafts": [],
+  "changesToExistingKeys": [
+   "recordField.place.visit (records-w8.json). MR-C2: en \"Each visit\" becomes \"After the visit\"; pt-BR \"Em cada atendimento\" becomes \"Depois do atendimento\" (second segment; it says when she fills it in). Edit it in its own batch file in this track; don't add a second row for it.",
+   "recordTemplate.kind.text (s4-tags-record-template.json). MR-C2: en \"Free text\" becomes \"Write\"; pt-BR \"Texto livre\" becomes \"Escrever\" (status line and picker share the words). Edit it in its own batch file in this track; don't add a second row for it.",
+   "recordTemplate.kind.choice (w5-more.json). MR-C2: pt-BR \"Uma opção\" becomes \"Escolher uma\" (en \"Pick one\" stays). Edit it in its own batch file in this track; don't add a second row for it.",
+   "recordTemplate.kind.multiChoice (w5-more.json). MR-C2: pt-BR \"Várias opções\" becomes \"Escolher várias\" (en \"Pick several\" stays). Edit it in its own batch file in this track; don't add a second row for it.",
+   "recordTemplate.answers.restore (w5-more.json). MR-C11: en \"Restore your profession's options\" becomes \"Restore your profession's suggestions\"; pt-BR \"Voltar às opções da profissão\" becomes \"Voltar às sugestões da profissão\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "clientForm.name.missing (s4-clients-ui.json). CV-CL3: pt-BR \"Informe um nome.\" becomes \"Escreva o nome.\" (en \"Add a name.\" stays; LANG-01, no \"dela\"). Edit it in its own batch file in this track; don't add a second row for it.",
+   "clientForm.error.save (w4-clients.json). CV-CL3: en \"Couldn't save the profile. Check your iPhone's storage and try again.\" becomes \"Couldn't save. What you typed is still here.\"; pt-BR becomes \"Não deu para salvar. O que você digitou continua aqui.\" Edit it in its own batch file in this track; don't add a second row for it."
+  ],
+  "supersedes": [
+   "personalization.* (screens removed by B; their Save/Restore/Archived keys go with them)",
+   "savedAnswers.usage.records (suggestion rows say \"record\", glossary client record)"
+  ],
+  "notInThisFile": [
+   "Decision 5 (Dictate in the Registrar bar corner) has no new words: it reuses the existing dictation button label.",
+   "The dictation and visit rows (CV-DT*, CV-DU*, CV-NT1 visit notes) sit here because B owns Treatment incl. VisitFormStepView (master plan §3); CV-CL3/CL4/NT2/NT3 because B owns Clients/Form.",
+   "FLAG MR-C14: the master says \"Couldn't save {item}. Check your connection.\", but What to record saves on the iPhone (SwiftData vault: BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Business.swift via ProfileService; no Firestore write), so blaming the connection would not be honest (rule 3). The existing recordField.error.save (storage) stays. If the save ever goes through the network, ask the copywriter for the connection line."
+  ]
+ },
+ "languages": [
+  "en",
+  "pt-BR"
+ ],
+ "strings": [
+  [
+   "recordTemplate.kind.dateRange",
+   "MR-C2. What to record: answer kind, in the row's status line and in the \"How you answer\" picker (same words as recordTemplate.kind.*).",
+   "Date or range",
+   "Data ou período"
+  ],
+  [
+   "recordField.status.suggestions",
+   "MR-C2. What to record: status-line part after the answer kind, joined with \" · \" (\"Pick one · 12 suggestions\"). %lld = how many suggestions the item has.",
+   {
+    "one": "%lld suggestion",
+    "other": "%lld suggestions"
+   },
+   {
+    "one": "%lld sugestão",
+    "other": "%lld sugestões"
+   }
+  ],
+  [
+   "recordField.status.yourProducts",
+   "MR-C2. What to record: status-line part of \"Products and actives\" (\"Write · 8 of your products · 3 suggestions\"). %lld = how many of her products are linked.",
+   {
+    "one": "%lld of your products",
+    "other": "%lld of your products"
+   },
+   {
+    "one": "%lld produto seu",
+    "other": "%lld produtos seus"
+   }
+  ],
+  [
+   "recordField.status.off",
+   "MR-C2b. What to record: status-line part of an item that is turned off; also the \"Off\" of an iPhone Calendar status (track E reuses it).",
+   "Off",
+   "Desligado"
+  ],
+  [
+   "recordField.status.requiredToFinalize",
+   "MR-R6. What to record: status-line part of an item required before she can tap Finalize (visitForm.finalizeShort). Lowercase: it follows \" · \".",
+   "required to finalize",
+   "necessário para finalizar"
+  ],
+  [
+   "recordField.status.alwaysImportant",
+   "MR-C3. What to record: status-line part of Allergies. Lowercase: it follows \" · \".",
+   "always in Important to know",
+   "sempre em Importante saber"
+  ],
+  [
+   "recordField.status.noSuggestions",
+   "MR-C3. What to record: status-line part when an item has no suggestions (\"Write · no suggestions yet\").",
+   "no suggestions yet",
+   "nenhuma sugestão ainda"
+  ],
+  [
+   "fieldEditor.preview.leadIn",
+   "MR-C4. Item sheet: lead-in over the sample at the top of the sheet.",
+   "On the record it looks like this:",
+   "Na ficha aparece assim:"
+  ],
+  [
+   "fieldEditor.howYouAnswer",
+   "MR-C4. Item sheet: row that opens the answer kind picker.",
+   "How you answer",
+   "Como você responde"
+  ],
+  [
+   "fieldEditor.group.onRecord",
+   "MR-C4. Item sheet: group header over Required to finalize, Show in Important to know and Shows in.",
+   "On the record",
+   "Na ficha"
+  ],
+  [
+   "fieldEditor.suggestions.header",
+   "MR-C4. Item sheet: header of the suggestions list. %lld = how many.",
+   "Suggestions · %lld",
+   "Sugestões · %lld"
+  ],
+  [
+   "fieldEditor.suggestion.used",
+   "MR-C4. Item sheet: subtitle of a suggestion row. %lld = records that use it. pt \"Usada\" agrees with sugestão. Glossary client record.",
+   {
+    "one": "Used in %lld record",
+    "other": "Used in %lld records"
+   },
+   {
+    "one": "Usada em %lld ficha",
+    "other": "Usada em %lld fichas"
+   }
+  ],
+  [
+   "fieldEditor.requiredToFinalize",
+   "MR-C8. Item sheet: switch; the visit cannot be finalized while this item is empty.",
+   "Required to finalize",
+   "Necessário para finalizar"
+  ],
+  [
+   "fieldEditor.showsIn",
+   "MR-C8. Item sheet: row; its value is recordTemplate.services.all or the chosen services.",
+   "Shows in",
+   "Aparece em"
+  ],
+  [
+   "fieldEditor.suggestion.new",
+   "MR-C10. Item sheet: badge on a suggestion added from a visit. pt agrees with sugestão.",
+   "New",
+   "Nova"
+  ],
+  [
+   "fieldEditor.archived.header",
+   "MR-C11. Item sheet: header of the archived suggestions. %lld = how many.",
+   "Archived · %lld",
+   "Arquivadas · %lld"
+  ],
+  [
+   "fieldEditor.archived.footer",
+   "MR-C11. Item sheet: footer under the archived suggestions; answers the surprise of a renamed or archived suggestion.",
+   "Records keep the words they were written with.",
+   "As fichas mantêm as palavras com que foram escritas."
+  ],
+  [
+   "recordField.firstTime",
+   "MR-C12. What to record, first time: the one line under the title. No profession plural in the sentence (D180).",
+   "Comes with what your profession usually records. Change what you need.",
+   "Já vem com o que sua profissão costuma anotar. Mude o que precisar."
+  ],
+  [
+   "fieldEditor.suggestions.empty",
+   "MR-C13. Item sheet: empty suggestions line.",
+   "None yet. When you write a request on a record, save it here with one tap.",
+   "Nenhuma ainda. Quando escrever um pedido numa ficha, salve aqui com um toque."
+  ],
+  [
+   "visitForm.newWord.justThisTime",
+   "MR-C16. Visit and every note field: choice after she types a word that is not a suggestion yet (paired with visitForm.newWord.saveToSuggestions). Also New appointment and the record (tracks C1, D reuse).",
+   "Just this time",
+   "Só desta vez"
+  ],
+  [
+   "visitForm.newWord.saveToSuggestions",
+   "MR-C16. Visit: the other choice after a new word; saves it to the item's suggestions in What to record.",
+   "Save to suggestions",
+   "Salvar nas sugestões"
+  ],
+  [
+   "visitForm.field.tapToWrite",
+   "MR-O9. Visit: placeholder of an empty text item.",
+   "Tap to write",
+   "Toque para escrever"
+  ],
+  [
+   "visitForm.editWhatToRecord",
+   "MR-O9. Visit and record (About): quiet link at the end; opens More › What to record, which changes every client's record, not only this one. Track C1 reuses it.",
+   "Edit what to record",
+   "Ajustar o que anotar"
+  ],
+  [
+   "products.used",
+   "MR-S1. Products: subtitle of a product row. %lld = records that use it. pt \"Usado\" agrees with produto.",
+   {
+    "one": "Used in %lld record",
+    "other": "Used in %lld records"
+   },
+   {
+    "one": "Usado em %lld ficha",
+    "other": "Usado em %lld fichas"
+   }
+  ],
+  [
+   "products.editor.purpose",
+   "MR-S2. Product sheet: field label.",
+   "What it's for (optional)",
+   "Para que serve (opcional)"
+  ],
+  [
+   "clientEdit.booking.throughLink",
+   "CV-CL4. Edit client: subtitle of the row that says how this client books.",
+   "Books through your link",
+   "Agenda pelo seu link"
+  ],
+  [
+   "clientEdit.export.inDocuments",
+   "CV-CL4. Edit client: value of the Export row; the export lives in the record's Documents (one home).",
+   "In Documents",
+   "Em Documentos"
+  ],
+  [
+   "clientEdit.merge",
+   "CV-CL4. Edit client: row that opens the merge flow. Glossary merge.",
+   "Merge with another record",
+   "Mesclar com outra ficha"
+  ],
+  [
+   "clientForm.about.subtitle",
+   "CV-NT3. New client: subtitle of the row that lists what she filled in. %@ = the filled items, joined with the locale's list separator.",
+   "%@ · in About",
+   "%@ · em Sobre"
+  ],
+  [
+   "visitForm.chip.remove",
+   "CV-DU1. Visit: action on a chosen chip (removes it from this visit only).",
+   "Remove",
+   "Tirar"
+  ],
+  [
+   "visitForm.bar.nextItem",
+   "CV-DU1. Visit: hint in the bottom bar. %@ = the next empty item's name.",
+   "Next: %@",
+   "Próximo: %@"
+  ],
+  [
+   "visitForm.newWord.chip",
+   "CV-DU2. Visit: subtitle of a chip with a word that is not a suggestion.",
+   "New word · this visit only",
+   "Palavra nova · só neste atendimento"
+  ],
+  [
+   "visitForm.newWord.question",
+   "CV-DU2. Visit: question after a new word; answers visitForm.newWord.justThisTime / saveToSuggestions. %@ = the word.",
+   "Use “%@” again?",
+   "Usar “%@” de novo?"
+  ],
+  [
+   "visitForm.note.live",
+   "CV-DU4. Visit: live line under the visit note.",
+   "Shows in: this visit, in History. Only you see it.",
+   "Aparece em: este atendimento, no Histórico. Só você vê."
+  ],
+  [
+   "visitForm.notes.live",
+   "CV-NT1. Visit: live line under her notes about the visit.",
+   "Shows in: this visit, and in “Last time” at the next one.",
+   "Aparece em: este atendimento e em “Última vez” no próximo."
+  ],
+  [
+   "treatmentFlow.mic.off",
+   "CV-DT1. Dictation: line when the microphone is not allowed; with the existing button to Settings.",
+   "To dictate, allow the microphone.",
+   "Para ditar, permita o microfone."
+  ],
+  [
+   "treatmentFlow.listening.plenty",
+   "CV-DT3. Dictation: hint after a long take. Quotes the button treatmentFlow.listening.finish; keep both in step.",
+   "That's plenty of detail. Tap “Done talking” when you're ready.",
+   "Já tem bastante detalhe. Toque em “Terminei de falar” quando quiser."
+  ],
+  [
+   "treatmentFlow.heardNothing.line",
+   "CV-DT3. Dictation: line when nothing was heard.",
+   "Nothing heard. Speak closer to the iPhone, or write it instead.",
+   "Não ouvi nada. Fale mais perto do iPhone ou escreva."
+  ],
+  [
+   "treatmentFlow.organize.failed",
+   "CV-DT5. Dictation: failure, level-3 notice with \"Try again\" (toast.action.tryAgain).",
+   "Couldn't organize it right now. Your words are saved.",
+   "Não deu para organizar agora. Suas palavras estão guardadas."
+  ],
+  [
+   "treatmentFlow.keepAsNote",
+   "CV-DT5. Dictation: bottom button after a failure; keeps her words as the visit note.",
+   "Keep my words as a note",
+   "Manter minhas palavras como observação"
+  ],
+  [
+   "treatmentFlow.review.newWord",
+   "CV-DT6. Dictation review: line of a word that is not a suggestion. %@ = the word. pt \"Nova\" agrees with palavra.",
+   "New: %@ · just this time",
+   "Nova: %@ · só desta vez"
+  ],
+  [
+   "treatmentFlow.review.nextTime",
+   "CV-DT6. Dictation review: group header over what she said about the next visit.",
+   "Next time",
+   "Próxima vez"
+  ],
+  [
+   "treatmentFlow.review.notDictated",
+   "CV-DT6. Dictation review: footer. %@ = items left empty, joined with the locale's list separator.",
+   "Not dictated, left empty: %@.",
+   "Não ditos, ficam vazios: %@."
+  ],
+  [
+   "treatmentFlow.review.organizedHere",
+   "CV-DT6. Dictation review: footer (privacy: nothing left the iPhone).",
+   "Organized on this iPhone. You can still change everything in the visit.",
+   "Organizado neste iPhone. Você ainda muda tudo no atendimento."
+  ],
+  [
+   "treatmentFlow.review.addToVisit",
+   "CV-DT6. Dictation review: bottom button; fills the visit with what was organized.",
+   "Add to visit",
+   "Levar para o atendimento"
+  ],
+  [
+   "treatmentFlow.review.nothingChecked",
+   "CV-DT7. Dictation review: when nothing could be matched to an item.",
+   "Nothing checked. You'll fill it in during the visit.",
+   "Nada marcado. Você preenche no atendimento."
+  ],
+  [
+   "visitForm.field.fromDictation",
+   "CV-DT9. Visit: mark on an item filled from dictation (✦ is decorative; VoiceOver reads the words).",
+   "✦ from dictation",
+   "✦ do ditado"
+  ],
+  [
+   "visitForm.followUpIn",
+   "CV-DT9. Visit: field label for when the client should come back. Glossary follow-up.",
+   "Follow-up in",
+   "Retorno em"
+  ],
+  [
+   "visitForm.bar.left",
+   "CV-DT9. Visit: bottom hint, joined with \" · \" to the next item's name. %lld = empty required items.",
+   {
+    "one": "%lld left",
+    "other": "%lld left"
+   },
+   {
+    "one": "Falta %lld",
+    "other": "Faltam %lld"
+   }
+  ]
+ ]
+}

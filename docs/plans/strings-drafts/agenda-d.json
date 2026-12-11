@@ -1,0 +1,147 @@
+{
+ "_note": {
+  "track": "D. New appointment, reschedule, block time, the booking request accept path (master plan W5 D)",
+  "status": "Draft: English master + pt-BR only. Stays outside Config/Locale/strings until bellohub-translator adds pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar (es-419 and en-GB are derived). Then it moves to Config/Locale/strings/agenda-d.json and scripts/merge-strings.py runs; merge-strings.py refuses it until all 12 authored languages are there. The same translator pass re-adapts all 12 localizations of every key in changesToExistingKeys, in that key's own batch file: its English changes too, so the other languages must follow.",
+  "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
+  "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
+  "reuses": [
+   "clientRecord.action.book (w8-record-cover.json): \"Book\" / \"Agendar\". CV-NA* decision 2: the corner button \"Book\" of New appointment (one verb for the same action); \"New appointment\" stays the title",
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-NA6: \"Try again\" on the level-3 notice"
+  ],
+  "fromOtherDrafts": [
+   "visitForm.newWord.justThisTime (strings-drafts/more-b.json). CV-NA1: if the note offers the new-word choice",
+   "visitForm.newWord.saveToSuggestions (strings-drafts/more-b.json). CV-NA1: idem"
+  ],
+  "changesToExistingKeys": [
+   "newAppointment.error.load (s6-calendar.json). CV-NA6: pt-BR \"Não foi possível abrir…\" becomes \"Não deu para abrir seus clientes e serviços. Desbloqueie o iPhone e tente de novo.\" (catalog failure pattern; en stays). Edit it in its own batch file in this track; don't add a second row for it."
+  ],
+  "supersedes": [
+   "newAppointment.chooseAnother"
+  ],
+  "notInThisFile": [
+   "CV-NA11 Arabic board: translator (docs/07 §4.1).",
+   "The canvas also draws \"Bloquear\" beside Pick another time: if built, reuse the existing block-time action label, no new key.",
+   "CV-MC2 Arabic board: translator (docs/07 §4.1)."
+  ]
+ },
+ "languages": [
+  "en",
+  "pt-BR"
+ ],
+ "strings": [
+  [
+   "newAppointment.client.important",
+   "CV-NA1. New appointment: subtitle of the chosen client row. %@ = her Important to know items, joined with the locale's list separator.",
+   "Important to know: %@",
+   "Importante saber: %@"
+  ],
+  [
+   "newAppointment.note.title",
+   "CV-NA1. New appointment: field label (decision 6). Same words in the visit (CV-NA8).",
+   "Note for this visit",
+   "Nota deste atendimento"
+  ],
+  [
+   "newAppointment.note.prompt",
+   "CV-NA1. New appointment: placeholder of the note field (sample she can type over).",
+   "e.g. has a question about the peel",
+   "Ex.: quer tirar uma dúvida sobre o peeling"
+  ],
+  [
+   "newAppointment.note.live",
+   "CV-NA1. New appointment: live line under the note.",
+   "Shows in: Before you start, on the day. Only you see it.",
+   "Aparece em: Antes de começar, no dia. Só você vê."
+  ],
+  [
+   "newAppointment.hint.pickTime",
+   "CV-NA3. New appointment: hint while no time is chosen (the corner Book stays dimmed).",
+   "Pick a day and time.",
+   "Escolha o dia e o horário."
+  ],
+  [
+   "newAppointment.conflict.overlaps",
+   "CV-NA4. New appointment: calm line when the time overlaps another appointment; she still decides, the Book button keeps its name. %1$@ = the other client's name; %2$@ = that appointment's time.",
+   "Overlaps %1$@ at %2$@.",
+   "Bate com %1$@, %2$@."
+  ],
+  [
+   "newAppointment.conflict.pickAnother",
+   "CV-NA4. New appointment: link under the conflict line. Supersedes newAppointment.chooseAnother.",
+   "Pick another time",
+   "Escolher outro horário"
+  ],
+  [
+   "newAppointment.outsideHours.after",
+   "CV-CX1. New appointment: calm line when the time is after her hours (decision 9: never blocks). %1$@ = the chosen time; %2$@ = when her hours end that day.",
+   "%1$@ is after your hours (until %2$@). You can still book it; your page doesn't offer this time to clients.",
+   "%1$@ é depois do seu horário (até %2$@). Dá para agendar; sua página não oferece este horário aos clientes."
+  ],
+  [
+   "newAppointment.outsideHours.before",
+   "CV-CX1. New appointment: the same line when the time is before her hours start (sibling of outsideHours.after for decision 9). %1$@ = the chosen time; %2$@ = when her hours start that day.",
+   "%1$@ is before your hours (from %2$@). You can still book it; your page doesn't offer this time to clients.",
+   "%1$@ é antes do seu horário (a partir de %2$@). Dá para agendar; sua página não oferece este horário aos clientes."
+  ],
+  [
+   "newAppointment.overlapsBlock",
+   "CV-CX1. New appointment: calm line when the time falls on a block. %1$@ = the block's name; %2$@ = its time range.",
+   "Overlaps your block: %1$@, %2$@.",
+   "Bate com um bloqueio: %1$@, %2$@."
+  ],
+  [
+   "newAppointment.message.leadIn",
+   "CV-NA5. After booking: lead-in over the confirmation message preview. %@ = client name.",
+   "%@ gets:",
+   "%@ recebe:"
+  ],
+  [
+   "newAppointment.message.editText",
+   "CV-NA5. After booking: link that opens the message text for editing.",
+   "Edit text",
+   "Editar texto"
+  ],
+  [
+   "newAppointment.message.sendWhatsApp",
+   "CV-NA5. After booking: button; opens this client's WhatsApp chat with the text ready (SMS fallback).",
+   "Send on WhatsApp",
+   "Enviar pelo WhatsApp"
+  ],
+  [
+   "newAppointment.empty.addFirst",
+   "CV-NA6. New appointment: empty line in the client or service picker when there is none yet; the add button follows.",
+   "Add the first one to book.",
+   "Adicione o primeiro para agendar."
+  ],
+  [
+   "appointmentEdit.note.live",
+   "CV-NA8. Appointment: live line under the note for this visit.",
+   "Shows in: Before you start, on this day only. Only you see it.",
+   "Aparece em: Antes de começar, só neste dia. Só você vê."
+  ],
+  [
+   "appointmentEdit.note.liveOnDate",
+   "CV-NT1. Appointment from the record: live line under the note for this visit. %@ = the appointment date.",
+   "Shows in: Before you start, only on %@.",
+   "Aparece em: Antes de começar, só em %@."
+  ],
+  [
+   "clientPicker.selected",
+   "CV-NA10. Client picker: accessibility value of the selected row (the iOS word).",
+   "Selected",
+   "Selecionado"
+  ],
+  [
+   "bookingRequest.writtenByClient",
+   "CV-NT13. Booking request: label of the note the client wrote on the page (decision 8). LANG-01.",
+   "Written by the client",
+   "Escrito pelo cliente"
+  ],
+  [
+   "bookingRequest.writtenByClient.line",
+   "CV-NT13. Booking request: line under that note; says where it goes on accept. The quoted mark is beforeVisit.note.byClient (client-c2); keep the words in step.",
+   "When you accept: it goes to Before you start, marked “written by the client”.",
+   "Ao aceitar: vai para Antes de começar, marcada “escrita pelo cliente”."
+  ]
+ ]
+}

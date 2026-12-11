@@ -1,0 +1,93 @@
+{
+ "_note": {
+  "track": "C2. Appointment, Before you start (one card), Home, Alerts (master plan W4 C2)",
+  "status": "Draft: English master + pt-BR only. Stays outside Config/Locale/strings until bellohub-translator adds pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar (es-419 and en-GB are derived). Then it moves to Config/Locale/strings/client-c2.json and scripts/merge-strings.py runs; merge-strings.py refuses it until all 12 authored languages are there.",
+  "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
+  "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
+  "reuses": [
+   "beforeVisit.lastTime (records-w8.json): \"Last time · %@\" / \"Última vez · %@\". CV-NT4: card line \"Last time · {date}\"",
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-AN*: \"Try again\" on the level-3 notice",
+   "beforeVisit.health.ask (forms-p8.json): \"Ask by link\" / \"Pedir pelo link\". CV-AN2: action \"Ask by link\" (pt-BR keeps \"Pedir pelo link\", same meaning)",
+   "alerts.section.fromClients (s8-inbox-unopened.json): \"From your clients\" / \"Dos seus clientes\". CV-EN1: group \"From your clients\"",
+   "formSend.batch.title (forms-p9.json): \"Send to %@\" / \"Enviar para %@\". CV-AN2: title of the send sheet \"Ask by link\" opens"
+  ],
+  "fromOtherDrafts": [
+   "clientSend.suggestedConsent (strings-drafts/client-c1.json). CV-AN1: \"Suggested consent\" where the card names it alone"
+  ],
+  "changesToExistingKeys": [],
+  "supersedes": [
+   "beforeVisit.health.update and preVisit.form.due (the update / review pair: one card, one word)",
+   "AboutClientSheet, BeforeVisitCard, PreVisitLines, HealthReviewLine, HealthFormNextStepCard strings go with their views (prune in W7)."
+  ],
+  "notInThisFile": [
+   "Decision 10 (the form card and the new photo count as notices) and HOME-01 (\"Share your link\" on a clear day) have no new words in the canvas copy: they reuse existing notice and share strings.",
+   "Defects #16 and #18 are layout and order, no copy."
+  ]
+ },
+ "languages": [
+  "en",
+  "pt-BR"
+ ],
+ "strings": [
+  [
+   "beforeVisit.health.notAnswered",
+   "CV-AN1. Before you start: health form line when the client has not answered.",
+   "Not answered yet",
+   "Ainda não respondido"
+  ],
+  [
+   "beforeVisit.consent.suggestedUnsigned",
+   "CV-AN1. Before you start: consent line when the suggested consent is not signed.",
+   "Suggested consent · not signed",
+   "Consentimento sugerido · não assinado"
+  ],
+  [
+   "beforeVisit.footer",
+   "CV-AN1. Before you start: footer. Organizer, not clinician: paperwork status, never a go / no-go.",
+   "Just a suggestion: nothing here stops the visit.",
+   "É só uma sugestão: nada aqui impede o atendimento."
+  ],
+  [
+   "beforeVisit.health.timeToUpdate",
+   "CV-AN2. Before you start: health form line when the answer is due for an update. One word, \"update\", for this state (aligns beforeVisit.health.update and preVisit.form.due). %@ = the answer date.",
+   "Answered on %@. Time to update it.",
+   "Respondido em %@. Hora de atualizar."
+  ],
+  [
+   "beforeVisit.consent.textChanged",
+   "CV-AN2. Before you start: consent line when the consent text changed after signing. %lld = the version the client signed.",
+   "Signed version %lld. The text has changed since.",
+   "Assinou a versão %lld. O texto mudou depois."
+  ],
+  [
+   "beforeVisit.upToDate",
+   "CV-AN3. Before you start: the line when nothing is missing. Paperwork status only, no health statement.",
+   "Health form and consent up to date.",
+   "Formulário de saúde e consentimento em dia."
+  ],
+  [
+   "beforeVisit.markFailed",
+   "CV-AN4. Before you start: failure, level-3 notice with \"Try again\" (toast.action.tryAgain).",
+   "Couldn't mark it as done. Nothing changed.",
+   "Não deu para marcar como feito. Nada mudou."
+  ],
+  [
+   "beforeVisit.note.byClient",
+   "CV-NT13. Before you start: mark on a visit note the client wrote on the booking page (decision 8). Lowercase; pt \"escrita\" agrees with nota. Same words as bookingRequest.writtenByClient.line (agenda-d).",
+   "written by the client",
+   "escrita pelo cliente"
+  ],
+  [
+   "alerts.section.toFinish",
+   "CV-EN1. Alerts: group of visit drafts to finish.",
+   "To finish",
+   "Para terminar"
+  ],
+  [
+   "alerts.draft.subtitle",
+   "CV-EN1. Alerts › To finish: row subtitle. %1$@ = the service; %2$@ = the draft date.",
+   "%1$@ · draft from %2$@",
+   "%1$@ · rascunho de %2$@"
+  ]
+ ]
+}

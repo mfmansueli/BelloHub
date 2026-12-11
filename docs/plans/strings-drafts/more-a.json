@@ -1,0 +1,476 @@
+{
+ "_note": {
+  "track": "A. Booking page (proposal B), cancellations and no-shows, training, availability, onboarding Workplace/Ready/About (master plan W3 A)",
+  "status": "Draft: English master + pt-BR only. Stays outside Config/Locale/strings until bellohub-translator adds pt-PT, es-MX, es, it, fr, de, tr, id, hi, ar (es-419 and en-GB are derived). Then it moves to Config/Locale/strings/more-a.json and scripts/merge-strings.py runs; merge-strings.py refuses it until all 12 authored languages are there. The same translator pass re-adapts all 12 localizations of every key in changesToExistingKeys, in that key's own batch file: its English changes too, so the other languages must follow.",
+  "sources": "docs/plans/copy-more-2026-12.md and docs/plans/copy-client-visit-2026-12.md (English masters, owner decisions at their ends); boards in design/prototype/mais-2026-12 and design/prototype/cliente-atendimento-2026-12. Each comment starts with its board id.",
+  "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
+  "reuses": [
+   "more.row.bookingPage.pausedUntil (s5-booking.json): \"Paused until %@\" / \"Em pausa até %@\". MR-BB5, MR-BB14: Accepting bookings value and status chip while paused",
+   "bookingSettings.preview.title (routine-b-agenda.json): \"What clients see\" / \"O que os clientes veem\". MR-BB7: group header over the times preview",
+   "common.close (s4-contract.json): \"Close\" / \"Fechar\". MR-BB11: Close in the full-page preview",
+   "formBuilder.edit (w5-forms-a.json): \"Edit\" / \"Editar\". MR-BB11: the small Edit link on each part of the full-page preview (system word)",
+   "bookingSettings.rules.compactHint (d56-smart-slots.json): \"Times that leave no small gaps are shown first.\" / \"Os horários que não deixam buracos aparecem primeiro.\". MR-BB3/BB7: compact day hint",
+   "phone.error.incompleteAreaCode (phone.json): \"This number isn't complete. Include the area code (DDD).\" / \"Este número está incompleto. Inclua o DDD.\". MR-B10: field error under the WhatsApp number",
+   "cancelPolicy.cancel.allow.subtitle (s5-booking.json): \"You get an alert and the time goes to your waitlist.\" / \"Chega um alerta e o horário vai para a lista de espera.\". MR-P1: subtitle of bookingPolicy.cancel.self",
+   "cancelPolicy.cancel.message.subtitle (s5-booking.json): \"The page opens WhatsApp with a ready message.\" / \"A página abre o WhatsApp com uma mensagem pronta.\". MR-P1: subtitle of bookingPolicy.cancel.message",
+   "checklist.optional (w5-left.json): \"Optional\" / \"Opcional\". MR-T2: field prompt in New training",
+   "availability.section.buffer (s5-booking.json): \"Time between clients\" / \"Intervalo entre clientes\". MR-H1: \"Time between clients\" row title; the en variants \"Buffer\" go",
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". MR-R8: \"Try again\" on every level-3 failure notice of this track",
+   "bookingSettings.preview.shownFirst (routine-b-agenda.json): \"Shown first\" / \"Aparecem primeiro\". MR-BB7: label \"Shown first\" over the first times",
+   "bookingSettings.slotStep.every (d56-smart-slots.json): \"Every %lld min\" / \"A cada %lld min\". MR-BB6: Start times value \"Every {n} min\"",
+   "shareLink.qr.caption (s5-booking.json): \"Scan to book with %@\" / \"Escaneie para agendar com %@\". MR-B6: QR poster line \"Scan to book with {name}\"",
+   "shareLink.instagram.text (s5-booking.json): \"Book with me: %@\" / \"Agende comigo: %@\". MR-B6: Instagram bio sample \"Book with me: {link}\"",
+   "noShowPolicy.master.title (s5-booking.json): \"Protect my calendar\" / \"Proteger minha agenda\". MR-P2: switch \"Protect my calendar\""
+  ],
+  "fromOtherDrafts": [],
+  "changesToExistingKeys": [
+   "bookingSettings.backOn (s5-booking.json). MR-B5: s5-booking or w5-web batch: pt-BR \"Data de volta\" becomes \"Volta em\" (en \"Back on\" stays). Her own return date, not a client follow-up. Edit it in its own batch file in this track; don't add a second row for it.",
+   "workplace.directions (client-messages-location.json). MR-B9: en \"How to find us (optional)\" becomes \"How to get there\"; pt-BR \"Como chegar (opcional)\" becomes \"Como chegar\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "workplace.directions.prompt (client-messages-location.json). MR-B9: en \"Floor, bell, a landmark\" becomes \"Floor, buzzer…\"; pt-BR \"Andar, interfone, um ponto de referência\" becomes \"Andar, interfone…\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "workplace.area.prompt (w5-onb.json). MR-O1: en \"e.g. Downtown and South Side\" becomes \"Neighborhoods or city\"; pt-BR \"Ex.: Zona Sul e Centro\" becomes \"Bairros ou cidade\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "credentials.show.title (s5-services.json). MR-T1: en \"Show on my booking page\" becomes \"Show on my page\"; pt-BR \"Mostrar na minha página de agendamento\" becomes \"Mostrar na minha página\". Edit it in its own batch file in this track; don't add a second row for it.",
+   "bookingSettings.confirmNew.subtitle (s5-booking.json). MR-BB5: en \"Returning clients still book directly.\" becomes \"Returning clients book right away\"; pt-BR \"Quem já é cliente continua agendando direto.\" becomes \"Quem já é cliente agenda direto\". Edit it in its own batch file in this track; don't add a second row for it."
+  ],
+  "supersedes": [
+   "cancelPolicy.title",
+   "noShowPolicy.title",
+   "cancelPolicy.move.request.subtitle",
+   "credentials.empty",
+   "availability.starter.title (and its footnote)",
+   "workplace.area.optional",
+   "onb.ready.title",
+   "bookingSettings.pauseSheet.chooseDate",
+   "credentials.preview.title (the full-page preview has its own title key)"
+  ],
+  "notInThisFile": [
+   "Save in the editor corner: Phase 0 editorToolbar owns it (one key for every editor).",
+   "MR-BB12 and BB13 keep their strings; MR-BB19 and the proposal A boards are out of scope (copy-more §scope)."
+  ]
+ },
+ "languages": [
+  "en",
+  "pt-BR"
+ ],
+ "strings": [
+  [
+   "availability.break.rowValue",
+   "MR-R1. Availability: value of the break row when the break repeats every day. %@ = the break time range, e.g. \"12:00–13:00\".",
+   "%@ · every day",
+   "%@ · todos os dias"
+  ],
+  [
+   "workplace.error.saveAddress",
+   "MR-R8. Workplace: failed save of the address, level-3 notice (failureNotice) with \"Try again\" (toast.action.tryAgain). Pattern: \"Couldn't save {thing}. Check your connection.\"",
+   "Couldn't save the address. Check your connection.",
+   "Não deu para salvar o endereço. Confira a conexão."
+  ],
+  [
+   "workplace.postalCode.error",
+   "MR-R8. Workplace: field error under the postal code when the length is wrong. %1$lld = how many digits the business region's code has; %2$@ = a sample code from that region (US 10001, BR 01304-001). Name the code the way the language does (en ZIP code; the en-GB override says postcode).",
+   "ZIP codes have %1$lld digits, like %2$@.",
+   "O CEP tem %1$lld números, como %2$@."
+  ],
+  [
+   "workplace.postalCode.errorFormat",
+   "MR-R8. Workplace: field error under the postal code for regions whose codes are not only digits (UK, Canada, Netherlands…). %@ = a sample code from the business region. Sibling of workplace.postalCode.error.",
+   "Check the format, like %@.",
+   "Confira o formato, como %@."
+  ],
+  [
+   "credentials.empty.title",
+   "MR-R9. Training and certificates (inside Booking page): empty state title. Replaces credentials.empty.",
+   "No training yet",
+   "Nenhuma formação ainda"
+  ],
+  [
+   "credentials.empty.message",
+   "MR-R9. Training and certificates: empty state, the one line under the title.",
+   "Courses and certificates help clients trust you before they book.",
+   "Cursos e certificados ajudam os clientes a confiar em você antes de agendar."
+  ],
+  [
+   "bookingSettings.whatsApp.live",
+   "MR-R10. Booking page: live line under the WhatsApp row; it quotes the web button bk1.messageWa word for word. %1$@ = her name as on the page; %2$@ = the WhatsApp number as typed.",
+   "Clients see: a “Message %1$@ on WhatsApp” button for %2$@.",
+   "Os clientes veem: um botão “Falar com %1$@ no WhatsApp” para %2$@."
+  ],
+  [
+   "bookingSettings.live.quote",
+   "MR-R10. Live line under a setting whose result is a sentence on her page (the cancellation rule and others). %@ = the page's own text, quoted as the page shows it. Lead-in \"Clients see:\" is the one lead-in of every live line (LANG-01).",
+   "Clients see: “%@”",
+   "Os clientes veem: “%@”"
+  ],
+  [
+   "bookingSettings.status.notOnline",
+   "MR-BB1. Booking page: status card while the page is not online; also the Booking page row status in More (MR-M1, track E reuses this key). %lld = how many required items are missing.",
+   {
+    "one": "Not online yet · %lld item missing",
+    "other": "Not online yet · %lld items missing"
+   },
+   {
+    "one": "Ainda não está no ar · falta %lld item",
+    "other": "Ainda não está no ar · faltam %lld itens"
+   }
+  ],
+  [
+   "bookingSettings.status.seeMissing",
+   "MR-BB1. Booking page: link on the status card; opens the readiness list.",
+   "See what's missing",
+   "Ver o que falta"
+  ],
+  [
+   "bookingSettings.thumbnail.seeWhole",
+   "MR-BB1. Booking page: button under the native page thumbnail; opens the full-page preview (BB11).",
+   "See the whole page",
+   "Ver a página inteira"
+  ],
+  [
+   "bookingSettings.group.onPage",
+   "MR-BB3. Booking page: group header over the parts of the page (photo, name, services, training); also the header over the policy lines in Cancellations and no-shows (MR-P3).",
+   "On your page",
+   "Na sua página"
+  ],
+  [
+   "bookingSettings.photo.none",
+   "MR-BB3. Booking page: subtitle of the photo row when she has no photo.",
+   "No photo: clients see your initials",
+   "Sem foto, os clientes veem suas iniciais"
+  ],
+  [
+   "bookingSettings.name.subtitle",
+   "MR-BB3. Booking page: subtitle of the name row; says where it is changed. %1$@ = her name; %2$@ = business name (when empty the code drops it and its separator).",
+   "%1$@ · %2$@ · in Account",
+   "%1$@ · %2$@ · em Conta"
+  ],
+  [
+   "bookingSettings.services.noPrice",
+   "MR-BB3. Booking page: chip on the services row when some services have no price; tapping opens Set prices. Same word as the services canvas chip.",
+   "No price",
+   "Sem valor"
+  ],
+  [
+   "bookingSettings.moreWays",
+   "MR-BB3. Booking page: row that opens the share options (B6).",
+   "More ways to share",
+   "Mais formas de compartilhar"
+  ],
+  [
+   "bookingSettings.moreWays.subtitle",
+   "MR-BB3. Booking page: subtitle of \"More ways to share\".",
+   "QR code, Instagram bio, WhatsApp greeting",
+   "QR code, bio do Instagram, saudação do WhatsApp"
+  ],
+  [
+   "bookingSettings.group.howClientsBook",
+   "MR-BB5. Booking page: group header over Accepting bookings, Confirm new clients first, Guests, Cancellations and no-shows.",
+   "How clients book",
+   "Como os clientes agendam"
+  ],
+  [
+   "bookingSettings.accepting.value",
+   "MR-BB5. Booking page: value of the \"Accepting bookings\" row while bookings are open. When paused the value is more.row.bookingPage.pausedUntil.",
+   "Accepting",
+   "Aceitando"
+  ],
+  [
+   "bookingSettings.guests.value",
+   "MR-BB5. Booking page: value of the Guests row. %lld = the most guests a client can bring.",
+   "Up to %lld",
+   "Até %lld"
+  ],
+  [
+   "bookingSettings.policy.value.free",
+   "MR-BB5. Booking page: first part of the \"Cancellations and no-shows\" row value, joined with \" · \" to bookingSettings.policy.value.limit. %lld = hours before the appointment.",
+   "Free up to %lld h before",
+   "Sem custo até %lld h antes"
+  ],
+  [
+   "bookingSettings.policy.value.limit",
+   "MR-BB5. Booking page: second part of the \"Cancellations and no-shows\" row value (only when Protect my calendar is on). %lld = her no-show limit.",
+   {
+    "one": "limit of %lld no-show",
+    "other": "limit of %lld no-shows"
+   },
+   {
+    "one": "limite de %lld falta",
+    "other": "limite de %lld faltas"
+   }
+  ],
+  [
+   "bookingSettings.group.yourHours",
+   "MR-BB6. Booking page: group header over Availability, Start times, compact day and the times preview.",
+   "Your hours",
+   "Seus horários"
+  ],
+  [
+   "bookingSettings.availability.value",
+   "MR-BB6. Booking page: value of the Availability row. %1$@ = her days (\"Mon–Fri\"); %2$@ = her hours (\"9:00–18:00\"); %3$@ = the break range. Without a break the code shows only \"%1$@ · %2$@\".",
+   "%1$@ · %2$@ · break %3$@",
+   "%1$@ · %2$@ · pausa %3$@"
+  ],
+  [
+   "bookingSettings.preview.moreTimes",
+   "MR-BB6. Booking page: line under the times preview; the times clients see after \"More times\". %@ = the list of times.",
+   "Also open, one more tap away: %@",
+   "Também disponíveis, a um toque: %@"
+  ],
+  [
+   "bookingSettings.suggested.header",
+   "MR-BB6b. Booking page: header of the profession suggestion; the lines below are \"{setting}: {value}\" with today's labels. %@ = her profession name (D180 form).",
+   "Suggested for %@",
+   "Sugestão para %@"
+  ],
+  [
+   "bookingSettings.preview.updatedStep",
+   "MR-BB8. Booking page: short confirmation under the preview after she changes the start times. %lld = minutes between start times.",
+   "Updated: starts every %lld min",
+   "Atualizado: início a cada %lld min"
+  ],
+  [
+   "bookingSettings.preview.updatedCompactOff",
+   "MR-BB9. Booking page: short confirmation under the preview after she turns compact day off.",
+   "Updated: compact day off",
+   "Atualizado: dia compacto desligado"
+  ],
+  [
+   "bookingSettings.preview.updatedCompactOn",
+   "MR-BB9. Booking page: short confirmation under the preview after she turns compact day on.",
+   "Updated: compact day on",
+   "Atualizado: dia compacto ligado"
+  ],
+  [
+   "bookingSettings.preview.openAvailability",
+   "MR-BB10. Booking page: action when the preview sample has no times; opens Availability.",
+   "Open Availability",
+   "Abrir Disponibilidade"
+  ],
+  [
+   "bookingSettings.fullPreview.title",
+   "MR-BB11. Full-page preview sheet: title.",
+   "As clients see it",
+   "Como os clientes veem"
+  ],
+  [
+   "bookingSettings.fullPreview.banner",
+   "MR-BB11. Full-page preview sheet: banner at the top; nothing can be booked from it. Glossary preview.",
+   "Preview: nothing is booked from here.",
+   "Prévia: nada é agendado daqui."
+  ],
+  [
+   "bookingSettings.offline.status",
+   "MR-BB16. Booking page: line on the status card while offline.",
+   "No connection. Your changes reach your page when you're back online.",
+   "Sem conexão. Suas mudanças vão para a página quando a conexão voltar."
+  ],
+  [
+   "bookingSettings.offline.fullPage",
+   "MR-BB16. Full-page preview: shown instead of the page while offline.",
+   "No connection. The whole page opens when you're back online.",
+   "Sem conexão. A página inteira abre quando a conexão voltar."
+  ],
+  [
+   "bookingSettings.thumbnail.seeAsClients",
+   "MR-BB17. Booking page: row that replaces the thumbnail at the largest text sizes; opens the full-page preview.",
+   "See it as clients do",
+   "Ver como os clientes veem"
+  ],
+  [
+   "bookingSettings.pause.button",
+   "MR-B5. Pause sheet: the main button.",
+   "Pause",
+   "Pausar"
+  ],
+  [
+   "bookingSettings.pause.chooseDate",
+   "MR-B5. Pause sheet: value of the \"Back on\" row before she picks a date. Supersedes bookingSettings.pauseSheet.chooseDate.",
+   "Choose a date",
+   "Escolher uma data"
+  ],
+  [
+   "bookingSettings.pause.live",
+   "MR-B5. Pause sheet: live line; quotes the web texts bk1.paused.title + bk1.paused.back word for word. %1$@ = her name on the page; %2$@ = the return date.",
+   "Clients see: “%1$@ is not taking new bookings right now. %1$@ is back on %2$@. Send a message and you will get an answer.”",
+   "Os clientes veem: “%1$@ não está aceitando novos agendamentos agora. %1$@ volta em %2$@. Envie uma mensagem e você recebe uma resposta.”"
+  ],
+  [
+   "bookingSettings.pause.liveNoDate",
+   "MR-B5. Pause sheet: live line when no return date is set (\"Not sure yet\"); quotes web bk1.paused.title + bk1.paused.unsure word for word. %@ = her name on the page.",
+   "Clients see: “%@ is not taking new bookings right now. Send a message and you will get an answer as soon as possible.”",
+   "Os clientes veem: “%@ não está aceitando novos agendamentos agora. Envie uma mensagem e você recebe uma resposta assim que possível.”"
+  ],
+  [
+   "shareLink.link.live",
+   "MR-B7. Link editor: live line under the link field. %@ = the full link as clients see it.",
+   "Clients see: %@",
+   "Os clientes veem: %@"
+  ],
+  [
+   "bookingPolicy.title",
+   "MR-P1. Merged screen Cancellations + no-shows: navigation title; also its row title in Booking page. Supersedes cancelPolicy.title and noShowPolicy.title. Glossary no-show (pt falta).",
+   "Cancellations and no-shows",
+   "Cancelamentos e faltas"
+  ],
+  [
+   "bookingPolicy.free.value",
+   "MR-P1. Cancellations and no-shows: value of the free changes row. %lld = hours before the appointment.",
+   "Up to %lld h before",
+   "Até %lld h antes"
+  ],
+  [
+   "bookingPolicy.reschedule.value",
+   "MR-P1. Cancellations and no-shows: value of the reschedule limit row. %lld = times a client may reschedule one appointment.",
+   {
+    "one": "Once per appointment",
+    "other": "Up to %lld times per appointment"
+   },
+   {
+    "one": "%lld vez por agendamento",
+    "other": "Até %lld vezes por agendamento"
+   }
+  ],
+  [
+   "bookingPolicy.cancel.header",
+   "MR-P1. Cancellations and no-shows: group header over the two ways to cancel after the free window.",
+   "After that, to cancel",
+   "Depois desse prazo, para cancelar"
+  ],
+  [
+   "bookingPolicy.cancel.self",
+   "MR-P1. Cancellations and no-shows: option. Subtitle stays cancelPolicy.cancel.allow.subtitle. LANG-01: generic plural, no gender.",
+   "Clients cancel on their own",
+   "Clientes cancelam sozinhos"
+  ],
+  [
+   "bookingPolicy.cancel.message",
+   "MR-P1. Cancellations and no-shows: option. Subtitle stays cancelPolicy.cancel.message.subtitle.",
+   "Clients message me",
+   "Clientes me mandam mensagem"
+  ],
+  [
+   "bookingPolicy.move.header",
+   "MR-P1. Cancellations and no-shows: group header over the ways to change the time after the free window.",
+   "After that, to change the time",
+   "Depois desse prazo, para mudar o horário"
+  ],
+  [
+   "bookingPolicy.move.request",
+   "MR-P1. Cancellations and no-shows: option in \"After that, to change the time\". Glossary booking request. The other option in this group reuses bookingPolicy.cancel.message with cancelPolicy.move.message.subtitle.",
+   "Clients send me a request",
+   "Clientes me enviam um pedido"
+  ],
+  [
+   "bookingPolicy.move.request.subtitle",
+   "MR-P1. Cancellations and no-shows: subtitle of \"Clients send me a request\". Supersedes cancelPolicy.move.request.subtitle.",
+   "Their current time stays held until you accept.",
+   "O horário atual continua reservado até você aceitar."
+  ],
+  [
+   "bookingPolicy.confirm.subtitle",
+   "MR-P2. Cancellations and no-shows: subtitle of \"Ask clients to confirm\".",
+   "The reminder asks them to confirm they're coming",
+   "O lembrete pede que confirmem presença"
+  ],
+  [
+   "bookingPolicy.late.subtitle",
+   "MR-P2. Cancellations and no-shows: subtitle of \"Late arrivals\".",
+   "How long you hold the time",
+   "Quanto tempo você segura o horário"
+  ],
+  [
+   "bookingPolicy.protect.subtitle",
+   "MR-P2. Cancellations and no-shows: subtitle of \"Protect my calendar\".",
+   "Counts no-shows and acts at your limit",
+   "Conta as faltas e age no limite"
+  ],
+  [
+   "bookingPolicy.counts.lateCancel",
+   "MR-P2. Cancellations and no-shows: rule row. %lld = hours before the appointment.",
+   "Canceling less than %lld h before counts",
+   "Cancelar com menos de %lld h conta"
+  ],
+  [
+   "bookingPolicy.counts.noShow",
+   "MR-P2. Cancellations and no-shows: rule row.",
+   "Not showing up always counts",
+   "Não comparecer sempre conta"
+  ],
+  [
+   "bookingPolicy.counts.noShow.subtitle",
+   "MR-P2. Cancellations and no-shows: subtitle of \"Not showing up always counts\".",
+   "No message, no notice",
+   "Sem mensagem, sem aviso"
+  ],
+  [
+   "bookingPolicy.footer",
+   "MR-P3. Cancellations and no-shows: footer under the policy lines (a consequence she would not expect).",
+   "Changes apply to new bookings only.",
+   "Mudanças valem só para novos agendamentos."
+  ],
+  [
+   "credentials.live",
+   "MR-T1. Training (inside Booking page): live line under \"Show on my page\". %@ = her training names, joined with the locale's list separator.",
+   "Clients see: “Training · %@”",
+   "Os clientes veem: “Formação · %@”"
+  ],
+  [
+   "credentials.registration.none",
+   "MR-T1. Training: value of the registration row when she has not added one.",
+   "Not added yet",
+   "Ainda não adicionado"
+  ],
+  [
+   "credentials.editor.newTitle",
+   "MR-T2. Training: title of the sheet that adds one entry.",
+   "New training",
+   "Nova formação"
+  ],
+  [
+   "availability.buffer.live",
+   "MR-H1. Availability: live subtitle of \"Time between clients\". %lld = minutes.",
+   "%lld min free after each client.",
+   "%lld min livres depois de cada atendimento."
+  ],
+  [
+   "availability.daySheet.hours",
+   "MR-H2. Availability: header in the day sheet over the day's time ranges.",
+   "Hours",
+   "Períodos"
+  ],
+  [
+   "availability.starter.line",
+   "MR-H6. Availability, first time: one line over the suggested hours. Supersedes availability.starter.title and its footnote.",
+   "Suggested hours. Change what you need.",
+   "Horários sugeridos. Mude o que precisar."
+  ],
+  [
+   "workplace.area.title",
+   "MR-O1. Workplace (onboarding and settings), home visits: field label. Supersedes workplace.area.optional.",
+   "Area you cover",
+   "Região que você atende"
+  ],
+  [
+   "onb.ready.allSet",
+   "MR-O3. Onboarding Ready step: title. Supersedes onb.ready.title.",
+   "All set to start",
+   "Tudo pronto para começar"
+  ],
+  [
+   "onb.ready.line",
+   "MR-O3. Onboarding Ready step: the one line under the title.",
+   "Your page goes online whenever you choose.",
+   "Sua página entra no ar quando você quiser."
+  ],
+  [
+   "onb.ready.setPrices",
+   "MR-O3. Onboarding Ready step: row when some services have no price; opens Set prices.",
+   "Set your prices before you go online",
+   "Coloque os valores antes de entrar no ar"
+  ],
+  [
+   "onb.about.reachQuestion",
+   "MR-O4. Onboarding About step: question over the ways clients reach her (WhatsApp, Instagram…).",
+   "How do clients reach you?",
+   "Como os clientes falam com você?"
+  ]
+ ]
+}
