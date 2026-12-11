@@ -19,7 +19,8 @@ struct FormSendTargetRow<Leading: View>: View {
     var body: some View {
         Button(action: action) {
             RowWithEnd(title: value, leadingWidth: IconTile.side + Spacing.row) {
-                ListRowContent(title: Text(verbatim: value)) {
+                // Her form's name gets smaller before a word of it breaks (#10: "Acompanhament / o" at AX3).
+                ListRowContent(title: Text(verbatim: value), titleWords: value) {
                     leading
                 } details: {
                     Text(label)

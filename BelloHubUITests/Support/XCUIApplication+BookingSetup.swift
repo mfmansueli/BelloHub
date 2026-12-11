@@ -89,7 +89,7 @@ extension XCUIApplication {
         let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
         var drags = 0
-        while !(element.exists && element.isHittable), drags < limit {
+        while !(element.exists && !element.frame.isEmpty && element.isHittable), drags < limit {
             start.press(forDuration: 0.05, thenDragTo: end)
             drags += 1
         }

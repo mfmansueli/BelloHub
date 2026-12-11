@@ -315,6 +315,7 @@
   "cl4.sealed": "Jawaban Anda sudah disegel dan dikirim. Hanya {name} yang bisa membacanya. Formulir tidak akan diminta lagi selama 12 bulan.",
   "cl4.sealing": "Menyegel dan mengirim…",
   "cl4.sub": "Sekitar satu menit. Jawaban Anda disegel di perangkat sebelum dikirim, jadi hanya {name} yang bisa membacanya.",
+  "cl4.whatChanged": "Jawab sesuai keadaanmu hari ini, agar {name} tahu apa yang berubah sejak terakhir kali.",
   "cl4.submit": "Kirim ke {name}",
   "cl4.thanks": "Terima kasih.",
   "cl4.title": "Beberapa pertanyaan sebelum kunjungan Anda.",

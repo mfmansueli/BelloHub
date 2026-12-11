@@ -242,6 +242,23 @@ describe('getFormLinkContext', () => {
     expect(opened.content).toEqual({ kind: 'health', formVersion: 2, template: { questions: [{ key: 'allergies', required: true }] } });
   });
 
+  it('says update on a health link made for a returning client, and refuses it on her own form (W9, D253 option 3)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const made = (await env.call(createFormLink, { linkId: randomUUID(), update: true }, owner())) as Made;
+    const opened = await context(tokenOf(made.url));
+
+    expect(opened.content).toEqual({
+      kind: 'health',
+      formVersion: 2,
+      template: { questions: [{ key: 'allergies', required: true }] },
+      update: true
+    });
+    await giveActivePlan();
+    await expect(env.call(createFormLink, { linkId: randomUUID(), form: makeForm(), update: true }, owner())).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT'
+    });
+  });
+
   it('says LINK_EXPIRED after thirty days, NOT_FOUND once purged, and refuses unknown tokens', async () => {
     await giveActivePlan();
     const token = tokenOf((await make(randomUUID(), makeForm())).url);

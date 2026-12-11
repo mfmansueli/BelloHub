@@ -259,10 +259,14 @@ paths, never values.
 The app, the functions and the page hold these shapes; change them together. Release order for 9.2: **functions
 first, then the page** (an older page ignores `answeredAt`; the app does not read it).
 
-### 9.1 Proposal, NOT BUILT: a health form link with the previous answers (W9)
+### 9.1 A returning client's health form link (W9): option (3), decided 2026-12-10 (D253)
 
-**Not built; needs the owner's decision** (privacy and legal, docs/06 section 3.7). Nothing of it exists in the
-server, the page or the app. The canvas (W9) shows a returning client's link opening with her last answers in place.
+**Decided: option (3).** No prefill by link exists in the server, the page or the app. `createFormLink` takes
+`update?: true` on a health link only (the app sends it when the client gave a health form before); the link keeps it
+and `getFormLinkContext` serves it in the health content, and the page then says "Answer as things are today, so
+{name} sees what changed since last time" (`cl4.whatChanged`) above the empty form. A flag only: never a date or an
+answer. The rest of this section is the analysis behind the decision. The canvas (W9) shows a returning client's link
+opening with her last answers in place.
 
 Why it is held: the answers are clinical (class S, docs/06 section 1). Sending them to the client makes the link a
 **bearer credential** for her earlier health answers for up to 30 days: anyone the message is forwarded to, and every
@@ -286,7 +290,7 @@ Options for where the key goes:
 1. **The address's fragment** (`#k=…`): one tap; the address alone opens the answers (the bearer risk above).
 2. **A short code shown separately** (said aloud or sent apart): splits the credential, but a second message in the
    same chat (and its backup) joins the halves again; one more step for the client.
-3. **No prefill by link** (the current state, recommended until decided): the link opens an empty form asking only
+3. **No prefill by link** (chosen): the link opens an empty form asking only
    "what changed since last time"; the last answers are shown and confirmed only in person, through "Update here"
    (D252, client mode on her iPhone), where nothing leaves the iPhone.
 

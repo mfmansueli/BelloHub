@@ -11,12 +11,13 @@ import Foundation
 /// suggests when she has not signed it, or a newer version asks again. Never one that needs Pro: that one is hers to
 /// tick, and the plan opens.
 enum FormSendBatchRules {
-    /// The record's Send with nothing chosen beforehand ticks several. A sheet opened on one form, on a link, from a
-    /// care row or from Forms (which asks "Who is it for?") sends one, as before.
+    /// The record's Send with nothing chosen beforehand ticks several, and so does its "Ask for a signature" (F8a, #5):
+    /// the same sheet, her consents only. A sheet opened on one form, on a link, from a care row or from Forms (which
+    /// asks "Who is it for?") sends one, as before.
     static func isBatch(
         context: FormSendContext, purpose: FormSendPurpose, linkID: UUID?, formID: UUID?, healthChosen: Bool
     ) -> Bool {
-        context == .record && purpose == .forms && linkID == nil && formID == nil && !healthChosen
+        context == .record && linkID == nil && formID == nil && !healthChosen
     }
 
     /// The choices that start ticked.

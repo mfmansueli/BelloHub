@@ -37,6 +37,7 @@ struct ConsentRecordSheet: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 documentSection
                 kindRow
+                if viewModel.offersConsents { consentRow }
                 labelField
                 signedSection
                 if !viewModel.visits.isEmpty { visitPicker }
@@ -108,15 +109,44 @@ struct ConsentRecordSheet: View {
         .environment(\.isOnMist, false)
     }
 
+    /// "Which consent" (A21b, #2): one of hers, so the paper counts as signed in "Before you start", or none. The
+    /// native inline menu on one row, like the kind.
+    private var consentRow: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            MenuRow(
+                title: "consent.which", selection: $viewModel.chosenConsentID,
+                value: viewModel.consents.first { $0.formID == viewModel.chosenConsentID }?.title
+                    ?? LocalizedStringResource("consent.which.none").resolved(in: locale)
+            ) {
+                Text("consent.which.none").tag(UUID?.none)
+                ForEach(viewModel.consents, id: \.formID) { consent in
+                    Text(verbatim: consent.title).tag(UUID?.some(consent.formID))
+                }
+            }
+            .accessibilityIdentifier("consent.whichPicker")
+            .padding(.horizontal, Spacing.md)
+            .belloCard(cornerRadius: Radius.tile)
+            .environment(\.isOnMist, false)
+            if viewModel.chosenConsentID != nil {
+                Text("consent.which.note")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("consent.which.note")
+            }
+        }
+    }
+
     /// The switch and, while it is on, the day. The whole card is the native toggle, so VoiceOver finds one switch.
+    /// A paper of one of her consents is signed by what it is: only the day stays (the switch repeated "Signed paper").
     private var signedSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            ToggleRow(
-                title: text("consent.signed"), subtitle: text("consent.signed.subtitle"),
-                isOn: $viewModel.draft.isSigned, identifier: "consent.signedToggle"
-            )
-            .belloCard()
-            .environment(\.isOnMist, false)
+            if viewModel.chosenConsentID == nil {
+                ToggleRow(
+                    title: text("consent.signed"), subtitle: text("consent.signed.subtitle"),
+                    isOn: $viewModel.draft.isSigned, identifier: "consent.signedToggle"
+                )
+                .belloCard()
+                .environment(\.isOnMist, false)
+            }
             if viewModel.draft.isSigned {
                 DateFieldRow(
                     title: Text("consent.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),

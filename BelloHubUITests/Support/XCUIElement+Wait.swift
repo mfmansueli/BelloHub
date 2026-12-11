@@ -33,7 +33,9 @@ extension XCUIElement {
     @MainActor
     @discardableResult
     func waitToBeHittable(timeout: TimeInterval) -> Bool {
-        Self.poll(timeout: timeout) { exists && isHittable }
+        // An element laid out but not drawn yet has an empty frame, and asking isHittable then fails the test instead
+        // of answering false (ConsentByLinkUITests, Add on Documents right after the record opened).
+        Self.poll(timeout: timeout) { exists && !frame.isEmpty && isHittable }
     }
 
     /// Waits until the element exists and is enabled: a Save button stays disabled while what it saves is still being

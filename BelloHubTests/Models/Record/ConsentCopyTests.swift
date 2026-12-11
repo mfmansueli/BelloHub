@@ -7,6 +7,7 @@
 import Foundation
 import PDFKit
 import Testing
+import UIKit
 
 /// D188 12.4: the signed copy says the words signed, who, when, the text code, the signature and the selfie.
 @MainActor
@@ -72,5 +73,25 @@ struct ConsentCopyTests {
         #expect(words.contains("Ana Souza") && words.contains("Microneedling consent"))
         #expect(words.contains(ConsentTextHash.code(of: form.consent?.hash ?? "")))
         #expect(words.contains("I agree to the procedure"))
+    }
+
+    @Test("The paper's words are dark whatever the iPhone's appearance (dark mode drew white on white)")
+    func paperInk() {
+        var white: CGFloat = 1, alpha: CGFloat = 0
+        ConsentCopyPDFRenderer.ink(.label).getWhite(&white, alpha: &alpha)
+        #expect(white < 0.2)
+        ConsentCopyPDFRenderer.ink(.secondaryLabel).getWhite(&white, alpha: &alpha)
+        #expect(white < 0.5)
+        #expect(ConsentCopyPDFRenderer.paperTraits.preferredContentSizeCategory == .large)
+    }
+
+    @Test("Her name is isolated in the version line and the footer, so an Arabic sentence keeps its order")
+    func nameIsolated() throws {
+        let form = makeConsentForm()
+        let copy = try #require(ConsentCopyRules.copy(
+            of: try signedRecord(form: form), form: form, professionalName: "Maria", locale: english, timeZone: utc
+        ))
+        #expect(copy.footer.contains(BidiIsolate.wrap("Maria")))
+        #expect(copy.subtitle.contains(BidiIsolate.wrap("Maria")))
     }
 }

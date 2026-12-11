@@ -88,6 +88,14 @@ struct BookingRequestContentView: View {
                     if viewModel.cancelsOften { CancelsOftenBadge(identifier: "bookingRequest.cancelsOften") }
                 }
                 notices(name: name)
+                // A30 (D237, #17): a new client's first visit is booked; the health form is her next step, right
+                // under the client, before the other ways on. The answer bar is gone, so Send is the screen's primary.
+                if !healthFormLater, let request = viewModel.healthFormStep {
+                    HealthFormNextStepCard(
+                        firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest", isPrimary: true,
+                        onSend: { agendaSheet = .clientMessage(request) }, onLater: { healthFormLater = true }
+                    )
+                }
                 if viewModel.phase.canAnswer, viewModel.offersCountReset { resetCount }
                 if viewModel.phase.canAnswer {
                     Button(action: viewModel.beginSuggestion) { Text("bookingRequest.suggest.title") }
@@ -99,13 +107,6 @@ struct BookingRequestContentView: View {
                 RequestNextStepsRow(
                     steps: viewModel.nextSteps, firstName: viewModel.clientFirstName, agendaSheet: $agendaSheet
                 )
-                // A30 (D237): a new client's first visit is booked; the health form is her next step.
-                if !healthFormLater, let request = viewModel.healthFormStep {
-                    HealthFormNextStepCard(
-                        firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest",
-                        onSend: { agendaSheet = .clientMessage(request) }, onLater: { healthFormLater = true }
-                    )
-                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)

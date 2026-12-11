@@ -19,12 +19,16 @@ struct ClientModeHeader: View {
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityHidden(true)
-            Text(spoken: LocalizedStringResource(
-                "clientMode.header", defaultValue: "For \(BidiIsolate.wrap(firstName)) · Hand back at the end"
-            ), locale: locale)
-            .font(Typography.metaStrong)
-            .foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
+            // One line at every size (F9, #13): the whole sentence while it fits, else only "For Ana"; at AX3 the
+            // sentence took three lines, a fifth of each step, before the question. "Hand back" stays beside it.
+            ViewThatFits(in: .horizontal) {
+                headerText(LocalizedStringResource(
+                    "clientMode.header", defaultValue: "For \(BidiIsolate.wrap(firstName)) · Hand back at the end"
+                ))
+                headerText(LocalizedStringResource(
+                    "clientMode.header.short", defaultValue: "For \(BidiIsolate.wrap(firstName))"
+                ))
+            }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("clientMode.header")
@@ -39,5 +43,12 @@ struct ClientModeHeader: View {
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.xs)
         .background(IconTile.Area.forms.wash)
+    }
+
+    private func headerText(_ words: LocalizedStringResource) -> some View {
+        Text(spoken: words, locale: locale)
+            .font(Typography.metaStrong)
+            .foregroundStyle(Palette.ink)
+            .lineLimit(1)
     }
 }

@@ -16,7 +16,7 @@ extension UITestInboxRepository {
     }
 
     func createFormLink(
-        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?, asksWhatChanged: Bool
     ) async throws -> FormLinkAddress {
         if FormUITestFailure.offline.isAsked { throw BookingRepositoryError.unreachable }
         if FormUITestFailure.notPublished.isAsked { throw BookingRepositoryError.notPublishedYet }

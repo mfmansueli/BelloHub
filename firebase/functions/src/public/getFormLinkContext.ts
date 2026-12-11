@@ -18,6 +18,8 @@ import { dataOf, ms, plainReader, refs } from '../lib/store.js';
  * P6 (D230): the first opening of a link nobody answered yet is recorded as `openedAt`, a time only, for her app's
  * "opened" and reminder (`getFormLinkOpens`); a failed write never stops the page.
  * P9 (W8b, D254): `answeredAt` says when the one answer arrived, a time only.
+ * W9 (D253 option 3): a health link made for a returning client says `update`, so the page asks what changed; it
+ * never carries her earlier answers.
  */
 export const getFormLinkContext = defineUseCase({
   name: 'getFormLinkContext',
@@ -44,7 +46,7 @@ export const getFormLinkContext = defineUseCase({
 
     let content:
       | { kind: 'custom'; form: PublicFormWire }
-      | { kind: 'health'; formVersion: number; template: Record<string, unknown> }
+      | { kind: 'health'; formVersion: number; template: Record<string, unknown>; update?: true }
       | { kind: 'consent'; consent: PublicConsentWire };
     if (link.data.kind === 'custom') {
       if (!link.data.form) throw new AppError('NOT_FOUND');
@@ -55,7 +57,12 @@ export const getFormLinkContext = defineUseCase({
     } else {
       const intake = dataOf<IntakeFormDoc>(await r.intakeForm(ownerUid).get());
       if (!intake) throw new AppError('NOT_FOUND');
-      content = { kind: 'health', formVersion: intake.formVersion, template: intake.template };
+      content = {
+        kind: 'health',
+        formVersion: intake.formVersion,
+        template: intake.template,
+        ...(link.data.update ? { update: true as const } : {})
+      };
     }
     return {
       linkId: link.id,

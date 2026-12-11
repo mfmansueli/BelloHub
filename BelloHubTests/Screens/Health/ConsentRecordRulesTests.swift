@@ -78,4 +78,36 @@ struct ConsentRecordRulesTests {
         #expect(ConsentRecordRules.latestSignedDate(in: records) == TestClock.days(-5))
         #expect(ConsentRecordRules.latestSignedDate(in: [records[0]]) == nil)
     }
+
+    @Test("Which consent: the paper becomes that consent signed, in her version now; its name follows the consent")
+    func chooseConsent() {
+        let peel = CustomForm(
+            formID: UUID(), version: 3, title: "Peel consent", createdAt: TestClock.now, usedAt: TestClock.now,
+            kind: .consent, consent: FormConsentText(text: "Words.", asksSelfie: false)
+        )
+        let laser = CustomForm(
+            formID: UUID(), version: 1, title: "Laser consent", createdAt: TestClock.now, usedAt: TestClock.now,
+            kind: .consent, consent: FormConsentText(text: "Words.", asksSelfie: false)
+        )
+        var draft = ConsentRecordDraft(kind: .healthForm, signedAt: TestClock.now)
+        draft.isSigned = false
+        ConsentRecordRules.choose(peel, in: &draft, consents: [peel, laser])
+        #expect(draft.consentFormID == peel.formID && draft.textVersion == 3 && draft.isSigned)
+        #expect(draft.kind == .treatment && draft.label == "Peel consent")
+        var asHealthForm = draft
+        asHealthForm.kind = .healthForm
+        let untied = ConsentRecordRules.record(
+            from: asHealthForm, clientID: clientID, id: UUID(), createdAt: TestClock.now, now: TestClock.now
+        )
+        #expect(untied.consentFormID == nil && untied.textVersion == nil, "a health form is never tied")
+        ConsentRecordRules.choose(laser, in: &draft, consents: [peel, laser])
+        #expect(draft.label == "Laser consent", "a name that was the consent's follows the new one")
+        draft.label = "Laser, both arms"
+        ConsentRecordRules.choose(nil, in: &draft, consents: [peel, laser])
+        #expect(draft.consentFormID == nil && draft.textVersion == nil && draft.label == "Laser, both arms")
+        let record = ConsentRecordRules.record(
+            from: draft, clientID: clientID, id: UUID(), createdAt: TestClock.now, now: TestClock.now
+        )
+        #expect(record.consentFormID == nil && record.textVersion == nil)
+    }
 }

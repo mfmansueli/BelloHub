@@ -213,6 +213,23 @@ struct ConsentRecordViewModelTests {
         #expect(!rig.model.hasChanges, "a saved sheet closes without asking")
     }
 
+    // MARK: - Which consent (D263)
+
+    @Test("A paper set to Health form after choosing a consent is untied, so the Signed switch comes back")
+    func healthFormUnties() {
+        let peel = CustomForm(
+            formID: UUID(), version: 2, title: "Peel consent", createdAt: TestClock.now, usedAt: TestClock.now,
+            kind: .consent, consent: FormConsentText(text: "Words.", asksSelfie: false)
+        )
+        let model = ConsentRecordViewModel(
+            clientID: UUID(), repository: FlakyHealthRepository(), consents: [peel], now: { TestClock.now }
+        )
+        model.chosenConsentID = peel.formID
+        #expect(model.chosenConsentID == peel.formID && model.offersConsents)
+        model.draft.kind = .healthForm
+        #expect(model.chosenConsentID == nil && !model.offersConsents, "a health form is never tied")
+    }
+
     // MARK: - Toasts (toasts.md 2.4, C35 to C37)
 
     @Test("A file the importer could not give is a problem toast; a save says Saved")

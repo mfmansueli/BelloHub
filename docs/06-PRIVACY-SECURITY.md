@@ -87,9 +87,12 @@ Question keys and answer value types are defined by the professional's `FormTemp
 
 That a given booking has a sealed form, its size class and time. State this honestly in the privacy policy (`LEGAL-REVIEW`). It does not learn any answer.
 
-### 3.7 Proposal, NOT BUILT: a health form link with the previous answers (W9, D253)
+### 3.7 A returning client's health form link: no previous answers by link (W9, D253, decided option 3)
 
-**Not built. Needs the owner's decision** (privacy and legal). The approved canvas (W9) shows a returning client's
+**Decided 2026-12-10: option (3).** The link of a client who gave a health form before opens an empty form that asks
+what changed since last time (the server learns only a flag, `update`, on the link: no date, no answer); the last
+answers are shown and confirmed only in person through "Update here" (D252). Nothing clinical leaves the iPhone. The
+analysis that led there stays below. The approved canvas (W9) shows a returning client's
 health form link opening with her last answers in place. Any version of that sends the client's earlier health answers
 **out** of the iPhone, which sections 1 to 3 do not allow today: clinical data lives only in the vault and arrives only
 through the inbound sealed mailbox. Today the prefill exists only in person ("Update here", D252: the client answers on
@@ -107,7 +110,7 @@ Options for the owner:
 2. **Key shown separately**: the link opens the form, and a short code she gives the client another way (said aloud,
    a second message) opens the previous answers. Splits the credential, but a second message in the same chat (and its
    backup) puts both halves together again; adds a step for the client.
-3. **No prefill by link** (recommended until decided): the link opens an empty form that asks only "what changed since
+3. **No prefill by link** (chosen): the link opens an empty form that asks only "what changed since
    last time"; the last answers are shown and confirmed only in person, through "Update here" (D252). Nothing clinical
    leaves the iPhone.
 

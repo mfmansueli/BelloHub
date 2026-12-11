@@ -1240,7 +1240,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 **Forms and consents (forms plan P1, 2026-12-09, D218 to D222).** More's row and the screen are "Forms and consents"
 (inline title). Top: "New form" and "New consent" side by side (`FormsCreateButtons`, secondary style, a lock without
-Pro) and the paper door under them (`IntelligenceButton` with the `apple.intelligence` symbol and name in the
+Pro) and the paper door under them (`IntelligenceButton` with a line of what it does, `formsStart.ownForm.detail`,
+and the `apple.intelligence` symbol and name in the
 IntelligencePalette gradient, only where available). Sections: health form, forms, consents, drafts, then the archive
 row; a consent row has the signature tile. No Send on the rows: every form, consent and the health form open one
 detail (F6) with Send as the one primary button, Usage (answered or signed, waiting, expired), then Edit and "See it as
@@ -1453,7 +1454,8 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 
 - **The cover.** `View.clientMode(_:onEnd:)` presents `ClientModeView` with `belloFullScreenCover`: no tab bar, no
   record, no sheet reachable. `ClientModeHeader` on the forms wash: "For Ana · Hand back at the end"
-  (`clientMode.header`, `Text(spoken:)`) and a `belloLink` "Hand back" (`clientMode.handBack`). Before the end Hand
+  (`clientMode.header`, `Text(spoken:)`), one line at every size ("For Ana", `clientMode.header.short`, when the
+  sentence does not fit; D265) and a `belloLink` "Hand back" (`clientMode.handBack`). The end screen has no bar. Before the end Hand
   back asks first (a confirmation dialog, "What Ana did is not kept."); at the end it asks her Face ID at once. When
   something was filed, her app comes back with the toast "Kept in Ana's record".
 - **A form** (F9b to F9d, `ClientModeQuestionView`): one question per screen, a progress bar, "Part 1 of 2 · About
@@ -1462,8 +1464,8 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   buttons, or a name field plus the signature row). The floating dock holds Continue / Finish (`.belloPrimary`) and
   Back; a missing answer says why under the question (`clientMode.problem`).
 - **A consent** (F9e, `ClientModeConsentView`): version eyebrow, title, her words in a card or her document's pages
-  with "Initial" under each (secondary, then a green "Initialled"), `TickBoxRow` "I have read and agree", her
-  image-use tick "(optional)", the full name, and `ClientModeSignatureRow` ("Signature and selfie", a row with a
+  with "Initial" under each (secondary, then a green "Initialled"), one card holding `TickBoxRow` "I have read and
+  agree" and her image-use tick "(optional)" at body size (`isProminent`), the full name, and `ClientModeSignatureRow` ("Signature and selfie", a row with a
   chevron; once done, the signature on paper and the selfie as thumbnails with Redo each). "Sign" in the dock stays
   dimmed with one footnote "Missing: your full name and your signature." (`clientMode.missing`).
 - **The signature** (F9e-assinar, `ClientModeSignatureView` + `SignaturePad`): its own screen, landscape-only
@@ -1491,13 +1493,14 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
 ### Forms P9: the canvas items left for later (D250 to D255)
 
 - **Send several from the record (F8a, D250).** From a client's record the send sheet is "Send to Ana" with one
-  section, "What" (`formSend.batch`): a native list with check marks (`ChoiceMark`, rows
-  `formSend.choice.<health|id>`, the same ids as the one-form list). The health form and the chosen service's
+  section, "What" (`formSend.batch`): a native list, each row led by its kind's tile (shield, signature, document) and
+  ending in a check when ticked (rows `formSend.choice.<health|id>`, the same ids as the one-form list; D264).
+  "Ask for a signature" opens the same sheet with her consents only. The health form and the chosen service's
   suggested consent start ticked when `BeforeVisitCare` says they need action ("Suggested · …" in the row's detail)
   and show alone; a row she unticks stays. "Other" (`formSend.batch.other`) opens the whole list of the one-form
   sheet, with ticks: "Recently sent", "All", search on a long list and "Or create one now" (a form made there comes
-  back ticked). With nothing to tick at the start the whole list shows at once. The visit row, the message preview (one greeting, then one line per item with its link)
-  and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
+  back ticked). With nothing to tick at the start the whole list shows at once. The visit row, one line "The message
+  opens ready in the client's chat. You can still change it there." (`formSend.batch.messageNote`, no bubble) and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
   Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status (an
   open link shown instead of a second one). With several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
   `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.
@@ -2115,8 +2118,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   installed, Google Maps and Waze (`appointment.visitAddress.map.<app>`).
 - **Health form next step (A30, D237).** `HealthFormNextStepCard` (`Screens/Shared/FormLink`): "Next step" in
   `metaStrong`/`ink2`, "Send the health form so {name} can answer before the visit.", then "Send health form"
-  (`belloSecondary`, `document` icon) and "Later" (`belloTertiary`) in a `FittingRow`. On 2.10 under the next steps
-  once a new client's request is accepted (`bookingRequest.healthFormNext.*`), and on a just-saved client's record
+  (`belloSecondary`, `document` icon) and "Later" (`belloTertiary`) in a `FittingRow`. On 2.10 right under the
+  client and its notices, Send as `belloPrimary` (the answer bar is gone), once a new client's request is accepted (`bookingRequest.healthFormNext.*`), and on a just-saved client's record
   under the cover actions (`clientProfile.healthFormNext.*`). Send opens the message sheet's health form.
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
@@ -2187,7 +2190,8 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **Signed paper** (`ConsentRecordSheet`, D188 H2.4): the paper first as three tiles under "The paper or file"
   (`PaperSourcePicker`: Scan, Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
   title on the iPhone (Vision, `PaperTitleRules`, no AI) with "Taken from the scan. Check that it's right." under it; then kind,
-  name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
+  "Which consent" (`consent.whichPicker`, her consents, D263: tied, it counts in "Before you start" and the Signed
+  switch goes), name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
 - **File** (`ClientFileSheet`, `clientFile.*`): the same three tiles, "What it is" chips (Test results, Doctor's
   report, Prescription, her professions' `fileSuggestions`, Other; the same words show once), name, date. Kept at once; a file the client sent waits in
   To see until opened.
@@ -2934,6 +2938,7 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
   Undo and Clear all sit under it, and the page does not scroll under the finger.
 - **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch.
+  `isProminent` (a consent's ticks in client mode) sets the sentence at body size in ink.
   `PhotoPermissionRow` (`Screens/Shared/PhotoPermission`) is that box with the permission sentence, the one the post
   editor and the photo viewer both show. Ticked once and remembered for both (`DefaultsKey.photoPostPermission`, gone
   with the account). It never blocks Share.

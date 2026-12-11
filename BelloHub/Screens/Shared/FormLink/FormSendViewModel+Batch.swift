@@ -49,18 +49,6 @@ extension FormSendViewModel {
     /// The dock's button does something: several to send, or the one link to make.
     var canPressSend: Bool { isBatch ? canSendBatch : canCreateLink }
 
-    /// The message before its links, as the client will read it.
-    var batchPreview: String? {
-        guard let client, !batchSending.isEmpty else { return nil }
-        return FormLinkMessage.several(
-            clientName: client.name, professionalName: professionalName,
-            items: batchSending.map { FormLinkMessage.Item(
-                title: $0.title ?? "", isHealth: $0.target.isHealth, isConsent: $0.isConsent
-            ) },
-            localization: messageLocalization
-        )
-    }
-
     // MARK: - Ticking
 
     /// One that needs Pro explains itself at once (12D) and stays unticked.

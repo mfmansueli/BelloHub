@@ -17,6 +17,10 @@ struct ConsentRecordDraft: Equatable, Sendable {
     var document: ConsentDocument?
     /// The visit the document belongs to, if she tied it to one.
     var recordID: UUID?
+    /// Which of her consents this paper is (A21b, #2) and its version then: tied to one, the paper counts as signed in
+    /// "Before you start" (`BeforeVisitCare`) like a signature by link or here.
+    var consentFormID: UUID?
+    var textVersion: Int?
 
     init(kind: ConsentKind = .treatment, signedAt: Date) {
         self.kind = kind

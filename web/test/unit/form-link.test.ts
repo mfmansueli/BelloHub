@@ -145,6 +145,26 @@ describe('the client: getFormLinkContext and a sealed answer through a link', ()
     expect(sent).toEqual([['envelope', 'link', 'token'], ['envelope', 'token']]);
   });
 
+  it('says update only on a returning client health link (W9, D253 option 3)', async () => {
+    const answer = (update: boolean) =>
+      createApi({
+        call: (name) => {
+          if (name === 'getPublicPage') {
+            return Promise.resolve({ profile: makeProfile(), intakeAvailable: true, features: { whatsAppAutomation: false, smsCallingCodes: [] }, serverTime: 'x' });
+          }
+          return Promise.resolve({
+            linkId: 'link-1', slug: 'maria', professional: { displayName: 'Maria Beauty' }, inboxKey: { keyId: 'k', alg: 'hpke-v1', pub: 'q' },
+            expiresAt: '2026-12-30T00:00:00.000Z', answered: false,
+            content: { kind: 'health', formVersion: 2, template: { questions: [] }, ...(update ? { update: true } : {}) },
+          });
+        },
+      }).getFormLinkContext('T');
+    const returning = await answer(true);
+    const first = await answer(false);
+    expect(returning.content.kind === 'health' && returning.content.update).toBe(true);
+    expect(first.content.kind === 'health' && first.content.update).toBeUndefined();
+  });
+
   it('sealAndSend passes the link on to every send', async () => {
     const links: unknown[] = [];
     const key = { keyId: 'k', alg: 'hpke-v1' as const, pub: 'p' };

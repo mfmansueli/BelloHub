@@ -12,6 +12,8 @@ import SwiftUI
 struct IntelligenceButtonLabel: View {
     /// The words of the button, already in the screen's language, so their longest word can be measured.
     let title: String
+    /// What the door does, one line under the title (F1, #15).
+    var detail: String?
     var icon: Icon = .scan
     var area: IconTile.Area = .forms
     /// The iPhone has Apple Intelligence on: the name shows.
@@ -52,6 +54,12 @@ struct IntelligenceButtonLabel: View {
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            if let detail {
+                Text(verbatim: detail)
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if showsIntelligence {
                 // A product name, the same in every language, after the system's symbol for it. The symbol only
                 // repeats the name, so VoiceOver reads the name once.

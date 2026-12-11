@@ -47,11 +47,11 @@ struct FormSendBatchRulesTests {
         FormSendBatchRules.isBatch(context: context, purpose: purpose, linkID: link, formID: form, healthChosen: health)
     }
 
-    @Test("Only the record's own Send, with nothing chosen beforehand, sends several")
+    @Test("Only the record's own Send or Ask for a signature, with nothing chosen beforehand, sends several")
     func batchOnlyFromRecord() {
         #expect(batch())
         #expect(!batch(.forms))
-        #expect(!batch(.record, .signature))
+        #expect(batch(.record, .signature), "Ask for a signature is the same sheet, her consents only (#5)")
         #expect(!batch(link: UUID()))
         #expect(!batch(form: UUID()))
         #expect(!batch(health: true))

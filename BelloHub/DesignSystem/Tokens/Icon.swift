@@ -52,6 +52,8 @@ enum Icon: String, CaseIterable {
     case mic = "mic"
     case link = "link"
     case phone = "phone"
+    /// Done here, on her iPhone (client mode: "Sign here", "Update here").
+    case iPhone = "iphone"
     case chat = "bubble.left"
     case clock = "clock"
     /// A row that can be dragged to another place in its list.

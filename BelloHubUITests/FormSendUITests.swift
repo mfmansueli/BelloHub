@@ -19,7 +19,8 @@ final class FormSendUITests: XCTestCase {
     func testCreateCopyAndTurnOffHealthFormLink() {
         let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
         XCTAssertTrue(app.element("formSend.notice").exists)
-        XCTAssertTrue(app.element("formSend.message").exists, "the message shows before the link")
+        // From the record the sheet is the tick list (D250): one line says the message opens ready in her chat (D264).
+        XCTAssertTrue(app.element("formSend.batch.messageNote").exists, "no line about the message before the link")
         app.createFormLink()
         let url = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '/f/'")).firstMatch
         XCTAssertTrue(url.waitToExist(timeout: 10), "the link's address shows in full")
@@ -153,7 +154,9 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(health.isSelected, "the due health form does not start ticked")
         XCTAssertTrue(consent.isSelected, "the suggested consent does not start ticked")
         XCTAssertTrue(consent.label.contains("Suggested"), consent.label)
-        XCTAssertTrue(app.element("formSend.message").exists, "no message before the links")
+        // D264: one line says the message opens ready in her chat; no bubble between the list and Send.
+        XCTAssertTrue(app.element("formSend.batch.messageNote").exists, "no line about the message")
+        XCTAssertFalse(app.element("formSend.message").exists, "the message bubble is back")
         app.tapButton("formSend.batch.other")
         XCTAssertTrue(app.buttons["formSend.create.blank"].waitToExist(timeout: 5) || app.scrollUntilExists(
             app.buttons["formSend.create.blank"]
