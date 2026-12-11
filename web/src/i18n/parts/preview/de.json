@@ -1,8 +1,8 @@
 {
   "pv.banner": "Vorschau: Von hier aus wird nichts gebucht.",
   "pv.end.back": "Zurück zur Seite",
-  "pv.end.text": "Das ist eine Vorschau: Es wird nichts gebucht und niemand benachrichtigt.",
+  "pv.end.text": "Die Uhrzeit bleibt frei und niemand wird benachrichtigt.",
   "pv.end.title": "Danach gibt die Kundschaft ihre Daten ein",
-  "pv.ended.text": "Öffnen Sie sie erneut in der App, um Ihre Seite so zu sehen, wie sie jetzt ist.",
+  "pv.ended.text": "In der App erneut öffnen, um die aktuelle Seite zu sehen.",
   "pv.ended.title": "Diese Vorschau ist abgelaufen"
 }
