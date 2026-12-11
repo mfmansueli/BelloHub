@@ -80,7 +80,6 @@ private struct SavedOptionEditing: ViewModifier {
         Binding(get: { deleting.map(RemovalRequest.delete) }, set: { deleting = $0?.item })
     }
 
-
     private func rename() {
         guard let option = renaming, let viewModel, !isSaving else { return }
         let typed = name
