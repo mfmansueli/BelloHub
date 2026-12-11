@@ -88,7 +88,7 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiRecordSetup", "full"]) { screen in
             screen.settings("more.productsRow")
             screen.tap(prefix: "recordTemplate.field.esthetician.products")
-            screen.shot("MR-S1", "fieldEditor.products.addButton")
+            screen.shot("MR-S1", bringing: "fieldEditor.products.addButton")
         }
         walk(Self.more + ["-uiRecordSetup", "thingOff"]) { screen in
             screen.settings("more.recordFieldsRow")
@@ -105,6 +105,7 @@ extension PrototypeShotsUITests {
             screen.shot("CV-CL3-lines", bringing: "newClient.fieldLines")
         }
         walkProfile(["-uiRecordSetup", "full"]) { screen in
+            guard screen.segment("clientRecord.sections", 2) else { return }
             screen.shot("MR-O10", bringing: "clientRecord.editWhatToRecord")
             screen.tap("clientRecord.editWhatToRecord")
             screen.shot("MR-O10-sheet", "recordTemplate.tabs")

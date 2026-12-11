@@ -45,7 +45,9 @@ struct ScriptedRecordStructuring: RecordStructuring {
             let suffix = field.key.split(separator: ".").last.map(String.init) ?? field.key
             if let answer = answers[suffix] { values[field.key] = answer }
         }
-        if let choice = fields.first(where: { $0.kind == .choice }) { values[choice.key] = "Neck" }
+        if let choice = fields.first(where: { $0.kind == .choice || $0.kind == .multiChoice }) {
+            values[choice.key] = "Neck"
+        }
         return StructuredRecordDraft(values: values, summary: nil)
     }
 
