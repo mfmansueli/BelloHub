@@ -21,8 +21,8 @@ struct PatchTestSheet: View {
         NavigationStack {
             form
                 .navigationTitle(Text(viewModel.isEditing ? "patch.edit.title" : "health.patch.record"))
-                .navigationSubtitle(Text("health.private"))
                 .navigationBarTitleDisplayMode(.inline)
+                .navigationSubtitle(Text("health.private"))
                 .editorToolbar(
                     hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, idPrefix: "patch",
                     onSave: viewModel.save

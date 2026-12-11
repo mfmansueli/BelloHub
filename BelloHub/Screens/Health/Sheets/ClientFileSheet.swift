@@ -18,8 +18,8 @@ struct ClientFileSheet: View {
         NavigationStack {
             form
                 .navigationTitle(Text(viewModel.isEditing ? "clientFile.title.edit" : "clientFile.title"))
-                .navigationSubtitle(Text("clientFile.subtitle"))
                 .navigationBarTitleDisplayMode(.inline)
+                .navigationSubtitle(Text("clientFile.subtitle"))
                 .editorToolbar(
                     hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, idPrefix: "clientFile",
                     onSave: viewModel.save

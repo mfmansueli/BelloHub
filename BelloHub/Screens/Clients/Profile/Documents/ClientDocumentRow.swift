@@ -7,8 +7,9 @@ import SwiftUI
 
 /// One document of the client (A23a, CV-DO1): its kind's icon (D188 H3), what it is and one line that says how it came
 /// (`ClientDocumentWording`). On file no row has a chip (#11); a dot on the icon marks what came and is not opened.
-/// A waiting link has its one action at its end: "Remind" while it opens, "Send again" with the Expired chip once it
-/// ended. One element for VoiceOver; the end action is its custom action too.
+/// A waiting link has its one action at its end: "Remind" while it opens, "Send again" once it ended, its line saying
+/// "Expired <day>" (no chip: the line already says it, and the chip broke its word beside the end at large text).
+/// One element for VoiceOver; the end action is its custom action too.
 struct ClientDocumentRow: View {
     /// The action at the end of a waiting link's row.
     enum End {
@@ -55,8 +56,6 @@ struct ClientDocumentRow: View {
                     }
             } details: {
                 Text(spoken: line, locale: locale)
-            } badges: {
-                if case .sendAgain? = end { FormLinkStatusChip(status: .expired) }
             }
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
