@@ -12,7 +12,7 @@ help her with facts.
 |---|---|---|
 | Firebase (Firestore, Storage, Functions logs) | Operational data (class O): client name, phone, optional email, service, time, status, policies, availability, push tokens, account ids, registration counters; sealed envelopes | Names and phones and booking facts of clients; **no health data in readable form**: envelopes are HPKE-sealed to the professional's key and the server never had the key |
 | Public pages (`publicProfiles`) | What she chose to publish (class P) | Already public |
-| Her iPhone and its backup (a computer, or iCloud Backup) | Records, photos, health forms, notes (class S), encrypted by the app (D26); no CloudKit copy while iCloud sync is off (D2) | Only a lost and unlocked phone, or her Apple Account taken over together with its iCloud Keychain (where the vault key lives, D63) and an iCloud Backup: the server side cannot leak it |
+| Her iPhone, its backup (a computer, or iCloud Backup) and her iCloud copy (D102) | Records, photos, health forms, notes (class S), sealed by the app (D26); the CloudKit copy in her private database also has its columns end-to-end encrypted (docs/06 §4.5) | Only a lost and unlocked phone, her Apple Account taken over together with its iCloud Keychain (where the vault key lives, D63), or her vault key reaching a device that is not hers (§4, multi-device): the server side cannot leak it |
 | Email provider (Resend) | Booking emails: what, when, link, rules | Booking facts and client email addresses |
 | App Store / Apple | Subscription status | Apple's own process |
 
@@ -45,10 +45,31 @@ help her with facts.
   (`PublishFailure.keyMismatch`, docs/06 §3.2), and Privacy shows the form key she can compare with the page.
 - **Delete a client's server data** ("Delete data" in the client's edit screen) or **her whole account** (More >
   Account > Delete account): both reach the server through the functions and are idempotent.
-- **Sign out on every device** by deleting the Firebase Auth user's refresh tokens (console), then she signs in again.
-- A lost iPhone: Find My and erase; her records come back on a new iPhone from her last iPhone backup, and the vault key
-  arrives with iCloud Keychain on the same Apple Account; the backup words are needed only when Keychain is off or the
-  Apple Account changed (D63). Without a backup the records of the lost iPhone are gone (no CloudKit copy while sync is off).
+- **Sign out on every device**: revoke her refresh tokens (Admin SDK `auth.revokeRefreshTokens(uid)` from a one-off
+  script; the console has no button for it, but "Disable account" there stops new tokens too, undo it once she is
+  back), then she signs in again. An ID token already issued keeps working for up to an hour, because the functions
+  and the rules do not check revocation; a key change (`updateInboxKey`, `setSeedFingerprint` replace) already needs
+  a sign-in of the last 5 minutes (D347).
+- A lost iPhone: Find My and erase; her records come back on a new iPhone from her iCloud copy (D102) or her last iPhone
+  backup, and the vault key arrives with iCloud Keychain on the same Apple Account. When Keychain is off or the Apple
+  Account changed: an approval from another of her devices or her recovery key in Passwords (multi-device step 6,
+  docs/06 §4.6); without either, the records cannot be opened, by design (D61, D203).
+- **Her vault key may have reached a device that is not hers** (multi-device step 6, docs/06 §4.6). Signs: she says she
+  approved a device she does not know or compared numbers that differed; a device in her list she does not know; audit
+  events `keyRequestApproved`, `seedFingerprintChanged` or `deviceRemoved` (no values) at times she was not using
+  the app. Steps:
+  1. She removes every device she does not know (Privacy and security > Devices); its open key requests close with it.
+  2. Revoke her sessions (the bullet above): a session is what reaches her mailbox and her device list.
+  3. What that seed opens: the sealed envelopes still in her mailbox (at most 30 days, and every inbox key derives
+     from the seed, so Replace form key does **not** help: the next generation comes from the same seed), her iCloud
+     copy only together with her Apple Account, and an iPhone backup only together with that backup. Our server holds
+     no record. Tell her that plainly (§3, template: facts only).
+  4. A new key is not a fix today: "Start with a new key" (K23) leaves what the old key sealed unreadable for her too,
+     and nothing re-seals the vault under a new key (D342). If an incident ever needs it, re-sealing is new work for
+     the owners to decide; until then the containment is steps 1-2 and her Apple Account (a new password, signing out
+     the devices she does not know in Settings > Apple Account).
+  5. If the cause was a defect (two different numbers that matched, an approval without Face ID, a removed device
+     that still got an envelope), the post-mortem (§5) names the test that now covers it.
 
 ## 5. Afterwards
 
