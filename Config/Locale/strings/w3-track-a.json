@@ -81,18 +81,18 @@
   [
    "bookingSettings.fullPreview.failed",
    "MR-BB11. Full-page preview: shown instead of the page when the preview could not be created (not a connection problem); Try again under it.",
-   "Couldn't open the whole page. Try again in a moment.",
-   "Não deu para abrir a página inteira. Tente de novo daqui a pouco.",
-   "Não foi possível abrir a página inteira. Tente novamente daqui a pouco.",
-   "No se pudo abrir la página completa. Intenta de nuevo en un momento.",
-   "No se ha podido abrir la página completa. Inténtalo de nuevo en un momento.",
-   "Non è stato possibile aprire la pagina intera. Riprova tra poco.",
-   "Impossible d'ouvrir la page entière. Réessayez dans un instant.",
-   "Die ganze Seite ließ sich nicht öffnen. Versuch es gleich noch mal.",
-   "Sayfanın tamamı açılamadı. Birazdan tekrar deneyin.",
-   "Halaman lengkap tidak bisa dibuka. Coba lagi sebentar lagi.",
-   "पूरा पेज नहीं खुल सका। थोड़ी देर में फिर से कोशिश करें।",
-   "تعذّر فتح الصفحة كاملة. يُرجى المحاولة بعد قليل."
+   "Couldn't open the whole page right now.",
+   "Não deu para abrir a página inteira agora.",
+   "Não foi possível abrir a página inteira agora.",
+   "No se pudo abrir la página completa en este momento.",
+   "No se ha podido abrir la página completa en este momento.",
+   "Impossibile aprire la pagina intera in questo momento.",
+   "Impossible d'ouvrir la page complète pour le moment.",
+   "Die ganze Seite lässt sich gerade nicht öffnen.",
+   "Sayfanın tamamı şu anda açılamıyor.",
+   "Halaman lengkap tidak bisa dibuka saat ini.",
+   "पूरा पेज अभी नहीं खुल सका।",
+   "تعذّر فتح الصفحة كاملة الآن."
   ]
  ]
 }

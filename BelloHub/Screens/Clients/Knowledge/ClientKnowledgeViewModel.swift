@@ -183,26 +183,8 @@ final class ClientKnowledgeViewModel {
         errorMessage = nil
     }
 
-    /// "Save it for next time" in the add sheet: the entry is in the list either way; only the catalog copy can fail,
-    /// and then the toast says so (C18), because the sheet that asked is already gone.
-    func saveOption(_ name: String, to context: OptionContext, in options: OptionCatalogService) {
-        Task {
-            do {
-                _ = try await options.add(name, to: context)
-            } catch {
-                toasts?.show(Self.optionFailedText, kind: .problem)
-            }
-        }
-    }
-
     static var savedText: String {
         String(interface: LocalizedStringResource("toast.clients.saved", defaultValue: "Saved"))
-    }
-
-    static var optionFailedText: String {
-        String(interface: LocalizedStringResource(
-            "toast.clients.optionFailed", defaultValue: "Couldn't save it for next time"
-        ))
     }
 
     // MARK: - Private

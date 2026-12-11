@@ -7,7 +7,7 @@ import Foundation
 
 /// The answers one field of her template offers, as "Respostas salvas" and the field editor change them (D130): add,
 /// rename, reorder, archive, restore and delete. Pure functions from one `RecordTemplate` to the next; the one owner of
-/// these rules, read by `SavedAnswersViewModel` and `RecordTemplateViewModel`.
+/// these rules, read by `RecordTemplateViewModel` and the visit form.
 ///
 /// A written field's answers are its quick answers (`RecordFieldSetting.quickAnswers`): the profession's until she
 /// changes one, hers after (`replacesCatalogAnswers`). A choice field's answers are its options, and a choice needs at

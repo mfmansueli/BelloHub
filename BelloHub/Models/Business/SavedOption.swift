@@ -13,7 +13,7 @@ struct SavedOption: Identifiable, Hashable, Codable, Sendable, Positioned {
     var context: OptionContext
     var name: String
     var position: Int
-    /// Archived options are no longer offered; they stay listed in Personalization to restore.
+    /// Archived options are no longer offered; they stay listed in their thing's sheet in What to record to restore.
     var isArchived: Bool
     var createdAt: Date
 

@@ -12,7 +12,7 @@ import Foundation
 enum TreatmentOptionOwner: Equatable, Sendable {
     /// A product of her list (Products).
     case product(Product)
-    /// One of her saved words: a technique, a reaction, an aftercare line (Personalization).
+    /// One of her saved words: a technique, a reaction, an aftercare line (What to record).
     case saved(SavedOption)
     /// A quick answer of this written field in her template (Record fields → Suggested answers).
     case answer(RecordFieldSetting)

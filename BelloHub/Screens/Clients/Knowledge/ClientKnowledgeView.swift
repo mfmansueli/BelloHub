@@ -7,9 +7,10 @@ import SwiftUI
 
 /// 4.4 ClientKnowledge, the lists of About (the approved prototype's editor, owner 2026-11-30, IMG_7885): allergies,
 /// sensitivities, preferences and recurring requests, each one a list: her saved answers, the ones on this client
-/// chosen with a check, and "New option" at the end, which asks for a word and keeps it in her Saved
-/// answers (the kit's `OptionCheckList`, D126). One way to add: no separate text field or pushed list. A word on this
-/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until
+/// chosen with a check, and "New option" at the end, which asks for a word for this client only (D297: a word about
+/// one client becomes a suggestion in What to record, not here) (the kit's `OptionCheckList`, D126). One way to
+/// add: no separate text field or pushed list. A word on this client that is not among her saved answers still
+/// shows, chosen, so tapping it removes it. Nothing is saved until
 /// Done. The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
@@ -19,7 +20,7 @@ struct ClientKnowledgeView: View {
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
     /// Her saved words' rename and delete from a long press on a word (D137, the kit's `savedOptionEditing`).
-    @State private var savedWords: PersonalizationViewModel?
+    @State private var savedWords: SavedWordsViewModel?
     @State private var renaming: SavedOption?
     @State private var deleting: SavedOption?
     /// The list whose saved words are pushed (D108).
@@ -65,7 +66,7 @@ struct ClientKnowledgeView: View {
             .task {
                 await options?.loadIfNeeded()
                 if savedWords == nil, let options {
-                    savedWords = PersonalizationViewModel(options: options, toasts: nil)
+                    savedWords = SavedWordsViewModel(options: options, toasts: nil)
                 }
             }
             .savedOptionEditing(
@@ -165,12 +166,9 @@ struct ClientKnowledgeView: View {
                 onDelete: { deleting = savedOption($0, in: section) }
             ),
             newOption: OptionCheckList.NewOption(
-                sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
+                sheetTitle: Text(section.title), existing: saved,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
-            ) { name, save in
-                viewModel.add(name, to: section)
-                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
-            }
+            ) { name, _ in viewModel.add(name, to: section) }
         )
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")

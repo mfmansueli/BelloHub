@@ -13,11 +13,23 @@ import Foundation
 /// the existing one, never a second (`OptionNameRules`). A save for reuse that fails says so (`Failure.reuse`,
 /// WORK-19): the answer stays in this visit, only the list did not keep it.
 extension TreatmentFlowViewModel {
-    /// The quick answers a written field offers: her profession's (or her template's) first, then the ones she saved
-    /// for this kind of answer (techniques, reactions, aftercare), each once.
+    /// The quick answers a written field offers: one list per thing (D292). A field of her template offers its own
+    /// (`field.tags`); the reaction and the aftercare offer her saved words, plus her profession's until she changed
+    /// that list in What to record (`ThingSuggestionRules`).
+    /// Words she added for this visit only lead the list (D297).
     func quickTags(for field: TreatmentFormField) -> [String] {
-        let saved = savedContext(for: field).map { options?.names(in: $0) ?? [] } ?? []
-        return OptionNameRules.unique(field.tags + saved)
+        let suggested = suggestedTags(for: field)
+        let mine = (newWords.words[field.key] ?? []).filter { OptionNameRules.match($0, in: suggested) == nil }
+        return mine + suggested
+    }
+
+    /// The field's one list of suggestions, without this visit's own words.
+    private func suggestedTags(for field: TreatmentFormField) -> [String] {
+        guard let context = savedContext(for: field) else { return field.tags }
+        let saved = options?.options(in: context, includingArchived: true) ?? []
+        return ThingSuggestionRules.active(
+            saved: saved, professionWords: field.tags, isOwned: profile.template?.owns(context) ?? false
+        )
     }
 
     /// Her product list first, then the products and actives her profession uses most.
@@ -33,7 +45,13 @@ extension TreatmentFlowViewModel {
         if OptionNameRules.match(name, in: TreatmentAnswerFormat.textLines(current)) == nil {
             set(current.isEmpty ? name : current + "\n" + name, for: field.key)
         }
-        guard save else { return }
+        guard save else {
+            if OptionNameRules.match(name, in: quickTags(for: field)) == nil {
+                newWords.words[field.key, default: []].append(name)
+            }
+            offer(name, field: field, among: suggestedTags(for: field))
+            return
+        }
         if let context = savedContext(for: field) {
             guard let options else {
                 // W46: her saved options are not reachable here; this used to do nothing.
@@ -53,6 +71,24 @@ extension TreatmentFlowViewModel {
         }
     }
 
+    /// "Save to suggestions" under a new word (MR-C16): the word joins the thing's one list, then the offer goes.
+    func saveOfferedSuggestion() {
+        guard let offer = newWords.offer,
+              let field = fields.first(where: { $0.key == offer.fieldKey }) else { return }
+        newWords.offer = nil
+        switch field.input {
+        case .products: addProduct(offer.word, save: true, fieldKey: field.key)
+        case .choice, .multiChoice: addChoice(offer.word, save: true, field: field)
+        default: addTag(offer.word, save: true, field: field)
+        }
+    }
+
+    /// Offers a word that the field does not suggest yet; one offer at a time, the newest.
+    private func offer(_ name: String, field: TreatmentFormField, among suggestions: [String]) {
+        guard OptionNameRules.match(name, in: suggestions) == nil else { return }
+        newWords.offer = VisitNewWords.Offer(fieldKey: field.key, word: name)
+    }
+
     /// A quick answer tapped again: its line leaves the field; what she typed around it stays.
     func removeTag(_ name: String, field: TreatmentFormField) {
         set(TreatmentOptionEdits.removing(name, from: draft.value(for: field.key), input: .text), for: field.key)
@@ -62,6 +98,9 @@ extension TreatmentFlowViewModel {
     func addProduct(_ name: String, save: Bool, fieldKey: String) {
         set(TreatmentAnswerFormat.join(TreatmentAnswerFormat.adding(name, to: draft.lines(for: fieldKey))),
             for: fieldKey)
+        if !save, let field = fields.first(where: { $0.key == fieldKey }) {
+            offer(name, field: field, among: productSuggestions(for: field))
+        }
         guard save, OptionNameRules.match(name, in: productNames) == nil, let repository else { return }
         productNames.append(name)
         Task {
@@ -87,6 +126,8 @@ extension TreatmentFlowViewModel {
         default:
             set(name, for: field.key)
         }
+        if !save, case .choice(let own) = field.input { offer(name, field: field, among: own) }
+        if !save, case .multiChoice(let own) = field.input { offer(name, field: field, among: own) }
         guard save, var template = profile.template,
               let index = template.fields.firstIndex(where: { $0.key == field.key }),
               OptionNameRules.match(name, in: template.fields[index].options) == nil else { return }
@@ -95,11 +136,10 @@ extension TreatmentFlowViewModel {
         saveTemplate(template, keeping: name)
     }
 
-    /// Where a saved answer of this field lives when it is not her template's: the fields every visit has, and the
-    /// techniques, which she shares across professions.
+    /// Where a saved answer of this field lives when it is not her template's: the reaction and aftercare every visit
+    /// has. The technique is a field of her template, so its words live there (item 19, D292).
     func savedContext(for field: TreatmentFormField) -> OptionContext? {
         switch field.role {
-        case .technique: .technique
         case .reaction: .reaction
         case .aftercare where field.key == TreatmentFormField.aftercareKey: .aftercare
         default: nil
@@ -136,6 +176,7 @@ extension TreatmentFlowViewModel {
         default: []
         }
         let used = TreatmentAnswerFormat.items(draft.value(for: field.key))
-        return base + used.filter { OptionNameRules.match($0, in: base) == nil }
+        // A word new on this visit leads the list, so what she just added is in sight, not behind "All options".
+        return used.filter { OptionNameRules.match($0, in: base) == nil } + base
     }
 }

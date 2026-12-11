@@ -25,7 +25,7 @@ struct SetupFoldTests {
                 displayName: "Maria", regionCode: "BR", timeZoneID: "America/Sao_Paulo", currencyCode: "BRL",
                 appLocaleID: "pt-BR", createdAt: TestClock.now
             ),
-            services: services, tags: tags, template: RecordTemplate(fields: [], intake: [], updatedAt: TestClock.now)
+            services: services, tags: tags, template: RecordTemplate(fields: [], updatedAt: TestClock.now)
         )
     }
 

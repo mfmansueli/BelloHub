@@ -16,7 +16,7 @@ extension PrototypeShotsUITests {
     private func walkNewFields() {
         walkDay("today") { screen in
             guard screen.settings("more.recordFieldsRow") else { return }
-            screen.tap("recordTemplate.addClientFieldButton")
+            screen.tap("recordTemplate.addButton")
             fillChoice("Durante o atendimento", ["Prefere conversar", "Prefere silêncio"], screen)
             screen.shot("MA-107", "fieldEditor.saveButton")
             screen.tap("fieldEditor.saveButton")
@@ -29,7 +29,7 @@ extension PrototypeShotsUITests {
         }
         walkDay { screen in
             guard screen.settings("more.recordFieldsRow"), screen.segment("recordTemplate.tabs", 1) else { return }
-            screen.tap("recordTemplate.addFieldButton")
+            screen.tap("recordTemplate.addButton")
             screen.waits("fieldEditor.nameField")
             fillChoice("Tipo de extração", ["Manual", "Espátula ultrassônica"], screen)
             screen.shot("MA-128", "fieldEditor.saveButton")

@@ -40,7 +40,10 @@ extension RecordTemplateViewModel {
 
     /// The parts of the line under a field's name.
     func details(of field: RecordFieldSetting) -> [FieldDetail] {
-        FieldDetail.parts(of: field, answerCount: answers(of: field).count, services: servicesSummary(of: field))
+        FieldDetail.parts(
+            of: field, answerCount: answers(of: field).count, products: isProducts(field) ? productCount : 0,
+            services: servicesSummary(of: field)
+        )
     }
 
     /// "Only for Brow lamination, Lash lift", or nil when the field is asked for every service. Services that no

@@ -2594,7 +2594,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Booking request card (Alerts)**: "Not verified" and the expiry in its message.
 - **Home**: one booking request opens itself; pull to
   refresh also syncs the inbox and the mailbox.
-- **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
+- **Check-in card**: quotes the option the client tapped, in the web's words (Skin: “A bit irritated”); the fourth answer, “I want to talk to {name}”, reads “Wants to talk to you” (D281).
 - **Data request card**: "Received … · answer by …" only where the deadline is verified (D73: 15 days in Brazil, one
   month in the EU/EEA and the UK); for any other business country "Received … · answer as soon as you can", no date.
   The steps taken (export opened, data deleted, chat opened); "Tell {name}" (`.belloSecondary`, a WhatsApp chat with
@@ -3328,6 +3328,10 @@ Components.
 ### Track B: Record setup and options (W3)
 
 <!-- track B: begin. Only track B writes between these two lines. -->
+- **What to record** (D292–D295): two tabs (About the client · After the visit), Add in the toolbar, one row per thing (`TemplateFieldRow`: name, status line "Pick one · 4 suggestions · added by you", chevron only when the row opens a sheet), the app's own things among her fields, switched-off fields in their own section. First visit: one info notice (`recordField.firstTime`) until her first change.
+- **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Archive, long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
+- **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link) under New field and in each field's long press.
+- **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
 _Nothing yet._
 <!-- track B: end -->
 

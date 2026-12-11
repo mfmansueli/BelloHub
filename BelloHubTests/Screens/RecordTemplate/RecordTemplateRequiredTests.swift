@@ -76,8 +76,7 @@ struct RecordTemplateRequiredTests {
                 RecordFieldSetting(profession: .esthetician, key: "custom-e", customName: "Room", isOn: true),
                 RecordFieldSetting(profession: .esthetician, key: "custom-f", customName: "Pillow", isOn: true,
                                    isRequired: true)
-            ],
-            intake: [], updatedAt: TestClock.now
+            ], updatedAt: TestClock.now
         )
         let catalog = ProfessionCatalog(localization: "en", status: "needs_review", entries: [])
         func keys(_ service: UUID?) -> [String] {

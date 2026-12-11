@@ -1,5 +1,5 @@
 //
-//  SavedAnswerEditSheet.swift
+//  SuggestionEditSheet.swift
 //  BelloHub
 //
 
@@ -8,7 +8,7 @@ import SwiftUI
 /// "Editar opção" in "Respostas salvas" (D130): rename an answer, seeing the change before saving when records already
 /// use it ("Usada em 1 registro. Eles mantêm as palavras antigas."; 8L). Archive and Delete are on the list's row.
 /// Records keep the words they were written with whatever she does here.
-struct SavedAnswerEditSheet: View {
+struct SuggestionEditSheet: View {
     let listName: String
     let answer: String
     /// How many records (or clients) use it; nil while not known.
@@ -18,7 +18,6 @@ struct SavedAnswerEditSheet: View {
 
     @State private var name: String
     @State private var isSaving = false
-    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -54,24 +53,9 @@ struct SavedAnswerEditSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("savedAnswers.edit.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { if hasChange { asksDiscard = true } else { dismiss() } }
-                        .accessibilityIdentifier("savedAnswers.edit.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "savedAnswers.edit.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .sheetPrimaryAction(
-                Text("fieldEditor.save"), identifier: "personalization.renameSaveButton", isLoading: isSaving,
-                isEnabled: hasChange, action: save
-            )
+            .editorToolbar(hasChanges: hasChange, canSave: !isSaving, idPrefix: "savedAnswers.edit", onSave: save)
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(hasChange)
     }
 
     // MARK: - Parts
@@ -107,7 +91,7 @@ struct SavedAnswerEditSheet: View {
         if uses == 0 { return LocalizedStringResource("savedAnswers.usage.none").resolved(in: locale) }
         let resource: LocalizedStringResource = countsClients
             ? LocalizedStringResource("savedAnswers.usage.clients", defaultValue: "Used by \(uses) clients")
-            : LocalizedStringResource("savedAnswers.usage.records", defaultValue: "Used in \(uses) records")
+            : LocalizedStringResource("fieldEditor.suggestion.used", defaultValue: "Used in \(uses) records")
         return resource.resolved(in: locale)
     }
 

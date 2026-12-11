@@ -48,7 +48,6 @@ struct ProfessionCatalog: Sendable, Equatable {
             let categories: [ServiceCategorySuggestion]?
             let tags: [SuggestedTag]
             let fields: [SuggestedField]
-            let intake: [String]
             let reactionTags: [String]?
             let aftercareTags: [String]?
             let consentSelfie: String?
@@ -66,7 +65,7 @@ struct ProfessionCatalog: Sendable, Equatable {
             guard let id = ProfessionID(rawValue: raw.id) else { return nil }
             return ProfessionEntry(
                 id: id, name: raw.name, plural: raw.plural, categories: raw.categories ?? [], tags: raw.tags,
-                fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
+                fields: raw.fields,
                 reactionTags: raw.reactionTags ?? [], aftercareTags: raw.aftercareTags ?? [],
                 // A catalog written before D191 or 12.5 reads as no selfie and "clients"; an unknown value the same.
                 consentSelfie: raw.consentSelfie.flatMap(ConsentSelfieRule.init(rawValue:)) ?? .off,

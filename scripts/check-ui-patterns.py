@@ -142,8 +142,6 @@ ALERT_FAILURE_NOT_YET_MOVED = (
     "Screens/Clients/Knowledge/ClientKnowledgeView.swift",
     "Screens/Clients/Profile/ClientProfileView.swift",
     "Screens/Forms/Review/FormResponseReviewContentView.swift",
-    "Screens/Personalization/SavedAnswerListView.swift",
-    "Screens/Personalization/Sheets/SavedOptionEditing.swift",
 )
 # An editor's Cancel, its question and the swipe lock by hand (rule 26): `editorToolbar` owns all three (D271). The
 # editors that still build them, moved by their tracks; a sheet with its own header (SheetHeader) keeps its question.
@@ -168,7 +166,6 @@ EDITOR_BY_HAND_ALLOWED = (
     "Screens/Health/Sheets/ConsentRecordSheet.swift",
     "Screens/Health/Sheets/PatchTestSheet.swift",
     "Screens/LanguageRegion/LanguageRegionContentView.swift",
-    "Screens/Personalization/Sheets/SavedAnswerEditSheet.swift",
     "Screens/Products/Sheets/ProductEditorSheet.swift",
     "Screens/QuickReplies/Sheets/QuickReplyEditorSheet.swift",
     "Screens/Records/Export/ExportRecordContentView.swift",

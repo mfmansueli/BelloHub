@@ -5,22 +5,39 @@
 
 import Foundation
 
-/// "What do you want to remember about each client?": the fields of the treatment record and the intake items she
-/// switched on, per profession. One per vault. Stored in the clear (the field *names* are not clinical; what she
-/// writes in them is, and that lives sealed in `TreatmentRecord`).
+/// "What to record": the fields of the record she keeps per profession, and which of the app's own suggestion lists
+/// she made hers. One per vault. Stored in the clear (the field *names* and the profession's words are not clinical;
+/// what she writes about a client is, and that lives sealed in `TreatmentRecord` and `Client`). The words she saves
+/// for reactions, aftercare and the client's allergies, sensitivities, preferences and requests are sealed in
+/// `SavedOption`, never here (D292).
 struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
     static let singletonID = UUID(uuidString: "B3110000-0000-4000-8000-000000000002") ?? UUID()
 
     let id: UUID
     var fields: [RecordFieldSetting]
-    var intake: [IntakeSetting]
+    /// The app's own lists (reaction, aftercare) whose suggestions she changed: from then on they are only her saved
+    /// words, and the profession's words are no longer mixed in (`ThingSuggestionRules`). "Restore your profession's
+    /// suggestions" takes a list out again.
+    var ownedLists: [OptionContext]
     var updatedAt: Date
 
-    init(fields: [RecordFieldSetting], intake: [IntakeSetting], updatedAt: Date) {
+    init(fields: [RecordFieldSetting], ownedLists: [OptionContext] = [], updatedAt: Date) {
         self.id = Self.singletonID
         self.fields = fields
-        self.intake = intake
+        self.ownedLists = ownedLists
         self.updatedAt = updatedAt
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, fields, ownedLists, updatedAt
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        fields = try container.decode([RecordFieldSetting].self, forKey: .fields)
+        ownedLists = try container.decodeIfPresent([OptionContext].self, forKey: .ownedLists) ?? []
+        updatedAt = try container.decode(Date.self, forKey: .updatedAt)
     }
 
     /// The visit fields of one profession, in the catalog's order: what the treatment record asks. Client fields
@@ -49,8 +66,9 @@ struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
         fields(for: profession).filter(\.isOn).map(\.key)
     }
 
-    func isIntakeOn(_ item: IntakeItem, for profession: ProfessionID) -> Bool {
-        intake.first { $0.profession == profession && $0.item == item }?.isOn ?? false
+    /// Whether she made one of the app's own lists hers (`ownedLists`).
+    func owns(_ list: OptionContext) -> Bool {
+        ownedLists.contains(list)
     }
 
     /// Fields switched on and fields in total over `professions` ("7 of 8 on"). Fields of a profession she no longer

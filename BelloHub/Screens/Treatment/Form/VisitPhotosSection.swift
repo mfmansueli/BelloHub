@@ -109,13 +109,6 @@ struct VisitPhotosSection: View {
             .buttonStyle(.belloLink)
             .accessibilityLabel(Text("treatmentFlow.photos.library"))
             .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
-            if viewModel.registerOffer == .voiceAndManual, !viewModel.isLocked {
-                Button { viewModel.startListening() } label: {
-                    Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
-                }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("treatmentFlow.register.voiceButton")
-            }
             if firstEmpty == nil {
                 Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
                     Label { Text("treatmentFlow.photos.take") } icon: { Image(icon: .camera) }

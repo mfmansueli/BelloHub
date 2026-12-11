@@ -15,7 +15,7 @@ Track A drafted these in all 14 localizations; the copywriter and translator rev
 ## Changed values
 
 - `bookingPolicy.title`: es and es-MX "Cancelaciones e inasistencias", it "Disdette e assenze" (the drafts did not
-  fit the inline navigation title, `NavigationTitleFitTests`, 250 pt). Please confirm the words.
+  fit the inline navigation title, `NavigationTitleFitTests`, 250 pt). Copy pass 2026-12-11: es and es-MX confirmed (inasistencia is the es app short form, `noShowMark.title`); it is now "Annullamenti e assenze" (annullamenti as in `clientProfile.habits.cancelled`; the glossary note records the title form).
 
 ## Reused keys
 

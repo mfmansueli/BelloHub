@@ -19,7 +19,7 @@ struct ClientFieldRowsTests {
     }
 
     private func makeTemplate(_ fields: [RecordFieldSetting]) -> RecordTemplate {
-        RecordTemplate(fields: fields, intake: [], updatedAt: TestClock.now)
+        RecordTemplate(fields: fields, updatedAt: TestClock.now)
     }
 
     private func makeEntry(_ key: String, _ value: String) -> RecordFieldEntry {

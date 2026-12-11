@@ -102,11 +102,11 @@ final class EmptyStateReviewUITests: XCTestCase {
         save(app, run, "2-alerts")
     }
 
-    /// Products and Tags, each pushed from More (add-ons are a block of Services, D262, with no empty screen).
+    /// Tags, pushed from More (add-ons are a block of Services, D262, and products a field of What to record, D295:
+    /// neither has an empty screen).
     private func moreScreens(_ app: XCUIApplication, run: Run) {
         app.tab(4).tap()
         for (row, state, button, name) in [
-            ("more.productsRow", "products.empty", "products.empty.addButton", "3-products"),
             ("more.tagsRow", "tags.empty", "tags.empty.addButton", "4-tags")
         ] {
             let link = app.buttons[row]

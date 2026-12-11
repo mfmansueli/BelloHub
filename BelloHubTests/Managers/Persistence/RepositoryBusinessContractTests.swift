@@ -65,7 +65,7 @@ struct RepositoryBusinessContractTests {
                 RecordFieldSetting(profession: .esthetician, key: "est.skin", isOn: true),
                 RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: false)
             ],
-            intake: [IntakeSetting(profession: .esthetician, item: .healthHistory, isOn: true)],
+            ownedLists: [.reaction],
             updatedAt: TestClock.now
         )
 
@@ -73,7 +73,7 @@ struct RepositoryBusinessContractTests {
 
         let stored = try #require(try await repository.recordTemplate())
         #expect(stored.fields == template.fields)
-        #expect(stored.intake == template.intake)
+        #expect(stored.ownedLists == [.reaction])
         #expect(stored.fields[1].customName == "Mood")
     }
 
@@ -105,7 +105,7 @@ struct RepositoryBusinessContractTests {
         )
         let mine = RecordTemplate(
             fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)],
-            intake: [], updatedAt: TestClock.now
+            updatedAt: TestClock.now
         )
         try await repository.save(mine)
 
