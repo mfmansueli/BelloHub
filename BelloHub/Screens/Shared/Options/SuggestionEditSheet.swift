@@ -18,7 +18,6 @@ struct SuggestionEditSheet: View {
 
     @State private var name: String
     @State private var isSaving = false
-    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -54,24 +53,9 @@ struct SuggestionEditSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("savedAnswers.edit.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { if hasChange { asksDiscard = true } else { dismiss() } }
-                        .accessibilityIdentifier("savedAnswers.edit.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "savedAnswers.edit.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .sheetPrimaryAction(
-                Text("fieldEditor.save"), identifier: "personalization.renameSaveButton", isLoading: isSaving,
-                isEnabled: hasChange, action: save
-            )
+            .editorToolbar(hasChanges: hasChange, canSave: !isSaving, idPrefix: "savedAnswers.edit", onSave: save)
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(hasChange)
     }
 
     // MARK: - Parts

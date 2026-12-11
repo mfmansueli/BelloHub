@@ -32,7 +32,7 @@ extension PrototypeShotsUITests {
             screen.tap("recordTemplate.field.allergy")
             screen.shot("MA-44", "fieldEditor.preview")
             screen.tap("fieldEditor.suggestions.addButton")
-            screen.shot("MA-45", "fieldEditor.preview")
+            screen.shot("MA-45", "optionAdd.field")
         }
     }
 

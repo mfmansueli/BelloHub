@@ -75,12 +75,8 @@ final class ClientKitReviewUITests: XCTestCase {
                 _ = app.scrollUntilExists(allergies)
                 allergies.tap()
                 app.scrollToAndTap("fieldEditor.suggestions.addButton")
-                let alert = app.alerts.firstMatch
-                XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
-                // A SwiftUI alert's field is not reachable by type: a tap where it sits gives it the keyboard.
-                alert.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.43)).tap()
-                app.typeText("Niacinamida")
-                alert.buttons.element(boundBy: 1).tap()
+                app.type("Niacinamida", intoField: "optionAdd.field")
+                app.tapButton("optionAdd.confirm")
                 let option = app.buttons["fieldEditor.suggestion.Niacinamida"]
                 _ = option.waitToExist(timeout: 5)
                 option.tap()

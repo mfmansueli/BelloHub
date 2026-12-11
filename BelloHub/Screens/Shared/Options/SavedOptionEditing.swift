@@ -49,11 +49,7 @@ private struct SavedOptionEditing: ViewModifier {
                 identifier: "personalization.deleteConfirmButton",
                 onConfirm: { option, _ in delete(option) }
             )
-            .alert(Text("personalization.error.title"), isPresented: hasError) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text(verbatim: viewModel?.errorMessage ?? "")
-            }
+            .failureNotice(viewModel?.errorMessage, identifier: "personalization.error")
     }
 
     @ViewBuilder
@@ -84,12 +80,6 @@ private struct SavedOptionEditing: ViewModifier {
         Binding(get: { deleting.map(RemovalRequest.delete) }, set: { deleting = $0?.item })
     }
 
-    private var hasError: Binding<Bool> {
-        Binding(
-            get: { renaming == nil && viewModel?.errorMessage != nil },
-            set: { if !$0 { viewModel?.errorMessage = nil } }
-        )
-    }
 
     private func rename() {
         guard let option = renaming, let viewModel, !isSaving else { return }

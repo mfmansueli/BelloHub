@@ -68,7 +68,7 @@ extension BoardsRecordsUITests {
             screen.tap("recordTemplate.field.allergy")
             board("8K", screen, "fieldEditor.preview")
             screen.tap("fieldEditor.suggestions.addButton")
-            board("8L", screen, "fieldEditor.preview")
+            board("8L", screen, "optionAdd.field")
         }
         walk("fieldOff") { screen in
             guard openSection(2, of: "Marina", screen) else { return }

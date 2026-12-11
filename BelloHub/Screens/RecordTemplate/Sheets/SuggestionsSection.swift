@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// "Suggestions" in a thing's sheet (MR-C4, C8, C10, C11, C13): one list, in her order, each word with how many
-/// records use it, or "New" for one she just added. Add sits in the section's header and asks the word in the native
-/// alert; tapping a word renames it (the before → after sheet, `SuggestionEditSheet`); a swipe archives it, and the
+/// records use it, or "New" for one she just added. Add sits in the section's header and opens the kit's New option
+/// sheet; tapping a word renames it (the before → after sheet, `SuggestionEditSheet`); a swipe archives it, and the
 /// long press offers rename, archive, delete and the order. The archived words wait at the end with Restore. The rows
 /// are her draft until she taps Save in the corner; records keep the words they were written with.
 struct SuggestionsSection: View {
@@ -22,7 +22,6 @@ struct SuggestionsSection: View {
 
     @State private var initial: Set<String> = []
     @State private var isAdding = false
-    @State private var newWord = ""
     @State private var renaming: String?
     @Environment(\.locale) private var locale
 
@@ -50,7 +49,6 @@ struct SuggestionsSection: View {
                     "fieldEditor.suggestions.header", defaultValue: "Suggestions · \(active.count)"
                 )),
                 trailing: .action(Text("common.add"), identifier: "fieldEditor.suggestions.addButton") {
-                    newWord = ""
                     isAdding = true
                 },
                 placement: .inline
@@ -58,12 +56,9 @@ struct SuggestionsSection: View {
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
             // On the header, one view: on a Section, a List applies them to every row and the sheet glitched.
             .onAppear { if initial.isEmpty { initial = Set(active + archived) } }
-            .alert(Text("savedAnswers.new"), isPresented: $isAdding) {
-                TextField(text: $newWord) { Text("savedAnswers.edit.prompt") }
-                    .accessibilityIdentifier("fieldEditor.suggestions.newField")
-                Button("common.add", action: add)
-                    .accessibilityIdentifier("fieldEditor.suggestions.newSave")
-                Button("common.cancel", role: .cancel) {}
+            // The kit's New option sheet (D126): it offers the words she has as she types.
+            .belloSheet(isPresented: $isAdding) {
+                OptionAddSheet(title: Text(verbatim: name), existing: active + archived) { word, _ in add(word) }
             }
             .belloSheet(item: Binding(
                 get: { renaming.map(RenamedWord.init) }, set: { renaming = $0?.word }
@@ -147,8 +142,8 @@ struct SuggestionsSection: View {
 
     // MARK: - Changes (the draft only; Save writes)
 
-    private func add() {
-        let word = OnboardingRules.cleaned(newWord)
+    private func add(_ typed: String) {
+        let word = OnboardingRules.cleaned(typed)
         guard !word.isEmpty, word.count <= maxLength else { return }
         if let archivedMatch = OptionNameRules.match(word, in: archived) {
             restore(archivedMatch)

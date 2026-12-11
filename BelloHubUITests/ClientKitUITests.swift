@@ -38,18 +38,14 @@ final class ClientKitUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(allergies), "no Allergies in What to record")
         allergies.tap()
         app.scrollToAndTap("fieldEditor.suggestions.addButton")
-        let alert = app.alerts.firstMatch
-        XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
-        // The question's field is not reachable by type in a SwiftUI alert: a tap where it sits gives it the keyboard.
-        alert.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.43)).tap()
-        app.typeText("Kit Word UI")
-        alert.buttons.element(boundBy: 1).tap()
+        app.type("Kit Word UI", intoField: "optionAdd.field")
+        app.tapButton("optionAdd.confirm")
         let option = app.buttons["fieldEditor.suggestion.Kit Word UI"]
         XCTAssertTrue(option.waitToExist(timeout: 5), "the new word is not on the list")
         option.tap()
 
         // Nothing to confirm until the name changes; then the block shows the old and the new name.
-        let save = app.buttons["personalization.renameSaveButton"]
+        let save = app.buttons["savedAnswers.edit.saveButton"]
         XCTAssertTrue(save.waitToExist(timeout: 5), "no rename sheet")
         XCTAssertFalse(save.isEnabled, "Save before any change")
         XCTAssertFalse(app.element("beforeAfter").exists)

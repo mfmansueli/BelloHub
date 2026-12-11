@@ -20,7 +20,7 @@ extension ClientFlowsTourUITests {
         scrollShots(app, "personalization", pages: 2)
         if tap(app, "fieldEditor.suggestions.addButton") {
             shot(app, "personalization-add-option")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+            close(app)
         }
         app.terminate()
     }
