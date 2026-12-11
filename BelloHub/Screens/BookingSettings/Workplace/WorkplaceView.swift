@@ -118,14 +118,11 @@ struct WorkplaceView: View {
 
     private var visibilitySection: some View {
         SettingsSection(title: "workplace.section.visibility") {
-            ForEach(LocationVisibility.allCases) { option in
-                ChoiceCard(
-                    title: String(localized: option.title.localized(in: locale)),
-                    subtitle: String(localized: option.detail.localized(in: locale)),
-                    isSelected: viewModel.visibility == option,
-                    identifier: "workplace.visibility.\(option.rawValue)"
-                ) { viewModel.visibility = option }
-            }
+            InlineChoiceList(
+                options: LocationVisibility.allCases, isSelected: { $0 == viewModel.visibility },
+                title: { Text($0.title.localized(in: locale)) }, subtitle: { Text($0.detail.localized(in: locale)) },
+                identifier: { "workplace.visibility.\($0.rawValue)" }, onSelect: { viewModel.visibility = $0 }
+            )
         }
     }
 

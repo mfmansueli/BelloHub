@@ -39,4 +39,30 @@ describe('freeSlots mirrors the iOS FreeSlotsCalculator', () => {
       expect(iso(plan.recommended)).toEqual(recommended);
     });
   });
+
+  // MR-BB6 to BB10: the times the app's preview shows are the times her page offers for the same day.
+  it('has the preview cases of Booking page, the canvas example included', () => {
+    expect(fixture.slotPreview.length).toBeGreaterThanOrEqual(3);
+  });
+
+  describe.each(fixture.slotPreview)('$name', ({ input, preview }) => {
+    it('the page offers the preview\'s times: shown first, then the rest', () => {
+      const plan = planSlots({
+        day: input.day,
+        durationMinutes: input.durationMinutes,
+        now: Date.parse(input.now),
+        settings: input.settings,
+        appointments: input.appointments.map(([start, end, timing]) => ({ start: Date.parse(start), end: Date.parse(end), timing })),
+        blocks: [],
+        stepMinutes: input.stepMinutes,
+        timing: input.timing,
+        compact: input.compact,
+        shortestOfferMinutes: input.shortestOfferMinutes
+      });
+      const iso = (values: number[]): string[] => values.map((ms) => new Date(ms).toISOString());
+      const shown = new Set(plan.recommended);
+      expect(iso(plan.recommended)).toEqual(preview.shownFirst);
+      expect(iso(plan.all.filter((start) => !shown.has(start)))).toEqual(preview.alsoBookable);
+    });
+  });
 });

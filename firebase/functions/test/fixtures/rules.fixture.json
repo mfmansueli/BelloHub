@@ -22019,7 +22019,7 @@
       ]
     }
   ],
-  "generatedBy" : "firebase\/scripts\/rules-fixtures\/generate.sh (compiles BelloHub\/Models\/{Agenda,Business,Policy,Plan} rules)",
+  "generatedBy" : "firebase\/scripts\/rules-fixtures\/generate.sh (compiles BelloHub\/Models\/{Agenda,Booking,Business,Policy,Plan} rules)",
   "lateCancellation" : [
     {
       "cancelledAt" : "2026-10-11T14:00:00.000Z",
@@ -25000,6 +25000,658 @@
           }
         ]
       }
+    }
+  ],
+  "slotPreview" : [
+    {
+      "expected" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:15:00.000Z",
+        "2026-10-06T16:30:00.000Z",
+        "2026-10-06T16:45:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:15:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T17:45:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:15:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T18:45:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:15:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T19:45:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ],
+      "input" : {
+        "appointments" : [
+          [
+            "2026-10-06T13:00:00.000Z",
+            "2026-10-06T13:30:00.000Z"
+          ]
+        ],
+        "blocks" : [
+
+        ],
+        "compact" : true,
+        "day" : "2026-10-06",
+        "durationMinutes" : 60,
+        "now" : "2026-10-06T03:00:00.000Z",
+        "settings" : {
+          "breaks" : [
+            {
+              "endMinutes" : 780,
+              "startMinutes" : 720
+            }
+          ],
+          "bufferMinutes" : 15,
+          "daysOff" : [
+
+          ],
+          "maxDaysAhead" : 60,
+          "minNoticeHours" : 0,
+          "timeZoneID" : "America\/Sao_Paulo",
+          "weekly" : [
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 2
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 3
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 4
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 5
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 6
+            }
+          ]
+        },
+        "shortestOfferMinutes" : 30,
+        "stepMinutes" : 15,
+        "timing" : {
+          "cleanupMinutes" : 0,
+          "prepMinutes" : 0,
+          "processingMinutes" : 0,
+          "processingStartMinutes" : 0
+        }
+      },
+      "name" : "preview: canvas: every 15 min, compact day",
+      "preview" : {
+        "alsoBookable" : [
+          "2026-10-06T16:15:00.000Z",
+          "2026-10-06T16:30:00.000Z",
+          "2026-10-06T19:30:00.000Z",
+          "2026-10-06T19:45:00.000Z"
+        ],
+        "compact" : true,
+        "minNoticeHours" : 2,
+        "now" : "2026-10-05T11:00:00.000Z",
+        "sampleVisit" : [
+          "2026-10-06T13:00:00.000Z",
+          30
+        ],
+        "services" : [
+          {
+            "durationMinutes" : 30,
+            "name" : "Brows",
+            "position" : 0
+          },
+          {
+            "durationMinutes" : 60,
+            "name" : "Facial",
+            "position" : 1
+          }
+        ],
+        "shownFirst" : [
+          "2026-10-06T13:45:00.000Z",
+          "2026-10-06T14:00:00.000Z",
+          "2026-10-06T16:00:00.000Z",
+          "2026-10-06T16:45:00.000Z",
+          "2026-10-06T17:00:00.000Z",
+          "2026-10-06T17:15:00.000Z",
+          "2026-10-06T17:30:00.000Z",
+          "2026-10-06T17:45:00.000Z",
+          "2026-10-06T18:00:00.000Z",
+          "2026-10-06T18:15:00.000Z",
+          "2026-10-06T18:30:00.000Z",
+          "2026-10-06T18:45:00.000Z",
+          "2026-10-06T19:00:00.000Z",
+          "2026-10-06T19:15:00.000Z",
+          "2026-10-06T20:00:00.000Z"
+        ],
+        "stepMinutes" : 15
+      },
+      "recommended" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:45:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:15:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T17:45:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:15:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T18:45:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:15:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ]
+    },
+    {
+      "expected" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:30:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ],
+      "input" : {
+        "appointments" : [
+          [
+            "2026-10-06T13:00:00.000Z",
+            "2026-10-06T13:30:00.000Z"
+          ]
+        ],
+        "blocks" : [
+
+        ],
+        "compact" : true,
+        "day" : "2026-10-06",
+        "durationMinutes" : 60,
+        "now" : "2026-10-06T03:00:00.000Z",
+        "settings" : {
+          "breaks" : [
+            {
+              "endMinutes" : 780,
+              "startMinutes" : 720
+            }
+          ],
+          "bufferMinutes" : 15,
+          "daysOff" : [
+
+          ],
+          "maxDaysAhead" : 60,
+          "minNoticeHours" : 0,
+          "timeZoneID" : "America\/Sao_Paulo",
+          "weekly" : [
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 2
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 3
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 4
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 5
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 6
+            }
+          ]
+        },
+        "shortestOfferMinutes" : 30,
+        "stepMinutes" : 30,
+        "timing" : {
+          "cleanupMinutes" : 0,
+          "prepMinutes" : 0,
+          "processingMinutes" : 0,
+          "processingStartMinutes" : 0
+        }
+      },
+      "name" : "preview: canvas: every 30 min, compact day",
+      "preview" : {
+        "alsoBookable" : [
+          "2026-10-06T16:30:00.000Z",
+          "2026-10-06T19:30:00.000Z"
+        ],
+        "compact" : true,
+        "minNoticeHours" : 2,
+        "now" : "2026-10-05T11:00:00.000Z",
+        "sampleVisit" : [
+          "2026-10-06T13:00:00.000Z",
+          30
+        ],
+        "services" : [
+          {
+            "durationMinutes" : 30,
+            "name" : "Brows",
+            "position" : 0
+          },
+          {
+            "durationMinutes" : 60,
+            "name" : "Facial",
+            "position" : 1
+          }
+        ],
+        "shownFirst" : [
+          "2026-10-06T13:45:00.000Z",
+          "2026-10-06T14:00:00.000Z",
+          "2026-10-06T16:00:00.000Z",
+          "2026-10-06T17:00:00.000Z",
+          "2026-10-06T17:30:00.000Z",
+          "2026-10-06T18:00:00.000Z",
+          "2026-10-06T18:30:00.000Z",
+          "2026-10-06T19:00:00.000Z",
+          "2026-10-06T20:00:00.000Z"
+        ],
+        "stepMinutes" : 30
+      },
+      "recommended" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ]
+    },
+    {
+      "expected" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:30:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ],
+      "input" : {
+        "appointments" : [
+          [
+            "2026-10-06T13:00:00.000Z",
+            "2026-10-06T13:30:00.000Z"
+          ]
+        ],
+        "blocks" : [
+
+        ],
+        "compact" : false,
+        "day" : "2026-10-06",
+        "durationMinutes" : 60,
+        "now" : "2026-10-06T03:00:00.000Z",
+        "settings" : {
+          "breaks" : [
+            {
+              "endMinutes" : 780,
+              "startMinutes" : 720
+            }
+          ],
+          "bufferMinutes" : 15,
+          "daysOff" : [
+
+          ],
+          "maxDaysAhead" : 60,
+          "minNoticeHours" : 0,
+          "timeZoneID" : "America\/Sao_Paulo",
+          "weekly" : [
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 2
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 3
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 4
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 5
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 6
+            }
+          ]
+        },
+        "shortestOfferMinutes" : 30,
+        "stepMinutes" : 30,
+        "timing" : {
+          "cleanupMinutes" : 0,
+          "prepMinutes" : 0,
+          "processingMinutes" : 0,
+          "processingStartMinutes" : 0
+        }
+      },
+      "name" : "preview: canvas: every 30 min, not compact",
+      "preview" : {
+        "alsoBookable" : [
+
+        ],
+        "compact" : false,
+        "minNoticeHours" : 2,
+        "now" : "2026-10-05T11:00:00.000Z",
+        "sampleVisit" : [
+          "2026-10-06T13:00:00.000Z",
+          30
+        ],
+        "services" : [
+          {
+            "durationMinutes" : 30,
+            "name" : "Brows",
+            "position" : 0
+          },
+          {
+            "durationMinutes" : 60,
+            "name" : "Facial",
+            "position" : 1
+          }
+        ],
+        "shownFirst" : [
+          "2026-10-06T13:45:00.000Z",
+          "2026-10-06T14:00:00.000Z",
+          "2026-10-06T16:00:00.000Z",
+          "2026-10-06T16:30:00.000Z",
+          "2026-10-06T17:00:00.000Z",
+          "2026-10-06T17:30:00.000Z",
+          "2026-10-06T18:00:00.000Z",
+          "2026-10-06T18:30:00.000Z",
+          "2026-10-06T19:00:00.000Z",
+          "2026-10-06T19:30:00.000Z",
+          "2026-10-06T20:00:00.000Z"
+        ],
+        "stepMinutes" : 30
+      },
+      "recommended" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:30:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ]
+    },
+    {
+      "expected" : [
+        "2026-10-06T12:00:00.000Z",
+        "2026-10-06T12:30:00.000Z",
+        "2026-10-06T13:00:00.000Z",
+        "2026-10-06T13:30:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T16:30:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T19:00:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ],
+      "input" : {
+        "appointments" : [
+
+        ],
+        "blocks" : [
+
+        ],
+        "compact" : true,
+        "day" : "2026-10-06",
+        "durationMinutes" : 60,
+        "now" : "2026-10-06T03:00:00.000Z",
+        "settings" : {
+          "breaks" : [
+            {
+              "endMinutes" : 780,
+              "startMinutes" : 720
+            }
+          ],
+          "bufferMinutes" : 15,
+          "daysOff" : [
+
+          ],
+          "maxDaysAhead" : 60,
+          "minNoticeHours" : 0,
+          "timeZoneID" : "America\/Sao_Paulo",
+          "weekly" : [
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 2
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 3
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 4
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 5
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 6
+            }
+          ]
+        },
+        "shortestOfferMinutes" : 60,
+        "stepMinutes" : 30,
+        "timing" : {
+          "cleanupMinutes" : 0,
+          "prepMinutes" : 0,
+          "processingMinutes" : 0,
+          "processingStartMinutes" : 0
+        }
+      },
+      "name" : "preview: no services: a plain hour, no sample visit",
+      "preview" : {
+        "alsoBookable" : [
+          "2026-10-06T12:30:00.000Z",
+          "2026-10-06T13:00:00.000Z",
+          "2026-10-06T13:30:00.000Z",
+          "2026-10-06T16:30:00.000Z",
+          "2026-10-06T17:00:00.000Z",
+          "2026-10-06T19:00:00.000Z",
+          "2026-10-06T19:30:00.000Z"
+        ],
+        "compact" : true,
+        "minNoticeHours" : 2,
+        "now" : "2026-10-05T11:00:00.000Z",
+        "sampleVisit" : null,
+        "services" : [
+
+        ],
+        "shownFirst" : [
+          "2026-10-06T12:00:00.000Z",
+          "2026-10-06T14:00:00.000Z",
+          "2026-10-06T16:00:00.000Z",
+          "2026-10-06T17:30:00.000Z",
+          "2026-10-06T18:00:00.000Z",
+          "2026-10-06T18:30:00.000Z",
+          "2026-10-06T20:00:00.000Z"
+        ],
+        "stepMinutes" : 30
+      },
+      "recommended" : [
+        "2026-10-06T12:00:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T17:30:00.000Z",
+        "2026-10-06T18:00:00.000Z",
+        "2026-10-06T18:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ]
+    },
+    {
+      "expected" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T18:15:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ],
+      "input" : {
+        "appointments" : [
+          [
+            "2026-10-06T13:00:00.000Z",
+            "2026-10-06T13:30:00.000Z"
+          ]
+        ],
+        "blocks" : [
+
+        ],
+        "compact" : false,
+        "day" : "2026-10-06",
+        "durationMinutes" : 60,
+        "now" : "2026-10-06T03:00:00.000Z",
+        "settings" : {
+          "breaks" : [
+            {
+              "endMinutes" : 780,
+              "startMinutes" : 720
+            }
+          ],
+          "bufferMinutes" : 15,
+          "daysOff" : [
+
+          ],
+          "maxDaysAhead" : 60,
+          "minNoticeHours" : 0,
+          "timeZoneID" : "America\/Sao_Paulo",
+          "weekly" : [
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 2
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 3
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 4
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 5
+            },
+            {
+              "endMinutes" : 1080,
+              "startMinutes" : 540,
+              "weekday" : 6
+            }
+          ]
+        },
+        "shortestOfferMinutes" : 30,
+        "stepMinutes" : 0,
+        "timing" : {
+          "cleanupMinutes" : 0,
+          "prepMinutes" : 0,
+          "processingMinutes" : 0,
+          "processingStartMinutes" : 0
+        }
+      },
+      "name" : "preview: match the service (step 0)",
+      "preview" : {
+        "alsoBookable" : [
+
+        ],
+        "compact" : false,
+        "minNoticeHours" : 2,
+        "now" : "2026-10-05T11:00:00.000Z",
+        "sampleVisit" : [
+          "2026-10-06T13:00:00.000Z",
+          30
+        ],
+        "services" : [
+          {
+            "durationMinutes" : 30,
+            "name" : "Brows",
+            "position" : 0
+          },
+          {
+            "durationMinutes" : 60,
+            "name" : "Facial",
+            "position" : 1
+          }
+        ],
+        "shownFirst" : [
+          "2026-10-06T13:45:00.000Z",
+          "2026-10-06T14:00:00.000Z",
+          "2026-10-06T16:00:00.000Z",
+          "2026-10-06T17:00:00.000Z",
+          "2026-10-06T18:15:00.000Z",
+          "2026-10-06T19:30:00.000Z",
+          "2026-10-06T20:00:00.000Z"
+        ],
+        "stepMinutes" : 0
+      },
+      "recommended" : [
+        "2026-10-06T13:45:00.000Z",
+        "2026-10-06T14:00:00.000Z",
+        "2026-10-06T16:00:00.000Z",
+        "2026-10-06T17:00:00.000Z",
+        "2026-10-06T18:15:00.000Z",
+        "2026-10-06T19:30:00.000Z",
+        "2026-10-06T20:00:00.000Z"
+      ]
     }
   ],
   "slotStepMinutes" : 15

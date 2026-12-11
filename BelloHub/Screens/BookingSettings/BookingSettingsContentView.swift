@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Booking page, proposal B (MR-BB1 to BB18, D284): the page first. The status card with Go online on top, her page in
+/// Booking page, proposal B (MR-BB1 to BB18, D286): the page first. The status card with Go online on top, her page in
 /// miniature (every part opens its editor, the part that needs attention carries the outline) with "See the whole
 /// page", then three groups in the order she thinks: "On your page" (what clients see, with what is still missing),
 /// "How clients book" and "Your hours", right above "What clients see", which follows every time rule. Every control

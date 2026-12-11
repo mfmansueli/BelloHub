@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The page itself on Booking page (proposal B, D284): the thumbnail built from her data, the training she shows, and
+/// The page itself on Booking page (proposal B, D286): the thumbnail built from her data, the training she shows, and
 /// what a paused page says.
 extension BookingSettingsViewModel {
     /// The values a menu offers, with the current one always included (a value from an older version stays selectable).

@@ -303,22 +303,6 @@
    "يُرجى التحقق من الاتصال، أو إضافة العنوان لاحقًا من المزيد."
   ],
   [
-   "workplace.area.optional",
-   "Where she sees clients (D115): label of the field with the area she covers for home visits; optional.",
-   "Area you cover (optional)",
-   "Região que você atende (opcional)",
-   "Zona onde atende (opcional)",
-   "Zona que cubres (opcional)",
-   "Zona que cubres (opcional)",
-   "Zona in cui ti sposti (facoltativa)",
-   "Zone d’intervention (facultative)",
-   "Einsatzgebiet (optional)",
-   "Hizmet verdiğiniz bölge (isteğe bağlı)",
-   "Area layanan (opsional)",
-   "आपका सेवा क्षेत्र (वैकल्पिक)",
-   "منطقة الخدمة (اختياري)"
-  ],
-  [
    "workplace.area.prompt",
    "Where she sees clients (D115): placeholder example of an area she covers (local neighborhood names of the market).",
    "Neighborhoods or city",
@@ -605,22 +589,6 @@
    "Tambah layanan sendiri",
    "अपनी सेवा जोड़ें",
    "إضافة خدمة خاصة"
-  ],
-  [
-   "onb.ready.almost",
-   "Ready step (D115): one line under \"Your Bello Hub is ready\".",
-   "Your booking page is almost online.",
-   "Sua página de agendamento está quase no ar.",
-   "A sua página de marcações está quase online.",
-   "Tu página de reservas ya casi está en línea.",
-   "Tu página de reservas ya casi está en línea.",
-   "La tua pagina di prenotazione è quasi online.",
-   "Votre page de réservation est presque en ligne.",
-   "Deine Buchungsseite ist fast online.",
-   "Randevu sayfanız yayına girmek üzere.",
-   "Halaman pemesananmu hampir online.",
-   "आपका बुकिंग पेज लगभग ऑनलाइन है।",
-   "صفحة الحجز على وشك التفعيل."
   ],
   [
    "onb.ready.linkSheet.title",

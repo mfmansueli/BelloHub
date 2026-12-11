@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The three choices of where she sees clients (D115), as choice cards with their icon tiles: the setup's step and
-/// More, Booking page, Where you see clients use these same cards. Nothing chosen yet shows no card selected; the
-/// screens read that as her place.
+/// The three choices of where she sees clients (D115), as one checked list with their icon tiles (MR-O1, D274): the
+/// setup's step and More, Booking page, Where you see clients use this same list. Nothing chosen yet shows no row
+/// checked; the screens read that as her place.
 struct WorkplaceModeCards: View {
     let selection: WorkplaceMode?
     /// `onboarding.workplace` or `workplace`: the cards are `<prefix>.mode.<raw value>`.
@@ -15,13 +15,10 @@ struct WorkplaceModeCards: View {
     let onChoose: (WorkplaceMode) -> Void
 
     var body: some View {
-        VStack(spacing: Spacing.sm) {
-            ForEach(WorkplaceMode.allCases) { mode in
-                ChoiceCard(
-                    title: Text(mode.title), subtitle: Text(mode.detail), icon: mode.icon,
-                    isSelected: selection == mode, identifier: "\(identifierPrefix).mode.\(mode.rawValue)"
-                ) { onChoose(mode) }
-            }
-        }
+        InlineChoiceList(
+            options: WorkplaceMode.allCases, isSelected: { $0 == selection }, title: { Text($0.title) },
+            subtitle: { Text($0.detail) }, icon: { $0.icon }, area: .agenda,
+            identifier: { "\(identifierPrefix).mode.\($0.rawValue)" }, onSelect: onChoose
+        )
     }
 }

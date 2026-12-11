@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// 1.10 Onb-7-Ready (D115). The workspace is set up: a title, one line, and the readiness checklist Booking page shows
+/// 1.10 Onb-7-Ready (D115, MR-O3, ENTRY-01). "All set to start", one line saying the page goes online when she
+/// chooses, and the readiness checklist Booking page shows
 /// afterwards (`ReadinessChecklist`): her link (the first suggestion from her business name, checked live; Change
 /// opens the link sheet; a returning professional keeps hers), where she sees clients, her services, the suggested
 /// hours and the WhatsApp number. No import and no zero tiles (owner, D42: she would pass the free registrations before
@@ -17,7 +18,7 @@ struct ReadyStepView: View {
 
     var body: some View {
         OnboardingStepLayout(
-            title: Text("onb.ready.title"), subtitle: Text("onb.ready.almost"), continueTitle: "onb.ready.go",
+            title: Text("onb.ready.allSet"), subtitle: Text("onb.ready.line"), continueTitle: "onb.ready.go",
             isWorking: viewModel.isSaving, identifier: "ready", showsSeal: true, onContinue: viewModel.finish
         ) {
             VStack(alignment: .leading, spacing: Spacing.md) {
@@ -28,7 +29,7 @@ struct ReadyStepView: View {
                 .accessibilityIdentifier("onboarding.ready.checklist")
                 // A failed finish shows once, as the toast with Try again (D125; `OnboardingViewModel.finishAsync`).
             }
-            .announcesScreen("onb.ready.title")
+            .announcesScreen("onb.ready.allSet")
         }
         .task(id: viewModel.readySlug) { await viewModel.checkReadyLinkAsync() }
         .belloSheet(isPresented: $showsLinkSheet) {

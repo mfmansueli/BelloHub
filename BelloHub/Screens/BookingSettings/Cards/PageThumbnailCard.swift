@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Her page in miniature (MR-BB1, BB13, BB14, D284), drawn like the client's page from her own data, so it shows with
+/// Her page in miniature (MR-BB1, BB13, BB14, D286), drawn like the client's page from her own data, so it shows with
 /// no connection. Every part is a button to the screen that changes it (BB2); a part that needs attention carries the
 /// outline. Under it, "See the whole page" opens the real page in preview mode (BB11). At the accessibility text
 /// sizes a miniature cannot be read, so one row takes its place (BB17). While her settings load, a skeleton (BB15).

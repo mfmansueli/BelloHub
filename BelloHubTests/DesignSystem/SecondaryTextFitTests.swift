@@ -33,7 +33,7 @@ struct SecondaryTextFitTests {
         "languageRegion.section.currency.subtitle", "languageRegion.section.messages.subtitle",
         "languageRegion.section.timeZone.subtitle", "languageRegion.section.words.subtitle", "locked.subtitle",
         "messageClient.subtitle.noNumber",
-        "onb.about.subtitle", "onb.profession.subtitle", "onb.ready.almost",
+        "onb.about.subtitle", "onb.profession.subtitle", "onb.ready.line",
         "onb.workplace.subtitle", "organizePhotos.intro",
         "savedAnswers.intro", "savedOptions.intro", "tags.intro",
         "products.subtitle", "quickReplies.subtitle",

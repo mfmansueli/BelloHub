@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Your hours" (MR-BB6, BB6b, D284): the four rules that change which times clients see, in the order she thinks
+/// "Your hours" (MR-BB6, BB6b, D286): the four rules that change which times clients see, in the order she thinks
 /// (when I work, how often a time starts, how much breathing room, no gaps), right above "What clients see", which
 /// follows every change. The suggestion for her profession comes first while her values differ from it. Her hours and
 /// the time between clients live in Availability (R11: one setting, one home), so their rows link there with the value.

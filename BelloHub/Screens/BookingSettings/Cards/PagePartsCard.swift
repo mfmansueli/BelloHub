@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The parts of "On your page" that are not required to go online (MR-BB3, D284): her photo, her training (MR-T1: it
+/// The parts of "On your page" that are not required to go online (MR-BB3, D286): her photo, her training (MR-T1: it
 /// lives here now), the WhatsApp button edited in place (BB4) and the other ways to share (B6). The required ones are
 /// the readiness rows above.
 struct PagePartsCard<ShareLink: View>: View {

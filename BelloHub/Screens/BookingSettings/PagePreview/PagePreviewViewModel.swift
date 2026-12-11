@@ -6,7 +6,7 @@
 import Foundation
 import Observation
 
-/// State of "See the whole page" (BB11, BB12, D280): asks for a preview of her draft page and says what happened. The
+/// State of "See the whole page" (BB11, BB12, D280, D289): asks for a preview of her draft page and says what happened. The
 /// address it gets carries a token, so it is never logged.
 @MainActor
 @Observable

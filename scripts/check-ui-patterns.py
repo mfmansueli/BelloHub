@@ -120,10 +120,8 @@ MIST_BY_HAND_ALLOWED = (
 CHOICE_CARD_ALLOWED = (
     "Screens/Appointments/Cancel/CancelAppointmentContentView.swift",
     "Screens/Appointments/NoShow/NoShowMarkContentView.swift",
-    "Screens/BookingSettings/Workplace/WorkplaceView.swift",
     "Screens/Calendar/BlockTime/BlockTimeVisitsSection.swift",
     "Screens/Shared/Professions/ProfessionChoiceGrid.swift",
-    "Screens/Shared/Workplace/WorkplaceModeCards.swift",
 )
 # System alerts (rule 25): a failure is a FailureNotice / failureNotice (D275). Alerts that name something stay (the
 # first three); the rest are failure alerts that their tracks turn into the notice (C1: clients; C2: Alerts and the

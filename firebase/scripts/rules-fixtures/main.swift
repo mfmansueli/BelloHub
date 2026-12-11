@@ -538,16 +538,82 @@ for (name, service, ids, addOns, guests) in optionInputs {
     ])
 }
 
+// MARK: - What clients see (Booking page's preview, MR-BB6 to BB10)
+
+/// The sample day of "What clients see", as `SlotPreviewBuilder` builds it on her iPhone, written with the exact
+/// calculator input it used: the server's `planSlots` must answer that input with the same times, so the app's
+/// preview and her page never disagree. `preview` carries what the Swift test needs to build it again.
+struct PreviewCase {
+    var name: String
+    var step: Int
+    var compact: Bool
+    var services: [Service]
+}
+
+let previewNow = local("2026-10-05 08:00", saoPaulo) // a Monday; the preview shows Tuesday
+let canvasWeek = mariasWeek(weekdays: [2, 3, 4, 5, 6], start: 540, end: 1_080)
+let canvasBreak = BreakRule(weekday: nil, startMinutes: 720, endMinutes: 780, label: "Lunch")
+let brows = Service(id: fixedID(20), name: "Brows", durationMinutes: 30, priceAmount: 40, position: 0)
+let facialHour = Service(id: fixedID(21), name: "Facial", durationMinutes: 60, priceAmount: 120, position: 1)
+
+let previewCases: [PreviewCase] = [
+    PreviewCase(name: "canvas: every 15 min, compact day", step: 15, compact: true, services: [brows, facialHour]),
+    PreviewCase(name: "canvas: every 30 min, compact day", step: 30, compact: true, services: [brows, facialHour]),
+    PreviewCase(name: "canvas: every 30 min, not compact", step: 30, compact: false, services: [brows, facialHour]),
+    PreviewCase(name: "no services: a plain hour, no sample visit", step: 30, compact: true, services: []),
+    PreviewCase(name: "match the service (step 0)", step: 0, compact: false, services: [brows, facialHour])
+]
+
+func previewJSON(_ test: PreviewCase) -> [String: Any] {
+    var settings = AvailabilitySettings(
+        weekly: canvasWeek, breaks: [canvasBreak], daysOff: [], bufferMinutes: 15, minNoticeHours: 2,
+        maxDaysAhead: 60, timeZoneID: saoPaulo
+    )
+    settings.slotStepMinutes = test.step
+    settings.compactDay = test.compact
+    guard let preview = SlotPreviewBuilder.preview(settings: settings, services: test.services, now: previewNow) else {
+        fatalError("no preview for \(test.name)")
+    }
+    let dayLocal = String(iso(preview.day).prefix(10))
+    let sample: [DateInterval] = preview.sampleVisit.map {
+        [DateInterval(start: $0.start, duration: TimeInterval($0.minutes * 60))]
+    } ?? []
+    let listed = test.services.filter(ServiceValue.isListed)
+    var slot = SlotCase(
+        name: "preview: \(test.name)", now: preview.day, dayLocal: dayLocal, minutes: preview.durationMinutes,
+        step: settings.effectiveSlotStep, weekly: canvasWeek, breaks: [canvasBreak], buffer: 15, notice: 0,
+        horizon: 60, appointments: sample, compact: settings.keepsDayCompact,
+        shortest: listed.isEmpty ? preview.durationMinutes : AvailabilitySettings.shortestOfferMinutes(of: listed)
+    )
+    slot.appointmentTimings = []
+    var json = slotJSON(slot)
+    guard json["recommended"] as? [String] == preview.shownFirst.map(iso) else {
+        fatalError("the preview and the calculator input disagree for \(test.name)")
+    }
+    json["preview"] = [
+        "now": iso(previewNow),
+        "stepMinutes": test.step,
+        "compact": test.compact,
+        "minNoticeHours": settings.minNoticeHours,
+        "services": test.services.map { ["name": $0.name, "durationMinutes": $0.durationMinutes, "position": $0.position] },
+        "sampleVisit": preview.sampleVisit.map { [iso($0.start), $0.minutes] as [Any] } ?? NSNull(),
+        "shownFirst": preview.shownFirst.map(iso),
+        "alsoBookable": preview.alsoBookable.map(iso)
+    ] as [String: Any]
+    return json
+}
+
 // MARK: - Output
 
 let output: [String: Any] = [
-    "generatedBy": "firebase/scripts/rules-fixtures/generate.sh (compiles BelloHub/Models/{Agenda,Business,Policy,Plan} rules)",
+    "generatedBy": "firebase/scripts/rules-fixtures/generate.sh (compiles BelloHub/Models/{Agenda,Booking,Business,Policy,Plan} rules)",
     "slotStepMinutes": 15,
     "freeSlots": slotCases.map(slotJSON),
     "cancellation": cancellationCases,
     "lateCancellation": lateCases,
     "registrationQuota": quotaCases,
-    "serviceOptions": optionCases
+    "serviceOptions": optionCases,
+    "slotPreview": previewCases.map(previewJSON)
 ]
 let data = try JSONSerialization.data(withJSONObject: output, options: [.prettyPrinted, .sortedKeys])
 FileHandle.standardOutput.write(data)

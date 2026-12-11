@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// What the native thumbnail of her page shows (MR-BB1, D284): drawn like the client's page (O6) from her own data on
+/// What the native thumbnail of her page shows (MR-BB1, D286): drawn like the client's page (O6) from her own data on
 /// the iPhone, so it works with no connection, and the part that needs attention carries the outline. Pure: the
 /// booking page builds it from the same readiness rule as the checklist, so the thumbnail and the rows never disagree.
 struct PageThumbnail: Equatable, Sendable {

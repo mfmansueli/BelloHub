@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// What the short "Updated: …" line under "What clients see" confirms (MR-BB8, BB9): the rule she just changed, so she
+/// What the short "Updated: …" line under "What clients see" confirms (MR-BB8, BB9, D291): the rule she just changed, so she
 /// connects the new times to it. Minimum and maximum notice never move the preview, so they have none.
 enum SlotPreviewUpdate: Equatable, Sendable {
     /// Start times every N minutes (0 is "match the service").

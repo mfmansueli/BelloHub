@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "How clients book" (MR-BB5, D284): whether the page takes bookings (off opens the pause sheet, B5; while paused,
+/// "How clients book" (MR-BB5, D286): whether the page takes bookings (off opens the pause sheet, B5; while paused,
 /// the return date and the way back), new clients confirmed first, guests, minimum and maximum notice, and the one door
 /// to Cancellations and no-shows. Nothing sits behind "More options": every rule is a row with its example line (owner,
 /// 2026-12-10). Every control saves as she taps.

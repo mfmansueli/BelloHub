@@ -14,7 +14,7 @@ struct ServiceAreaField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             BelloTextField(
-                title: "workplace.area.optional", text: Binding(
+                title: "workplace.area.title", text: Binding(
                     get: { text }, set: { text = String($0.prefix(BookingSetup.serviceAreaLimit)) }
                 ),
                 prompt: "workplace.area.prompt", identifier: identifier

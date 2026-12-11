@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// WhatsApp on her page, edited where it is shown (MR-B10, BB4, D284; the WhatsApp-for-clients screen went, item 14):
+/// WhatsApp on her page, edited where it is shown (MR-B10, BB4, D288; the WhatsApp-for-clients screen went, item 14):
 /// the number field, the line with the button clients see, and Save once she changed it. Hide takes the button off her
 /// page. The number starts as her sign-in phone (D62-1).
 struct WhatsAppPartRow: View {

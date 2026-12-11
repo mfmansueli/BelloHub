@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "On your page" (MR-BB3, D284): what her booking page needs to go online (the rule is `GoOnlineMinimums`, D215), as
+/// "On your page" (MR-BB3, D286): what her booking page needs to go online (the rule is `GoOnlineMinimums`, D215), as
 /// the shared `ReadinessChecklist` the setup's Ready step shows (D115), followed by the parts that are hers to add
 /// (`extras`: photo, training, WhatsApp, more ways to share). Each row says Required while it is missing (the
 /// services row carries "No price" when its services only wait for values, D256), and opens the screen that fixes it

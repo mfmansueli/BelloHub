@@ -49,6 +49,8 @@ struct AboutStepView: View {
     /// The same field and checks as More, Booking page, WhatsApp for clients; checked when she continues.
     private var whatsAppField: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
+            // MR-O4: the question names why the number is asked, before the field.
+            SectionHeader(title: Text("onb.about.reachQuestion"), placement: .inline)
             PhoneNumberField(
                 title: "onb.about.whatsApp",
                 value: Binding(get: { viewModel.clientWhatsApp }, set: viewModel.setClientWhatsApp),

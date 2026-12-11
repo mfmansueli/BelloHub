@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Regenerates firebase/functions/test/fixtures/rules.fixture.json from the iOS rule types.
 #
-# The booking rules exist twice: in Swift (FreeSlotsCalculator, CancellationEvaluator, RegistrationQuota, VisitDuration and
-# ServiceOptionRules) and in
+# The booking rules exist twice: in Swift (FreeSlotsCalculator, CancellationEvaluator, RegistrationQuota, VisitDuration,
+# ServiceOptionRules and SlotPreviewBuilder, Booking page's "What clients see") and in
 # TypeScript (functions/src/lib). This script compiles the REAL Swift sources with a small generator and writes the
 # expected answers of many cases; the TypeScript unit tests read the same file, so a change on either side that is not
 # mirrored on the other fails a test (docs/11-BACKEND-FIREBASE.md section 4).
@@ -54,7 +54,12 @@ swiftc -O -module-name RulesFixtures -o "$WORK/generate" \
     "$MODELS/Business/PriceLabel.swift" \
     "$MODELS/Business/PriceTotal.swift" \
     "$MODELS/Business/Pricing.swift" \
-    "$MODELS/Business/AddOn.swift"
+    "$MODELS/Business/AddOn.swift" \
+    "$MODELS/Business/ServiceValue.swift" \
+    "$MODELS/Business/Service+Kind.swift" \
+    "$MODELS/Business/AvailabilitySettings+Slots.swift" \
+    "$MODELS/Booking/SlotPreview.swift" \
+    "$MODELS/Booking/SlotPreviewBuilder.swift"
 
 "$WORK/generate" > "$OUT"
 echo "wrote ${OUT#"$ROOT"/}"
