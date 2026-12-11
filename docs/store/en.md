@@ -1,19 +1,17 @@
 # App Store metadata: English (U.S.) (`en`)
 
 App Store Connect localization: **English (U.S.)**. Markets: United States (wave 1, D65); fallback for every storefront without its own localization. This is the master of every other file.
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), the English master every other localization is adapted from.
-State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
-the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
-docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
+Rewritten for 1.0 on 2026-12-11 by bellohub-marketing-writer (branch copy/track-masters) for the build that closes the master build plan (docs/plans/master-build-plan-2026-12.md, W8).
+State: `needs_review` (D41). **Paste it only when the W8 release candidate is the build under review:** several claims rest on tracks not built yet (claim table at the end of this file). Terms follow `docs/strings/glossary.csv` and docs/07 §4; screen names are the app's own (`Localizable.xcstrings`). Counts are Unicode characters, computed by script; recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: Bookings & Clients | 29 / 30 |
-| Subtitle | Calendar and client records | 27 / 30 |
-| Keywords | esthetician,salon,nails,lash,brow,barber,tattoo,PMU,massage,facial,appointment,intake,form,waitlist | 99 / 100 |
-| Promotional text | “Any openings tomorrow?” Now you just send your link. Clients book in any browser, and every visit, photo and note stays in a private record on your iPhone. | 156 / 170 |
+| Subtitle | Calendar, records & consents | 28 / 30 |
+| Keywords | esthetician,salon,nail,lash,brow,barber,tattoo,PMU,facial,massage,appointment,intake,form,waitlist | 98 / 100 |
+| Promotional text | “Any openings tomorrow?” Now you just send your link. Clients book in any browser and fill in their health form; every record stays private on your iPhone. | 155 / 170 |
 
-## Description (3082 / 4000)
+## Description (3398 / 4000)
 
 ```text
 You're not alone anymore. Bello Hub, with you every step of the way.
@@ -25,25 +23,29 @@ For independent beauty and aesthetics pros: estheticians, hair stylists, nail, l
 YOUR DAY AT A GLANCE
 • Today's visits, requests to answer and reminders to send, on Home
 • Day and week views with your open slots; hours, breaks and days off set once
-• Reminders ready the evening before: each opens WhatsApp or Messages with the text written, and you tap send
+• To send: reminders, aftercare, a “how did it go?” and birthdays, each when it's due. A tap opens that client's chat with the text written, and you send it
 • Your visits in Apple Calendar too, names hidden if you like
-• Marked a visit done by mistake? Tap Undo
 
 A BOOKING LINK THAT WORKS WHILE YOU DO
 • Clients book from your link in any browser: no app, no password
+• Your services by category, with options and packages; for home visits, the address comes with the booking
 • Instant booking or your approval, with your own cancellation rules
 • Confirmation by email, and a reminder the day before
 • A waitlist for freed times, and no-show protection with a limit you set
-• Share the link or its QR code wherever clients find you
+• See your whole page before it goes online, then share the link or its QR code
 
 A RECORD THAT REMEMBERS EVERY CLIENT
 • Before you start: what you noted, like an allergy, and the last visit, on one screen
 • Visit history, notes, habits and treatment plans
 • Before and after photos kept with the visit, not in your camera roll
-• Health forms filled in before the visit, arriving sealed on your iPhone
-• Records can be edited for 24 hours; after that, changes are added as dated corrections
+• Turn a before and after into a post (side by side, carousel, progress or story) with your name and handle, then save or share it
 • Follow-ups by service interval, and the clients who haven't returned
 • Import from your contacts or a spreadsheet; export a record as a PDF, or all your data
+
+FORMS AND CONSENTS
+• Health forms filled in before the visit, arriving sealed on your iPhone
+• With Bello Hub Pro, your own forms and consents: from scratch, from a template or from your paper form, which your iPhone reads for you to check
+• With Pro, clients sign your consents by link or right on your iPhone; you keep the signed PDF to share or print
 
 PRIVATE BY DESIGN
 • Your records stay on your iPhone and in your iCloud, encrypted by the app, and open on a new iPhone with the same Apple Account
@@ -52,13 +54,8 @@ PRIVATE BY DESIGN
 • No ads, no tracking, no analytics
 • Bello Hub organizes what you record. It never gives medical advice
 
-FOR EVERY WAY YOU USE YOUR IPHONE
-VoiceOver with rotors, Voice Control, the largest text sizes, Bold Text, Increase Contrast, Show Borders, Reduce Motion and Dark Mode.
-
-NO MONEY IN THE MIDDLE
-Bello Hub takes no payments and keeps no invoices. Prices on your services are optional.
-
 BELLO HUB PRO
+Pro gives you unlimited clients, online booking for new clients day and night, and your own forms and consents. The health form is always free.
 Your first 10 client registrations are free; deleted clients still count. After that, Bello Hub Pro, monthly or yearly, removes the limit, and nothing you already have is ever locked. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 
 Help: https://bellohub.app/help
@@ -67,15 +64,17 @@ Terms of Use: https://bellohub.app/terms
 Privacy Policy: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (281 / 4000)
+## What's new in 1.0 (315 / 4000)
 
 App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Welcome to Bello Hub. This first version brings your calendar, a booking link your clients use in any browser, a private record of every client with before and after photos, health forms filled in before the visit, and Bello Hub Pro once your 10 free client registrations are used.
+Welcome to Bello Hub. This first version brings your calendar, a booking link your clients use in any browser, reminders ready to send, a private record of every client with before and after photos, forms and consents your clients fill in and sign, and Bello Hub Pro once your 10 free client registrations are used.
 ```
 
 ## TestFlight: what to test (1686 / 4000)
+
+> Kept from ST-01 (2026-11-27), not part of the listing. Step 6 still says More › Integrations, which track E removes (W5): refresh this block on the release candidate with the release checklist (W8, R2-07).
 
 ```text
 Thank you for testing Bello Hub. Please try these in order, and tell us where you hesitated or what you expected instead:
@@ -110,17 +109,50 @@ No free trial and no introductory offer (D33, D42): the first 10 client registra
 | Yearly: display name | Yearly | 6 / 30 |
 | Description (both plans) | Unlimited client registrations | 30 / 45 |
 
-## Screenshot captions
+> Live in App Store Connect since 2026-11-25. Pro now also opens her own forms and consents (D121, D178); a new description waits for the owner (README, "1.0 listing").
 
-One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
-(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+## Screenshot captions (1.0)
+
+One line over each screenshot, in this order. What each screen shows, and the captures still to add, are in `README.md` "Screenshots for 1.0".
 
 | # | Screen | Caption | Length |
 |---|---|---|---|
 | 1 | booking-page | “Any openings tomorrow?” Send your link. | 40 |
 | 2 | booking-request | Bookings come in at any hour. You decide. | 41 |
 | 3 | home | Your day at a glance | 20 |
-| 4 | calendar (week) | Every appointment, every open slot | 34 |
-| 5 | client | Remember every client | 21 |
-| 6 | privacy | Your records stay on your iPhone | 32 |
-| 7 | before you start (new capture) | What you noted, before you start | 32 |
+| 4 | before-you-start | What you noted, before you start | 32 |
+| 5 | client-profile | Remember every client | 21 |
+| 6 | send-queue | Reminders written. You just tap send. | 37 |
+| 7 | consent-sign | Consents signed by link or right here | 37 |
+| 8 | post-editor | Before and after, ready to post | 31 |
+| 9 | calendar | Every appointment, every open slot | 34 |
+| 10 | privacy | Your records stay on your iPhone | 32 |
+
+## Claims and where they rest (1.0)
+
+Every claim of the listing, with the decision or track it rests on. "Built" means in main on 2026-12-11; the rest is in the master build plan and must be in the W8 release candidate before the listing is pasted (R2-07 ticks this table).
+
+| Claim | Rests on | State on 2026-12-11 |
+|---|---|---|
+| Clients book from her link in any browser, no app or password; e-mail confirmation and a reminder the day before | D31, D46, D62 (4) | Built |
+| Instant booking or her approval; cancellation and no-show rules; waitlist | D42 (8), booking settings | Built; the two policies become one screen in track A (W3) |
+| Services by category, with options and packages | D182, D183, D184 | Services build (W0) |
+| Home visits: the address comes with the booking | D236 | Built (forms release) |
+| See the whole page before it goes online; link and QR code | Booking page proposal B, BB11 | Track A + its preview server/web (W3): not built |
+| Home: today's visits, requests, what's left to send; day and week views; hours set once | Home, Calendar | Built; Home card refined in C2 (W4) |
+| To send: reminders, aftercare, "how did it go?" next day, birthdays; a tap opens that client's chat with the text ready | D176, D179 | Built. This is the message, not the client check-in page (CV-LK1, track F), which the listing does not claim |
+| Visits in Apple Calendar, names hidden if she likes | Integrations | Built; moves to its own row in track E (W5) |
+| Before you start: what she noted (an allergy), the last visit | D247 | Built; one card in C2 (W4) |
+| History, notes, treatment plans, follow-ups; photos kept with the visit, not in the camera roll | Records, D143m | Built |
+| A post from a before and after (side by side, carousel, progress, story), her name and @, save to Photos or share | D143j, D143k, D143n, D143o, D143p | Built; free (no plan rule in Shared/PhotoPost) |
+| Import from contacts or a spreadsheet; export a record as PDF, or all her data | Import, export | Built |
+| Health form filled in before the visit, sealed; free | D21, D121 | Built |
+| Her own forms and consents with Pro: from scratch, a template or her paper form read on the iPhone, every question checked by her | D121, D188, D189, D197, D225 | Built (forms release); "read on the iPhone" is the claim, never "AI" |
+| Clients fill in and sign by link or on her iPhone; the signed PDF shared or printed (Pro: D242) | D191, D240, D241, D242, D249 | Built; fix batch W1 (#3, the signed PDF in dark mode) |
+| Records on her iPhone and in her iCloud, encrypted by the app; a new iPhone with the same Apple Account opens them | D63, D102, docs/06 §12 | Built; W6 adds approving a device, not claimed |
+| Health forms sealed in the client's browser: Bello Hub can't read them | D21, docs/06 §12 | Built |
+| Face ID lock; the lock screen never shows a client's name | D67 and the generic push text rule (docs/06), AppLockService | Built |
+| No ads, no tracking, no analytics | PrivacyInfo.xcprivacy, app-privacy.md | Built |
+| First 10 client registrations free, deleted clients count, nothing locked; Pro: unlimited clients, online booking for new clients, her own forms and consents; the health form always free | D42, D61, D121, D178 | Built |
+
+Not claimed, on purpose: voice notes, dictation, AI (D53, D69); a health-form link with earlier answers (D253, not decided); the client check-in and "my data" pages (track F); approving a new device (W6); prices, dates, any health effect.

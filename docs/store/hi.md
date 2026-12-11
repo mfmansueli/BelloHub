@@ -1,19 +1,17 @@
 # App Store metadata: हिन्दी (`hi`)
 
 App Store Connect localization: **Hindi**. Markets: India (wave 3, D65), next to en-GB.
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
-the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
-docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
+Rewritten for 1.0 on 2026-12-11 by bellohub-marketing-writer (branch copy/track-masters) for the build that closes the master build plan (docs/plans/master-build-plan-2026-12.md, W8). Adapted from the English master (`en.md`): same idea, claims and order, in this market's words.
+State: `needs_review` (D41). **Paste it only when the W8 release candidate is the build under review:** several claims rest on tracks not built yet (claim table in `en.md`). Terms follow `docs/strings/glossary.csv` and docs/07 §4; screen names are the app's own (`Localizable.xcstrings`). Counts are Unicode characters, computed by script; recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: बुकिंग और क्लाइंट | 28 / 30 |
-| Subtitle | कैलेंडर और क्लाइंट रिकॉर्ड | 26 / 30 |
+| Subtitle | कैलेंडर, रिकॉर्ड और सहमतियाँ | 28 / 30 |
 | Keywords | ब्यूटीशियन,सैलून,पार्लर,नेल,लैश,आइब्रो,बार्बर,मेकअप,अपॉइंटमेंट,मसाज,स्किन केयर,beauty,parlour,salon | 99 / 100 |
-| Promotional text | “कल कोई स्लॉट खाली है?” अब बस अपना लिंक भेजिए। क्लाइंट किसी भी ब्राउज़र में बुक करते हैं; हर अपॉइंटमेंट, फ़ोटो और नोट आपके iPhone पर एक निजी रिकॉर्ड में रहता है। | 161 / 170 |
+| Promotional text | “कल कोई स्लॉट खाली है?” अब बस अपना लिंक भेजिए। क्लाइंट किसी भी ब्राउज़र से बुक करते हैं और स्वास्थ्य फ़ॉर्म भरते हैं; हर रिकॉर्ड आपके iPhone पर निजी रहता है। | 157 / 170 |
 
-## Description (3243 / 4000)
+## Description (3518 / 4000)
 
 ```text
 Bello Hub, हर क़दम पर आपके साथ।
@@ -25,25 +23,29 @@ Bello Hub, हर क़दम पर आपके साथ।
 आपका दिन एक नज़र में
 • आज की अपॉइंटमेंट, जवाब का इंतज़ार कर रहे अनुरोध और भेजने के लिए तैयार रिमाइंडर, होम पर
 • खाली स्लॉट के साथ दिन और हफ़्ते का व्यू; काम के घंटे, ब्रेक और छुट्टियाँ एक बार सेट होती हैं
-• रिमाइंडर एक शाम पहले तैयार: हर रिमाइंडर लिखे हुए टेक्स्ट के साथ WhatsApp खोलता है, आपको बस भेजना होता है
+• भेजने के लिए: रिमाइंडर, ट्रीटमेंट के बाद की देखभाल, अगले दिन “कैसा रहा?” और जन्मदिन, हर एक अपने सही समय पर। एक टैप में उस क्लाइंट की चैट तैयार मैसेज के साथ खुलती है, भेजते आप हैं
 • आपकी अपॉइंटमेंट Apple कैलेंडर में भी, चाहें तो नाम छिपाकर
-• ग़लती से अपॉइंटमेंट को पूरा हुआ के रूप में चिह्नित कर दिया? पहले जैसा करें पर टैप करें
 
 काम के बीच बुकिंग लेने वाला लिंक
 • आपके क्लाइंट किसी भी ब्राउज़र में आपके लिंक से बुक करते हैं: न ऐप, न पासवर्ड
+• आपकी सेवाएँ श्रेणी के हिसाब से, विकल्पों और पैकेज के साथ; होम सर्विस में पता बुकिंग के साथ ही आ जाता है
 • सीधी बुकिंग या आपकी मंज़ूरी से, आपके अपने कैंसलेशन नियमों के साथ
 • ईमेल से कन्फ़र्मेशन और एक दिन पहले रिमाइंडर
 • खाली हुए स्लॉट के लिए प्रतीक्षा सूची, और आपकी तय की हुई सीमा के साथ न आने से सुरक्षा
-• लिंक या उसका QR कोड वहाँ शेयर करें जहाँ आपके क्लाइंट आपको ढूँढते हैं
+• ऑनलाइन करने से पहले अपना पूरा पेज देखिए, फिर लिंक या उसका QR कोड शेयर कीजिए
 
 हर क्लाइंट को याद रखने वाला रिकॉर्ड
 • शुरू करने से पहले: आपने जो नोट किया, जैसे कोई एलर्जी, और पिछली अपॉइंटमेंट, एक ही स्क्रीन पर
 • अपॉइंटमेंट का इतिहास, नोट्स, आदतें और ट्रीटमेंट प्लान
 • पहले और बाद की फ़ोटो अपॉइंटमेंट के साथ सहेजी जाती हैं, कैमरा रोल में नहीं
-• अपॉइंटमेंट से पहले भरा गया स्वास्थ्य फ़ॉर्म, जो सील होकर आपके iPhone पर आता है
-• ट्रीटमेंट रिकॉर्ड 24 घंटे तक बदला जा सकता है; उसके बाद बदलाव तारीख़ वाले सुधार के रूप में जुड़ते हैं
+• पहले और बाद की फ़ोटो से पोस्ट बनाइए (साथ-साथ, कैरोसेल, प्रगति या स्टोरी), अपने नाम और @ के साथ, फिर सेव या शेयर कीजिए
 • हर सर्विस के अंतराल के हिसाब से फ़ॉलो-अप, और वे क्लाइंट जो वापस नहीं आए
 • कॉन्टैक्ट या स्प्रेडशीट से इंपोर्ट करें; एक रिकॉर्ड PDF में या अपना सारा डेटा एक्सपोर्ट करें
+
+फ़ॉर्म और सहमतियाँ
+• अपॉइंटमेंट से पहले भरा गया स्वास्थ्य फ़ॉर्म, जो सील होकर आपके iPhone पर आता है
+• Bello Hub Pro के साथ आपके अपने फ़ॉर्म और सहमतियाँ: शुरू से, टेम्पलेट से या आपके काग़ज़ वाले फ़ॉर्म से, जिसे iPhone पढ़ता है और आप जाँचते हैं
+• Pro के साथ क्लाइंट आपकी सहमतियों पर लिंक से या सीधे आपके iPhone पर साइन करते हैं, और साइन की हुई PDF आप शेयर या प्रिंट कर सकते हैं
 
 शुरू से ही निजता
 • क्लाइंट के रिकॉर्ड आपके iPhone और आपके iCloud में रहते हैं, ऐप द्वारा एन्क्रिप्ट किए हुए, और उसी Apple खाते वाले नए iPhone पर खुल जाते हैं
@@ -52,13 +54,8 @@ Bello Hub, हर क़दम पर आपके साथ।
 • न विज्ञापन, न ट्रैकिंग, न एनालिटिक्स
 • Bello Hub आपके रिकॉर्ड व्यवस्थित करता है। वह कभी मेडिकल सलाह नहीं देता
 
-iPhone के हर इस्तेमाल के लिए
-VoiceOver और रोटर, वॉइस कंट्रोल, सबसे बड़े टेक्स्ट साइज़, बोल्ड टेक्स्ट, कंट्रास्ट बढ़ाएँ, बॉर्डर दिखाएँ, गति घटाएँ और डार्क मोड।
-
-पैसों का कोई लेन-देन नहीं
-Bello Hub न पेमेंट लेता है, न बिल बनाता है। सर्विस पर कीमत दिखाना आपकी मर्ज़ी है।
-
 BELLO HUB PRO
+Pro में अनगिनत क्लाइंट, नए क्लाइंट की दिन-रात ऑनलाइन बुकिंग और आपके अपने फ़ॉर्म और सहमतियाँ मिलती हैं। स्वास्थ्य फ़ॉर्म हमेशा मुफ़्त है।
 आपके पहले 10 क्लाइंट रजिस्ट्रेशन मुफ़्त हैं; हटाए गए क्लाइंट भी गिने जाते हैं। उसके बाद मासिक या वार्षिक Bello Hub Pro सीमा हटा देता है, और जो आपके पास पहले से है वह कभी लॉक नहीं होता। ख़रीदारी कन्फ़र्म करने पर पेमेंट आपके Apple खाते से लिया जाता है। सब्सक्रिप्शन अपने आप रिन्यू होता है, जब तक आप मौजूदा अवधि ख़त्म होने से कम से कम 24 घंटे पहले उसे बंद न करें। इसे अपने App Store खाते की सेटिंग में मैनेज या कैंसल करें।
 
 मदद: https://bellohub.app/help
@@ -67,15 +64,17 @@ BELLO HUB PRO
 निजता नीति: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (284 / 4000)
+## What's new in 1.0 (334 / 4000)
 
 App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Bello Hub में आपका स्वागत है। इस पहले वर्ज़न में आपका कैलेंडर, एक बुकिंग लिंक जिसे आपके क्लाइंट किसी भी ब्राउज़र में खोलते हैं, पहले और बाद की फ़ोटो के साथ हर क्लाइंट का निजी रिकॉर्ड, अपॉइंटमेंट से पहले भरा गया स्वास्थ्य फ़ॉर्म, और 10 मुफ़्त रजिस्ट्रेशन पूरे होने पर Bello Hub Pro है।
+Bello Hub में आपका स्वागत है। इस पहले वर्ज़न में आपका कैलेंडर, एक बुकिंग लिंक जिसे क्लाइंट किसी भी ब्राउज़र में खोल सकते हैं, भेजने के लिए तैयार रिमाइंडर, पहले और बाद की फ़ोटो के साथ हर क्लाइंट का निजी रिकॉर्ड, क्लाइंट के भरने और साइन करने वाले फ़ॉर्म और सहमतियाँ, और 10 मुफ़्त क्लाइंट रजिस्ट्रेशन पूरे होने पर Bello Hub Pro शामिल है।
 ```
 
 ## TestFlight: what to test (1758 / 4000)
+
+> Kept from ST-01 (2026-11-27), not part of the listing. Step 6 still says More › Integrations, which track E removes (W5): refresh this block on the release candidate with the release checklist (W8, R2-07).
 
 ```text
 Bello Hub टेस्ट करने के लिए धन्यवाद। ये क़दम इसी क्रम में आज़माइए और बताइए कि आप कहाँ अटके या आपने क्या उम्मीद की थी:
@@ -110,17 +109,21 @@ No free trial and no introductory offer (D33, D42): the first 10 client registra
 | Yearly: display name | वार्षिक | 7 / 30 |
 | Description (both plans) | असीमित क्लाइंट रजिस्ट्रेशन | 26 / 45 |
 
-## Screenshot captions
+> Live in App Store Connect since 2026-11-25. Pro now also opens her own forms and consents (D121, D178); a new description waits for the owner (README, "1.0 listing").
 
-One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
-(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+## Screenshot captions (1.0)
+
+One line over each screenshot, in this order. What each screen shows, and the captures still to add, are in `README.md` "Screenshots for 1.0".
 
 | # | Screen | Caption | Length |
 |---|---|---|---|
 | 1 | booking-page | “कल कोई स्लॉट खाली है?” अपना लिंक भेजिए। | 40 |
 | 2 | booking-request | बुकिंग किसी भी समय। फ़ैसला आपका। | 32 |
 | 3 | home | आपका दिन एक नज़र में | 20 |
-| 4 | calendar (week) | हर अपॉइंटमेंट, हर खाली स्लॉट | 28 |
-| 5 | client | हर क्लाइंट को याद रखिए | 22 |
-| 6 | privacy | क्लाइंट के रिकॉर्ड आपके iPhone पर रहते हैं | 42 |
-| 7 | before you start (new capture) | आपने जो नोट किया, शुरू करने से पहले | 35 |
+| 4 | before-you-start | आपने जो नोट किया, शुरू करने से पहले | 35 |
+| 5 | client-profile | हर क्लाइंट को याद रखिए | 22 |
+| 6 | send-queue | रिमाइंडर लिखा हुआ। बस टैप करके भेजिए। | 37 |
+| 7 | consent-sign | सहमति, लिंक से या यहीं पर | 25 |
+| 8 | post-editor | पहले और बाद, पोस्ट के लिए तैयार | 31 |
+| 9 | calendar | हर अपॉइंटमेंट, हर खाली स्लॉट | 28 |
+| 10 | privacy | क्लाइंट के रिकॉर्ड आपके iPhone पर रहते हैं | 42 |
