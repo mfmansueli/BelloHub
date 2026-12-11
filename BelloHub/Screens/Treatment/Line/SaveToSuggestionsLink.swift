@@ -12,7 +12,7 @@ struct SaveToSuggestionsLink: View {
     let field: TreatmentFormField
 
     var body: some View {
-        if let offer = viewModel.offeredSuggestion, offer.fieldKey == field.key, !viewModel.isLocked {
+        if let offer = viewModel.newWords.offer, offer.fieldKey == field.key, !viewModel.isLocked {
             Button { viewModel.saveOfferedSuggestion() } label: {
                 Label { Text("visitForm.newWord.saveToSuggestions") } icon: { Image(icon: .plus) }
             }

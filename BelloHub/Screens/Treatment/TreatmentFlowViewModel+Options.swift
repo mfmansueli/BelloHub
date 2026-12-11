@@ -19,7 +19,7 @@ extension TreatmentFlowViewModel {
     /// Words she added for this visit only lead the list (D297).
     func quickTags(for field: TreatmentFormField) -> [String] {
         let suggested = suggestedTags(for: field)
-        let mine = (visitWords[field.key] ?? []).filter { OptionNameRules.match($0, in: suggested) == nil }
+        let mine = (newWords.words[field.key] ?? []).filter { OptionNameRules.match($0, in: suggested) == nil }
         return mine + suggested
     }
 
@@ -47,7 +47,7 @@ extension TreatmentFlowViewModel {
         }
         guard save else {
             if OptionNameRules.match(name, in: quickTags(for: field)) == nil {
-                visitWords[field.key, default: []].append(name)
+                newWords.words[field.key, default: []].append(name)
             }
             offer(name, field: field, among: suggestedTags(for: field))
             return
@@ -73,9 +73,9 @@ extension TreatmentFlowViewModel {
 
     /// "Save to suggestions" under a new word (MR-C16): the word joins the thing's one list, then the offer goes.
     func saveOfferedSuggestion() {
-        guard let offer = offeredSuggestion,
+        guard let offer = newWords.offer,
               let field = fields.first(where: { $0.key == offer.fieldKey }) else { return }
-        offeredSuggestion = nil
+        newWords.offer = nil
         switch field.input {
         case .products: addProduct(offer.word, save: true, fieldKey: field.key)
         case .choice, .multiChoice: addChoice(offer.word, save: true, field: field)
@@ -86,7 +86,7 @@ extension TreatmentFlowViewModel {
     /// Offers a word that the field does not suggest yet; one offer at a time, the newest.
     private func offer(_ name: String, field: TreatmentFormField, among suggestions: [String]) {
         guard OptionNameRules.match(name, in: suggestions) == nil else { return }
-        offeredSuggestion = OfferedSuggestion(fieldKey: field.key, word: name)
+        newWords.offer = VisitNewWords.Offer(fieldKey: field.key, word: name)
     }
 
     /// A quick answer tapped again: its line leaves the field; what she typed around it stays.

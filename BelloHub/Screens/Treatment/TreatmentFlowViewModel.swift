@@ -102,12 +102,8 @@ final class TreatmentFlowViewModel {
     var visitsBefore = BeforeVisitSummary.Visits()
     /// The field she just made from the form, marked on screen (`TreatmentFlowViewModel+NewField`).
     var newFieldKey: String?
-    /// A word she wrote that is not among the field's suggestions yet: the field offers "Save to suggestions" under
-    /// it, once (MR-C16, D297). Never saved on its own.
-    var offeredSuggestion: OfferedSuggestion?
-    /// Words she added with "New option" on this visit only, per field: they stay in the field's list as chips for
-    /// this visit, first, so what she just added is in sight (D297).
-    var visitWords: [String: [String]] = [:]
+    /// Words added for this visit only, and the one offered as a suggestion (MR-C16, D297). Never saved on its own.
+    var newWords = VisitNewWords()
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,

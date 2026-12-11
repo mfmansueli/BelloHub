@@ -29,6 +29,7 @@ extension TreatmentFlowViewModel {
 
     /// One of her options was deleted where it is kept: it leaves this visit's answer of `field`.
     func optionDeleted(_ name: String, field: TreatmentFormField) {
+        newWords.words[field.key]?.removeAll { OptionNameRules.key($0) == OptionNameRules.key(name) }
         let value = draft.value(for: field.key)
         let updated = TreatmentOptionEdits.removing(name, from: value, input: field.input)
         if updated != value { set(updated, for: field.key) }

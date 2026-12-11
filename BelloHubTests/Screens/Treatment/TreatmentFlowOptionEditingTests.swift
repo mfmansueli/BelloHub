@@ -101,13 +101,13 @@ struct TreatmentFlowOptionEditingTests {
         model.addTag("Ice for ten minutes", save: false, field: aftercare)
 
         #expect(model.draft.value(for: aftercare.key) == "Ice for ten minutes")
-        #expect(model.offeredSuggestion == OfferedSuggestion(fieldKey: aftercare.key, word: "Ice for ten minutes"))
+        #expect(model.newWords.offer == VisitNewWords.Offer(fieldKey: aftercare.key, word: "Ice for ten minutes"))
         #expect(options.names(in: .aftercare).isEmpty)
         #expect(model.quickTags(for: aftercare).first == "Ice for ten minutes", "this visit's word leads its list")
 
         model.saveOfferedSuggestion()
 
-        #expect(model.offeredSuggestion == nil)
+        #expect(model.newWords.offer == nil)
         #expect(await Wait.untilMain { options.names(in: .aftercare) == ["Ice for ten minutes"] })
     }
 
