@@ -97,11 +97,9 @@ struct AddOnsBlockSection: View {
             title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
         ) { onDelete(addOn) }
         if place == .swipe { delete }
-        Button { viewModel.setOffered(!addOn.isOffered, for: addOn) } label: {
-            Text(addOn.isOffered ? "services.switchOff" : "services.switchOn")
+        ItemStateSwipeButton(isOn: addOn.isOffered, identifier: "addOns.activeAction.\(addOn.id.uuidString)") {
+            viewModel.setOffered($0, for: addOn)
         }
-        .tint(SwipePalette.positive)
-        .accessibilityIdentifier("addOns.activeAction.\(addOn.id.uuidString)")
         if place == .menu { delete }
     }
 

@@ -369,7 +369,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 |---|---|
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloAttention`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules; under `.controlSize(.large)`, which the treatment flow sets, the target around the capsule is 56 pt (`gloveTarget`); a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`; invisible bidi and direction marks around a name are skipped), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
-| `ValueMissingChip` (D256) | The one "No price" chip of a service or option that waits for its value (Services rows, the editor, the readiness services row): a 26 pt `amberBg` capsule with a 1 pt `amberEdge` stroke (3:1 on `bg`, `surface` and `sunken`, with and without Increase Contrast; `PaletteContrastTests`), the attention icon and the word in `caption` `amberText`. Combined for VoiceOver |
+| `StatusChip.valueMissing` (D256) | The one "No price" chip of a service or option that waits for its value (Services rows, the editor, the readiness services row): `StatusChip` in `StatusPalette.valueMissing`, a 26 pt `amberBg` capsule with a 1 pt `amberEdge` stroke (3:1 on `bg`, `surface` and `sunken`, with and without Increase Contrast; `PaletteContrastTests`), the attention symbol always leading. Was `ValueMissingChip` (W2) |
 | `StatusChip` | 26 pt capsule and a word, as drawn (no dot); with Differentiate Without Color the status' symbol leads the word, and a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) always shows its symbol. Its tone follows the one table below ("Status tones", D140b) |
 | `SectionHeader` (D139a) | The one section title: `section` 18/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt without making the header taller, its identifier, optionally disabled), `.add` (the plus and "Add", D161), `.control` (a Filter menu) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1); a `.control` stays on the title's first line and the title wraps beside it, except at the accessibility sizes (D171). `placement` `.page` (24 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). With `opening` the title itself is a button with a chevron (a visit over its photos). Every section title of every screen is this view (rule 11) |
 | `PhotoKindBadge` (D143) | What a photo shows (Before, After, Progress) over its top leading corner: `caption` white on the photo scrim (`FramingPalette`), a capsule, sentence case. 4.5:1 on a white photo, 7:1 with Increase Contrast (`PhotoKindBadgeTests`); the word is never cut: tiles are at least `minimumTileSide` (104 pt) wide, growing with the text. Screens use it through `RecordPhotoTile` |
@@ -797,6 +797,41 @@ Home (D162) is on the mist (`MistBackdrop`, `isOnMist`), with no card around the
 
 Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContrastTests`. The chevron of the week row is
 `ink2`: `ink3` is under 3:1 on the mist. Identifiers: `docs/plans/home-card-map.md`.
+
+### Shared foundation (W2, D270 to D279)
+
+Extracted from what the services build drew (D256 to D262) and adopted in Services, the reference screen; the canvas
+tracks (master build plan W3 to W6) move their screens onto them. `check-ui-patterns.py` rules 23 to 26 keep new
+files on them; their allow-lists name the files each track still moves.
+
+| Component | Notes |
+|---|---|
+| `View.screenMist()` / `View.onClientMist(_:)` (D270) | The brand's mist behind a screen, and a client's own mist behind her pages and the sheets opened from her record or appointment (decision 1). Plain (D174) still draws the plain page. `ClientMist` moved here from Screens/Shared/Client. |
+| `editorToolbar(_:hasChanges:canSave:presentation:idPrefix:onCancel:onSave:)` (D271) | "Save" in the corner (`ToolbarConfirmButton`, `common.save` unless the editor says "Add"), dimmed until something changed and while it cannot save; Cancel asks before dropping a change (`DiscardChangesDialog`, moved here); no swipe down with changes; on a pushed form Back becomes Cancel once there is a change. Ids `<prefix>.cancelButton`, `.discardButton`, `.saveButton`. Services: service, package, option, add-on and Set prices. |
+| `saveOnLeave(focused:perform:)` (D271) | A typed field of a settings screen saves when it loses the focus or the screen goes away. |
+| `AddMenu` / `AddMenu.single` (D272) | The word "Add" (`common.add`) in the top corner, a native menu when more than one thing can be added. Services keeps `services.addButton` and `services.add.*`. |
+| `ItemStateLine` + `ItemStateSwipeButton` + `itemStateAction` (D273) | A switched-off item says so in grey under its words ("Switched off"); the swipe and the long-press menu switch it ("Switch off" / "Switch on", `SwipePalette.positive`); VoiceOver gets the same action. Services and add-ons rows. |
+| `StatusChip.valueMissing` (D256, D273) | The one chip: `ValueMissingChip` folded into `StatusChip` as `StatusPalette.valueMissing` (attention symbol always, amber fill, `amberEdge` stroke through `StatusStyle.edge`). `ChecklistRow` shows it through `chip(for: .missingValue)`. |
+| `InlineChoiceRow` / `InlineChoiceList` (D274) | A checked list in place: optional icon tile, words, an optional line, the check at the end while chosen (`roseText`); `reservesTrailing` keeps a control's place. Replaces `ChoiceCard` (which leaves in W7). The setup's services step is the first caller (`ServiceChoiceRow`, rows in one card per category). |
+| `fieldError(_:identifier:inset:)` (D275) | A field's error under the field, inside its card, coral footnote, read as it changes. Services' name and price errors, the price card, Set prices. |
+| `FailureNotice` / `.failureNotice(_:identifier:retry:)` (D275) | A failed read, save or send: one level-3 notice (`ErrorNotice`, D125) with "Try again" (`common.tryAgain`), in the screen's notice slot or pinned under the bar. Replaces failure alerts. |
+| `LiveResultLine` (D276) | One live line under a control ("Clients see: $60"), `meta` `ink2`, updates for VoiceOver. The price card's line. |
+| `SettingsRow` `status` + `isLit`, `litOutline`, `LinkedSettingRow` (D273, D276) | A settings row says its state in grey under its subtitle and can be lit (the accent outline `ChecklistRow` had); a setting shown away from its home is a `LinkedSettingRow` (name, current value, where it lives, chevron). |
+| `SkeletonList` (D276) | A list while it loads: three `Skeleton` rows on the row surface. Services. |
+| `BelloNoteField(appearsIn:)` + `NotePlace` (D278) | The note field's live line "Shows in: …" under it; `Models/Notes/NotePlace` words the places (Important to know, the appointment's day, a visit). |
+
+Models moved for the rules fixture: `OpenTimes` (Models/Agenda) and `SlotPreviewBuilder` + `SlotPreview`
+(Models/Booking). `Appointment.noteByClient` (D278, sealed with `privateNote`) is the decision-8 flag; track D sets it
+on the accept path.
+
+**Frozen until the closing renames (W2):** the public entry types `HealthFormAnswerView`, `AboutClientSheet`,
+`NoShowPolicyView` and `BeforeVisitCareCard`'s API keep their names and initializers while the tracks work; C1, C2
+and A rename or remove them in their own closing.
+
+**`.alert(` sites (rule 25):** naming alerts stay native (new category, rename category, new tag). Failure alerts
+become `FailureNotice`: Alerts (attach, keep check-in) and the unproven-bookings card, the appointment and Edit
+appointment (C2/D); clients list and profile calls, delete data, edit, merge, new client, knowledge (C1); saved
+options (B); the form review save (C1). None was in Services.
 
 ## Screen inventory
 
@@ -2844,7 +2879,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   `services.emptyCategory.addButton.<key>`). With one category, rename and delete live in the form's Category list (C5).
   The Categories screen is gone.
 - **Rows** (`ServiceRow`, at most three lines): the name, then "30 min · $60" from `ServicePriceLine`, then either the
-  amber "No price" chip (`ValueMissingChip`, when `ServiceValue.isMissing`) or a grey "Switched off" line. There are no
+  amber "No price" chip (`StatusChip.valueMissing`, when `ServiceValue.isMissing`) or a grey "Switched off" line. There are no
   badges. A row with the chip opens the form with the price field in focus (E3, `ServiceEditorMode.opening`).
 - **Add-ons block** (last): rows read "Henna · +15 min · +$25 · with Brows" (`AddOnLine`, `AddOnRow`). The 30-add-on note
   goes under the block title. Each row opens the add-on form (A1); swipe or long press switches it off or on, deletes or

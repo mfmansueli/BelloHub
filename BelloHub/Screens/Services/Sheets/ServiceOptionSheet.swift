@@ -23,6 +23,8 @@ struct ServiceOptionSheet: View {
     let onChange: ([ServiceOption]) -> Void
 
     @State private var draft: ServiceOptionDraft
+    /// The option as it opened: Save waits for a change and Cancel asks before dropping one (D271).
+    private let initialDraft: ServiceOptionDraft
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -35,8 +37,9 @@ struct ServiceOptionSheet: View {
         self.display = display
         self.formatters = formatters
         self.onChange = onChange
-        let start = mode.option.map { ServiceOptionDraft($0, locale: formatters.locale) }
-        _draft = State(initialValue: start ?? ServiceOptionDraft())
+        let start = mode.option.map { ServiceOptionDraft($0, locale: formatters.locale) } ?? ServiceOptionDraft()
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     private var issues: [ServiceOptionFormIssue] {
@@ -48,15 +51,6 @@ struct ServiceOptionSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     fields
-                    if let nameError {
-                        Text(nameError).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                            .accessibilityIdentifier("serviceOption.nameError")
-                    }
-                    if issues.contains(.priceInvalid) {
-                        Text("services.editor.priceInvalid").font(Typography.footnote)
-                            .foregroundStyle(Palette.coralText)
-                            .accessibilityIdentifier("serviceOption.priceError")
-                    }
                     Text("services.option.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     if mode.option != nil { deleteButton.padding(.top, Spacing.lg) }
                 }
@@ -64,11 +58,13 @@ struct ServiceOptionSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.immediately)
-            .environment(\.isOnMist, true)
-            .background { MistBackdrop() }
+            .screenMist()
             .navigationTitle(Text(mode.option == nil ? "services.option.addTitle" : "services.option.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .editorToolbar(
+                Text(mode.option == nil ? "optionAdd.add" : "common.save"), hasChanges: draft != initialDraft,
+                canSave: issues.isEmpty, idPrefix: "serviceOption", onSave: save
+            )
         }
         .presentationDetents([.medium, .large])
     }
@@ -83,6 +79,7 @@ struct ServiceOptionSheet: View {
                 }
                 .accessibilityIdentifier("serviceOption.nameField")
             }
+            .fieldError(nameError, identifier: "serviceOption.nameError")
             LabeledFieldRow(label: "onb.service.duration") {
                 MenuRow(
                     title: "onb.service.duration", selection: $draft.minutes,
@@ -101,21 +98,10 @@ struct ServiceOptionSheet: View {
                 )
                 .accessibilityIdentifier("serviceOption.priceField")
             }
-        }
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { dismiss() }
-                .accessibilityIdentifier("serviceOption.cancelButton")
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton(
-                title: Text(mode.option == nil ? "optionAdd.add" : "services.editor.saveAction"), action: save
+            .fieldError(
+                issues.contains(.priceInvalid) ? "services.editor.priceInvalid" : nil,
+                identifier: "serviceOption.priceError"
             )
-                .disabled(!issues.isEmpty)
-                .accessibilityIdentifier("serviceOption.saveButton")
         }
     }
 

@@ -65,4 +65,11 @@ struct SetPricesRulesTests {
         #expect(changed[1].priceAmount == nil, "with options the value lives on the option")
         #expect(!ServiceValue.isMissing(changed[0]) && !ServiceValue.isMissing(changed[1]))
     }
+
+    @Test("Cancel asks once something is typed; spaces alone are no change (D271)")
+    func hasChanges() {
+        #expect(!SetPricesRules.hasChanges([:]))
+        #expect(!SetPricesRules.hasChanges(["a": "", "b": "  "]))
+        #expect(SetPricesRules.hasChanges(["a": "", "b": "60"]))
+    }
 }

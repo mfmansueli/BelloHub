@@ -19,9 +19,8 @@ struct ServiceEditorSheet: View {
     let formatters: Formatters
 
     @State private var draft: ServiceDraft
-    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    /// The form as it opened: Save waits for a change and Cancel asks before dropping one (SET-14, D271).
     private let initialDraft: ServiceDraft
-    @State private var asksDiscard = false
     @State private var categories: [String]
     @State private var isSaving = false
     @State private var pendingDeletion: Service?
@@ -75,18 +74,19 @@ struct ServiceEditorSheet: View {
             // Immediately, unlike the short sheets: the form is long and its price field has a number pad with no
             // return key, so scrolling to the settings below must put the keyboard away.
             .scrollDismissesKeyboard(.immediately)
-            .environment(\.isOnMist, true)
-            .background { MistBackdrop() }
+            .screenMist()
             .navigationTitle(Text(mode.service == nil ? "services.editor.addTitle" : "services.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .editorToolbar(
+                hasChanges: draft != initialDraft, canSave: canSave && !isSaving, idPrefix: "serviceEditor",
+                onSave: save
+            )
             .task { viewModel.loadContraindicationOptions() }
             .onDisappear { viewModel.dismissSaveError() }
         }
         // Its host makes "Service saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -156,23 +156,6 @@ struct ServiceEditorSheet: View {
             )
     }
 
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel, action: cancel)
-                .accessibilityIdentifier("serviceEditor.cancelButton")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "serviceEditor.discardButton", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
-                .disabled(!canSave || isSaving)
-                .accessibilityIdentifier("serviceEditor.saveButton")
-        }
-    }
-
     // MARK: - Rules
 
     private var issues: [ServiceFormIssue] { viewModel.issues(in: draft, editing: mode.service?.id) }
@@ -211,10 +194,6 @@ struct ServiceEditorSheet: View {
     private func remove(_ part: ServiceEditorPart) {
         added.remove(part)
         draft = ServiceEditorParts.removing(part, from: draft)
-    }
-
-    private func cancel() {
-        if draft != initialDraft { asksDiscard = true } else { dismiss() }
     }
 
     private func save() {

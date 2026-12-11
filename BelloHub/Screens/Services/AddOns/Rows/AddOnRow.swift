@@ -23,10 +23,7 @@ struct AddOnRow: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
-            if !addOn.isOffered {
-                Text("addOns.row.off").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            ItemStateLine(isOn: addOn.isOffered, offText: Text("addOns.row.off"))
         }
         .padding(.vertical, Spacing.row)
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)

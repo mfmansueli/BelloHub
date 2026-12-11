@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// A whole page on a client's own mist (D164): her two colors drift behind it, and the words on it know.
+/// A whole page, or a sheet opened from her record or her appointment, on a client's own mist (D164, D270): her two
+/// colors drift behind it, and the words on it know. The sheet says whose it is (client-and-visit canvas decision 1).
 private struct ClientMist: ViewModifier {
     let clientID: UUID?
 
@@ -17,6 +18,7 @@ private struct ClientMist: ViewModifier {
 }
 
 extension View {
+    /// The client's own mist behind a page or a sheet; the brand's when `clientID` is nil.
     func onClientMist(_ clientID: UUID?) -> some View {
         modifier(ClientMist(clientID: clientID))
     }

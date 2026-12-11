@@ -52,8 +52,7 @@ struct ServicesContentView: View {
 
     var body: some View {
         list
-            .environment(\.isOnMist, true)
-            .background { MistBackdrop() }
+            .screenMist()
             .navigationTitle(Text("services.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -141,13 +140,11 @@ struct ServicesContentView: View {
             }
         } else if let message = viewModel.errorMessage {
             noticeSection {
-                ErrorNotice(message: message, actionTitle: "services.retry", action: viewModel.load)
-                    .accessibilityIdentifier("services.error")
+                FailureNotice(message: message, retry: viewModel.load).accessibilityIdentifier("services.error")
             }
         } else if let message = addOns.errorMessage {
             noticeSection {
-                ErrorNotice(message: message, actionTitle: "services.retry", action: addOns.load)
-                    .accessibilityIdentifier("services.addOnsError")
+                FailureNotice(message: message, retry: addOns.load).accessibilityIdentifier("services.addOnsError")
             }
         } else if !viewModel.duplicateGroups.isEmpty, !isSearching {
             Section {
@@ -186,9 +183,7 @@ struct ServicesContentView: View {
                 .listRowInsets(EdgeInsets())
             }
         } else if viewModel.showsSkeleton {
-            Section {
-                ForEach(0..<3, id: \.self) { _ in Skeleton(height: 72).listRowBackground(Palette.surface) }
-            }
+            SkeletonList()
         } else if isSearching {
             searchResults
         } else {
@@ -239,9 +234,10 @@ struct ServicesContentView: View {
         }
     }
 
-    /// The one "Add" (L14): a service, a package (once she has a service to make one of), an add-on or a category.
+    /// The one "Add" (L14, D272): a service, a package (once she has a service to make one of), an add-on or a
+    /// category.
     private var addMenu: some View {
-        Menu {
+        AddMenu(identifier: "services.addButton") {
             Button { editor = .add } label: { Label { Text("services.add.service") } icon: { Image(icon: .scissors) } }
                 .accessibilityIdentifier("services.add.service")
             if viewModel.services.contains(where: { !$0.isPackage }) {
@@ -261,10 +257,7 @@ struct ServicesContentView: View {
                 Label { Text("services.category.name") } icon: { Image(icon: .tag) }
             }
             .accessibilityIdentifier("services.add.category")
-        } label: {
-            Text("services.add.menu")
         }
-        .accessibilityIdentifier("services.addButton")
     }
 
     // MARK: - Actions

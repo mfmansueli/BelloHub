@@ -25,10 +25,9 @@ struct ServiceRow: View {
             Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
             if !service.isActive {
-                Text("services.row.off").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
+                ItemStateLine(isOn: false)
             } else if ServiceValue.isMissing(service) {
-                ValueMissingChip().padding(.top, Spacing.xs)
+                StatusChip.valueMissing.padding(.top, Spacing.xs)
             }
         }
         .padding(.vertical, Spacing.row)

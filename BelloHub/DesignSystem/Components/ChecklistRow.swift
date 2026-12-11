@@ -23,7 +23,7 @@ struct ChecklistRow: View {
         /// Required and not set: a coral "Required" chip.
         case missing
         /// Required, there, but without the value it needs (her services' prices, D256): the amber "No price" chip
-        /// (`ValueMissingChip`) instead of "Required", which stays for what does not exist yet (canvas B2).
+        /// (`StatusChip.valueMissing`) instead of "Required", which stays for what does not exist yet (canvas B2).
         case missingValue
         /// Optional and not set: a grey "Optional" chip, nothing at the end.
         case open
@@ -56,9 +56,7 @@ struct ChecklistRow: View {
             if let value { value.foregroundStyle(Palette.ink) }
             if let note { note.foregroundStyle(noteColor) }
         } badges: {
-            if status == .missingValue {
-                ValueMissingChip()
-            } else if let chip = Self.chip(for: status) {
+            if let chip = Self.chip(for: status) {
                 StatusChip(label: chip.label, style: chip.style)
             }
         }
@@ -66,17 +64,8 @@ struct ChecklistRow: View {
         .padding(.vertical, Spacing.row)
         .frame(minHeight: 64)
         .contentShape(Rectangle())
-        .overlay {
-            if isLit {
-                RoundedRectangle(cornerRadius: Radius.control)
-                    .strokeBorder(Palette.accent, lineWidth: 2)
-                    .padding(Spacing.xxs)
-                    .accessibilityHidden(true)
-            }
-        }
+        .litOutline(isLit)
         .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: status)
-        // Reduce Motion: the outline comes and stays with no animation (the caller keeps it lit).
-        .animation(policy.allowsMovement ? Motion.ease(Motion.Duration.fade) : nil, value: isLit)
         .accessibilityElement(children: .combine)
         .accessibilityValue(spokenStatus)
     }
@@ -85,8 +74,8 @@ struct ChecklistRow: View {
     static func chip(for status: Status) -> (label: LocalizedStringKey, style: StatusStyle)? {
         switch status {
         case .done, .nextStep: nil
-        // Its own component, the one chip of a missing value everywhere (`ValueMissingChip`).
-        case .missingValue: nil
+        // The one chip of a missing value everywhere (`StatusChip.valueMissing`).
+        case .missingValue: ("valueMissing.chip", StatusPalette.valueMissing)
         case .attention: ("checklist.check", StatusPalette.pending)
         case .missing: ("checklist.required", StatusPalette.attention)
         case .open: ("checklist.optional", StatusPalette.completed)

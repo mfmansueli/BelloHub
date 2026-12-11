@@ -41,6 +41,8 @@ final class SetPricesViewModel {
 
     var canSave: Bool { !isSaving && SetPricesRules.canSave(inputs) }
 
+    var hasChanges: Bool { SetPricesRules.hasChanges(texts) }
+
     /// What she typed in this row is not a price (V3).
     func isInvalid(_ row: SetPricesRow) -> Bool {
         inputs[row.id]?.isInvalid ?? false

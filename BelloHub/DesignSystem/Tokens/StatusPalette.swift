@@ -46,6 +46,13 @@ enum StatusPalette {
     static let attention = StatusStyle(
         foreground: Palette.coralText, background: Palette.coralBg, dot: Palette.coralText, symbol: .alert
     )
+    /// Something there that waits for its value (D256: a service, an option or a readiness row with no price): amber,
+    /// never coral (it is unfinished, not broken), the attention symbol always leading and the amber edge, so the chip
+    /// keeps its shape on a dark row. Not a status dot, so not in `all`.
+    static let valueMissing = StatusStyle(
+        foreground: Palette.amberText, background: Palette.amberBg, dot: Palette.amberText, symbol: .attention,
+        leadsWithSymbol: true, edge: Palette.amberEdge
+    )
     /// Where a visit happens, not how it stands (D116 "Home visit"): the slate family and the house in place of the
     /// dot, so it never reads as a status.
     static let place = StatusStyle(

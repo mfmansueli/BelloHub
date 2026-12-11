@@ -34,6 +34,11 @@ enum SetPricesRules {
         texts.mapValues { PriceInput($0, locale: locale) }
     }
 
+    /// Something was typed in a field: Cancel asks before dropping it (D271).
+    static func hasChanges(_ texts: [String: String]) -> Bool {
+        texts.values.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
     /// Save runs once one price is typed and none is something other than a number (V2, V3). Empty fields are fine:
     /// those services stay "No price".
     static func canSave(_ inputs: [String: PriceInput]) -> Bool {

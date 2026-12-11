@@ -9,7 +9,7 @@ import SwiftUI
 /// changes?" first; without changes Cancel closes at once. The same words as the client form and Language and region,
 /// so every editor asks the same way. It goes on the Cancel button itself, so the question opens from that button
 /// (`anchoredConfirmation`); the sheet keeps `.interactiveDismissDisabled(hasChanges)` so it cannot be swiped away
-/// with changes. `SheetHeader` takes it as its close button's question.
+/// with changes. `SheetHeader` takes it as its close button's question, and `editorToolbar` puts it on its own Cancel.
 struct DiscardChangesDialog: ViewModifier {
     @Binding var isPresented: Bool
     let identifier: String
