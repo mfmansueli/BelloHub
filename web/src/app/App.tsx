@@ -31,8 +31,9 @@ import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
 import { prefetchRebook } from './rebookSource';
-import { navigate, offerKeyFromLocation, slugRoute, useRoute, type Route, type SlugStep } from './router';
-import { SlugLayout } from './pageData';
+import { navigate, offerKeyFromLocation, slugRoute, useRoute, type PreviewStep, type Route, type SlugStep } from './router';
+import { PreviewLayout, SlugLayout } from './pageData';
+import { PreviewEnd } from '../routes/booking/PreviewEnd';
 import { TokenLayout } from './TokenLayout';
 
 const loadIntake = (): Promise<typeof IntakeModule> => import('../routes/form/IntakePage');
@@ -66,6 +67,20 @@ function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugSte
       return <ConfirmedStep profile={profile} />;
     case 'find':
       return <FindPage profile={profile} />;
+  }
+}
+
+/** D280: her draft page through the booking flow's own screens, up to the time; after it, the preview's end. */
+function PreviewStepView({ profile, step }: { profile: PublicProfile; step: PreviewStep }): JSX.Element {
+  switch (step) {
+    case 'home':
+      return <BookingHome profile={profile} />;
+    case 'service':
+      return <ServiceStep profile={profile} />;
+    case 'time':
+      return <TimeStep profile={profile} />;
+    case 'end':
+      return <PreviewEnd profile={profile} />;
   }
 }
 
@@ -171,6 +186,8 @@ function RouteView({ route }: { route: Route }): JSX.Element {
       return route.step === 'home' ? <PortalView token={route.token} /> : <LazyPage key="rebook" load={loadTokenPages}>{({ RebookPage }) => <RebookPage token={route.token} kind="portal" />}</LazyPage>;
     case 'formLink':
       return <LazyPage key="formLink" load={loadFormLink}>{({ FormLinkPage }) => <FormLinkPage token={route.token} />}</LazyPage>;
+    case 'preview':
+      return <PreviewLayout token={route.token}>{(profile) => <PreviewStepView profile={profile} step={route.step} />}</PreviewLayout>;
   }
   return <NotFound />;
 }

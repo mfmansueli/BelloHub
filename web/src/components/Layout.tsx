@@ -4,13 +4,13 @@ import type { ComponentChildren, JSX, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 import type { ProfessionalLite } from '../api/types';
-import { useI18n, useT } from '../i18n';
+import { useI18n, usePart, useT } from '../i18n';
 import { hasLegal } from '../legal';
 import { BrandMark, Icon } from './Icon';
 import { Link } from './Button';
 import { Mist } from './Mist';
 import { avatarPair } from '../lib/avatarPair';
-import { focusAfterNavigation, type Route } from '../app/router';
+import { focusAfterNavigation, useRoute, type Route } from '../app/router';
 
 export function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -155,6 +155,7 @@ export function Screen({ top, bar, barWaits = false, children, help, footer = fa
       {mist ? <Mist /> : null}
       {top}
       <main id="main" class={`content${rise ? ' rise' : ''}`} tabIndex={-1}>
+        <PreviewBanner />
         {children}
         {help === undefined || help === null || help === false ? null : (
           <div class="help-slot" data-testid="help-slot">
@@ -190,6 +191,26 @@ export function useDocumentTitle(title: string | null): void {
 
 /** The brand line, then the accessibility statement (EAA: every client page reaches it, wave 5 AX-S, D95), then the
  * Impressum where the page's language has one (German: DDG § 5 asks that it be reachable from every page, D105). */
+/**
+ * D280 (BB11): on every screen of her page preview, first in the main area, the line that says it is a preview and that
+ * nothing is booked from it (the notice's markup, which lives in Feedback.tsx, a module that needs this one).
+ */
+function PreviewBanner(): JSX.Element | null {
+  return useRoute().kind === 'preview' ? <PreviewBannerLine /> : null;
+}
+
+/** Its words are a part of the catalog (`preview`) that only a preview loads. */
+function PreviewBannerLine(): JSX.Element | null {
+  const t = usePart('preview');
+  if (t === null) return null;
+  return (
+    <div class="notice notice-warning" data-testid="preview-banner">
+      <Icon name="info" />
+      <div class="grow">{t('pv.banner')}</div>
+    </div>
+  );
+}
+
 export function Footer(): JSX.Element {
   const t = useT();
   const { locale } = useI18n();

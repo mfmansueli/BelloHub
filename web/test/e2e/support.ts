@@ -141,6 +141,11 @@ export class Mock {
     await this.post('/__test/end-form-link', { token, how });
   }
 
+  /** D280: the preview token her app would open for her page (`expired`: one that already ended). */
+  async seedPreview(slug: string, expired = false): Promise<string> {
+    return (await this.post<{ token: string }>('/__test/seed-preview', { slug, expired })).token;
+  }
+
   async seedExpired(slug: string): Promise<string> {
     return (await this.post<{ token: string }>('/__test/seed-expired', { slug })).token;
   }

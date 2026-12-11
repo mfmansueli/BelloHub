@@ -287,6 +287,8 @@ export class MockApi {
   private readonly devices = new Map<string, Device>();
   /** Form links by token (the server keeps only the token's hash). */
   private readonly formLinks = new Map<string, FormLink>();
+  /** D280: page previews her app asked for (`createPagePreview`): token -> her page and when it ends. */
+  private readonly previews = new Map<string, { slug: string; expiresAt: number }>();
   /** Every `holdKey` a booking code was sent with (API.md 5.5), so a test can see the hold was stretched. */
   readonly codeHolds: string[] = [];
   readonly inbox: InboxItem[] = [];
@@ -318,6 +320,7 @@ export class MockApi {
     this.items.clear();
     this.devices.clear();
     this.formLinks.clear();
+    this.previews.clear();
     this.codeHolds.length = 0;
     this.inbox.length = 0;
     this.waitlist.length = 0;
@@ -1315,6 +1318,35 @@ export class MockApi {
   setStatus(bookingId: string, status: BookingStatus): void {
     const booking = this.bookings.get(bookingId);
     if (booking !== undefined) booking.status = status;
+  }
+
+  /** Test control standing in for her app's `createPagePreview` (D280): a token for her page, or one already ended. */
+  seedPreview(slug: string, expired = false): string {
+    this.scenario(slug);
+    const value = token();
+    this.previews.set(value, { slug, expiresAt: Date.now() + (expired ? -MINUTE : 30 * MINUTE) });
+    return value;
+  }
+
+  private previewOf(input: Json, now: number): { slug: string; expiresAt: number } {
+    const found = this.previews.get(str(input['token'], 'token'));
+    if (found === undefined || found.expiresAt <= now) throw new MockError('NOT_FOUND');
+    return found;
+  }
+
+  /** 5.22 (D280): her draft page, in the shape of 5.1. The mock's draft is her fixture page. */
+  getPreviewPage(input: Json, now = Date.now()): Json {
+    this.maybeFail('getPreviewPage');
+    const preview = this.previewOf(input, now);
+    return { ...this.getPublicPage({ slug: preview.slug }, now), preview: true, expiresAt: iso(preview.expiresAt) };
+  }
+
+  /** 5.23 (D280): the times of her draft, as 5.2 computes them; nothing can be held with the token. */
+  getPreviewSlots(input: Json, now = Date.now()): Json {
+    this.maybeFail('getPreviewSlots');
+    const preview = this.previewOf(input, now);
+    const { token: _token, ...query } = input;
+    return this.getSlots({ ...query, slug: preview.slug }, now);
   }
 
   seedExpired(slug: string): string {

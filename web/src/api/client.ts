@@ -60,10 +60,19 @@ import type {
   WaitlistRequest,
 } from './types';
 import { config } from '../lib/config';
+import { previewToken } from '../app/router';
+
+/**
+ * D280: while her page preview is on screen the page may call only these, so no screen of the booking flow it reuses
+ * can hold a time, send a code, book, join a waiting list or look up a client, whatever it tries.
+ */
+const PREVIEW_CALLS: ReadonlySet<string> = new Set(['getPreviewPage', 'getPreviewSlots']);
 
 export interface Api {
   /** Her public page, one request per slug; a failure is forgotten so a retry asks again. */
   getPublicPage(slug: string): Promise<PublicProfile>;
+  /** D280: her draft page behind a preview token (5.22), in the shape of her public page. */
+  getPreviewPage(token: string): Promise<PublicProfile>;
   forgetPublicPage(slug: string): void;
   getSlots(query: SlotQuery): Promise<SlotsResponse>;
   /** Throws `slotTaken` or `paused` when the hold is not granted. */
@@ -102,8 +111,12 @@ export interface Api {
   getConsentPage(token: string, page: number): Promise<string>;
 }
 
-export function createApi(transport: Transport): Api {
+export function createApi(raw: Transport, preview: () => string | null = previewToken): Api {
   const pages = new Map<string, Promise<PublicProfile>>();
+  const transport: Transport = {
+    ...raw,
+    call: (name, data) => (preview() !== null && !PREVIEW_CALLS.has(name) ? Promise.reject(new ApiError('notFound')) : raw.call(name, data)),
+  };
 
   const getPublicPage = (slug: string): Promise<PublicProfile> => {
     let promise = pages.get(slug);
@@ -128,7 +141,14 @@ export function createApi(transport: Transport): Api {
     forgetPublicPage: (slug) => {
       pages.delete(slug);
     },
-    getSlots: async (query) => parseSlots(await transport.call('getSlots', query)),
+    getPreviewPage: async (token) => parsePublicPage(await transport.call('getPreviewPage', { token })),
+    // In a preview (D280) the same screens ask for her draft's times: the token instead of the slug, and no hold.
+    getSlots: async (query) => {
+      const token = preview();
+      if (token === null) return parseSlots(await transport.call('getSlots', query));
+      const { serviceId, optionIds, addOnIds, guests, from, to } = query;
+      return parseSlots(await transport.call('getPreviewSlots', { token, serviceId, optionIds, addOnIds, guests, from, to }));
+    },
     holdSlot: async (request) => parseHold(await transport.call('holdSlot', request)),
     getHold: async (slug, holdKey) => parseOfferedHold(await transport.call('getHold', { slug, holdKey })),
     sendEmailCode: async (request) => parseSendCode(await transport.call('sendEmailCode', request)),
