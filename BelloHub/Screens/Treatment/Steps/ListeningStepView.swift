@@ -31,8 +31,12 @@ struct ListeningStepView: View {
                 Text(verbatim: elapsedText).font(Typography.numeral).foregroundStyle(Palette.ink2)
                     .accessibilityLabel(Text(verbatim: elapsedText))
                     .accessibilityIdentifier("treatmentFlow.listening.elapsed")
-                if viewModel.listeningPhase == .askToWrapUp {
-                    StatusLine(text: Text("treatmentFlow.listening.wrapUp"), icon: .info)
+                if viewModel.heardNothing {
+                    // CV-DT3: she stays here; the same "Done talking" listens again.
+                    StatusLine(text: Text("treatmentFlow.heardNothing.line"), icon: .info)
+                        .accessibilityIdentifier("treatmentFlow.listening.heardNothing")
+                } else if viewModel.listeningPhase == .askToWrapUp {
+                    StatusLine(text: Text("treatmentFlow.listening.plenty"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.listening.wrapUp")
                 }
                 transcriptCard
@@ -42,6 +46,7 @@ struct ListeningStepView: View {
         }
         .onClientMist(viewModel.clientID)
         .navigationBarBackButtonHidden()
+        .navigationTitle(Text("visitForm.dictate"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

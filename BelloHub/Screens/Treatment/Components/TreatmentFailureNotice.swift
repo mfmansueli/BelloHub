@@ -17,7 +17,8 @@ struct TreatmentFailureNotice: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        if failure == .save {
+        // A save and a failed organizing are level-3 notices with Try again inside (CV-DT5).
+        if failure == .save || failure == .organize {
             ErrorNotice(message: message, actionTitle: actionTitle, action: onRetry ?? onDismiss)
                 .accessibilityIdentifier("treatmentFlow.failure")
         } else {
@@ -55,8 +56,7 @@ struct TreatmentFailureNotice: View {
             ).resolved(in: locale)
         case .organize:
             LocalizedStringResource(
-                "treatmentFlow.error.organize",
-                defaultValue: "Your words could not be organized. They are kept as notes you can edit."
+                "treatmentFlow.organize.failed", defaultValue: "Couldn't organize it right now. Your words are saved."
             ).resolved(in: locale)
         case .reuse(let name):
             LocalizedStringResource(

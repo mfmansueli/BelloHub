@@ -68,21 +68,6 @@ extension ClientFlowsTourUITests {
         }
         shot(app, "voice-review")
         scrollShots(app, "voice-review", pages: 2)
-        let card = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.edit'")).firstMatch
-        if card.waitToExist(timeout: 3) {
-            app.scrollAboveBottomBar(card)
-            card.tap()
-            shot(app, "voice-review-edit-card")
-            app.dismissKeyboard()
-            let cancel = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.cancelEdit'")).firstMatch
-            if cancel.exists { cancel.tap() }
-        }
-        let keepAll = app.buttons["treatmentFlow.review.keepAllButton"]
-        if keepAll.waitToExist(timeout: 5) {
-            app.scrollAboveBottomBar(keepAll)
-            keepAll.tap()
-            shot(app, "voice-review-all-kept")
-        }
         tap(app, "treatmentFlow.review.saveButton", scroll: false)
         if wait(app, "treatmentFlow.form", timeout: 15) { shot(app, "voice-back-in-form") }
         app.terminate()

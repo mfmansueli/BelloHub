@@ -32,20 +32,9 @@ extension TreatmentFlowViewModel {
     func startListening() {
         guard !isListening, voiceAvailability == .available else { return }
         do {
-            let stream = try voice.start(locale: voiceLocale)
-            transcript = ""
-            elapsed = 0
             heardNothing = false
-            isListening = true
-            startedAt = now()
+            try beginCapture()
             path.append(.listening)
-            listenTask = Task { [weak self] in
-                for await text in stream {
-                    guard let self, !Task.isCancelled else { return }
-                    self.transcript = text
-                }
-            }
-            tickTask = Task { [weak self] in await self?.tick() }
         } catch {
             voiceAvailability = .notAvailableYet
         }
@@ -62,8 +51,14 @@ extension TreatmentFlowViewModel {
         if VoiceFlowRules.hasContent(final) { transcript = final }
         switch VoiceFlowRules.afterListening(transcript: transcript, structuringAvailable: structuringAvailable) {
         case .nothingHeard:
+            // CV-DT3: she stays on Listening, the line says nothing was heard and the same "Done talking" works again,
+            // so listening starts over. Only if the microphone cannot start again does the form say it.
             heardNothing = true
-            path.removeAll { $0 == .listening }
+            do {
+                try beginCapture()
+            } catch {
+                path.removeAll { $0 == .listening }
+            }
         case .organize:
             replaceTop(with: .organizing)
             organize()
@@ -117,7 +112,9 @@ extension TreatmentFlowViewModel {
     }
 
     func receive(_ result: StructuredRecordDraft) {
-        let found = ReviewMerge.proposals(from: result, fields: reviewFields, locale: locale)
+        let found = ReviewMerge.proposals(
+            from: result, fields: reviewFields, current: draft, products: knownProducts, locale: locale
+        )
         proposals = found.items
         rejectedCount = found.rejectedCount
         if found.items.isEmpty {
@@ -130,6 +127,32 @@ extension TreatmentFlowViewModel {
     }
 
     // MARK: - Private
+
+    /// Her products and the ones her profession suggests: a dictated product outside them reads as new (MR-C16).
+    private var knownProducts: [String] {
+        let suggested = reviewFields.flatMap { field -> [String] in
+            if case .products = field.input { return field.tags }
+            return []
+        }
+        return OptionNameRules.unique(productNames + suggested)
+    }
+
+    /// Opens the microphone and follows what it hears; the clock starts again from zero.
+    private func beginCapture() throws {
+        let stream = try voice.start(locale: voiceLocale)
+        transcript = ""
+        elapsed = 0
+        isListening = true
+        startedAt = now()
+        listenTask = Task { [weak self] in
+            for await text in stream {
+                guard let self, !Task.isCancelled else { return }
+                self.transcript = text
+                if VoiceFlowRules.hasContent(text) { self.heardNothing = false }
+            }
+        }
+        tickTask = Task { [weak self] in await self?.tick() }
+    }
 
     /// Counts seconds while listening and stops by itself at the hard limit.
     private func tick() async {

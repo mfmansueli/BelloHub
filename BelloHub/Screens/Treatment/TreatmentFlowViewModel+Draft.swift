@@ -58,6 +58,8 @@ extension TreatmentFlowViewModel {
     /// Sets one answer and saves the draft a moment later.
     func set(_ value: String, for key: String) {
         draft.set(value, for: key)
+        // She changed it: it is her answer now, no longer the dictation's.
+        extras.dictatedKeys.remove(key)
         draftChanged()
     }
 

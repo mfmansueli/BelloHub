@@ -18,6 +18,10 @@ struct ReviewProposal: Identifiable, Equatable, Sendable {
 
     let field: TreatmentFormField
     let proposed: String
+    /// What the field held before the dictation, when that was something else: the row shows before → now (CV-DT6).
+    var previous: String?
+    /// The words of the proposal her list does not have: they are used on this visit only (MR-C16, D297).
+    var newWords: [String] = []
     var decision: Decision = .pending
 
     var id: String { field.key }
