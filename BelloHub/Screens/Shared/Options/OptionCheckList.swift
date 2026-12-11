@@ -14,11 +14,10 @@ import SwiftUI
 /// It is not a `Picker` in a `List`, because it opens inside a page that already scrolls; a list of many options shows
 /// the first ones and "All options", the pushed native list with search and swipe (`seeAll`).
 struct OptionCheckList: View {
-    /// "New option": the sheet's title, the words it suggests, whether it may keep the word, and what to do with it.
+    /// "New option": the sheet's title, the words it suggests, and what to do with the word.
     struct NewOption {
         let sheetTitle: Text
         let existing: [String]
-        var canSave = true
         let identifier: String
         /// The word, and whether she asked to keep it for next time.
         let onAdd: (String, Bool) -> Void
@@ -96,8 +95,7 @@ struct OptionCheckList: View {
         .belloSheet(isPresented: $isAdding) {
             if let newOption {
                 OptionAddSheet(
-                    title: newOption.sheetTitle, existing: newOption.existing, canSave: newOption.canSave,
-                    onAdd: newOption.onAdd
+                    title: newOption.sheetTitle, existing: newOption.existing, onAdd: newOption.onAdd
                 )
             }
         }

@@ -29,6 +29,15 @@ final class RecordTemplateViewModel {
     /// Her switched-off services: a field narrowed to one keeps it (FT-03), so the sheet and the summary still name it.
     private(set) var switchedOffServices: [Service] = []
 
+    /// Her sealed word lists (the client's allergies…, the reaction, the aftercare): the suggestions of the app's own
+    /// things (D292). Nil in older tests and previews: those rows then show no words.
+    let options: OptionCatalogService?
+    /// Her products, the suggestions of the products field (MR-S1). Nil without a vault.
+    let products: ProductsViewModel?
+    /// Where "Used on N records" is counted (her clients and their records), read once when a sheet asks.
+    let usageSource: (any ClientRepository & TreatmentRepository)?
+    var usageData: (records: [TreatmentRecord], clients: [Client])?
+
     private var chosenProfession: ProfessionID?
     private var lastWrite: Task<Bool, Never>?
     /// The last template the vault is known to hold, so a write that has nothing new to say is skipped.
@@ -37,7 +46,7 @@ final class RecordTemplateViewModel {
     private let profile: ProfileService
     private let serviceSource: (any AgendaRepository)?
     /// What she just did, said once (docs/plans/toasts.md S50-S54); nil in previews and in tests that do not look.
-    private let toasts: ToastService?
+    let toasts: ToastService?
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
@@ -46,11 +55,17 @@ final class RecordTemplateViewModel {
         catalog: ProfessionCatalog,
         services: (any AgendaRepository)? = nil,
         toasts: ToastService? = nil,
+        options: OptionCatalogService? = nil,
+        products: (any CatalogRepository)? = nil,
+        usage: (any ClientRepository & TreatmentRepository)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.profile = profile
         self.serviceSource = services
+        self.options = options
+        self.products = products.map { ProductsViewModel(repository: $0, toasts: toasts) }
+        self.usageSource = usage
         self.toasts = toasts
         self.catalog = catalog
         self.now = now
@@ -98,10 +113,6 @@ final class RecordTemplateViewModel {
         return catalog.entry(for: field.profession)?.fields.first { $0.key == field.key }?.name ?? field.key
     }
 
-    func isIntakeOn(_ item: IntakeItem, for profession: ProfessionID) -> Bool {
-        template.isIntakeOn(item, for: profession)
-    }
-
     /// Fields switched on and in total for a profession, for "7 of 8 on".
     func counts(for profession: ProfessionID) -> (on: Int, total: Int) {
         template.fieldCounts(for: [profession])
@@ -144,6 +155,8 @@ final class RecordTemplateViewModel {
         defer { isLoading = false }
         do {
             try await profile.reloadTemplate()
+            await options?.loadIfNeeded()
+            await products?.loadAsync()
             await loadServices()
             let fresh = Self.completed(profile: profile, catalog: catalog, now: now())
             template = fresh
@@ -215,11 +228,6 @@ final class RecordTemplateViewModel {
         change(saying: RecordTemplateToast.answersRestored.message) { [now] in
             RecordTemplateEditor.restoringAnswers(key, for: profession, in: $0, now: now())
         }
-    }
-
-    func setIntake(_ item: IntakeItem, on: Bool) {
-        guard let profession = selectedProfession else { return }
-        change { [now] in RecordTemplateEditor.settingIntake(item, on: on, for: profession, in: $0, now: now()) }
     }
 
     /// "Adicionar" or "Salvar" in the field editor: a new field of `place`, or every change to `field` at once
@@ -355,6 +363,18 @@ extension RecordTemplateViewModel {
             isSaving = false
         }
         return saved
+    }
+
+    /// Makes one of the app's lists hers, or gives it back to the profession (`RecordTemplate.ownedLists`), saved like
+    /// a switch. Returns whether the vault has it.
+    func setOwned(_ list: OptionContext, _ isOwned: Bool) async -> Bool {
+        guard template.owns(list) != isOwned else { return true }
+        errorMessage = nil
+        var updated = template
+        if isOwned { updated.ownedLists.append(list) } else { updated.ownedLists.removeAll { $0 == list } }
+        updated.updatedAt = now()
+        template = updated
+        return await persist()
     }
 
     // MARK: - Helpers

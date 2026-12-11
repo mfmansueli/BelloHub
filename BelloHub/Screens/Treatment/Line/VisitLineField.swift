@@ -37,6 +37,7 @@ struct VisitLineField: View {
                     ) { viewModel.useLastTime(field) }
                 }
                 input
+                SaveToSuggestionsLink(viewModel: viewModel, field: field)
             }
         }
         .contextMenu {

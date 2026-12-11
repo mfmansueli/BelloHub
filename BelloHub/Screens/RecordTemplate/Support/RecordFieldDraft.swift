@@ -18,6 +18,9 @@ struct RecordFieldDraft: Equatable, Sendable {
     var isOn = true
     var showsInImportant = false
     var serviceIDs: [UUID] = []
+    /// The suggestions she archived in the sheet (MR-C11); nil when the sheet does not show them, so a save keeps the
+    /// field's archived words as they are.
+    var archived: [String]?
 
     init() {}
 

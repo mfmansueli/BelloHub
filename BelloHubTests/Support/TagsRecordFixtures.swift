@@ -8,7 +8,7 @@ import Foundation
 
 /// A finished setup for the tag and record-field tests, built the way onboarding builds it from the test catalog:
 /// esthetician tags VIP and Sensitive Skin (positions 0 and 1), the fields `est.skin` (on) and `est.technique` (off),
-/// and the intake items the catalog switches on. A namespace, so the names cannot clash with another suite's helpers.
+/// and nothing else. A namespace, so the names cannot clash with another suite's helpers.
 enum TagsRecordFixtures {
     static func result(
         professions: [ProfessionID] = [.esthetician],

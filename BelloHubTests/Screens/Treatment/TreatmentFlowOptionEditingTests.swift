@@ -22,7 +22,7 @@ struct TreatmentFlowOptionEditingTests {
     /// Saves `settings` as her template and builds the form's fields again, as the screen does when it changes.
     private func useTemplate(_ settings: [RecordFieldSetting], in world: TreatmentFlowWorld) async throws {
         try await world.model.profile.saveTemplate(
-            RecordTemplate(fields: settings, intake: [], updatedAt: TestClock.now)
+            RecordTemplate(fields: settings, updatedAt: TestClock.now)
         )
         world.model.buildFieldsKeepingAnswers()
     }
@@ -75,7 +75,7 @@ struct TreatmentFlowOptionEditingTests {
         #expect(model.optionOwners(for: technique)[OptionNameRules.key(drainage.name)] == .saved(drainage))
         model.set("Lymphatic drainage\nSlow pressure", for: technique.key)
 
-        #expect(await PersonalizationViewModel(options: options).deleteAsync(drainage.id))
+        #expect(await SavedWordsViewModel(options: options).deleteAsync(drainage.id))
         model.optionDeleted(drainage.name, field: technique)
 
         #expect(model.draft.value(for: technique.key) == "Slow pressure")

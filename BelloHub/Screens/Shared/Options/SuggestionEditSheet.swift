@@ -1,5 +1,5 @@
 //
-//  SavedAnswerEditSheet.swift
+//  SuggestionEditSheet.swift
 //  BelloHub
 //
 
@@ -8,7 +8,7 @@ import SwiftUI
 /// "Editar opção" in "Respostas salvas" (D130): rename an answer, seeing the change before saving when records already
 /// use it ("Usada em 1 registro. Eles mantêm as palavras antigas."; 8L). Archive and Delete are on the list's row.
 /// Records keep the words they were written with whatever she does here.
-struct SavedAnswerEditSheet: View {
+struct SuggestionEditSheet: View {
     let listName: String
     let answer: String
     /// How many records (or clients) use it; nil while not known.
@@ -107,7 +107,7 @@ struct SavedAnswerEditSheet: View {
         if uses == 0 { return LocalizedStringResource("savedAnswers.usage.none").resolved(in: locale) }
         let resource: LocalizedStringResource = countsClients
             ? LocalizedStringResource("savedAnswers.usage.clients", defaultValue: "Used by \(uses) clients")
-            : LocalizedStringResource("savedAnswers.usage.records", defaultValue: "Used in \(uses) records")
+            : LocalizedStringResource("fieldEditor.suggestion.used", defaultValue: "Used on \(uses) records")
         return resource.resolved(in: locale)
     }
 

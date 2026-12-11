@@ -193,10 +193,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "لا شيء",
     "احمرار خفيف",
@@ -451,9 +447,6 @@
      ]
     }
    ],
-   "intake": [
-    "patchTestLog"
-   ],
    "reactionTags": [
     "لا شيء",
     "حكة في الفروة",
@@ -679,11 +672,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "لا شيء",
     "دمع العين",
@@ -897,7 +885,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "لا شيء",
     "احمرار حول الكيوتيكل",
@@ -1109,9 +1096,6 @@
       "في الخارج أو رطوبة"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "لا شيء",
@@ -1343,11 +1327,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "لا شيء",
     "تورّم طبيعي",
@@ -1557,7 +1536,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "لا شيء",
     "حبوب الحلاقة",
@@ -1782,10 +1760,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "لا شيء",
     "ألم عضلي",
@@ -1967,10 +1941,6 @@
       "كريم مخدّر"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
    ],
    "reactionTags": [
     "لا شيء",
@@ -2154,9 +2124,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory"
-   ],
    "reactionTags": [
     "لا شيء",
     "ألم في الفروة",
@@ -2332,10 +2299,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "لا شيء",
     "احمرار",
@@ -2506,10 +2469,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "لا شيء",
     "ألم عند اللمس",
@@ -2606,9 +2565,6 @@
       "إحالة إلى الطبيب"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "لا شيء",

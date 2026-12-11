@@ -5,27 +5,29 @@
 
 import SwiftUI
 
-/// 6.13 "Ficha e atendimento" (`RecordTemplateView` hands it the Services), as the approved prototype has it (D130):
-/// two halves under one switch. "Ficha do cliente" holds the fields she keeps about the person ("Campos da ficha") and
-/// what a new client is asked before the first visit; "Atendimento" holds what every visit asks, the fields in use
-/// first and the switched-off ones after. Every field opens the one field editor (`FieldEditorSheet`); a field of hers
-/// can be deleted with a swipe (asked first), any field switched off or on with the other swipe, and a row is put in
-/// order by dragging it or from its menu (8B, 8H). Every change is saved at once. A native `List`, for the drag and the
-/// swipe actions.
+/// What to record (More canvas items 19 to 26, MR-C2 to C16; D292-D296): one place for the record. The two moments
+/// sit in the segmented control ("About the client", "After the visit"); each row is one thing she writes, the
+/// profession's, hers and the app's own, in the order the record and Register visit show them, with a status line
+/// that says how she answers and how many suggestions it has. Tapping a row opens that thing's one sheet (its
+/// suggestions inside; Saved options and Products are gone as screens). Add sits in the corner and adds to the moment
+/// chosen. The switched-off fields wait under "Off"; a switch and Delete are on the row's swipes and long press, the
+/// order in the long press. Every change from the list is saved at once; a sheet saves with Save in its corner.
 struct RecordTemplateContentView: View {
     @State var viewModel: RecordTemplateViewModel
     @State var tab: RecordTemplateTab
-    @State var editor: FieldEditorMode?
+    @State var editor: ThingSheetMode?
     @State var pendingDeletion: RecordFieldSetting?
     @Environment(\.locale) var locale
 
     init(
         profile: ProfileService, services: (any AgendaRepository)? = nil, toasts: ToastService? = nil,
+        options: OptionCatalogService? = nil, repository: (any ClientRecordRepository)? = nil,
         tab: RecordTemplateTab = .client
     ) {
         let catalog = Self.catalog(for: InterfaceLocale.localization)
         _viewModel = State(initialValue: RecordTemplateViewModel(
-            profile: profile, catalog: catalog, services: services, toasts: toasts
+            profile: profile, catalog: catalog, services: services, toasts: toasts, options: options,
+            products: repository, usage: repository
         ))
         _tab = State(initialValue: tab)
     }
@@ -39,16 +41,13 @@ struct RecordTemplateContentView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .screenMist()
             .navigationTitle(Text("recordField.screen.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar { addButton }
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
-            .belloSheet(item: $editor) { mode in
-                // A new field goes to the open tab (its add row is only there); an edited one stays where it is. Read
-                // from the item and the tab, not a separate @State, which the sheet's closure could see stale.
-                FieldEditorSheet(mode: mode, viewModel: viewModel, place: mode.field?.place ?? tab.place)
-            }
+            .belloSheet(item: $editor) { mode in sheet(mode) }
             .fieldDeletionDialog(
                 $pendingDeletion, anchor: .row, name: viewModel.name(of:),
                 onSwitchOff: { field in viewModel.setField(field.key, on: false) },
@@ -79,16 +78,10 @@ struct RecordTemplateContentView: View {
         List {
             switcherSection
             if viewModel.professions.count > 1 { professionSection(profession) }
+            if viewModel.isFirstTime { firstTimeSection }
             noticesSection
-            switch tab {
-            case .client:
-                clientFieldsSection(for: profession)
-                switchedOffSection(viewModel.switchedOffClientFields(for: profession), note: "recordField.off.client")
-                intakeSection(for: profession)
-            case .visit:
-                inUseSection(for: profession)
-                switchedOffSection(viewModel.switchedOffFields(for: profession), note: "recordTemplate.offNote")
-            }
+            thingsSection(for: profession)
+            switchedOffSection(for: profession)
         }
         .listStyle(.insetGrouped)
         .listSectionSpacing(Spacing.sm)
@@ -97,28 +90,34 @@ struct RecordTemplateContentView: View {
         .refreshable { await viewModel.loadAsync() }
     }
 
-    /// The switch between the two halves, with the line under it, centered, that says what the open one holds.
+    /// Add, one word in the corner (rule 4): a new thing of the moment the segmented control shows (item 26).
+    @ToolbarContentBuilder
+    private var addButton: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Button { editor = .add(tab.place) } label: { Text("common.add") }
+                .disabled(!canAdd)
+                .accessibilityIdentifier("recordTemplate.addButton")
+        }
+    }
+
+    private var canAdd: Bool {
+        viewModel.selectedProfession.map { viewModel.canAddField(for: $0, place: tab.place) } ?? false
+    }
+
+    /// The two moments (D187's segmented control).
     private var switcherSection: some View {
         Section {
-            VStack(spacing: Spacing.sm) {
-                SegmentedChoiceRow(
-                    title: "recordField.screen.title", selection: $tab, options: RecordTemplateTab.allCases,
-                    label: { $0.title.resolved(in: locale) }, identifier: "recordTemplate.tabs", titleStyle: .menuOnly
-                )
-                ScreenIntro(tab.line)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityIdentifier("recordTemplate.intro")
-            }
+            SegmentedChoiceRow(
+                title: "recordField.screen.title", selection: $tab, options: RecordTemplateTab.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "recordTemplate.tabs", titleStyle: .menuOnly
+            )
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
         }
     }
 
-    /// Which of her professions the lists below are for: one row with a native menu. Only shown when she has more than
-    /// one.
+    /// Which of her professions the rows are for: one row with a native menu, only when she has more than one.
     private func professionSection(_ selected: ProfessionID) -> some View {
         Section {
             MenuRow(
@@ -137,8 +136,18 @@ struct RecordTemplateContentView: View {
         }
     }
 
+    /// MR-C12: on the first visit, one line says the rows came with her profession; it goes with her first change.
+    private var firstTimeSection: some View {
+        Section {
+            InlineNotice(style: .info, title: "recordField.firstTime")
+                .accessibilityIdentifier("recordTemplate.firstTime")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+        }
+    }
+
     /// A problem the screen shows (D125): a save that failed first, since it sits on what she just did; the services
-    /// that did not load (the visit tab's "Aparece em") after it, behind "2 avisos".
+    /// that did not load (After the visit's "Shows in") after it, behind "2 notices".
     private enum Notice: Identifiable {
         case save(String)
         case services(String)
@@ -181,35 +190,105 @@ struct RecordTemplateContentView: View {
         }
     }
 
-    // MARK: - Shared parts
+    // MARK: - Rows
 
-    /// A field's row: opens the editor; its swipes and long-press menu are the caller's.
-    func fieldRow(_ field: RecordFieldSetting, isMovable: Bool = false) -> some View {
-        Button { open(field) } label: {
-            TemplateFieldRow(
-                name: viewModel.name(of: field), details: viewModel.details(of: field), isMovable: isMovable
-            )
+    /// Every thing the moment asks, in the record's order; her fields can be put in order from the long press.
+    private func thingsSection(for profession: ProfessionID) -> some View {
+        let rows = viewModel.rows(for: tab.place, profession: profession)
+        let fields = rows.compactMap { thing -> RecordFieldSetting? in
+            if case .field(let field) = thing { field } else { nil }
         }
-        .buttonStyle(.belloRow)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .confirmationRow(field.id)
-        .accessibilityHint(Text("recordTemplate.field.hint"))
-        .accessibilityIdentifier("recordTemplate.field.\(field.key)")
+        return Section {
+            ForEach(rows) { thing in
+                if case .field(let field) = thing, let index = fields.firstIndex(of: field) {
+                    thingRow(thing, isMovable: fields.count > 1)
+                        .swipeActions(edge: .leading) { switchAction(field) }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
+                        .reorderActions(
+                            index: index, count: fields.count,
+                            move: { viewModel.moveFields(fields, from: $0, to: $1) },
+                            rowActions: {
+                                switchAction(field)
+                                deleteAction(field, place: .menu)
+                            }
+                        )
+                } else {
+                    thingRow(thing)
+                }
+            }
+        } footer: {
+            if !canAdd { sectionNote("recordTemplate.limit") }
+        }
     }
 
-    /// Add in a list's header; nothing when the list is full (its note says so).
-    func addField(place: RecordFieldPlace, for profession: ProfessionID) -> SectionHeader.Trailing {
-        guard viewModel.canAddField(for: profession, place: place) else { return .none }
-        return .add(
-            identifier: place == .visit ? "recordTemplate.addFieldButton" : "recordTemplate.addClientFieldButton",
-            hint: Text("fieldEditor.addTitle")
-        ) { editor = .add }
+    /// "Off": the fields the record no longer asks; what was written stays (the footer says so).
+    @ViewBuilder
+    private func switchedOffSection(for profession: ProfessionID) -> some View {
+        let rows = viewModel.switchedOffRows(for: tab.place, profession: profession)
+        if !rows.isEmpty {
+            Section {
+                ForEach(rows) { thing in
+                    if case .field(let field) = thing {
+                        thingRow(thing)
+                            .swipeActions(edge: .leading) { switchAction(field) }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
+                            .contextMenu {
+                                switchAction(field)
+                                deleteAction(field, place: .menu)
+                            }
+                    }
+                }
+            } header: {
+                SectionHeader("recordTemplate.section.off", placement: .inline)
+                    .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
+            } footer: {
+                sectionNote(tab == .client ? "recordField.off.client" : "recordTemplate.offNote")
+            }
+        }
+    }
+
+    /// A thing's row: opens its sheet; one with nothing to change is a plain row.
+    @ViewBuilder
+    private func thingRow(_ thing: RecordThing, isMovable: Bool = false) -> some View {
+        let row = TemplateFieldRow(
+            name: viewModel.name(of: thing), details: viewModel.details(of: thing), isMovable: isMovable,
+            opensSheet: opensSheet(thing)
+        )
+        Group {
+            if opensSheet(thing) {
+                Button { editor = ThingSheetMode(thing) } label: { row }
+                    .buttonStyle(.belloRow)
+                    .accessibilityHint(Text("recordTemplate.field.hint"))
+            } else {
+                row
+            }
+        }
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
+        .confirmationRow(thing.id)
+        .accessibilityIdentifier("recordTemplate.field.\(thing.key)")
+    }
+
+    private func opensSheet(_ thing: RecordThing) -> Bool {
+        if case .builtIn(let builtIn) = thing { builtIn.opensSheet } else { true }
+    }
+
+    /// "Switch off" or "Switch on": the quick way, without opening the sheet (rule 6: the switch lives in the sheet).
+    private func switchAction(_ field: RecordFieldSetting) -> some View {
+        Button { viewModel.setField(field.key, on: !field.isOn) } label: {
+            Label {
+                Text(field.isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
+            } icon: {
+                Image(icon: .power)
+            }
+        }
+        .tint(SwipePalette.neutral)
+        .accessibilityIdentifier("recordTemplate.switchAction.\(field.key)")
     }
 
     /// Delete, asked first, for a field of hers.
     @ViewBuilder
-    func deleteAction(_ field: RecordFieldSetting, place: SwipeDeleteButton.Place = .swipe) -> some View {
+    private func deleteAction(_ field: RecordFieldSetting, place: SwipeDeleteButton.Place = .swipe) -> some View {
         if field.isCustom {
             SwipeDeleteButton(
                 title: Text("fieldEditor.delete"), place: place,
@@ -218,20 +297,19 @@ struct RecordTemplateContentView: View {
         }
     }
 
-    /// Flush with the card under it, as every section title of the app.
-    func sectionTitle(_ key: LocalizedStringKey, trailing: SectionHeader.Trailing = .none) -> some View {
-        SectionHeader(key, trailing: trailing, placement: .inline)
-            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
-    }
-
     /// The small line under a card, in line with its title.
-    func sectionNote(_ key: LocalizedStringKey) -> some View {
+    private func sectionNote(_ key: LocalizedStringKey) -> some View {
         Text(key).font(Typography.footnote).foregroundStyle(Palette.ink2)
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: Spacing.xs, bottom: 0, trailing: Spacing.xs))
     }
 
-    private func open(_ field: RecordFieldSetting) {
-        editor = .edit(field)
+    @ViewBuilder
+    private func sheet(_ mode: ThingSheetMode) -> some View {
+        switch mode {
+        case .add(let place): FieldEditorSheet(mode: .add, viewModel: viewModel, place: place)
+        case .field(let field): FieldEditorSheet(mode: .edit(field), viewModel: viewModel, place: field.place)
+        case .builtIn(let thing): BuiltInThingSheet(thing: thing, viewModel: viewModel)
+        }
     }
 }
 

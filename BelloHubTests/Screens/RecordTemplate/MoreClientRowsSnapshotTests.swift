@@ -55,7 +55,7 @@ struct MoreClientRowsSnapshotTests {
             .state("used") { context in
                 SavedAnswerRow(
                     name: "Niacinamide 10% with zinc",
-                    detail: SavedAnswerEditSheet.usageText(12, countsClients: false, locale: context.locale)
+                    detail: SuggestionEditSheet.usageText(12, countsClients: false, locale: context.locale)
                 )
             }
             .state("not counted yet") { _ in

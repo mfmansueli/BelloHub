@@ -8,20 +8,18 @@ import SwiftUI
 /// "+ New option" for a list of descriptive options (a technique, a product, a preference, a choice of her own field),
 /// opened as a small sheet so she never leaves the visit (the kit's New option sheet, D126). As she types, the options
 /// she already has are suggested as the same list with a check every option list uses (`OptionCheckList`, D163:
-/// never capsules); tapping one uses it. "Add" uses the new name at once, kept for next time in her saved
-/// answers unless she turns "Keep for next time" off.
+/// never capsules); tapping one uses it. "Add" uses the new name for this time only: a sentence about one client
+/// should not become a suggestion for all (More canvas item 24, MR-C16, D297); the visit then offers "Save to
+/// suggestions" under the word, once.
 /// The same name with other spaces or letter case is the existing option, never a second one (`OptionNameRules`).
 struct OptionAddSheet: View {
     let title: Text
     /// What she already has in this list, offered as she types.
     let existing: [String]
-    /// False when the list cannot keep new options (the choice is then hidden).
-    var canSave = true
-    /// The name to use, and whether to save it for reuse.
+    /// The name to use, and whether to save it for reuse (always false here: the caller offers it once).
     let onAdd: (String, Bool) -> Void
 
     @State private var text = ""
-    @State private var saveForReuse = true
     @FocusState private var isFocused: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -33,7 +31,6 @@ struct OptionAddSheet: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 field
                 suggestions
-                if canSave, newName != nil { keep }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -91,31 +88,14 @@ struct OptionAddSheet: View {
         }
     }
 
-    /// "Keep for next time · Stays in Saved answers", on by default.
-    private var keep: some View {
-        ToggleRow(
-            title: LocalizedStringResource("optionAdd.keep").resolved(in: locale),
-            subtitle: LocalizedStringResource("recordField.options.hint").resolved(in: locale),
-            isOn: $saveForReuse, identifier: "optionAdd.keepSwitch"
-        )
-        .belloCard()
-    }
-
     // MARK: - Actions
-
-    /// The typed name when it is new; nil when empty or already in the list (then its suggestion is the way).
-    private var newName: String? {
-        let cleaned = OptionNameRules.normalized(text)
-        guard OptionNameRules.isValid(cleaned), OptionNameRules.match(cleaned, in: existing) == nil else { return nil }
-        return cleaned
-    }
 
     private func confirm() {
         guard OptionNameRules.isValid(text) else { return }
         if let same = OptionNameRules.match(text, in: existing) {
             use(same, save: false)
         } else {
-            use(OptionNameRules.normalized(text), save: canSave && saveForReuse)
+            use(OptionNameRules.normalized(text), save: false)
         }
     }
 

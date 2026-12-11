@@ -275,7 +275,7 @@ struct TreatmentFlowViewModelTests {
         let world = try await TreatmentFlowWorld.make()
         let setting = RecordFieldSetting(profession: .esthetician, key: "esthetician.skinCondition", isOn: true)
         try await world.model.profile.saveTemplate(
-            RecordTemplate(fields: [setting], intake: [], updatedAt: TestClock.now)
+            RecordTemplate(fields: [setting], updatedAt: TestClock.now)
         )
         var field = TreatmentFormField(key: setting.key, name: "Skin condition", input: .text, role: .generic)
         field.tags = ["Oily", "Dry"]

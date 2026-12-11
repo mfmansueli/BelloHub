@@ -6,7 +6,7 @@
 import Foundation
 
 extension RecordTemplate {
-    /// The template with what the catalog has and the template does not: the fields and intake items of a profession
+    /// The template with what the catalog has and the template does not: the fields of a profession
     /// she has but never saved (a profession added after the setup), and catalog fields added in a newer version. They
     /// start as the catalog says, each in its catalog place (just before the next catalog field she already has, or
     /// after her last catalog field), so a new "Health check today" leads where the catalog puts it. It is a view of
@@ -15,15 +15,10 @@ extension RecordTemplate {
     static func completed(
         _ template: RecordTemplate?, professions: [ProfessionID], catalog: ProfessionCatalog, now: Date
     ) -> RecordTemplate {
-        var result = template ?? RecordTemplate(fields: [], intake: [], updatedAt: now)
+        var result = template ?? RecordTemplate(fields: [], updatedAt: now)
         for profession in professions {
             guard let entry = catalog.entry(for: profession) else { continue }
             result.insertMissingFields(of: entry, for: profession)
-            for item in IntakeItem.allCases
-            where !result.intake.contains(where: { $0.profession == profession && $0.item == item }) {
-                let isOn = entry.intake.contains(item)
-                result.intake.append(IntakeSetting(profession: profession, item: item, isOn: isOn))
-            }
         }
         return result
     }

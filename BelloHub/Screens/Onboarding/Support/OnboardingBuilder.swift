@@ -75,7 +75,6 @@ enum OnboardingBuilder {
 
     private static func template(draft: OnboardingDraft, catalog: ProfessionCatalog, now: Date) -> RecordTemplate {
         var fields: [RecordFieldSetting] = []
-        var intake: [IntakeSetting] = []
         for profession in draft.professions {
             guard let entry = catalog.entry(for: profession) else { continue }
             for field in entry.fields {
@@ -83,12 +82,7 @@ enum OnboardingBuilder {
                 setting.isOn = draft.fieldOverrides[setting.id] ?? field.on
                 fields.append(setting)
             }
-            for item in IntakeItem.allCases {
-                var setting = IntakeSetting(profession: profession, item: item, isOn: entry.intake.contains(item))
-                setting.isOn = draft.intakeOverrides[setting.id] ?? setting.isOn
-                intake.append(setting)
-            }
         }
-        return RecordTemplate(fields: fields, intake: intake, updatedAt: now)
+        return RecordTemplate(fields: fields, updatedAt: now)
     }
 }

@@ -23,7 +23,7 @@ struct FieldAnswerRulesTests {
             RecordFieldSetting(
                 profession: .esthetician, key: "custom-num", customName: "Depth", isOn: true, kind: .number
             )
-        ], intake: [], updatedAt: TestClock.now)
+        ], updatedAt: TestClock.now)
     }
 
     private let skin = FieldAnswerRules.Target(
@@ -113,7 +113,7 @@ struct FieldAnswerRulesTests {
                 profession: .esthetician, key: "custom-feel", customName: "Feeling", isOn: true, kind: .choice,
                 options: options
             )
-        ], intake: [], updatedAt: TestClock.now)
+        ], updatedAt: TestClock.now)
         #expect(FieldAnswerRules.adding("Option 13", to: feel, in: template, now: now) == .failure(.tooMany))
     }
 }

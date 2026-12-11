@@ -5,12 +5,13 @@
 
 import SwiftUI
 
-/// The one editor for every field of her template (D130): a new field or an existing one, about the client or on each
-/// visit, the catalog's or hers. The place is said at the top and fixed by the door she came through, never asked
-/// (boards 8E, 8F, 7C, 10I, 14G are this sheet). Name, "Tipo de resposta" (fixed once the field exists, because
-/// changing it would make what saved records hold mean something else), the options (which land in "Opções salvas"),
-/// and the switches of its place. Everything is saved at once; until the write is confirmed the sheet stays open with
-/// what she typed (R01), and closing it with something typed asks first.
+/// The one sheet of a field of her template (D130, MR-C4, C8, C10, C14; D294): a new field or an existing one, about
+/// the client or after the visit, the profession's or hers. "On the record it looks like this" on top, following
+/// every change; the name (fixed for the profession's), how she answers (fixed once the field exists, because changing
+/// it would make what saved records hold mean something else); "On the record" with its switches; then the one list of
+/// suggestions with the archived words at the end (the products field lists her products first, MR-S1). Save in the
+/// corner, dimmed until something changed (R2, D271); until the vault confirms, the sheet stays open with what she did
+/// and a failure is one notice with Try again (MR-C14).
 struct FieldEditorSheet: View {
     let mode: FieldEditorMode
     let viewModel: RecordTemplateViewModel
@@ -31,11 +32,11 @@ struct FieldEditorSheet: View {
 
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: RecordFieldDraft
-    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var choosingServices = false
-    @State private var editsOptions = false
     @State private var pendingDeletion: RecordFieldSetting?
+    @State private var usage: [String: Int] = [:]
+    @State private var productEditor: ProductEditorMode?
     /// Each save that did not work brings the notice at the top back on screen.
     @State private var failedSaves = 0
     @Environment(\.dismiss) private var dismiss
@@ -54,8 +55,9 @@ struct FieldEditorSheet: View {
         self.showsServices = showsServices
         self.note = note
         self.onSaved = onSaved
-        let opened = mode.field.map { RecordFieldDraft(editing: $0, answers: viewModel.answers(of: $0)) }
+        var opened = mode.field.map { RecordFieldDraft(editing: $0, answers: viewModel.answers(of: $0)) }
             ?? start ?? RecordFieldDraft(newIn: place)
+        if let field = mode.field, FieldAnswerRules.hasAnswers(field.kind) { opened.archived = field.archivedOptions }
         initialDraft = opened
         _draft = State(initialValue: opened)
     }
@@ -69,16 +71,21 @@ struct FieldEditorSheet: View {
                 List {
                     plain {
                         VStack(alignment: .leading, spacing: Spacing.lg) {
-                            FieldPlaceNotice(place: place)
+                            if field == nil { FieldPlaceNotice(place: place) }
                             notices
+                            ThingPreview(
+                                name: previewName, words: draft.options,
+                                offersWriting: draft.kind == .text || productField
+                            )
                             nameSection
                             FieldKindChoice(draft: $draft, isNew: field == nil)
                         }
                         .id(Self.topID)
                     }
-                    if FieldAnswerRules.hasAnswers(draft.kind) { options }
                     if draft.kind == .number { plain { unitField } }
                     switches
+                    if productField { productsSection }
+                    if FieldAnswerRules.hasAnswers(draft.kind) { options }
                     ending
                 }
                 .onChange(of: failedSaves) { scroll.scrollTo(Self.topID, anchor: .top) }
@@ -91,11 +98,16 @@ struct FieldEditorSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text(field == nil ? "fieldEditor.addTitle" : "fieldEditor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .failureNotice(viewModel.errorMessage, identifier: "fieldEditor.error", retry: save)
+            .editorToolbar(
+                hasChanges: draft != initialDraft || field == nil, canSave: issue == nil && !isSaving,
+                idPrefix: "fieldEditor", onSave: save
+            )
             .onAppear { isFocused = field == nil && initialDraft.name.isEmpty }
             .onDisappear { viewModel.dismissError() }
-            .navigationDestination(isPresented: $editsOptions) {
-                FieldOptionsPage(answers: $draft.answers, error: answersError)
+            .task { await loadUsage() }
+            .belloSheet(item: $productEditor) { mode in
+                if let products = viewModel.products { ProductEditorSheet(mode: mode, viewModel: products) }
             }
             .belloSheet(isPresented: $choosingServices) {
                 FieldServicesSheet(
@@ -104,37 +116,12 @@ struct FieldEditorSheet: View {
             }
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(draft != initialDraft || isSaving)
     }
 
     // MARK: - Parts
 
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel, action: cancel)
-                .disabled(isSaving)
-                .accessibilityIdentifier("fieldEditor.cancelButton")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "fieldEditor.discardButton", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            SheetConfirmButton(
-                title: Text(field == nil ? "fieldEditor.add" : "fieldEditor.save"),
-                busyTitle: Text("clientRecord.fillField.saving"), isBusy: isSaving, isEnabled: issue == nil,
-                identifier: "fieldEditor.saveButton", action: save
-            )
-        }
-    }
-
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
-            ErrorNotice(message: message, actionTitle: "clientProfile.error.retry", action: save)
-                .accessibilityIdentifier("fieldEditor.error")
-        }
         if let field, issue == .notFound, viewModel.current(field.key) == nil {
             InlineNotice(style: .warning, title: "fieldEditor.error.notFound")
         }
@@ -160,35 +147,44 @@ struct FieldEditorSheet: View {
         }
     }
 
-    /// A new field's options are written here; a field that exists has them one step in (8G).
+    /// A new field's options are typed here; a field that exists has its one list of suggestions, archived ones last.
     @ViewBuilder
     private var options: some View {
         if field == nil {
             FieldOptionsSection(answers: $draft.answers, error: answersError)
         } else {
-            Section { optionsRow }
-                .listRowBackground(Palette.surface)
-                .listRowInsets(EdgeInsets())
+            SuggestionsSection(
+                name: previewName, active: $draft.answers,
+                archived: Binding(get: { draft.archived ?? [] }, set: { draft.archived = $0 }),
+                usage: usage, maxLength: FieldAnswerRules.maximumLength(of: draft.kind)
+            )
+            if let answersError {
+                plain {
+                    Text(answersError).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                        .accessibilityIdentifier("fieldEditor.answersError")
+                }
+            }
         }
     }
 
-    private var optionsRow: some View {
-        Button { editsOptions = true } label: {
-            ListRowContent(title: Text("recordField.options.title"), accessories: [.chevron]) {
-                if let answersError {
-                    Text(answersError).foregroundStyle(Palette.coralText)
-                } else if draft.options.isEmpty {
-                    Text("savedAnswers.empty.title")
-                } else {
-                    Text(verbatim: draft.options.joined(separator: ", "))
-                }
+    /// MR-S1: the products field's suggestions start with her products (brand and kind); Add opens New product.
+    /// A product saves on its own sheet, so it is there at once.
+    private var productsSection: some View {
+        Section {
+            ForEach(viewModel.products?.products ?? []) { product in
+                ProductRow(product: product) { productEditor = .edit(product) }
+                    .listRowBackground(Palette.surface)
             }
-            .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.sm)
-            .contentShape(Rectangle())
+        } header: {
+            SectionHeader(
+                title: Text("products.title"),
+                trailing: .action(Text("common.add"), identifier: "fieldEditor.products.addButton") {
+                    productEditor = .add
+                },
+                placement: .inline
+            )
+            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("fieldEditor.optionsRow")
     }
 
     /// What the place offers: "Em uso" for a field that exists (switching off keeps what was written), and then
@@ -211,22 +207,25 @@ struct FieldEditorSheet: View {
                 )
             case .visit:
                 ToggleRow(
-                    title: LocalizedStringResource("fieldEditor.required").resolved(in: locale),
+                    title: LocalizedStringResource("fieldEditor.requiredToFinalize").resolved(in: locale),
                     subtitle: LocalizedStringResource("recordField.required.hint").resolved(in: locale),
                     isOn: $draft.isRequired, identifier: "fieldEditor.requiredToggle"
                 )
                 if showsServices, !viewModel.services.isEmpty { servicesRow }
             }
+        } header: {
+            SectionHeader(title: Text("fieldEditor.group.onRecord"), placement: .inline)
+                .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
         }
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets())
         .listRowSeparatorTint(Palette.hairline)
     }
 
-    /// "Aparece em": every service, or the ones she picks.
+    /// "Shows in": every service, or the ones she picks.
     private var servicesRow: some View {
         Button { choosingServices = true } label: {
-            ListRowContent(title: Text("recordTemplate.services.title"), accessories: [.chevron]) {
+            ListRowContent(title: Text("fieldEditor.showsIn"), accessories: [.chevron]) {
                 Text(verbatim: servicesValue)
             }
             .padding(.horizontal, Spacing.md)
@@ -318,8 +317,21 @@ extension FieldEditorSheet {
         }
     }
 
-    private func cancel() {
-        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    /// The name the preview shows: hers as she types, the profession's for its fields.
+    private var previewName: String {
+        if let field, isCatalogField { return viewModel.name(of: field) }
+        return OnboardingRules.cleaned(draft.name)
+    }
+
+    /// The products field of a profession lists her products first (MR-S1).
+    private var productField: Bool { field.map(viewModel.isProducts) ?? false }
+
+    /// "Used on N records" for every word of the list, once per sheet.
+    private func loadUsage() async {
+        guard let field, FieldAnswerRules.hasAnswers(field.kind) else { return }
+        usage = await viewModel.usage(
+            of: draft.answers + (draft.archived ?? []), in: .field(key: field.key, place: field.place)
+        )
     }
 
     private func save() {

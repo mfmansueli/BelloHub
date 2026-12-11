@@ -146,20 +146,12 @@ struct OnboardingBuilderTests {
         var draft = makeDraft(professions: [.esthetician, .hair])
         draft.fieldOverrides["esthetician|est.technique"] = true
         draft.fieldOverrides["hair|hair.formula"] = false
-        draft.intakeOverrides["esthetician|patchTestLog"] = true
-        draft.intakeOverrides["esthetician|consentForm"] = false
 
         let template = build(draft).template
 
         #expect(template.enabledKeys(for: .esthetician) == ["est.skin", "est.technique"])
         #expect(template.enabledKeys(for: .hair).isEmpty)
         #expect(template.fields(for: .hair).count == 1)
-        #expect(template.isIntakeOn(.healthHistory, for: .esthetician))
-        #expect(!template.isIntakeOn(.consentForm, for: .esthetician))
-        #expect(template.isIntakeOn(.patchTestLog, for: .esthetician))
-        #expect(template.isIntakeOn(.patchTestLog, for: .hair))
-        #expect(!template.isIntakeOn(.healthHistory, for: .hair))
-        #expect(template.intake.count == 2 * IntakeItem.allCases.count)
         #expect(template.id == RecordTemplate.singletonID)
     }
 

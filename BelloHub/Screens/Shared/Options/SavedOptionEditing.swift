@@ -5,16 +5,16 @@
 
 import SwiftUI
 
-/// Rename and Delete of one of her saved words, with Personalization's words, wherever the word is offered:
-/// Personalization itself, the client knowledge lists and the visit form's quick answers (owner, 2026-11-28: anything
+/// Rename and Delete of one of her saved words, wherever the word is offered:
+/// What to record, the client knowledge lists and the visit form's quick answers (owner, 2026-11-28: anything
 /// she can create can be deleted, one rule per item). Rename is the system alert with the name to change; Delete asks
-/// first and says that what she already wrote stays. Both go through `PersonalizationViewModel`, which says a duplicate
+/// first and says that what she already wrote stays. Both go through `SavedWordsViewModel`, which says a duplicate
 /// name or a failed write in the error alert here.
 ///
 /// Identifiers: `personalization.renameField`, `personalization.renameSaveButton`,
 /// `personalization.deleteConfirmButton`.
 private struct SavedOptionEditing: ViewModifier {
-    let viewModel: PersonalizationViewModel?
+    let viewModel: SavedWordsViewModel?
     @Binding var renaming: SavedOption?
     @Binding var deleting: SavedOption?
     /// The option as it was and its new name, once the catalog has it.
@@ -116,7 +116,7 @@ extension View {
     /// Rename (set `renaming`) and Delete (set `deleting`, asked first) of one of her saved words. Without a model
     /// (no catalog reachable) nothing is offered, so nothing is shown.
     func savedOptionEditing(
-        _ viewModel: PersonalizationViewModel?, renaming: Binding<SavedOption?>, deleting: Binding<SavedOption?>,
+        _ viewModel: SavedWordsViewModel?, renaming: Binding<SavedOption?>, deleting: Binding<SavedOption?>,
         onRenamed: @escaping (SavedOption, String) -> Void = { _, _ in },
         onDeleted: @escaping (SavedOption) -> Void = { _ in }
     ) -> some View {

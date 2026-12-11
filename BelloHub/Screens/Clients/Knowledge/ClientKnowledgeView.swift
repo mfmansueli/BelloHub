@@ -19,7 +19,7 @@ struct ClientKnowledgeView: View {
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
     /// Her saved words' rename and delete from a long press on a word (D137, the kit's `savedOptionEditing`).
-    @State private var savedWords: PersonalizationViewModel?
+    @State private var savedWords: SavedWordsViewModel?
     @State private var renaming: SavedOption?
     @State private var deleting: SavedOption?
     /// The list whose saved words are pushed (D108).
@@ -65,7 +65,7 @@ struct ClientKnowledgeView: View {
             .task {
                 await options?.loadIfNeeded()
                 if savedWords == nil, let options {
-                    savedWords = PersonalizationViewModel(options: options, toasts: nil)
+                    savedWords = SavedWordsViewModel(options: options, toasts: nil)
                 }
             }
             .savedOptionEditing(
@@ -165,7 +165,7 @@ struct ClientKnowledgeView: View {
                 onDelete: { deleting = savedOption($0, in: section) }
             ),
             newOption: OptionCheckList.NewOption(
-                sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
+                sheetTitle: Text(section.title), existing: saved,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
             ) { name, save in
                 viewModel.add(name, to: section)

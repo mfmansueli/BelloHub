@@ -1,19 +1,19 @@
 //
-//  PersonalizationViewModel.swift
+//  SavedWordsViewModel.swift
 //  BelloHub
 //
 
 import Foundation
 import Observation
 
-/// Actions of Personalization: add, rename, reorder, archive, restore and delete her saved options, through
+/// Her saved words (D292): add, rename, reorder, archive, restore and delete her saved options, through
 /// `OptionCatalogService`, with one plain message when a change could not be saved. An archive leaves the list she is
 /// looking at, so it says "Archived" with Undo (toasts.md S42); Restore in the Archived section stays the lasting way.
 /// A delete is confirmed first (`SavedOptionEditing`), so its toast has no Undo. The client knowledge lists and the
 /// visit form rename and delete a saved word through this same model (owner, 2026-11-28: one rule per item).
 @MainActor
 @Observable
-final class PersonalizationViewModel {
+final class SavedWordsViewModel {
     /// A change that could not be saved (a duplicate name, an empty one, the vault), shown in an alert.
     var errorMessage: String?
 

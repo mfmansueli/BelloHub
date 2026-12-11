@@ -24,7 +24,7 @@ struct SavedAnswersRulesTests {
                 profession: .esthetician, key: "custom-type", customName: "Skin type", isOn: true, kind: .multiChoice,
                 options: ["Dry", "Oily"], place: .client
             )
-        ], intake: [], updatedAt: TestClock.now)
+        ], updatedAt: TestClock.now)
     }
 
     @Test("Visit lists: fields with answers (a written one only once it offers some), then the visit's word lists")

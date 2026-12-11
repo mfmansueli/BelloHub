@@ -103,21 +103,6 @@ enum RecordTemplateEditor {
         return updated
     }
 
-    /// An intake item switched on or off. An item the template has no entry for yet gets one.
-    static func settingIntake(
-        _ item: IntakeItem, on: Bool, for profession: ProfessionID, in template: RecordTemplate, now: Date
-    ) -> RecordTemplate {
-        var updated = template
-        if let index = updated.intake.firstIndex(where: { $0.profession == profession && $0.item == item }) {
-            guard updated.intake[index].isOn != on else { return template }
-            updated.intake[index].isOn = on
-        } else {
-            updated.intake.append(IntakeSetting(profession: profession, item: item, isOn: on))
-        }
-        updated.updatedAt = now
-        return updated
-    }
-
     // MARK: - Fields of her own
 
     /// The options she typed: one per line, whitespace collapsed, blank lines dropped and a repeat (ignoring case and
@@ -231,6 +216,7 @@ enum RecordTemplateEditor {
             field.options = effective.options
             field.replacesCatalogAnswers = true
         }
+        if let archived = draft.archived { field.archivedOptions = OptionNameRules.unique(archived) }
         field.archivedOptions.removeAll { OptionNameRules.match($0, in: effective.options) != nil }
         field.isOn = draft.isOn
         if current.place == .visit {
@@ -284,6 +270,15 @@ enum RecordTemplateEditor {
         _ template: RecordTemplate?, professions: [ProfessionID], catalog: ProfessionCatalog, now: Date
     ) -> RecordTemplate {
         RecordTemplate.completed(template, professions: professions, catalog: catalog, now: now)
+    }
+
+    /// Whether the template is still exactly what her professions bring (MR-C12: What to record says so once, and
+    /// the line goes with her first change): the catalog's fields as the catalog sets them, none of hers, and no list
+    /// made hers.
+    static func isUntouched(_ template: RecordTemplate, professions: [ProfessionID], catalog: ProfessionCatalog) -> Bool {
+        let starter = completed(nil, professions: professions, catalog: catalog, now: template.updatedAt)
+        let mine = template.fields.filter { professions.contains($0.profession) }
+        return mine == starter.fields && template.ownedLists.isEmpty
     }
 
     // MARK: - Helpers

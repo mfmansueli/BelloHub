@@ -193,10 +193,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "हल्की लालिमा",
@@ -451,9 +447,6 @@
      ]
     }
    ],
-   "intake": [
-    "patchTestLog"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "स्कैल्प में खुजली",
@@ -679,11 +672,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "आँखों से पानी",
@@ -897,7 +885,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "कोई नहीं",
     "क्यूटिकल के पास लालिमा",
@@ -1109,9 +1096,6 @@
       "आउटडोर या उमस"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "कोई नहीं",
@@ -1343,11 +1327,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "सामान्य सूजन",
@@ -1557,7 +1536,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "कोई नहीं",
     "रेज़र बम्प्स",
@@ -1782,10 +1760,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "मांसपेशियों में दर्द",
@@ -1967,10 +1941,6 @@
       "नंबिंग क्रीम"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
    ],
    "reactionTags": [
     "कोई नहीं",
@@ -2154,9 +2124,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "स्कैल्प में दर्द",
@@ -2332,10 +2299,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "लालिमा",
@@ -2506,10 +2469,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "कोई नहीं",
     "छूने पर दर्द",
@@ -2606,9 +2565,6 @@
       "डॉक्टर को रेफ़र किया"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "कोई नहीं",

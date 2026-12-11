@@ -9,7 +9,7 @@ import Testing
 
 /// Archive in Personalization (toasts.md S42): the row leaves the list, "Archived" says it, and Undo puts it back.
 @MainActor
-@Suite("PersonalizationViewModel")
+@Suite("SavedWordsViewModel")
 struct PersonalizationViewModelTests {
     private func makeService() -> OptionCatalogService {
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { TestClock.now })
@@ -21,14 +21,14 @@ struct PersonalizationViewModelTests {
         let options = makeService()
         let option = try await options.add("Lifting", to: .technique)
         let probe = SettingsToastProbe()
-        let viewModel = PersonalizationViewModel(options: options, toasts: probe.service)
+        let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
 
         await viewModel.archiveAsync(option.id)
 
         #expect(viewModel.active(in: .technique).isEmpty)
         #expect(viewModel.archived(in: .technique).map(\.id) == [option.id])
         #expect(probe.kind == .done)
-        #expect(probe.message == PersonalizationViewModel.archivedText)
+        #expect(probe.message == SavedWordsViewModel.archivedText)
         #expect(probe.actionTitle == .undo)
 
         probe.tapAction()
@@ -44,13 +44,13 @@ struct PersonalizationViewModelTests {
         let archived = try await options.add("Curl C", to: .technique)
         try await options.setArchived(archived.id, true)
         let probe = SettingsToastProbe()
-        let viewModel = PersonalizationViewModel(options: options, toasts: probe.service)
+        let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
 
         #expect(await viewModel.deleteAsync(option.id))
         #expect(await viewModel.deleteAsync(archived.id))
 
         #expect(viewModel.active(in: .technique).isEmpty && viewModel.archived(in: .technique).isEmpty)
-        #expect(probe.message == PersonalizationViewModel.deletedText)
+        #expect(probe.message == SavedWordsViewModel.deletedText)
         #expect(probe.actionTitle == nil)
     }
 
@@ -58,7 +58,7 @@ struct PersonalizationViewModelTests {
     func renameReturnsResult() async throws {
         let options = makeService()
         let option = try await options.add("Lifitng", to: .technique)
-        let viewModel = PersonalizationViewModel(options: options)
+        let viewModel = SavedWordsViewModel(options: options)
 
         #expect(await viewModel.renameAsync(option.id, to: " Lifting "))
         #expect(viewModel.option(id: option.id)?.name == "Lifting")
@@ -70,7 +70,7 @@ struct PersonalizationViewModelTests {
         try await options.add("Lifting", to: .technique)
         let other = try await options.add("Curl C", to: .technique)
         let probe = SettingsToastProbe()
-        let viewModel = PersonalizationViewModel(options: options, toasts: probe.service)
+        let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
 
         viewModel.rename(other.id, to: "lifting")
 

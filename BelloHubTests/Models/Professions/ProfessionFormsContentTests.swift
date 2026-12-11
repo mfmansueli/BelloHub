@@ -28,7 +28,7 @@ struct ProfessionFormsContentTests {
     func unknownValues() throws {
         let json = """
         {"localization": "en", "professions": [
-          {"id": "other", "name": "Other", "plural": "professionals", "tags": [], "fields": [], "intake": [],
+          {"id": "other", "name": "Other", "plural": "professionals", "tags": [], "fields": [],
            "consentSelfie": "sometimes", "clientTerm": "customer",
            "photoPresets": [{"key": "a", "title": "A", "details": "a", "count": 9},
                             {"key": "b", "title": "B", "details": "b", "count": 0}, {"key": "c", "title": "C"}],
