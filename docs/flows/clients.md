@@ -93,7 +93,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: (D220: from the record no "To" row; the sheet closes once her chat opened) health form or her own form → Open in WhatsApp (makes the link and opens her chat; Send by SMS when that is her way with this client; the share sheet when she has no number, D179) → status (send again with "Another way", Copy, Turn off link; wave 8: an open link is shown again, an ended one stays listed, a failed one is tried again with the same id) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Also opened from Documents and from the link's line in History (D161; the first plan was Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
-| (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
+| Record history 4.7 | - | - | ✅ | Removed in W4 C1 (D306): the trail and the correction sheet live on Visit details; the DEBUG route is `lockedVisit` |
 | Menu "Send form" from the record, several at once (F8a, P9, D250) | "Send to Ana": "What" with the health form and the service's suggested consent ticked when due, "Other" for the rest; one message with every link opens her chat once (SMS fallback) | yes | 🔧 P9, fix batch D264 | `FormSendFormList` (`ticks`), `FormSendViewModel+Batch`, `FormSendBatchRules`; kind tiles and a trailing check, one line instead of the message bubble; Ask for a signature is the same sheet, consents only (FormSendUITests) |
 | Before you start, health form due: "Update here" (P9, D252) | client mode with her current health form and the last answers in place; files a new health form on the iPhone | yes | 🔧 P9, W9 | By link the form opens empty and, for a returning client, asks what changed (D253 option 3, `update`); "Fill in a form" on her iPhone offers the health form too (D265) |
 | (missing) Session plan, No-show history in the menu | - | - | 💡 | 🔧 D173: Health and consents is gone; her papers are on Documents and a health form opens its answer page |
@@ -204,10 +204,10 @@ Copy issues: "Export data" (here) vs "Export record" (record menu) for the same 
 | "Merge profiles" (`ClientMergeSheet.swift`) | "Choose what to keep" only on a real conflict, then `mergeClient` | yes | 🔧 e93ecbd | A phone, e-mail or birthday only one profile has is always kept; she chooses only when both differ (`Models/Client/ClientMerger.swift`) (CLI-03) · 🔧 w5-ts3: "Profiles merged" toast after the sheet closes; a failure is a toast over the sheet (C14) |
 States: loading ✅ · empty "No other profiles" ✅ · error Try again ✅ · merge error alert ✅.
 
-### 4.4 Client knowledge  (`Clients/Knowledge/ClientKnowledgeView.swift`, `ClientKnowledgeViewModel.swift`)
-Reached from: the rows of the About tab. The note is not here any more (`ClientNoteSheet`); the client is read again before saving, so a line kept meanwhile stays.
+### 4.4 About list  (`Clients/Profile/Info/AboutListSheet.swift`, `AboutListViewModel.swift`)
+Reached from: one list row of the About tab, as its own sheet in the client's mist (D308, CV-SO3/SO4); the pushed Client knowledge page is gone. The note is not here any more (`ClientNoteSheet`); the client is read again before saving, so a line kept meanwhile stays.
 Purpose: keep what she must remember in lists: allergies, sensitivities, preferences, recurring requests.
-Next step shown: Done - ✅; nothing is saved until Done.
+Next step shown: Save in the corner - ✅; nothing is saved until Save; Cancel asks.
 Taps from Home / appointment / client: 4 / 3 / 2 (About, a row)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -215,10 +215,10 @@ Taps from Home / appointment / client: 4 / 3 / 2 (About, a row)
 | Sensitivities / Preferences / Recurring requests lists | same | yes | ✅ | |
 | "New option" at the end of a list; long press on a saved word: rename, delete (D137) | `OptionAddSheet`; the word is this client's only (D297), her suggestions live in What to record | yes | 🔧 D163, D297 | Replaces the chips, "+ Add" and the entries as text fields (CLI-17) |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |
-States: loading spinner ✅ · error Try again ✅ · missing text ✅ · save error alert ✅.
+States: loading skeleton ✅ · error Try again ✅ · missing text ✅ · save error as one notice with Try again (D275) ✅.
 Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).
 
-### 4.5 Health form answer  (`Health/Answer/HealthFormAnswerView.swift`, `HealthFormAnswerContentView.swift`, `HealthMinorLine.swift`, `ClientHealthViewModel.swift`)
+### 4.5 Answer page  (`Forms/Review/ClientAnswerView.swift` over `Health/Answer/HealthAnswerPage.swift`, D306, `HealthMinorLine.swift`, `ClientHealthViewModel.swift`)
 D173 replaced the "Health and consents" folder with this page. Her papers (health forms, consents, patch tests, the review line, one Add) are on the record's Documents.
 Reached from: a health form in Documents or History, the record's news line, Alerts ("Health form from Ana"), the send sheet.
 Purpose: read what the client (or a guardian) answered, and note the guardian's consent for someone under 18.
