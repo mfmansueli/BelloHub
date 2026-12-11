@@ -39,10 +39,12 @@ struct ClientDocumentRow: View {
             .padding(.trailing, Spacing.md)
             .accessibilityElement(children: .combine)
             .accessibilityAction(named: endWords(end)) { perform(end) }
+            .accessibilityValue(newWords)
             .accessibilityIdentifier(identifier)
         } else {
             openButton(showsChevron: true)
                 .accessibilityElement(children: .combine)
+                .accessibilityValue(newWords)
                 .accessibilityIdentifier(identifier)
         }
     }
@@ -64,7 +66,11 @@ struct ClientDocumentRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)
-        .accessibilityValue(isNew ? Text("clientRecord.timeline.toSee") : Text(verbatim: ""))
+    }
+
+    /// The dot, said: "To see" on the combined element, where VoiceOver reads it.
+    private var newWords: Text {
+        isNew ? Text("clientRecord.timeline.toSee") : Text(verbatim: "")
     }
 
     private func endButton(_ end: End) -> some View {

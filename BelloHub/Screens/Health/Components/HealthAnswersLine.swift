@@ -22,11 +22,12 @@ struct HealthAnswersLine: View {
             ForEach(rows) { row in
                 HealthAnswerRow(
                     name: row.name, value: row.value, isAnswered: row.isAnswered,
-                    isLast: (!form.isForMinor || limit != nil) && row.id == rows.last?.id,
+                    isLast: !form.isForMinor && row.id == rows.last?.id,
                     identifier: "healthAnswer.answer.\(row.key)"
                 )
             }
-            if form.isForMinor, limit == nil {
+            // Folded or not, the young person's name stays with the answers.
+            if form.isForMinor {
                 let name = form.minorName ?? ""
                 HealthAnswerRow(
                     name: text("health.minor.name"), value: name, isAnswered: !name.isEmpty, isLast: true,

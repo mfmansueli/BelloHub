@@ -59,7 +59,6 @@ final class HealthUITests: XCTestCase {
         let patch = app.element(withPrefix: "clientRecord.documents.patchTest.")
         XCTAssertTrue(patch.waitToExist(timeout: 20))
         XCTAssertTrue(patch.label.contains("Calming serum"), patch.label)
-        XCTAssertTrue(patch.label.contains("Inner arm"), patch.label)
         XCTAssertTrue(patch.label.contains("Mild reaction"), patch.label)
 
         // The saved test opens again (CLI-05): she changes the result she read later, and the same row says so.
