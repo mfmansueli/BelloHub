@@ -59,11 +59,11 @@ struct TreatmentFlowOptionEditingTests {
 
     // MARK: - Saved words
 
-    @Test("A saved technique deleted from the list, as Personalization does, takes its line out of this visit")
+    @Test("A saved aftercare word deleted from its list, as What to record does, takes its line out of this visit")
     func savedWordDeleted() async throws {
         let world = try await TreatmentFlowWorld.make()
         let options = OptionCatalogService(vault: VaultService(repository: world.repository), now: { TestClock.now })
-        let drainage = try await options.add("Lymphatic drainage", to: .technique)
+        let drainage = try await options.add("Lymphatic drainage", to: .aftercare)
         let model = TreatmentFlowViewModel(
             request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
             profile: world.model.profile, options: options,
@@ -71,7 +71,9 @@ struct TreatmentFlowOptionEditingTests {
             autosaveDelay: .zero, now: { TestClock.now }
         )
         await model.load()
-        let technique = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+        let technique = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
         #expect(model.optionOwners(for: technique)[OptionNameRules.key(drainage.name)] == .saved(drainage))
         model.set("Lymphatic drainage\nSlow pressure", for: technique.key)
 

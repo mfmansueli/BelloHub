@@ -118,9 +118,10 @@ final class OptionCatalogService {
     func replaceList(_ context: OptionContext, active: [String], archived: [String]) async throws {
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
         let plan = ThingSuggestionRules.plan(
-            context, saved: options(in: context, includingArchived: true), active: active, archived: archived,
-            now: now(), makeID: makeID
-        )
+            context, saved: options(in: context, includingArchived: true), active: active, archived: archived
+        ) { [now, makeID] name in
+            SavedOption(id: makeID(), context: context, name: name, createdAt: now())
+        }
         if !plan.save.isEmpty { try await repository.save(plan.save) }
         for id in plan.delete { try await repository.deleteSavedOption(id: id) }
         options.removeAll { plan.delete.contains($0.id) }

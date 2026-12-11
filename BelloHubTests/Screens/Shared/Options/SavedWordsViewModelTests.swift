@@ -1,5 +1,5 @@
 //
-//  PersonalizationViewModelTests.swift
+//  SavedWordsViewModelTests.swift
 //  BelloHubTests
 //
 
@@ -7,10 +7,10 @@
 import Foundation
 import Testing
 
-/// Archive in Personalization (toasts.md S42): the row leaves the list, "Archived" says it, and Undo puts it back.
+/// Archive in a saved list (toasts.md S42): the row leaves the list, "Archived" says it, and Undo puts it back.
 @MainActor
 @Suite("SavedWordsViewModel")
-struct PersonalizationViewModelTests {
+struct SavedWordsViewModelTests {
     private func makeService() -> OptionCatalogService {
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { TestClock.now })
         return OptionCatalogService(vault: VaultService(repository: repository), now: { TestClock.now })

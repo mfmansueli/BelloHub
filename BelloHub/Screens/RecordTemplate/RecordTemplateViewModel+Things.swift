@@ -58,7 +58,8 @@ extension RecordTemplateViewModel {
     func suggestions(of thing: BuiltInThing) -> [String] {
         guard let list = thing.list else { return [] }
         return ThingSuggestionRules.active(
-            saved: options?.options(in: list, includingArchived: true) ?? [], professionWords: professionWords(of: thing),
+            saved: options?.options(in: list, includingArchived: true) ?? [],
+            professionWords: professionWords(of: thing),
             isOwned: template.owns(list)
         )
     }

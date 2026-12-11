@@ -46,30 +46,37 @@ enum SuggestionUsage {
     /// What each record or client wrote for the thing, one list per record or client.
     private static func texts(of source: Source, records: [TreatmentRecord], clients: [Client]) -> [[String]] {
         switch source {
-        case .builtIn(let thing):
-            switch thing {
-            case .allergy: return clients.map(\.allergies)
-            case .sensitivity: return clients.map(\.sensitivities)
-            case .preference: return clients.map(\.preferences)
-            case .recurringRequest: return clients.map(\.recurringRequests)
-            case .importantNote: return clients.map { [$0.importantNote].compactMap { $0 } }
-            case .reaction: return records.map { [$0.reaction].compactMap { $0 } }
-            case .aftercare: return records.map { [$0.aftercare].compactMap { $0 } }
-            case .notes: return records.map { [$0.notes].compactMap { $0 } }
-            case .nextSession: return []
-            }
+        case .builtIn(let thing): builtInTexts(of: thing, records: records, clients: clients)
         case .field(let key, .client):
-            return clients.map { client in (client.fieldEntries ?? []).filter { $0.key == key }.map(\.value) }
-        case .field(let key, .visit):
-            return records.map { record in
-                switch TreatmentFormFields.role(forKey: key) {
-                case .technique: [record.technique].compactMap { $0 }
-                case .products: record.productsUsed
-                case .result: [record.resultDetail].compactMap { $0 }
-                case .aftercare: [record.aftercare].compactMap { $0 }
-                default: (record.fieldEntries ?? []).filter { $0.key == key }.map(\.value)
-                }
-            }
+            clients.map { client in (client.fieldEntries ?? []).filter { $0.key == key }.map(\.value) }
+        case .field(let key, .visit): records.map { visitTexts(of: key, in: $0) }
+        }
+    }
+
+    private static func builtInTexts(
+        of thing: BuiltInThing, records: [TreatmentRecord], clients: [Client]
+    ) -> [[String]] {
+        switch thing {
+        case .allergy: clients.map(\.allergies)
+        case .sensitivity: clients.map(\.sensitivities)
+        case .preference: clients.map(\.preferences)
+        case .recurringRequest: clients.map(\.recurringRequests)
+        case .importantNote: clients.map { [$0.importantNote].compactMap { $0 } }
+        case .reaction: records.map { [$0.reaction].compactMap { $0 } }
+        case .aftercare: records.map { [$0.aftercare].compactMap { $0 } }
+        case .notes: records.map { [$0.notes].compactMap { $0 } }
+        case .nextSession: []
+        }
+    }
+
+    /// A visit field reads the record property its role feeds; her own fields read the record's entries.
+    private static func visitTexts(of key: String, in record: TreatmentRecord) -> [String] {
+        switch TreatmentFormFields.role(forKey: key) {
+        case .technique: [record.technique].compactMap { $0 }
+        case .products: record.productsUsed
+        case .result: [record.resultDetail].compactMap { $0 }
+        case .aftercare: [record.aftercare].compactMap { $0 }
+        default: (record.fieldEntries ?? []).filter { $0.key == key }.map(\.value)
         }
     }
 }

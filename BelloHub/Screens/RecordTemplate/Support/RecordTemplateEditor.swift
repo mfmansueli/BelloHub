@@ -275,7 +275,9 @@ enum RecordTemplateEditor {
     /// Whether the template is still exactly what her professions bring (MR-C12: What to record says so once, and
     /// the line goes with her first change): the catalog's fields as the catalog sets them, none of hers, and no list
     /// made hers.
-    static func isUntouched(_ template: RecordTemplate, professions: [ProfessionID], catalog: ProfessionCatalog) -> Bool {
+    static func isUntouched(
+        _ template: RecordTemplate, professions: [ProfessionID], catalog: ProfessionCatalog
+    ) -> Bool {
         let starter = completed(nil, professions: professions, catalog: catalog, now: template.updatedAt)
         let mine = template.fields.filter { professions.contains($0.profession) }
         return mine == starter.fields && template.ownedLists.isEmpty

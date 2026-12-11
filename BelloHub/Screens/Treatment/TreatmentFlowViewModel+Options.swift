@@ -62,7 +62,8 @@ extension TreatmentFlowViewModel {
 
     /// "Save to suggestions" under a new word (MR-C16): the word joins the thing's one list, then the offer goes.
     func saveOfferedSuggestion() {
-        guard let offer = offeredSuggestion, let field = fields.first(where: { $0.key == offer.fieldKey }) else { return }
+        guard let offer = offeredSuggestion,
+              let field = fields.first(where: { $0.key == offer.fieldKey }) else { return }
         offeredSuggestion = nil
         switch field.input {
         case .products: addProduct(offer.word, save: true, fieldKey: field.key)

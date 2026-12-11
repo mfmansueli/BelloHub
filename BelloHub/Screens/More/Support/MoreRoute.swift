@@ -31,7 +31,7 @@ enum MoreRoute: Hashable, Sendable {
     case recordTemplate
     /// 6.14 FormTemplates.
     case formTemplates
-    /// "Respostas salvas", now part of What to record (D292); its More row opens What to record until track E removes it.
+    /// "Respostas salvas", now part of What to record (D292); the row opens What to record until track E removes it.
     case personalization
     /// 7.1 Account (7.2 LanguageRegion opens from it).
     case account

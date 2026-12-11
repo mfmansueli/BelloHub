@@ -108,7 +108,8 @@ struct VaultTwoCopiesTests {
         let second = try makeIPhone()
         defer { remove(first, second) }
         let mine = RecordTemplate(
-            fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)], updatedAt: clock.now
+            fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)],
+            updatedAt: clock.now
         )
         try await first.repository.save(mine)
 

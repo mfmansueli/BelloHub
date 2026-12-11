@@ -27,10 +27,11 @@ enum ThingSuggestionRules {
 
     /// What to write so the stored list becomes exactly `active` then `archived`: an option keeps its id when its
     /// name is still there (spaces and letter case aside), a new word gets a new option, and an option whose word is
-    /// gone is deleted. Positions follow the new order. Records keep the words they were written with.
+    /// gone is deleted (`makeNew` builds the option of a new word). Positions follow the new order. Records keep the
+    /// words they were written with.
     static func plan(
-        _ context: OptionContext, saved: [SavedOption], active: [String], archived: [String], now: Date,
-        makeID: () -> UUID
+        _ context: OptionContext, saved: [SavedOption], active: [String], archived: [String],
+        makeNew: (String) -> SavedOption
     ) -> (save: [SavedOption], delete: [UUID]) {
         var pool = saved.filter { $0.context == context }
         var result: [SavedOption] = []
@@ -39,7 +40,7 @@ enum ThingSuggestionRules {
             if let index = pool.firstIndex(where: { OptionNameRules.key($0.name) == OptionNameRules.key(name) }) {
                 option = pool.remove(at: index)
             } else {
-                option = SavedOption(id: makeID(), context: context, name: name, createdAt: now)
+                option = makeNew(name)
             }
             option.name = name
             option.position = position

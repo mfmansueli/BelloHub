@@ -47,7 +47,7 @@ struct RecordTemplateContentView: View {
             .toolbar { addButton }
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
-            .belloSheet(item: $editor) { mode in sheet(mode) }
+            .belloSheet(item: $editor) { mode in ThingSheet(mode: mode, viewModel: viewModel) }
             .fieldDeletionDialog(
                 $pendingDeletion, anchor: .row, name: viewModel.name(of:),
                 onSwitchOff: { field in viewModel.setField(field.key, on: false) },
@@ -301,15 +301,6 @@ struct RecordTemplateContentView: View {
     private func sectionNote(_ key: LocalizedStringKey) -> some View {
         Text(key).font(Typography.footnote).foregroundStyle(Palette.ink2)
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: Spacing.xs, bottom: 0, trailing: Spacing.xs))
-    }
-
-    @ViewBuilder
-    private func sheet(_ mode: ThingSheetMode) -> some View {
-        switch mode {
-        case .add(let place): FieldEditorSheet(mode: .add, viewModel: viewModel, place: place)
-        case .field(let field): FieldEditorSheet(mode: .edit(field), viewModel: viewModel, place: field.place)
-        case .builtIn(let thing): BuiltInThingSheet(thing: thing, viewModel: viewModel)
-        }
     }
 }
 

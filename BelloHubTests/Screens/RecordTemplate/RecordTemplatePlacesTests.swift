@@ -140,7 +140,7 @@ struct RecordTemplatePlacesTests {
             options: ["a", "b"], isRequired: true
         )
         #expect(FieldDetail.parts(of: visit, answerCount: 2, services: "Peel") == [
-            .kind(.multiChoice), .answers(2), .required, .mine, .onlyFor("Peel")
+            .kind(.multiChoice), .suggestions(2), .required, .mine, .onlyFor("Peel")
         ])
         let client = RecordFieldSetting(
             profession: .esthetician, key: "custom-c", customName: "C", isOn: true, isRequired: true, place: .client,

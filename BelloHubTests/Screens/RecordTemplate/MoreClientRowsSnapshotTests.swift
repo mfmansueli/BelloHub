@@ -19,12 +19,12 @@ struct MoreClientRowsSnapshotTests {
             .state("hers, every detail") { _ in
                 TemplateFieldRow(
                     name: "Products and actives used during the session",
-                    details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Lash lift")],
+                    details: [.kind(.multiChoice), .suggestions(12), .required, .mine, .onlyFor("Peel, Lash lift")],
                     isMovable: true
                 )
             }
             .state("catalog, client record") { _ in
-                TemplateFieldRow(name: "Skin type", details: [.kind(.choice), .answers(4), .important])
+                TemplateFieldRow(name: "Skin type", details: [.kind(.choice), .suggestions(4), .important])
             }
             .sweep()
     }
@@ -49,17 +49,32 @@ struct MoreClientRowsSnapshotTests {
             .sweep()
     }
 
-    @Test("An answer row fits in every language, theme, text size and width")
-    func answerRow() async {
-        await ComponentSnapshot("SavedAnswerRow")
-            .state("used") { context in
-                SavedAnswerRow(
-                    name: "Niacinamide 10% with zinc",
-                    detail: SuggestionEditSheet.usageText(12, countsClients: false, locale: context.locale)
+    @Test("A thing's preview fits in every language, theme, text size and width (MR-C4)")
+    func thingPreview() async {
+        await ComponentSnapshot("ThingPreview")
+            .state("choice") { _ in
+                ThingPreview(
+                    name: "Products and actives used during the session",
+                    words: ["Niacinamide 10% with zinc", "Vitamin C", "Hyaluronic acid"], offersWriting: false
                 )
             }
-            .state("not counted yet") { _ in
-                SavedAnswerRow(name: "Vitamin C", detail: nil)
+            .state("written, no words") { _ in ThingPreview(name: "Allergies", words: []) }
+            .sweep()
+    }
+
+    @Test("A built-in thing's row fits in every language, theme, text size and width (MR-C5)")
+    func builtInRow() async {
+        await ComponentSnapshot("TemplateFieldRow.builtIn")
+            .state("allergies") { _ in
+                TemplateFieldRow(
+                    name: "Allergies", details: FieldDetail.parts(of: .allergy, suggestionCount: 12)
+                )
+            }
+            .state("next session") { _ in
+                TemplateFieldRow(
+                    name: "Next session in", details: FieldDetail.parts(of: .nextSession, suggestionCount: 0),
+                    opensSheet: false
+                )
             }
             .sweep()
     }

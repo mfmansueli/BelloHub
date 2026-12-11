@@ -6,10 +6,10 @@
 import SwiftUI
 
 /// One thing in What to record (MR-C2, D294): its name and the status line ("Pick one · 4 suggestions · added by
-/// you"), and a chevron into its sheet when it has one (the observations and the next visit only say what they are). The
-/// services a field is limited to get a line of their own: their names are hers, often in another script than the
-/// app's (Latin names in Arabic), and a mixed line that wraps breaks badly at AX sizes. The label of a `Button`; the
-/// caller gives that the identifier.
+/// you"), and a chevron into its sheet when it has one (the observations and the next visit only say what they are).
+/// The services a field is limited to get a line of their own: their names are hers, often in another script
+/// than the app's (Latin names in Arabic), and a mixed line that wraps breaks badly at AX sizes. The label of a
+/// `Button`; the caller gives that the identifier.
 struct TemplateFieldRow: View {
     let name: String
     let details: [FieldDetail]
@@ -33,7 +33,8 @@ struct TemplateFieldRow: View {
     var body: some View {
         // At the accessibility sizes the chevron would stand alone on a line above the name (13I).
         ListRowContent(
-            title: Text(verbatim: name), accessories: dynamicTypeSize.isAccessibilitySize || !opensSheet ? [] : [.chevron],
+            title: Text(verbatim: name),
+            accessories: dynamicTypeSize.isAccessibilitySize || !opensSheet ? [] : [.chevron],
             leadingIsGlyph: true
         ) {
             if isMovable, !dynamicTypeSize.isAccessibilitySize {
@@ -59,13 +60,7 @@ extension FieldDetail {
         switch self {
         case .kind(let kind): kind.title.resolved(in: locale)
         case .dateRange: LocalizedStringResource("recordTemplate.kind.dateRange").resolved(in: locale)
-        case .suggestions(let count):
-            LocalizedStringResource("recordField.status.suggestions", defaultValue: "\(count) suggestions")
-                .resolved(in: locale)
-        case .noSuggestions: LocalizedStringResource("recordField.status.noSuggestions").resolved(in: locale)
-        case .products(let count):
-            LocalizedStringResource("recordField.status.yourProducts", defaultValue: "\(count) of your products")
-                .resolved(in: locale)
+        case .suggestions, .noSuggestions, .products: countText(in: locale)
         case .required: LocalizedStringResource("recordField.status.requiredToFinalize").resolved(in: locale)
         case .alwaysImportant: LocalizedStringResource("recordField.status.alwaysImportant").resolved(in: locale)
         case .off: LocalizedStringResource("recordField.status.off").resolved(in: locale)
@@ -74,6 +69,19 @@ extension FieldDetail {
             LocalizedStringResource("recordTemplate.detail.onlyFor", defaultValue: "only \(names)")
                 .resolved(in: locale)
         case .important: LocalizedStringResource("recordTemplate.detail.important").resolved(in: locale)
+        }
+    }
+
+    /// The parts that count something.
+    private func countText(in locale: Locale) -> String {
+        switch self {
+        case .suggestions(let count):
+            LocalizedStringResource("recordField.status.suggestions", defaultValue: "\(count) suggestions")
+                .resolved(in: locale)
+        case .products(let count):
+            LocalizedStringResource("recordField.status.yourProducts", defaultValue: "\(count) of your products")
+                .resolved(in: locale)
+        default: LocalizedStringResource("recordField.status.noSuggestions").resolved(in: locale)
         }
     }
 }

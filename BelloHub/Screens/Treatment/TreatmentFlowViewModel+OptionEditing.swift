@@ -104,7 +104,7 @@ extension TreatmentFlowViewModel {
     /// Her template with what the catalog adds, as Record fields shows and saves it.
     private var completedTemplate: RecordTemplate {
         guard let formCatalog else {
-            return profile.template ?? RecordTemplate(fields: [], intake: [], updatedAt: now())
+            return profile.template ?? RecordTemplate(fields: [], updatedAt: now())
         }
         return RecordTemplate.completed(
             profile.template, professions: profile.profile?.professions ?? [], catalog: formCatalog, now: now()

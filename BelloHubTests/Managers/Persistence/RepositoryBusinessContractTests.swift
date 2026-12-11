@@ -104,7 +104,8 @@ struct RepositoryBusinessContractTests {
             OnboardingBuilder.build(draft: draft, catalog: makeSetupCatalog(), now: TestClock.now)
         )
         let mine = RecordTemplate(
-            fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)], updatedAt: TestClock.now
+            fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)],
+            updatedAt: TestClock.now
         )
         try await repository.save(mine)
 

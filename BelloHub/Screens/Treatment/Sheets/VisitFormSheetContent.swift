@@ -20,6 +20,7 @@ struct VisitFormSheetContent: View {
         case .plan: VisitPlanSheet(viewModel: viewModel)
         case .reuse: reuse
         case .about: about
+        case .whatToRecord: whatToRecord
         }
     }
 
@@ -37,6 +38,19 @@ struct VisitFormSheetContent: View {
                 viewModel.repeatParts(parts)
                 dismiss()
             }
+        }
+    }
+
+    /// The form follows at once: the visit reads the same template.
+    private var whatToRecord: some View {
+        NavigationStack {
+            RecordTemplateView(profile: viewModel.profile, tab: .visit)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .close) { dismiss() }
+                            .accessibilityIdentifier("visitForm.whatToRecord.closeButton")
+                    }
+                }
         }
     }
 
