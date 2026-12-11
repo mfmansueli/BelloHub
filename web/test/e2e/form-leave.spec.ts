@@ -309,8 +309,8 @@ test.describe('the link ends while she is writing', () => {
       await answerAll(page);
       await mock.endFormLink(token, how);
       await page.getByTestId('cl10-send').click();
-      const ended = page.getByTestId(how === 'cancelled' ? 'form-ended-gone' : 'form-ended-expired');
-      await expect(ended).toContainText(how === 'cancelled' ? 'This link no longer works.' : 'This link has expired.');
+      const ended = page.getByTestId(`form-ended-${how}`);
+      await expect(ended).toContainText(how === 'cancelled' ? 'Maria canceled this request.' : 'This link has expired.');
       await expect(page.locator('#page-title')).toBeFocused();
       await expect(page.getByTestId('kept-answers')).toContainText(SECRET);
       await expect(page.getByTestId('kept-answers').locator('li')).toHaveCount(5);

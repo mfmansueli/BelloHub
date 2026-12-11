@@ -13,8 +13,8 @@ import { dataOf, ms, plainReader, refs } from '../lib/store.js';
  * FORMS-B (D132): what the page of an individual form link needs to show and seal it. Her own form is served as it was
  * published into the link (that version, word for word); the health form is her CURRENT one, like the booking's form
  * page. A consent (D188) is served as it was published into the link, word for word, with its hash. `visit` names
- * the appointment it was sent for (a time only). `answered` lets the page say the form was already sent. Unknown or cancelled links are NOT_FOUND, expired ones
- * LINK_EXPIRED (with her public `slug`, W8a); her page or health form taken down is NOT_FOUND. Rate limited like `getFormContext`.
+ * the appointment it was sent for (a time only). `answered` lets the page say the form was already sent. Unknown links are NOT_FOUND, cancelled ones
+ * LINK_CANCELLED (W8c) and expired ones LINK_EXPIRED, both with her public `slug` (W8a); her page or health form taken down is NOT_FOUND. Rate limited like `getFormContext`.
  * P6 (D230): the first opening of a link nobody answered yet is recorded as `openedAt`, a time only, for her app's
  * "opened" and reminder (`getFormLinkOpens`); a failed write never stops the page.
  * P9 (W8b, D254): `answeredAt` says when the one answer arrived, a time only.

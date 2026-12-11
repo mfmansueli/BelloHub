@@ -307,6 +307,15 @@ test.describe('the ends of a form link', () => {
     // W8a (P6): the server names her page, so the expired link says who sent it and asks her on WhatsApp.
     await expect(page.locator('header.topbar')).toContainText('Maria');
     await expect(page.getByTestId('form-link-expired-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511912345678/);
+    // W8c (defect #33): a link she cancelled names her the same way, says she cancelled it, and asks her on WhatsApp.
+    const cancelled = await mock.seedFormLink(slug, 'custom');
+    await mock.endFormLink(cancelled.token, 'cancelled');
+    await open(page, `/f/${cancelled.token}`);
+    await expect(page.getByTestId('form-link-cancelled')).toContainText('This link no longer works.');
+    await expect(page.getByTestId('form-link-cancelled')).toContainText('Maria canceled this request.');
+    await expect(page.locator('header.topbar')).toContainText('Maria');
+    await expect(page.getByTestId('form-link-cancelled-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511912345678/);
+    await expect(page.getByTestId('footer-accessibility')).toBeVisible();
     await open(page, '/f/AAAAAAAAAAAAAAAAAAAAAA');
     await expect(page.getByTestId('form-link-gone')).toContainText('This link no longer works.');
     const answered = await mock.seedFormLink(slug, 'custom', { answered: true });

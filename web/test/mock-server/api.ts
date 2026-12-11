@@ -62,6 +62,7 @@ const CODES: Readonly<Record<string, { http: number; status: string }>> = {
   PAYLOAD_TOO_LARGE: { http: 400, status: 'INVALID_ARGUMENT' },
   CONFLICT: { http: 409, status: 'ABORTED' },
   LINK_EXPIRED: { http: 404, status: 'NOT_FOUND' },
+  LINK_CANCELLED: { http: 404, status: 'NOT_FOUND' },
   KIND_MISMATCH: { http: 400, status: 'INVALID_ARGUMENT' },
   ALREADY_ANSWERED: { http: 409, status: 'ALREADY_EXISTS' },
   NOT_CONFIGURED: { http: 503, status: 'UNAVAILABLE' },
@@ -163,6 +164,8 @@ interface FormLink {
   answer?: { itemId: string; ct: string };
   /** P9 (W8b): when the answer arrived. */
   answeredAt?: number;
+  /** W8c: she cancelled it; the server keeps only what the page needs to say so. */
+  cancelled?: true;
 }
 
 export interface InboxItem {
@@ -1112,9 +1115,10 @@ export class MockApi {
 
   private formLink(token: unknown, now: number): FormLink {
     const link = this.formLinks.get(str(token, 'token'));
-    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED, naming her public address
-    // (P6, W8a), as the server does.
+    // Unknown: NOT_FOUND. Cancelled (W8c), then past its 30 days (P6, W8a): LINK_CANCELLED or LINK_EXPIRED, naming her
+    // public address, as the server does.
     if (link === undefined) throw new MockError('NOT_FOUND');
+    if (link.cancelled === true) throw new MockError('LINK_CANCELLED', { slug: link.slug });
     if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED', { slug: link.slug });
     return link;
   }
@@ -1247,7 +1251,7 @@ export class MockApi {
   endFormLink(token: string, how: 'cancelled' | 'expired', now = Date.now()): void {
     const link = this.formLinks.get(token);
     if (link === undefined) throw new MockError('NOT_FOUND');
-    if (how === 'cancelled') this.formLinks.delete(token);
+    if (how === 'cancelled') link.cancelled = true;
     else link.expiresAt = now - DAY;
   }
 

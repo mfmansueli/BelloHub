@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} hat es am {date} um {time} erhalten.",
+  "flink.cancelled": "{name} hat diese Anfrage zurückgezogen.",
   "flink.copy.save": "Meine Kopie speichern (PDF)",
   "flink.copy.hint": "Speichern Sie sie im nächsten Fenster als PDF.",
   "flink.copy.initials": "Kürzel auf jeder Seite",

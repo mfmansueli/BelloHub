@@ -117,10 +117,11 @@ export function isSameFormLink(
 }
 
 /**
- * The form link a token opens: its hash is looked up, the token itself is never stored. Unknown, cancelled (deleted)
- * and purged links are NOT_FOUND; a link past `expiresAt` but not yet purged is LINK_EXPIRED, so the page can say so.
- * P6 (W8a): LINK_EXPIRED carries `details.slug`, her public address (like an expired booking link's TOKEN_EXPIRED,
- * WEB-05), so the page can name her and offer "Ask on WhatsApp"; never anything about the client.
+ * The form link a token opens: its hash is looked up, the token itself is never stored. Unknown and purged links are
+ * NOT_FOUND; one she cancelled is LINK_CANCELLED (W8c), and one past `expiresAt` is LINK_EXPIRED, so the page can say
+ * which. Cancelled wins over expired: it is what she did. P6 (W8a): both carry `details.slug`, her public address
+ * (like an expired booking link's TOKEN_EXPIRED, WEB-05), looked up now and never stored on the link, so the page can
+ * name her and offer "Ask on WhatsApp"; never anything about the client.
  */
 export async function findFormLinkByToken(reader: Reader, db: Firestore, token: string, now: number): Promise<TokenFormLink> {
   const result = await reader.query(refs(db).formLinks().where('tokenHash', '==', formLinkTokenHash(token)).limit(1));
@@ -128,9 +129,10 @@ export async function findFormLinkByToken(reader: Reader, db: Firestore, token: 
   if (!snapshot) throw new AppError('NOT_FOUND');
   const data = snapshot.data() as FormLinkDoc;
   if (now >= ms(data.purgeAt)) throw new AppError('NOT_FOUND');
-  if (now >= ms(data.expiresAt)) {
+  const ended = data.cancelledAt !== undefined ? 'LINK_CANCELLED' : now >= ms(data.expiresAt) ? 'LINK_EXPIRED' : null;
+  if (ended) {
     const slug = dataOf<AccountDoc>(await reader.doc(refs(db).account(data.ownerUid)))?.slug;
-    throw new AppError('LINK_EXPIRED', slug ? { slug } : undefined);
+    throw new AppError(ended, slug ? { slug } : undefined);
   }
   return { id: snapshot.id, ref: snapshot.ref, data };
 }
@@ -169,7 +171,7 @@ export function openedLinks(
   for (const snapshot of snapshots) {
     if (!snapshot.exists) continue;
     const link = snapshot.data() as FormLinkDoc;
-    if (link.ownerUid !== ownerUid || link.openedAt === undefined || now >= ms(link.purgeAt)) continue;
+    if (link.ownerUid !== ownerUid || link.openedAt === undefined || link.cancelledAt !== undefined || now >= ms(link.purgeAt)) continue;
     opened.push({ linkId: snapshot.id, openedAt: ms(link.openedAt) });
   }
   return opened;

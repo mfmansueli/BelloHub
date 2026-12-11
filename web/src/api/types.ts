@@ -736,6 +736,8 @@ export type ApiErrorCode =
   | 'invalidInput'
   | 'notFound'
   | 'expired'
+  /** W8c: a form link she cancelled; like `expired`, it may name her public address. */
+  | 'cancelled'
   | 'rateLimited'
   | 'appCheck'
   | 'slotTaken'

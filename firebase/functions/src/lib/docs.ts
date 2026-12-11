@@ -451,6 +451,11 @@ export interface FormLinkDoc {
   expiresAt: Timestamp;
   /** `expiresAt` + `FORM_LINK_PURGE_DAYS`; the cleanup job and a TTL policy remove it then. */
   purgeAt: Timestamp;
+  /**
+   * W8c (defect #33): she cancelled the link. What is left is only what the page needs to say so (owner, token hash,
+   * times): the form, the consent, the visit, the items and the opening go at once. Removed at `purgeAt` like any link.
+   */
+  cancelledAt?: Timestamp;
   answeredAt?: Timestamp;
   answeredItemId?: string;
   answeredCtHash?: string;

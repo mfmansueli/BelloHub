@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} bunu {date}, {time} saatinde aldı.",
+  "flink.cancelled": "{name} bu isteği iptal etti.",
   "flink.copy.save": "Kopyamı kaydet (PDF)",
   "flink.copy.hint": "Sonraki ekranda PDF olarak kaydetmeyi seçin.",
   "flink.copy.initials": "Her sayfada paraf",

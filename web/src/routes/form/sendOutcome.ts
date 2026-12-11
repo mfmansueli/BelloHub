@@ -4,8 +4,8 @@
 import { ApiError } from '../../api/errors';
 import { SealError } from '../../crypto/envelope';
 
-/** Why a link stopped working: turned off or unknown, past its time, or (a booking's link) its visit is not on. */
-export type LinkEnd = 'gone' | 'expired' | 'notActive';
+/** Why a link stopped working: unknown, cancelled by her (W8c), past its time, or (a booking's link) its visit is not on. */
+export type LinkEnd = 'gone' | 'cancelled' | 'expired' | 'notActive';
 
 export type SendOutcome =
   /** No connection, a busy server: the same answers can go through later. */
@@ -28,6 +28,8 @@ export function sendOutcome(error: unknown, link: 'booking' | 'form'): SendOutco
       return { kind: 'answered' };
     case 'notFound':
       return { kind: 'ended', end: 'gone' };
+    case 'cancelled':
+      return { kind: 'ended', end: 'cancelled' };
     case 'expired':
       return { kind: 'ended', end: 'expired' };
     case 'notAllowed':

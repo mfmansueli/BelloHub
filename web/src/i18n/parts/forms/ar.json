@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "وصل إلى {name} في {date} الساعة {time}.",
+  "flink.cancelled": "تم إلغاء هذا الطلب من {name}.",
   "flink.copy.save": "حفظ نسختي (PDF)",
   "flink.copy.hint": "في الشاشة التالية، يمكن الحفظ بصيغة PDF.",
   "flink.copy.initials": "الأحرف الأولى على كل صفحة",

@@ -192,17 +192,44 @@ describe('createFormLink', () => {
 });
 
 describe('cancelFormLink', () => {
-  it('deletes her link, so the page answers NOT_FOUND, and is safe to repeat', async () => {
+  it('ends her link: the page hears LINK_CANCELLED with her public address, and it is safe to repeat (W8c)', async () => {
+    await giveActivePlan();
+    const linkId = randomUUID();
+    const made = await make(linkId, makeForm());
+    const token = tokenOf(made.url);
+    await context(token);
+
+    expect(await env.call(cancelFormLink, { linkId }, owner())).toEqual({ ok: true });
+
+    const left = await linkDoc(linkId);
+    expect(Object.keys(left ?? {}).sort()).toEqual(['cancelledAt', 'createdAt', 'expiresAt', 'kind', 'ownerUid', 'purgeAt', 'tokenHash']);
+    expect(left?.cancelledAt?.toMillis()).toBe(env.clock.now());
+    await expect(context(token)).rejects.toMatchObject({ code: 'LINK_CANCELLED', details: { slug: pro.slug } });
+    await expect(submit(token, envelope('form'), 'form')).rejects.toMatchObject({ code: 'LINK_CANCELLED', details: { slug: pro.slug } });
+    env.clock.advance(1_000);
+    expect(await env.call(cancelFormLink, { linkId }, owner())).toEqual({ ok: true });
+    expect((await linkDoc(linkId))?.cancelledAt?.toMillis()).toBe(left?.cancelledAt?.toMillis());
+  });
+
+  it('says cancelled over expired, and NOT_FOUND once the link is past its purge time', async () => {
     await giveActivePlan();
     const linkId = randomUUID();
     const token = tokenOf((await make(linkId, makeForm())).url);
+    await env.call(cancelFormLink, { linkId }, owner());
 
-    expect(await env.call(cancelFormLink, { linkId }, owner())).toEqual({ ok: true });
-
-    expect(await linkDoc(linkId)).toBeUndefined();
+    env.clock.advance(30 * DAY);
+    await expect(context(token)).rejects.toMatchObject({ code: 'LINK_CANCELLED' });
+    env.clock.advance(7 * DAY);
     await expect(context(token)).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    await expect(submit(token, envelope('form'), 'form')).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    expect(await env.call(cancelFormLink, { linkId }, owner())).toEqual({ ok: true });
+  });
+
+  it('never brings a cancelled link back under its id', async () => {
+    await giveActivePlan();
+    const linkId = randomUUID();
+    await make(linkId, makeForm());
+    await env.call(cancelFormLink, { linkId }, owner());
+
+    await expect(env.call(createFormLink, { linkId, form: makeForm() }, owner())).rejects.toMatchObject({ code: 'CONFLICT' });
   });
 
   it('leaves another professional\'s link alone', async () => {

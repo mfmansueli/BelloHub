@@ -5,6 +5,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { consentContentHash } from '../../src/contracts/forms.js';
 import { consentPagePath } from '../../src/lib/consentPages.js';
 import { refs, ts } from '../../src/lib/store.js';
+import { cancelFormLink } from '../../src/owner/cancelFormLink.js';
 import { createFormLink } from '../../src/owner/createFormLink.js';
 import { deleteAccount } from '../../src/owner/deleteAccount.js';
 import { putConsentPages } from '../../src/owner/putConsentPages.js';
@@ -135,6 +136,15 @@ describe('a consent with her document (D227)', () => {
     const withPage = (await env.call(createFormLink, { linkId: randomUUID(), consent: documentConsent([one]) }, owner())) as { url: string };
     env.clock.set(env.clock.now() + 31 * DAY);
     await expect(page(tokenOf(withPage.url), 0)).rejects.toMatchObject({ code: 'LINK_EXPIRED' });
+  });
+
+  it('says LINK_CANCELLED for a page of a link she cancelled (W8c)', async () => {
+    const one = makePage();
+    await put([{ sha256: one.sha256, data: one.data }]);
+    const linkId = randomUUID();
+    const withPage = (await env.call(createFormLink, { linkId, consent: documentConsent([one]) }, owner())) as { url: string };
+    await env.call(cancelFormLink, { linkId }, owner());
+    await expect(page(tokenOf(withPage.url), 0)).rejects.toMatchObject({ code: 'LINK_CANCELLED', details: { slug: pro.slug } });
   });
 
   it('refuses a hash that does not cover the image-use words and the pages, and initials without a document', async () => {

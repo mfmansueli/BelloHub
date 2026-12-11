@@ -135,7 +135,8 @@ sends nothing.
 | `CONFLICT` | 409 | An id is already used with different content | |
 | `NOT_PUBLISHED` | 400 | `createFormLink`: she has no published page (no address, no inbox key) yet | |
 | `PRO_REQUIRED` | 400 | `createFormLink` for one of her own forms without an active plan on the server (only while the server verifies plans, 6.8) | |
-| `LINK_EXPIRED` | 404 | A form link past its 30 days (`getFormLinkContext`, `submitSealed`); after 7 more days it is `NOT_FOUND` | |
+| `LINK_EXPIRED` | 404 | A form link past its 30 days (`getFormLinkContext`, `getConsentPage`, `submitSealed`); after 7 more days it is `NOT_FOUND` | `{ slug }` (her public address) |
+| `LINK_CANCELLED` | 404 | A form link she cancelled (`getFormLinkContext`, `getConsentPage`, `submitSealed`), W8c; at its purge time it is `NOT_FOUND` | `{ slug }` (her public address) |
 | `KIND_MISMATCH` | 400 | `submitSealed`: the envelope kind is not the one the link takes (`form` for her own form, `intake` for the health form; `form` never through a booking link) | |
 | `ALREADY_ANSWERED` | 409 | `submitSealed` through a form link that already holds a different answer (one answer per link) | |
 | `NOT_CONFIGURED` | 503 | A provider (email, App Store) is not set up in this environment | |
@@ -622,7 +623,7 @@ The cap keeps it under 200 KB, so it always stays in Firestore. It only wakes th
 
 **Through a form link** (`link: "form"`, FORMS-B, D132): `token` is a form link's (5.20, 6.8). The envelope kind must be
 `form` for one of her own forms and `intake` for the health form (`KIND_MISMATCH` otherwise); an expired link is
-`LINK_EXPIRED`, a cancelled one `NOT_FOUND`. **One answer per link**: the first envelope sets the link's `answeredAt`;
+`LINK_EXPIRED`, a cancelled one `LINK_CANCELLED`. **One answer per link**: the first envelope sets the link's `answeredAt`;
 the same envelope again (same `itemId`, same ciphertext) is a success, also after the app acknowledged it; any other is
 `ALREADY_ANSWERED`. The item carries `formLinkId` and **no** `bookingId`; no booking or contact is written (the server
 does not know the client). Limits: 5/hour per link, 20/hour per IP.
@@ -695,8 +696,8 @@ details: string /* ≤ 400, may be empty */; questions: { id: Uuid; text: string
 questions and 20 options each, UUIDs in either case (kept as sent). Text and number questions have no options; yes/no
 carries exactly the fixed ids `F0F00000-0000-4000-8000-000000000001` (yes) and `…0002` (no) with empty text (the page
 says Yes/No in the reader's language); a choice has two or more worded options. Strict at every level: no values,
-indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown, cancelled or purged link; her page or
-health form taken down), `LINK_EXPIRED`. Rate limited like `getFormContext`.
+indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown or purged link; her page or health
+form taken down), `LINK_CANCELLED`, `LINK_EXPIRED`. Rate limited like `getFormContext`.
 
 ### 5.21 `getConsentPage`  (token, D227, D229)
 ```ts
@@ -705,8 +706,8 @@ res: { contentType: "image/jpeg"; data: string /* base64 */ }
 ```
 One page of the document of a consent link (`content.consent.document.pages[page]` of 5.20), as her app drew it: a JPEG
 of at most 600 KiB and 1600 px. Only the pages the link published, by their place: a token opens nothing but its own
-consent. Errors: `NOT_FOUND` (unknown, cancelled or purged link, a link that is not a consent with a document, a page
-it does not have, or a stored page whose bytes are not its hash), `LINK_EXPIRED`. Rate limited like
+consent. Errors: `NOT_FOUND` (unknown or purged link, a link that is not a consent with a document, a page it does not
+have, or a stored page whose bytes are not its hash), `LINK_CANCELLED`, `LINK_EXPIRED`. Rate limited like
 `getFormLinkContext`.
 
 ### 5.22 `getPreviewPage`  (token, D280)  -> `<web>/v/<token>` (BB11)
@@ -1100,15 +1101,18 @@ check, so a link she made keeps working when her plan ends (D121). A new one nee
 (`NOT_PUBLISHED`); the health form needs her published health form (`NOT_FOUND`) and is always free; one of her own
 forms needs an active plan (`PRO_REQUIRED`) **while the server verifies plans**: since D59 the plan is proven on her
 iPhone and the App Store verifier is unconfigured, so until H14 switches it on the app's `FormsAccess` gate decides.
-`cancelFormLink` deletes her link (the page then says it no longer works; an answer already in her mailbox stays);
-an absent link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
+`cancelFormLink` ends her link (the page then says she cancelled it; an answer already in her mailbox stays); an
+absent or already cancelled link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
 `cancelFormLink` the owner-call rate. Logs ids only; the token and the URL never leave the response.
 P6 (D230): the page's first `getFormLinkContext` on a link nobody answered records `openedAt` (a time only; a failed
 write never stops the page). `getFormLinkOpens` tells her app which of the links it asks about the client opened, and
 when: only her own opened links come back (another professional's, a cancelled, purged or unopened one is simply
 missing, so ids are never probed); the owner-call rate; logs counts only. The app accepts links with no `openedAt`
 (links made before P6). An expired link's `LINK_EXPIRED` carries `details.slug`, her public address (W8a: the page
-names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`.
+names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`. W8c: `cancelFormLink` keeps
+only the link's owner, token hash and times (`cancelledAt`; the form, consent, visit, items and opening go), so the page
+hears `LINK_CANCELLED` with the same `details.slug` until the link's purge time; a cancelled id is `CONFLICT` for
+`createFormLink`.
 
 ---
 

@@ -51,6 +51,21 @@ de and id `pv.ended.text` use no address at all rather than the clients' *Sie* /
 (يمكن + verbal noun); hi uses the glossary's *पूर्वावलोकन*. fr `cl7.sealed` (the request sheet) now says "Elle n'est
 lisible que par {name}.", like the page footer, instead of "Seul {name} peut la lire."
 
+## Cancelled form link (W8c, forms capture defect #33): catalog part `web/src/i18n/parts/forms/<locale>.json` (needs copy pass)
+
+Drafted 2026-12-11 by the implementation agent, English first; **needs copy pass** (copywriter, then the translator per
+language). In the lazy `forms` part because the language files are at their size budget. The page reuses the expired
+link's page (W8a: her name and photo, "Message {name} on WhatsApp", the footer); the title stays `cl10.gone.title`
+("This link no longer works."). Also the line under the kept answers when the link is cancelled while she writes.
+en-GB and es-419 are derived (en-GB respells "canceled" as "cancelled").
+
+| Key | en (master) | pt-BR | pt-PT | es-MX | es | it | fr | de | tr | id | hi | ar |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `flink.cancelled` | {name} canceled this request. | {name} cancelou este pedido. | {name} cancelou este pedido. | {name} canceló esta solicitud. | {name} ha cancelado esta solicitud. | {name} ha annullato questa richiesta. | {name} a annulé cette demande. | {name} hat diese Anfrage zurückgezogen. | {name} bu isteği iptal etti. | {name} membatalkan permintaan ini. | {name} ने यह अनुरोध रद्द कर दिया। | تم إلغاء هذا الطلب من {name}. |
+
+Language notes for the pass: ar uses the passive with من (no gender for {name}), like `bk9.cancelledByProText`; de
+says the request was withdrawn (`zurückgezogen`) rather than `abgesagt` (an appointment's word).
+
 ## For the app (not web strings)
 
 - D281: the app's `alerts.mailbox.checkin.reaction` ("Skin: “Irritated”") should become "Wants to talk to you" in every localization (W4, CV-DP3).
