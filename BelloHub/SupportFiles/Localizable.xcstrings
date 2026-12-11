@@ -121670,7 +121670,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bukan salah satu milikmu"
+            "value" : "Bukan salah satu persetujuanmu"
           }
         },
         "it" : {
@@ -121760,7 +121760,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dihitung sudah ditandatangani di “Sebelum mulai”."
+            "value" : "Dianggap sudah ditandatangani di “Sebelum mulai”."
           }
         },
         "it" : {
@@ -197306,7 +197306,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Nachricht öffnet sich im Chat, fertig zum Senden oder Ändern."
+            "value" : "Die Nachricht öffnet sich im Chat, fertig zum Senden oder Bearbeiten."
           }
         },
         "en" : {
@@ -197324,19 +197324,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
+            "value" : "El mensaje se abre en el chat, listo para enviar o editar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
+            "value" : "El mensaje se abre en el chat, listo para enviar o editar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
+            "value" : "El mensaje se abre en el chat, listo para enviar o editar."
           }
         },
         "fr" : {
@@ -197366,19 +197366,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem abre na conversa, pronta para enviar ou mudar."
+            "value" : "A mensagem abre na conversa, pronta para enviar ou editar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem abre na conversa, pronta a enviar ou alterar."
+            "value" : "A mensagem abre na conversa, pronta a enviar ou editar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mesaj sohbette hazır açılır; gönderebilir ya da değiştirebilirsiniz."
+            "value" : "Mesaj sohbette hazır açılır; gönderebilir ya da düzenleyebilirsiniz."
           }
         }
       }
@@ -218420,13 +218420,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto, PDF o escaneo: se vuelve formulario o consentimiento"
+            "value" : "Foto, PDF o escaneo: se convierte en formulario o consentimiento"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto, PDF o escaneo: se vuelve formulario o consentimiento"
+            "value" : "Foto, PDF o escaneo: se convierte en formulario o consentimiento"
           }
         },
         "fr" : {

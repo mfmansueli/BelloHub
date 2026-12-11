@@ -1658,7 +1658,20 @@ master first.
   Anda*, ar *يُرجى الإجابة بحسب حالتك اليوم، ليظهر لدى {name} ما تغيّر* (no imperative, no verb agreeing with the name,
   COPY-01, LANG-58); it and fr keep the straight apostrophe of the other `cl4` keys on the page.
 
-No native person has reviewed these texts; every one stays `needs_review`.
+**The translator's native pass (LANG-61, 2026-12-11)** read the ten strings in all fourteen localizations and kept the
+address forms (pro: pt-BR *você*, pt-PT without *você*, es/it *tu*, fr *vous*, de *du*, tr *siz*, id *kamu*, hi *आप*,
+ar neutral; the web line: the client's polite form) and the ungendered client. It changed:
+
+- **The message is edited with the app's own verb** (Quick replies, `quickReplies` hints): pt-BR and pt-PT *pronta
+  para / a enviar ou editar*, es-MX and es *listo para enviar o editar*, de *fertig zum Senden oder Bearbeiten*, tr
+  *gönderebilir ya da düzenleyebilirsiniz*; it *modificare*, fr *modifié*, id *diubah*, hi *बदलने*, ar *التعديل* already
+  were.
+- id *Dianggap sudah ditandatangani* (counts as; *dihitung* is arithmetic) and *Bukan salah satu persetujuanmu* (a bare
+  *milikmu* reads translated).
+- es-MX *se convierte en formulario o consentimiento*, as es: *se vuelve* wants an article before a bare noun.
+
+`LANG61_KEYS` rules in scripts/check-strings.py check the fr and it typography of the nine app keys, the edit verb of
+the Send note and the id *Dianggap*. No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 

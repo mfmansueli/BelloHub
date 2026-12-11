@@ -333,6 +333,12 @@ LANG58_KEYS = (r"^(beforeVisit\.(care|health|consent|signHere|send)|consentCopy\
                r"formSend\.batch|formLink\.message\.(several|item)|formPage\.suggestedIn|services?\.suggested|"
                r"visitForm\.next\.followUpPhotos|toast\.visitForm\.photosPlanned|sendQueue\.(kind|line|message)\.followUpPhotos)")
 
+# LANG-61 (docs/07 §4.29): every key of the forms fix batch (w10-forms-fix) that the native pass covers.
+LANG61_KEYS = r"^(" + "|".join(re.escape(key) for key in (
+    "consent.which", "consent.which.none", "consent.which.note", "formSend.batch.messageNote", "formSend.all.mixed",
+    "formSend.all.consents", "clientMode.header.short", "clientMode.choose.health.detail", "formsStart.ownForm.detail",
+)) + r")$"
+
 # LANG-60 (docs/07 §4.28): every key of the services build batches (w10-services-booking, w10-services-editor,
 # services-onboarding) that the native pass covers.
 LANG60_KEYS = r"^(" + "|".join(re.escape(key) for key in (
@@ -516,6 +522,14 @@ KEY_RULES = [
     (r"^services\.(switchOff|delete\.switchOff|editor\.offeredHint)$", ("ar",), r"إيقاف", False,
      "LANG-60 ar: switching a service off is إلغاء التفعيل (pairs with تفعيل and غير مفعّلة, §4.7), never إيقاف"),
     (r"^services\.delete\.message$", ("ar",), r"إيقاف تشغيل", False, "LANG-60 ar: the switch is إلغاء تفعيلها"),
+    # LANG-61 (docs/07 §4.29): the native pass over the forms fix batch.
+    (LANG61_KEYS, ("fr", "it"), r"'", False, "LANG-61: the app writes the typographic apostrophe ’ (LANG-21)"),
+    (LANG61_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-61 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (r"^formSend\.batch\.messageNote$", ("pt-BR", "pt-PT", "es-MX", "es-419", "es"), r"\beditar\b", True,
+     "LANG-61: the message is edited with the Quick replies verb (editar)"),
+    (r"^formSend\.batch\.messageNote$", ("de",), r"Bearbeiten", True, "LANG-61 de: Nachrichten bearbeiten, as Quick replies"),
+    (r"^formSend\.batch\.messageNote$", ("tr",), r"düzenle", True, "LANG-61 tr: mesaj düzenlenir, as Quick replies"),
+    (r"^consent\.which\.note$", ("id",), r"^Dianggap", True, "LANG-61 id: counts as is dianggap, never dihitung"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
