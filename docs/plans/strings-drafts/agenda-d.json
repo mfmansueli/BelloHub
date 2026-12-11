@@ -6,7 +6,8 @@
   "specifiers": "%@ = text, %lld = whole number; positional (%1$@, %2$lld) when a string has two or more. Plurals are {one, other}; merge-strings.py adds pt-BR zero = other. Compound status lines are split at \" · \" so each plural varies one count; the code joins the parts with \" · \".",
   "reuses": [
    "clientRecord.action.book (w8-record-cover.json): \"Book\" / \"Agendar\". CV-NA* decision 2: the corner button \"Book\" of New appointment (one verb for the same action); \"New appointment\" stays the title",
-   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-NA6: \"Try again\" on the level-3 notice"
+   "toast.action.tryAgain (w5-toast1.json): \"Try again\" / \"Tentar de novo\". CV-NA6: \"Try again\" on the level-3 notice",
+   "note.appearsIn.appointmentDay (w2-foundation.json, NotePlace.appointmentDay): \"Shows in: Before you start, only on %@.\" CV-NA8 and CV-NT1: the live line under the appointment's note once it has a day (replaces the drafts appointmentEdit.note.live and appointmentEdit.note.liveOnDate; W2 copy pass 2026-12-11)"
   ],
   "fromOtherDrafts": [
    "visitForm.newWord.justThisTime (strings-drafts/more-b.json). CV-NA1: if the note offers the new-word choice",
@@ -89,19 +90,35 @@
   ],
   [
    "newAppointment.note.live",
-   "CV-NA1. New appointment: live line under the note.",
-   "Shows in: Before you start, on the day. Only you see it.",
-   "Aparece em: Antes de começar, no dia. Só você vê.",
-   "Aparece em: Antes de começar, nesse dia. Visível só para si.",
-   "Aparece en: Antes de empezar, ese día. Solo tú lo ves.",
-   "Aparece en: Antes de empezar, ese día. Solo tú lo ves.",
-   "Compare in: Prima di iniziare, quel giorno. Lo vedi solo tu.",
-   "Apparaît dans : Avant de commencer, ce jour-là. Vous seul le voyez.",
-   "Erscheint in: Vor dem Start, an diesem Tag. Nur du siehst es.",
-   "Şurada görünür: Başlamadan önce, o gün. Yalnızca siz görürsünüz.",
-   "Muncul di: Sebelum mulai, pada hari itu. Hanya kamu yang melihatnya.",
-   "इनमें दिखता है: शुरू करने से पहले, उसी दिन। सिर्फ़ आप देखते हैं।",
-   "يظهر في: قبل البدء، في ذلك اليوم. أنت وحدك من يراه."
+   "CV-NA1. New appointment, only while no day is picked: live line under the note. Once a day is picked the line is note.appearsIn.appointmentDay (w2-foundation.json, NotePlace.appointmentDay). appointment.note.onlyYou follows it.",
+   "Shows in: Before you start, on the day.",
+   "Aparece em: Antes de começar, no dia.",
+   "Aparece em: Antes de começar, nesse dia.",
+   "Aparece en: Antes de empezar, ese día.",
+   "Aparece en: Antes de empezar, ese día.",
+   "Compare in: Prima di iniziare, quel giorno.",
+   "Apparaît dans : Avant de commencer, ce jour-là.",
+   "Erscheint in: Vor dem Start, an diesem Tag.",
+   "Şurada görünür: Başlamadan önce, o gün.",
+   "Muncul di: Sebelum mulai, pada hari itu.",
+   "यहाँ दिखता है: शुरू करने से पहले, उसी दिन।",
+   "يظهر في: قبل البدء، في ذلك اليوم."
+  ],
+  [
+   "appointment.note.onlyYou",
+   "CV-NA1, CV-NA8. Second sentence of the live line under the appointment's note, on New appointment and on the appointment, after the \"Shows in\" line (joined with a space). Those screens show the message the client gets, so it says the note is not in it. Not shown when the client wrote the note (Appointment.isNoteByClient).",
+   "Only you see it.",
+   "Só você vê.",
+   "Só é visível para si.",
+   "Solo tú la ves.",
+   "Solo tú la ves.",
+   "La vedi solo tu.",
+   "Visible par vous uniquement.",
+   "Nur für dich sichtbar.",
+   "Yalnızca siz görürsünüz.",
+   "Hanya kamu yang melihatnya.",
+   "इसे सिर्फ़ आप देखते हैं।",
+   "يظهر لك وحدك."
   ],
   [
    "newAppointment.hint.pickTime",
@@ -262,38 +279,6 @@
    "Tambahkan yang pertama untuk menjadwalkan.",
    "बुक करने के लिए पहला जोड़ें।",
    "يلزم إضافة العنصر الأول للحجز."
-  ],
-  [
-   "appointmentEdit.note.live",
-   "CV-NA8. Appointment: live line under the note for this visit.",
-   "Shows in: Before you start, on this day only. Only you see it.",
-   "Aparece em: Antes de começar, só neste dia. Só você vê.",
-   "Aparece em: Antes de começar, só neste dia. Visível só para si.",
-   "Aparece en: Antes de empezar, solo ese día. Solo tú lo ves.",
-   "Aparece en: Antes de empezar, solo ese día. Solo tú lo ves.",
-   "Compare in: Prima di iniziare, solo in questo giorno. Lo vedi solo tu.",
-   "Apparaît dans : Avant de commencer, uniquement ce jour-là. Vous seul le voyez.",
-   "Erscheint in: Vor dem Start, nur an diesem Tag. Nur du siehst es.",
-   "Şurada görünür: Başlamadan önce, yalnızca o gün. Yalnızca siz görürsünüz.",
-   "Muncul di: Sebelum mulai, hanya pada hari ini. Hanya kamu yang melihatnya.",
-   "इनमें दिखता है: शुरू करने से पहले, सिर्फ़ इसी दिन। सिर्फ़ आप देखते हैं।",
-   "يظهر في: قبل البدء، في هذا اليوم فقط. أنت وحدك من يراه."
-  ],
-  [
-   "appointmentEdit.note.liveOnDate",
-   "CV-NT1. Appointment from the record: live line under the note for this visit. %@ = the appointment date.",
-   "Shows in: Before you start, only on %@.",
-   "Aparece em: Antes de começar, só em %@.",
-   "Aparece em: Antes de começar, só em %@.",
-   "Aparece en: Antes de empezar, solo el %@.",
-   "Aparece en: Antes de empezar, solo el %@.",
-   "Compare in: Prima di iniziare, solo il %@.",
-   "Apparaît dans : Avant de commencer, uniquement le %@.",
-   "Erscheint in: Vor dem Start, nur am %@.",
-   "Şurada görünür: Başlamadan önce, yalnızca %@.",
-   "Muncul di: Sebelum mulai, hanya pada %@.",
-   "इनमें दिखता है: शुरू करने से पहले, सिर्फ़ %@ को।",
-   "يظهر في: قبل البدء، في %@ فقط."
   ],
   [
    "clientPicker.selected",
