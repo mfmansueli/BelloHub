@@ -1639,6 +1639,27 @@ service switch; two `SAME_VERB` pairs hold the on-request option inside the othe
 inside Set prices' intro, in every localization. No native person has reviewed these texts; every one stays
 `needs_review`.
 
+### 4.29 Forms fix batch (LANG-61, copywriter and translator, decided 2026-12-11)
+
+The copy and native pass over `w10-forms-fix.json` and the web key `cl4.whatChanged` (D253, D263 to D265). English
+master first.
+
+- **True in every case**: the health form's line in client mode shows whether or not the client answered before, so it
+  says *Free · opens with the last answers, if any* (ar *مجانية*, agreeing with *استمارة*, as `formSend.choice.free`).
+- **One sentence under the Send list**: *The message opens in the client's chat, ready to send or change.* (COPY-1);
+  the other languages say *the chat* and never name a gendered client.
+- **"Before you start" inside a sentence** is quoted in every language but en, as `clientForm.note.footer`: pt
+  *“Antes de começar”*, es and it *«…»*, fr *« … »* with no-break spaces, de *bei „Vor dem Start“*, tr *“Başlamadan önce”
+  ekranında* (a quoted label takes its noun, LANG-56), hi *“शुरू करने से पहले” में*.
+- **The scan is the app's word**: pt-BR *papel escaneado*, pt-PT *Fotografia … digitalização* (LANG-56), fr
+  *numérisation*, ar *مسح ضوئي*.
+- **The Send list headers** follow `formSend.all`: hi *दूसरे / दूसरी*, id *… lain*.
+- **The web line speaks to the client** as its page does: de *Antworten Sie … wie es Ihnen heute geht*, id *keadaan
+  Anda*, ar *يُرجى الإجابة بحسب حالتك اليوم، ليظهر لدى {name} ما تغيّر* (no imperative, no verb agreeing with the name,
+  COPY-01, LANG-58); it and fr keep the straight apostrophe of the other `cl4` keys on the page.
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

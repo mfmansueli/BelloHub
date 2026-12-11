@@ -1500,7 +1500,7 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   and show alone; a row she unticks stays. "Other" (`formSend.batch.other`) opens the whole list of the one-form
   sheet, with ticks: "Recently sent", "All", search on a long list and "Or create one now" (a form made there comes
   back ticked). With nothing to tick at the start the whole list shows at once. The visit row, one line "The message
-  opens ready in the client's chat. You can still change it there." (`formSend.batch.messageNote`, no bubble) and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
+  opens in the client's chat, ready to send or change." (`formSend.batch.messageNote`, no bubble) and one button that makes every link and opens her chat once (SMS as the fallback, the share sheet without a number).
   Nothing is sent when one link fails (the notice says why). One ticked is the one-link Send, with its status (an
   open link shown instead of a second one). With several, a link already open goes into the message again. `Screens/Shared/FormLink/FormSendFormList` (`ticks`),
   `FormSendViewModel+Batch`, rules `Support/FormSendBatchRules`, text `FormLinkMessage+Several`.

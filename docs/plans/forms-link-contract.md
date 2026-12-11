@@ -263,8 +263,8 @@ first, then the page** (an older page ignores `answeredAt`; the app does not rea
 
 **Decided: option (3).** No prefill by link exists in the server, the page or the app. `createFormLink` takes
 `update?: true` on a health link only (the app sends it when the client gave a health form before); the link keeps it
-and `getFormLinkContext` serves it in the health content, and the page then says "Answer as things are today, so
-{name} sees what changed since last time" (`cl4.whatChanged`) above the empty form. A flag only: never a date or an
+and `getFormLinkContext` serves it in the health content, and the page then says "Answer as you are today, so {name}
+can see what changed since last time" (`cl4.whatChanged`) above the empty form. A flag only: never a date or an
 answer. The rest of this section is the analysis behind the decision. The canvas (W9) shows a returning client's link
 opening with her last answers in place.
 

@@ -323,7 +323,7 @@
   "cl4.sealed": "Suas respostas foram seladas e enviadas. Só {name} consegue lê-las. Você não será solicitado de novo por 12 meses.",
   "cl4.sealing": "Selando e enviando…",
   "cl4.sub": "Leva cerca de um minuto. Suas respostas são seladas no seu aparelho antes de serem enviadas, então só {name} consegue lê-las.",
-  "cl4.whatChanged": "Responda como está hoje, para {name} ver o que mudou desde a última vez.",
+  "cl4.whatChanged": "Responda como você está hoje, para {name} ver o que mudou desde a última vez.",
   "cl4.submit": "Enviar para {name}",
   "cl4.thanks": "Agradecemos.",
   "cl4.title": "Algumas perguntas antes do seu atendimento.",

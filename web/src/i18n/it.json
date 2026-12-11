@@ -323,7 +323,7 @@
   "cl4.sealed": "Le tue risposte sono state sigillate e inviate. Solo {name} può leggerle. Non ti verrà chiesto di nuovo per 12 mesi.",
   "cl4.sealing": "Sigillo e invio in corso…",
   "cl4.sub": "Ci vuole circa un minuto. Le tue risposte sono sigillate sul tuo dispositivo prima dell'invio, quindi solo {name} può leggerle.",
-  "cl4.whatChanged": "Rispondi com’è oggi, così {name} vede cosa è cambiato dall’ultima volta.",
+  "cl4.whatChanged": "Rispondi in base a come stai oggi, così {name} vede cosa è cambiato dall'ultima volta.",
   "cl4.submit": "Invia a {name}",
   "cl4.thanks": "Grazie.",
   "cl4.title": "Qualche domanda prima della visita.",

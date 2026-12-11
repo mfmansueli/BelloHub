@@ -83102,85 +83102,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مجاني · الإجابات الأخيرة جاهزة"
+            "value" : "مجانية · تُفتح مع آخر الإجابات إن وُجدت"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kostenlos · die letzten Antworten schon eingetragen"
+            "value" : "Kostenlos · mit den letzten Antworten, falls vorhanden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free · the last answers already in place"
+            "value" : "Free · opens with the last answers, if any"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free · the last answers already in place"
+            "value" : "Free · opens with the last answers, if any"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis · las últimas respuestas ya puestas"
+            "value" : "Gratis · se abre con las últimas respuestas, si las hay"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis · las últimas respuestas ya puestas"
+            "value" : "Gratis · se abre con las últimas respuestas, si las hay"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis · las últimas respuestas ya puestas"
+            "value" : "Gratis · se abre con las últimas respuestas, si las hay"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratuit · les dernières réponses déjà remplies"
+            "value" : "Gratuit · avec les dernières réponses, s’il y en a"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मुफ़्त · पिछले जवाब पहले से भरे हुए"
+            "value" : "मुफ़्त · पिछले जवाब हों तो उनके साथ खुलता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis · jawaban terakhir sudah terisi"
+            "value" : "Gratis · terbuka dengan jawaban terakhir, jika ada"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis · le ultime risposte già inserite"
+            "value" : "Gratis · si apre con le ultime risposte, se ci sono"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grátis · as últimas respostas já preenchidas"
+            "value" : "Grátis · abre com as últimas respostas, se houver"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grátis · as últimas respostas já preenchidas"
+            "value" : "Grátis · abre com as últimas respostas, se houver"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ücretsiz · son yanıtlar hazır"
+            "value" : "Ücretsiz · varsa son yanıtlarla açılır"
           }
         }
       }
@@ -121664,7 +121664,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी कोई नहीं"
+            "value" : "आपकी कोई सहमति नहीं"
           }
         },
         "id" : {
@@ -121712,7 +121712,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zählt als unterschrieben unter Vor dem Start."
+            "value" : "Zählt bei „Vor dem Start“ als unterschrieben."
           }
         },
         "en" : {
@@ -121730,61 +121730,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuenta como firmado en Antes de empezar."
+            "value" : "Cuenta como firmado en «Antes de empezar»."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuenta como firmado en Antes de empezar."
+            "value" : "Cuenta como firmado en «Antes de empezar»."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuenta como firmado en Antes de empezar."
+            "value" : "Cuenta como firmado en «Antes de empezar»."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compte comme signé dans Avant de commencer."
+            "value" : "Compte comme signé dans « Avant de commencer »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "शुरू करने से पहले में हस्ताक्षरित गिना जाता है।"
+            "value" : "“शुरू करने से पहले” में इसे हस्ताक्षरित माना जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dihitung sudah ditandatangani di Sebelum mulai."
+            "value" : "Dihitung sudah ditandatangani di “Sebelum mulai”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vale come firmato in Prima di iniziare."
+            "value" : "Vale come firmato in «Prima di iniziare»."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conta como assinado em Antes de começar."
+            "value" : "Conta como assinado em “Antes de começar”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conta como assinado em Antes de começar."
+            "value" : "Conta como assinado em “Antes de começar”."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başlamadan önce bölümünde imzalı sayılır."
+            "value" : "“Başlamadan önce” ekranında imzalı sayılır."
           }
         }
       }
@@ -197168,13 +197168,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अन्य सहमतियाँ"
+            "value" : "दूसरी सहमतियाँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan lainnya"
+            "value" : "Persetujuan lain"
           }
         },
         "it" : {
@@ -197258,13 +197258,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अन्य फ़ॉर्म और सहमतियाँ"
+            "value" : "दूसरे फ़ॉर्म और सहमतियाँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir dan persetujuan lainnya"
+            "value" : "Formulir dan persetujuan lain"
           }
         },
         "it" : {
@@ -197300,85 +197300,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُفتح الرسالة جاهزة في المحادثة. لا يزال بإمكانك تعديلها هناك."
+            "value" : "تُفتح الرسالة في المحادثة جاهزة للإرسال أو التعديل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Nachricht öffnet sich fertig im Chat. Du kannst sie dort noch ändern."
+            "value" : "Die Nachricht öffnet sich im Chat, fertig zum Senden oder Ändern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The message opens ready in the client's chat. You can still change it there."
+            "value" : "The message opens in the client's chat, ready to send or change."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The message opens ready in the client's chat. You can still change it there."
+            "value" : "The message opens in the client's chat, ready to send or change."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre listo en el chat. Aún puedes cambiarlo ahí."
+            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre listo en el chat. Aún puedes cambiarlo ahí."
+            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje se abre listo en el chat. Aún puedes cambiarlo ahí."
+            "value" : "El mensaje se abre en el chat, listo para enviar o cambiar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le message s’ouvre prêt dans la discussion. Vous pouvez encore le modifier."
+            "value" : "Le message s’ouvre dans la discussion, prêt à être envoyé ou modifié."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संदेश चैट में तैयार खुलता है। आप वहाँ अब भी उसे बदल सकते हैं।"
+            "value" : "संदेश चैट में खुलता है, भेजने या बदलने के लिए तैयार।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesan terbuka siap di chat. Kamu masih bisa mengubahnya di sana."
+            "value" : "Pesan terbuka di chat, siap dikirim atau diubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il messaggio si apre pronto nella chat. Puoi ancora modificarlo lì."
+            "value" : "Il messaggio si apre nella chat, pronto da inviare o modificare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem abre pronta na conversa. Você ainda pode mudar o texto lá."
+            "value" : "A mensagem abre na conversa, pronta para enviar ou mudar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem abre pronta na conversa. Ainda pode alterar o texto lá."
+            "value" : "A mensagem abre na conversa, pronta a enviar ou alterar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mesaj sohbette hazır açılır. Orada hâlâ değiştirebilirsiniz."
+            "value" : "Mesaj sohbette hazır açılır; gönderebilir ya da değiştirebilirsiniz."
           }
         }
       }
@@ -218390,7 +218390,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة أو PDF أو مسح: يصبح نموذجًا أو موافقة"
+            "value" : "صورة أو PDF أو مسح ضوئي: يصبح نموذجًا أو موافقة"
           }
         },
         "de" : {
@@ -218432,7 +218432,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo, PDF ou scan : il devient un formulaire ou un consentement"
+            "value" : "Photo, PDF ou numérisation : il devient un formulaire ou un consentement"
           }
         },
         "hi" : {
@@ -218456,13 +218456,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto, PDF ou scanner: vira formulário ou consentimento"
+            "value" : "Foto, PDF ou papel escaneado: vira formulário ou consentimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto, PDF ou digitalização: passa a formulário ou consentimento"
+            "value" : "Fotografia, PDF ou digitalização: passa a formulário ou consentimento"
           }
         },
         "tr" : {

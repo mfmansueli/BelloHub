@@ -323,7 +323,7 @@
   "cl4.sealed": "Ihre Antworten wurden versiegelt und gesendet. Nur {name} kann sie lesen. Der Bogen wird 12 Monate lang nicht erneut abgefragt.",
   "cl4.sealing": "Wird versiegelt und gesendet …",
   "cl4.sub": "Das dauert etwa eine Minute. Ihre Antworten werden vor dem Senden auf Ihrem Gerät versiegelt, sodass nur {name} sie lesen kann.",
-  "cl4.whatChanged": "Antworte so, wie es heute ist, damit {name} sieht, was sich seit dem letzten Mal geändert hat.",
+  "cl4.whatChanged": "Antworten Sie so, wie es Ihnen heute geht, damit {name} sieht, was sich seit dem letzten Mal geändert hat.",
   "cl4.submit": "An {name} senden",
   "cl4.thanks": "Danke.",
   "cl4.title": "Ein paar Fragen vor Ihrem Besuch.",

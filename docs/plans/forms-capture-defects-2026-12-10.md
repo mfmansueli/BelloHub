@@ -212,7 +212,7 @@ Triage: the rows on screens the client-and-visit canvas redraws go to W4 (C1/C2)
 | 29 | Fixed: one summary line per template, native search in the bar (`FormGalleryRules.matching`). The copy note was already there under the list ("You edit a copy. The template stays as it is."). |
 | 30 | Deferred: needs the real model on a device (the slow fixture may only delay); owner session. |
 | 33 | Not web-only, so not built. Server needs: a cancelled link answers `LINK_CANCELLED` with her public `slug` (like `LINK_EXPIRED`, W8a) instead of `NOT_FOUND`; then the page shows her name and photo, "{name} cancelled this request" and the WhatsApp button through the same named page as W8a. Deploy: functions + hosting. |
-| W9 | Built (D253 option 3): `createFormLink.update` (health only), served in `getFormLinkContext`; the page shows "Answer as things are today, so {name} sees what changed since last time". Nothing of a prefill existed to remove (d80db891b had removed it). Deploy: functions + hosting. |
+| W9 | Built (D253 option 3): `createFormLink.update` (health only), served in `getFormLinkContext`; the page shows "Answer as you are today, so {name} can see what changed since last time". Nothing of a prefill existed to remove (d80db891b had removed it). Deploy: functions + hosting. |
 | L3 | `multi-device.json`: the translator pass happened after 43f65082c (8894f5598, LANG-52). |
 
 ### Re-run of the fixed boards (2026-12-11, `FormsShotsUITests`: RecordDocuments, ClientMode, Library, Paper, CareMoments; default + AX3)
