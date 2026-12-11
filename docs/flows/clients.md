@@ -213,7 +213,7 @@ Taps from Home / appointment / client: 4 / 3 / 2 (About, a row)
 |---|---|---|---|---|
 | Allergies (first): a list with a check that ends in "New option" (`OptionCheckList`, D163) | the red line on the record, appointment notice, Before you start, export | yes | 🔧 a1f7c48 | CH-01 fixed. "Add to allergies" from a web health-form answer is not done (optional) |
 | Sensitivities / Preferences / Recurring requests lists | same | yes | ✅ | |
-| "New option" at the end of a list; long press on a saved word: rename, delete (D137) | `OptionAddSheet`; her saved answers | yes | 🔧 D163 | Replaces the chips, "+ Add" and the entries as text fields (CLI-17) |
+| "New option" at the end of a list; long press on a saved word: rename, delete (D137) | `OptionAddSheet`; the word is this client's only (D297), her suggestions live in What to record | yes | 🔧 D163, D297 | Replaces the chips, "+ Add" and the entries as text fields (CLI-17) |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |
 States: loading spinner ✅ · error Try again ✅ · missing text ✅ · save error alert ✅.
 Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).

@@ -24,16 +24,16 @@ extension ClientFlowsTourUITests {
         more.terminate()
 
         let light = launchMore("more.recordFieldsRow", light: true)
-        _ = light.buttons["recordTemplate.addFieldButton"].waitToExist(timeout: 10)
+        _ = light.buttons["recordTemplate.addButton"].waitToExist(timeout: 10)
         shot(light, "record-fields", light: true)
         light.terminate()
 
         let app = launchMore("more.recordFieldsRow")
-        guard wait(app, "recordTemplate.addFieldButton") else { return }
+        guard wait(app, "recordTemplate.addButton") else { return }
         shot(app, "record-fields")
         scrollShots(app, "record-fields", pages: 4)
         for _ in 0..<8 { app.swipeDown() }
-        if tap(app, "recordTemplate.addFieldButton") {
+        if tap(app, "recordTemplate.addButton") {
             shot(app, "field-editor-new")
             softType(app, "fieldEditor.nameField", "Área tratada")
             app.dismissKeyboard()
@@ -69,7 +69,7 @@ extension ClientFlowsTourUITests {
 
     func walkRecordFieldSheets() {
         let app = launchMore("more.recordFieldsRow")
-        guard wait(app, "recordTemplate.addFieldButton") else { return }
+        guard wait(app, "recordTemplate.addButton") else { return }
         let rows = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.field.'"))
         var answers = false

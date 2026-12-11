@@ -47,7 +47,7 @@ struct DuplicateMergeStoreTests {
         try await repository.save(addOn)
         let field = RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Shape", isOn: true,
                                        serviceIDs: [extra.id])
-        try await repository.save(RecordTemplate(fields: [field], intake: [], updatedAt: TestClock.now))
+        try await repository.save(RecordTemplate(fields: [field], updatedAt: TestClock.now))
         let record = TreatmentRecord(clientID: client.id, appointmentID: past.id, serviceID: extra.id,
                                      serviceName: "Brow design", createdAt: TestClock.now, status: .draft)
         try await repository.save(record)

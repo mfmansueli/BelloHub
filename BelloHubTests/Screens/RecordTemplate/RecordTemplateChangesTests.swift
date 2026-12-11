@@ -95,7 +95,7 @@ struct RecordTemplateChangesTests {
 
     // MARK: - Completing
 
-    @Test("A profession she has but never saved gets the catalog's fields and intake, as the catalog says")
+    @Test("A profession she has but never saved gets the catalog's fields, as the catalog says")
     func completesAMissingProfession() {
         let template = Fixtures.makeTemplate()
 
@@ -105,9 +105,6 @@ struct RecordTemplateChangesTests {
 
         #expect(completed.fields(for: .other).map(\.key) == ["other.notes"])
         #expect(completed.fields(for: .other).map(\.isOn) == [true])
-        #expect(IntakeItem.allCases.allSatisfy { item in
-            completed.intake.contains { $0.profession == .other && $0.item == item && !$0.isOn }
-        })
         // What was there is untouched, and the timestamp is not bumped: this is not a write.
         #expect(completed.fields(for: .esthetician) == template.fields(for: .esthetician))
         #expect(completed.updatedAt == template.updatedAt)
@@ -119,8 +116,7 @@ struct RecordTemplateChangesTests {
             fields: [
                 RecordFieldSetting(profession: .esthetician, key: "est.skin", isOn: false),
                 RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)
-            ],
-            intake: [], updatedAt: Fixtures.now
+            ], updatedAt: Fixtures.now
         )
 
         let completed = RecordTemplateEditor.completed(
@@ -141,8 +137,6 @@ struct RecordTemplateChangesTests {
 
         #expect(once == twice)
         #expect(once.enabledKeys(for: .esthetician) == ["est.skin"])
-        #expect(once.isIntakeOn(.healthHistory, for: .esthetician) && once.isIntakeOn(.patchTestLog, for: .hair))
-        #expect(!once.isIntakeOn(.patchTestLog, for: .esthetician))
     }
 
     @Test("A profession the catalog does not know is left alone")

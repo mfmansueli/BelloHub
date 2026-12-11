@@ -19,7 +19,6 @@ struct RecordFieldSettingCodingTests {
       {"isOn":false,"key":"est.technique","profession":"esthetician"},
       {"customName":"Mood","isOn":true,"key":"custom-1","profession":"esthetician"}],
      "id":"B3110000-0000-4000-8000-000000000002",
-     "intake":[{"isOn":true,"item":"healthHistory","profession":"esthetician"}],
      "updatedAt":781000000.5}
     """
 
@@ -37,7 +36,7 @@ struct RecordFieldSettingCodingTests {
         #expect(template.fields.allSatisfy { $0.kind == .text && $0.options.isEmpty && $0.unit == nil })
         #expect(template.fields[2].customName == "Mood" && template.fields[2].isCustom)
         #expect(!template.fields[0].isCustom)
-        #expect(template.intake == [IntakeSetting(profession: .esthetician, item: .healthHistory, isOn: true)])
+        #expect(template.ownedLists.isEmpty)
         #expect(template.updatedAt == Date(timeIntervalSinceReferenceDate: 781_000_000.5))
     }
 
@@ -53,7 +52,7 @@ struct RecordFieldSettingCodingTests {
             ),
             RecordFieldSetting(profession: .hair, key: "custom-c", customName: "Patch test", isOn: true, kind: .yesNo)
         ]
-        let template = RecordTemplate(fields: fields, intake: [], updatedAt: TestClock.now)
+        let template = RecordTemplate(fields: fields, updatedAt: TestClock.now)
 
         let (plain, sensitive) = try VaultCoding.split(template)
         let decoded = try VaultCoding.merge(RecordTemplate.self, plain: plain, sensitive: sensitive)
@@ -109,7 +108,7 @@ struct RecordFieldSettingCodingTests {
             ),
             RecordFieldSetting(profession: .esthetician, key: "est.skin", isOn: true)
         ]
-        let template = RecordTemplate(fields: fields, intake: [], updatedAt: TestClock.now)
+        let template = RecordTemplate(fields: fields, updatedAt: TestClock.now)
 
         let (plain, sensitive) = try VaultCoding.split(template)
         let decoded = try VaultCoding.merge(RecordTemplate.self, plain: plain, sensitive: sensitive)
@@ -128,7 +127,7 @@ struct RecordFieldSettingCodingTests {
             RecordFieldSetting(
                 profession: .hair, key: "custom-c", customName: "Allergy note", isOn: true, place: .client
             )
-        ], intake: [], updatedAt: TestClock.now)
+        ], updatedAt: TestClock.now)
         #expect(template.enabledKeys(for: .hair) == ["hair.color"])
         #expect(template.fieldCounts(for: [.hair]) == (on: 1, total: 1))
         #expect(template.importantClientFields(for: [.hair]).isEmpty)

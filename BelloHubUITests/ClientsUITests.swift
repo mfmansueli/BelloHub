@@ -54,7 +54,9 @@ final class ClientsUITests: XCTestCase {
         let chip = app.buttons["clientKnowledge.chip.allergies.Latex"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the allergy is not a chosen chip")
         XCTAssertTrue(chip.isSelected, "the new allergy is not chosen")
-        deleteFromListByLongPress(app, word: "Latex")
+        // A new word is this client's only (D297): untick it and it leaves the list, as it is not a suggestion.
+        chip.tap()
+        XCTAssertTrue(chip.waitToVanish(timeout: 5), "an unticked word of this client only stayed on the list")
         app.tapButton("clientKnowledge.newOption.allergies")
         app.type("Latex", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
@@ -280,18 +282,5 @@ final class ClientsUITests: XCTestCase {
         line.tap()
         app.tapButton("clients.doubled.keepButton")
         XCTAssertTrue(line.waitToVanish(timeout: 5), "Keep both did not let the line go")
-    }
-
-    // MARK: - Helpers
-
-    /// D137: a long press on a saved chip, "Delete from list", the question, and the chip leaves the editor.
-    private func deleteFromListByLongPress(_ app: XCUIApplication, word: String) {
-        let chip = app.buttons["clientKnowledge.chip.allergies.\(word)"]
-        chip.tap()
-        XCTAssertFalse(chip.isSelected, "tapping the chosen chip did not clear it")
-        chip.press(forDuration: 1.0)
-        app.tapButton("optionChips.deleteButton")
-        app.tapButton("personalization.deleteConfirmButton")
-        XCTAssertTrue(chip.waitToVanish(timeout: 5), "Delete from list left the chip")
     }
 }

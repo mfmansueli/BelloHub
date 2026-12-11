@@ -140,15 +140,26 @@ struct RecordTemplatePlacesTests {
             options: ["a", "b"], isRequired: true
         )
         #expect(FieldDetail.parts(of: visit, answerCount: 2, services: "Peel") == [
-            .kind(.multiChoice), .answers(2), .required, .mine, .onlyFor("Peel")
+            .kind(.multiChoice), .suggestions(2), .required, .mine, .onlyFor("Peel")
         ])
         let client = RecordFieldSetting(
             profession: .esthetician, key: "custom-c", customName: "C", isOn: true, isRequired: true, place: .client,
             showsInImportant: true
         )
-        #expect(FieldDetail.parts(of: client, answerCount: 0, services: "Peel") == [.kind(.text), .important])
+        #expect(FieldDetail.parts(of: client, answerCount: 0, services: "Peel") == [.kind(.text), .important, .mine])
         let number = RecordFieldSetting(profession: .esthetician, key: "est.n", isOn: true, kind: .number)
         #expect(FieldDetail.parts(of: number, answerCount: 3, services: nil) == [.kind(.number)])
+    }
+
+    @Test("The app's own things say their suggestions, or none yet, and that allergies always show in Important")
+    func builtInDetails() {
+        #expect(
+            FieldDetail.parts(of: .allergy, suggestionCount: 3) == [.kind(.text), .suggestions(3), .alwaysImportant]
+        )
+        #expect(FieldDetail.parts(of: .recurringRequest, suggestionCount: 0) == [.kind(.text), .noSuggestions])
+        #expect(FieldDetail.parts(of: .nextSession, suggestionCount: 0) == [.dateRange])
+        let off = RecordFieldSetting(profession: .esthetician, key: "custom-x", customName: "X", isOn: false)
+        #expect(FieldDetail.parts(of: off, answerCount: 2, services: nil) == [.off, .mine])
     }
 
     @Test("A new visit field starts as one option with two answers to fill; a client field as free text")

@@ -193,10 +193,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Vermelhidão ligeira",
@@ -451,9 +447,6 @@
      ]
     }
    ],
-   "intake": [
-    "patchTestLog"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Comichão no couro cabeludo",
@@ -679,11 +672,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Olhos lacrimejantes",
@@ -897,7 +885,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "Nenhuma",
     "Vermelhidão na cutícula",
@@ -1109,9 +1096,6 @@
       "Exterior ou húmido"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "Nenhuma",
@@ -1343,11 +1327,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm",
-    "patchTestLog"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Inchaço normal",
@@ -1557,7 +1536,6 @@
      ]
     }
    ],
-   "intake": [],
    "reactionTags": [
     "Nenhuma",
     "Foliculite",
@@ -1782,10 +1760,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Dor muscular",
@@ -1967,10 +1941,6 @@
       "Creme anestésico"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
    ],
    "reactionTags": [
     "Nenhuma",
@@ -2154,9 +2124,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Couro cabeludo sensível",
@@ -2332,10 +2299,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Vermelhidão",
@@ -2506,10 +2469,6 @@
      ]
     }
    ],
-   "intake": [
-    "healthHistory",
-    "consentForm"
-   ],
    "reactionTags": [
     "Nenhuma",
     "Sensibilidade",
@@ -2606,9 +2565,6 @@
       "Encaminhamento para o médico"
      ]
     }
-   ],
-   "intake": [
-    "healthHistory"
    ],
    "reactionTags": [
     "Nenhuma",

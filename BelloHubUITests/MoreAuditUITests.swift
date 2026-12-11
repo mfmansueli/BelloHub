@@ -80,7 +80,7 @@ final class MoreAuditUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars.firstMatch.waitToExist(timeout: 5), "\(tag) record fields")
         try audit(app, "\(tag) record fields")
         // Any element type: at AX5 the list may expose this row as a cell, not as a button.
-        let addField = app.element("recordTemplate.addClientFieldButton")
+        let addField = app.element("recordTemplate.addButton")
         XCTAssertTrue(scrollTo(addField, in: app), "\(tag) add field")
         try audit(app, "\(tag) record fields, scrolled")
         // The audit re-lays the lazy list out at AX5 and the row can leave the tree (S12 Full run): find it again.

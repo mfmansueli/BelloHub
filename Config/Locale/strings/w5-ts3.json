@@ -335,22 +335,6 @@
    "تمت الإضافة · يمكن الاختيار من القائمة"
   ],
   [
-   "toast.clients.optionFailed",
-   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Client knowledge: the entry was added to the client, but \"save it for next time\" could not keep it in her list of options.",
-   "Couldn't save it for next time",
-   "Não foi possível salvar para a próxima vez",
-   "Não foi possível guardar para a próxima vez",
-   "No se pudo guardar para la próxima vez",
-   "No se ha podido guardar para la próxima vez",
-   "Impossibile salvarlo per la prossima volta",
-   "Impossible de l’enregistrer pour la prochaine fois",
-   "Speichern für das nächste Mal fehlgeschlagen",
-   "Bir dahaki sefer için kaydedilemedi",
-   "Tidak bisa disimpan untuk lain kali",
-   "अगली बार के लिए सहेजा नहीं जा सका",
-   "تعذّر الحفظ للمرة القادمة"
-  ],
-  [
    "toast.clients.merged",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Merge profiles: the duplicate profile was combined into this one. No Undo (it cannot be undone).",
    "Profiles merged",

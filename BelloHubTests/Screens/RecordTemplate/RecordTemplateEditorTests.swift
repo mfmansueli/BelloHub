@@ -24,7 +24,6 @@ struct RecordTemplateEditorTests {
 
         #expect(on.fields.map(\.isOn) == [true, true, true])
         #expect(on.updatedAt == later)
-        #expect(on.intake == template.intake)
         let off = RecordTemplateEditor.setting("est.skin", on: false, for: .esthetician, in: on, now: later)
         #expect(off.enabledKeys(for: .esthetician) == ["est.technique"])
         #expect(off.enabledKeys(for: .hair) == ["hair.formula"])
@@ -39,24 +38,6 @@ struct RecordTemplateEditorTests {
         #expect(set("est.skin", true, .esthetician) == template)
         #expect(set("nope", true, .esthetician) == template)
         #expect(set("est.skin", false, .hair) == template)
-    }
-
-    @Test("An intake item is switched, and one the template never had gets an entry")
-    func switchesIntake() {
-        let template = Fixtures.makeTemplate()
-
-        let off = RecordTemplateEditor.settingIntake(
-            .consentForm, on: false, for: .esthetician, in: template, now: later
-        )
-        #expect(!off.isIntakeOn(.consentForm, for: .esthetician) && off.isIntakeOn(.healthHistory, for: .esthetician))
-
-        let added = RecordTemplateEditor.settingIntake(.healthHistory, on: true, for: .hair, in: template, now: later)
-        #expect(added.isIntakeOn(.healthHistory, for: .hair) && added.intake.count == 4)
-
-        let same = RecordTemplateEditor.settingIntake(
-            .healthHistory, on: true, for: .esthetician, in: template, now: later
-        )
-        #expect(same == template)
     }
 
     // MARK: - Options

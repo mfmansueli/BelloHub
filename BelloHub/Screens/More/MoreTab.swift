@@ -41,7 +41,7 @@ struct MoreTab: View {
     @ViewBuilder
     private func businessDestination(for route: MoreRoute) -> some View {
         switch route {
-        case .products: ProductsView()
+        case .products: RecordTemplateView(profile: profile, services: vault?.repository, tab: .visit)
         case .bookingPage: BookingSettingsView()
         case .shareLink: ShareLinkScreen()
         case .availability: AvailabilityView()
@@ -64,8 +64,9 @@ struct MoreTab: View {
         switch route {
         case .recordTemplate: RecordTemplateView(profile: profile, services: vault?.repository)
         case .formTemplates: FormsLibraryView()
-        case .personalization: PersonalizationView()
-        case .savedAnswerList(let list): PersonalizationView(list: list)
+        // Saved options and Products joined What to record (More canvas items 8, 9, 19; D292); track E removes the
+        // doors (MoreRoute.personalization, .products).
+        case .personalization: RecordTemplateView(profile: profile, services: vault?.repository)
         default: TagsView(profile: profile, clients: vault?.repository, merger: vault?.repository)
         }
     }

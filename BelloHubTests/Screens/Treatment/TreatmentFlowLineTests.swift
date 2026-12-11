@@ -16,7 +16,7 @@ struct TreatmentFlowLineTests {
             // The form asks only the fields of her template, and a vault with no setup has none.
             try await repository.save(RecordTemplate(
                 fields: [RecordFieldSetting(profession: .esthetician, key: "esthetician.technique", isOn: true)],
-                intake: [], updatedAt: TestClock.now
+                updatedAt: TestClock.now
             ))
             try await repository.save(TreatmentRecord(
                 clientID: client.id, serviceName: "Peel", createdAt: TestClock.days(-30), result: .good,

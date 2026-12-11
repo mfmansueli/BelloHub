@@ -97,10 +97,9 @@ struct ClientEditView: View {
                 }
             }
             .recordSheet(item: $recordSheet)
-            .alert(Text("clientForm.error.title"), isPresented: errorShown) {
-                Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
-            } message: {
-                Text(viewModel.errorMessage ?? "")
+            // CV-CL3: a failed save keeps the form and what she typed, one notice with Try again.
+            .failureNotice(viewModel.original == nil ? nil : viewModel.errorMessage, identifier: "clientEdit.failure") {
+                viewModel.save()
             }
             .onChange(of: viewModel.finish) { _, finish in
                 if let finish { onFinish(finish) }
@@ -196,13 +195,13 @@ struct ClientEditView: View {
                 }
             }
             ActionRow(
-                icon: .clients, area: .clients, title: "clientEdit.merge.title",
+                icon: .clients, area: .clients, title: "clientEdit.merge",
                 subtitle: Text("clientEdit.merge.subtitle"), identifier: "clientEdit.mergeRow",
                 action: { showsMerge = true }
             )
             ActionRow(
                 icon: .share, area: .clients, title: "clientEdit.exportData.title",
-                subtitle: Text("clientEdit.exportData.subtitle"), identifier: "clientEdit.exportDataRow",
+                subtitle: Text("clientEdit.export.inDocuments"), identifier: "clientEdit.exportDataRow",
                 action: { recordSheet = .exportRecord(clientID: clientID) }
             )
             ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName) { _ in onDeleted() }
@@ -243,10 +242,6 @@ struct ClientEditView: View {
             The record is kept; restore it any time.
             """
         ).localized(in: locale)
-    }
-
-    private var errorShown: Binding<Bool> {
-        Binding(get: { viewModel.errorMessage != nil }, set: { if !$0 { viewModel.dismissError() } })
     }
 
     // MARK: - Actions

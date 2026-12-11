@@ -17,21 +17,17 @@ struct ProfessionCatalogTests {
         #expect(catalog.entry(for: .esthetician)?.categories.map(\.name) == ["Facial", "Body"])
         #expect(catalog.entry(for: .esthetician)?.category("body").name == "Body")
         #expect(catalog.entry(for: .esthetician)?.category("gone").name == "Facial", "an unknown key: the first")
-        #expect(catalog.entry(for: .esthetician)?.intake == [.healthHistory, .consentForm])
     }
 
     @Test("A profession this version does not know is dropped, not turned into Other")
     func unknownProfession() throws {
         let json = """
         {"localization": "en", "professions": [
-          {"id": "astronaut", "name": "A", "plural": "a", "tags": [], "fields": [], "intake": []},
-          {"id": "other", "name": "Other", "plural": "professionals", "tags": [], "fields": [],
-           "intake": ["healthHistory", "teleport"]}]}
+          {"id": "astronaut", "name": "A", "plural": "a", "tags": [], "fields": []},
+          {"id": "other", "name": "Other", "plural": "professionals", "tags": [], "fields": []}]}
         """
         let catalog = try ProfessionCatalog.decode(Data(json.utf8))
         #expect(catalog.professions == [.other])
-        // An unknown intake item is dropped too.
-        #expect(catalog.entry(for: .other)?.intake == [.healthHistory])
         #expect(catalog.status == "needs_review")
     }
 
@@ -70,7 +66,6 @@ struct ProfessionCatalogTests {
             #expect(left.fields.map(\.tags.count) == right.fields.map(\.tags.count), "\(left.id) quick answers")
             #expect(left.reactionTags.count == right.reactionTags.count)
             #expect(left.aftercareTags.count == right.aftercareTags.count)
-            #expect(left.intake == right.intake)
         }
     }
 

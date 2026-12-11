@@ -169,7 +169,7 @@ struct ProfileServiceTests {
         await #expect(throws: VaultRepositoryError.unavailable) { try await profile.saveTags([]) }
         await #expect(throws: VaultRepositoryError.unavailable) { try await profile.deleteTag(id: UUID()) }
         await #expect(throws: VaultRepositoryError.unavailable) { try await profile.reloadTemplate() }
-        let template = RecordTemplate(fields: [], intake: [], updatedAt: TestClock.now)
+        let template = RecordTemplate(fields: [], updatedAt: TestClock.now)
         await #expect(throws: VaultRepositoryError.unavailable) { try await profile.saveTemplate(template) }
     }
 

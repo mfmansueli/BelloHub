@@ -161,18 +161,13 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
             app.openSettingsRow("more.recordFieldsRow")
-            app.tapButton("recordTemplate.addClientFieldButton")
+            app.tapButton("recordTemplate.addButton")
         },
-        SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
-            app.openSettingsRow("more.personalizationRow")
-            _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
-            app.tapButton("savedAnswers.list.saved.technique")
-            // An empty list offers "New option" in its empty state; a list with answers, "Add" in its header.
-            let add = app.buttons.matching(NSPredicate(
-                format: "identifier IN %@", ["personalization.addButton", "savedAnswers.empty.addButton"]
-            )).firstMatch
-            XCTAssertTrue(add.waitToExist(timeout: 10), "no New option button")
-            add.tap()
+        // D292: a thing's sheet in What to record (its suggestions inside) replaced Saved answers.
+        SheetSurfaceVisit(name: "thing-sheet", kind: .sheet, ready: "fieldEditor.catalogName") { app in
+            app.openSettingsRow("more.recordFieldsRow")
+            _ = app.scrollUntilExists(app.buttons["recordTemplate.field.allergy"])
+            app.tapButton("recordTemplate.field.allergy")
         },
         SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
             app.openSettingsRow("more.privacyRow")

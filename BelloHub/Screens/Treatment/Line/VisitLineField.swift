@@ -17,6 +17,8 @@ struct VisitLineField: View {
     let onWrite: () -> Void
     /// Edit and Delete of a field she made (R6); nil for one that is not hers.
     var onEdit: (() -> Void)?
+    /// O9: "Edit what to record" in the long press of every field.
+    var onEditTemplate: (() -> Void)?
 
     @Environment(\.locale) private var locale
 
@@ -37,12 +39,19 @@ struct VisitLineField: View {
                     ) { viewModel.useLastTime(field) }
                 }
                 input
+                SaveToSuggestionsLink(viewModel: viewModel, field: field)
             }
         }
         .contextMenu {
             if let onEdit, !viewModel.isLocked {
                 Button(action: onEdit) { Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) } }
                     .accessibilityIdentifier("visitForm.field.editButton")
+            }
+            if let onEditTemplate, !viewModel.isLocked {
+                Button(action: onEditTemplate) {
+                    Label { Text("visitForm.editWhatToRecord") } icon: { Image(icon: .sliders) }
+                }
+                .accessibilityIdentifier("visitForm.field.editWhatToRecord")
             }
         }
         .id(field.key)

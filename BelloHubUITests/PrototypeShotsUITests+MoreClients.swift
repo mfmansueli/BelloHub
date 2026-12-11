@@ -10,8 +10,8 @@ extension PrototypeShotsUITests {
     func walkRecordFields() {
         walk(Self.more) { screen in
             screen.settings("more.recordFieldsRow")
-            screen.shot("MA-40", "recordTemplate.intro")
-            screen.tap("recordTemplate.addClientFieldButton")
+            screen.shot("MA-40", "recordTemplate.tabs")
+            screen.tap("recordTemplate.addButton")
             screen.shot("MA-42", "fieldEditor.nameField")
             screen.tap("fieldEditor.kind.choice")
             screen.shot("MA-106", "fieldEditor.kind.choice")
@@ -25,29 +25,14 @@ extension PrototypeShotsUITests {
         }
     }
 
+    /// D292: the lists live in each thing's sheet of What to record.
     func walkSavedAnswers() {
         walk(Self.more) { screen in
-            screen.settings("more.personalizationRow")
-            screen.shot("MA-44", "savedAnswers.intro")
-            screen.tap("savedAnswers.list.saved.technique")
-            screen.shot("MA-45", "savedAnswers.empty.addButton")
-            screen.tap("savedAnswers.empty.addButton")
-            screen.type("Niacinamida", "optionAdd.field")
-            screen.tap("optionAdd.confirm")
-            screen.shot("MA-46", "personalization.option.Niacinamida")
-            let option = screen.app.buttons["personalization.option.Niacinamida"]
-            guard option.waitToBeHittable(timeout: 5) else { return }
-            option.swipeLeft()
-            screen.strayed()
-            screen.tap("personalization.archiveAction.Niacinamida")
-            screen.shot("MA-48", "removalDialog.archive")
-            screen.tapAway()
-            guard option.waitToBeHittable(timeout: 5) else { return }
-            screen.tap(option, named: "option")
-            guard screen.waits("personalization.renameField") else { return }
-            screen.app.replaceText(inField: "personalization.renameField", with: "Niacinamida 10%")
-            screen.strayed()
-            screen.shot("MA-47", "beforeAfter")
+            screen.settings("more.recordFieldsRow")
+            screen.tap("recordTemplate.field.allergy")
+            screen.shot("MA-44", "fieldEditor.preview")
+            screen.tap("fieldEditor.suggestions.addButton")
+            screen.shot("MA-45", "optionAdd.field")
         }
     }
 
@@ -62,9 +47,11 @@ extension PrototypeShotsUITests {
             screen.shot("MA-50", "tagEditor.nameField")
         }
         walk(Self.more) { screen in
+            // D295: products live in the products field of What to record.
             screen.settings("more.productsRow")
-            screen.shot("MA-51", "products.empty")
-            screen.tap(screen.app.addButton(of: "products"), named: "products.addButton")
+            screen.tap("recordTemplate.field.esthetician.products")
+            screen.shot("MA-51", "fieldEditor.products.addButton")
+            screen.tap("fieldEditor.products.addButton")
             screen.shot("MA-52", "productEditor.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-113", "productEditor.categoryMenu")

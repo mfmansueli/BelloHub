@@ -76,8 +76,8 @@ final class MoreClientsReviewUITests: XCTestCase {
         app.buttons["more.recordFieldsRow"].tap()
         _ = app.segmentedChoiceForm("recordTemplate.tabs")
         save(app, "record-client-\(suffix)")
-        if app.scrollUntilExists(app.buttons["recordTemplate.addClientFieldButton"]) {
-            app.buttons["recordTemplate.addClientFieldButton"].tap()
+        if app.scrollUntilExists(app.buttons["recordTemplate.addButton"]) {
+            app.buttons["recordTemplate.addButton"].tap()
             _ = app.textFields["fieldEditor.nameField"].waitToExist(timeout: 5)
             save(app, "field-editor-\(suffix)")
             if app.buttons["fieldEditor.cancelButton"].waitToExist(timeout: 3) {
@@ -87,40 +87,23 @@ final class MoreClientsReviewUITests: XCTestCase {
         // The two halves are system segments at the default size and two cells at AX3 (D124): `chooseSegment` taps
         // either.
         app.chooseSegment("recordTemplate.tabs", index: 1)
-        _ = app.buttons["recordTemplate.addFieldButton"].waitToExist(timeout: 3)
+        _ = app.buttons["recordTemplate.addButton"].waitToExist(timeout: 3)
         save(app, "record-visit-\(suffix)")
         goBack(app)
     }
 
+    /// D292: Saved answers became each thing's sheet in What to record.
     private func shootSavedAnswers(_ app: XCUIApplication, _ suffix: String) {
-        guard app.scrollUntilExists(app.buttons["more.personalizationRow"]) else { return }
-        app.buttons["more.personalizationRow"].tap()
-        _ = app.element("savedAnswers.intro").waitToExist(timeout: 5)
-        save(app, "saved-answers-\(suffix)")
-        let list = app.buttons["savedAnswers.list.saved.technique"]
-        if app.scrollUntilExists(list) {
-            list.tap()
-            let add = app.buttons["savedAnswers.empty.addButton"]
-            if add.waitToExist(timeout: 5) {
-                add.tap()
-                app.type("Niacinamida", intoField: "optionAdd.field")
-                app.tapButton("optionAdd.confirm")
+        guard app.scrollUntilExists(app.buttons["more.recordFieldsRow"]) else { return }
+        app.buttons["more.recordFieldsRow"].tap()
+        let allergies = app.buttons["recordTemplate.field.allergy"]
+        if app.scrollUntilExists(allergies) {
+            allergies.tap()
+            _ = app.element("fieldEditor.preview").waitToExist(timeout: 5)
+            save(app, "thing-sheet-\(suffix)")
+            if app.buttons["fieldEditor.cancelButton"].waitToExist(timeout: 3) {
+                app.buttons["fieldEditor.cancelButton"].tap()
             }
-            save(app, "saved-list-\(suffix)")
-            let option = app.buttons["personalization.option.Niacinamida"]
-            if option.waitToExist(timeout: 5) {
-                option.tap()
-                app.replaceText(inField: "personalization.renameField", with: "Niacinamida 10%")
-                _ = app.element("beforeAfter").waitToExist(timeout: 5)
-                save(app, "saved-rename-\(suffix)")
-                if app.buttons["savedAnswers.edit.cancelButton"].waitToExist(timeout: 3) {
-                    app.buttons["savedAnswers.edit.cancelButton"].tap()
-                }
-                if app.buttons["savedAnswers.edit.discardButton"].waitToExist(timeout: 2) {
-                    app.buttons["savedAnswers.edit.discardButton"].firstMatch.tap()
-                }
-            }
-            goBack(app)
         }
         goBack(app)
     }

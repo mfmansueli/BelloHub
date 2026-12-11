@@ -64,7 +64,7 @@ extension BoardsRecordsUITests {
         let large = "UICTContentSizeCategoryAccessibilityL"
         walk(textSize: large) { screen in
             guard screen.settings("more.recordFieldsRow") else { return }
-            board("13I", screen, "recordTemplate.intro")
+            board("13I", screen, "recordTemplate.tabs")
         }
         walk(textSize: large) { screen in
             screen.tap("home.next.open", timeout: 20)
@@ -72,7 +72,7 @@ extension BoardsRecordsUITests {
         }
         walk(locale: "ar") { screen in
             guard screen.settings("more.recordFieldsRow") else { return }
-            board("13N", screen, "recordTemplate.intro")
+            board("13N", screen, "recordTemplate.tabs")
         }
         walk(locale: "ar") { screen in
             screen.tap("home.next.open", timeout: 20)

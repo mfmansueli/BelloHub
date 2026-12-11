@@ -22,11 +22,6 @@ enum RecordTemplateFixtures {
                 RecordFieldSetting(profession: .esthetician, key: "est.skin", isOn: true),
                 RecordFieldSetting(profession: .esthetician, key: "est.technique", isOn: false)
             ] + custom + [RecordFieldSetting(profession: .hair, key: "hair.formula", isOn: true)],
-            intake: [
-                IntakeSetting(profession: .esthetician, item: .healthHistory, isOn: true),
-                IntakeSetting(profession: .esthetician, item: .consentForm, isOn: true),
-                IntakeSetting(profession: .esthetician, item: .patchTestLog, isOn: false)
-            ],
             updatedAt: now
         )
     }

@@ -40,8 +40,7 @@ struct FormResponseReviewViewModelTests {
         await repository.save(RecordTemplate(
             fields: [RecordFieldSetting(
                 profession: .esthetician, key: fieldKey, customName: "Home routine", isOn: true, place: .client
-            )],
-            intake: [], updatedAt: formsNow
+            )], updatedAt: formsNow
         ))
         await repository.save(ProfessionalProfile(
             displayName: "Maria Silva", regionCode: "BR", timeZoneID: "America/Sao_Paulo", currencyCode: "BRL",

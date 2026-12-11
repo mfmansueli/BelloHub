@@ -9,7 +9,7 @@ import SwiftUI
 /// that place's own editor and words, so every item has one rule wherever it is offered:
 /// - a product: the product sheet (`ProductEditorSheet`) and Products' dialog (`productDeletionDialog`), through
 ///   `ProductsViewModel`;
-/// - a saved word: Personalization's rename and delete (`savedOptionEditing`), through `PersonalizationViewModel`;
+/// - a saved word: the saved words' rename and delete (`savedOptionEditing`), through `SavedWordsViewModel`;
 /// - a written field's answer: Suggested answers (`FieldAnswersSheet`, through `RecordTemplateViewModel`);
 /// - a choice of one of her fields: the field's sheet (`FieldEditorSheet`).
 /// The template's answers and choices ask with `fieldOptionDeletionDialog` and the form deletes them with Record
@@ -21,7 +21,7 @@ struct TreatmentOptionActions: ViewModifier {
     @Binding var deleteTarget: TreatmentOptionTarget?
 
     @State private var products: ProductsViewModel?
-    @State private var savedWords: PersonalizationViewModel?
+    @State private var savedWords: SavedWordsViewModel?
     /// Made fresh each time a template editor opens, so it never writes back an older copy of her template.
     @State private var template: RecordTemplateViewModel?
     @State private var productEditor: ProductEditorMode?
@@ -90,7 +90,7 @@ struct TreatmentOptionActions: ViewModifier {
     private func prepare() async {
         guard let editing else { return }
         if editing.keepsSavedWords, savedWords == nil, let options {
-            savedWords = PersonalizationViewModel(options: options, toasts: toasts)
+            savedWords = SavedWordsViewModel(options: options, toasts: toasts)
         }
         if editing.keepsProducts, products == nil, let vault {
             let made = ProductsViewModel(repository: vault.repository, toasts: toasts)

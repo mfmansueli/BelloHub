@@ -7,7 +7,7 @@ import Foundation
 import Observation
 
 /// The options she saved to reuse, per list (`OptionContext`), shared by every screen that offers them: the visit
-/// form, what she knows about a client and Personalization. Adding the same name twice (spaces and letter case
+/// form, what she knows about a client and What to record. Adding the same name twice (spaces and letter case
 /// aside) returns the existing option, and brings it back if it was archived, so a list never holds duplicates.
 /// Archiving hides an option from the suggestions and keeps it to restore; deleting removes it from her list (owner,
 /// 2026-11-28). Neither changes a text written with it: records and clients hold words, not options.
@@ -110,6 +110,28 @@ final class OptionCatalogService {
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
         try await repository.deleteSavedOption(id: id)
         options.removeAll { $0.id == id }
+    }
+
+    /// Makes one list exactly `active` then `archived`, as a thing's sheet saves it (D292): what stays keeps its id,
+    /// what is new is added, what is gone is deleted. Writes first, then updates the list; on a failure nothing on
+    /// screen changes and the caller says so.
+    func replaceList(_ context: OptionContext, active: [String], archived: [String]) async throws {
+        guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
+        let plan = ThingSuggestionRules.plan(
+            context, saved: options(in: context, includingArchived: true), active: active, archived: archived
+        ) { [now, makeID] name in
+            SavedOption(id: makeID(), context: context, name: name, createdAt: now())
+        }
+        if !plan.save.isEmpty { try await repository.save(plan.save) }
+        for id in plan.delete { try await repository.deleteSavedOption(id: id) }
+        options.removeAll { plan.delete.contains($0.id) }
+        for option in plan.save {
+            if let index = options.firstIndex(where: { $0.id == option.id }) {
+                options[index] = option
+            } else {
+                options.append(option)
+            }
+        }
     }
 
     /// A drag in one list; only what changed is written, in one save.

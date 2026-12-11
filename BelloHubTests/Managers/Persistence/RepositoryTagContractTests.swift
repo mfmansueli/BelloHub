@@ -162,7 +162,6 @@ struct RepositoryTagContractTests {
                     profession: .esthetician, key: "custom-c", customName: "Patch test", isOn: true, kind: .yesNo
                 )
             ],
-            intake: [IntakeSetting(profession: .esthetician, item: .patchTestLog, isOn: true)],
             updatedAt: fixture.clock.now
         )
 
@@ -172,6 +171,5 @@ struct RepositoryTagContractTests {
         #expect(stored.fields == template.fields)
         #expect(stored.fields.map(\.kind) == [.text, .choice, .number, .yesNo])
         #expect(stored.fields[1].options == ["Matte", "Dewy"] && stored.fields[2].unit == "mm")
-        #expect(stored.intake == template.intake)
     }
 }
