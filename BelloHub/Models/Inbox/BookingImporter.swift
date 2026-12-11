@@ -112,9 +112,10 @@ enum BookingImporter {
     }
 
     /// Something only she wrote on the visit, which a cleanup must never throw away.
+    /// The client's own booking note (D319) is not hers: every copy carries it.
     private static func hasHerOwnData(_ visit: Appointment) -> Bool {
-        visit.privateNote != nil || visit.sessionPlanID != nil || visit.linkedAppointmentID != nil
-            || !visit.status.holdsTime
+        (visit.privateNote != nil && !visit.isNoteByClient) || visit.sessionPlanID != nil
+            || visit.linkedAppointmentID != nil || !visit.status.holdsTime
     }
 
     /// Link visits that hold a time over a manual visit that holds the same time.
