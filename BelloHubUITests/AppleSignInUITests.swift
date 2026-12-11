@@ -88,9 +88,11 @@ final class AppleSignInUITests: XCTestCase {
         app.tapButton("onboarding.ready.continueButton")
 
         app.openSettingsRow("more.bookingPageRow")
-        let saved = app.element("bookingSettings.requirements.whatsAppRow")
+        // Booking page edits the number in place (D288): the field shows the one she gave.
+        let saved = app.textFields["clientWhatsApp.numberField"]
         XCTAssertTrue(app.scrollUntilExists(saved))
-        XCTAssertTrue(saved.label.contains("97777"), saved.label)
+        let value = saved.value as? String ?? ""
+        XCTAssertTrue(value.contains("97777"), value)
     }
 
     func testThePhoneStepOffersAppleToo() {

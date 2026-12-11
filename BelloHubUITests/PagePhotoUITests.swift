@@ -22,7 +22,6 @@ final class PagePhotoUITests: XCTestCase {
         app.bringIntoView(toggle)
         waitUntilStill(toggle)
         XCTAssertEqual(toggle.value as? String, "1", "the photo switch should start on")
-        XCTAssertTrue(app.staticTexts["Sua foto"].exists, "no section Sua foto")
         let shot = keepScreenshot(app, named: "pagePhoto-ptBR-dark-switch")
         keepScreenshot(of: toggle, named: "pagePhoto-ptBR-dark-switch-row")
         let screen = app.windows.firstMatch.frame

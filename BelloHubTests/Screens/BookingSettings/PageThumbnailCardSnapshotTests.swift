@@ -7,8 +7,9 @@
 import SwiftUI
 import Testing
 
-/// `PageThumbnailCard` in every snapshot cell (`ComponentSnapshot`): a full page with a part to check, and a paused
-/// page (the skeleton has no text to check). At the accessibility sizes the card is the one "See it as clients do" row (BB17).
+/// `PageThumbnailCard` in every snapshot cell (`ComponentSnapshot`): a full page with a part to check, and a
+/// paused page (the skeleton has no text to check). At the accessibility sizes the card is the one "See it as
+/// clients do" row (BB17).
 @MainActor
 @Suite("PageThumbnailCard snapshots")
 struct PageThumbnailCardSnapshotTests {

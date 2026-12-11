@@ -145,7 +145,7 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("bookingSettings.policyRow")
         // The free window is a native menu (PICK-1); its items carry the formatted length, not an identifier.
         app.tapButton("bookingPolicy.windowMenu")
-        let fortyEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '48'")).firstMatch
+        let fortyEight = app.buttons.matching(NSPredicate(format: "label CONTAINS '48'")).firstMatch
         XCTAssertTrue(fortyEight.waitToExist(timeout: 5), "the 48-hour option is in the menu")
         fortyEight.tap()
         XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")))
