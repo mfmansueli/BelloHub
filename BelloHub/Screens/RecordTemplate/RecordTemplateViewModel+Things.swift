@@ -32,6 +32,15 @@ extension RecordTemplateViewModel {
         return fieldsOf(place, profession: profession).filter { !$0.isOn }.map(RecordThing.field)
             + things.map(RecordThing.builtIn)
     }
+    /// One of the app's own things of the visit switched off or on again (D336): the visit form follows at once; what
+    /// records hold stays.
+    func setThing(_ thing: BuiltInThing, on: Bool) {
+        guard thing.canSwitchOff else { return }
+        change(saying: (on ? RecordTemplateToast.fieldOn : .fieldOff).message) { [now] in
+            RecordTemplateEditor.settingThing(thing.rawValue, on: on, in: $0, now: now())
+        }
+    }
+
     /// The name of a row, in the interface language.
     func name(of thing: RecordThing) -> String {
         switch thing {

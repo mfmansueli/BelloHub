@@ -213,9 +213,7 @@ struct RecordTemplateContentView: View {
                             }
                         )
                 } else if case .builtIn(let builtIn) = thing, builtIn.canSwitchOff {
-                    thingRow(thing)
-                        .swipeActions(edge: .leading) { thingSwitchAction(builtIn, isOn: true) }
-                        .contextMenu { thingSwitchAction(builtIn, isOn: true) }
+                    thingRow(thing).thingSwitch(builtIn, isOn: true) { viewModel.setThing(builtIn, on: false) }
                 } else {
                     thingRow(thing)
                 }
@@ -241,9 +239,7 @@ struct RecordTemplateContentView: View {
                                 deleteAction(field, place: .menu)
                             }
                     } else if case .builtIn(let builtIn) = thing {
-                        thingRow(thing)
-                            .swipeActions(edge: .leading) { thingSwitchAction(builtIn, isOn: false) }
-                            .contextMenu { thingSwitchAction(builtIn, isOn: false) }
+                        thingRow(thing).thingSwitch(builtIn, isOn: false) { viewModel.setThing(builtIn, on: true) }
                     }
                 }
             } header: {
@@ -260,10 +256,10 @@ struct RecordTemplateContentView: View {
     private func thingRow(_ thing: RecordThing, isMovable: Bool = false) -> some View {
         let row = TemplateFieldRow(
             name: viewModel.name(of: thing), details: viewModel.details(of: thing), isMovable: isMovable,
-            opensSheet: opensSheet(thing)
+            opensSheet: thing.opensSheet
         )
         Group {
-            if opensSheet(thing) {
+            if thing.opensSheet {
                 Button { editor = ThingSheetMode(thing) } label: { row }
                     .buttonStyle(.belloRow)
                     .accessibilityHint(Text("recordTemplate.field.hint"))
@@ -277,10 +273,6 @@ struct RecordTemplateContentView: View {
         .accessibilityIdentifier("recordTemplate.field.\(thing.key)")
     }
 
-    private func opensSheet(_ thing: RecordThing) -> Bool {
-        if case .builtIn(let builtIn) = thing { builtIn.opensSheet } else { true }
-    }
-
     /// "Switch off" or "Switch on": the quick way, without opening the sheet (rule 6: the switch lives in the sheet).
     private func switchAction(_ field: RecordFieldSetting) -> some View {
         Button { viewModel.setField(field.key, on: !field.isOn) } label: {
@@ -292,19 +284,6 @@ struct RecordTemplateContentView: View {
         }
         .tint(SwipePalette.neutral)
         .accessibilityIdentifier("recordTemplate.switchAction.\(field.key)")
-    }
-
-    /// The same switch for one of the app's own things of the visit (D336).
-    private func thingSwitchAction(_ thing: BuiltInThing, isOn: Bool) -> some View {
-        Button { viewModel.setThing(thing, on: !isOn) } label: {
-            Label {
-                Text(isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
-            } icon: {
-                Image(icon: .power)
-            }
-        }
-        .tint(SwipePalette.neutral)
-        .accessibilityIdentifier("recordTemplate.switchAction.\(thing.rawValue)")
     }
 
     /// Delete, asked first, for a field of hers.
