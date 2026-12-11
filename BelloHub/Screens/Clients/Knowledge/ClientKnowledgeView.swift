@@ -168,10 +168,7 @@ struct ClientKnowledgeView: View {
             newOption: OptionCheckList.NewOption(
                 sheetTitle: Text(section.title), existing: saved,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
-            ) { name, save in
-                viewModel.add(name, to: section)
-                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
-            }
+            ) { name, _ in viewModel.add(name, to: section) }
         )
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")

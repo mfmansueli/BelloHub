@@ -8,8 +8,8 @@ import SwiftUI
 /// Her options as a list with a check, one or several chosen, ending in "New option" (D163, R3): the visit form, the
 /// dictation review, a reaction, a correction, What to remember, her record fields. It replaced the chips: a list reads
 /// from top to bottom, every option as tall as a finger, in every language. "New option" asks for the word in the small
-/// sheet (`OptionAddSheet`, which suggests the words she already has) and hands it back with whether to keep it; where
-/// it is kept is the screen's choice (`NewOption.saving(to:context:...)` keeps it in her saved answers).
+/// sheet (`OptionAddSheet`, which suggests the words she already has) and hands it back for this time only (D297):
+/// What to record keeps the suggestions.
 ///
 /// It is not a `Picker` in a `List`, because it opens inside a page that already scrolls; a list of many options shows
 /// the first ones and "All options", the pushed native list with search and swipe (`seeAll`).
@@ -19,25 +19,8 @@ struct OptionCheckList: View {
         let sheetTitle: Text
         let existing: [String]
         let identifier: String
-        /// The word, and whether she asked to keep it for next time.
+        /// The word, and whether to keep it for next time (always false from `OptionAddSheet`, D297).
         let onAdd: (String, Bool) -> Void
-
-        /// A new word chosen at once (`onChosen`) and, when she asks, kept in her saved answers list `context`.
-        /// Keeping it is best effort: the word is already on this record, so a failed save only means she types it
-        /// again next time.
-        @MainActor
-        static func saving(
-            to store: any SavedOptionStoring, context: OptionContext, sheetTitle: Text, identifier: String,
-            onChosen: @escaping (String) -> Void
-        ) -> NewOption {
-            NewOption(
-                sheetTitle: sheetTitle, existing: store.names(in: context), identifier: identifier
-            ) { name, keep in
-                onChosen(name)
-                guard keep else { return }
-                Task { _ = try? await store.add(name, to: context) }
-            }
-        }
     }
 
     /// What a long press on an option offers (D137). The screen says which options are hers to manage and runs the
