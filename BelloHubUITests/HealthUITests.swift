@@ -73,7 +73,7 @@ final class HealthUITests: XCTestCase {
         // The row was already there with the old result: wait for its label, not for the row (QA-04a: the label was
         // read a moment before it changed).
         let edited = app.element(withPrefix: "clientRecord.documents.patchTest.")
-        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.contains("No reaction") },
+        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.lowercased().contains("no reaction") },
                       edited.label)
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH 'clientRecord.documents.patchTest.'")
