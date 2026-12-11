@@ -84,6 +84,32 @@ struct TreatmentFlowOptionEditingTests {
         #expect(model.quickTags(for: technique).isEmpty)
     }
 
+    @Test("A new word is used for this visit only; Save to suggestions, once, keeps it in the thing's list (MR-C16)")
+    func newWordOfferedOnce() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        let options = OptionCatalogService(vault: VaultService(repository: world.repository), now: { TestClock.now })
+        let model = TreatmentFlowViewModel(
+            request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
+            profile: world.model.profile, options: options,
+            names: .init(serviceFallback: "Treatment", notes: "Observations", recommendation: "Recommendation"),
+            autosaveDelay: .zero, now: { TestClock.now }
+        )
+        await model.load()
+        let aftercare = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
+        model.addTag("Ice for ten minutes", save: false, field: aftercare)
+
+        #expect(model.draft.value(for: aftercare.key) == "Ice for ten minutes")
+        #expect(model.offeredSuggestion == OfferedSuggestion(fieldKey: aftercare.key, word: "Ice for ten minutes"))
+        #expect(options.names(in: .aftercare).isEmpty)
+
+        model.saveOfferedSuggestion()
+
+        #expect(model.offeredSuggestion == nil)
+        #expect(await Wait.untilMain { options.names(in: .aftercare) == ["Ice for ten minutes"] })
+    }
+
     // MARK: - Her template
 
     @Test("A quick answer deleted from the list leaves her template, as the Options sheet does, and this visit")

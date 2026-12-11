@@ -151,6 +151,15 @@ struct RecordTemplatePlacesTests {
         #expect(FieldDetail.parts(of: number, answerCount: 3, services: nil) == [.kind(.number)])
     }
 
+    @Test("The app's own things say their suggestions, or none yet, and that allergies always show in Important")
+    func builtInDetails() {
+        #expect(FieldDetail.parts(of: .allergy, suggestionCount: 3) == [.kind(.text), .suggestions(3), .alwaysImportant])
+        #expect(FieldDetail.parts(of: .recurringRequest, suggestionCount: 0) == [.kind(.text), .noSuggestions])
+        #expect(FieldDetail.parts(of: .nextSession, suggestionCount: 0) == [.dateRange])
+        let off = RecordFieldSetting(profession: .esthetician, key: "custom-x", customName: "X", isOn: false)
+        #expect(FieldDetail.parts(of: off, answerCount: 2, services: nil) == [.off, .mine])
+    }
+
     @Test("A new visit field starts as one option with two answers to fill; a client field as free text")
     func newDrafts() {
         #expect(RecordFieldDraft(newIn: .visit).kind == .choice)

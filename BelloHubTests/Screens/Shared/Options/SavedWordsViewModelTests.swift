@@ -19,29 +19,29 @@ struct SavedWordsViewModelTests {
     @Test("Archiving shows Archived with Undo, and Undo restores the option")
     func archiveThenUndo() async throws {
         let options = makeService()
-        let option = try await options.add("Lifting", to: .technique)
+        let option = try await options.add("Lifting", to: .preference)
         let probe = SettingsToastProbe()
         let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
 
         await viewModel.archiveAsync(option.id)
 
-        #expect(viewModel.active(in: .technique).isEmpty)
-        #expect(viewModel.archived(in: .technique).map(\.id) == [option.id])
+        #expect(viewModel.active(in: .preference).isEmpty)
+        #expect(viewModel.archived(in: .preference).map(\.id) == [option.id])
         #expect(probe.kind == .done)
         #expect(probe.message == SavedWordsViewModel.archivedText)
         #expect(probe.actionTitle == .undo)
 
         probe.tapAction()
 
-        #expect(await Wait.untilMain { viewModel.active(in: .technique).map(\.id) == [option.id] })
-        #expect(viewModel.archived(in: .technique).isEmpty)
+        #expect(await Wait.untilMain { viewModel.active(in: .preference).map(\.id) == [option.id] })
+        #expect(viewModel.archived(in: .preference).isEmpty)
     }
 
     @Test("Deleting (asked first) takes the option out of both lists and says Deleted, with no Undo")
     func delete() async throws {
         let options = makeService()
-        let option = try await options.add("Lifting", to: .technique)
-        let archived = try await options.add("Curl C", to: .technique)
+        let option = try await options.add("Lifting", to: .preference)
+        let archived = try await options.add("Curl C", to: .preference)
         try await options.setArchived(archived.id, true)
         let probe = SettingsToastProbe()
         let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
@@ -49,7 +49,7 @@ struct SavedWordsViewModelTests {
         #expect(await viewModel.deleteAsync(option.id))
         #expect(await viewModel.deleteAsync(archived.id))
 
-        #expect(viewModel.active(in: .technique).isEmpty && viewModel.archived(in: .technique).isEmpty)
+        #expect(viewModel.active(in: .preference).isEmpty && viewModel.archived(in: .preference).isEmpty)
         #expect(probe.message == SavedWordsViewModel.deletedText)
         #expect(probe.actionTitle == nil)
     }
@@ -57,7 +57,7 @@ struct SavedWordsViewModelTests {
     @Test("A rename the catalog keeps returns true, and the option reads its new name")
     func renameReturnsResult() async throws {
         let options = makeService()
-        let option = try await options.add("Lifitng", to: .technique)
+        let option = try await options.add("Lifitng", to: .preference)
         let viewModel = SavedWordsViewModel(options: options)
 
         #expect(await viewModel.renameAsync(option.id, to: " Lifting "))
@@ -67,8 +67,8 @@ struct SavedWordsViewModelTests {
     @Test("A duplicate rename says so in the alert and shows no toast")
     func duplicateRename() async throws {
         let options = makeService()
-        try await options.add("Lifting", to: .technique)
-        let other = try await options.add("Curl C", to: .technique)
+        try await options.add("Lifting", to: .preference)
+        let other = try await options.add("Curl C", to: .preference)
         let probe = SettingsToastProbe()
         let viewModel = SavedWordsViewModel(options: options, toasts: probe.service)
 
@@ -76,6 +76,6 @@ struct SavedWordsViewModelTests {
 
         #expect(await Wait.untilMain { viewModel.errorMessage != nil })
         #expect(probe.current == nil)
-        #expect(viewModel.names(in: .technique).contains("Curl C"))
+        #expect(viewModel.names(in: .preference).contains("Curl C"))
     }
 }
