@@ -48,6 +48,13 @@
         ]
       },
       {
+        "source": "/v/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-store" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        ]
+      },
+      {
         "source": "/api/**",
         "headers": [{ "key": "Cache-Control", "value": "no-store" }]
       },
@@ -92,6 +99,8 @@
       { "source": "/api/cancelBooking", "function": { "functionId": "cancelBooking", "region": "europe-west1" } },
       { "source": "/api/rebook", "function": { "functionId": "rebook", "region": "europe-west1" } },
       { "source": "/api/getHold", "function": { "functionId": "getHold", "region": "europe-west1" } },
+      { "source": "/api/getPreviewPage", "function": { "functionId": "getPreviewPage", "region": "europe-west1" } },
+      { "source": "/api/getPreviewSlots", "function": { "functionId": "getPreviewSlots", "region": "europe-west1" } },
       { "source": "**", "destination": "/index.html" }
     ]
   }

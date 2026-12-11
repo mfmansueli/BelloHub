@@ -709,6 +709,28 @@ consent. Errors: `NOT_FOUND` (unknown, cancelled or purged link, a link that is 
 it does not have, or a stored page whose bytes are not its hash), `LINK_EXPIRED`. Rate limited like
 `getFormLinkContext`.
 
+### 5.22 `getPreviewPage`  (token, D280)  -> `<web>/v/<token>` (BB11)
+```ts
+req: { token: Token }                 // a preview token from createPagePreview (6.2)
+res: 5.1 res & { preview: true; expiresAt: Instant }
+```
+Her draft page, exactly as 5.1 would return it once published: `profile` (without the health form), `intakeAvailable`,
+`features`, `serverTime`. Nothing about a client or a booking. The web renders it with the booking page's own screens,
+marked "Preview", with no way to book. Errors: `NOT_FOUND` (unknown token, replaced by a newer preview, past
+`expiresAt`, or her account gone: one answer for all). Limits: 60/min per token, 120/min per IP (as the other token
+calls).
+
+### 5.23 `getPreviewSlots`  (token, D280)  -> BB12
+```ts
+req: 5.2 req without slug, holdKey, rescheduleToken, plus { token: Token }
+res: 5.2 res
+```
+The times her draft would offer, computed by the same code as 5.2 (D56 included) from her draft hours and rules, her
+draft `busy`, and her **real** link bookings and unexpired holds (times only). A draft that takes no bookings
+answers `paused: true`. Nothing can be held or booked with a preview token: `holdSlot` and `createBooking` take a
+slug, never this token. Errors: `NOT_FOUND` (as 5.22, and an unknown service), `INVALID_ARGUMENT` (range, options,
+add-ons as 5.2). Limits: 60/min per token, 60/min per IP.
+
 ## 6. Owner functions (the iOS app)  (owner: Auth + App Check)
 
 All owner calls use the signed-in professional's uid. The app reads her own documents directly from Firestore
@@ -800,6 +822,18 @@ publishAvailability: req {
 res { updatedAt: Instant }
 ```
 **Do not** include appointments that came from the link (they have a `bookingID`): the server already holds them.
+
+```ts
+createPagePreview: req { profile: PublicProfileInput; availability?: publishAvailability req }
+                   res { token: Token; url: string /* <web>/v/<token> */; expiresAt: Instant /* now + 30 min */ }
+```
+D280 (BB11, BB12), "See the whole page": her draft page and hours, **as they would be published** (send
+`booking.acceptingBookings` as it will be once she goes online, or the preview shows the paused page), checked like
+`publishProfile` and `publishAvailability` (same errors) and kept in her one function-only `pagePreviews/{uid}`
+for 30 minutes. Nothing is published: no page, slug, keyring, health-form or address document changes. The health
+form's template is not kept (only that she has one). A new call replaces her previous preview, whose token then
+answers `NOT_FOUND`. She must have claimed a slug (`NOT_FOUND` otherwise, as `publishProfile`). Open `url` in a
+web view inside the app; the token is the only key, so do not log or share it. Limits: 60 an hour per professional.
 
 ```ts
 updateInboxKey: req { inboxKey: InboxKey; compromised?: boolean }
@@ -1129,7 +1163,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `devices/{uid}/tokens/{id}` | owner, **and she may write** | `fcmToken`, `platform`, `locale`, `lastSeenAt` |
 
 Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readable: `availability`, `holds`, `portal`,
-`contacts`, `rate`, `audit`, `slugs`, `calendarLocks`, `emailCodes`, `emailProofs`, `trustedDevices`, `idempotency`, `intakeForms`, `businessLocations`, `formLinks` and every counter are function-only.
+`contacts`, `rate`, `audit`, `slugs`, `calendarLocks`, `emailCodes`, `emailProofs`, `trustedDevices`, `idempotency`, `intakeForms`, `businessLocations`, `formLinks`, `pagePreviews` and every counter are function-only.
 
 ## 9. Retention (what the legal texts promise, D30)
 
@@ -1146,6 +1180,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | A paused client's try (`bookingAttempts`) | 30 days after the last try, or when she starts the count again, opens booking to the client again, or deletes the client |
 | Portal | revoked, or 180 days without use |
 | Form link (`formLinks`, FORMS-B) | when she cancels it, with her account, and in any case 7 days after it expired (made + 37 days) |
+| Page preview (`pagePreviews`, D280: her draft page, a token hash) | 30 minutes after it was made, when she makes a new one, or with her account |
 | Rate counters | when their window ends |
 | Audit events (no personal data) | 400 days |
 | Account and everything under it | `deleteAccount`, within 30 days at the latest |
@@ -1155,7 +1190,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
-portals, waitlist, audit, form links past `purgeAt`, unfinished deletions, dead retired inbox keys),
+portals, waitlist, audit, form links past `purgeAt`, page previews past `expiresAt`, unfinished deletions, dead retired inbox keys),
 `sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
@@ -1165,9 +1200,10 @@ removed after v1**: no notification URL is configured and the app verifies the p
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
 `requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate`
+`getPreviewPage` `getPreviewSlots`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
-`publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
+`publishProfile` `publishAvailability` `createPagePreview` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`

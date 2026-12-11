@@ -56,6 +56,8 @@ export const RATE = {
   sealedIp: perHour(20),
   slugCheckOwner: perMinute(30),
   publishOwner: perMinute(30),
+  /** D280: "See the whole page" asks for a fresh preview each time it opens. */
+  previewOwner: perHour(60),
   mailboxOwner: perMinute(120),
   ownerCalls: perMinute(120),
   /** "Message <client>" asks for the client's own manage link (`mintManageLink`). */

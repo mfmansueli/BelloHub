@@ -68,6 +68,21 @@ export const getSlots = {
   })
 };
 
+/**
+ * D280 (BB11, BB12): her draft page behind a preview token (`createPagePreview`), in the shape of `getPublicPage`, so
+ * the web renders it with the same screens. `preview` is always true; `expiresAt` is when the token stops working.
+ */
+export const getPreviewPage = {
+  input: z.strictObject({ token: Token }),
+  output: getPublicPage.output.extend({ preview: z.literal(true), expiresAt: Instant })
+};
+
+/** D280: `getSlots` for her draft (its hours and rules), her real bookings and holds still taken. Nothing can be held. */
+export const getPreviewSlots = {
+  input: getSlots.input.omit({ slug: true, holdKey: true, rescheduleToken: true }).extend({ token: Token }),
+  output: getSlots.output
+};
+
 const offerFields = {
   slug: SlugSchema,
   serviceId: Uuid,

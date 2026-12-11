@@ -214,6 +214,7 @@ describe('phone numbers', () => {
     const inputs = phoneInputs();
     expect(inputs).toEqual([
       ...NEW_PHONE_INPUTS,
+      'createPagePreview profile.whatsappE164',
       'deleteClientServerData phone',
       'findBookings phone',
       'markNoShow phone',

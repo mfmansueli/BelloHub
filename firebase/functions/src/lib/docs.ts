@@ -41,6 +41,8 @@ export const C = {
   bookingAttempts: 'bookingAttempts',
   /** FORMS-B (D132): one individual form link per client and form version; nothing about the client. */
   formLinks: 'formLinks',
+  /** D280: her page preview, one per professional (document id = her uid); a token hash, her draft page, 30 minutes. */
+  pagePreviews: 'pagePreviews',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -251,6 +253,23 @@ export interface AvailabilityDoc {
   noShow: NoShowPolicy;
   reminderHourLocal: number;
   updatedAt: Timestamp;
+}
+
+/**
+ * D280: the page preview of `createPagePreview`, function-only (`pagePreviews/{uid}`). Her draft page and hours as
+ * `publishProfile` and `publishAvailability` would store them, never published: no slug document, keyring or health
+ * form changes. A new preview replaces the previous one (so its token stops working); gone after `expiresAt`.
+ */
+export interface PagePreviewDoc {
+  ownerUid: string;
+  /** SHA-256 of `pagePreview:<token>`; the token itself is never stored. */
+  tokenHash: string;
+  profile: PublicProfileDoc;
+  availability?: AvailabilityDoc;
+  /** Her draft has a health form (its questions are not kept: the preview never opens it). */
+  intakeAvailable: boolean;
+  createdAt: Timestamp;
+  expiresAt: Timestamp;
 }
 
 export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'completed' | 'noShow';

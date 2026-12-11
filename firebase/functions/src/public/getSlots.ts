@@ -3,12 +3,13 @@ import { MAX_RANGE_DAYS, RATE } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { findBookingByToken } from '../lib/bookingAccess.js';
 import type { SlotOffer } from '../lib/calendar.js';
-import { bookingOffer, loadCalendar, loadOccupied, planOn, resolveOffer, slotSettings } from '../lib/calendar.js';
+import { bookingOffer, loadCalendar, resolveOffer } from '../lib/calendar.js';
 import { AppError } from '../lib/errors.js';
 import { holdKeyHash } from '../lib/holds.js';
 import { consumeRate } from '../lib/rateLimit.js';
-import { plainReader, ms } from '../lib/store.js';
-import { addDays, daysBetween, instantAtLocal } from '../lib/time.js';
+import { isPagePaused, slotDays } from '../lib/slotDays.js';
+import { plainReader } from '../lib/store.js';
+import { daysBetween } from '../lib/time.js';
 
 /** Free start times for a service, add-ons and guests, computed on the server from what she published (docs/10 section 3). */
 export const getSlots = defineUseCase({
@@ -37,53 +38,12 @@ export const getSlots = defineUseCase({
       excludeBookingId = booking.id;
     } else {
       offer = resolveOffer(calendar.profile, input);
-      const pausedUntil = calendar.profile.booking.pausedUntil;
-      pausedPage = !calendar.profile.booking.acceptingBookings || (pausedUntil !== undefined && ms(pausedUntil) > now);
+      pausedPage = isPagePaused(calendar, now);
     }
 
-    const { durationMinutes } = offer;
-    const settings = slotSettings(calendar);
-    const dates: string[] = [];
-    for (let date = input.from; date <= input.to; date = addDays(date, 1)) dates.push(date);
-    if (!settings || pausedPage) {
-      return {
-        timeZoneID: settings?.timeZoneID ?? calendar.profile.timeZoneID,
-        durationMinutes,
-        paused: pausedPage,
-        days: dates.map((date) => ({ date, slots: [] }))
-      };
-    }
-
-    const occupied = await loadOccupied(
-      plainReader,
-      deps.db,
-      calendar,
-      {
-        start: instantAtLocal(input.from, 0, settings.timeZoneID),
-        end: instantAtLocal(addDays(input.to, 1), 0, settings.timeZoneID)
-      },
-      now,
-      { excludeBookingId, ownHoldKeyHash: input.holdKey ? holdKeyHash(input.holdKey) : undefined }
-    );
-    return {
-      timeZoneID: settings.timeZoneID,
-      durationMinutes,
-      paused: false,
-      // D56: `slots` are shown first; `more` (the other free starts) sits behind "Show all times".
-      days: dates.map((date) => {
-        const plan = planOn(calendar, date, offer, now, occupied);
-        const shown = new Set(plan.recommended);
-        const more = plan.all.filter((start) => !shown.has(start));
-        return {
-          date,
-          slots: plan.recommended.map(isoOf),
-          ...(more.length > 0 ? { more: more.map(isoOf) } : {})
-        };
-      })
-    };
+    return slotDays(deps, calendar, offer, input, pausedPage, now, {
+      excludeBookingId,
+      ownHoldKeyHash: input.holdKey ? holdKeyHash(input.holdKey) : undefined
+    });
   }
 });
-
-function isoOf(start: number): string {
-  return new Date(start).toISOString();
-}
