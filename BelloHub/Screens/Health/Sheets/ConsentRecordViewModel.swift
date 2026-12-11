@@ -28,6 +28,8 @@ final class ConsentRecordViewModel: Identifiable {
     /// The client's visits, newest first, offered as the visit this document belongs to. Linking is optional: a
     /// document can stand on its own, and a visit's record never depends on a document.
     let visits: [TreatmentRecord]
+    /// Her consents (current versions), offered as "Which consent" this paper is (A21b).
+    let consents: [CustomForm]
     let clientID: UUID
     private let repository: any HealthRepository
     private let preparer: PaperDocumentPreparer
@@ -47,6 +49,7 @@ final class ConsentRecordViewModel: Identifiable {
         kind: ConsentKind = .treatment,
         repository: any HealthRepository,
         visits: [TreatmentRecord] = [],
+        consents: [CustomForm] = [],
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         files: any ConsentDocumentReading = SystemConsentDocumentReader(),
         combiner: any ScannedPagesCombining = PDFScannedPagesCombiner(),
@@ -59,6 +62,7 @@ final class ConsentRecordViewModel: Identifiable {
         self.existing = existing
         self.repository = repository
         self.visits = visits
+        self.consents = consents
         self.preparer = PaperDocumentPreparer(photos: photos, files: files, combiner: combiner)
         self.titleReader = titleReader
         self.toasts = toasts
@@ -107,6 +111,18 @@ final class ConsentRecordViewModel: Identifiable {
 
     /// The name came from the paper and she has not changed it: the field says so.
     var showsReadTitle: Bool { readTitle != nil && readTitle == draft.label }
+
+    // MARK: - Which consent
+
+    /// The consent this paper is, nil when it is none of hers. A health form is never tied
+    /// (`ConsentRecordRules.record`), so with that kind the Signed switch comes back.
+    var chosenConsentID: UUID? {
+        get { draft.kind == .healthForm ? nil : draft.consentFormID }
+        set { ConsentRecordRules.choose(consents.first { $0.formID == newValue }, in: &draft, consents: consents) }
+    }
+
+    /// A health form is not one of her consents; with none in her library there is nothing to choose.
+    var offersConsents: Bool { !consents.isEmpty && draft.kind != .healthForm }
 
     private func attach(_ prepare: () async throws -> ConsentDocument) async {
         guard !isPreparingDocument else { return }

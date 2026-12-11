@@ -245,13 +245,18 @@ struct ServiceChooserList: View {
 
     // MARK: - Text and actions
 
+    /// "30 min · $60", "8 options · From $40": her own price words (N1, `ServicePriceLine`), so a value kept under
+    /// "Don't show" shows and a service without one shows only its time. It never warns about price: in the app she
+    /// books any service.
     private func detail(of service: Service) -> String {
-        switch ServiceRowDetail(service) {
+        let length = switch ServiceRowDetail(service) {
         case .minutes(let minutes): formatters.duration(minutes: minutes)
         case .sessions: formatters.duration(minutes: service.durationMinutes)
         case .options(let count):
             LocalizedStringResource("services.row.options", defaultValue: "\(count) options").resolved(in: locale)
         }
+        return [length, ServicePriceLine(service).words(formatters: formatters, locale: locale)].compactMap { $0 }
+            .joined(separator: " · ")
     }
 
     private func detail(of option: ServiceOption) -> String {

@@ -333,6 +333,38 @@ LANG58_KEYS = (r"^(beforeVisit\.(care|health|consent|signHere|send)|consentCopy\
                r"formSend\.batch|formLink\.message\.(several|item)|formPage\.suggestedIn|services?\.suggested|"
                r"visitForm\.next\.followUpPhotos|toast\.visitForm\.photosPlanned|sendQueue\.(kind|line|message)\.followUpPhotos)")
 
+# LANG-61 (docs/07 §4.29): every key of the forms fix batch (w10-forms-fix) that the native pass covers.
+LANG61_KEYS = r"^(" + "|".join(re.escape(key) for key in (
+    "consent.which", "consent.which.none", "consent.which.note", "formSend.batch.messageNote", "formSend.all.mixed",
+    "formSend.all.consents", "clientMode.header.short", "clientMode.choose.health.detail", "formsStart.ownForm.detail",
+)) + r")$"
+
+# LANG-60 (docs/07 §4.28): every key of the services build batches (w10-services-booking, w10-services-editor,
+# services-onboarding) that the native pass covers.
+LANG60_KEYS = r"^(" + "|".join(re.escape(key) for key in (
+    "valueMissing.chip", "goOnline.missing.name", "goOnline.missing.link", "goOnline.missing.prices",
+    "goOnline.missing.services", "goOnline.missing.hours", "goOnline.missing.address", "goOnline.missing.area",
+    "bookingSettings.live.needs", "bookingSettings.live.noValue", "bookingSettings.live.allOff",
+    "bookingSettings.live.noTime", "bookingSettings.live.noServices", "goOnline.seeMissing",
+    "bookingSettings.missingLine", "bookingSettings.link.notOnlineMissing", "publish.blocked.noBookable",
+    "publish.status.cantBook", "readiness.name", "readiness.name.hint", "readiness.services.review",
+    "readiness.services.pricesNext", "readiness.services.setPrices", "readiness.services.none",
+    "readiness.services.allOff", "readiness.services.noTime", "home.pageOffline.setPrices",
+    "home.pageOffline.missing", "setPrices.open", "setPrices.title", "setPrices.save", "setPrices.next",
+    "setPrices.intro", "setPrices.footnote", "setPrices.empty", "setPrices.error.load", "toast.setPrices.saved",
+    "services.priceCard.price", "services.priceCard.priceJustForYou", "services.priceCard.onPage",
+    "services.priceCard.lowestOption", "services.priceCard.sees", "services.priceCard.appearsWhenTyped",
+    "services.priceCard.offUntilValue", "services.priceCard.onRequest", "services.priceCard.noPrice",
+    "services.priceCard.mode.show", "services.priceCard.mode.startingFrom", "services.priceCard.mode.onRequest",
+    "services.priceCard.mode.hide", "services.editor.saveAction", "services.editor.addTo",
+    "services.editor.addTo.optionsDetail", "services.editor.addTo.extraTimeDetail", "services.reminders.title",
+    "services.contra.summaryMore", "services.timing.title", "services.timing.remove", "services.options.remove",
+    "services.delete.switchOff", "services.package.note", "addOns.editor.price", "addOns.editor.onPage",
+    "addOns.row.with", "addOns.row.withEvery", "addOns.row.off", "services.row.off", "services.add.addOn.detail",
+    "services.reorder", "services.blockMenu.newService", "services.blockMenu.label", "services.invitation.title",
+    "services.invitation.message", "services.invitation.setPrices", "onb.services.laterNote", "onb.service.laterNote",
+)) + r")$"
+
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
     # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
@@ -482,6 +514,22 @@ KEY_RULES = [
     (r"^(beforeVisit\.signHere|beforeVisit\.health\.updateHere|clientMode\.fillHere)$", ("tr",), r"t( |:|$)", True,
      "LANG-58 tr: her buttons that hand the iPhone over are causative (imzalat, güncellet, doldurt)"),
     (r"^formLink\.message\.item\.form$", ("tr",), r"doldur", True, "LANG-58 tr: a form is filled (doldurmanız için), LANG-53"),
+    # LANG-60 (docs/07 §4.28): the native pass over the services build.
+    (LANG60_KEYS, ("fr", "it"), r"'", False, "LANG-60: the app writes the typographic apostrophe ’ (LANG-21)"),
+    (LANG60_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-60 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (LANG60_KEYS, ("es-MX", "es-419"), r"(?i)\bagend(ar|e|es|en|an)\b", False,
+     "LANG-60 es-MX: clients reservan (glossary booking), never agendan"),
+    (r"^services\.(switchOff|delete\.switchOff|editor\.offeredHint)$", ("ar",), r"إيقاف", False,
+     "LANG-60 ar: switching a service off is إلغاء التفعيل (pairs with تفعيل and غير مفعّلة, §4.7), never إيقاف"),
+    (r"^services\.delete\.message$", ("ar",), r"إيقاف تشغيل", False, "LANG-60 ar: the switch is إلغاء تفعيلها"),
+    # LANG-61 (docs/07 §4.29): the native pass over the forms fix batch.
+    (LANG61_KEYS, ("fr", "it"), r"'", False, "LANG-61: the app writes the typographic apostrophe ’ (LANG-21)"),
+    (LANG61_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-61 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (r"^formSend\.batch\.messageNote$", ("pt-BR", "pt-PT", "es-MX", "es-419", "es"), r"\beditar\b", True,
+     "LANG-61: the message is edited with the Quick replies verb (editar)"),
+    (r"^formSend\.batch\.messageNote$", ("de",), r"Bearbeiten", True, "LANG-61 de: Nachrichten bearbeiten, as Quick replies"),
+    (r"^formSend\.batch\.messageNote$", ("tr",), r"düzenle", True, "LANG-61 tr: mesaj düzenlenir, as Quick replies"),
+    (r"^consent\.which\.note$", ("id",), r"^Dianggap", True, "LANG-61 id: counts as is dianggap, never dihitung"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
@@ -491,7 +539,12 @@ SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.requir
 
 # LANG-52 (docs/07 §4.21, D208, D211): one verb, the client merge screen's, so every localization has the first key's
 # words inside each of the others (case aside).
-SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message"))]
+# LANG-60 (docs/07 §4.28): the on-request option is the same words in her list, Set prices and what clients see;
+# Set prices' intro quotes the No price chip.
+SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message")),
+             ("services.priceCard.mode.onRequest",
+              ("services.price.onRequest", "services.priceCard.onRequest", "setPrices.footnote")),
+             ("valueMissing.chip", ("setPrices.intro",))]
 
 
 def swift_files(*roots):

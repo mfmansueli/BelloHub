@@ -14,11 +14,16 @@ struct BookingSettingsContentView: View {
     @State private var confirmsStop = false
     @State private var showsShareLink = false
     @State private var showsWorkplace = false
+    @State private var showsSetPrices = false
+    /// A Go online (or "See what's missing") to show on screen: scroll, announce, move VoiceOver (D261).
+    @State private var reveal: MissingReveal?
+    @AccessibilityFocusState private var focusedRow: BookingReadiness.Item?
     let publishing: PublishingService
     /// Her sign-in phone: her clients' WhatsApp until she chooses another (D62-1).
     let signInPhone: String?
 
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var motion
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
 
     init(
@@ -46,6 +51,15 @@ struct BookingSettingsContentView: View {
     // MARK: - Body
 
     var body: some View {
+        ScrollViewReader { proxy in
+            content.onChange(of: reveal) { _, reveal in if let reveal { show(reveal, proxy: proxy) } }
+        }
+        .belloSheet(isPresented: $showsSetPrices) {
+            SetPricesView { viewModel.appear() }
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 notices
@@ -73,7 +87,10 @@ struct BookingSettingsContentView: View {
         // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
         .publishFailureShownInPlace()
         .refreshable { await viewModel.loadAsync() }
-        .task { await viewModel.loadAsync() }
+        .task {
+            await viewModel.loadAsync()
+            revealIfAsked()
+        }
         .onAppear { viewModel.appear() }
         .belloSheet(isPresented: $showsPauseSheet) {
             PauseSheet(viewModel: viewModel, formatters: formatters)
@@ -91,10 +108,12 @@ struct BookingSettingsContentView: View {
                     displayLink: viewModel.link?.display ?? ""
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
-                onGoOnline: goOnline, needsService: viewModel.needsServiceToGoOnline
-            ) {
-                NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
-            }
+                onGoOnline: goOnline, missingCount: viewModel.missingMinimums.count,
+                onSeeMissing: { reveal = MissingReveal(warns: false) },
+                chooseAddress: {
+                    NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
+                }
+            )
             ListCard(dividerInset: 72) {
                 NavigationLink { shareLinkScreen } label: {
                     SettingsRow(icon: .qr, area: .agenda, title: Text("bookingSettings.link.more"), showsChevron: true)
@@ -133,8 +152,10 @@ struct BookingSettingsContentView: View {
             publishing: publishing,
             hoursSummary: AvailabilityText(formatters: formatters, firstWeekday: viewModel.firstWeekday)
                 .weekSummary(of: viewModel.availability),
+            focus: $focusedRow,
             onOpenShareLink: { showsShareLink = true },
             onOpenWorkplace: { showsWorkplace = true },
+            onOpenSetPrices: { showsSetPrices = true },
             onOpenMissing: open
         )
         .navigationDestination(isPresented: $showsShareLink) {
@@ -237,24 +258,6 @@ struct BookingSettingsContentView: View {
         .padding(.vertical, Spacing.sm)
     }
 
-    // MARK: - Go online (D215)
-
-    /// Go online publishes only when nothing required is missing; otherwise it opens the first missing item, and Back
-    /// returns here.
-    private func goOnline() {
-        if let first = viewModel.missingMinimums.first { open(first) } else { pagePublish.goOnline() }
-    }
-
-    private func open(_ item: GoOnlineMinimums.Item) {
-        switch item {
-        case .link: showsShareLink = true
-        case .place: showsWorkplace = true
-        case .services: navigation?.morePath.append(.services)
-        case .hours: navigation?.morePath.append(.availability)
-        case .name: navigation?.morePath.append(.account)
-        }
-    }
-
     // MARK: - Words
 
     private func text(_ key: String.LocalizationValue) -> String {
@@ -269,13 +272,61 @@ struct BookingSettingsContentView: View {
     }
 }
 
+// MARK: - Go online (D261)
+
+private extension BookingSettingsContentView {
+    /// Go online publishes only when nothing required is missing. Otherwise it validates in place, like a form's
+    /// submit: nothing is published and no screen opens; the list shows what is missing (`show`).
+    func goOnline() {
+        if viewModel.missingMinimums.isEmpty { pagePublish.goOnline() } else { reveal = MissingReveal(warns: true) }
+    }
+
+    /// Home's card or Quick access asked for "what's missing" (`MainNavigation.bookingPageReveal`): shown once.
+    func revealIfAsked() {
+        guard let navigation, let asked = navigation.bookingPageReveal else { return }
+        navigation.bookingPageReveal = nil
+        reveal = asked
+    }
+
+    /// Scrolls to "Before going online", lights the missing rows (2 s; with Reduce Motion no animation and the outline
+    /// stays), and for a Go online says the warning line to VoiceOver before moving it to the first missing row.
+    func show(_ request: MissingReveal, proxy: ScrollViewProxy) {
+        defer { reveal = nil }
+        let keepsLit = !motion.allowsMovement
+        guard let first = viewModel.showMissing(warns: request.warns, keepsLit: keepsLit) else { return }
+        withAnimation(keepsLit ? nil : Motion.ease(Motion.Duration.fade)) {
+            proxy.scrollTo(BookingReadinessSection.scrollID, anchor: .top)
+        }
+        if request.warns {
+            let words = BookingReadinessSection.missingLineText(viewModel.missingMinimums.count).resolved(in: locale)
+            var announcement = AttributedString(words)
+            // High: the focus move right after must not cut the sentence off.
+            announcement.accessibilitySpeechAnnouncementPriority = .high
+            AccessibilityNotification.Announcement(announcement).post()
+        }
+        focusedRow = first
+    }
+
+    func open(_ item: GoOnlineMinimums.Item) {
+        switch item {
+        case .link: showsShareLink = true
+        case .place: showsWorkplace = true
+        case .services: navigation?.morePath.append(.services)
+        case .hours: navigation?.morePath.append(.availability)
+        case .name: navigation?.morePath.append(.account)
+        }
+    }
+}
+
 // MARK: - Notices
 
 private extension BookingSettingsContentView {
     /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
     var orderedNotices: [BookingPageNotice] {
         BookingPageNotices.ordered(
-            state: publishing.state, hasSaveError: viewModel.saveErrorMessage != nil,
+            // A live page with no bookable service has its one line with the reason (B6), not a second notice.
+            state: publishing.state == .blocked(.needsService) ? .online : publishing.state,
+            hasSaveError: viewModel.saveErrorMessage != nil,
             hasLoadError: viewModel.errorMessage != nil
         )
     }

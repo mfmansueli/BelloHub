@@ -6,22 +6,25 @@
 import SwiftUI
 
 /// "Before going online": what her booking page needs to go online (the rule is `GoOnlineMinimums`, D215), as the
-/// shared `ReadinessChecklist` the setup's Ready step shows (D115). Each row says Required while it is missing:
-/// 1. Her link
-/// 2. Where she sees clients: the address of her place (alone or with home visits), the area for home visits only
-/// 3. A switched-on service with its time and a price (or "price on request")
-/// 4. Her hours: required without a bookable day, "Check" while they are still the suggested starter week (BS-18)
-/// Every row opens the screen that fixes it (SET-03): the services and hours rows push their `MoreRoute` on the More
-/// stack. On a page already online (never taken offline by the rule) the list gives way to one line that opens the
-/// first item still missing.
+/// shared `ReadinessChecklist` the setup's Ready step shows (D115). Each row says Required while it is missing (the
+/// services row carries "No price" when its services only wait for values, D256), and opens the screen that fixes it
+/// (SET-03): the services row opens Set prices while values are missing, Services otherwise. A Go online with
+/// something missing lights the missing rows here and shows one warning line above the list (D261). On a page already
+/// online (never taken offline by the rule) the list gives way to one line with the real reason and "See what's
+/// missing", which opens the first item still missing.
 struct BookingReadinessSection: View {
+    /// The scroll target of Go online and "See what's missing".
+    static let scrollID = "bookingSettings.requirementsSection"
+
     let viewModel: BookingSettingsViewModel
     let publishing: PublishingService
     /// "Tue to Sat · 09:00 – 19:00", formatted by the screen in her business time zone.
     let hoursSummary: String
+    let focus: AccessibilityFocusState<BookingReadiness.Item?>.Binding
     let onOpenShareLink: () -> Void
     let onOpenWorkplace: () -> Void
-    /// Opens what a page already online still misses (the same routing as Go online).
+    let onOpenSetPrices: () -> Void
+    /// Opens what a page already online still misses.
     let onOpenMissing: (GoOnlineMinimums.Item) -> Void
 
     @Environment(\.locale) private var locale
@@ -30,6 +33,7 @@ struct BookingReadinessSection: View {
         if !publishing.state.isLive {
             SettingsSection(title: "bookingSettings.requirements.title") {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
+                    if let count = viewModel.missingLineCount { missingLine(count) }
                     checklist
                     guidanceNotice
                 }
@@ -37,16 +41,27 @@ struct BookingReadinessSection: View {
             // Contain: without it the section's identifier would replace every row's own.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("bookingSettings.requirementsSection")
+            .id(Self.scrollID)
         } else if let first = viewModel.missingMinimums.first {
             ActionLine(
-                text: Text(spoken: LocalizedStringResource(
-                    "bookingSettings.completePage",
-                    defaultValue: "Complete your page: \(String(interface: first.addLabel))"
-                ), locale: locale),
-                tone: .attention, actionTitle: Text("bookingSettings.completePage.action"),
-                identifier: "bookingSettings.completePage"
+                text: Text(first.liveReason(
+                    mode: viewModel.setup.workplaceMode, servicesGap: viewModel.servicesGap
+                ).localized(in: locale)),
+                tone: .attention, actionTitle: Text("goOnline.seeMissing"),
+                identifier: "bookingSettings.liveMissing"
             ) { onOpenMissing(first) }
         }
+    }
+
+    /// "1 item missing to go online", in the warning tone, where she is looking (no toast, D125). VoiceOver hears it
+    /// as an announcement when it appears (`BookingSettingsContentView+GoOnline`).
+    private func missingLine(_ count: Int) -> some View {
+        StatusLine(text: Text(Self.missingLineText(count).localized(in: locale)), icon: .attention, tone: .warning)
+            .accessibilityIdentifier("bookingSettings.requirements.missingLine")
+    }
+
+    static func missingLineText(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("bookingSettings.missingLine", defaultValue: "\(count) items missing to go online")
     }
 
     private var checklist: some View {
@@ -54,13 +69,17 @@ struct BookingReadinessSection: View {
             readiness: viewModel.readiness,
             values: ReadinessChecklist.Values(
                 link: viewModel.link?.display, linkCheck: viewModel.hasConfiguredLink ? .available : .unknown,
-                setup: viewModel.setup, serviceCount: viewModel.activeServiceCount, hours: hoursSummary
+                setup: viewModel.setup, services: viewModel.servicesReadiness, hours: hoursSummary
             ),
-            identifierPrefix: "bookingSettings.requirements"
+            identifierPrefix: "bookingSettings.requirements",
+            lit: viewModel.litRows,
+            focus: focus
         ) { item in
             switch item {
+            case .name: .route(.account)
             case .link: .action(onOpenShareLink)
             case .place: .action(onOpenWorkplace)
+            case .services where viewModel.servicesRowOpensSetPrices: .action(onOpenSetPrices)
             case .services: .route(.services)
             case .hours: .route(.availability)
             case .whatsApp: nil

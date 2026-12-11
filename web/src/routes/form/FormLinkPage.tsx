@@ -34,5 +34,5 @@ function FormLink({ token, link }: { token: string; link: FormLinkContext }): JS
   const content = link.content;
   if (content.kind === 'custom') return <CustomFormPage token={token} link={link} form={content.form} />;
   if (content.kind === 'consent') return <ConsentLinkPage token={token} link={link} consent={content.consent} />;
-  return <Intake context={healthFormContext(link, content.formVersion, content.questions)} target={{ token, link: 'form', linkId: link.linkId }} />;
+  return <Intake context={healthFormContext(link, content.formVersion, content.questions)} target={{ token, link: 'form', linkId: link.linkId, asksWhatChanged: content.update === true }} />;
 }

@@ -24,5 +24,7 @@ extension PublishingService {
         guard let inputs = try? await source.inputs(now: now()) else { return }
         let missing = GoOnlineMinimums.missing(inputs)
         if missing != missingMinimums { missingMinimums = missing }
+        let gap = GoOnlineMinimums.servicesGap(inputs.services)
+        if gap != servicesGap { servicesGap = gap }
     }
 }

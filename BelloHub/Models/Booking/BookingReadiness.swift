@@ -9,7 +9,10 @@ import Foundation
 /// share (D115). Pure: the screens only draw what it says. What is required is `GoOnlineMinimums`' rule (D215); this
 /// says it item by item, with the starter hours to check and the optional WhatsApp number.
 struct BookingReadiness: Equatable, Sendable {
+    /// The same names as `GoOnlineMinimums.Item` where both exist, so a missing minimum finds its row.
     enum Item: String, Sendable {
+        /// Her name or business name: a row only while it is missing (only what exists is drawn).
+        case name
         case link
         /// Where she sees clients: her address, the area she covers, or both, by her mode.
         case place
@@ -26,6 +29,9 @@ struct BookingReadiness: Equatable, Sendable {
         case missing
         /// Optional and not set.
         case open
+        /// Not met, but the next step rather than a failure: the setup's Ready step, where nothing blocks, says what
+        /// comes before going online (O4: the prices). No chip and no check.
+        case nextStep
     }
 
     struct Entry: Equatable, Sendable {
@@ -52,19 +58,28 @@ struct BookingReadiness: Equatable, Sendable {
         !entries.contains { $0.state == .missing }
     }
 
-    /// `includesWhatsApp`: the setup's Ready step lists the number too; Booking page has its own section for it.
+    /// `whatsAppShown`: the setup's Ready step lists the number too; Booking page has its own section for it.
+    /// `pricesAreNextStep`: on the setup's Ready step services that only wait for values read as the next step (O4),
+    /// not as missing; Booking page, where Go online validates, marks them missing.
     static func evaluate(
-        slug: String?, linkCheck: LinkCheck = .unknown, setup: BookingSetup, activeServices: Int,
-        hoursAreStarter: Bool, hasBookableDay: Bool = true, whatsAppShown: Bool? = nil
+        slug: String?, linkCheck: LinkCheck = .unknown, setup: BookingSetup, services: ServicesReadiness,
+        hoursAreStarter: Bool, hasBookableDay: Bool = true, hasName: Bool = true, whatsAppShown: Bool? = nil,
+        pricesAreNextStep: Bool = false
     ) -> BookingReadiness {
-        var entries = [
+        var entries = hasName ? [] : [Entry(item: .name, state: .missing)]
+        entries += [
             Entry(item: .link, state: linkState(slug: slug, check: linkCheck)),
             Entry(item: .place, state: placeState(setup)),
-            Entry(item: .services, state: activeServices > 0 ? .done : .missing),
+            Entry(item: .services, state: servicesState(services, pricesAreNextStep: pricesAreNextStep)),
             Entry(item: .hours, state: !hasBookableDay ? .missing : hoursAreStarter ? .attention : .done)
         ]
         if let whatsAppShown { entries.append(Entry(item: .whatsApp, state: whatsAppShown ? .done : .open)) }
         return BookingReadiness(entries: entries)
+    }
+
+    static func servicesState(_ services: ServicesReadiness, pricesAreNextStep: Bool) -> State {
+        if services.isMet { return .done }
+        return pricesAreNextStep && services.gap == .noValue ? .nextStep : .missing
     }
 
     static func linkState(slug: String?, check: LinkCheck) -> State {

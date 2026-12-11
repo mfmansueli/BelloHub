@@ -6,11 +6,14 @@
 import SwiftUI
 
 /// "Now a selfie" (F9e-selfie, D191): right after "Done" on the signature, on its own screen, never with the
-/// signature (D240: one thing per screen, no accidental touches). "Take selfie" opens the front camera; the photo
+/// signature (D240: one thing per screen, no accidental touches). The front camera opens by itself once; "Take selfie"
+/// opens it again after Cancel. The photo
 /// goes back to the consent beside the signature, each with its own Redo.
 struct ClientModeSelfieView: View {
     let viewModel: ClientModeViewModel
     @State private var showsCamera = false
+    /// The camera opened once by itself; after Cancel this screen stays, with "Take selfie" to try again.
+    @State private var openedCamera = false
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile: ProfileService?
 
@@ -54,6 +57,13 @@ struct ClientModeSelfieView: View {
                 title: "clientMode.selfie.take", identifier: "clientMode.selfie.take",
                 isEnabled: ClientModeCapture.isAvailable, isBusy: viewModel.isPreparing
             ) { showsCamera = true }
+        }
+        // F9e-selfie (#26): right after "Done" the front camera opens by itself, one screen and one tap less. A UI
+        // test's scripted camera waits for the tap, so the test still walks the step.
+        .task {
+            guard !openedCamera, ClientModeCapture.isAvailable, !ClientModeCapture.isScripted else { return }
+            openedCamera = true
+            showsCamera = true
         }
         .clientModeCamera(isPresented: $showsCamera, front: true, viewModel: viewModel) { data in
             Task { await viewModel.takeSelfie(data) }

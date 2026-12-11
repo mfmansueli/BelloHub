@@ -10,25 +10,40 @@ import Foundation
 /// (never published, a first publish running or failed) and goes away once the link works for clients. A page she
 /// took offline herself (`stopped`) shows no card: she chose it, and More says it is offline. Pure.
 enum HomePageOffer {
-    /// What the card offers (D115): one tap puts the page online when her link is saved; without a link it says so and
-    /// opens Booking page; a publish under way shows the button working; a failed one sends her to Booking page, which
-    /// says why.
-    enum Step: Equatable {
+    /// What her page still misses, with what the card needs to name it ("your address and your hours").
+    struct Missing: Hashable, Sendable {
+        let items: [GoOnlineMinimums.Item]
+        let mode: WorkplaceMode?
+        let servicesGap: GoOnlineMinimums.ServicesGap?
+    }
+
+    /// What the card offers (D115, D261): one tap puts the page online when nothing is missing; without a link it
+    /// says so and opens Booking page; a publish under way shows the button working; a failed one sends her to Booking
+    /// page, which says why. The card is a notice, not the publish control, so it may name the next step.
+    enum Step: Hashable, Sendable {
         case goOnline
         case working
         case needsLink
-        /// Something else her page needs first (`GoOnlineMinimums`, D215): the card opens Booking page, whose list
-        /// says what.
-        case incomplete
+        /// Only her services' values are missing: "Set prices" opens Set prices (H2, two taps from Home to typing).
+        case setPrices
+        /// Other things are missing (`GoOnlineMinimums`): the card names them and "See what's missing" opens Booking
+        /// page on its list with the rows lit.
+        case incomplete(Missing)
         case failed
     }
 
-    static func step(_ state: PublishState, slug: String?, missing: [GoOnlineMinimums.Item] = []) -> Step {
+    static func step(
+        _ state: PublishState, slug: String?, missing: [GoOnlineMinimums.Item] = [],
+        servicesGap: GoOnlineMinimums.ServicesGap? = nil, mode: WorkplaceMode? = nil
+    ) -> Step {
         switch state {
-        case .publishing: .working
-        case .error: .failed
+        case .publishing: return .working
+        case .error: return .failed
         case .notOnline, .online, .paused, .blocked, .stopped:
-            (slug ?? "").isEmpty ? .needsLink : missing.isEmpty ? .goOnline : .incomplete
+            if (slug ?? "").isEmpty { return .needsLink }
+            if missing.isEmpty { return .goOnline }
+            if missing == [.services], servicesGap == .noValue { return .setPrices }
+            return .incomplete(Missing(items: missing, mode: mode, servicesGap: servicesGap))
         }
     }
 

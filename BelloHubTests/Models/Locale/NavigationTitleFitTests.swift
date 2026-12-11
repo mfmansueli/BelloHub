@@ -34,7 +34,7 @@ struct NavigationTitleFitTests {
         "formTemplates.own.title", "formTemplates.askTitle", "forms.create.form", "forms.create.consent",
         "formSend.who.title", "clientMode.choose.consent", "clientMode.choose.form",
         "account.delete.title", "addOns.editor.addTitle", "services.option.addTitle", "services.option.editTitle",
-        "services.package.addTitle", "services.package.editTitle", "addOns.showsWith",
+        "services.package.addTitle", "services.package.editTitle", "addOns.showsWith", "setPrices.title",
         "newAppointment.serviceList.title", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add", "appearance.title", "more.row.sendQueue",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "formTemplate.list.title", "formTemplate.title",
@@ -70,7 +70,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
-        "serviceCategories.title", "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.fillField.title", "clientRecord.remember.note",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 

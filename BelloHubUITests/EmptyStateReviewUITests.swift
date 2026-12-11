@@ -102,7 +102,7 @@ final class EmptyStateReviewUITests: XCTestCase {
         save(app, run, "2-alerts")
     }
 
-    /// Products, Tags and Add-ons, each pushed from More.
+    /// Products and Tags, each pushed from More (add-ons are a block of Services, D262, with no empty screen).
     private func moreScreens(_ app: XCUIApplication, run: Run) {
         app.tab(4).tap()
         for (row, state, button, name) in [
@@ -116,16 +116,6 @@ final class EmptyStateReviewUITests: XCTestCase {
             checkState(app, state: state, button: button, run: run, name: name)
             app.goBack()
         }
-        let services = app.buttons["more.servicesRow"]
-        app.scrollUntilVisible(services)
-        services.tap()
-        // Under the services list, so at the largest sizes it exists only once scrolled to.
-        let addOns = app.buttons["services.addOnsLink"]
-        XCTAssertTrue(app.scrollUntilVisible(addOns), "\(run.name): no Add-ons link")
-        addOns.tap()
-        checkState(app, state: "addOns.empty", button: "addOns.empty.addButton", run: run, name: "5-addons")
-        app.goBack()
-        app.goBack()
     }
 
     /// The Calendar's next day off (the seeds work Monday to Friday): centered in the day's page, under the strip.

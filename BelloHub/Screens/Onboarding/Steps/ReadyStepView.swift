@@ -45,7 +45,7 @@ struct ReadyStepView: View {
             ?? (viewModel.draft.clientWhatsApp == nil ? viewModel.signInPhone : nil)
         return ReadinessChecklist.Values(
             link: slug.isEmpty ? nil : BookingLink(slug: slug).display, linkCheck: viewModel.readyLinkCheck,
-            setup: viewModel.readySetup, serviceCount: viewModel.readyServiceCount, hours: hours,
+            setup: viewModel.readySetup, services: viewModel.readyServices, hours: hours,
             whatsApp: whatsApp.map(PhoneFormatter.shown)
         )
     }
@@ -54,6 +54,7 @@ struct ReadyStepView: View {
     /// later in Booking page, so that row opens nothing here.
     private func opens(_ item: BookingReadiness.Item) -> ReadinessChecklist.Opens? {
         switch item {
+        case .name: .action { viewModel.goBack(to: .about) }
         case .link: viewModel.keepsReturningLink ? nil : .action { showsLinkSheet = true }
         case .place: .action { viewModel.goBack(to: .workplace) }
         case .services: .action { viewModel.goBack(to: .services) }

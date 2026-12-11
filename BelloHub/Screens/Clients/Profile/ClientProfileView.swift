@@ -281,7 +281,8 @@ struct ClientProfileView: View {
                 forms: snapshot.forms, formatters: formatters,
                 health: ClientHealthViewModel(
                     clientID: clientID, repository: vault.repository, records: vault.repository,
-                    fileStore: vault.repository, catalogStore: vault.repository, profile: profile,
+                    fileStore: vault.repository, catalogStore: vault.repository, formStore: vault.repository,
+                    profile: profile,
                     photos: photoProcessing, locale: locale, toasts: toasts
                 ),
                 newFormIDs: newFormIDs, links: documentLinks, answers: formAnswers,

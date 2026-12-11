@@ -79,22 +79,6 @@
    "قبل تفعيل الصفحة"
   ],
   [
-   "bookingSettings.requirements.servicesMissing",
-   "Subtitle when no active services exist.",
-   "Add at least one active service",
-   "Cadastre pelo menos 1 serviço ativo",
-   "Registe pelo menos 1 serviço ativo",
-   "Agrega al menos un servicio activo",
-   "Añade al menos un servicio activo",
-   "Aggiungi almeno un servizio attivo",
-   "Ajoutez au moins une prestation active",
-   "Füge mindestens eine aktive Leistung hinzu",
-   "En az bir aktif hizmet ekleyin",
-   "Tambahkan minimal satu layanan aktif",
-   "कम से कम एक सक्रिय सेवा जोड़ें",
-   "إضافة خدمة نشطة واحدة على الأقل"
-  ],
-  [
    "bookingSettings.requirements.readyTitle",
    "Booking page checklist: notice title when the link and an active service are set. Shows even while Hours still has its Check chip (a hint, not a block). Same verb as the publish button (publish.action.goOnline). Nothing agrees in gender with her. Max ~35 chars.",
    "Ready to go online",

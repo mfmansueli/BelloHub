@@ -5,14 +5,15 @@
 
 import SwiftUI
 
-/// "New package" (D184): which service, how many sessions, how often, the package price and how that price shows on
-/// her page (Price, From or On request, like a service price). It is information only: nothing is charged and no
-/// balance of paid sessions is kept. When a client books it, her record gets a treatment plan of that many sessions.
-/// Checked while she types by `PackageRules`, the rule that decides on save.
+/// "New package" (D184, canvas P1, P2): which service, how many sessions and how often, then the same price card as a
+/// service (`PriceCard`, D260: the package price first, how it shows on her page in four ways, and the live line
+/// "Clients see: 6 sessions · $900"). It is information only: nothing is charged and no balance of paid sessions is
+/// kept; when a client books it, her record gets a treatment plan of that many sessions (one note says both). Save in
+/// the corner, over the mist. Checked while she types by `PackageRules`, the rule that decides on save.
 ///
 /// Identifiers: `packageEditor.serviceRow` (its list `packageEditor.service.<index>`), `.sessionsStepper`,
-/// `.intervalMenu`, `.priceField`, `.priceModeMenu`, `.duplicateError`, `.priceError`, `.cancelButton`,
-/// `.saveButton`, `.deleteButton`, `.saveError`.
+/// `.intervalMenu`, the price card's `.priceField`, `.priceModeMenu`, `.priceLine`, `.priceError`, `.duplicateError`,
+/// `.cancelButton`, `.saveButton`, `.deleteButton`, `.saveError`.
 struct PackageEditorSheet: View {
     let mode: PackageEditorMode
     let viewModel: ServicesViewModel
@@ -48,13 +49,21 @@ struct PackageEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("packageEditor.saveError")
                     }
                     fields
-                    errors
-                    Text("services.package.priceHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    if issues.contains(.duplicate) {
+                        Text("services.package.duplicate").font(Typography.footnote).foregroundStyle(Palette.coralText)
+                            .accessibilityIdentifier("packageEditor.duplicateError")
+                    }
+                    PriceCard(
+                        amount: .typed($draft.priceText), display: $draft.priceDisplay,
+                        offered: PackageRules.priceDisplayOptions, isNew: mode.package == nil, formatters: formatters,
+                        label: "services.package.price", linePrefix: sessions,
+                        focusesOnAppear: mode.focusesValue, idPrefix: "packageEditor"
+                    )
                     Text(spoken: LocalizedStringResource(
-                        "services.package.planHint",
+                        "services.package.note",
                         defaultValue: """
-                        When a client books it, their record gets a treatment plan of \(draft.sessions) sessions. \
-                        You'll see which one they're on.
+                        Information only: the app doesn't charge or track paid sessions. Whoever books it gets a \
+                        plan of \(draft.sessions) sessions in their record.
                         """
                     ), locale: locale)
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -64,7 +73,8 @@ struct PackageEditorSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.immediately)
-            .background(Palette.bg)
+            .environment(\.isOnMist, true)
+            .background { MistBackdrop() }
             .navigationTitle(Text(mode.package == nil ? "services.package.addTitle" : "services.package.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -108,38 +118,6 @@ struct PackageEditorSheet: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("packageEditor.intervalMenu")
-            // Like the rows around it (bold title, value at the end): the form-field row's 96 pt label column broke
-            // "Package price" onto its own line, with the field under it. The field stays its own element.
-            LabeledValueRow(label: Text("services.package.price"), style: .setting, combines: false) {
-                PriceField(
-                    text: $draft.priceText, label: "services.package.price", prompt: "onb.service.pricePrompt",
-                    isInvalid: issues.contains(.priceInvalid)
-                )
-                .accessibilityIdentifier("packageEditor.priceField")
-            }
-            .frame(minHeight: 56)
-            MenuRow(
-                title: "services.package.onPage", selection: $draft.priceDisplay,
-                value: draft.priceDisplay.label.resolved(in: locale)
-            ) {
-                ForEach(PackageRules.priceDisplayOptions, id: \.self) { display in
-                    Text(display.label.resolved(in: locale)).tag(display)
-                }
-            }
-            .padding(.horizontal, Spacing.md)
-            .accessibilityIdentifier("packageEditor.priceModeMenu")
-        }
-    }
-
-    @ViewBuilder
-    private var errors: some View {
-        if issues.contains(.duplicate) {
-            Text("services.package.duplicate").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("packageEditor.duplicateError")
-        }
-        if issues.contains(.priceInvalid) {
-            Text("services.editor.priceInvalid").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("packageEditor.priceError")
         }
     }
 
@@ -155,7 +133,7 @@ struct PackageEditorSheet: View {
             )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(action: save) { Text("services.package.save") }
+            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
                 .disabled(!issues.isEmpty || isSaving)
                 .accessibilityIdentifier("packageEditor.saveButton")
         }
@@ -167,6 +145,10 @@ struct PackageEditorSheet: View {
             .accessibilityIdentifier("packageEditor.deleteButton")
             .serviceDeletionDialog(
                 $pendingDeletion, viewModel: viewModel, identifier: "packageEditor.deleteConfirmButton",
+                onSwitchOff: { package in
+                    Task { await viewModel.setActiveAsync(false, for: package) }
+                    dismiss()
+                },
                 onConfirm: { package in
                     Task { if await viewModel.delete(package, inEditor: true) { dismiss() } }
                 }
@@ -174,6 +156,12 @@ struct PackageEditorSheet: View {
     }
 
     // MARK: - Text and actions
+
+    /// "6 sessions": what the live line says before the price (P1).
+    private var sessions: String {
+        LocalizedStringResource("services.row.sessions", defaultValue: "\(draft.sessions) sessions")
+            .resolved(in: locale)
+    }
 
     /// "Every week", "Every 2 weeks".
     private func interval(_ weeks: Int) -> String {

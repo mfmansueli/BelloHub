@@ -5,11 +5,11 @@
 
 import XCTest
 
-/// The business catalog: add a service with a contraindication and a patch test, add an add-on, and see both are still
-/// there, with their settings, when she leaves the screen and comes back (the screen reads them from the vault again).
-/// Stage S5, screens 6.1, 6.2 and 6.3. The vault of a UI-test launch is in memory, so a relaunch would start empty;
-/// that the settings survive a real store is proven by the contract tests against SwiftData
-/// (`RepositoryCatalogContractTests`).
+/// The business catalog: add a service with a contraindication and a patch test, add an add-on from the one "Add" menu
+/// (D262), and see both are still there, with their settings, when she leaves the screen and comes back (the screen
+/// reads them from the vault again). Stage S5, screens 6.1, 6.2 and 6.3. The vault of a UI-test launch is in memory, so
+/// a relaunch would start empty; that the settings survive a real store is proven by the contract tests against
+/// SwiftData (`RepositoryCatalogContractTests`).
 @MainActor
 final class ServicesUITests: XCTestCase {
     override func setUp() async throws {
@@ -24,7 +24,7 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "services.row.", containing: "Glow Facial").waitToExist(timeout: 5))
         XCTAssertTrue(app.button(prefix: "services.row.", containing: "Deep Cleansing").exists)
 
-        // A new service with a price, a contraindication and a patch test, from the one "+" menu (D182).
+        // A new service with a price, a contraindication and a patch test, from the one "Add" menu (D182, D262).
         app.tapButton("services.addButton")
         app.tapButton("services.add.service")
         app.type("Brow Lamination", intoField: "serviceEditor.nameField")
@@ -36,7 +36,8 @@ final class ServicesUITests: XCTestCase {
         latex.tap()
         XCTAssertTrue(latex.isSelected, "the option she tapped is ticked")
         app.goBack()
-        XCTAssertTrue(app.element("serviceEditor.contraindication.allergies.latex").waitToExist(timeout: 5))
+        // The choice reads as the row's value (E10).
+        XCTAssertTrue(contraindicationsRow(in: app).label.localizedCaseInsensitiveContains("latex"))
         let patchToggle = app.switches["serviceEditor.patchTestToggle"]
         XCTAssertTrue(app.scrollUntilVisible(patchToggle))
         XCTAssertEqual(patchToggle.value as? String, "0")
@@ -50,32 +51,33 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(brow.label.contains("45"), brow.label)
         XCTAssertFalse(brow.label.contains("Patch test"), brow.label)
 
-        // An add-on, pushed from the services screen.
-        app.tapButton("services.addOnsLink")
-        app.tapAdd(in: "addOns")
+        // An add-on, from the same "Add" menu; it joins the Add-ons block at the end of the list.
+        app.chooseMenuItem(
+            "services.add.addOn", englishLabel: "New add-on", from: "services.addButton",
+            opens: app.textFields["addOnEditor.nameField"]
+        )
         app.type("Hand massage", intoField: "addOnEditor.nameField")
         app.tapButton("addOnEditor.saveButton")
-        XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Hand massage").waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("addOns.preview").label.contains("Hand massage"))
+        let handMassage = app.button(prefix: "addOns.row.", containing: "Hand massage")
+        XCTAssertTrue(app.scrollUntilVisible(handMassage), "the add-on is not in the Add-ons block")
 
         // Away and back: both are read again from the vault, with what she chose.
-        app.goBack()
-        XCTAssertTrue(app.addButton(of: "services").waitToExist(timeout: 5))
         app.goBack()
         XCTAssertTrue(app.buttons["more.servicesRow"].waitToExist(timeout: 5))
         app.tapButton("more.servicesRow")
         let again = app.button(prefix: "services.row.", containing: "Brow Lamination")
         XCTAssertTrue(again.waitToExist(timeout: 5))
         again.tap()
-        XCTAssertTrue(app.element("serviceEditor.contraindication.allergies.latex").waitToExist(timeout: 5))
+        XCTAssertTrue(app.textFields["serviceEditor.priceField"].waitToExist(timeout: 5))
         XCTAssertEqual(app.textFields["serviceEditor.priceField"].value as? String, "45")
+        XCTAssertTrue(app.scrollUntilVisible(contraindicationsRow(in: app)))
+        XCTAssertTrue(contraindicationsRow(in: app).label.localizedCaseInsensitiveContains("latex"))
         let patchAgain = app.switches["serviceEditor.patchTestToggle"]
         XCTAssertTrue(app.scrollUntilVisible(patchAgain))
         XCTAssertEqual(patchAgain.value as? String, "1", "the patch-test setting was kept")
         app.tapButton("serviceEditor.cancelButton")
 
-        app.tapButton("services.addOnsLink")
-        XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Hand massage").waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilVisible(app.button(prefix: "addOns.row.", containing: "Hand massage")))
     }
 
     /// WCAG 2.5.7 (AX-M): a service moves with its long-press menu, no drag and no Edit mode, and the order is kept
@@ -109,8 +111,8 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(waitUntil(swapped), "the order was not kept")
     }
 
-    /// D56: prep, clean-up and processing time live in the service form, are kept, and the processing menus appear
-    /// only while the switch is on.
+    /// D56, E11: prep, clean-up and processing time come into the service form through "Add to service", are kept, and
+    /// the processing menus appear only while the switch is on.
     func testExtraAndProcessingTime() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         app.openBusinessScreen(row: "more.servicesRow")
@@ -118,12 +120,14 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(glow.waitToExist(timeout: 5))
         glow.tap()
 
-        // Extra time is an advanced option: closed until she opens it (routine item 10).
-        XCTAssertFalse(app.buttons["serviceEditor.prepMenu"].exists, "closed while the service has no extra time")
-        let disclosure = app.buttons["serviceEditor.timingDisclosure"]
-        XCTAssertTrue(app.scrollUntilVisible(disclosure))
-        disclosure.tap()
-        XCTAssertTrue(app.buttons["serviceEditor.prepMenu"].waitToExist(timeout: 5))
+        // Only what the service has is drawn: extra time comes in through "Add to service" (E11).
+        XCTAssertFalse(app.buttons["serviceEditor.prepMenu"].exists, "not drawn while the service has no extra time")
+        XCTAssertTrue(app.scrollUntilVisible(app.buttons["serviceEditor.addToMenu"]))
+        app.chooseMenuItem(
+            "serviceEditor.addTo.extraTime", englishLabel: "Extra time", from: "serviceEditor.addToMenu",
+            opens: app.buttons["serviceEditor.prepMenu"]
+        )
+        XCTAssertTrue(app.scrollUntilVisible(app.buttons["serviceEditor.prepMenu"]))
         XCTAssertTrue(app.buttons["serviceEditor.cleanupMenu"].exists)
         XCTAssertFalse(app.buttons["serviceEditor.processingMenu"].exists, "no processing menus while it is off")
         let processing = app.switches["serviceEditor.processingToggle"]
@@ -137,7 +141,7 @@ final class ServicesUITests: XCTestCase {
         let again = app.button(prefix: "services.row.", containing: "Glow Facial")
         XCTAssertTrue(again.waitToExist(timeout: 5))
         again.tap()
-        // A service with extra time opens the section by itself.
+        // A service with extra time draws the section by itself.
         let kept = app.switches["serviceEditor.processingToggle"]
         XCTAssertTrue(app.scrollUntilVisible(kept))
         XCTAssertEqual(kept.value as? String, "1", "the processing time was kept")
@@ -146,6 +150,10 @@ final class ServicesUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private func contraindicationsRow(in app: XCUIApplication) -> XCUIElement {
+        app.buttons["serviceEditor.contraindicationsButton"]
+    }
 
     /// Waits on a condition the element queries cannot express (the rows' order), checking it every tenth of a second.
     private func waitUntil(_ condition: () -> Bool, timeout: TimeInterval = 5) -> Bool {

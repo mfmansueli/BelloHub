@@ -8,9 +8,10 @@ import SwiftUI
 /// The dark card at the top of the booking page settings: her link, a line saying clients need nothing installed, what
 /// the link does right now (online, or only a preview until she goes online), the next step as its one orange button
 /// (the approved board V2-App-Pagina) and Copy and Share. Before she chose an address the next step is to choose it.
-/// While her page cannot go online for lack of a service, it opens Services instead of failing (SET-16); once online,
-/// "View my page" opens it as clients see it (SET-04), and nothing is orange. The card is the prototype's hero, with
-/// the hero palette's text colors, which are measured on its gradient.
+/// "Go online" keeps its words and style and is never disabled (D261): with something missing the screen validates in
+/// place instead of publishing. Under the status, "Not online yet · 1 item missing" and a quiet "See what's missing"
+/// let her look first. Once online, "View my page" opens it as clients see it (SET-04), and nothing is orange. The
+/// card is the prototype's hero, with the hero palette's text colors, which are measured on its gradient.
 struct BookingLinkCard<Destination: View>: View {
     let link: BookingLink?
     let shareMessage: String
@@ -18,9 +19,10 @@ struct BookingLinkCard<Destination: View>: View {
     let state: PublishState
     let onCopy: () -> Void
     let onGoOnline: () -> Void
-    /// True when going online would fail for lack of an active service: the button then opens Services (on the More
-    /// stack, which owns `MoreRoute`).
-    var needsService = false
+    /// How many required items her page still misses before it can go online (`GoOnlineMinimums`); 0 when none.
+    var missingCount = 0
+    /// "See what's missing": shows the missing rows without the attempt; nil where the screen has no list.
+    var onSeeMissing: (() -> Void)?
     @ViewBuilder let chooseAddress: () -> Destination
 
     @State private var showsPage = false
@@ -51,9 +53,14 @@ struct BookingLinkCard<Destination: View>: View {
                         .accessibilityIdentifier("bookingSettings.linkText")
                 }
                 Text("bookingSettings.link.subtitle").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                Text(PublishStatusText.linkStatus(state).localized(in: locale))
+                Text(spoken: PublishStatusText.linkStatus(state, missing: missingCount), locale: locale)
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                     .accessibilityIdentifier(statusIdentifier)
+                if let onSeeMissing, !state.isLive, missingCount > 0 {
+                    Button(action: onSeeMissing) { Text("goOnline.seeMissing") }
+                        .buttonStyle(.belloOnHeroLink)
+                        .accessibilityIdentifier("bookingSettings.seeMissingButton")
+                }
                 buttons
             }
         }
@@ -64,8 +71,6 @@ struct BookingLinkCard<Destination: View>: View {
         if let link {
             if state.isLive {
                 viewPageButton(link)
-            } else if needsService {
-                addServiceButton
             } else {
                 goOnlineButton
             }
@@ -104,12 +109,6 @@ struct BookingLinkCard<Destination: View>: View {
         .buttonStyle(.belloOnHero)
         .accessibilityIdentifier("bookingSettings.viewPageButton")
         .safariCover(isPresented: $showsPage, url: link.url)
-    }
-
-    private var addServiceButton: some View {
-        NavigationLink(value: MoreRoute.services) { Text("bookingSettings.link.addService") }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("bookingSettings.addServiceButton")
     }
 
     private var goOnlineButton: some View {

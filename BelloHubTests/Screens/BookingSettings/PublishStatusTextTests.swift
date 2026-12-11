@@ -50,9 +50,11 @@ struct PublishStatusTextTests {
     @Test("An offline or blocked page says so on the link card, never 'Preview only'")
     func linkAfterGoLive() {
         #expect(link(.stopped) == "Offline. Your link says you're not taking bookings.")
-        #expect(link(.blocked(.needsService)) == "Online, but clients cannot book: no service is switched on.")
+        // Switched off or waiting for a value (D256): the words never claim which, the page's line does.
+        let cantBook = "Online, but clients can't book yet: no service is switched on with a price."
+        #expect(link(.blocked(.needsService)) == cantBook)
         let blocked = PublishStatusText.blocked(.needsService).resolved(in: english)
-        #expect(blocked.contains("no service is switched on"))
+        #expect(blocked.contains("switched on and has a price"))
     }
 
     @Test("The link card says preview until online, and never claims a working link it does not have")
@@ -64,6 +66,16 @@ struct PublishStatusTextTests {
         #expect(link(.publishing(wasOnline: true)) == "Updating your page…")
         #expect(link(.error(.offline, wasOnline: true)) == "Online, but your latest changes are not on the page yet.")
         #expect(!link(.notOnline).hasPrefix("Online"))
+    }
+
+    @Test("Before going online the link card counts what is missing; once online it never does (D261)")
+    func linkCountsMissing() {
+        let one = PublishStatusText.linkStatus(.notOnline, missing: 1).resolved(in: english)
+        let two = PublishStatusText.linkStatus(.notOnline, missing: 2).resolved(in: english)
+        #expect(one == "Not online yet · 1 item missing")
+        #expect(two == "Not online yet · 2 items missing")
+        #expect(PublishStatusText.linkStatus(.online, missing: 2).resolved(in: english) == link(.online))
+        #expect(PublishStatusText.linkStatus(.stopped, missing: 2).resolved(in: english) == link(.stopped))
     }
 
     @Test("Every failure has its own sentence in every language, with no placeholder left")

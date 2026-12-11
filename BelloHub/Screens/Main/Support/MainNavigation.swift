@@ -29,6 +29,9 @@ final class MainNavigation {
     /// Language and region should scroll to its time zone row (the time-zone notice, D215); the screen clears it once
     /// it has.
     var languageRegionShowsTimeZone = false
+    /// Booking page should open on "Before going online" with the missing rows lit (Home's "See what's missing", Quick
+    /// access's Go online and "See what's missing", D261); the screen clears it once it has shown it.
+    var bookingPageReveal: MissingReveal?
     /// A day for Calendar to show, set by a screen of another tab (This week's day rows, WORK-21); Calendar clears it
     /// once it is shown.
     var calendarDay: Date?

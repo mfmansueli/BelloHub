@@ -72,9 +72,11 @@ struct BookingSettingsAgendaHelpTests {
 
     @Test("The preview uses her services: the longest by default, the one she picks after")
     func previewUsesServices() async throws {
-        let haircut = Service(name: "Haircut", durationMinutes: 30)
-        let color = Service(name: "Color", durationMinutes: 120, position: 1)
-        let (model, _) = try await makeModel(services: [haircut, color])
+        let haircut = Service(name: "Haircut", durationMinutes: 30, priceAmount: 40)
+        let color = Service(name: "Color", durationMinutes: 120, priceAmount: 150, position: 1)
+        // Waiting for its value: not on her page, so not previewed (D256).
+        let lamination = Service(name: "Lamination", durationMinutes: 180, position: 2)
+        let (model, _) = try await makeModel(services: [haircut, color, lamination])
 
         #expect(model.previewableServices.map(\.name) == ["Haircut", "Color"])
         #expect(model.slotPreview?.serviceName == "Color")

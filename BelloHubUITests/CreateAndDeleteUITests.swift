@@ -57,13 +57,12 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.tapButton("serviceEditor.cancelButton")
         dismissDiscardIfAsked(app)
 
-        // Gone everywhere: the Categories screen of Services no longer has it.
-        let categoriesLink = app.buttons["services.categoriesLink"]
-        XCTAssertTrue(app.scrollUntilVisible(categoriesLink))
-        categoriesLink.tap()
-        XCTAssertTrue(app.element("serviceCategories.list").waitToExist(timeout: 5)
-            || app.element("serviceCategories.empty").waitToExist(timeout: 5))
-        XCTAssertFalse(app.button(prefix: "serviceCategories.", containing: "Lash Lift UI").exists)
+        // Gone everywhere: the Services list has no block for it.
+        XCTAssertTrue(glow.waitToExist(timeout: 5))
+        let block = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "services.block.", "Lash Lift UI"
+        )).firstMatch
+        XCTAssertFalse(block.exists, "the deleted category still has a block")
     }
 
     func testAServiceIsCreatedAndDeletedFromNewAppointment() {

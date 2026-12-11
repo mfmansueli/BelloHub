@@ -686,7 +686,7 @@ res: {
   answered: boolean;                  // an answer already arrived (one per link)
   answeredAt?: Instant;               // P9 (W8b, D254): when it arrived, a time only
   content: { kind: "custom"; form: PublicFormWire }                                  // the version published into the link
-         | { kind: "health"; formVersion: number; template: object };              // her CURRENT health form
+         | { kind: "health"; formVersion: number; template: object; update?: true }; // her CURRENT health form; update: asks what changed (W9)
 }
 ```
 `PublicFormWire` is the app's `PublicForm` JSON: `{ formID: Uuid; version: number; title: string /* ≤ 80 */;
@@ -1040,7 +1040,8 @@ data is deleted in every case**; the app may tell her to revoke in Settings when
 ### 6.8 Form links (FORMS-B, D132)
 
 ```ts
-createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */ }
+createFormLink: req { linkId: Uuid; form?: PublicFormWire /* 5.20; absent = her health form */;
+                      update?: true /* health only, W9 D253 option 3: the client gave one before */ }
                 res { url: string /* <web>/f/<token> */; expiresAt: Instant /* made + 30 days */ }
 cancelFormLink: req { linkId: Uuid }   res { ok: true }
 getFormLinkOpens: req { linkIds: Uuid[] /* 1 to 100 */ }   res { links: { linkId: Uuid; openedAt: Instant }[] }

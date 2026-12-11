@@ -96,6 +96,13 @@ struct HomeCardsSnapshotTests {
                 HomePageOfflineCard(step: .needsLink, onGoOnline: {}, onOpenBookingPage: {})
             }
             .state("failed") { _ in HomePageOfflineCard(step: .failed, onGoOnline: {}, onOpenBookingPage: {}) }
+            .state("set prices") { _ in HomePageOfflineCard(step: .setPrices, onGoOnline: {}, onOpenBookingPage: {}) }
+            .state("two missing") { _ in
+                HomePageOfflineCard(
+                    step: .incomplete(HomePageOffer.Missing(items: [.place, .hours], mode: .studio, servicesGap: nil)),
+                    onGoOnline: {}, onOpenBookingPage: {}
+                )
+            }
             .sweep()
     }
 

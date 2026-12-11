@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "onb.services.laterNote",
+   "Setup, Services step (canvas O1, D259): one calm footnote at the end of the list, above Continue. The setup asks no price; she sets prices and the rest of each service later on the Services screen of the app ('Services' is that screen's title). Not a warning: neutral tone.",
+   "You can adjust prices and details later, in Services.",
+   "Valores e detalhes você ajusta depois, em Serviços.",
+   "Pode ajustar preços e detalhes depois, em Serviços.",
+   "Los precios y detalles los ajustas después, en Servicios.",
+   "Los precios y los detalles los ajustas después, en Servicios.",
+   "Prezzi e dettagli li sistemi dopo, in Servizi.",
+   "Vous pourrez ajuster les prix et les détails plus tard, dans Prestations.",
+   "Preise und Details kannst du später unter Leistungen anpassen.",
+   "Fiyatları ve ayrıntıları daha sonra Hizmetler’de ayarlayabilirsiniz.",
+   "Harga dan detail bisa kamu atur nanti, di Layanan.",
+   "कीमतें और बाकी जानकारी आप बाद में सेवाएँ में बदल सकते हैं।",
+   "يمكن ضبط الأسعار والتفاصيل لاحقًا من الخدمات."
+  ],
+  [
+   "onb.service.laterNote",
+   "Setup, the service sheet (add or edit a service, canvas O3, D259): one footnote under name, duration and category. Price, recommended follow-up, before-and-after photos and aftercare are not asked here; she adjusts them later on the Services screen ('Services' is that screen's title). Neutral tone.",
+   "You can adjust the price, follow-up, photos and aftercare later, in Services.",
+   "Valor, retorno, fotos e cuidados você ajusta depois, em Serviços.",
+   "Pode ajustar o preço, o seguimento, as fotos e os cuidados depois, em Serviços.",
+   "El precio, el seguimiento, las fotos y los cuidados los ajustas después, en Servicios.",
+   "El precio, el seguimiento, las fotos y los cuidados los ajustas después, en Servicios.",
+   "Prezzo, richiamo, foto e indicazioni post-trattamento li sistemi dopo, in Servizi.",
+   "Vous pourrez ajuster le prix, le suivi, les photos et les conseils après-soin plus tard, dans Prestations.",
+   "Preis, Folgetermin, Fotos und Nachsorge kannst du später unter Leistungen anpassen.",
+   "Fiyatı, takibi, fotoğrafları ve bakım önerilerini daha sonra Hizmetler’de ayarlayabilirsiniz.",
+   "Harga, tindak lanjut, foto, dan perawatan lanjutan bisa kamu atur nanti, di Layanan.",
+   "कीमत, फ़ॉलो-अप, फ़ोटो और ट्रीटमेंट के बाद की देखभाल आप बाद में सेवाएँ में बदल सकते हैं।",
+   "يمكن ضبط السعر والمتابعة والصور والعناية اللاحقة لاحقًا من الخدمات."
+  ]
+ ]
+}

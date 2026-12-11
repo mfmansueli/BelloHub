@@ -80,12 +80,23 @@ struct ClientModeConsentView: View {
         }
     }
 
-    @ViewBuilder
+    /// The ticks she signs for sit together in one card at body size (F9e, #14): the act is no longer the smallest
+    /// text on the screen.
     private func choices(_ consent: FormConsentText) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            ticks(consent)
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
+        .belloCard()
+    }
+
+    @ViewBuilder
+    private func ticks(_ consent: FormConsentText) -> some View {
         TickBoxRow(
             text: Text("clientMode.agree"),
             isOn: Binding { viewModel.consentState.agrees } set: { viewModel.setAgrees($0) },
-            identifier: "clientMode.agree"
+            identifier: "clientMode.agree", isProminent: true
         )
         if let imageUse = consent.imageUse {
             TickBoxRow(
@@ -93,7 +104,7 @@ struct ClientModeConsentView: View {
                     "clientMode.imageUse", defaultValue: "\(imageUse) (optional)"
                 ), locale: locale),
                 isOn: Binding { viewModel.consentState.allowsImageUse } set: { viewModel.setAllowsImageUse($0) },
-                identifier: "clientMode.imageUse"
+                identifier: "clientMode.imageUse", isProminent: true
             )
         }
     }

@@ -13,6 +13,9 @@ struct HealthFormNextStepCard: View {
     let firstName: String
     /// "bookingRequest" or "clientProfile": the identifiers' prefix.
     let identifierPrefix: String
+    /// Send is the screen's one primary action where nothing else holds it (the accepted request, #17); on the record
+    /// "Schedule" holds it, so Send stays secondary there.
+    var isPrimary = false
     let onSend: () -> Void
     let onLater: () -> Void
 
@@ -37,7 +40,7 @@ struct HealthFormNextStepCard: View {
                 Button(action: onSend) {
                     Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
                 }
-                .buttonStyle(.belloSecondary)
+                .buttonStyle(isPrimary ? .belloPrimary : .belloSecondary)
                 .accessibilityIdentifier("\(identifierPrefix).healthFormNext.send")
                 Button(action: onLater) { Text("healthFormNext.later") }
                     .buttonStyle(.belloTertiary)

@@ -47,38 +47,6 @@
    "غير متصلة. يُظهر رابطك أنه لا يتم قبول مواعيد حاليًا."
   ],
   [
-   "publish.status.blocked",
-   "Link card status: the page is online but takes no bookings because no service is switched on.",
-   "Online, but clients cannot book: no service is switched on.",
-   "Online, mas ninguém consegue agendar: nenhum serviço está ativo.",
-   "Online, mas ninguém consegue marcar: nenhum serviço está ativo.",
-   "En línea, pero nadie puede reservar: ningún servicio está activo.",
-   "Publicada, pero nadie puede reservar: ningún servicio está activo.",
-   "Online, ma nessuno può prenotare: nessun servizio è attivo.",
-   "En ligne, mais personne ne peut réserver : aucun service n’est activé.",
-   "Online, aber niemand kann buchen: Keine Leistung ist aktiv.",
-   "Çevrimiçi, ancak kimse randevu alamıyor: Etkin hizmet yok.",
-   "Online, tapi belum bisa dipesan: tidak ada layanan yang aktif.",
-   "ऑनलाइन है, लेकिन कोई बुक नहीं कर सकता: कोई सेवा चालू नहीं है।",
-   "متصلة، لكن لا يمكن الحجز: لا توجد خدمة مفعّلة."
-  ],
-  [
-   "publish.blocked.needsService",
-   "Booking page notice: the page is live but takes no bookings because every service is switched off; the button below opens Services.",
-   "Online, but no service is switched on, so clients can't book.",
-   "No ar, mas sem serviço ativo, ninguém consegue agendar.",
-   "Online, mas sem serviço ativo ninguém consegue marcar.",
-   "En línea, pero sin servicios activos nadie puede reservar.",
-   "Publicada, pero sin servicios activos nadie puede reservar.",
-   "Online, ma senza servizi attivi nessuno può prenotare.",
-   "En ligne, mais sans prestation activée, personne ne peut réserver.",
-   "Online, aber ohne aktive Leistung kann niemand buchen.",
-   "Çevrimiçi, ama etkin hizmet olmadığı için kimse randevu alamaz.",
-   "Online, tapi tanpa layanan aktif tidak ada yang bisa memesan.",
-   "पेज ऑनलाइन है, पर कोई सेवा चालू नहीं, इसलिए कोई बुक नहीं कर सकता।",
-   "الصفحة متصلة، لكن لا توجد خدمة مفعّلة فلا يمكن الحجز."
-  ],
-  [
    "appointment.moveRefused.title",
    "Visit detail notice title: the booking site refused the move she made to this link visit.",
    "The new time was not saved",

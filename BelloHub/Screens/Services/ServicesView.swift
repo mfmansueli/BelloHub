@@ -18,7 +18,7 @@ struct ServicesView: View {
 
     var body: some View {
         ServicesContentView(
-            repository: vault.repository, profile: profile, locale: locale,
+            repository: vault.repository, catalog: vault.repository, profile: profile, locale: locale,
             waitlist: { [inbox] in inbox?.snapshot.waitlist ?? [] }, toasts: toasts, merger: vault.repository
         )
     }

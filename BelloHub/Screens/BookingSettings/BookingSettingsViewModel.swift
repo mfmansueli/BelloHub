@@ -31,6 +31,14 @@ final class BookingSettingsViewModel {
     private(set) var hasReadServices = false
     /// The service the preview shows; nil is her longest active service.
     var previewServiceID: UUID?
+    /// The rows of "Before going online" a Go online (or "See what's missing") lit (D261); empty when none is.
+    var litItems: Set<BookingReadiness.Item> = []
+    /// The warning line above the list ("1 item missing to go online"), after a Go online that found something
+    /// missing. It stays while something is missing, where she is looking; "See what's missing" does not show it.
+    var showsMissingLine = false
+    /// Puts the outline out after `litDuration` (`+Readiness`).
+    var litTask: Task<Void, Never>?
+    let litDuration: Duration
 
     let displayName: String
     let businessName: String
@@ -62,6 +70,7 @@ final class BookingSettingsViewModel {
         clipboard: any ClipboardWriting = SystemClipboard(),
         baseURL: URL = BookingLink.defaultBaseURL,
         copiedDuration: Duration = .seconds(2),
+        litDuration: Duration = .seconds(2),
         toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -73,6 +82,7 @@ final class BookingSettingsViewModel {
         self.clipboard = clipboard
         self.baseURL = baseURL
         self.copiedDuration = copiedDuration
+        self.litDuration = litDuration
         self.now = now
         displayName = profile?.displayName ?? ""
         businessName = profile?.businessName ?? ""
@@ -130,18 +140,8 @@ final class BookingSettingsViewModel {
         return BusinessLocationFormat.isComplete(location)
     }
 
-    var hasActiveServices: Bool {
-        services.contains(where: \.isActive)
-    }
-
     /// Her hours are still the suggested starter week: nothing she chose (BS-18).
     var hoursAreStarter: Bool { service.isStarterAvailability }
-
-    /// Going online would fail for lack of an active service, so the link card opens Services instead (SET-16). Only
-    /// once the services were read: before that the card keeps "Go online".
-    var needsServiceToGoOnline: Bool {
-        hasReadServices && setup.slug != nil && !hasActiveServices
-    }
 
     /// Every required item is there (`GoOnlineMinimums`, D215).
     var isReadyToGoOnline: Bool {
@@ -162,9 +162,9 @@ final class BookingSettingsViewModel {
 
     // MARK: - Preview and suggestions (routine item 10)
 
-    /// Her active services, in her order, for the preview's service menu.
+    /// The services her page lists (`ServiceValue.isListed`, D256), in her order, for the preview's service menu.
     var previewableServices: [Service] {
-        services.filter(\.isActive).sorted { $0.position < $1.position }
+        services.filter(ServiceValue.isListed).sorted { $0.position < $1.position }
     }
 
     /// The sample day of "What clients see", from her current settings: recomputed on every change, on the phone.

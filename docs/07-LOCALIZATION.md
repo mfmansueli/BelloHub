@@ -1577,6 +1577,102 @@ and on a tr form line without *doldur*. The web style check now also reads the l
 which is how the es times and the ar hint were caught. No native person has reviewed these texts; every one stays
 `needs_review`.
 
+### 4.27 Services: going online and Set prices (LANG-59, copywriter, decided 2026-12-10)
+
+**LANG-59: the copy pass over the services build (D256 to D262).** Batches `w10-services-booking.json` and
+`services-onboarding.json`, with the rows of `w10-services-editor.json` and `s5-services.json` that must read the same.
+
+- **pt-BR *colocar*, not *definir*, for prices** (the canvas flag): *Colocar valores* (the Home button, the Services
+  invitation and the sheet's title), *Coloque os valores…*; it is how she says it ("já colocou os valores?") and the
+  editor already says *quando você colocar o valor*. *Definir* stays for a duration and a day. pt-PT keeps *Definir preços*.
+- ***opcional*** stays in the private price's label: the app's form word (28 rows), shorter than *se quiser*.
+- **The client stays plural** (*Os clientes veem*, LANG-01); never *A cliente vê*. *Como aparece na sua página* stays
+  as the picker's label; *Na sua página: %@* is the add-on's line.
+- **A quoted control quotes the control**: the Set prices footnote names the picker option of
+  `services.priceCard.mode.onRequest` (en *On request*, pt *Sob consulta*, es *Bajo consulta*, de *Auf Anfrage*).
+- **The list of what is missing (`goOnline.missing.*`) fits both frames** (`home.pageOffline.missing`,
+  `bookingSettings.live.needs`): nothing before the slot needs a contraction or a case. pt *Ainda falta na sua página:
+  %@.*, it *Alla tua pagina manca ancora: %@.*, hi *…अभी यह बाकी है: %@।*; de nouns in the nominative (*dein Name*,
+  *dein Link*); id *tautanmu*; hi hours *आपके काम के घंटे*; ar *منطقة الخدمة* (no second-person imperfect).
+- **A count of missing items is steps where *element* sounds technical**: es *paso(s)*, it *passaggio/passaggi*, fr
+  *étape(s)*; ar avoids number agreement with *العناصر الناقصة: %lld*.
+- **A live page that takes no bookings**: the link card keeps a reason true of both causes (*Online, but clients can't
+  book yet: no service is switched on with a price*), because Quick access shows nothing else; on Booking page the line
+  under it gives the one way out (*Clients can't book until you switch on a service*) without saying "Online" again.
+- **A switched-off service is *Desativado / ativar*** in pt-BR (never *desligado*), and ar *غير مفعّلة* (§4.7) in the
+  row, the badge and the readiness lines. hi duration is *अवधि* (LANG-50) and the price *कीमत* without nukta; the amber
+  chip is *कीमत बाकी*. de imperatives keep the -e (*Lege … fest*, *passe … an*); de saved is *gespeichert*.
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.28 Services build, native pass (LANG-60, translator, decided 2026-12-10)
+
+**LANG-60: the native pass over the services build** (`w10-services-booking.json`, `w10-services-editor.json`,
+`services-onboarding.json`, and the `s5-services.json` rows that say the same thing). It settles the two questions
+the copy pass (§4.27) left open.
+
+- **One on-request term per language, in four places**: the picker option (`services.priceCard.mode.onRequest`), her
+  list's price line (`services.price.onRequest`), the Set prices footnote that quotes it, and the line that says what
+  clients see (`services.priceCard.onRequest`), which says what the booking page's `price.onRequest` (web) says.
+  es-MX and es: *Bajo consulta* / *Precio bajo consulta*; it stands alone as a menu option and in a price column, and
+  runs parallel to pt *Sob consulta* (*Precio a consultar* was the page's word only). tr: *Talep üzerine* / *Fiyat talep
+  üzerine* (*Sorunuz üzerine* spoke to the wrong person; the page's *Fiyat sorulur* was a third form). pt-BR: the page
+  says *Valor sob consulta*, the app's word for her price.
+- **ar switching a service off is *إلغاء التفعيل***: one root with *تفعيل* and the state *غير مفعّلة* (§4.7); *إيقاف*
+  pairs with *متوقفة*, which §4.27 retired. The swipe action, the delete dialog's *إلغاء التفعيل بدلًا من الحذف*, the
+  form's hint (*عند إلغاء التفعيل…*) and the delete message (*يمكن إلغاء تفعيلها*) follow; *لإيقاف تقديمها* (to stop
+  offering it) stays, because it is not the switch. Services and add-ons only (they share the key): fields, links, plans
+  and the page keep their own verbs until a pass decides them.
+- **es frame without agreement**: *Tu página aún necesita %@.* The verb agrees with the page, so one item, a plural item
+  (*los precios de tus servicios*) and a list all fit; *A tu página aún le falta* broke on the plural.
+- **The count names what it counts**: id *Atur harga %lld layanan lainnya*, hi *बाकी %lld सेवा की कीमत / सेवाओं की
+  कीमतें*.
+- **tr *aç* is the switch** (*Aç* switches a service on), so the footnote says *Hizmete dokunup* (tap the service), never
+  *Hizmeti açın*. The Home line names the button's verb: *Sonra çevrimiçi olmanız yeterli* (button *Çevrimiçi ol*).
+- es-MX clients *reservan* (glossary "booking"), never *agendan*; de hours are *deine Arbeitszeiten*, the screen's word;
+  it *finché non c’è un servizio attivo con un prezzo*.
+- fr and it write the typographic apostrophe, and fr the no-break space before *: ? ! ;* and inside « », in every key of
+  the three batches (LANG-21, LANG-38).
+
+`LANG60_KEYS` rules in scripts/check-strings.py check the fr and it typography, es-MX *agendar* and ar *إيقاف* on the
+service switch; two `SAME_VERB` pairs hold the on-request option inside the other three keys and the *No price* chip
+inside Set prices' intro, in every localization. No native person has reviewed these texts; every one stays
+`needs_review`.
+
+### 4.29 Forms fix batch (LANG-61, copywriter and translator, decided 2026-12-11)
+
+The copy and native pass over `w10-forms-fix.json` and the web key `cl4.whatChanged` (D253, D263 to D265). English
+master first.
+
+- **True in every case**: the health form's line in client mode shows whether or not the client answered before, so it
+  says *Free · opens with the last answers, if any* (ar *مجانية*, agreeing with *استمارة*, as `formSend.choice.free`).
+- **One sentence under the Send list**: *The message opens in the client's chat, ready to send or change.* (COPY-1);
+  the other languages say *the chat* and never name a gendered client.
+- **"Before you start" inside a sentence** is quoted in every language but en, as `clientForm.note.footer`: pt
+  *“Antes de começar”*, es and it *«…»*, fr *« … »* with no-break spaces, de *bei „Vor dem Start“*, tr *“Başlamadan önce”
+  ekranında* (a quoted label takes its noun, LANG-56), hi *“शुरू करने से पहले” में*.
+- **The scan is the app's word**: pt-BR *papel escaneado*, pt-PT *Fotografia … digitalização* (LANG-56), fr
+  *numérisation*, ar *مسح ضوئي*.
+- **The Send list headers** follow `formSend.all`: hi *दूसरे / दूसरी*, id *… lain*.
+- **The web line speaks to the client** as its page does: de *Antworten Sie … wie es Ihnen heute geht*, id *keadaan
+  Anda*, ar *يُرجى الإجابة بحسب حالتك اليوم، ليظهر لدى {name} ما تغيّر* (no imperative, no verb agreeing with the name,
+  COPY-01, LANG-58); it and fr keep the straight apostrophe of the other `cl4` keys on the page.
+
+**The translator's native pass (LANG-61, 2026-12-11)** read the ten strings in all fourteen localizations and kept the
+address forms (pro: pt-BR *você*, pt-PT without *você*, es/it *tu*, fr *vous*, de *du*, tr *siz*, id *kamu*, hi *आप*,
+ar neutral; the web line: the client's polite form) and the ungendered client. It changed:
+
+- **The message is edited with the app's own verb** (Quick replies, `quickReplies` hints): pt-BR and pt-PT *pronta
+  para / a enviar ou editar*, es-MX and es *listo para enviar o editar*, de *fertig zum Senden oder Bearbeiten*, tr
+  *gönderebilir ya da düzenleyebilirsiniz*; it *modificare*, fr *modifié*, id *diubah*, hi *बदलने*, ar *التعديل* already
+  were.
+- id *Dianggap sudah ditandatangani* (counts as; *dihitung* is arithmetic) and *Bukan salah satu persetujuanmu* (a bare
+  *milikmu* reads translated).
+- es-MX *se convierte en formulario o consentimiento*, as es: *se vuelve* wants an article before a bare noun.
+
+`LANG61_KEYS` rules in scripts/check-strings.py check the fr and it typography of the nine app keys, the edit verb of
+the Send note and the id *Dianggap*. No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

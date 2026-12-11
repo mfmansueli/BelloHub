@@ -560,7 +560,7 @@ export interface WireFormLinkContext {
   readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
-    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>> }
+    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>>; readonly update?: true }
     | { readonly kind: 'consent'; readonly consent: PublicConsent };
 }
 
@@ -724,7 +724,8 @@ export interface FormLinkContext {
   readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
-    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[] }
+    /** W9 (D253 option 3): `update`, the client gave a health form before: the page asks what changed. */
+    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[]; readonly update?: true }
     | { readonly kind: 'consent'; readonly consent: PublicConsent };
 }
 

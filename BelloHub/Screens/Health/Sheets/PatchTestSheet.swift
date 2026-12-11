@@ -87,8 +87,8 @@ struct PatchTestSheet: View {
         )
     }
 
-    /// "Check later" and three results, none chosen for her (CLI-05): a segmented control with no segment on until she
-    /// picks one. "Check later" says when the test is ready: that time, not the reminder's, which quiet hours can move
+    /// "Check later" and three results: a new test starts on "Check later" (#23), never on a result she did not pick
+    /// (CLI-05). "Check later" says when the test is ready: that time, not the reminder's, which quiet hours can move
     /// and which needs notifications on.
     private var resultPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {

@@ -71,6 +71,7 @@ export const createFormLink = defineUseCase({
         ...(input.consent === undefined ? {} : { consent: input.consent }),
         formVersion,
         ...(input.visit ? { visit: { startsAt: ts(Date.parse(input.visit.startsAt)), timeZone: input.visit.timeZone } } : {}),
+        ...(kind === 'health' && input.update ? { update: true as const } : {}),
         ...(slots.photos > 0 ? { photoSlots: slots.photos } : {}),
         ...(slots.files > 0 ? { fileSlots: slots.files } : {}),
         createdAt: ts(now),

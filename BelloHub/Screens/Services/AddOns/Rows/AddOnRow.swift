@@ -5,58 +5,39 @@
 
 import SwiftUI
 
-/// One add-on in the list: the extra time and price under its name, and the switch that offers it to clients. Two
-/// controls in one row (the area that opens the add-on, and the switch), so the row is not one combined element; the
-/// switch is named after the add-on so VoiceOver says what it turns on.
+/// One add-on in the Add-ons block of Services (canvas L12): its name, then "+15 min · +$25 · with Brows" (what her
+/// page shows, `AddOnLine`), and a grey line when it is switched off. One element for VoiceOver; the caller makes it
+/// the button that opens the add-on and gives it the swipe and the long-press menu (switch off or on, delete, move).
 struct AddOnRow: View {
     let addOn: AddOn
+    /// What "Shows with" names (`AddOnRules.showsWithNames`); empty for every service.
+    let showsWith: [String]
     let formatters: Formatters
-    let onEdit: () -> Void
-    let onToggle: (Bool) -> Void
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Beside each other, and at the accessibility sizes the switch under the words, as `ToggleRow` does (D139n):
-    /// a long name beside the switch broke inside a word at AX3.
-    private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-            : AnyLayout(HStackLayout(spacing: Spacing.row))
-    }
 
     var body: some View {
-        layout {
-            Button(action: onEdit) {
-                HStack(spacing: Spacing.row) {
-                    IconTile(icon: .sparkle, area: .rest)
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: addOn.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.vertical, Spacing.sm)
-                .frame(minHeight: 56)
-                .contentShape(Rectangle())
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(verbatim: addOn.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+            if !addOn.isOffered {
+                Text("addOns.row.off").font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .buttonStyle(.belloRow)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(Text("addOns.row.hint"))
-            .accessibilityIdentifier("addOns.row.\(addOn.id.uuidString)")
-            Toggle(isOn: Binding(get: { addOn.isOffered }, set: { onToggle($0) })) { Text(verbatim: addOn.name) }
-                .labelsHidden()
-                .tint(Palette.sage)
-                .accessibilityLabel(Text(verbatim: addOn.name))
-                .accessibilityIdentifier("addOns.toggle.\(addOn.id.uuidString)")
         }
+        .padding(.vertical, Spacing.row)
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 
-    /// "+15 min · R$20", or just the time when there is no price.
     private var details: String {
-        let extra = String(localized: LocalizedStringResource(
-            "addOns.row.extra", defaultValue: "+\(formatters.minutes(addOn.minutes))"
-        ).localized(in: locale))
-        return [extra, addOn.priceAmount.map(formatters.money)].compactMap { $0 }.joined(separator: " · ")
+        AddOnLine.details(
+            minutes: addOn.minutes, price: addOn.priceAmount, showsWith: showsWith, formatters: formatters
+        )
+        .joined(separator: " · ")
     }
 }

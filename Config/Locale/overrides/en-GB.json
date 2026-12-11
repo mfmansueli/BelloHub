@@ -39,7 +39,6 @@
   "one": "%lld person on your waiting list asked for it and stays on the list.",
   "other": "%lld people on your waiting list asked for it and stay on the list."
  },
- "services.timing.example": "Example: a 75-min colour with 30 min of processing fits a 20-min fringe cut.",
  "tags.duplicates.message": "The first copy of each stays, with its colour. Clients tagged with any copy keep the tag.",
  "tags.editor.color": "Colour",
  "toast.waitlist.removeFailed": "Couldn't remove them from the waiting list",

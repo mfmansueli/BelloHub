@@ -5,9 +5,10 @@
 
 import Foundation
 
-/// The rows of the Categories screen and her `categoryOrder` (D182). The blocks of the Services list and the booking
-/// page come from `ServiceCategoryBlocks`, which leaves out a category no service uses yet; this screen keeps such a
-/// category in its place, so one she just made waits for its first service. Every name is compared by
+/// Her categories and her `categoryOrder` (D182, D262): the names the Services list arranges with each block's "···"
+/// menu and the editor's category list. The blocks of the Services list and the booking page come from
+/// `ServiceCategoryBlocks`, which leaves out a category no service uses yet; these names keep such a category in its
+/// place, so one she just made waits for its first service as an empty block (L12). Every name is compared by
 /// `ServiceCategoryBlocks.key`. Pure: `ServicesViewModel` stores what these return.
 enum CategoryOrderRules {
     /// Her categories in order: the ones in `order` first (spelled as her services spell them, an empty one as she
@@ -23,11 +24,6 @@ enum CategoryOrderRules {
         return names + used.filter { name in
             !names.contains { ServiceCategoryBlocks.key($0) == ServiceCategoryBlocks.key(name) }
         }
-    }
-
-    /// The order after a drag. `source` and `destination` follow SwiftUI's `onMove` over `names`.
-    static func moving(_ names: [String], from source: IndexSet, to destination: Int) -> [String] {
-        names.movingElements(at: source, to: destination)
     }
 
     /// `names` with a new category at the end; nil when the name is empty or one of them already.
@@ -46,6 +42,18 @@ enum CategoryOrderRules {
         }
         if joins { return removing(category, from: names) }
         return names.map { ServiceCategoryBlocks.key($0) == ServiceCategoryBlocks.key(category) ? newName : $0 }
+    }
+
+    /// `names` after the "···" menu moved `category` one place (`offset` -1 up, +1 down, L10); nil when it cannot go
+    /// there (already first or last, or not one of them), so the menu greys that step out.
+    static func moving(_ category: String, by offset: Int, in names: [String]) -> [String]? {
+        let key = ServiceCategoryBlocks.key(category)
+        guard let index = names.firstIndex(where: { ServiceCategoryBlocks.key($0) == key }) else { return nil }
+        let target = index + offset
+        guard offset != 0, names.indices.contains(target) else { return nil }
+        var moved = names
+        moved.swapAt(index, target)
+        return moved
     }
 
     static func removing(_ category: String, from names: [String]) -> [String] {

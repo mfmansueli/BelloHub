@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// One service of the setup's list: a tap chooses it or not, and a chosen one shows a pencil that edits its name, time
-/// and price. The pencil is its own button over the card's end (VoiceOver reads "Edit, Haircut"), so the row and the
+/// and category. The pencil is its own button over the card's end (VoiceOver reads "Edit, Haircut"), so the row and the
 /// pencil never take each other's touch.
 struct ServiceChoiceRow: View {
     let row: OnboardingServiceRow
@@ -45,11 +45,10 @@ struct ServiceChoiceRow: View {
         .accessibilityIdentifier("onboarding.services.edit.\(row.id)")
     }
 
-    /// "90 min", "R$ 150,00 · 105 min", "6 options" for a service with options (canvas servicos-2026-12: "6 áreas"),
-    /// and for hers "Your service · R$ 120,00 · 60 min".
+    /// "90 min", or "6 options" for a service with options (canvas servicos-2026-12: "6 áreas"), and for hers
+    /// "Your service · 60 min". Never a price: the setup asks none (canvas O1, D259).
     private var subtitle: Text {
         var parts: [String] = []
-        if let price = row.service.priceAmount { parts.append(formatters.money(price)) }
         if let count = row.service.options?.count, count > 0 {
             parts.append(LocalizedStringResource("onb.services.options \(count)").resolved(in: locale))
         } else {

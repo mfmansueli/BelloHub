@@ -20,6 +20,8 @@ struct HomeContentView: View {
     @State private var showsQuickAccess = false
     /// "See plans" on the free-registration card (FT-12).
     @State private var showsPlan = false
+    /// "Set prices" on the page card (H2, D261).
+    @State private var showsSetPrices = false
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
     @Namespace private var rotorSpace
@@ -40,7 +42,8 @@ struct HomeContentView: View {
                     HomeNoticeLine(
                         hoursFailed: viewModel.hoursFailed, page: offer?.pageStep, formatters: formatters,
                         now: context.date, onRetry: viewModel.retry, onGoOnline: viewModel.goOnline,
-                        onOpenBookingPage: openBookingPage
+                        onOpenBookingPage: openBookingPage, onSetPrices: { showsSetPrices = true },
+                        onSeeMissing: openMissing
                     )
                     day(now: context.date, offer: offer)
                 }
@@ -62,6 +65,7 @@ struct HomeContentView: View {
         .treatmentFlow(item: $visitFlow)
         .belloSheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
         .belloSheet(isPresented: $showsPlan) { PaywallSheet(door: .plan) }
+        .belloSheet(isPresented: $showsSetPrices) { SetPricesView() }
         .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }
@@ -222,5 +226,11 @@ private extension HomeContentView {
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
     func openBookingPage() {
         navigation?.openMore(QuickAccessItem.bookingPage.path)
+    }
+
+    /// "See what's missing" (H2): Booking page, on its list with the missing rows lit (D261).
+    func openMissing() {
+        navigation?.bookingPageReveal = MissingReveal(warns: true)
+        openBookingPage()
     }
 }

@@ -9,10 +9,11 @@ import Foundation
 import SwiftData
 import Testing
 
-/// M1 for the services and the setup: a workspace and an unfinished setup written by the app before the services by
-/// country open in this one with nothing changed. The texts were printed by that version's own code (a70b504d, the
-/// types, `VaultCoding` and `OnboardingProgress`), not by today's types, so a renamed or lost field fails here.
-@Suite("Upgrade of the services and the unfinished setup", .serialized)
+/// M1 for the services: a workspace written by the app before the services by country opens in this one with nothing
+/// changed. The texts were printed by that version's own code (a70b504d, the types and `VaultCoding`), not by today's
+/// types, so a renamed or lost field fails here. An unfinished setup of that version is not read on: there are no users
+/// yet, and the setup no longer carries prices (D259).
+@Suite("Upgrade of the services", .serialized)
 @MainActor
 struct SetupUpgradeTests {
     // MARK: - What the version before wrote
@@ -75,22 +76,6 @@ struct SetupUpgradeTests {
     )
 
     private static let workspace = [glow, haircut, peeling, profile, tag]
-
-    /// A setup in the United States left on the first-service step: a first service, three extras (one no list has any
-    /// more, one under an earlier key), her own duration and prices, and a service she typed.
-    private static let progress = """
-    {"draft":{"bookingLocaleIDs":["en","es-MX"],"businessName":"Studio M","chosenSlug":"studio-m",\
-    "clientTerm":"client","clientWhatsApp":"(212) 555-0100","clientWhatsAppRegionCode":"US","currencyCode":"USD",\
-    "customServices":[{"category":"Brows","followUpWeeks":3,"id":"D5000000-0000-4000-8000-000000000001",\
-    "minutes":30,"name":"Brow design","priceAmount":40,"remindsPhotos":false,"sharesAftercare":true}],\
-    "customTags":["Friend"],"displayName":"Maria Silva","fieldOverrides":{"hair.formula":false},\
-    "firstServiceKey":"hair.cut","intakeOverrides":{},"localization":"en","professions":["makeup","hair"],\
-    "recordProfession":"hair","regionCode":"US",\
-    "selectedServiceKeys":["hair.cut","makeup.social","makeup.bridal","hair.color"],"selectedTagKeys":["hair.vip"],\
-    "serviceArea":"Brooklyn","serviceMinutes":{"makeup.bridal":150},\
-    "servicePrices":{"hair.blowdry":35,"makeup.social":80.5},"timeZoneID":"America\\/New_York","vocabulary":[],\
-    "workplaceMode":"both"},"stepName":"services"}
-    """
 
     // MARK: - Helpers
 
@@ -177,81 +162,5 @@ struct SetupUpgradeTests {
                 #expect(try stored(row, in: container) == row.json)
             }
         }
-    }
-
-    // MARK: - An unfinished setup
-
-    private func makeModel(
-        in defaults: UserDefaults, repository: any ClientRecordRepository
-    ) throws -> OnboardingViewModel {
-        OnboardingViewModel(
-            draft: makeDraft(professions: [], name: ""),
-            catalog: SetupCatalog(
-                professions: try ProfessionCatalog.loadBundled(localization: .en),
-                services: try ServiceCatalog.loadBundled(localization: .en)
-            ),
-            profile: ProfileService(vault: VaultService(repository: repository)),
-            regions: try RegionCatalog.loadBundled(),
-            progress: OnboardingProgressStore(defaults: defaults, userID: "user-1"), now: { TestClock.now },
-            onFinished: {}
-        )
-    }
-
-    @Test("The setup resumes on its step with everything she had typed and chosen, with the shipped lists")
-    func setupResumes() throws {
-        let suite = "setup-upgrade-\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        defaults.set(Data(Self.progress.utf8), forKey: "onboarding.progress.user-1")
-        let model = try makeModel(in: defaults, repository: InMemoryClientRecordRepository())
-        let draft = model.draft
-
-        #expect(model.step == .services && model.canContinue)
-        #expect(draft.displayName == "Maria Silva" && draft.businessName == "Studio M")
-        #expect(draft.regionCode == "US" && draft.currencyCode == "USD" && draft.timeZoneID == "America/New_York")
-        #expect(draft.localization == .en && draft.bookingLocaleIDs == ["en", "es-MX"])
-        #expect(draft.professions == [.makeup, .hair] && draft.recordProfession == .hair)
-        #expect(draft.selectedTagKeys == ["hair.vip"] && draft.customTags == ["Friend"])
-        #expect(draft.fieldOverrides == ["hair.formula": false] && draft.intakeOverrides.isEmpty)
-        #expect(draft.clientWhatsApp == "(212) 555-0100" && draft.clientWhatsAppRegionCode == "US")
-        #expect(draft.workplaceMode == .both && draft.serviceArea == "Brooklyn" && draft.chosenSlug == "studio-m")
-        #expect(draft.clientTerm == .client && draft.vocabulary.isEmpty && draft.location == nil)
-        // A price she typed and then did not choose waits on the row.
-        let blowout = try #require(model.serviceList.row(.suggestion("hair.blowdry")))
-        #expect(!blowout.isChosen && blowout.service.priceAmount == 35)
-    }
-
-    @Test("Finished here, the setup saves the same five services the version before would have saved")
-    func setupFinishes() async throws {
-        let suite = "setup-upgrade-\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        defaults.set(Data(Self.progress.utf8), forKey: "onboarding.progress.user-1")
-        let container = try VaultContainerFactory.make(storage: .inMemory)
-        let repository = SwiftDataClientRecordRepository(
-            modelContainer: container, codec: VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256)))
-        )
-        await (try makeModel(in: defaults, repository: repository)).finishAsync()
-
-        let services = try await repository.services()
-        #expect(services.first?.name == "Haircut", "her first service is still first")
-        let byName = Dictionary(uniqueKeysWithValues: services.map { ($0.name, $0) })
-        let names: Set = ["Haircut", "Social Makeup", "Bridal Makeup", "Color", "Brow design"]
-        #expect(Set(byName.keys) == names)
-        #expect(byName["Haircut"]?.durationMinutes == 45 && byName["Haircut"]?.followUpWeeks == 6)
-        // A suggestion lands in its ready-made category since the services plan (D181): a haircut is "Cut".
-        #expect(byName["Haircut"]?.category == "Cut" && byName["Haircut"]?.priceAmount == nil)
-        #expect(byName["Social Makeup"]?.durationMinutes == 60)
-        #expect(byName["Social Makeup"]?.remindBeforeAfterPhotos == true)
-        #expect(byName["Social Makeup"]?.priceAmount == Decimal(string: "80.5"))
-        #expect(byName["Bridal Makeup"]?.durationMinutes == 150 && byName["Bridal Makeup"]?.followUpWeeks == nil)
-        #expect(byName["Color"]?.durationMinutes == 120 && byName["Color"]?.followUpWeeks == 8)
-        #expect(services.filter { $0.name != "Brow design" }.allSatisfy { $0.aftercareTemplate == nil })
-        let own = try #require(byName["Brow design"])
-        #expect(own.id == Self.id("D5000000-0000-4000-8000-000000000001") && own.priceAmount == 40)
-        #expect(own.durationMinutes == 30 && own.followUpWeeks == 3 && own.category == "Brows")
-        #expect(!own.remindBeforeAfterPhotos && own.aftercareTemplate == "")
-        #expect(try await repository.profile()?.professions == [.makeup, .hair])
-        #expect(defaults.data(forKey: "onboarding.progress.user-1") == nil, "nothing is left to resume")
     }
 }

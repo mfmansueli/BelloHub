@@ -43,8 +43,8 @@ struct HealthStartSheets: ViewModifier {
     private func open(_ wanted: ClientHealthStart) {
         guard let clientID, health == nil else { return }
         let model = ClientHealthViewModel(
-            clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
-            photos: photoProcessing, locale: locale, toasts: toasts
+            clientID: clientID, repository: vault.repository, records: vault.repository,
+            formStore: vault.repository, profile: profile, photos: photoProcessing, locale: locale, toasts: toasts
         )
         health = model
         Task {

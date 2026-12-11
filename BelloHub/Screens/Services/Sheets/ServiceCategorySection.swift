@@ -5,11 +5,12 @@
 
 import SwiftUI
 
-/// The category of the service (D108): one row with the chosen category that pushes the list of the ones she uses
-/// (`ServiceCategoryList`), "New category" first. The category is optional, so the list starts with "None". A new
-/// name joins her categories at once and comes back chosen; it is kept with the service when she saves, which is
-/// where her categories live (`ServiceRules.categories`), so every later form lists it. Renaming or deleting one
-/// there rewrites her services through the ViewModel first (PICK-2); the list and this form follow once it is stored.
+/// The category of the service (D108), a row of the card under the price (E1) that pushes the list of the ones she uses
+/// (`ServiceCategoryList`), "New category" first. With one category the list has no title to carry a "···" menu (D181),
+/// so renaming and deleting live in that list (C5). The category is optional, so the list starts with "None". A new
+/// name joins her categories at once and comes back chosen; it is kept with the service when she saves, which is where
+/// her categories live (`ServiceRules.categories`), so every later form lists it. Renaming or deleting one there
+/// rewrites her services through the ViewModel first (PICK-2); the list and this form follow once it is stored.
 struct ServiceCategorySection: View {
     @Binding var draft: ServiceDraft
     /// The categories she uses, plus any she named in this form.
@@ -28,7 +29,6 @@ struct ServiceCategorySection: View {
                 serviceCount: viewModel.serviceCount(in:), onRename: rename, onDelete: delete
             )
         }
-        .belloCard(cornerRadius: Radius.tile)
     }
 
     private var selection: Binding<String?> {

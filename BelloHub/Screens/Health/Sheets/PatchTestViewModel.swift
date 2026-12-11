@@ -48,7 +48,13 @@ final class PatchTestViewModel: Identifiable {
         self.placeSuggestions = placeSuggestions
         self.toasts = toasts
         self.stored = existing
-        let draft = existing.map(PatchTestDraft.init(editing:)) ?? PatchTestDraft(testedAt: now())
+        // A new test starts on "See later" (A22b, #23): just applied, nothing can be read yet, so the reminder row
+        // says when at once and Save waits only for the product. See later records no outcome (CLI-05 still holds).
+        let draft = existing.map(PatchTestDraft.init(editing:)) ?? {
+            var fresh = PatchTestDraft(testedAt: now())
+            fresh.choice = .later
+            return fresh
+        }()
         self.draft = draft
         self.initialDraft = draft
         self.patchTestID = existing?.id ?? makeID()

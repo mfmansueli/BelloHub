@@ -72,17 +72,22 @@ extension OnboardingViewModel {
     }
 
     /// The checklist of Ready: the link, where she sees clients, her services, the suggested hours and the WhatsApp
-    /// number. The hours are always the suggested week here: she has not set any yet.
+    /// number. The hours are always the suggested week here: she has not set any yet. Services that only wait for
+    /// their values read as the next step, not as missing (O4): Ready never blocks.
     var readyReadiness: BookingReadiness {
         BookingReadiness.evaluate(
-            slug: readySlug, linkCheck: readyLinkCheck, setup: readySetup, activeServices: readyServiceCount,
+            slug: readySlug, linkCheck: readyLinkCheck, setup: readySetup, services: readyServices,
             hoursAreStarter: true,
-            whatsAppShown: ClientWhatsApp.isShown(stored: clientWhatsAppChoice, signInPhone: signInPhone)
+            whatsAppShown: ClientWhatsApp.isShown(stored: clientWhatsAppChoice, signInPhone: signInPhone),
+            pricesAreNextStep: true
         )
     }
 
-    /// How many services the workspace starts with.
-    var readyServiceCount: Int { serviceList.chosen.count }
+    /// The services the workspace starts with, as they will be saved (`OnboardingBuilder`), so the row asks the same
+    /// rule as Booking page (`ServiceValue`, `GoOnlineMinimums`).
+    var readyServices: ServicesReadiness {
+        ServicesReadiness(services: OnboardingBuilder.services(draft: draft, catalog: catalog, makeID: UUID.init))
+    }
 
     /// The link stored at the end: hers from the server, else Ready's unless the server said it is taken.
     var slugToStore: String? {

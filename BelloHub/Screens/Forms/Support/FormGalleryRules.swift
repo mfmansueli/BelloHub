@@ -39,6 +39,15 @@ enum FormGalleryRules {
         return own + templates.filter(\.professions.isEmpty)
     }
 
+    /// A search by name (A20a, #29), any case and accent, inside what the filter shows; an empty search keeps them all.
+    static func matching(_ templates: [FormTemplate], query: String, locale: Locale) -> [FormTemplate] {
+        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return templates }
+        return templates.filter {
+            $0.form.title.range(of: words, options: [.caseInsensitive, .diacriticInsensitive], locale: locale) != nil
+        }
+    }
+
     /// The filter is worth a menu only when there are two professions to choose between (D222).
     static func showsFilter(professions: [ProfessionID]) -> Bool {
         professions.count > 1

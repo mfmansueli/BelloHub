@@ -11,6 +11,11 @@ import Testing
 struct BookingReadinessTests {
     private let address = BusinessLocation(street: "Rua Augusta 1200", city: "São Paulo", countryCode: "BR")
 
+    /// `count` services, all bookable; none: the reason is that she has none.
+    private func services(_ count: Int) -> ServicesReadiness {
+        ServicesReadiness(active: count, waiting: 0, gap: count > 0 ? nil : .noServices)
+    }
+
     private func setup(_ mode: WorkplaceMode?, address: Bool = false, area: String? = nil) -> BookingSetup {
         var setup = BookingSetup.starter(now: TestClock.now)
         setup.workplaceMode = mode
@@ -22,7 +27,7 @@ struct BookingReadinessTests {
     @Test("A fresh setup: link, place and services missing, hours to check")
     func fresh() {
         let readiness = BookingReadiness.evaluate(
-            slug: nil, setup: setup(nil), activeServices: 0, hoursAreStarter: true
+            slug: nil, setup: setup(nil), services: services(0), hoursAreStarter: true
         )
         #expect(readiness.entries.map(\.item) == [.link, .place, .services, .hours])
         #expect(readiness.state(of: .link) == .missing)
@@ -35,7 +40,7 @@ struct BookingReadinessTests {
     @Test("A link, her place and a service are enough to go online; suggested hours never block (D215)")
     func ready() {
         let readiness = BookingReadiness.evaluate(
-            slug: "maria-beauty", setup: setup(.studio, address: true), activeServices: 1, hoursAreStarter: true
+            slug: "maria-beauty", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: true
         )
         #expect(readiness.canGoOnline)
         #expect(readiness.state(of: .link) == .done)
@@ -63,7 +68,7 @@ struct BookingReadinessTests {
     @Test("A week with no bookable day is missing, not just to check")
     func hoursMissing() {
         let readiness = BookingReadiness.evaluate(
-            slug: "ana", setup: setup(.studio, address: true), activeServices: 1, hoursAreStarter: true,
+            slug: "ana", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: true,
             hasBookableDay: false
         )
         #expect(readiness.state(of: .hours) == .missing)
@@ -73,13 +78,13 @@ struct BookingReadinessTests {
     @Test("The WhatsApp row is listed only when asked, and is optional")
     func whatsApp() {
         let with = BookingReadiness.evaluate(
-            slug: "ana", setup: setup(.clientHomes, area: "Centro"), activeServices: 1, hoursAreStarter: false,
+            slug: "ana", setup: setup(.clientHomes, area: "Centro"), services: services(1), hoursAreStarter: false,
             whatsAppShown: false
         )
         #expect(with.state(of: .whatsApp) == .open)
         #expect(with.canGoOnline)
         let without = BookingReadiness.evaluate(
-            slug: "ana", setup: setup(nil), activeServices: 1, hoursAreStarter: false
+            slug: "ana", setup: setup(nil), services: services(1), hoursAreStarter: false
         )
         #expect(without.state(of: .whatsApp) == nil)
     }
@@ -94,11 +99,45 @@ struct BookingReadinessTests {
                     inputs.setup.slug = slug
                     inputs.services = count == 0 ? [] : Array(inputs.services.filter(\.isActive).prefix(1))
                     let readiness = BookingReadiness.evaluate(
-                        slug: slug, setup: inputs.setup, activeServices: count, hoursAreStarter: true
+                        slug: slug, setup: inputs.setup, services: ServicesReadiness(services: inputs.services),
+                        hoursAreStarter: true
                     )
                     #expect(readiness.canGoOnline == (PublishPayloads.blocker(inputs) == nil))
                 }
             }
         }
+    }
+
+    @Test("Services that only wait for their values are missing on Booking page, the next step on Ready (O4)")
+    func pricesNextStep() {
+        let waiting = ServicesReadiness(active: 4, waiting: 4, gap: .noValue)
+        let page = BookingReadiness.evaluate(
+            slug: "ana", setup: setup(.studio, address: true), services: waiting, hoursAreStarter: true
+        )
+        #expect(page.state(of: .services) == .missing && !page.canGoOnline)
+        let ready = BookingReadiness.evaluate(
+            slug: "ana", setup: setup(.studio, address: true), services: waiting, hoursAreStarter: true,
+            pricesAreNextStep: true
+        )
+        #expect(ready.state(of: .services) == .nextStep)
+        let none = BookingReadiness.evaluate(
+            slug: "ana", setup: setup(.studio, address: true), services: services(0), hoursAreStarter: true,
+            pricesAreNextStep: true
+        )
+        #expect(none.state(of: .services) == .missing, "only values are a next step; no service still blocks")
+    }
+
+    @Test("Her name has a row only while it is missing, first in the list")
+    func nameRow() {
+        let named = BookingReadiness.evaluate(
+            slug: "ana", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: false
+        )
+        #expect(named.state(of: .name) == nil)
+        let unnamed = BookingReadiness.evaluate(
+            slug: "ana", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: false,
+            hasName: false
+        )
+        #expect(unnamed.entries.first == BookingReadiness.Entry(item: .name, state: .missing))
+        #expect(!unnamed.canGoOnline)
     }
 }

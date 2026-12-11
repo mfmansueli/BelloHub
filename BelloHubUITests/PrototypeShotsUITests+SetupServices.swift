@@ -115,15 +115,13 @@ extension PrototypeShotsUITests {
         }
     }
 
-    /// Her time and price on the first suggestion.
+    /// Her time on the first suggestion.
     private func editSuggestion(_ screen: PrototypeWalk) {
         screen.tap("onboarding.services.edit.esthetician.deep")
         screen.tap("customService.durationMenu")
         let longer = screen.app.buttons.matching(NSPredicate(format: "label BEGINSWITH '105'")).firstMatch
         guard longer.waitToBeHittable(timeout: 5) else { return screen.miss("no 105 minutes in the menu") }
         longer.tap()
-        screen.type("150", "customService.priceField")
-        screen.app.dismissKeyboard()
         screen.tap("customService.saveButton")
         _ = screen.app.buttons["customService.saveButton"].waitToVanish(timeout: 8)
     }
@@ -131,9 +129,7 @@ extension PrototypeShotsUITests {
     private func addService(_ screen: PrototypeWalk) {
         screen.tap("onboarding.services.addCustomButton")
         screen.type("Massagem relaxante", "customService.nameField")
-        screen.type("Massagem", "customService.categoryField")
-        screen.type("120", "customService.priceField")
-        screen.app.dismissKeyboard()
+        screen.app.chooseServiceCategory("Massagem")
         screen.tap("customService.addButton")
         _ = screen.app.buttons["customService.addButton"].waitToVanish(timeout: 8)
         screen.app.scrollToTop(limit: 3)

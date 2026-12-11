@@ -11,16 +11,18 @@ struct TickBoxRow: View {
     let text: Text
     @Binding var isOn: Bool
     var identifier: String?
+    /// The sentence is what is agreed to (a consent's ticks, F9e): body size in ink, not a footnote.
+    var isProminent = false
 
     var body: some View {
         Button { isOn.toggle() } label: {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                 Image(icon: isOn ? .checkboxChecked : .checkbox)
-                    .iconFont(22)
+                    .iconFont(isProminent ? 26 : 22)
                     .foregroundStyle(isOn ? Palette.roseText : Palette.ink2)
                 text
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.ink2)
+                    .font(isProminent ? Typography.body : Typography.footnote)
+                    .foregroundStyle(isProminent ? Palette.ink : Palette.ink2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)

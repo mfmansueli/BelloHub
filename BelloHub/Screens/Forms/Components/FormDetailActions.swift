@@ -18,10 +18,9 @@ struct FormDetailActions: View {
     let onFillHere: () -> Void
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.sm) { buttons }
-            VStack(spacing: Spacing.sm) { buttons }
-        }
+        // `FittingRow` measures each label whole against half the width: a ViewThatFits of an HStack let "Fill in
+        // here" wrap inside its half (F6, #28).
+        FittingRow(spacing: Spacing.sm, fillsWidth: true) { buttons }
     }
 
     @ViewBuilder

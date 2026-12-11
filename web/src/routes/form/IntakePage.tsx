@@ -70,6 +70,8 @@ export interface IntakeTarget {
   readonly token: string;
   readonly link: 'booking' | 'form';
   readonly linkId?: string;
+  /** W9 (D253 option 3): a returning client's link opens empty and asks what changed; her earlier answers stay on the professional's iPhone. */
+  readonly asksWhatChanged?: boolean;
 }
 
 export function Intake({ context, target }: { context: FormContext; target: IntakeTarget }): JSX.Element {
@@ -238,6 +240,11 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
         <Title>{t('cl4.title')}</Title>
         <p class="lead">{t('cl4.sub', { name: pro.firstName })}</p>
       </div>
+      {target.asksWhatChanged === true ? (
+        <StatusLine icon="info" testId="cl4-what-changed">
+          {t('cl4.whatChanged', { name: pro.firstName })}
+        </StatusLine>
+      ) : null}
       {target.link === 'form' ? (
         <StatusLine tone="success" icon="lock" testId="cl4-sealed-note">
           {t('cl10.sealedNote', { name: pro.firstName })}

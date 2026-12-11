@@ -323,6 +323,7 @@
   "cl4.sealed": "Your answers were sealed and sent. Only {name} can read them. You will not be asked again for 12 months.",
   "cl4.sealing": "Sealing and sending…",
   "cl4.sub": "Takes about a minute. Your answers are sealed on your device before they are sent, so only {name} can read them.",
+  "cl4.whatChanged": "Answer as you are today, so {name} can see what changed since last time.",
   "cl4.submit": "Submit to {name}",
   "cl4.thanks": "Thank you.",
   "cl4.title": "A few questions before your visit.",

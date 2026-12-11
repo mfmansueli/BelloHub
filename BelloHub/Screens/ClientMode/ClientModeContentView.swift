@@ -22,22 +22,8 @@ struct ClientModeContentView: View {
     var body: some View {
         stage
             .safeAreaInset(edge: .top, spacing: 0) {
-                ClientModeHeader(firstName: viewModel.firstName) {
-                    // Filed: nothing is lost, so Face ID straight away. Before the end she is asked first.
-                    if viewModel.stage == .done { Task { await viewModel.handBack() } } else { asksHandBack = true }
-                }
-                .anchoredConfirmation(Text("clientMode.handBack.ask.title"), isPresented: $asksHandBack) {
-                    Button(role: .destructive) { Task { await viewModel.handBack() } } label: {
-                        Text("clientMode.handBack")
-                    }
-                    .accessibilityIdentifier("clientMode.handBack.confirm")
-                    Button(role: .cancel) {} label: { Text("clientMode.handBack.ask.keep") }
-                } message: {
-                    Text(LocalizedStringResource(
-                        "clientMode.handBack.ask.message",
-                        defaultValue: "What \(viewModel.firstName) did so far won't be saved."
-                    ))
-                }
+                // The end screen has its own Hand back as the primary (F9f, #27): no bar, so it is not there twice.
+                if viewModel.stage != .done { header }
             }
             .background(Palette.bg.ignoresSafeArea())
             .overlay {
@@ -63,7 +49,27 @@ struct ClientModeContentView: View {
     }
 
     @ViewBuilder
-    private var stage: some View {
+    /// Who the iPhone is for and Hand back; the end screen does without it.
+    private var header: some View {
+        ClientModeHeader(firstName: viewModel.firstName) {
+            // Before the end she is asked first: what the client did so far would be lost.
+            asksHandBack = true
+        }
+        .anchoredConfirmation(Text("clientMode.handBack.ask.title"), isPresented: $asksHandBack) {
+            Button(role: .destructive) { Task { await viewModel.handBack() } } label: {
+                Text("clientMode.handBack")
+            }
+            .accessibilityIdentifier("clientMode.handBack.confirm")
+            Button(role: .cancel) {} label: { Text("clientMode.handBack.ask.keep") }
+        } message: {
+            Text(LocalizedStringResource(
+                "clientMode.handBack.ask.message",
+                defaultValue: "What \(viewModel.firstName) did so far won't be saved."
+            ))
+        }
+    }
+
+    @ViewBuilder private var stage: some View {
         switch viewModel.stage {
         case .question:
             if let question = viewModel.question {

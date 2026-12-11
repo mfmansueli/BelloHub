@@ -35,8 +35,11 @@ final class PublishingService {
     /// The server account, after the first `ensureAccount` of this session. Set only by this type's files.
     var account: AccountInfo?
     /// What her page still needs before it first goes online (`GoOnlineMinimums`, D215), read again after every vault
-    /// change: the Home offer and Share your link open the first item instead of publishing. Set by this type only.
+    /// change, for the Home offer and Quick access (D261). Set by this type only.
     var missingMinimums: [GoOnlineMinimums.Item] = []
+    /// Why no service can be booked (`GoOnlineMinimums.servicesGap`), read with `missingMinimums`: Home offers Set
+    /// prices when values are all that is missing. Set by this type only.
+    var servicesGap: GoOnlineMinimums.ServicesGap?
     /// The failed publishes that carried her change (toasts.md S69), read by `PublishFailureToaster`.
     let changeFailures = PublishChangeFailures()
 
@@ -155,6 +158,7 @@ final class PublishingService {
         minimumsTask?.cancel()
         minimumsTask = nil
         missingMinimums = []
+        servicesGap = nil
         isConfirmingPage = false
         debounceTask = nil
         retryTask = nil

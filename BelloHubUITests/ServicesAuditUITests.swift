@@ -86,17 +86,15 @@ final class ServicesAuditUITests: XCTestCase {
         app.tapButton("serviceEditor.cancelButton")
     }
 
+    /// The Add-ons block at the end of Services (D262) and an add-on's form, opened from its row (A1).
     private func walkAddOns(_ app: XCUIApplication, tag: String) throws {
-        XCTAssertTrue(app.scrollUntilVisible(app.buttons["services.addOnsLink"]), "\(tag) add-ons link")
-        app.tapButton("services.addOnsLink")
-        XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Eyebrow tint").waitToExist(timeout: 8),
-                      "\(tag) add-ons")
+        let tint = app.button(prefix: "addOns.row.", containing: "Eyebrow tint")
+        XCTAssertTrue(app.scrollUntilVisible(tint), "\(tag) add-ons block")
         try audit(app, "\(tag) add-ons")
-        app.tapAdd(in: "addOns")
+        tint.tap()
         XCTAssertTrue(app.textFields["addOnEditor.nameField"].waitToExist(timeout: 5), "\(tag) add-on form")
         try audit(app, "\(tag) add-on form")
         app.tapButton("addOnEditor.cancelButton")
-        app.goBack()
     }
 
     private func walkProducts(_ app: XCUIApplication, tag: String) throws {

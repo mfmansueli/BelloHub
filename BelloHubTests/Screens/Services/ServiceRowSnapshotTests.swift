@@ -8,7 +8,7 @@ import SwiftUI
 import Testing
 
 /// A service's row in every snapshot cell (`ComponentSnapshot`): lean since D185 (name, then time or options or
-/// sessions, and price; only "Off" as a badge).
+/// sessions, and price), at most three lines since D262: the "No price" chip or a grey "Switched off" line.
 @MainActor
 @Suite("ServiceRow snapshots")
 struct ServiceRowSnapshotTests {
@@ -21,6 +21,12 @@ struct ServiceRowSnapshotTests {
             .state("off") { context in
                 ServiceRow(
                     service: Self.service(isActive: false, contraindications: ["pregnancy", "isotretinoin"]),
+                    formatters: context.formatters
+                )
+            }
+            .state("no price yet") { context in
+                ServiceRow(
+                    service: Service(name: "Glow Facial", durationMinutes: 60, priceDisplay: .show),
                     formatters: context.formatters
                 )
             }

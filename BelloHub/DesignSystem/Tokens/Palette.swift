@@ -120,6 +120,9 @@ enum Palette {
     /// `amberText`'s own color stops at 6.99:1.
     static let amberDeepText = Color(light: 0x6B500F, dark: 0xE8CD85, lightIncreased: 0x5B450F, darkIncreased: 0xF3DCA0)
     static let amberBg = Color(light: 0xF6ECD6, dark: 0x3B3118)
+    /// The edge of an amber chip on a row (`ValueMissingChip`): without it the chip's own fill stands at 1.4:1 against
+    /// a dark row, so the edge carries its shape (≥ 3:1 on bg, surface and sunken, measured by `PaletteContrastTests`).
+    static let amberEdge = Color(light: 0x9C7A2A, dark: 0x8C7637, lightIncreased: 0x7A5C16, darkIncreased: 0xB09A55)
     /// Needs attention: allergies, reactions, safety notices, destructive actions. A clear red, so it never reads as
     /// the brand orange.
     static let coralText = Color(light: 0xAE2419, dark: 0xFF9C92, lightIncreased: 0x8A1A11, darkIncreased: 0xFFC0B8)

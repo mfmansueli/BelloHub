@@ -54,6 +54,8 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     var variant: Variant = .primary
     /// A link that stands second beside another ("Not now" after "See plans"): ink instead of the accent.
     var isQuiet = false
+    /// A link on the dark hero (`.belloOnHeroLink`): the hero's ink, measured on its gradient, instead of the accent.
+    var isOnHero = false
     /// A glass level with smaller words and a tighter side inset, for up to three short actions side by side in one
     /// row (a visit to close: Completed, No-show, Cancel). Same 44 pt height as the regular glass.
     var isCompact = false
@@ -64,7 +66,9 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     static let standardHeight: CGFloat = Spacing.touchTarget + Spacing.sm
 
     func makeBody(configuration: Configuration) -> some View {
-        StyledButton(configuration: configuration, variant: variant, isQuiet: isQuiet, isCompact: isCompact)
+        StyledButton(
+            configuration: configuration, variant: variant, isQuiet: isQuiet, isCompact: isCompact, isOnHero: isOnHero
+        )
     }
 }
 
@@ -75,6 +79,8 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
     static var belloQuietLink: BelloButtonStyle { BelloButtonStyle(variant: .link, isQuiet: true) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
+    /// A quiet text link on the dark hero ("See what's missing" under the page status, D261).
+    static var belloOnHeroLink: BelloButtonStyle { BelloButtonStyle(variant: .link, isOnHero: true) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static var belloAttention: BelloButtonStyle { BelloButtonStyle(variant: .attention) }
@@ -101,6 +107,7 @@ extension BelloButtonStyle {
         let variant: Variant
         var isQuiet = false
         var isCompact = false
+        var isOnHero = false
 
         @State private var taps = 0
         @Environment(\.isEnabled) private var isEnabled
@@ -246,6 +253,8 @@ extension BelloButtonStyle {
             case .tertiary, .link:
                 if configuration.role == .destructive {
                     Palette.coralText
+                } else if isOnHero {
+                    HeroPalette.ink
                 } else if isQuiet {
                     Palette.ink
                 } else {

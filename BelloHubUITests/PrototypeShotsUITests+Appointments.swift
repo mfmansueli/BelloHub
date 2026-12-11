@@ -26,8 +26,9 @@ extension PrototypeShotsUITests {
             screen.shot("AD-05", "serviceEditor.nameField")
             screen.peek("AD-36", "serviceEditor.durationMenu")
             screen.strayed()
-            screen.tap("serviceEditor.timingDisclosure")
-            screen.shot("AD-37", bringing: "serviceEditor.timingDisclosure")
+            screen.tap("serviceEditor.addToMenu")
+            screen.tap("serviceEditor.addTo.extraTime")
+            screen.shot("AD-37", bringing: "serviceEditor.timing")
             screen.peek("AD-40", "serviceEditor.priceModeMenu")
             screen.peek("AD-41", "serviceEditor.followUpMenu")
         }

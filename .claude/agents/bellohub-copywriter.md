@@ -58,7 +58,7 @@ explains rather than acts follows these rules; an intro, a subtitle or a footer 
   file's order). Merge with `python3 scripts/merge-strings.py` (add `--prune` when keys were removed); es-419 and en-GB
   come from scripts/derive-locales.py. Never edit Localizable.xcstrings by hand.
 - Web: web/src/i18n/<localization>.json (overrides for es-419 and en-GB).
-- Check with `scripts/check-strings.sh --final` (and `npm run check:i18n` in web/ when web strings changed). Both must pass.
+- Check with `scripts/check-strings.sh --final` (and `npm run i18n` in web/ when web strings changed). Both must pass.
 
 ## What you hand back
 The edited files, and a short table per changed key: key, where it shows, before and after in en and pt-BR, and why.

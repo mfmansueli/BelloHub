@@ -77,20 +77,20 @@ Copy issues: none (the "WhatsApp number" label is gone, 🔧 1a7e010).
 ### 6.1 Services  (Services/)
 Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Also from New appointment "No active services" (WORK-05, 🔧 dadc9ba, Open Services) and the readiness services row (SET-03, 🔧 1a7e010).
 Purpose: the list of what she sells, with price and duration, on and off.
-Next step shown: one "+" menu in the toolbar (New service, New package, New category, D182); empty state CTA - ✅
+Next step shown: one "Add" menu in the corner (New service, New package, New add-on, New category, D262); empty state CTA; right after the setup an invitation with "Set prices" (L3) - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| "+" menu: New service · New package · New category (`services.add.service`, `.package`, `.category`), empty CTA | 6.2 editor, package sheet, name alert then 6.2 in the new category | yes | 🔧 w14 | One door for all three (canvas H) |
+| "Add" menu: New service · New package · New add-on · New category (`services.add.service`, `.package`, `.addOn`, `.category`), empty CTA | 6.2 editor, package sheet, 6.3 add-on editor, name alert then 6.2 in the new category | yes | 🔧 D262 | One word in the corner (canvas L14) |
+| Invitation "Set prices" (`services.invitation.setPricesButton`, L3) | Set prices (V1) | yes | 🔧 D262 | Shown while switched-on services wait for a value; every value on one screen |
 | Blocks by category (D182, `ServiceCategoryBlocks`) | the same order as the page | yes | 🔧 w14 | Up to 2 blocks: all open; more: 3 rows and "See all N" (`services.seeAll.<block>`); packages last |
-| Row | 6.2 editor, or the package sheet | yes | 🔧 w14 | Lean: name, then time (or "N options" / "N sessions") and price; only "Off" stays as a badge |
+| Row | 6.2 editor (on its value when it has none), or the package sheet | yes | 🔧 D256 | Lean: name, then time (or "N options" / "N sessions") and price; one amber "No price" chip when it waits for a value; "Switched off" is a grey line |
 | Search (from 8 services) | filtered rows | yes | 🔧 w14 | Matches the name, the category and option names |
 | Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14), then how many people on the waitlist asked for it (🔧 f4e29450) |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
-| Edit (reorder) | order on the page | yes | 🔧 w14 | Inside a block; closed blocks open while editing; also Move up / down in the long-press menu |
-| Categories link ("Order and names") | Categories | yes | 🔧 w14 | Drag to reorder (the page order, `categoryOrder`), rename, delete, New category |
-| Add-ons link (172) | 6.3 | yes | ✅ | |
-| Products link (179) | 6.4 | yes | ✅ | |
+| Long press › Reorder | order on the page | yes | 🔧 D262 | The corner keeps one word; Reorder lives in the row's long-press menu with Move up / down |
+| Block title "···" (`services.blockMenu.<block>`, L10) | new service here, rename, move up / down, delete | yes | 🔧 D262 | Replaces the Categories screen (gone); the same actions as VoiceOver actions on the title; with one category, rename and delete live in the editor's category list (C5) |
+| Add-ons block (last, L12) | 6.3 add-on editor | yes | 🔧 D262 | Replaces the Add-ons link and screen; the 30 add-ons note sits under its title |
 States: empty: EmptyState with CTA ✅ · loading: skeleton · error: retry notice · offline: local, published later · done n/a.
 Friction: none for the cap: a page lists at most 60 services and Booking page says so (SET-15, 🔧 b5640281).
 Copy issues: none found.
@@ -98,12 +98,12 @@ Copy issues: none found.
 ### 6.2 Service editor  (Services/Sheets/)
 Reached from: 6.1 (add, row).
 Purpose: name, price, duration, timing, category, contraindications, reminders of one service.
-Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:127) - ✅
+Next step shown: Save in the corner (D262) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Name, price, duration (ServiceBasicsSection) | saved | yes | ✅ | Price and duration hide while the service has options (D183) |
+| Price card first (`Screens/Shared/Pricing/PriceCard`, E1-E6) | page price text | yes | 🔧 D256-D260 | Value, then how it shows on the page (Show, From, On request, Don't show), then a live "the client sees" line; with no value in Show / From the chip and "Clients won't see this service until you add the price"; shared with packages and options |
+| Name, duration, category (ServiceBasicsSection) | saved | yes | ✅ | Duration hides while the service has options (D183) |
 | Options (ServiceOptionsSection, ServiceOptionSheet) | page "from" price, the chooser | yes | 🔧 w14 | Name · time · price rows, Add option (max 20), "Client picks: Just one / One or more" from 2 options |
-| Price visibility (ServiceEditorSheet.swift:88) | page price text | yes | ✅ | Add-ons ignore it (see 6.3) |
 | Follow-up weeks (100) | FollowUpPlanner "Return due" | yes | ✅ | Interval plus completed bookings only (see WORK-02) |
 | Offer this service (113) | page | yes | ✅ | |
 | Timing: prep, clean-up, processing (ServiceTimingSection) | slots | yes | ✅ | |
@@ -120,7 +120,7 @@ Friction: long single sheet; reminders that do nothing look like features.
 Copy issues: aftercare and photo reminder labels promise actions that never happen (BS-05, BS-06).
 
 ### 6.3 Add-ons  (Services/AddOns/)
-Reached from: 6.1 Add-ons link.
+Reached from: 6.1 Add-ons block (a row opens its editor) and the Add menu's New add-on (D262; the Add-ons screen is gone).
 Purpose: extras a client can add to a booking.
 Next step shown: + toolbar (Services/AddOns/AddOnsContentView.swift:34), empty CTA (63) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -136,7 +136,7 @@ Friction: none since ad48cfc: past 30 offered add-ons the screen says the page o
 Copy: `addOns.footer` now says clients see each add-on's price (138adff, BS-13).
 
 ### 6.4 Products  (Products/)
-Reached from: More, Services, Personalization.
+Reached from: More, Personalization (D262: Services no longer repeats the door).
 Purpose: the products she uses or sells, to pick in records.
 Next step shown: + toolbar (Products/ProductsContentView.swift:27), empty CTA (56) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -168,14 +168,14 @@ Taps from Home / appointment / client: 2.
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
 | Link card: Copy (BookingLinkCard.swift) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
-| Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
+| Link card: Go online (87) | publish | yes | 🔧 D261 | Never renames or disables; with something missing it validates in place: scrolls to "Before going online", lights the missing rows, one line "N items missing to go online", VoiceOver announcement and focus. A quiet "See what's missing" link under the status does the same without the line (replaces SET-16's "Add a service") |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
 | View my page | missing | no | 🔧 1a7e010 | Link card (once live) and Share your link open her page in an in-app browser (SafariView) |
 | Share your link row (112) | 6.8 | yes | ✅ | |
 | Take page offline (118-126) + confirmation (64-72) | stop | yes | 🔧 308dfd9 | Works with no active service now |
 | Readiness: Booking link address row (Cards/BookingReadinessSection.swift:39) | 6.8 | yes | ✅ | |
 | Readiness: Store location row (69) | Workplace | yes | 🔧 8577195, w5-left | Optional now; "Optional" chip while not set |
-| Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
+| Readiness: Offered services row | Set prices while values are missing, else Services | yes | 🔧 D256, D261 | Says the real reason (no services, all switched off, no price) with the "No price" chip; done once one can be booked, with a neutral review line for the others |
 | Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010, w5-left | The "Your hours" row says "Suggested hours" for the unconfirmed starter week, with a "Check" chip; it does not block going online (BS-18, SET-03) |
 | Readiness section title | none | yes | 🔧 w5-left | "Before going online" (was "Requirements to go online", which made the place and hours read as blockers; owner 2026-11-28). The link and services rows say "Required" while missing; no notice repeats it (D125); once complete a status line says "Ready to go online" |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |

@@ -59,9 +59,10 @@ enum AddOnRules {
         addOns.sorted { ($0.position, $0.name) < ($1.position, $1.name) }
     }
 
-    /// What clients can tick when they book: the add-ons that are switched on, in her order.
-    static func offered(_ addOns: [AddOn]) -> [AddOn] {
-        ordered(addOns).filter(\.isOffered)
+    /// What "Shows with" names (D190): the categories she ticked, then the services, in her order; empty means every
+    /// service. The list's row ("with Brows") and the form's "On your page" line both read it.
+    static func showsWithNames(categories: [String], serviceIDs: [UUID], among services: [Service]) -> [String] {
+        categories + services.filter { serviceIDs.contains($0.id) }.map(\.name)
     }
 
     /// `addOn` switched on or off. Nothing else changes.

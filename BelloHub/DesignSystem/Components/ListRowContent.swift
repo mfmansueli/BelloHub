@@ -237,11 +237,12 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
 extension ListRowContent where Leading == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
-        titleIsHeader: Bool = false, accessories: [Accessory] = [],
+        titleWords: String? = nil, titleIsHeader: Bool = false, accessories: [Accessory] = [],
         @ViewBuilder details: () -> Details, @ViewBuilder badges: () -> Badges
     ) {
         self.init(
-            title: title, titleFont: titleFont, titleColor: titleColor, titleIsHeader: titleIsHeader,
+            title: title, titleFont: titleFont, titleColor: titleColor, titleWords: titleWords,
+            titleIsHeader: titleIsHeader,
             accessories: accessories,
             leading: { EmptyView() }, details: details, badges: badges
         )
@@ -251,11 +252,13 @@ extension ListRowContent where Leading == EmptyView {
 extension ListRowContent where Badges == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
-        titleIsHeader: Bool = false, accessories: [Accessory] = [], leadingIsGlyph: Bool = false,
-        isPerson: Bool = false, @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
+        titleWords: String? = nil, titleIsHeader: Bool = false, accessories: [Accessory] = [],
+        leadingIsGlyph: Bool = false, isPerson: Bool = false,
+        @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
     ) {
         self.init(
-            title: title, titleFont: titleFont, titleColor: titleColor, titleIsHeader: titleIsHeader,
+            title: title, titleFont: titleFont, titleColor: titleColor, titleWords: titleWords,
+            titleIsHeader: titleIsHeader,
             accessories: accessories, leadingIsGlyph: leadingIsGlyph, isPerson: isPerson,
             leading: leading, details: details, badges: { EmptyView() }
         )
@@ -265,10 +268,12 @@ extension ListRowContent where Badges == EmptyView {
 extension ListRowContent where Leading == EmptyView, Badges == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
-        titleIsHeader: Bool = false, accessories: [Accessory] = [], @ViewBuilder details: () -> Details
+        titleWords: String? = nil, titleIsHeader: Bool = false, accessories: [Accessory] = [],
+        @ViewBuilder details: () -> Details
     ) {
         self.init(
-            title: title, titleFont: titleFont, titleColor: titleColor, titleIsHeader: titleIsHeader,
+            title: title, titleFont: titleFont, titleColor: titleColor, titleWords: titleWords,
+            titleIsHeader: titleIsHeader,
             accessories: accessories,
             leading: { EmptyView() }, details: details, badges: { EmptyView() }
         )
