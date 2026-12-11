@@ -20,9 +20,10 @@ final class DocumentsAddUITests: XCTestCase {
         app.scrollUntilHittable(add)
         add.tap()
         // The native Add menu (F7, D272): From paper on top, then on her phone (send a form) and here (file, ...).
-        XCTAssertTrue(app.buttons["clientRecord.documents.sendForm"].waitToExist(timeout: 10))
-        XCTAssertTrue(app.buttons["clientRecord.documents.addFile"].exists)
-        app.tapButton("clientRecord.documents.addFile")
+        XCTAssertTrue(app.documentAddItem("clientRecord.documents.sendForm").waitToExist(timeout: 10))
+        let file = app.documentAddItem("clientRecord.documents.addFile")
+        XCTAssertTrue(file.waitToBeHittable(timeout: 5))
+        file.tap()
 
         // The File sheet: the file first, then what it is.
         XCTAssertTrue(app.buttons["clientFile.saveButton"].waitToExist(timeout: 15))

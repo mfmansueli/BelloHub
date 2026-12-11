@@ -18,8 +18,23 @@ extension XCUIApplication {
         )
     }
 
-    /// Taps Add on Documents and then one of its choices (`clientRecord.documents.addConsent`, `.recordPatchTest`,
-    /// `.sendForm`). Add is the empty state's button while nothing is kept, then the one in the Kept title.
+    /// The English words of each item of Documents' Add menu (F7, D272): iOS does not always pass a menu item's
+    /// SwiftUI identifier on, so the item is also found by its label (`menuItem(_:englishLabel:)`).
+    static let documentAddLabels = [
+        "clientRecord.documents.sendForm": "Send form", "clientRecord.documents.askSignature": "Ask for a signature",
+        "clientRecord.documents.fillForm": "Fill in a form", "clientRecord.documents.signConsent": "Sign a consent",
+        "clientRecord.documents.addConsent": "Signed paper", "clientRecord.documents.addFile": "File",
+        "clientRecord.documents.recordPatchTest": "Patch test"
+    ]
+
+    /// One item of Documents' Add menu, by its identifier or its English words.
+    @MainActor
+    func documentAddItem(_ choice: String) -> XCUIElement {
+        menuItem(choice, englishLabel: Self.documentAddLabels[choice] ?? choice)
+    }
+
+    /// Taps Add on Documents and then one of its menu's items (`clientRecord.documents.addConsent`,
+    /// `.recordPatchTest`, `.sendForm`). Add is beside the empty state while nothing is kept, then in a part's title.
     @MainActor
     func addDocument(_ choice: String, file: StaticString = #filePath, line: UInt = #line) {
         let add = buttons["clientRecord.documents.add"].firstMatch
@@ -33,7 +48,13 @@ extension XCUIApplication {
         }
         XCTAssertTrue(add.waitToBeHittable(timeout: 5), "Add on Documents cannot be tapped", file: file, line: line)
         add.tap()
-        tapButton(choice, file: file, line: line)
+        let item = documentAddItem(choice)
+        // The last items of a long menu sit below its fold.
+        for _ in 0 ..< 2 where !item.waitToBeHittable(timeout: 3) {
+            collectionViews.firstMatch.swipeUp()
+        }
+        XCTAssertTrue(item.waitToBeHittable(timeout: 5), "no \(choice) in Add", file: file, line: line)
+        item.tap()
     }
 
     /// In the paper sheet of an existing record: opens "More" (D130, F4), where Delete sits, and brings Delete into
