@@ -38666,13 +38666,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر وضع علامة «تم». لم يتغيّر شيء."
+            "value" : "تعذّر تمييز الموعد كمكتمل. لم يتغيّر شيء."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht als erledigt markiert werden. Es hat sich nichts geändert."
+            "value" : "Der Termin konnte nicht als erledigt markiert werden. Es hat sich nichts geändert."
           }
         },
         "en" : {
@@ -73293,6 +73293,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Değişikliğin nedeni"
+          }
+        }
+      }
+    },
+    "checkin.reaction.past" : {
+      "comment" : "D281, D312. The client's check-in answer \"I want to talk to {name}\" as the record and the reaction note keep it: a past fact, from the professional's side, never a skin problem. The Alerts card says it in the present (alerts.mailbox.checkin.reaction).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أراد التحدث معك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wollte mit dir sprechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wanted to talk to you"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wanted to talk to you"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quería hablar contigo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quería hablar contigo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quería hablar contigo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voulait vous parler"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपसे बात करना चाहते थे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempat ingin bicara denganmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voleva parlare con te"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quis falar com você"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quis falar consigo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sizinle konuşmak istedi"
           }
         }
       }

@@ -24,6 +24,7 @@ struct HomeContentView: View {
     @State private var showsSetPrices = false
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile
     @Namespace private var rotorSpace
 
     init(viewModel: HomeViewModel, settings: CalendarSettings) {
@@ -129,6 +130,7 @@ struct HomeContentView: View {
             EmptyState(icon: .calendar, title: "home.empty.title", message: "home.empty.message")
                 .accessibilityIdentifier("home.empty")
                 .motionRow()
+            if let link = viewModel.liveLink { shareLinkButton(link) }
         } else if let next = digest.nextVisit {
             HomeNextVisitSection(viewModel: viewModel, moment: moment, visit: next, formatters: formatters, now: now)
                 .motionRow()
@@ -136,6 +138,17 @@ struct HomeContentView: View {
         HomeActionRow(moment: moment, firstName: digest.nextVisit?.client?.firstName ?? "") {
             perform($0, visit: digest.nextVisit)
         }
+    }
+
+    /// HOME-01: a clear day with her page online, so the day's next step is to share her link (the system sheet).
+    private func shareLinkButton(_ link: BookingLink) -> some View {
+        ClientLinkShareButton(message: ClientLinkMessage(
+            sentence: ShareTexts(profile: profile.profile, link: link).shareMessage, url: link.url
+        )) {
+            Label { Text("shareLink.title") } icon: { Image(icon: .share) }
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("home.empty.shareLink")
     }
 
     private func offerSection(_ offer: HomeOffer, now: Date) -> some View {

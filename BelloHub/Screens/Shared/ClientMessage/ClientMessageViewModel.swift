@@ -23,9 +23,6 @@ final class ClientMessageViewModel {
     private(set) var isWorking = false
     /// How the last "Open" ended; nil before she presses it.
     private(set) var outcome: MessageService.Outcome?
-    /// "Send health form" and the server could not give the client's own link (no visit from the booking page,
-    /// offline): the sheet says so instead of sending her booking page (D62-6).
-    private(set) var hasNoFormLink = false
     /// "Message" from the record (CLI-21): her quick replies that need no visit, to start from one.
     private(set) var replies: [QuickReply] = []
     private(set) var selectedReplyID: UUID?
@@ -43,17 +40,15 @@ final class ClientMessageViewModel {
     private let profile: ProfileService
     private let setup: BookingSetupService
     private let messages: MessageService
-    private let links: ClientLinkService?
     /// Where "Allow online booking again" goes on the server (`BookingSyncService`); nil without a booking server.
     private let onlineBooking: (any OnlineBookingSwitching)?
     private let now: @Sendable () -> Date
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil,
+        setup: BookingSetupService, messages: MessageService,
         onlineBooking: (any OnlineBookingSwitching)? = nil, now: @escaping @Sendable () -> Date = { Date() }
     ) {
-        self.links = links
         self.onlineBooking = onlineBooking
         self.request = request
         self.appointments = appointments
@@ -104,10 +99,6 @@ final class ClientMessageViewModel {
             )
             // A paused client cannot use her booking page: the text goes without it (JOURNEY-08).
             var link = pause == nil ? setup.messageLink?.messageText : nil
-            if case .healthForm(let appointmentID) = request.kind {
-                link = await formLink(appointmentID: appointmentID, history: history)
-                hasNoFormLink = link == nil
-            }
             // D177: a client who already has a photo is not asked for one again on the page.
             link = ClientPhotoLink.marked(link, clientHasPhoto: await repository.hasAvatarPhoto(ownerID: loaded.id))
             client = loaded
@@ -119,7 +110,7 @@ final class ClientMessageViewModel {
                     link: link, location: setup.setup.location, business: businessName
                 )
             }
-            if draft.isEmpty || draft == writtenDraft, !hasNoFormLink {
+            if draft.isEmpty || draft == writtenDraft {
                 draft = text(for: loaded, history: history, link: link)
                 writtenDraft = draft
             }
@@ -159,13 +150,8 @@ final class ClientMessageViewModel {
         if selectedReplyID == id { selectedReplyID = nil }
     }
 
-    /// The pause shows on this sheet: the kinds that would carry her booking page. The health form carries the
-    /// client's own link, which a pause does not close.
-    var showsPause: Bool {
-        guard pause != nil else { return false }
-        if case .healthForm = request.kind { return false }
-        return true
-    }
+    /// The pause shows on this sheet: every kind carries her booking page.
+    var showsPause: Bool { pause != nil }
 
     /// "Start the count again" (JOURNEY-08): the count starts from now and online booking is on again, as in No-show
     /// history; the text gets her booking page back while she has not changed it.
@@ -212,17 +198,6 @@ final class ClientMessageViewModel {
         if !name.isEmpty { return name }
         let display = current.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         return display.isEmpty ? nil : display
-    }
-
-    /// The client's own link on the health form: from the visit she sent it from, else the client's next visit from
-    /// the booking page. Nil when the server can make none.
-    private func formLink(appointmentID: UUID?, history: [Appointment]) async -> String? {
-        guard let links else { return nil }
-        if let appointmentID, let visit = history.first(where: { $0.id == appointmentID }),
-           let link = await links.formLink(for: visit) {
-            return link
-        }
-        return await links.formLink(forVisits: history)
     }
 
     private func text(for client: Client, history: [Appointment], link: String?) -> String {

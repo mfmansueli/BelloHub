@@ -67,6 +67,23 @@ final class HomeUITests: XCTestCase {
                       "the card stayed after going online")
     }
 
+    /// HOME-01 (D315): once her page is online, a clear day offers "Share your link" under the empty state.
+    func testAClearDayOffersToShareTheLinkOnceThePageIsLive() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
+        XCTAssertTrue(app.element("home.empty").waitToExist(timeout: 10), "the day is not clear")
+        XCTAssertFalse(app.buttons["home.empty.shareLink"].exists, "Share your link before the page is online")
+        app.tapButton("home.pageOffline.openButton")
+        app.tapButton("bookingSettings.chooseAddressButton")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        let save = app.buttons["shareLink.saveAddressButton"]
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable")
+        save.tap()
+        XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "the link was not saved")
+        app.tab(0).tap()
+        app.tapButton("home.pageOffline.button")
+        XCTAssertTrue(app.buttons["home.empty.shareLink"].waitToExist(timeout: 10), "no Share your link once live")
+    }
+
     func testTheStartsSitUnderTheNextVisitAndTheQueueGroupsAClient() {
         let app = XCUIApplication.launchedOnHome()
         let next = app.element("home.next")
@@ -131,7 +148,7 @@ final class HomeUITests: XCTestCase {
         // Camila's visit starts in half an hour: the appointment's round action already opens her record (D127, D166).
         app.tapButton("home.next.open")
         XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "no appointment")
-        XCTAssertTrue(app.element("appointment.beforeVisit").waitToExist(timeout: 10), "no summary before the visit")
+        XCTAssertTrue(app.element("appointment.beforeYouStart").waitToExist(timeout: 10), "no summary before the visit")
         XCTAssertTrue(app.buttons["appointment.registerVisitButton"].waitToExist(timeout: 10), "no Register visit")
         app.tapButton("appointment.registerVisitButton")
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")

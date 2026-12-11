@@ -92,11 +92,11 @@ struct BookingRequestContentView: View {
                 }
                 notices(name: name)
                 // A30 (D237, #17): a new client's first visit is booked; the health form is her next step, right
-                // under the client, before the other ways on. The answer bar is gone, so Send is the screen's primary.
-                if !healthFormLater, let request = viewModel.healthFormStep {
-                    HealthFormNextStepCard(
-                        firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest", isPrimary: true,
-                        onSend: { agendaSheet = .clientMessage(request) }, onLater: { healthFormLater = true }
+                // under the client, before the other ways on, through the one Send sheet (CV-PE1).
+                if !healthFormLater, let clientID = viewModel.healthFormClientID {
+                    HealthFormNotice(
+                        clientID: clientID, firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest",
+                        onDone: { healthFormLater = true }
                     )
                 }
                 if viewModel.phase.canAnswer, viewModel.offersCountReset { resetCount }

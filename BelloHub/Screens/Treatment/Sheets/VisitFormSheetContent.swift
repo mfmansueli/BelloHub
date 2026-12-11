@@ -54,13 +54,11 @@ struct VisitFormSheetContent: View {
         }
     }
 
+    /// "See all" about the client (I22): the record's About, the one place for it; the draft stays where it is.
     @ViewBuilder
     private var about: some View {
-        if let client = viewModel.client, let summary = viewModel.summary {
-            AboutClientSheet(
-                client: client, summary: summary, fields: viewModel.answeredClientFields,
-                formatters: viewModel.formatters, now: viewModel.now()
-            )
+        if let client = viewModel.client {
+            ClientRecordSheet(clientID: client.id, section: .info)
         }
     }
 }

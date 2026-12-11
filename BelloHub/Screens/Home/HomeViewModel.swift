@@ -114,6 +114,10 @@ final class HomeViewModel {
         }
     }
 
+    /// HOME-01: her page is online, so a clear day offers to share her link; nil while it is not live or has no
+    /// address.
+    var liveLink: BookingLink? { bookingSetup.messageLink }
+
     /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
     var showsPageOffer: Bool {
         publishing.map { HomePageOffer.shows($0.state, confirming: $0.isConfirmingPage) } ?? false

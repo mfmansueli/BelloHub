@@ -41,23 +41,31 @@ extension ClientProfileView {
         )
     }
 
+    /// Two notices at most (decision 10, `CoverNoticeOrder`): the allergies, then the health form's step, what is new,
+    /// or a photo she sent, in that order; the others wait their turn.
     @ViewBuilder
     func coverNotices(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
         let care = ImportantToKnow(
             allergies: snapshot.client.allergies, sensitivities: snapshot.client.sensitivities, note: nil
         )
         let news = ClientNews.line(news)
-        if !care.isEmpty || news != nil {
+        let second = CoverNoticeOrder.second(
+            showsHealthForm: onHealthFormStep != nil, hasNews: news != nil,
+            hasPhotoOffer: mailbox?.photoOffer(for: snapshot.client.id) != nil
+        )
+        if !care.isEmpty || second == .news {
             ClientCoverNotices(
-                important: care, news: news, formatters: formatters, now: now,
+                important: care, news: second == .news ? news : nil, formatters: formatters, now: now,
                 onOpenAbout: { viewModel.section = .info }, onOpenNews: openNews
             )
         }
+        if second == .healthForm, let onHealthFormStep { healthFormStep(snapshot, onDone: onHealthFormStep) }
+        if second == .photo { photoOfferLine(snapshot) }
     }
 
     /// D177: the client sent a photo while she already had one. Quiet, under the notices; it leaves once answered.
     @ViewBuilder
-    func photoOfferLine(_ snapshot: ClientProfileSnapshot) -> some View {
+    private func photoOfferLine(_ snapshot: ClientProfileSnapshot) -> some View {
         if let mailbox, let offer = mailbox.photoOffer(for: snapshot.client.id) {
             ClientPhotoOfferLine(
                 offer: offer, name: snapshot.client.name, onUse: { usePhotoOffer(offer.id) },

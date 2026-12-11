@@ -145,11 +145,11 @@
    "No se ha podido marcar como hecho. No ha cambiado nada.",
    "Impossibile segnarlo come fatto. Non è cambiato nulla.",
    "Impossible de le marquer comme fait. Rien n’a changé.",
-   "Konnte nicht als erledigt markiert werden. Es hat sich nichts geändert.",
+   "Der Termin konnte nicht als erledigt markiert werden. Es hat sich nichts geändert.",
    "Tamamlandı olarak işaretlenemedi. Hiçbir şey değişmedi.",
    "Tidak bisa ditandai selesai. Tidak ada yang berubah.",
    "पूरा चिह्नित नहीं हो सका। कुछ नहीं बदला।",
-   "تعذّر وضع علامة «تم». لم يتغيّر شيء."
+   "تعذّر تمييز الموعد كمكتمل. لم يتغيّر شيء."
   ],
   [
    "beforeVisit.note.byClient",

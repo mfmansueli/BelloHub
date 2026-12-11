@@ -253,9 +253,11 @@ struct AlertsContentView: View {
         .motionRow()
     }
 
-    /// Something other than the send queue is on the screen.
+    /// Something other than the send queue is on the screen: exactly what the sections below draw, so "Updates" is
+    /// never a heading with nothing under it (#18). An imported health form counts once, under "Answers to review",
+    /// not again as a mailbox item that draws no row (`MailboxAlerts.hasRows`).
     private func hasNotices(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> Bool {
-        !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
+        !list.isEmpty || !inbox.isEmpty || viewModel.mailboxAlerts.hasRows || !viewModel.records(now: now).isEmpty
             || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
             || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
             || !viewModel.identityQuestions(now: now).isEmpty || !viewModel.answersToReview.isEmpty

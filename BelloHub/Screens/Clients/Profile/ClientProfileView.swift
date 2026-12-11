@@ -192,9 +192,7 @@ struct ClientProfileView: View {
                     .onScrollVisibilityChange(threshold: Self.coverShare) { isCoverVisible = $0 }
                 StaggeredStack(spacing: Self.sectionSpacing) {
                     coverActions(snapshot)
-                    healthFormStep(snapshot)
                     coverNotices(snapshot, now: now)
-                    photoOfferLine(snapshot)
                     // Parked a little below the bar, clear of the soft edge (`RecordTabFold.parkShare`).
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
