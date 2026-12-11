@@ -69,17 +69,17 @@ final class ClientKitReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, ["-uiSeed", "onboarded", "-uiHome"])
                 _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
-                app.openSettingsRow("more.personalizationRow")
-                let list = app.buttons["savedAnswers.list.saved.technique"]
-                _ = app.scrollUntilExists(list)
-                list.tap()
-                app.tapButton("savedAnswers.empty.addButton")
-                app.type("Niacinamida", intoField: "optionAdd.field")
-                app.tapButton("optionAdd.confirm")
-                let option = app.buttons["personalization.option.Niacinamida"]
+                // D292: the list lives in its thing's sheet of What to record.
+                app.openSettingsRow("more.recordFieldsRow")
+                let allergies = app.buttons["recordTemplate.field.allergy"]
+                _ = app.scrollUntilExists(allergies)
+                allergies.tap()
+                app.scrollToAndTap("fieldEditor.suggestions.addButton")
+                app.type("Niacinamida", intoField: "fieldEditor.suggestions.newField")
+                app.tapButton("fieldEditor.suggestions.newSave")
+                let option = app.buttons["fieldEditor.suggestion.Niacinamida"]
                 _ = option.waitToExist(timeout: 5)
                 option.tap()
-                app.replaceText(inField: "personalization.renameField", with: "Niacinamida 10%")
                 _ = app.element("beforeAfter").waitToExist(timeout: 5)
                 save(app, "rename-\(mode)-\(locale)")
                 app.tapButton("savedAnswers.edit.cancelButton")
@@ -89,10 +89,10 @@ final class ClientKitReviewUITests: XCTestCase {
 
                 _ = option.waitToExist(timeout: 5)
                 option.swipeLeft()
-                let delete = app.buttons["personalization.archiveAction.Niacinamida"]
-                if delete.waitToExist(timeout: 3) {
-                    delete.tap()
-                    _ = app.buttons["removalDialog.archive"].waitToExist(timeout: 5)
+                let archive = app.buttons["fieldEditor.suggestion.archive.Niacinamida"]
+                if archive.waitToExist(timeout: 3) {
+                    archive.tap()
+                    _ = app.buttons["fieldEditor.suggestion.restore.Niacinamida"].waitToExist(timeout: 5)
                     save(app, "delete-confirm-\(mode)-\(locale)")
                 }
                 app.terminate()

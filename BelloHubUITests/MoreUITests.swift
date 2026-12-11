@@ -82,8 +82,8 @@ final class MoreUITests: XCTestCase {
             app.tapButton("recordTemplate.switchAction.esthetician.\(key)")
         }
         // Add is in the header of the list, above what was scrolled to.
-        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addFieldButton"]))
-        app.tapButton("recordTemplate.addFieldButton")
+        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addButton"]))
+        app.tapButton("recordTemplate.addButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.kind.text")
         app.tapButton("fieldEditor.saveButton")

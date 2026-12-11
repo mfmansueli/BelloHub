@@ -11,8 +11,8 @@ extension BoardsRecordsUITests {
     func shootWhatToRecord() {
         walk("today") { screen in
             guard screen.settings("more.recordFieldsRow") else { return }
-            board("8B", screen, "recordTemplate.intro")
-            screen.tap("recordTemplate.addClientFieldButton")
+            board("8B", screen, "recordTemplate.tabs")
+            screen.tap("recordTemplate.addButton")
             screen.type("Durante o atendimento", "fieldEditor.nameField")
             screen.tap("fieldEditor.kind.choice")
             answers(["Prefere conversar", "Prefere silêncio"], screen)
@@ -48,8 +48,8 @@ extension BoardsRecordsUITests {
     func shootEachVisit() {
         walk { screen in
             guard screen.settings("more.recordFieldsRow"), screen.segment("recordTemplate.tabs", 1) else { return }
-            board("8C", screen, "recordTemplate.intro")
-            screen.tap("recordTemplate.addFieldButton")
+            board("8C", screen, "recordTemplate.tabs")
+            screen.tap("recordTemplate.addButton")
             screen.type("Tipo de extração", "fieldEditor.nameField")
             answers(["Manual", "Espátula ultrassônica"], screen)
             board("8F", screen, "fieldEditor.saveButton", fromTop: true)
@@ -63,15 +63,12 @@ extension BoardsRecordsUITests {
             board("8Q", screen, "recordTemplate.services.all")
         }
         walk { screen in
-            guard screen.settings("more.personalizationRow") else { return }
-            board("8K", screen, "savedAnswers.intro")
-            screen.tap("savedAnswers.list.saved.technique")
-            screen.tap("savedAnswers.empty.addButton")
-            screen.type("Extração", "optionAdd.field")
-            screen.tap("optionAdd.confirm")
-            screen.tap("personalization.option.Extração")
-            screen.type("Extração manual", "personalization.renameField")
-            board("8L", screen, "personalization.renameField")
+            // D292: Saved answers became each thing's sheet in What to record.
+            guard screen.settings("more.recordFieldsRow") else { return }
+            screen.tap("recordTemplate.field.allergy")
+            board("8K", screen, "fieldEditor.preview")
+            screen.tap("fieldEditor.suggestions.addButton")
+            board("8L", screen, "fieldEditor.suggestions.newField")
         }
         walk("fieldOff") { screen in
             guard openSection(2, of: "Marina", screen) else { return }
