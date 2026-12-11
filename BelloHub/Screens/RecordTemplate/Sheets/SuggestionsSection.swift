@@ -56,20 +56,21 @@ struct SuggestionsSection: View {
                 placement: .inline
             )
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
-        }
-        .onAppear { if initial.isEmpty { initial = Set(active + archived) } }
-        .alert(Text("savedAnswers.new"), isPresented: $isAdding) {
-            TextField(text: $newWord) { Text("savedAnswers.edit.prompt") }
-                .accessibilityIdentifier("fieldEditor.suggestions.newField")
-            Button("common.add", action: add)
-                .accessibilityIdentifier("fieldEditor.suggestions.newSave")
-            Button("common.cancel", role: .cancel) {}
-        }
-        .belloSheet(item: Binding(
-            get: { renaming.map(RenamedWord.init) }, set: { renaming = $0?.word }
-        )) { item in
-            SuggestionEditSheet(listName: name, answer: item.word, uses: usage[item.word], countsClients: false) {
-                rename(item.word, to: $0)
+            // On the header, one view: on a Section, a List applies them to every row and the sheet glitched.
+            .onAppear { if initial.isEmpty { initial = Set(active + archived) } }
+            .alert(Text("savedAnswers.new"), isPresented: $isAdding) {
+                TextField(text: $newWord) { Text("savedAnswers.edit.prompt") }
+                    .accessibilityIdentifier("fieldEditor.suggestions.newField")
+                Button("common.add", action: add)
+                    .accessibilityIdentifier("fieldEditor.suggestions.newSave")
+                Button("common.cancel", role: .cancel) {}
+            }
+            .belloSheet(item: Binding(
+                get: { renaming.map(RenamedWord.init) }, set: { renaming = $0?.word }
+            )) { item in
+                SuggestionEditSheet(listName: name, answer: item.word, uses: usage[item.word], countsClients: false) {
+                    rename(item.word, to: $0)
+                }
             }
         }
         if !archived.isEmpty { archivedSection }
