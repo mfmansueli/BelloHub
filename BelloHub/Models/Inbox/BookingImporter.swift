@@ -26,6 +26,9 @@ import Foundation
 /// - A confirmed booking overlapping a visit she booked by hand is a `BookingConflict`; both stay.
 /// - A package booked for the first time gives the client a treatment plan, and the new visit is its first session
 ///   (`BookingPackagePlan`, D184). Only a new visit makes one, so a later sync never makes it again.
+/// - The note the client wrote on the page (Bk-7) becomes the visit's note, marked "written by the client"
+///   (client-and-visit decision 8, D278, D319), when the visit first enters the calendar: on accept for a request.
+///   A later sync never writes it again, so the professional's own edit of the note stays.
 enum BookingImporter {
     struct Plan: Equatable, Sendable {
         var newClients: [Client] = []
@@ -169,8 +172,15 @@ enum BookingImporter {
             guestCount: booking.guestCount,
             serviceTiming: booking.visitTiming ?? .noExtraTime,
             serviceMinutes: booking.baseServiceMinutes,
-            createdAt: booking.createdAt
+            createdAt: booking.createdAt,
+            privateNote: clientNote(of: booking),
+            noteByClient: clientNote(of: booking) == nil ? nil : true
         )
+    }
+
+    /// The client's own note on the request, trimmed; nil when she wrote none.
+    static func clientNote(of booking: IncomingBooking) -> String? {
+        AppointmentEditRules.storedNote(booking.note ?? "")
     }
 
     /// The server's view of the visit, over what the phone has.

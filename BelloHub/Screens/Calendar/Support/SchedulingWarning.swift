@@ -5,13 +5,15 @@
 
 import Foundation
 
-/// One thing she may want to know before she books (or moves) a visit. Working outside published hours remains her
-/// decision; an occupied visit or time block cannot be overridden.
+/// One thing she may want to know before she books (or moves) a visit. None of them blocks (client-and-visit decision
+/// 9, CV-CX1, D317): her rules shape the times the screen suggests and her page offers, but it is her agenda, so a
+/// time over another visit, on a block or outside her hours is hers to book, with a calm line that names the rule.
 enum SchedulingWarning: Hashable, Sendable {
     /// Where the "way out" is the time: moving the visit or closing the time would fix it.
     case inThePast
     case overlap(with: UUID)
-    case blocked
+    /// The time falls on one of her blocks: its private name (nil when she gave none) and its time range.
+    case blocked(label: String?, interval: DateInterval)
     case dayOff
     case closedDay
     case outsideHours(OutsideHours)
@@ -27,25 +29,12 @@ enum SchedulingWarning: Hashable, Sendable {
     case noHealthForm
     case cancelsOften(cancelled: Int, noShows: Int)
 
+    /// Which edge of her hours the time crosses. `start` is the chosen start; the other date is the edge itself, so the
+    /// line can say "19:30 is after your hours (until 19:00)".
     enum OutsideHours: Hashable, Sendable {
-        case beforeOpening
-        case afterClosing
+        case beforeOpening(start: Date, opensAt: Date)
+        case afterClosing(start: Date, closesAt: Date)
         case betweenStretches
-    }
-
-    /// The warnings about the time itself. When any is present the primary button says "Book anyway".
-    var isScheduleConflict: Bool {
-        switch self {
-        case .inThePast, .overlap, .blocked, .dayOff, .closedDay, .outsideHours, .insideBreak, .buffer: true
-        case .missingPatchTest, .patchTestReaction, .contraindicated, .noHealthForm, .cancelsOften: false
-        }
-    }
-
-    var preventsBooking: Bool {
-        switch self {
-        case .overlap, .blocked: true
-        default: false
-        }
     }
 
     /// The order they are shown in: the time first, then the client's health, then her habits.

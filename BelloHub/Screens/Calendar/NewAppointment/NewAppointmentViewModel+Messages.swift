@@ -37,14 +37,10 @@ extension NewAppointmentViewModel {
         return BookingConfirmationText.text(for: input)
     }
 
-    /// Opens WhatsApp with the confirmation message ready to send to the client.
+    /// Opens this client's WhatsApp chat with the confirmation ready (D220); `MessageService` falls back to Messages
+    /// when WhatsApp cannot open.
     func sendConfirmationWhatsApp(messageText: String) async {
         await sendConfirmation(messageText: messageText, preferred: .whatsapp)
-    }
-
-    /// Opens Messages (SMS / iMessage) with the confirmation message ready to send to the client.
-    func sendConfirmationSMS(messageText: String) async {
-        await sendConfirmation(messageText: messageText, preferred: .messages)
     }
 
     /// W08: the line under the message says the chat opened; VoiceOver hears it. A client gone since (deleted on

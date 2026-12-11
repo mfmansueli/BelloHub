@@ -36,6 +36,18 @@ struct AppointmentEditRulesTests {
         #expect(AppointmentEditRules.canEdit(makeVisit(status: status)) == editable)
     }
 
+    @Test("D278: a note the client wrote stays hers until the professional changes its words")
+    func clientNoteMark() {
+        var visit = makeVisit()
+        visit.privateNote = "First time"
+        visit.noteByClient = true
+        let same = AppointmentEditRules.Change(service: nil, addOns: [], guests: [], note: " First time ")
+        #expect(AppointmentEditRules.edited(visit, change: same).isNoteByClient)
+        let changed = AppointmentEditRules.Change(service: nil, addOns: [], guests: [], note: "Bring a sample")
+        let edited = AppointmentEditRules.edited(visit, change: changed)
+        #expect(edited.privateNote == "Bring a sample" && !edited.isNoteByClient && edited.noteByClient == nil)
+    }
+
     @Test("A new service changes the name, the length and the end; the start stays")
     func serviceChange() {
         let visit = makeVisit()

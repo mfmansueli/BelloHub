@@ -15,6 +15,7 @@ extension NewAppointmentViewModel {
         let guestNames: [String]
         let visitType: VisitType
         let sessionPlanID: UUID?
+        let note: String
     }
 
     /// W07: what came of putting a visit made by hand on her booking page.
@@ -28,7 +29,7 @@ extension NewAppointmentViewModel {
     var choices: Choices {
         Choices(
             clientID: clientID, serviceID: serviceID, start: start, addOnIDs: addOnIDs, guestNames: guestNames,
-            visitType: visitType, sessionPlanID: sessionPlanID
+            visitType: visitType, sessionPlanID: sessionPlanID, note: note
         )
     }
 

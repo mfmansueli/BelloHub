@@ -21,11 +21,14 @@ struct SchedulingWarningEngineDSTTests {
         #expect(SchedulingWarningEngine.warnings(for: fits).isEmpty)
         var spills = fits
         spills.interval = DateInterval(start: lastHour.addingTimeInterval(1_800), duration: 3_600)
-        #expect(SchedulingWarningEngine.warnings(for: spills) == [.outsideHours(.afterClosing)])
+        #expect(SchedulingWarningEngine.warnings(for: spills) == [.outsideHours(.afterClosing(
+            start: spills.interval.start, closesAt: lastHour.addingTimeInterval(3_600)
+        ))])
         var opening = fits
         opening.interval = DateInterval(start: day.midnight.addingTimeInterval(-1_800), duration: 3_600)
-        #expect(SchedulingWarningEngine.warnings(for: opening).contains(.outsideHours(.beforeOpening))
-            || SchedulingWarningEngine.warnings(for: opening).contains(.closedDay))
+        #expect(SchedulingWarningEngine.warnings(for: opening).contains { warning in
+            if case .outsideHours(.beforeOpening) = warning { true } else { warning == .closedDay }
+        })
     }
 
     @Test("Two visits that overlap by real time across a clock change are an overlap", arguments: ZoneDay.all)

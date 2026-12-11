@@ -3346,7 +3346,37 @@ _Nothing yet._
 ### Track D: New appointment, reschedule, block time (W5)
 
 <!-- track D: begin. Only track D writes between these two lines. -->
-_Nothing yet._
+- **New appointment** (`Calendar/NewAppointment`, D316): one long page on the client's mist in the order she thinks
+  (CV-NA1, CV-R9): the Client row (avatar; "Important to know: …", the one line of `ImportantToKnow`, under it), the
+  service card, Date and time, the scheduling lines, then **Note for this visit** (`BelloNoteField` with the live line
+  `NoteShowsInLine`, D318). **"Book" sits in the corner** (`ToolbarConfirmButton`, decision 2) and never dims or
+  renames: a tap with something missing scrolls there and a coral `fieldError` says what ("Pick a client.", "Pick a
+  day and time.", CV-NA3). The bottom dock is gone. Loading is the form's shape (`Skeleton`, CV-NA9); no service yet
+  is the brand `EmptyState` with "Add service" (opens New service in place, CV-NA6); a failure to open or to save is
+  one `FailureNotice` with Try again at the top. Cancel with choices asks (CV-NA7, by hand: `editorToolbar` would dim
+  Book on a door that fills everything in).
+- **Client list** (pushed from the Client row, CV-NA2): the checked `ChoiceListView`, her recent clients as its first
+  rows (`pickerClients`), "Add" in the corner (`newAppointment.client.newButton`); with nobody yet the empty state
+  offers New client. `ClientPickerList` (Home › Register, Send form) also says "Add" in the corner instead of a plus.
+- **Scheduling lines** (`SchedulingWarningsView`, D317): nothing blocks (decision 9). An overlap is the amber card
+  "Overlaps Beatriz Moura at 14:30." with "Pick another time" (scrolls to the times) and, in New appointment, "Book
+  anyway" and "Block time instead" under it (CV-NA4). Outside her hours, a block and the rest are level-1 status lines
+  ("19:30 is after your hours (until 19:00). You can still book it; …", "Overlaps your block: Lunch, 12:00–13:00.",
+  CV-CX1). Reschedule's button keeps the name "Confirm new time" whatever the lines say.
+- **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Appointment booked.", one line "Ana Costa · Thu, 10
+  Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
+  (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
+  (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".
+- **Edit appointment** (`Appointments/Edit`, CV-NA8): `editorToolbar` (Save dimmed until a change, Cancel asks),
+  `failureNotice` instead of the alert, a skeleton while it loads, and the note as **Note for this visit** with the
+  same live line; "Only you see it." is left out while the note is still the client's own words (D278).
+- **Booking request** (`Inbox/BookingRequest`, CV-NT13, D319): the client's note is labelled "Written by the client";
+  before she answers, the line under it says it goes to Before you start on accept.
+- **Block time**: what happens to the visits inside the block is an `InlineChoiceList` (D274), no more choice cards.
+- **Differs from the canvas**: Edit appointment keeps its own rows and opens Reschedule for the time (Reschedule is
+  not folded into Edit; CV-NA8's inline Date and time is left for a later pass); the client list has no "Recent" /
+  "Everyone" headers (the shared `ChoiceListView` has one section; the recent clients are its first rows); the
+  "Important to know" line leaves out her own marked record fields (this screen does not read the record template).
 <!-- track D: end -->
 
 ### Track E: More, settings, quick access (W5)

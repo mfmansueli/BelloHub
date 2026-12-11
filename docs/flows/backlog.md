@@ -206,7 +206,12 @@ _Nothing yet._
 ### Track D: New appointment, reschedule, block time (W5)
 
 <!-- track D: begin. Only track D writes between these two lines. -->
-_Nothing yet._
+| D-NA1 | New appointment | "Book" in the corner, never dims; missing parts said in place; note for this visit; Important to know | P1 | ✅ track D (D316, D318) | `Calendar/NewAppointment/` |
+| D-NA2 | Choose the client | Recent clients first in the checked list; "Add" in the corner (also `ClientPickerList`) | P2 | ✅ track D (D316) | `NewAppointmentClientSection`, `Shared/ClientRecord/ClientPickerList` |
+| D-CX1 | Times outside her rules | Nothing blocks; overlap with Pick another / Book anyway / Block; calm lines name the rule | P1 | ✅ track D (D317) | `Calendar/Support/SchedulingWarning*`, `Calendar/Shared/SchedulingWarningsView` |
+| D-NA5 | After Book | "Ana gets:" bubble, Edit text, Send on WhatsApp + Not now | P2 | ✅ track D (D320) | `BookingConfirmationView` |
+| D-NA8 | Edit appointment | editorToolbar, failureNotice, skeleton, the visit note with its live line | P2 | ✅ track D (D318); inline Date and time open | `Appointments/Edit/` |
+| D-NT13 | Client's booking note | Becomes the visit note "written by the client" when the visit enters the calendar | P1 | ✅ track D (D319) | `Models/Inbox/BookingImporter`, `Inbox/BookingRequest` |
 <!-- track D: end -->
 
 ### Track E: More, settings, quick access (W5)

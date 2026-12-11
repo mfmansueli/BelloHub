@@ -120,7 +120,6 @@ MIST_BY_HAND_ALLOWED = (
 CHOICE_CARD_ALLOWED = (
     "Screens/Appointments/Cancel/CancelAppointmentContentView.swift",
     "Screens/Appointments/NoShow/NoShowMarkContentView.swift",
-    "Screens/Calendar/BlockTime/BlockTimeVisitsSection.swift",
     "Screens/Shared/Professions/ProfessionChoiceGrid.swift",
 )
 # System alerts (rule 25): a failure is a FailureNotice / failureNotice (D275). Alerts that name something stay (the
@@ -135,7 +134,6 @@ ALERT_FAILURE_NOT_YET_MOVED = (
     "Screens/Alerts/AlertsContentView.swift",
     "Screens/Alerts/Sections/UnprovenBookingsCard.swift",
     "Screens/Appointments/AppointmentContentView.swift",
-    "Screens/Appointments/Edit/EditAppointmentContent.swift",
     "Screens/Clients/ClientsView.swift",
     "Screens/Clients/Form/ClientDeleteDataRow.swift",
     "Screens/Clients/Form/ClientEditView.swift",

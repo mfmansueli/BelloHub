@@ -143,8 +143,18 @@ final class EditAppointmentViewModel {
     }
 
     var canSave: Bool {
-        phase == .editing && hasChanges && !needsOptions && overlaps.isEmpty && !isSaving
+        phase == .editing && hasChanges && !needsOptions && !blocksOnOverlap && !isSaving
             && !VisitDuration.exceedsMaximum(preview?.totalMinutes ?? 0)
+    }
+
+    /// Decision 9 (D317): running into another visit never stops her own visit; a visit her booking page holds is
+    /// re-checked by the server, which would refuse, so Save waits there.
+    private var blocksOnOverlap: Bool { !overlaps.isEmpty && appointment?.bookingID != nil }
+
+    /// D278: the note still reads as the client wrote it on the page (no "Only you see it.").
+    var noteIsByClient: Bool {
+        guard let appointment, appointment.isNoteByClient else { return false }
+        return AppointmentEditRules.storedNote(note) == appointment.privateNote
     }
 
     // MARK: - Loading
@@ -234,10 +244,6 @@ final class EditAppointmentViewModel {
             ))
             return false
         }
-    }
-
-    func dismissSaveError() {
-        saveErrorMessage = nil
     }
 
     // MARK: - Add-ons and guests

@@ -101,12 +101,8 @@ final class RescheduleViewModel {
         ))
     }
 
-    var hasScheduleConflict: Bool { warnings.contains { $0.isScheduleConflict } }
-
-    var hasOccupiedTime: Bool { warnings.contains { $0.preventsBooking } }
-
     var canConfirm: Bool {
-        guard let appointment, start != nil, !hasOccupiedTime, !isSaving else { return false }
+        guard let appointment, start != nil, !isSaving else { return false }
         return AppointmentTransitions.canMoveOrCancel(appointment)
     }
 
