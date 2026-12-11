@@ -52,6 +52,11 @@ struct SlotPreviewSection: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .belloCard()
         }
+        // VoiceOver hears the Updated line as it appears (D291): a new Text is not read by itself.
+        .onChange(of: viewModel.previewUpdate) { _, update in
+            guard let update else { return }
+            AccessibilityNotification.Announcement(String(localized: update.words.localized(in: locale))).post()
+        }
     }
 
     // MARK: - Parts

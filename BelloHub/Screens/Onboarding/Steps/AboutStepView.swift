@@ -46,7 +46,7 @@ struct AboutStepView: View {
         return viewModel.looksForRecordsInICloud ? .looking : nil
     }
 
-    /// The same field and checks as More, Booking page, WhatsApp for clients; checked when she continues.
+    /// The same field and checks as the WhatsApp row of Booking page (D288); checked when she continues.
     private var whatsAppField: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             // MR-O4: the question names why the number is asked, before the field.

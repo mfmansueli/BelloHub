@@ -122,6 +122,11 @@ final class ClientWhatsAppViewModel {
     }
 
     /// Typing again clears the old verdict.
+    /// The thumbnail's WhatsApp part asks for the field (BB4): the keyboard opens on it.
+    func requestFocus() {
+        focusRequest += 1
+    }
+
     func edit(_ value: PhoneFieldValue) {
         phone = value
         failure = nil

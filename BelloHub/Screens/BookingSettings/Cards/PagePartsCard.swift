@@ -11,6 +11,7 @@ import SwiftUI
 struct PagePartsCard<ShareLink: View>: View {
     let viewModel: BookingSettingsViewModel
     let signInPhone: String?
+    var whatsAppFocus = 0
     @ViewBuilder let shareLink: () -> ShareLink
 
     @Environment(\.locale) private var locale
@@ -33,7 +34,7 @@ struct PagePartsCard<ShareLink: View>: View {
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("bookingSettings.trainingRow")
-            WhatsAppPartRow(viewModel: viewModel, signInPhone: signInPhone)
+            WhatsAppPartRow(viewModel: viewModel, signInPhone: signInPhone, focusSignal: whatsAppFocus)
             NavigationLink { shareLink() } label: {
                 SettingsRow(
                     icon: .qr, area: .agenda, title: Text("bookingSettings.moreWays"),

@@ -172,6 +172,41 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].label.contains("Saved"))
     }
 
+    /// MR-BB2, BB11 (D286, D289): each part of the page's thumbnail opens the screen its row opens, and "See the whole
+    /// page" asks for an address first while she has none.
+    func testThumbnailPartsOpenTheirScreens() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openSettingsRow("more.bookingPageRow")
+        let place = app.buttons["bookingSettings.thumbnail.place"]
+        XCTAssertTrue(app.scrollUntilExists(place))
+        app.scrollUntilHittable(place)
+        place.tap()
+        XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 5), "the place opens Where you work")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        let whole = app.buttons["bookingSettings.thumbnail.seeWhole"]
+        XCTAssertTrue(app.scrollUntilExists(whole))
+        app.scrollUntilHittable(whole)
+        whole.tap()
+        // No address yet: Your link comes first (the preview lives under her address).
+        XCTAssertTrue(app.buttons["shareLink.suggestion.maria-silva"].waitToExist(timeout: 5), "Your link opens")
+        XCTAssertFalse(app.element("pagePreview.banner").exists, "no preview without an address")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        app.tapButton("shareLink.saveAddressButton")
+        XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // With an address the sheet opens: the page in preview, or what kept it from opening, and Close.
+        XCTAssertTrue(app.scrollUntilExists(whole))
+        app.scrollUntilHittable(whole)
+        whole.tap()
+        let opened = app.element("pagePreview.banner").waitToExist(timeout: 8)
+            || app.element("pagePreview.message").waitToExist(timeout: 2)
+        XCTAssertTrue(opened, "the whole-page sheet")
+        app.tapButton("pagePreview.closeButton")
+        XCTAssertTrue(app.buttons["pagePreview.closeButton"].waitToVanish(timeout: 5))
+    }
+
     /// D56, MR-BB6: the start-times menu and "Keep my day compact" sit in "Your hours", always open; switching the
     /// compact day off says "Updated" under the preview and is kept when she comes back.
     func testSlotIntervalAndCompactDay() {

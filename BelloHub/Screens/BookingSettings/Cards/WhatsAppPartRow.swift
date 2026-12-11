@@ -12,12 +12,15 @@ struct WhatsAppPartRow: View {
     @State private var viewModel: ClientWhatsAppViewModel
     let booking: BookingSettingsViewModel
     let signInPhone: String?
+    /// Bumped by the thumbnail's WhatsApp part: the field takes the focus.
+    let focusSignal: Int
 
     @Environment(\.locale) private var locale
 
-    init(viewModel: BookingSettingsViewModel, signInPhone: String?) {
+    init(viewModel: BookingSettingsViewModel, signInPhone: String?, focusSignal: Int = 0) {
         booking = viewModel
         self.signInPhone = signInPhone
+        self.focusSignal = focusSignal
         _viewModel = State(initialValue: ClientWhatsAppViewModel(
             editor: viewModel.editor, regionCode: viewModel.regionCode, signInPhone: signInPhone,
             toasts: viewModel.toasts
@@ -65,6 +68,7 @@ struct WhatsAppPartRow: View {
         }
         .padding(Spacing.md)
         .id(PageThumbnail.Part.whatsApp)
+        .onChange(of: focusSignal) { viewModel.requestFocus() }
     }
 
     /// The number her page offers now (saved), shown as clients read it; nil while the page shows no button.

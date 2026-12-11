@@ -21,6 +21,8 @@ struct BookingSettingsContentView: View {
     @State private var showsFullPage = false
     /// A thumbnail part whose editor is on this screen (the WhatsApp row, BB4): scrolled into view.
     @State private var scrollTarget: PageThumbnail.Part?
+    /// Bumped by the thumbnail's WhatsApp part: the field takes the focus once it is in view (BB4).
+    @State private var whatsAppFocus = 0
     /// A Go online (or "See what's missing") to show on screen: scroll, announce, move VoiceOver (D261).
     @State private var reveal: MissingReveal?
     @AccessibilityFocusState private var focusedRow: BookingReadiness.Item?
@@ -172,7 +174,11 @@ struct BookingSettingsContentView: View {
             onOpenWorkplace: { showsWorkplace = true },
             onOpenSetPrices: { showsSetPrices = true },
             onOpenMissing: open,
-            extras: { PagePartsCard(viewModel: viewModel, signInPhone: signInPhone) { shareLinkScreen } }
+            extras: {
+                PagePartsCard(viewModel: viewModel, signInPhone: signInPhone, whatsAppFocus: whatsAppFocus) {
+                    shareLinkScreen
+                }
+            }
         )
     }
 }
@@ -190,7 +196,9 @@ private extension BookingSettingsContentView {
         case .services where viewModel.servicesRowOpensSetPrices: showsSetPrices = true
         case .services: navigation?.morePath.append(.services)
         case .book: navigation?.morePath.append(.availability)
-        case .whatsApp: scrollTarget = .whatsApp
+        case .whatsApp:
+            scrollTarget = .whatsApp
+            whatsAppFocus += 1
         }
     }
 
