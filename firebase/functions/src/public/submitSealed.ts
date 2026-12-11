@@ -115,6 +115,13 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
   };
 }
 
+/** The link as read again inside the write: gone (purged, her client deleted) or cancelled while the client was answering. */
+function stillOpen(current: FormLinkDoc | undefined): FormLinkDoc {
+  if (!current) throw new AppError('NOT_FOUND');
+  if (current.cancelledAt !== undefined) throw new AppError('LINK_CANCELLED');
+  return current;
+}
+
 /**
  * FORMS-B: one answer per form link. The first envelope sets `answeredAt` (with its item id and ciphertext hash);
  * the same envelope again is a success, also after the app collected it; any other is ALREADY_ANSWERED. Nothing else
@@ -137,9 +144,7 @@ async function formLinkTarget(deps: Deps, token: string, envelope: Envelope, now
       return Promise.resolve(state === 'same');
     },
     async prepare(reader, ctHash) {
-      const current = dataOf<FormLinkDoc>(await reader.doc(link.ref));
-      // Cancelled while the client was answering.
-      if (!current) throw new AppError('NOT_FOUND');
+      const current = stillOpen(dataOf<FormLinkDoc>(await reader.doc(link.ref)));
       if (answeredBy(current, ctHash) !== 'open') throw new AppError('ALREADY_ANSWERED');
       return (tx) => {
         tx.update(link.ref, { answeredAt: ts(now), answeredItemId: envelope.itemId, answeredCtHash: ctHash });
@@ -174,8 +179,7 @@ function formItemTarget(link: TokenFormLink, kind: FormItemKind, envelope: Envel
       return Promise.resolve(decision.outcome === 'same');
     },
     async prepare(reader, ctHash) {
-      const current = dataOf<FormLinkDoc>(await reader.doc(link.ref));
-      if (!current) throw new AppError('NOT_FOUND');
+      const current = stillOpen(dataOf<FormLinkDoc>(await reader.doc(link.ref)));
       const decision = itemDecision(current, kind, envelope.itemId, ctHash);
       const error = refuse(decision);
       if (error) throw error;

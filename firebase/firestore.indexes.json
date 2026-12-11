@@ -129,6 +129,15 @@
       ]
     },
     {
+      "collectionGroup": "pagePreviews",
+      "fieldPath": "expiresAt",
+      "ttl": true,
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION" },
+        { "order": "DESCENDING", "queryScope": "COLLECTION" }
+      ]
+    },
+    {
       "collectionGroup": "tokens",
       "fieldPath": "fcmToken",
       "indexes": [

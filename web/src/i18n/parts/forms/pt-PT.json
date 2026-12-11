@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} recebeu a {date}, às {time}.",
+  "flink.cancelled": "{name} cancelou este pedido.",
   "flink.copy.save": "Guardar a minha cópia (PDF)",
   "flink.copy.hint": "No ecrã seguinte, escolha guardar como PDF.",
   "flink.copy.initials": "Rubrica em todas as páginas",

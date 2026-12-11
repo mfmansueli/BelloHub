@@ -47,13 +47,13 @@ Owner (`access: 'owner'`):
   form → else `NOT_FOUND`. A custom form needs an active plan on the server (`PRO_REQUIRED`); the health form never.
   Idempotent per linkId (same owner, same form → same url and expiry; another form under the same id → `CONFLICT`).
   Rate limited per owner. Logs ids only.
-- `cancelFormLink` input `{ linkId: Uuid }` → `{ ok: true }`. Deletes her doc; idempotent (absent = ok).
+- `cancelFormLink` input `{ linkId: Uuid }` → `{ ok: true }`. Keeps only owner, token hash and times with `cancelledAt` (W8c); idempotent (absent or cancelled = ok).
 
 Public (`access: 'token'`):
 
 - `getFormLinkContext` input `{ token }` → `{ professional: { displayName, ... what the page needs for its language },
   inboxKey, expiresAt, answered: boolean, content: { kind: 'custom', form: PublicFormWire } | { kind: 'health',
-  formVersion, template } }`. Unknown or cancelled → `NOT_FOUND`; expired → `LINK_EXPIRED`. Rate limited like
+  formVersion, template } }`. Unknown → `NOT_FOUND`; cancelled → `LINK_CANCELLED`; expired → `LINK_EXPIRED` (both with `details.slug`). Rate limited like
   getFormContext.
 - `submitSealed` input gains `link?: 'booking' | 'form'` (default 'booking', so old pages keep working). With 'form' the
   token is a form-link token; the envelope kind must be 'form' for a custom link and 'intake' for a health link

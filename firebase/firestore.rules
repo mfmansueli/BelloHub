@@ -106,8 +106,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // D280: her page preview (a token hash and her draft page). Function-only even for her: the token is the only key.
+    match /pagePreviews/{uid} {
+      allow read, write: if false;
+    }
+
     // No client access, ever: slugs, availability, intakeForms, businessLocations, holds, portal, contacts, calendarLocks, emailCodes,
-    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks. They fall under the default deny above and are listed here so a
+    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks, pagePreviews. They fall under the default deny above and are listed here so a
     // reader (and the test) sees that the omission is on purpose.
   }
 }

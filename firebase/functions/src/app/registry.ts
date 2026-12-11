@@ -8,6 +8,7 @@ import { cancelFormLink } from '../owner/cancelFormLink.js';
 import { getFormLinkOpens } from '../owner/getFormLinkOpens.js';
 import { closeBookingByOwner } from '../owner/closeBookingByOwner.js';
 import { createFormLink } from '../owner/createFormLink.js';
+import { createPagePreview } from '../owner/createPagePreview.js';
 import { putConsentPages } from '../owner/putConsentPages.js';
 import { deleteAccount } from '../owner/deleteAccount.js';
 import { previewAccountDeletion } from '../owner/previewAccountDeletion.js';
@@ -48,6 +49,8 @@ import { getFormLinkContext } from '../public/getFormLinkContext.js';
 import { getConsentPage } from '../public/getConsentPage.js';
 import { getHold } from '../public/getHold.js';
 import { getPortal } from '../public/getPortal.js';
+import { getPreviewPage } from '../public/getPreviewPage.js';
+import { getPreviewSlots } from '../public/getPreviewSlots.js';
 import { getPublicPage } from '../public/getPublicPage.js';
 import { getSlots } from '../public/getSlots.js';
 import { holdSlot } from '../public/holdSlot.js';
@@ -69,9 +72,10 @@ export const USE_CASES: readonly AnyUseCase[] = [
   getPublicPage, getSlots, holdSlot, getHold, sendEmailCode, verifyEmailCode, createBooking, findBookings, joinWaitlist,
   getBooking, confirmPresence, reportLate, cancelBooking, rescheduleBooking, requestReschedule, rebook,
   getFormContext, getFormLinkContext, getConsentPage, submitSealed, getPortal, forgetDevice, checkBookingGate,
+  getPreviewPage, getPreviewSlots,
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
-  publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
+  publishAvailability, createPagePreview, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
   moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, createFormLink, cancelFormLink, getFormLinkOpens, putConsentPages, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,

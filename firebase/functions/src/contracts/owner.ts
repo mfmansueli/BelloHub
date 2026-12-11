@@ -94,6 +94,15 @@ export const publishAvailability = {
   output: z.strictObject({ updatedAt: Instant })
 };
 
+/**
+ * D280 (BB11, BB12): a short-lived token that opens her draft page on the web, exactly as clients would see it, never
+ * bookable. `profile` and `availability` are what `publishProfile` and `publishAvailability` would take.
+ */
+export const createPagePreview = {
+  input: z.strictObject({ profile: PublicProfileInputSchema, availability: AvailabilityInputSchema.optional() }),
+  output: z.strictObject({ token: Token, url: z.string(), expiresAt: Instant })
+};
+
 export const updateInboxKey = {
   input: z.strictObject({
     inboxKey: InboxKeySchema,

@@ -52,6 +52,8 @@ export const submitSealed = defineCallable(useCase('submitSealed'), { memory: '5
 export const getPortal = defineCallable(useCase('getPortal'));
 export const forgetDevice = defineCallable(useCase('forgetDevice'));
 export const checkBookingGate = defineCallable(useCase('checkBookingGate'));
+export const getPreviewPage = defineCallable(useCase('getPreviewPage'));
+export const getPreviewSlots = defineCallable(useCase('getPreviewSlots'));
 
 // MARK: - Owner functions (the iPhone app)
 
@@ -63,6 +65,7 @@ export const isSlugAvailable = defineCallable(useCase('isSlugAvailable'));
 export const claimSlug = defineCallable(useCase('claimSlug'));
 export const publishProfile = defineCallable(useCase('publishProfile'));
 export const publishAvailability = defineCallable(useCase('publishAvailability'));
+export const createPagePreview = defineCallable(useCase('createPagePreview'));
 export const updateInboxKey = defineCallable(useCase('updateInboxKey'));
 export const respondBookingRequest = defineCallable(useCase('respondBookingRequest'));
 export const respondRescheduleRequest = defineCallable(useCase('respondRescheduleRequest'));

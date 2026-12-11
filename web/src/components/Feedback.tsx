@@ -125,6 +125,7 @@ const ERROR_KEYS: Readonly<Record<ApiErrorCode, string>> = {
   invalidInput: 'err.invalidInput',
   notFound: 'err.generic',
   expired: 'err.generic',
+  cancelled: 'err.generic',
   rateLimited: 'err.rateLimited',
   appCheck: 'err.appCheck',
   slotTaken: 'err.slotTaken',

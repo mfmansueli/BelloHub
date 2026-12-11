@@ -11,7 +11,7 @@
     "gen": "tsx scripts/gen-regions.ts && tsx scripts/gen-tokens.ts && tsx scripts/build-legal.ts",
     "dev": "npm run gen && vite",
     "mock": "tsx test/mock-server/main.ts",
-    "build": "BELLO_STRICT_LEGAL=1 npm run gen && vite build && tsx scripts/check-size.ts",
+    "build": "BELLO_STRICT_LEGAL=1 npm run gen && vite build && tsx scripts/check-size.ts && tsx scripts/check-shipped.ts",
     "preview": "vite preview",
     "i18n": "python3 scripts/derive-locales.py --check && tsx scripts/check-i18n.ts --quiet",
     "contrast": "tsx scripts/check-contrast.ts",
@@ -48,7 +48,7 @@
     "libphonenumber-metadata-generator": "2.0.6",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.71.1",
+    "typescript-eslint": "8.75.0",
     "vite": "7.3.7",
     "vitest": "4.1.12"
   }

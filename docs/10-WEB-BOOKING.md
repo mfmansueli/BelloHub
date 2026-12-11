@@ -36,6 +36,7 @@ Screens are in the prototype as `Bk-1…Bk-11` (booking) and `Cl-1…Cl-9` (clie
 | `/m/{token}/data` | `Cl-7-MyData` | What the professional keeps; request copy or deletion (sealed `datarequest`) |
 | `/p/{token}` | `Cl-2-Portal` | Portal: next session, past visits, aftercare she shared |
 | `/p/{token}/rebook` | `Cl-3-Rebook` | Rebook the same service |
+| `/v/{token}`, `/v/{token}/service`, `/v/{token}/time`, `/v/{token}/end` | Bk-1, Bk-2, Bk-4 in preview (BB11, BB12, D280) | Her draft page from a 30-minute preview token her app opens; the preview line on every screen; the API refuses every call but `getPreviewPage`/`getPreviewSlots`; ends where a client would type her details; `noindex` |
 
 Token pages: `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`. Unknown or expired token → a friendly page (`States` equivalent). An unknown token names nobody. An expired manage link (WEB-05: `TOKEN_EXPIRED` carries `details.slug`, her public address, also for 180 days after the booking is purged, in `lapsedLinks`) offers "Book with <Name>" (her page) and "Find your appointment". Slugs: lowercase letters, digits and hyphens, 3–30 chars, reserved list (`m`, `p`, `api`, `admin`, `app`, `www`, …).
 

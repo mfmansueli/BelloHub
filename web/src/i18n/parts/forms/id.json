@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} menerimanya pada {date} pukul {time}.",
+  "flink.cancelled": "{name} membatalkan permintaan ini.",
   "flink.copy.save": "Simpan salinan saya (PDF)",
   "flink.copy.hint": "Di layar berikutnya, pilih simpan sebagai PDF.",
   "flink.copy.initials": "Paraf di setiap halaman",

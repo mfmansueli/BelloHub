@@ -8,7 +8,7 @@ export class ApiError extends Error {
     readonly code: ApiErrorCode,
     readonly status = 0,
     readonly retryAfterSeconds?: number,
-    /** WEB-05: on an expired personal link, the professional's public address (never anything about the client). */
+    /** WEB-05: on an expired (or, W8c, cancelled) personal link, the professional's public address (never anything about the client). */
     readonly slug?: string,
   ) {
     super(code);
@@ -45,6 +45,8 @@ const SERVER_CODES: Readonly<Record<string, ApiErrorCode>> = {
   // FORMS-B, a form link: past its 30 days it is expired like any personal link; one answer per link, and the envelope
   // kind always matches the link (a mismatch is the page's own bug, so it reads as a refused input).
   LINK_EXPIRED: 'expired',
+  // W8c: a form link she cancelled, naming her public address like LINK_EXPIRED.
+  LINK_CANCELLED: 'cancelled',
   ALREADY_ANSWERED: 'alreadyAnswered',
   KIND_MISMATCH: 'invalidInput',
   NOT_CONFIGURED: 'unavailable',

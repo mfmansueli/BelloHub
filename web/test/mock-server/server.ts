@@ -93,6 +93,10 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return api.getPublicPage(data);
       case 'getSlots':
         return api.getSlots(data);
+      case 'getPreviewPage':
+        return api.getPreviewPage(data);
+      case 'getPreviewSlots':
+        return api.getPreviewSlots(data);
       case 'getHold':
         return api.getHold(data);
       case 'holdSlot':
@@ -166,6 +170,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/end-form-link':
         api.endFormLink(String(body['token']), body['how'] === 'expired' ? 'expired' : 'cancelled');
         return send(response, 200, { ok: true });
+      case '/__test/seed-preview':
+        return send(response, 200, { token: api.seedPreview(String(body['slug']), body['expired'] === true) });
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':

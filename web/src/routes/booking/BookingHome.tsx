@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
-import { slugRoute } from '../../app/router';
+import { previewToken, slugRoute } from '../../app/router';
 import { bookingStore } from '../../app/booking/store';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { heroPlace } from '../../app/booking/where';
@@ -172,10 +172,13 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         </section>
       )}
 
-      <Link to={slugRoute(profile.slug, 'find')} class="list-row well" testId="find-link">
-        <span class="grow strong">{t('bk1.find')}</span>
-        <Icon name="chevron" class="icon-quiet" />
-      </Link>
+      {/* D280: her page preview has no appointments to find. */}
+      {previewToken() === null ? (
+        <Link to={slugRoute(profile.slug, 'find')} class="list-row well" testId="find-link">
+          <span class="grow strong">{t('bk1.find')}</span>
+          <Icon name="chevron" class="icon-quiet" />
+        </Link>
+      ) : null}
 
       <p class="center">
         <Button variant="tertiary" inline onClick={() => { setNoticeOpen(true); }} testId="notice-open">

@@ -10,9 +10,9 @@ import { plainReader } from '../lib/store.js';
 
 /**
  * D227, D229: one page of the document of a consent link, as the app drew it. Only the pages the link published, by
- * their place in it: the page never names a hash, so a token opens nothing but its own consent. Unknown, cancelled or
- * purged links, a link that is not a consent with a document, and a page it does not have are NOT_FOUND; an expired
- * link is LINK_EXPIRED, like `getFormLinkContext`, with the same rate limits. A stored page whose bytes no longer
+ * their place in it: the page never names a hash, so a token opens nothing but its own consent. Unknown or purged
+ * links, a link that is not a consent with a document, and a page it does not have are NOT_FOUND; a cancelled link is
+ * LINK_CANCELLED and an expired one LINK_EXPIRED, like `getFormLinkContext`, with the same rate limits. A stored page whose bytes no longer
  * match its hash is never served (NOT_FOUND).
  */
 export const getConsentPage = defineUseCase({

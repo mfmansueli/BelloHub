@@ -11,7 +11,7 @@ import { Button, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessagePro } from '../../components/MessagePro';
-import { useT, type Translate } from '../../i18n';
+import { usePart, useT, type Translate } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import type { AnswerLine } from './answerLines';
 import type { LinkEnd } from './sendOutcome';
@@ -23,16 +23,21 @@ interface Props {
   readonly answers: readonly AnswerLine[];
 }
 
-/** The words of the same end when the link is opened (LinkStates.tsx, TokenLayout.tsx). */
-function endWords(t: Translate, link: 'booking' | 'form', end: LinkEnd): { title: string; text: string } {
+/**
+ * The words of the same end when the link is opened (LinkStates.tsx, TokenLayout.tsx). W8c: a form link she cancelled
+ * says so with her name (`cancelled`, from the lazy `forms` words), and the general "no longer works" until they arrive.
+ */
+function endWords(t: Translate, link: 'booking' | 'form', end: LinkEnd, cancelled: string | null): { title: string; text: string } {
   if (end === 'notActive') return { title: t('cl4.notActive.title'), text: t('cl4.notActive.text') };
   if (link === 'booking') return { title: t('state.expired.title'), text: end === 'expired' ? t('state.expired.textOver') : t('state.expired.textNoName') };
-  return end === 'expired' ? { title: t('state.expired.title'), text: t('cl10.expired.text') } : { title: t('cl10.gone.title'), text: t('cl10.gone.text') };
+  if (end === 'expired') return { title: t('state.expired.title'), text: t('cl10.expired.text') };
+  return { title: t('cl10.gone.title'), text: end === 'cancelled' && cancelled !== null ? cancelled : t('cl10.gone.text') };
 }
 
 export function LinkEnded({ professional: pro, link, end, answers }: Props): JSX.Element {
   const t = useT();
-  const words = endWords(t, link, end);
+  const forms = usePart('forms');
+  const words = endWords(t, link, end, forms === null ? null : forms('flink.cancelled', { name: pro.firstName }));
   useDocumentTitle(words.title);
   // An expired booking link leads to her booking page, as it does when it is opened.
   const bookable = link === 'booking' && end === 'expired';

@@ -17,6 +17,9 @@ export type SlugStep =
 
 export type TokenStep = 'manage' | 'reschedule' | 'cancel' | 'form' | 'checkin' | 'data' | 'rebook';
 
+/** D280 (BB11, BB12): the steps of her page preview; every step after the time ends it, since nothing is booked. */
+export type PreviewStep = 'home' | 'service' | 'time' | 'end';
+
 export type Route =
   | { readonly kind: 'landing' }
   | { readonly kind: 'privacy' }
@@ -31,11 +34,13 @@ export type Route =
   | { readonly kind: 'manage'; readonly token: string; readonly step: TokenStep }
   | { readonly kind: 'portal'; readonly token: string; readonly step: 'home' | 'rebook' }
   /** FORMS-B: one form link per client and form version (`/f/{token}`), with no visit behind it. */
-  | { readonly kind: 'formLink'; readonly token: string };
+  | { readonly kind: 'formLink'; readonly token: string }
+  /** D280: her draft page, opened from her app by a 30-minute preview token (`/v/{token}`); never bookable. */
+  | { readonly kind: 'preview'; readonly token: string; readonly step: PreviewStep };
 
 /** Words a professional can never claim as a slug, because they are routes or look official (docs/10 section 2). */
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
-  'm', 'p', 'f', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
+  'm', 'p', 'f', 'v', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
   'assets', 'fonts', 'static', 'public', 'bello', 'bellohub', 'hub', 'mail', 'email', 'blog', 'docs', 'security', 'about',
   'contact', 'legal', 'cookies', 'sitemap', 'robots', 'favicon', 'index', 'manifest', 'well-known', 'accessibility',
   'impressum',
@@ -65,6 +70,12 @@ const SLUG_PATHS: Readonly<Record<string, SlugStep>> = {
   review: 'review',
   booked: 'booked',
   find: 'find',
+};
+
+const PREVIEW_PATHS: Readonly<Record<string, PreviewStep>> = {
+  service: 'service',
+  time: 'time',
+  end: 'end',
 };
 
 const TOKEN_PATHS: Readonly<Record<string, TokenStep>> = {
@@ -132,6 +143,12 @@ export function parseRoute(pathname: string): Route {
     if (third === undefined) return { kind: 'portal', token: second, step: 'home' };
     return third === 'rebook' && segments.length === 3 ? { kind: 'portal', token: second, step: 'rebook' } : { kind: 'notFound' };
   }
+  if (first === 'v') {
+    if (second === undefined || !isValidToken(second)) return { kind: 'notFound' };
+    if (third === undefined) return { kind: 'preview', token: second, step: 'home' };
+    const step = PREVIEW_PATHS[third];
+    return step === undefined || segments.length > 3 ? { kind: 'notFound' } : { kind: 'preview', token: second, step };
+  }
   if (first === 'f') {
     return second !== undefined && isValidToken(second) && segments.length === 2 ? { kind: 'formLink', token: second } : { kind: 'notFound' };
   }
@@ -170,15 +187,44 @@ export function routePath(route: Route): string {
       return route.step === 'home' ? `/p/${route.token}` : `/p/${route.token}/rebook`;
     case 'formLink':
       return `/f/${route.token}`;
+    case 'preview':
+      return route.step === 'home' ? `/v/${route.token}` : `/v/${route.token}/${route.step}`;
   }
 }
 
-export const slugRoute = (slug: string, step: SlugStep = 'home'): Route => ({ kind: 'slug', slug, step });
+/** Where a step of her booking flow leads inside a preview (D280): the client's steps after the time end it. */
+const PREVIEW_STEP_OF: Readonly<Record<SlugStep, PreviewStep>> = {
+  home: 'home',
+  find: 'home',
+  service: 'service',
+  professional: 'service',
+  time: 'time',
+  you: 'end',
+  verify: 'end',
+  firstVisit: 'end',
+  review: 'end',
+  booked: 'end',
+};
+
+/**
+ * A step of her booking page. Inside a preview (D280) the same screens lead to the preview's own steps, so nothing they
+ * link to can reach her live page or book.
+ */
+export const slugRoute = (slug: string, step: SlugStep = 'home'): Route => {
+  const token = previewToken();
+  return token === null ? { kind: 'slug', slug, step } : { kind: 'preview', token, step: PREVIEW_STEP_OF[step] };
+};
 export const manageRoute = (token: string, step: TokenStep = 'manage'): Route => ({ kind: 'manage', token, step });
 
 export const routeStore = createStore<Route>(
   typeof window === 'undefined' ? { kind: 'landing' } : parseRoute(window.location.pathname),
 );
+
+/** The preview token when a preview is on screen (D280), else null. Read from the address, so it is never stale. */
+export function previewToken(): string | null {
+  const route = routeStore.get();
+  return route.kind === 'preview' ? route.token : null;
+}
 
 export function useRoute(): Route {
   return useStore(routeStore);

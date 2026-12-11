@@ -8,7 +8,7 @@ import { api } from '../api/client';
 import { ApiError } from '../api/errors';
 import type { PublicProfile } from '../api/types';
 import { FullState, SkeletonScreen } from '../components/Feedback';
-import { languageForPage, setLanguage, useI18n } from '../i18n';
+import { languageForPage, setLanguage, useI18n, usePart } from '../i18n';
 import { ProfessionalProvider } from './context';
 import { parseRoute, routeStore } from './router';
 import { useAsync } from './useAsync';
@@ -25,6 +25,53 @@ export function forgetPublicPage(slug: string): void {
 interface SlugLayoutProps {
   readonly slug: string;
   readonly children: (profile: PublicProfile) => ComponentChildren;
+}
+
+/**
+ * D280 (BB11, BB12): her draft page, from a preview token, with the same screens and languages as her page. Never
+ * indexed (a robots meta here, and `X-Robots-Tag` on /v/** in hosting.json); a token that ended says so, with the
+ * way back: her app opens a new one.
+ */
+export function PreviewLayout({ token, children }: { token: string; children: (profile: PublicProfile) => ComponentChildren }): JSX.Element {
+  const { state, reload } = useAsync(() => api.getPreviewPage(token), [token]);
+  const { t, locale, ready } = useI18n();
+  const profile = state.status === 'ready' ? state.data : null;
+  const wanted = profile === null ? null : languageForPage(profile.locales, profile.defaultLocale);
+  useEffect(() => {
+    if (wanted !== null && wanted !== locale) void setLanguage(wanted);
+  }, [wanted, locale]);
+  useEffect(() => {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, nofollow';
+    document.head.append(robots);
+    return () => {
+      robots.remove();
+    };
+  }, []);
+
+  if (state.status === 'error') {
+    const ended = state.error instanceof ApiError && state.error.code === 'notFound';
+    return ended ? (
+      <PreviewEnded />
+    ) : (
+      <FullState
+        title={t('state.loadFailed.title')}
+        text={t('state.loadFailed.text')}
+        action={{ label: t('common.retry'), onClick: reload }}
+        testId="load-failed"
+      />
+    );
+  }
+  if (profile === null || !ready || wanted !== locale) return <SkeletonScreen />;
+  return <ProfessionalProvider professional={profile}>{children(profile)}</ProfessionalProvider>;
+}
+
+/** A preview token that ended (D280): what happened, and that her app opens a new one. */
+function PreviewEnded(): JSX.Element {
+  const t = usePart('preview');
+  if (t === null) return <SkeletonScreen />;
+  return <FullState title={t('pv.ended.title')} text={t('pv.ended.text')} testId="preview-ended" />;
 }
 
 export function SlugLayout({ slug, children }: SlugLayoutProps): JSX.Element {

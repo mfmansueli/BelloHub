@@ -45,6 +45,30 @@ export function validateProfile(profile: PublicProfileInput): void {
   }
 }
 
+/**
+ * The page document a profile becomes, exactly as `publishProfile` stores it: the health form and the address's
+ * `visibility` left out, the address kept only when she shows it to everybody, the area she covers only where she visits
+ * homes. The page preview (D280) stores the same document, so what she previews is what clients would read.
+ */
+export function pageDocOf(profile: PublicProfileInput, slugName: string, now: number): PublicProfileDoc {
+  const { intake: _intake, location, serviceArea, ...page } = profile;
+  // D116: the area she covers means something only where she visits homes.
+  const covers = page.visitMode === 'clientHomes' || page.visitMode === 'both';
+  const { booking } = page;
+  const { pausedUntil, ...bookingRest } = booking;
+  const { visibility, ...shown } = location ?? { visibility: 'confirmed' as const };
+  const publicLocation = location && visibility === 'public' ? (shown as PublicLocation) : undefined;
+  return {
+    ...page,
+    schemaVersion: 1,
+    slug: slugName,
+    booking: { ...bookingRest, ...(pausedUntil ? { pausedUntil: ts(instantMs(pausedUntil)) } : {}) },
+    ...(covers && serviceArea !== undefined ? { serviceArea } : {}),
+    ...(publicLocation ? { location: publicLocation } : {}),
+    updatedAt: ts(now)
+  };
+}
+
 /** Publishes the page clients see. A profile with no health form removes any previously published one. */
 export const publishProfile = defineUseCase({
   name: 'publishProfile',
@@ -67,23 +91,9 @@ export const publishProfile = defineUseCase({
       const claim = dataOf<SlugDoc>(await reader.doc(r.slug(slugName)));
       if (claim?.ownerUid !== uid) throw new AppError('FORBIDDEN');
 
-      const { intake, location, serviceArea, ...page } = profile;
-      // D116: the area she covers means something only where she visits homes.
-      const covers = page.visitMode === 'clientHomes' || page.visitMode === 'both';
-      const { booking } = page;
-      const { pausedUntil, ...bookingRest } = booking;
+      const { intake, location } = profile;
       const { visibility, ...shown } = location ?? { visibility: 'confirmed' as const };
-      const publicLocation = location && visibility === 'public' ? (shown as PublicLocation) : undefined;
-      const doc: PublicProfileDoc = {
-        ...page,
-        schemaVersion: 1,
-        slug: slugName,
-        booking: { ...bookingRest, ...(pausedUntil ? { pausedUntil: ts(instantMs(pausedUntil)) } : {}) },
-        ...(covers && serviceArea !== undefined ? { serviceArea } : {}),
-        ...(publicLocation ? { location: publicLocation } : {}),
-        updatedAt: ts(now)
-      };
-      tx.set(r.profile(slugName), doc);
+      tx.set(r.profile(slugName), pageDocOf(profile, slugName, now));
 
       // The address lives in a function-only document whatever she chose; the public copy above only with `public`.
       if (location) {

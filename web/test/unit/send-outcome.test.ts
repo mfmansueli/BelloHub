@@ -16,6 +16,7 @@ describe('sendOutcome', () => {
   it('a link that ended is never a retry', () => {
     expect(kindOf('notFound')).toBe('gone');
     expect(kindOf('expired')).toBe('expired');
+    expect(kindOf('cancelled')).toBe('cancelled');
     expect(kindOf('notFound', 'booking')).toBe('gone');
     expect(kindOf('expired', 'booking')).toBe('expired');
   });

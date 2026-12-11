@@ -15,6 +15,9 @@ import { ProfessionalProvider } from './context';
 import { isValidSlug, slugRoute } from './router';
 import { useAsync } from './useAsync';
 
+/** The ends of a personal link the page turns into a friendly page instead of "try again". */
+export type LinkErrorCode = 'notFound' | 'expired' | 'cancelled';
+
 interface Props<T> {
   /** Loads what the link opens. Called again on retry. */
   readonly load: () => Promise<T>;
@@ -22,11 +25,11 @@ interface Props<T> {
   readonly professionalOf: (data: T) => ProfessionalLite;
   readonly children: (data: T, update: (next: T) => void, reload: () => void) => ComponentChildren;
   /**
-   * A link with its own words for "gone" and "expired": a form link has no visit that is over and no booking page to
-   * send her to, so the booking links' expired page would say the wrong thing. `slug` is her public address when the
-   * server named it on an expired link (WEB-05, W8a), never anything about the client.
+   * A link with its own words for "gone", "cancelled" and "expired": a form link has no visit that is over and no booking
+   * page to send her to, so the booking links' expired page would say the wrong thing. `slug` is her public address when
+   * the server named it on an expired or cancelled link (WEB-05, W8a, W8c), never anything about the client.
    */
-  readonly linkError?: (code: 'notFound' | 'expired', slug: string | null) => JSX.Element;
+  readonly linkError?: (code: LinkErrorCode, slug: string | null) => JSX.Element;
 }
 
 export function TokenLayout<T>({ load, deps, professionalOf, children, linkError }: Props<T>): JSX.Element {
@@ -45,10 +48,11 @@ export function TokenLayout<T>({ load, deps, professionalOf, children, linkError
 
   if (state.status === 'error') {
     const error = state.error;
-    if (error instanceof ApiError && (error.code === 'notFound' || error.code === 'expired')) {
-      const slug = error.code === 'expired' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null;
+    if (error instanceof ApiError && (error.code === 'notFound' || error.code === 'expired' || error.code === 'cancelled')) {
+      const slug = error.code !== 'notFound' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null;
       if (linkError !== undefined) return linkError(error.code, slug);
-      return <ExpiredLink slug={slug} />;
+      // Only a form link can be cancelled (it has its own words); a booking link never hears it.
+      return <ExpiredLink slug={error.code === 'expired' ? slug : null} />;
     }
     return <FullState title={t('state.loadFailed.title')} text={t('state.loadFailed.text')} action={{ label: t('common.retry'), onClick: reload }} testId="load-failed" />;
   }

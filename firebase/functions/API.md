@@ -135,7 +135,8 @@ sends nothing.
 | `CONFLICT` | 409 | An id is already used with different content | |
 | `NOT_PUBLISHED` | 400 | `createFormLink`: she has no published page (no address, no inbox key) yet | |
 | `PRO_REQUIRED` | 400 | `createFormLink` for one of her own forms without an active plan on the server (only while the server verifies plans, 6.8) | |
-| `LINK_EXPIRED` | 404 | A form link past its 30 days (`getFormLinkContext`, `submitSealed`); after 7 more days it is `NOT_FOUND` | |
+| `LINK_EXPIRED` | 404 | A form link past its 30 days (`getFormLinkContext`, `getConsentPage`, `submitSealed`); after 7 more days it is `NOT_FOUND` | `{ slug }` (her public address) |
+| `LINK_CANCELLED` | 404 | A form link she cancelled (`getFormLinkContext`, `getConsentPage`, `submitSealed`), W8c; at its purge time it is `NOT_FOUND` | `{ slug }` (her public address) |
 | `KIND_MISMATCH` | 400 | `submitSealed`: the envelope kind is not the one the link takes (`form` for her own form, `intake` for the health form; `form` never through a booking link) | |
 | `ALREADY_ANSWERED` | 409 | `submitSealed` through a form link that already holds a different answer (one answer per link) | |
 | `NOT_CONFIGURED` | 503 | A provider (email, App Store) is not set up in this environment | |
@@ -622,7 +623,7 @@ The cap keeps it under 200 KB, so it always stays in Firestore. It only wakes th
 
 **Through a form link** (`link: "form"`, FORMS-B, D132): `token` is a form link's (5.20, 6.8). The envelope kind must be
 `form` for one of her own forms and `intake` for the health form (`KIND_MISMATCH` otherwise); an expired link is
-`LINK_EXPIRED`, a cancelled one `NOT_FOUND`. **One answer per link**: the first envelope sets the link's `answeredAt`;
+`LINK_EXPIRED`, a cancelled one `LINK_CANCELLED`. **One answer per link**: the first envelope sets the link's `answeredAt`;
 the same envelope again (same `itemId`, same ciphertext) is a success, also after the app acknowledged it; any other is
 `ALREADY_ANSWERED`. The item carries `formLinkId` and **no** `bookingId`; no booking or contact is written (the server
 does not know the client). Limits: 5/hour per link, 20/hour per IP.
@@ -695,8 +696,8 @@ details: string /* ≤ 400, may be empty */; questions: { id: Uuid; text: string
 questions and 20 options each, UUIDs in either case (kept as sent). Text and number questions have no options; yes/no
 carries exactly the fixed ids `F0F00000-0000-4000-8000-000000000001` (yes) and `…0002` (no) with empty text (the page
 says Yes/No in the reader's language); a choice has two or more worded options. Strict at every level: no values,
-indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown, cancelled or purged link; her page or
-health form taken down), `LINK_EXPIRED`. Rate limited like `getFormContext`.
+indicators, ranges or results ever reach the page. Errors: `NOT_FOUND` (unknown or purged link; her page or health
+form taken down), `LINK_CANCELLED`, `LINK_EXPIRED`. Rate limited like `getFormContext`.
 
 ### 5.21 `getConsentPage`  (token, D227, D229)
 ```ts
@@ -705,9 +706,31 @@ res: { contentType: "image/jpeg"; data: string /* base64 */ }
 ```
 One page of the document of a consent link (`content.consent.document.pages[page]` of 5.20), as her app drew it: a JPEG
 of at most 600 KiB and 1600 px. Only the pages the link published, by their place: a token opens nothing but its own
-consent. Errors: `NOT_FOUND` (unknown, cancelled or purged link, a link that is not a consent with a document, a page
-it does not have, or a stored page whose bytes are not its hash), `LINK_EXPIRED`. Rate limited like
+consent. Errors: `NOT_FOUND` (unknown or purged link, a link that is not a consent with a document, a page it does not
+have, or a stored page whose bytes are not its hash), `LINK_CANCELLED`, `LINK_EXPIRED`. Rate limited like
 `getFormLinkContext`.
+
+### 5.22 `getPreviewPage`  (token, D280)  -> `<web>/v/<token>` (BB11)
+```ts
+req: { token: Token }                 // a preview token from createPagePreview (6.2)
+res: 5.1 res & { preview: true; expiresAt: Instant }
+```
+Her draft page, exactly as 5.1 would return it once published: `profile` (without the health form), `intakeAvailable`,
+`features`, `serverTime`. Nothing about a client or a booking. The web renders it with the booking page's own screens,
+marked "Preview", with no way to book. Errors: `NOT_FOUND` (unknown token, replaced by a newer preview, past
+`expiresAt`, or her account gone: one answer for all). Limits: 60/min per token, 120/min per IP (as the other token
+calls).
+
+### 5.23 `getPreviewSlots`  (token, D280)  -> BB12
+```ts
+req: 5.2 req without slug, holdKey, rescheduleToken, plus { token: Token }
+res: 5.2 res
+```
+The times her draft would offer, computed by the same code as 5.2 (D56 included) from her draft hours and rules, her
+draft `busy`, and her **real** link bookings and unexpired holds (times only). A draft that takes no bookings
+answers `paused: true`. Nothing can be held or booked with a preview token: `holdSlot` and `createBooking` take a
+slug, never this token. Errors: `NOT_FOUND` (as 5.22, and an unknown service), `INVALID_ARGUMENT` (range, options,
+add-ons as 5.2). Limits: 60/min per token, 60/min per IP.
 
 ## 6. Owner functions (the iOS app)  (owner: Auth + App Check)
 
@@ -800,6 +823,18 @@ publishAvailability: req {
 res { updatedAt: Instant }
 ```
 **Do not** include appointments that came from the link (they have a `bookingID`): the server already holds them.
+
+```ts
+createPagePreview: req { profile: PublicProfileInput; availability?: publishAvailability req }
+                   res { token: Token; url: string /* <web>/v/<token> */; expiresAt: Instant /* now + 30 min */ }
+```
+D280 (BB11, BB12), "See the whole page": her draft page and hours, **as they would be published** (send
+`booking.acceptingBookings` as it will be once she goes online, or the preview shows the paused page), checked like
+`publishProfile` and `publishAvailability` (same errors) and kept in her one function-only `pagePreviews/{uid}`
+for 30 minutes. Nothing is published: no page, slug, keyring, health-form or address document changes. The health
+form's template is not kept (only that she has one). A new call replaces her previous preview, whose token then
+answers `NOT_FOUND`. She must have claimed a slug (`NOT_FOUND` otherwise, as `publishProfile`). Open `url` in a
+web view inside the app; the token is the only key, so do not log or share it. Limits: 60 an hour per professional.
 
 ```ts
 updateInboxKey: req { inboxKey: InboxKey; compromised?: boolean }
@@ -1066,15 +1101,18 @@ check, so a link she made keeps working when her plan ends (D121). A new one nee
 (`NOT_PUBLISHED`); the health form needs her published health form (`NOT_FOUND`) and is always free; one of her own
 forms needs an active plan (`PRO_REQUIRED`) **while the server verifies plans**: since D59 the plan is proven on her
 iPhone and the App Store verifier is unconfigured, so until H14 switches it on the app's `FormsAccess` gate decides.
-`cancelFormLink` deletes her link (the page then says it no longer works; an answer already in her mailbox stays);
-an absent link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
+`cancelFormLink` ends her link (the page then says she cancelled it; an answer already in her mailbox stays); an
+absent or already cancelled link, or one that is not hers, is also `ok`. Limits: `createFormLink` 120/hour per professional,
 `cancelFormLink` the owner-call rate. Logs ids only; the token and the URL never leave the response.
 P6 (D230): the page's first `getFormLinkContext` on a link nobody answered records `openedAt` (a time only; a failed
 write never stops the page). `getFormLinkOpens` tells her app which of the links it asks about the client opened, and
 when: only her own opened links come back (another professional's, a cancelled, purged or unopened one is simply
 missing, so ids are never probed); the owner-call rate; logs counts only. The app accepts links with no `openedAt`
 (links made before P6). An expired link's `LINK_EXPIRED` carries `details.slug`, her public address (W8a: the page
-names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`.
+names her and offers "Ask on WhatsApp"), like an expired booking link's `TOKEN_EXPIRED`. W8c: `cancelFormLink` keeps
+only the link's owner, token hash and times (`cancelledAt`; the form, consent, visit, items and opening go), so the page
+hears `LINK_CANCELLED` with the same `details.slug` until the link's purge time; a cancelled id is `CONFLICT` for
+`createFormLink`.
 
 ---
 
@@ -1129,7 +1167,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `devices/{uid}/tokens/{id}` | owner, **and she may write** | `fcmToken`, `platform`, `locale`, `lastSeenAt` |
 
 Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readable: `availability`, `holds`, `portal`,
-`contacts`, `rate`, `audit`, `slugs`, `calendarLocks`, `emailCodes`, `emailProofs`, `trustedDevices`, `idempotency`, `intakeForms`, `businessLocations`, `formLinks` and every counter are function-only.
+`contacts`, `rate`, `audit`, `slugs`, `calendarLocks`, `emailCodes`, `emailProofs`, `trustedDevices`, `idempotency`, `intakeForms`, `businessLocations`, `formLinks`, `pagePreviews` and every counter are function-only.
 
 ## 9. Retention (what the legal texts promise, D30)
 
@@ -1146,6 +1184,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | A paused client's try (`bookingAttempts`) | 30 days after the last try, or when she starts the count again, opens booking to the client again, or deletes the client |
 | Portal | revoked, or 180 days without use |
 | Form link (`formLinks`, FORMS-B) | when she cancels it, with her account, and in any case 7 days after it expired (made + 37 days) |
+| Page preview (`pagePreviews`, D280: her draft page, a token hash) | 30 minutes after it was made, when she makes a new one, or with her account |
 | Rate counters | when their window ends |
 | Audit events (no personal data) | 400 days |
 | Account and everything under it | `deleteAccount`, within 30 days at the latest |
@@ -1155,7 +1194,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
-portals, waitlist, audit, form links past `purgeAt`, unfinished deletions, dead retired inbox keys),
+portals, waitlist, audit, form links past `purgeAt`, page previews past `expiresAt`, unfinished deletions, dead retired inbox keys),
 `sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
@@ -1165,9 +1204,10 @@ removed after v1**: no notification URL is configured and the app verifies the p
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
 `requestReschedule` `rebook` `getFormContext` `getFormLinkContext` `getConsentPage` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate`
+`getPreviewPage` `getPreviewSlots`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
-`publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
+`publishProfile` `publishAvailability` `createPagePreview` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `createFormLink` `cancelFormLink` `getFormLinkOpens` `putConsentPages` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`

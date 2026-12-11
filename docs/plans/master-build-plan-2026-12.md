@@ -249,7 +249,7 @@ Gate: services merged. Extract from what services built; don't build anew.
   - Removes the Personalization screens.
   - Decision 4: allergies and the "O que anotar" lines in the new-client form (AL-02).
   - Decision 5: Dictate in the Registrar bar corner.
-- [ ] **Agent 2 after B codes:**
+- [x] **Agent 2 after B codes:** (2026-12-11, branch feat/w3-web-preview: D280–D282; strings in docs/plans/w3-web-strings-2026-12.md)
   - BB11 full-page preview: a draft preview token (functions + web route; opus high, 6 h).
   - **F web** (CV-LK1 check-in after the visit, CV-LK2 My data; opus high, 6 h).
 - [ ] Closing (§6). Owner deploys functions + hosting (preview token, F).
@@ -270,6 +270,7 @@ Plus the forms corrections A23a, F7, F13, F16 and the triaged defects.
   - JOURNEY-14 rest: verify, then fix.
 - [ ] **C2. Appointment, before the visit, Home, Alerts (opus high, 28 h).**
   - Owns: Appointments/** (except Edit, Cancel, NoShow), Home/** (except QuickAccess), Alerts, FollowUps, Shared/BeforeVisit.
+  - D281 (from W3 agent 2): the check-in's `reaction` code now means "I want to talk to {name}"; relabel `alerts.mailbox.checkin.reaction` ("Skin: Irritated") to "Wants to talk to you" in every localization (CV-DP3).
   - F13 / CV-AN1–4: one "Antes de começar" card. AboutClientSheet, BeforeVisitCard, PreVisitLines and HealthReviewLine go; HealthFormNextStepCard and `ClientMessageRequest.healthForm` go.
   - The update/review copy, aligned in the one card ("update" vs "review" are still two words in `beforeVisit.health.update` / `preVisit.form.due`).
   - Decision 10: the form card and the new photo count as notices.

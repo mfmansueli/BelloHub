@@ -100,6 +100,7 @@ const FUNCTION_ONLY = [
   'lapsedLinks/link-1',
   'trustedDevices/device-1',
   'formLinks/link-1',
+  `pagePreviews/${ALICE}`,
   'emulatorOutbox/mail-1'
 ];
 
@@ -227,6 +228,12 @@ describe('no direct client writes to bookings, inbox and the other function-only
     await assertFails(getDoc(doc(alice(), 'formLinks', 'link-1')));
     await assertFails(getDocs(query(collection(alice(), 'formLinks'), where('ownerUid', '==', ALICE))));
     await assertFails(getDocs(query(collection(anonymous(), 'formLinks'), where('tokenHash', '==', 'x'))));
+  });
+
+  it('keeps her page preview from everybody, her too: no get, no query by token hash (D280)', async () => {
+    await assertFails(getDoc(doc(alice(), 'pagePreviews', ALICE)));
+    await assertFails(getDocs(query(collection(alice(), 'pagePreviews'), where('ownerUid', '==', ALICE))));
+    await assertFails(getDocs(query(collection(anonymous(), 'pagePreviews'), where('tokenHash', '==', 'x'))));
   });
 
   it('refuses unauthenticated writes anywhere', async () => {
