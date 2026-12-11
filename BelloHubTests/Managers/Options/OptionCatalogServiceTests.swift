@@ -21,11 +21,11 @@ struct OptionCatalogServiceTests {
         let (service, repository) = makeService()
         let first = try await service.add("Curl C", to: .preference)
         let again = try await service.add("  curl c ", to: .preference)
-        try await service.add("Curl C", to: .preference)
+        try await service.add("Curl C", to: .allergy)
 
         #expect(first.id == again.id)
         #expect(service.names(in: .preference) == ["Curl C"])
-        #expect(service.names(in: .preference) == ["Curl C"])
+        #expect(service.names(in: .allergy) == ["Curl C"])
         #expect(try await repository.savedOptions().count == 2)
     }
 

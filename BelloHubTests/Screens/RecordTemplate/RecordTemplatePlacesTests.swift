@@ -146,7 +146,7 @@ struct RecordTemplatePlacesTests {
             profession: .esthetician, key: "custom-c", customName: "C", isOn: true, isRequired: true, place: .client,
             showsInImportant: true
         )
-        #expect(FieldDetail.parts(of: client, answerCount: 0, services: "Peel") == [.kind(.text), .important])
+        #expect(FieldDetail.parts(of: client, answerCount: 0, services: "Peel") == [.kind(.text), .important, .mine])
         let number = RecordFieldSetting(profession: .esthetician, key: "est.n", isOn: true, kind: .number)
         #expect(FieldDetail.parts(of: number, answerCount: 3, services: nil) == [.kind(.number)])
     }

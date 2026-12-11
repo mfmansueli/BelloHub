@@ -262,7 +262,9 @@ struct TreatmentFlowViewModelTests {
             autosaveDelay: .zero, now: { TestClock.now }
         )
         await model.load()
-        let field = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+        let field = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
 
         model.addTag("Classic lift", save: true, field: field)
 

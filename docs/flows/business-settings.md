@@ -28,14 +28,14 @@ Taps from Home / appointment / client: 1 (tab).
 |---|---|---|---|---|
 | Profile card (`ProfileHeader` on the dark card, "Open account" written) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
 | Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | W2 (D271-D275): every editor's Save (service, package, option, add-on, Set prices) is dimmed until something changed; the option sheet's Cancel now asks first; field errors sit inside their card; a failed save or read is a notice with Try again |
-| Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
+| Products (117) | 6.13 What to record, visit tab (products field) | yes | ✅ | D295: Products folded into the products field; row stays until E |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
 | Forms and consents (166) | 6.14 Forms and consents (D218): New form / New consent (gallery, D221), the paper door, answers to see, sections health form, forms, consents, drafts, archive; search in the bar; a form's detail (D219: Send, Usage, Edit, See it as your client does, answers and links) | yes | 🔧 P1 D218 | Subtitle "Questions and terms for your clients"; create / use / edit / send open the Pro sheet without a plan (D121) |
-| Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
+| Respostas salvas (172) | 6.13 What to record | yes | ✅ | D292: the lists live in each thing's sheet; row stays until E |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
@@ -135,8 +135,8 @@ States: empty ✅ · loading skeleton · error retry (104) · save error (112) �
 Friction: none since ad48cfc: past 30 offered add-ons the screen says the page offers the first 30 (BS-14, SET-15).
 Copy: `addOns.footer` now says clients see each add-on's price (138adff, BS-13).
 
-### 6.4 Products  (Products/)
-Reached from: More, Personalization (D262: Services no longer repeats the door).
+### 6.4 Products  (Products/Sheets, inside 6.13)
+Reached from: What to record, the products field's sheet (D295). The Products screen and its list are gone; the rows below about the list are history.
 Purpose: the products she uses or sells, to pick in records.
 Next step shown: + toolbar (Products/ProductsContentView.swift:27), empty CTA (56) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -352,8 +352,8 @@ Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swi
 States: loading (65) ✅ · error + Try again (70-73) ✅ · save error (150) ✅ · done: Saved ✅.
 Copy issues: `formTemplates.placeholder.*` ("Your health form questions will be edited here.") has no caller: unused strings to remove.
 
-### Respostas salvas  (Personalization/, D130)
-Reached from: More, Respostas salvas.
+### Respostas salvas  (removed, D292)
+Removed in W3 B: every list lives in its thing's sheet in 6.13. The rows below are history.
 Purpose: the answers each field and list suggests, one list per field: rename, reorder, archive, restore, delete.
 Next step shown: the index of lists; in a list "+ Nova opção" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |

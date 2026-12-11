@@ -100,7 +100,7 @@ struct ExportBundleBuilderAboutTests {
 
         let table = builder.recordFieldsTable(snapshot)
 
-        #expect(table.header == ["Client", "Date", "Service", "Each visit", "Answer"])
+        #expect(table.header == ["Client", "Date", "Service", "After the visit", "Answer"])
         #expect(table.rows == [["Ana Costa", day(TestClock.days(-20)), visit.serviceName, "Skin today", "Dry"]])
     }
 
