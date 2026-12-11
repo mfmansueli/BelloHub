@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/test-web.sh [quick|full]   (default: full)
 #        scripts/test-web.sh e2e <spec or playwright args...>
-#   quick = install if needed, the telephone engine copies, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget
+#   quick = install if needed, npm audit of the production dependencies, the telephone engine copies, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget and the shipped-files check
 #   full  = quick, then the Playwright suite (Chromium, WebKit and the throttled low-end project)
 #   e2e   = only the e2e build and the Playwright specs named (targeted runs while working; `quick` still gates)
 #
@@ -31,6 +31,23 @@ if ! command -v node > /dev/null 2>&1; then
     echo "error: node >= 22.18 is required (web/package.json engines)" >&2
     exit 1
 fi
+
+# SEC-34: what ships to clients (the production dependencies) has no high or critical advisory. Dev-only tools stay
+# out of this gate (their findings are triaged in docs/flows/backlog.md SEC-34). It needs the package registry: a network
+# failure is reported and skipped, a vulnerability fails the run (like scripts/test-firebase.sh).
+production_audit() {
+    local out
+    if out="$(npm audit --omit=dev --audit-level=high 2>&1)"; then
+        echo "$out"
+        return 0
+    fi
+    if echo "$out" | grep -qiE 'ENOTFOUND|ECONNREFUSED|EAI_AGAIN|ETIMEDOUT|network'; then
+        echo "warning: npm audit could not reach the registry; skipped"
+        return 0
+    fi
+    echo "$out"
+    return 1
+}
 
 # Prints the failing lines of a step's output, never the whole thing (a passing Playwright line starts with a tick).
 failures() {
@@ -103,6 +120,7 @@ if [[ ! -d "$WEB/.venv" ]] && command -v python3 > /dev/null 2>&1; then
     (cd "$WEB" && python3 -m venv .venv && .venv/bin/pip install -q -r test/vectors/generate/requirements.txt) >> "$LOG" 2>&1 || echo "note: the Python venv for the vectors could not be created (optional; see web/test/vectors/generate/README.md)"
 fi
 
+step "npm audit (production dependencies)" production_audit || status=1
 step "telephone engine copies" "$ROOT/scripts/sync-phone-engine.sh" --check || status=1
 step "lint" npm run lint || status=1
 step "typecheck" npm run typecheck || status=1
