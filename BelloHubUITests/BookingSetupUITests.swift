@@ -73,11 +73,11 @@ final class BookingSetupUITests: XCTestCase {
     func testWhereYouWork() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.workplaceRow"]
+        let row = app.buttons["bookingSettings.requirements.placeRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         // The onboarded seed saves an address (UITestSeeding), so she starts with one and removes it.
         XCTAssertTrue(waitForLabel(row, containing: "Rua Augusta 1200"), row.label)
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.removeButton"]))
         app.tapButton("workplace.removeButton")
         app.tapButton("workplace.removeConfirmButton")
@@ -85,8 +85,8 @@ final class BookingSetupUITests: XCTestCase {
                       || app.scrollUntilExists(app.element("workplace.preview.empty")))
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(waitForLabel(row, containing: "Not added yet"), row.label)
-        app.tapButton("bookingSettings.workplaceRow")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { !row.label.contains("Rua Augusta") }, row.label)
+        app.tapButton("bookingSettings.requirements.placeRow")
 
         XCTAssertTrue(app.element("workplace.preview.empty").waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["workplace.saveButton"].isEnabled, "an empty address cannot be saved")
@@ -172,16 +172,11 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].label.contains("Saved"))
     }
 
-    /// D56: the slot interval menu and "Keep my day compact" sit with the booking rules; switching the compact day
-    /// off is kept when she comes back.
+    /// D56, MR-BB6: the start-times menu and "Keep my day compact" sit in "Your hours", always open; switching the
+    /// compact day off says "Updated" under the preview and is kept when she comes back.
     func testSlotIntervalAndCompactDay() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        // Start times and the compact day sit under "More options" (routine item 10).
-        let moreOptions = app.buttons["bookingSettings.moreOptions"]
-        XCTAssertTrue(app.scrollUntilExists(moreOptions))
-        XCTAssertFalse(app.buttons["bookingSettings.slotStepPicker"].exists, "closed while both are at their default")
-        moreOptions.tap()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.slotStepPicker"]))
         XCTAssertTrue(app.buttons["bookingSettings.slotStepPicker"].label.contains("15"),
                       app.buttons["bookingSettings.slotStepPicker"].label)
@@ -190,10 +185,10 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertEqual(compact.value as? String, "1", "on by default")
         app.flipSwitch("bookingSettings.compactToggle")
         XCTAssertEqual(compact.value as? String, "0")
+        XCTAssertTrue(app.element("bookingSettings.preview.updated").waitToExist(timeout: 5), "the Updated line")
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.bookingPageRow")
-        // A changed option opens "More options" by itself.
         let again = app.switches["bookingSettings.compactToggle"]
         XCTAssertTrue(app.scrollUntilExists(again))
         XCTAssertEqual(again.value as? String, "0", "her choice was kept")
@@ -210,9 +205,9 @@ final class BookingSetupUITests: XCTestCase {
     func testWhereYouSeeClientsHomeVisitsAndSearch() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.workplaceRow"]
+        let row = app.buttons["bookingSettings.requirements.placeRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
 
         app.tapButton("workplace.mode.clientHomes")
         XCTAssertTrue(app.waitUntilGone(app.textFields["workplace.streetField"]), "home visits ask no address")
@@ -225,7 +220,7 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(waitForLabel(row, containing: "Zona Sul"), row.label)
 
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         app.tapButton("workplace.mode.both")
         app.tapButton("workplace.addressSearchButton")
         let search = app.searchFields.firstMatch

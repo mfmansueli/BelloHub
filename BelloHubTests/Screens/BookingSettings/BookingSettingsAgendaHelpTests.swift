@@ -7,8 +7,8 @@
 import Foundation
 import Testing
 
-/// The parts of Booking page added by routine item 10: the suggestion for her profession, "More options" opening by
-/// itself, and the preview fed with her services.
+/// The parts of Booking page added by routine item 10: the suggestion for her profession, the "Updated" line under the
+/// preview (MR-BB8, BB9), and the preview fed with her services.
 @Suite("BookingSettingsViewModel agenda help")
 @MainActor
 struct BookingSettingsAgendaHelpTests {
@@ -57,17 +57,19 @@ struct BookingSettingsAgendaHelpTests {
         #expect(model.professionSuggestion == nil && model.professionName == nil)
     }
 
-    @Test("'More options' opens by itself only when the start times or the compact day were changed")
-    func advancedChanges() async throws {
+    @Test("A start-times or compact-day change says what changed under the preview; nothing else does")
+    func previewUpdate() async throws {
         let (model, _) = try await makeModel()
-        #expect(!model.hasAdvancedChanges)
+        #expect(model.previewUpdate == nil)
 
         await model.setSlotStep(30)
-        #expect(model.hasAdvancedChanges)
+        #expect(model.previewUpdate == .step(30))
 
-        await model.setSlotStep(15)
         await model.setCompactDay(false)
-        #expect(model.hasAdvancedChanges)
+        #expect(model.previewUpdate == .compact(false))
+
+        await model.setMinNoticeHours(4)
+        #expect(model.previewUpdate == .compact(false), "notice does not move the preview, so it says nothing")
     }
 
     @Test("The preview uses her services: the longest by default, the one she picks after")

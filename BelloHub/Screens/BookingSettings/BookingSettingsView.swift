@@ -19,7 +19,7 @@ struct BookingSettingsView: View {
     var body: some View {
         BookingSettingsContentView(
             service: bookingSetup, publishing: publishing, profile: profile.profile, services: vault.repository,
-            signInPhone: session.user?.phoneE164, toasts: toasts
+            catalog: vault.repository, signInPhone: session.user?.phoneE164, toasts: toasts
         )
     }
 }

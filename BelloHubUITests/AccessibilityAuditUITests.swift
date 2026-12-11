@@ -130,9 +130,9 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func walkWorkplace(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
         app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.workplaceRow"]), "\(tag) workplace row")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.placeRow"]), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 8), "\(tag) workplace")
         try audit(app, "\(tag) where you work")
         app.type("Rua Augusta 1200", intoField: "workplace.streetField")

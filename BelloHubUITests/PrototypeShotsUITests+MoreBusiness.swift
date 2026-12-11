@@ -11,12 +11,10 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.bookingPageRow")
             screen.shot("MA-04", "bookingSettings.notOnline")
-            screen.shot("MA-06", bringing: "bookingSettings.moreOptions")
-            screen.peek("MA-80", "bookingSettings.bufferPicker")
+            screen.shot("MA-06", bringing: "bookingSettings.slotStepPicker")
             screen.peek("MA-81", "bookingSettings.noticePicker")
             screen.peek("MA-82", "bookingSettings.windowPicker")
             screen.strayed()
-            screen.tap("bookingSettings.moreOptions")
             screen.scrolled("MA-83")
             screen.tap("bookingSettings.preview.servicePicker")
             screen.shot("MA-84", screen.app.navigationBars.element(boundBy: 0), named: "the services")
@@ -72,7 +70,7 @@ extension PrototypeShotsUITests {
     func walkWorkplaceAndPolicies() {
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.workplaceRow")
+            screen.tap("bookingSettings.requirements.placeRow")
             screen.shot("MA-16", "workplace.mode.studio")
             screen.tap("workplace.mode.clientHomes")
             screen.shot("MA-17", "workplace.areaField")
@@ -82,7 +80,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.workplaceRow")
+            screen.tap("bookingSettings.requirements.placeRow")
             screen.waits("workplace.mode.studio")
             screen.tap("workplace.countryPicker")
             screen.shot("MA-90", screen.app.collectionViews.firstMatch, named: "countries")
@@ -96,19 +94,19 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.peek("MA-96", "bookingPolicy.graceMenu")
         }
-        for (row, code, ready) in [
-            ("bookingSettings.policyRow", "MA-19", "bookingPolicy.ruleText"),
-            ("bookingSettings.policyRow", "MA-20", "bookingPolicy.ruleText"),
-            ("bookingSettings.whatsAppRow", "MA-21", "clientWhatsApp.numberField")
-        ] {
+        for code in ["MA-19", "MA-20"] {
             walk(Self.more) { screen in
                 screen.settings("more.bookingPageRow")
-                screen.tap(row)
-                screen.shot(code, ready)
-                guard code == "MA-21" else { return }
-                screen.tap("clientWhatsApp.numberField.countryMenu")
-                screen.shot("MA-135", "clientWhatsApp.numberField.countryList.list")
+                screen.tap("bookingSettings.policyRow")
+                screen.shot(code, "bookingPolicy.ruleText")
             }
+        }
+        // WhatsApp is edited on the page itself now (MR-B10): its field, then the country list.
+        walk(Self.more) { screen in
+            screen.settings("more.bookingPageRow")
+            screen.shot("MA-21", bringing: "clientWhatsApp.numberField")
+            screen.tap("clientWhatsApp.numberField.countryMenu")
+            screen.shot("MA-135", "clientWhatsApp.numberField.countryList.list")
         }
     }
 

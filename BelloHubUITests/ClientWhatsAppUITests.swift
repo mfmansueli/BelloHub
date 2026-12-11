@@ -15,8 +15,8 @@ final class ClientWhatsAppUITests: XCTestCase {
     func testSetAndHideTheNumberClientsWriteTo() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.whatsAppRow"]))
-        app.tapButton("bookingSettings.whatsAppRow")
+        // The number is edited on Booking page itself (MR-B10), under "On your page".
+        XCTAssertTrue(app.scrollUntilExists(app.textFields["clientWhatsApp.numberField"]))
 
         app.replaceText(inField: "clientWhatsApp.numberField", with: "+5511977771234")
         app.tapButton("clientWhatsApp.saveButton")
