@@ -253,7 +253,8 @@ extension ListRowContent where Badges == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
         titleWords: String? = nil, titleIsHeader: Bool = false, accessories: [Accessory] = [],
-        leadingIsGlyph: Bool = false, isPerson: Bool = false, @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
+        leadingIsGlyph: Bool = false, isPerson: Bool = false,
+        @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
     ) {
         self.init(
             title: title, titleFont: titleFont, titleColor: titleColor, titleWords: titleWords,

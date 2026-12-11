@@ -230,5 +230,5 @@ Triage: the rows on screens the client-and-visit canvas redraws go to W4 (C1/C2)
 
 Missed steps, none caused by the fixes:
 - Library A20b and A20c: the same misses as the first pass.
-- F9f-ax3 was not taken. At AX3 the walk's tap on "I agree" lands under the floating dock now that the ticks sit in a card, so "Sign" stayed dimmed. F9f at the default size shows the fix.
-- The `BoardsFormsUITests` (Audit) `testSendFromTheForm`, `testSendFromTheRecord` and `testWithoutPro` fail. They still walk the send sheet from before P1.5 and P9 ("Who is it for?" now sends at once; the record's tick list hides the rest behind "Other"), and this batch did not change those paths. They need a rewrite with the client canvas's send boards.
+- F9f-ax3 was not taken. At AX3 the walk scrolled "I agree" up under the client-mode bar (the switch's frame starts at y 31, and the bar ends near y 112), so its tap landed on the bar and "Sign" stayed dimmed. The ticks now sit lower, in a card. F9f at the default size shows the fix. The walk should bring the tick clear of the bar (`bringIntoView`).
+- The `BoardsFormsUITests` (Audit) `testSendFromTheForm`, `testSendFromTheRecord` and `testWithoutPro` fail. They were last changed before P1.5 and P9, and their failures match those flows: "Who is it for?" now sends at once, and the record's tick list hides the rest behind "Other". They were not run on the base branch to confirm. They need a rewrite with the client canvas's send boards.
