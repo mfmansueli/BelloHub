@@ -63,3 +63,9 @@ swiftc -O -module-name RulesFixtures -o "$WORK/generate" \
 
 "$WORK/generate" > "$OUT"
 echo "wrote ${OUT#"$ROOT"/}"
+# The app's tests read the same answers from their bundle (the simulator cannot open the checkout); the TypeScript
+# contract test checks the two copies are identical.
+APP_COPY="$ROOT/BelloHubTests/Resources/RulesFixture/rules.fixture.json"
+mkdir -p "$(dirname "$APP_COPY")"
+cp "$OUT" "$APP_COPY"
+echo "wrote ${APP_COPY#"$ROOT"/}"

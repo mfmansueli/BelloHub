@@ -7,7 +7,7 @@
 import Foundation
 import Testing
 
-/// The shared rules fixture (`firebase/functions/test/fixtures/rules.fixture.json`, written by
+/// The shared rules fixture (`firebase/functions/test/fixtures/rules.fixture.json`, copied into this bundle, written by
 /// `firebase/scripts/rules-fixtures/generate.sh` from these Swift types) read back by the app's own tests: a Swift
 /// change that was not regenerated fails here, and the TypeScript tests fail on a server change that was not mirrored.
 /// So Booking page's "What clients see" and her page always offer the same times (MR-BB6 to BB10).
@@ -41,10 +41,12 @@ struct RulesFixtureTests {
         let shortestOfferMinutes: Int
     }
 
+    struct Weekly: Decodable { let weekday: Int, startMinutes: Int, endMinutes: Int }
+    struct Break: Decodable { let weekday: Int?, startMinutes: Int, endMinutes: Int }
+    struct Off: Decodable { let startDate: String, endDate: String }
+    struct ServiceLine: Decodable { let name: String, durationMinutes: Int, position: Int }
+
     struct Settings: Decodable {
-        struct Weekly: Decodable { let weekday: Int, startMinutes: Int, endMinutes: Int }
-        struct Break: Decodable { let weekday: Int?, startMinutes: Int, endMinutes: Int }
-        struct Off: Decodable { let startDate: String, endDate: String }
         let weekly: [Weekly]
         let breaks: [Break]
         let daysOff: [Off]
@@ -77,7 +79,6 @@ struct RulesFixtureTests {
     }
 
     struct Preview: Decodable {
-        struct ServiceLine: Decodable { let name: String, durationMinutes: Int, position: Int }
         let now: String
         let stepMinutes: Int
         let compact: Bool
@@ -87,27 +88,27 @@ struct RulesFixtureTests {
         let alsoBookable: [String]
     }
 
-    static let fixture: Fixture? = {
-        let root = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent()
-        let url = root.appending(path: "firebase/functions/test/fixtures/rules.fixture.json")
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(Fixture.self, from: data)
-    }()
+    private final class BundleToken {}
+
+    /// The copy `generate.sh` puts in this bundle (`Resources/RulesFixture`): the simulator cannot open the checkout.
+    /// A TypeScript contract test checks it is the same file the server's tests read.
+    static func load() throws -> Fixture {
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: "rules.fixture", withExtension: "json"))
+        return try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
+    }
 
     // MARK: - Tests
 
     @Test("The fixture is there and has the calculator and preview cases")
     func readable() throws {
-        let fixture = try #require(Self.fixture, "rules.fixture.json could not be read")
+        let fixture = try Self.load()
         #expect(fixture.freeSlots.count > 80)
         #expect(fixture.slotPreview.count >= 3)
     }
 
     @Test("FreeSlotsCalculator still answers every case the server is tested against")
     func freeSlots() throws {
-        let fixture = try #require(Self.fixture)
+        let fixture = try Self.load()
         for test in fixture.freeSlots {
             let plan = FreeSlotsCalculator.plan(for: Self.request(test.input))
             #expect(plan.all.map(Self.iso) == test.expected, "\(test.name)")
@@ -117,7 +118,7 @@ struct RulesFixtureTests {
 
     @Test("Booking page's preview shows the times her page offers (canvas: 10:45, 11:00, 13:00…)")
     func slotPreview() throws {
-        let fixture = try #require(Self.fixture)
+        let fixture = try Self.load()
         for test in fixture.slotPreview {
             let preview = try #require(test.preview, "\(test.name)")
             var settings = Self.settings(test.input.settings)

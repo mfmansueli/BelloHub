@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 import { describe, expect, it } from 'vitest';
 
 import { planSlots } from '../../src/lib/freeSlots.js';
@@ -38,6 +41,12 @@ describe('freeSlots mirrors the iOS FreeSlotsCalculator', () => {
       expect(iso(plan.all)).toEqual(expected);
       expect(iso(plan.recommended)).toEqual(recommended);
     });
+  });
+
+  // D290: the app's tests read their bundle's copy (the simulator cannot open the checkout); it must be this file.
+  it('the app tests read the same fixture', () => {
+    const here = (relative: string): string => readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8');
+    expect(here('../../../../BelloHubTests/Resources/RulesFixture/rules.fixture.json')).toBe(here('../fixtures/rules.fixture.json'));
   });
 
   // MR-BB6 to BB10: the times the app's preview shows are the times her page offers for the same day.

@@ -6,10 +6,10 @@
 import SwiftUI
 import WebKit
 
-/// "See the whole page" (MR-BB11, BB11b, BB12, D280, D289): her real booking page in preview mode, in a sheet with Close.
-/// The web page walks the client's own steps to the times and books nothing ("Preview: nothing is booked from here."
-/// on each step). Offline it says so (BB16); the thumbnail under the sheet still shows her page. The native web view
-/// of iOS 26: nothing here needs more than showing a page.
+/// "See the whole page" (MR-BB11, BB11b, BB12, D280, D289): her real booking page in preview mode, in a sheet with
+/// Close. The web page walks the client's own steps to the times and books nothing ("Preview: nothing is booked from
+/// here." on each step). Offline it says so (BB16); the thumbnail under the sheet still shows her page. The native web
+/// view of iOS 26: nothing here needs more than showing a page.
 struct PagePreviewSheet: View {
     @State private var viewModel: PagePreviewViewModel
     @Environment(\.dismiss) private var dismiss

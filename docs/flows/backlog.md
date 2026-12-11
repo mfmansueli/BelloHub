@@ -172,7 +172,17 @@ a flow it changes there, and lists here what it opened, fixed or left).
 ### Track A: Booking page, policy and readiness (W3)
 
 <!-- track A: begin. Only track A writes between these two lines. -->
-_Nothing yet._
+| ID | Flow | What | Priority | Status | Where |
+|---|---|---|---|---|---|
+| A-BB | Booking page | Proposal B: thumbnail, three groups, "What clients see" with Updated lines (MR-BB1 to BB18) | P1 | ✅ track A (D286, D291) | `Screens/BookingSettings/` |
+| A-BB11 | Booking page | "See the whole page": server preview in a sheet (BB11, BB12) | P1 | ✅ track A (D280, D289) | `PagePreview/`, `PublishingService+PagePreview` |
+| A-BB11b | Booking page | Per-part "Edit" over the web preview | P3 | ⏸ needs a web↔app bridge; the thumbnail is the edit door (D289) | web/ + app |
+| A-BB16 | Booking page | Offline line on the status card | P3 | ⏸ the app has no connectivity source; the preview sheet says it (D289) | Managers/ |
+| A-P1 | Cancellations and no-shows | One screen; "Change my rule" opens it at the no-shows | P1 | ✅ track A (D285) | `Policy/` |
+| A-T1 | Credentials | Folded into Booking page; preview sheet removed | P2 | ✅ track A (D287) | `Screens/Credentials/` |
+| A-B10 | WhatsApp for clients | Edited in place on Booking page; its screen removed | P2 | ✅ track A (D288) | `Cards/WhatsAppPartRow` |
+| A-FIX | Rules fixture | Slot preview cases; Swift reads the fixture | P1 | ✅ track A (D290) | `firebase/scripts/rules-fixtures`, `RulesFixtureTests` |
+| A-O | Setup | Ready "All set to start", About reach question, area title, checked lists (MR-O1, O3, O4) | P2 | ✅ track A | `Onboarding/Steps/`, `Shared/Workplace` |
 <!-- track A: end -->
 
 ### Track B: Record setup and options (W3)

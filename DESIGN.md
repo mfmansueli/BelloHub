@@ -3278,7 +3278,51 @@ Components.
 ### Track A: Booking page, policy and readiness (W3)
 
 <!-- track A: begin. Only track A writes between these two lines. -->
-_Nothing yet._
+- **Booking page, proposal B (D286, MR-BB1 to BB18).** Top to bottom: the link/status card with Go online (and Take
+  page offline when live), the notification offer, **`PageThumbnailCard`**, then three `SettingsSection` groups and
+  "What clients see". No "More options" disclosure and no autosave footer: every rule is a row with its example line
+  and every control saves as she taps.
+  - **`PageThumbnailCard`** (`Cards/`, data from the pure `Support/PageThumbnail`): her page in miniature on
+    `belloCard`, drawn from her own data (works offline): the address pill, initials circle (`selectionFill`) with
+    name and "business · profession", place, training ("title, details · +N"), up to three services (the amber
+    "No price" chip for one waiting for its value), "Book appointment" (`Palette.action` capsule) and "Message
+    {name} on WhatsApp" (`sunken` capsule). Each part is a plain button to the screen its row opens (address → Your
+    link, name → Account, place → Where you see clients, training → Credentials, services → Services or Set prices,
+    book → Availability, WhatsApp → scrolls to the field); a part the readiness rule finds missing or waiting carries
+    `litOutline`. Paused: the amber pause notice (the page's own words) replaces the booking button. Under it, "See
+    the whole page" (`.belloSecondary`). While loading: one `Skeleton`. At the accessibility text sizes: one row
+    "See it as clients do" (globe tile) instead of the miniature (BB17).
+  - **"On your page"**: the shared readiness checklist (always shown; when live with something missing, the
+    attention `ActionLine` first), then `PagePartsCard`: photo switch, Training row (star tile, value "title,
+    details · +N" or "Not added yet"), the WhatsApp field in place (`WhatsAppPartRow`, D288: `PhoneNumberField`,
+    the live line "Clients see: a “Message {name} on WhatsApp” button for {number}.", Save / Hide as `.belloLink`)
+    and "More ways to share" (QR tile). Where she works is the checklist's place row only.
+  - **"How clients book"** (`HowClientsBookSection`): accepting switch (off opens the pause sheet; paused shows the
+    return date, Clear / Choose a date and Open bookings again), confirm new clients, guests stepper, minimum and
+    maximum notice menus with their examples, and **Cancellations and no-shows** (D285) with the value "Free up to 24
+    h before · limit of 3 no-shows".
+  - **"Your hours"** (`YourHoursSection`): the profession suggestion card ("Suggested for {profession}"), Availability
+    row with the week summary, start-times menu and its `LiveResultLine` ("Clients see: “10:45 · 11:00 · 13:00 ·
+    13:45…”"), the time between clients as a `LinkedSettingRow` ("In Availability", R11) and Keep my day compact.
+  - **"What clients see"**: the sample day; after a start-times or compact-day change, the level-1 sage line
+    "Updated: …" (D291), read by VoiceOver; with no hours, "Open Availability" under the words that ask for them.
+- **Full-page preview sheet** (`PagePreview/PagePreviewSheet`, D289): `NavigationStack` sheet, inline title "Your
+  page", Close in the cancellation slot; a `StatusLine` banner over the iOS 26 `WebView`; loading `ProgressView`;
+  offline text with Try again (`.belloTertiary`); failure text with Try again (`.belloSecondary`). No address
+  yet: the button opens Your link instead.
+- **Cancellations and no-shows** (`Policy/BookingPolicyView`, D285): one screen with `.screenMist()`; menus,
+  switches and `InlineChoiceRow`s; "What clients read" last with its footer. The appointment's "Change my rule"
+  opens it scrolled to the no-shows.
+- **Pause sheet**: the live line quotes the page's pause notice (`PolicyRuleText.pausedNotice`) with the date she
+  picks; the primary button says "Pause".
+- **Where you see clients / Ready / About** (MR-O1, O3, O4): the three places and "who sees the address" are
+  `InlineChoiceList`s (no more choice cards); the area field is titled "Area you cover"; Ready says "All set to
+  start" and "Your page goes online whenever you choose." over the checklist; About asks "How do clients reach you?"
+  over the WhatsApp field.
+- **Differs from the canvas**: no per-part "Edit" over the web preview (the page has no native bridge; the
+  thumbnail's parts are the edit doors, D289); no offline line on the status card (BB16: the app has no connectivity
+  source; the preview sheet says it, and the thumbnail works offline); the Availability row keeps the week summary
+  instead of "days · hours · break"; no separate name and services rows (the checklist already has them).
 <!-- track A: end -->
 
 ### Track B: Record setup and options (W3)
