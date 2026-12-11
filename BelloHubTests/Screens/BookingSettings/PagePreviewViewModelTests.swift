@@ -12,6 +12,12 @@ import Testing
 struct PagePreviewViewModelTests {
     private let url = URL(string: "https://bellohub.app/v/token")!
 
+    /// Whether the fake server fails, flipped between two loads.
+    @MainActor
+    private final class Server {
+        var fails = true
+    }
+
     @Test("The preview address opens the page")
     func ready() async {
         let model = PagePreviewViewModel { url }
@@ -25,14 +31,14 @@ struct PagePreviewViewModelTests {
         await offline.loadAsync()
         #expect(offline.phase == .offline)
 
-        var fails = true
+        let server = Server()
         let model = PagePreviewViewModel {
-            if fails { throw BookingRepositoryError.slugTaken }
+            if server.fails { throw BookingRepositoryError.slugTaken }
             return url
         }
         await model.loadAsync()
         #expect(model.phase == .failed)
-        fails = false
+        server.fails = false
         await model.loadAsync()
         #expect(model.phase == .ready(url))
     }
