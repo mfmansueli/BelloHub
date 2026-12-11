@@ -1488,54 +1488,6 @@
    "Kirim dengan Pesan",
    "संदेश से भेजें",
    "إرسال عبر الرسائل"
-  ],
-  [
-   "exportRecord.treatments",
-   "CHANGE of an existing key (edit that row in its own batch file; do not add this one): new text in every localization. See _note.changesToExistingKeys.",
-   "Treatments",
-   "Tratamentos",
-   "Tratamentos",
-   "Tratamientos",
-   "Tratamientos",
-   "Trattamenti",
-   "Soins",
-   "Behandlungen",
-   "İşlemler",
-   "Perawatan",
-   "ट्रीटमेंट",
-   "العلاجات"
-  ],
-  [
-   "clients.filter.dueToReturn",
-   "CHANGE of an existing key (edit that row in its own batch file; do not add this one): new text in every localization. See _note.changesToExistingKeys.",
-   "Due to return",
-   "Para voltar",
-   "Para voltar",
-   "Para volver",
-   "Para volver",
-   "Da richiamare",
-   "À revoir",
-   "Rückkehr fällig",
-   "Dönüş zamanı",
-   "Waktunya kembali",
-   "वापसी का समय",
-   "موعد العودة"
-  ],
-  [
-   "clientRecord.documents.add.part.here",
-   "CHANGE of an existing key (edit that row in its own batch file; do not add this one): new text in every localization. See _note.changesToExistingKeys.",
-   "Now, on your iPhone",
-   "Agora, no seu iPhone",
-   "Agora, no seu iPhone",
-   "Ahora, en tu iPhone",
-   "Ahora, en tu iPhone",
-   "Ora, sul tuo iPhone",
-   "Maintenant, sur votre iPhone",
-   "Jetzt, auf deinem iPhone",
-   "Şimdi, iPhone’unuzda",
-   "Sekarang, di iPhone kamu",
-   "अभी, आपके iPhone पर",
-   "الآن، على iPhone لديك"
   ]
  ]
 }
