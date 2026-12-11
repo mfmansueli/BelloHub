@@ -147,7 +147,7 @@ final class MoreUITests: XCTestCase {
     /// "Atendimento", the second half of Ficha e atendimento (the first is the client record).
     private func openVisitTab(_ app: XCUIApplication) {
         app.chooseSegment("recordTemplate.tabs", index: 1)
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]), "the Visit tab")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.field.notes"]), "the Visit tab")
     }
 
     /// The row of a tag by the name it reads. The identifier carries the tag's id, so the test finds the family of

@@ -139,7 +139,8 @@ final class CreateAndDeleteUITests: XCTestCase {
     }
 
     /// The visit form shows products as a list with a check (D163, R3): "New option" chooses the product, and "Save to
-    /// suggestions" under it saves it to her list (D297). By touch, a long press renames it and the visit keeps it chosen; Delete asks and takes it out.
+    /// suggestions" under it saves it to her list (D297). By touch, a long press renames it and the visit keeps it
+    /// chosen; Delete asks and takes it out.
     func testAProductIsCreatedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -168,7 +169,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.scrollAboveBottomBar(renamed)
         renamed.press(forDuration: 1.0)
         app.tapButton("optionChips.deleteButton")
-        app.tapButton("productEditor.deleteConfirmButton")
+        app.tapButton("products.deleteConfirmButton")
         XCTAssertTrue(renamed.waitToVanish(timeout: 5), "Delete did not take the product out")
     }
 

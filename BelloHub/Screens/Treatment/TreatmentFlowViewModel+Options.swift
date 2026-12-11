@@ -165,6 +165,7 @@ extension TreatmentFlowViewModel {
         default: []
         }
         let used = TreatmentAnswerFormat.items(draft.value(for: field.key))
-        return base + used.filter { OptionNameRules.match($0, in: base) == nil }
+        // A word new on this visit leads the list, so what she just added is in sight, not behind "All options".
+        return used.filter { OptionNameRules.match($0, in: base) == nil } + base
     }
 }
