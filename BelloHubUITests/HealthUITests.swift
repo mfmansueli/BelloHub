@@ -38,9 +38,7 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(form.waitToExist(timeout: 20))
         XCTAssertTrue(form.label.contains("Anamnesis, paper form"), form.label)
         XCTAssertTrue(form.label.contains("Signed"), form.label)
-        let review = app.element("health.review")
-        XCTAssertTrue(review.waitToExist(timeout: 10) || app.scrollUntilExists(review), "no review line")
-        XCTAssertTrue(review.label.contains(" 6 "), "the default review period is 6 months (D246): \(review.label)")
+        // The review line is gone (decision 3, D304): an answered health form's row carries its review month.
 
         // A patch test is kept too.
         app.addDocument("clientRecord.documents.recordPatchTest")
@@ -67,6 +65,7 @@ final class HealthUITests: XCTestCase {
         // The saved test opens again (CLI-05): she changes the result she read later, and the same row says so.
         app.scrollUntilHittable(patch)
         patch.tap()
+        app.tapButton("documentDetail.edit") // read-only first (D305)
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         assertResult(app, is: "Mild reaction") // it opens with what she saved
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
@@ -124,8 +123,10 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(row.label.contains("Photos, paper form"), row.label)
         XCTAssertTrue(row.label.contains("Signed"), row.label)
 
-        // The record reopens for editing and can be marked not signed; the date goes away with it.
+        // The record opens read-only (D305); Edit in its corner reopens it, and it can be marked not signed; the date
+        // goes away with it.
         row.tap()
+        app.tapButton("documentDetail.edit")
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
         // Delete sits under "More" (D130, F4), so the sheet opens on what she edits.
         XCTAssertTrue(app.openConsentMore(), "an existing record can be deleted")

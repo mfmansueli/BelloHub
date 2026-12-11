@@ -30,7 +30,8 @@ struct ClientDocumentRow: View {
     var body: some View {
         if let end {
             // The line's words are measured too ("Kedaluwarsa 29 Sep"): the end goes under before any of them breaks.
-            RowWithEnd(title: "\(title) \(line)", leadingWidth: IconTile.side + Spacing.row) {
+            // The row's own padding on both sides counts too, or the end stays beside a word that no longer fits.
+            RowWithEnd(title: "\(title) \(line)", leadingWidth: IconTile.side + Spacing.row + Spacing.md * 2) {
                 openButton(showsChevron: false)
             } end: {
                 endButton(end)

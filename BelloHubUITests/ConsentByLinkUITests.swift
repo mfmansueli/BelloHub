@@ -61,7 +61,8 @@ final class ConsentByLinkUITests: XCTestCase {
         XCTAssertTrue(row.waitToExist(timeout: 15) || app.scrollUntilExists(row), "the signed consent is not listed")
         XCTAssertTrue(row.label.contains("Chemical peel consent"), row.label)
         XCTAssertTrue(row.label.contains("Signed"), "not marked Signed: \(row.label)")
-        XCTAssertTrue(row.label.contains("To review"), "not To review before she opens it: \(row.label)")
+        // No chip on file (#11): the dot on the icon, read as "To see" (D304).
+        XCTAssertTrue(row.label.contains("To see"), "not To see before she opens it: \(row.label)")
         app.scrollUntilHittable(row)
         row.tap()
         XCTAssertTrue(app.element("consentCopy.pdf").waitToExist(timeout: 15), "the signed copy did not open")
@@ -69,7 +70,7 @@ final class ConsentByLinkUITests: XCTestCase {
         app.tapButton("consentCopy.close")
         XCTAssertTrue(app.element("consentCopy.pdf").waitToVanish(timeout: 10), "the copy did not close")
         XCTAssertTrue(
-            XCUIElement.poll(timeout: 10) { row.exists && !row.label.contains("To review") },
+            XCUIElement.poll(timeout: 10) { row.exists && !row.label.contains("To see") },
             "opening the signed copy did not keep it: \(row.label)"
         )
     }
