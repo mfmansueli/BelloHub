@@ -43,7 +43,7 @@ struct AddOnEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     if let message = viewModel.saveErrorMessage {
-                        ErrorNotice(message: message).accessibilityIdentifier("addOnEditor.saveError")
+                        FailureNotice(message: message, retry: save).accessibilityIdentifier("addOnEditor.saveError")
                     }
                     fields
                     VStack(alignment: .leading, spacing: Spacing.sm) {

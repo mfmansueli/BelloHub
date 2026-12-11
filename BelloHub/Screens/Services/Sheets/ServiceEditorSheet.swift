@@ -47,7 +47,7 @@ struct ServiceEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     if let message = viewModel.saveErrorMessage {
-                        ErrorNotice(message: message).accessibilityIdentifier("serviceEditor.saveError")
+                        FailureNotice(message: message, retry: save).accessibilityIdentifier("serviceEditor.saveError")
                     }
                     ServiceBasicsSection(draft: $draft, nameError: nameError)
                     priceCard

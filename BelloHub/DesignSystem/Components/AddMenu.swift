@@ -31,6 +31,9 @@ extension AddMenu where Items == EmptyView {
     NavigationStack {
         Palette.bg
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    AddMenu.single(identifier: "preview.addOne") {}
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     AddMenu(identifier: "preview.addButton") {
                         Button {} label: { Label { Text(verbatim: "Service") } icon: { Image(icon: .scissors) } }

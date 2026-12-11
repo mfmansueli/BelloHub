@@ -45,7 +45,7 @@ struct PackageEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if let message = viewModel.saveErrorMessage {
-                        ErrorNotice(message: message).accessibilityIdentifier("packageEditor.saveError")
+                        FailureNotice(message: message, retry: save).accessibilityIdentifier("packageEditor.saveError")
                     }
                     fields
                         .fieldError(

@@ -237,7 +237,7 @@ Gate: services merged. Extract from what services built; don't build anew.
 
 ### W3. Booking page and record setup: tracks A ∥ B (two iOS lanes, lock discipline)
 - [ ] **A. Booking, policy, readiness (opus high, 38 h).**
-  - Owns: BookingSettings, Credentials, Availability, Shared/{BookingLink, Readiness, Workplace, OnlineBooking, Fields/Phone}, Appointments/{Cancel, NoShow}, Calendar/Support/OpenTimes; Onboarding Workplace/Ready/About steps and ReadyLinkSheet; Models/{Booking, Policy}; Managers/Booking.
+  - Owns: BookingSettings, Credentials, Availability, Shared/{BookingLink, Readiness, Workplace, OnlineBooking, Fields/Phone}, Appointments/{Cancel, NoShow}, Models/Agenda/OpenTimes and Models/Booking/SlotPreview* (moved there in W2); Onboarding Workplace/Ready/About steps and ReadyLinkSheet; Models/{Booking, Policy}; Managers/Booking.
   - Booking page proposal B (items 19–27): one page, the native thumbnail, the full-page preview before going online (BB11/BB12).
   - Cancel + NoShow policy merged into one screen.
   - Credentials folded in (CredentialsPreviewSheet goes).

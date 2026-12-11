@@ -27,7 +27,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Profile card (`ProfileHeader` on the dark card, "Open account" written) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
-| Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | |
+| Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | W2 (D271-D275): every editor's Save (service, package, option, add-on, Set prices) is dimmed until something changed; the option sheet's Cancel now asks first; field errors sit inside their card; a failed save or read is a notice with Try again |
 | Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
