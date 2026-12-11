@@ -256,7 +256,7 @@ struct EditAppointmentContent: View {
         Section {
             BelloNoteField(
                 title: Text("newAppointment.note.title"), text: $viewModel.note, prompt: "newAppointment.note.prompt",
-                isSensitive: true, identifier: "appointmentEdit.noteField",
+                showsTitle: false, isSensitive: true, identifier: "appointmentEdit.noteField",
                 appearsIn: Text(verbatim: NoteShowsInLine.text(
                     day: viewModel.appointment.map { formatters.weekdayDayMonth($0.startsAt) },
                     byClient: viewModel.noteIsByClient, locale: locale
@@ -264,6 +264,10 @@ struct EditAppointmentContent: View {
             )
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
+        } header: {
+            // The form's own section header, like Guests above: the field's title drawn in the row lost its first
+            // letter to the row's rounded corner (W5 capture AD-14).
+            Text("newAppointment.note.title").foregroundStyle(Palette.ink2)
         }
     }
 
