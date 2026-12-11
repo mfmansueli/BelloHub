@@ -16,7 +16,15 @@ extension TreatmentFlowViewModel {
     /// The quick answers a written field offers: one list per thing (D292). A field of her template offers its own
     /// (`field.tags`); the reaction and the aftercare offer her saved words, plus her profession's until she changed
     /// that list in What to record (`ThingSuggestionRules`).
+    /// Words she added for this visit only lead the list (D297).
     func quickTags(for field: TreatmentFormField) -> [String] {
+        let suggested = suggestedTags(for: field)
+        let mine = (visitWords[field.key] ?? []).filter { OptionNameRules.match($0, in: suggested) == nil }
+        return mine + suggested
+    }
+
+    /// The field's one list of suggestions, without this visit's own words.
+    private func suggestedTags(for field: TreatmentFormField) -> [String] {
         guard let context = savedContext(for: field) else { return field.tags }
         let saved = options?.options(in: context, includingArchived: true) ?? []
         return ThingSuggestionRules.active(
@@ -38,7 +46,10 @@ extension TreatmentFlowViewModel {
             set(current.isEmpty ? name : current + "\n" + name, for: field.key)
         }
         guard save else {
-            offer(name, field: field, among: quickTags(for: field))
+            if OptionNameRules.match(name, in: quickTags(for: field)) == nil {
+                visitWords[field.key, default: []].append(name)
+            }
+            offer(name, field: field, among: suggestedTags(for: field))
             return
         }
         if let context = savedContext(for: field) {

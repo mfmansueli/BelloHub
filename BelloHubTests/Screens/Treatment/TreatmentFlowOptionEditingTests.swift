@@ -103,6 +103,7 @@ struct TreatmentFlowOptionEditingTests {
         #expect(model.draft.value(for: aftercare.key) == "Ice for ten minutes")
         #expect(model.offeredSuggestion == OfferedSuggestion(fieldKey: aftercare.key, word: "Ice for ten minutes"))
         #expect(options.names(in: .aftercare).isEmpty)
+        #expect(model.quickTags(for: aftercare).first == "Ice for ten minutes", "this visit's word leads its list")
 
         model.saveOfferedSuggestion()
 
