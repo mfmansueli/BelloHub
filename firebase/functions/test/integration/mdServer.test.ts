@@ -300,6 +300,29 @@ describe('key requests (D343, D346, D348)', () => {
     expect(await codeOf(ask())).toBe('DEVICE_REMOVED');
   });
 
+  it('closes the requests of a device she removes: no approval, no reveal, and an envelope already sealed is never collected', async () => {
+    const waiting = await ask();
+    await join(waiting.requestId, fixed(3));
+    await reveal(waiting.requestId);
+    await env.call(removeDevice, { deviceId: uuid(NEW) }, ownerContext(pro.uid));
+    expect(await codeOf(answer(waiting.requestId, 'approve'))).toBe('ALREADY_ANSWERED');
+    expect(await codeOf(reveal(waiting.requestId))).toBe('DEVICE_REMOVED');
+    expect(await status(waiting.requestId)).toMatchObject({ status: 'refused' });
+
+    // Approved first, removed before the new device collected the envelope: the envelope is gone from the server.
+    await register(3);
+    const sealed = await env.call(createKeyRequest, { deviceId: uuid(3), commitment, model: 'iPhone17,1' }, ownerContext(pro.uid)) as { requestId: string };
+    await join(sealed.requestId, fixed(3));
+    await reveal(sealed.requestId, key, value, 3);
+    await answer(sealed.requestId, 'approve');
+    await env.call(removeDevice, { deviceId: uuid(3) }, ownerContext(pro.uid));
+    expect(await status(sealed.requestId, 3)).not.toHaveProperty('envelope');
+    expect(await status(sealed.requestId, 3)).toMatchObject({ status: 'refused' });
+    const kept = (await refs(env.deps.db).keyRequest(sealed.requestId).get()).data();
+    expect(kept).toMatchObject({ status: 'refused' });
+    expect(kept).not.toHaveProperty('envelope');
+  });
+
   it('takes "It\'s not me" from any of her devices, also one that did not join', async () => {
     await register(3);
     const { requestId } = await ask();

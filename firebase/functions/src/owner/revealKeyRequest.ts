@@ -1,6 +1,7 @@
 import { defineUseCase, ownerUid } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import * as contract from '../contracts/devices.js';
+import { refuseRemovedDevice } from '../lib/devices.js';
 import type { KeyRequestDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { keyRequestCommitment, keyRequestStatus } from '../lib/keyRequests.js';
@@ -12,7 +13,7 @@ import { runTransaction } from '../lib/tx.js';
  * K4 (D348): the asking device reveals its temporary public key and random value, once, and only after her other device
  * joined: revealing earlier would let whoever holds the key material pick the other random value to match the digits.
  * The server checks them against the commitment (KEY_MISMATCH); the check that protects her is the joined device's own.
- * Before the join: CONFLICT (keep polling getKeyRequest). The same values again are a retry.
+ * Before the join: CONFLICT (keep polling getKeyRequest). The same values again are a retry. A removed device: DEVICE_REMOVED.
  */
 export const revealKeyRequest = defineUseCase({
   name: 'revealKeyRequest',
@@ -21,6 +22,7 @@ export const revealKeyRequest = defineUseCase({
   async handle(deps, input, ctx) {
     const uid = ownerUid(ctx);
     await consumeRate(deps, 'ownerCalls', uid, RATE.ownerCalls);
+    await refuseRemovedDevice(deps, uid, input.deviceId);
     const r = refs(deps.db);
     const now = deps.now();
     await runTransaction(deps.db, async (tx) => {

@@ -1170,14 +1170,18 @@ How it works (docs/plans/multi-device-keys-canvas-2026-12.md, "Como funciona por
 - **K7-K10, her device** (registered in 6.6 and not removed; else `FORBIDDEN` / `DEVICE_REMOVED`) lists the open
   requests with `getKeyRequests` (never its own), joins, shows the number once the key is revealed and checked, and
   after Face ID calls `answerKeyRequest`: `approve` (only the device that joined, `FORBIDDEN` from another; only
-  after the reveal, `CONFLICT` before) with her vault seed sealed to the revealed `publicKey` (HPKE, docs/06 section 3.1; `ct` at most 256 characters, room
+  after the reveal, `CONFLICT` before) with her vault seed sealed to the revealed `publicKey` (HPKE base mode, docs/06 section 3.1, `info` = ASCII
+  `"BelloHub key request seed v1"` ‖ `requestId` (36 ASCII) ‖ the 32 raw bytes of the commitment she kept, no `aad`, so an
+  envelope opens only for the request it was sealed for; `ct` at most 256 characters, room
   for a 32-byte seed and its tag, so **no record can travel this way**), or `refuse` ("It's not me"), which removes the
   asking device at once (`removeDevice`, 6.6). Answered once: `ALREADY_ANSWERED` after; `TOKEN_EXPIRED` after the 10
   minutes; `FORBIDDEN` from the asking device itself; `NOT_FOUND` for another account's request.
 - **K5, K20, K21, the new device** polls `getKeyRequest` (every 2 seconds, so the number shows on both screens at about
   the same moment; two devices polling stay well inside the owner-call rate of 120 a minute) until
   `approved` (with the envelope; an approved request stays 10 more minutes so the device can collect it), `refused`
-  (it was removed: sign out, erase) or `expired`. Only the device that asked can read it (`NOT_FOUND` otherwise). The
+  (it was removed: sign out, erase) or `expired`. A device she removes (`removeDevice`, or "It's not me") takes its
+  requests with it: they read `refused`, an envelope it has not collected yet is deleted, approve answers
+  `ALREADY_ANSWERED` and reveal `DEVICE_REMOVED` (security review 2026-12-11). Only the device that asked can read it (`NOT_FOUND` otherwise). The
   server relays an envelope it cannot open. The device keeps the seed only if it opens her existing records and its
   fingerprint is the account's.
 - **Seed fingerprint** (plan option A): `accounts/{uid}.seedFingerprint`, a SHA-256 the app computes from the seed,

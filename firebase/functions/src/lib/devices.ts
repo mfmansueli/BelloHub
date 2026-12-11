@@ -1,9 +1,11 @@
 // Her devices (D345, SEC-16): one document per app install under `devices/{uid}/tokens`, the cap per account, the
 // note a removed device leaves, and the sweep that keeps a token or an install in one account only.
 
+import { FieldValue } from 'firebase-admin/firestore';
+
 import type { Deps } from '../app/Deps.js';
 import { MAX_DEVICES_PER_ACCOUNT, REMOVED_DEVICE_DAYS } from '../config/limits.js';
-import type { DeviceDoc, RemovedDeviceDoc } from './docs.js';
+import type { DeviceDoc, KeyRequestDoc, RemovedDeviceDoc } from './docs.js';
 import { C } from './docs.js';
 import { AppError } from './errors.js';
 import { ms, refs, ts } from './store.js';
@@ -18,10 +20,15 @@ export function devicesToEvict(others: readonly { id: string; lastSeenAt: number
   return [...others].sort((a, b) => a.lastSeenAt - b.lastSeenAt || a.id.localeCompare(b.id)).slice(0, excess).map((other) => other.id);
 }
 
+/** Whether she removed this install (D345) and its note still counts. */
+export async function isRemovedDevice(deps: Deps, uid: string, deviceId: string): Promise<boolean> {
+  const note = await refs(deps.db).removedDevice(uid, deviceId).get();
+  return note.exists && ms((note.data() as RemovedDeviceDoc).expiresAt) > deps.now();
+}
+
 /** Throws DEVICE_REMOVED when she removed this install (D345). */
 export async function refuseRemovedDevice(deps: Deps, uid: string, deviceId: string): Promise<void> {
-  const note = await refs(deps.db).removedDevice(uid, deviceId).get();
-  if (note.exists && ms((note.data() as RemovedDeviceDoc).expiresAt) > deps.now()) throw new AppError('DEVICE_REMOVED');
+  if (await isRemovedDevice(deps, uid, deviceId)) throw new AppError('DEVICE_REMOVED');
 }
 
 /** The device is one of hers, registered and not removed; otherwise FORBIDDEN (or DEVICE_REMOVED). */
@@ -35,11 +42,18 @@ export async function requireRegisteredDevice(deps: Deps, uid: string, deviceId:
 /**
  * Removes a device (D342, D345): its token stops getting pushes at once, and a note keeps its id for a year so that
  * install's next registration answers DEVICE_REMOVED; the app then signs out and erases its copy of the records.
+ * Its key requests close with it (MD security review, 2026-12-11): one she removes from her list while it waits can no
+ * longer be approved, and an envelope already sealed to it is deleted before it is collected.
  */
 export async function removeDeviceOf(deps: Deps, uid: string, deviceId: string): Promise<void> {
   const r = refs(deps.db);
   const now = deps.now();
+  // Equality on the owner only, like createKeyRequest: an account holds a handful at most.
+  const requests = await r.keyRequests().where('ownerUid', '==', uid).get();
   const batch = deps.db.batch();
+  for (const request of requests.docs) {
+    if ((request.data() as KeyRequestDoc).deviceId === deviceId) batch.update(request.ref, { status: 'refused', envelope: FieldValue.delete() });
+  }
   batch.delete(r.device(uid, deviceId));
   batch.set(r.removedDevice(uid, deviceId), {
     removedAt: ts(now),
