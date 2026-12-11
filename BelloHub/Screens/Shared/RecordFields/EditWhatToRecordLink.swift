@@ -11,7 +11,6 @@ struct EditWhatToRecordLink: View {
     let tab: RecordTemplateTab
     let identifier: String
 
-    @Environment(ProfileService.self) private var profile
     @State private var isPresented = false
 
     var body: some View {
@@ -19,7 +18,20 @@ struct EditWhatToRecordLink: View {
             .buttonStyle(.belloLink)
             .accessibilityIdentifier(identifier)
             .belloSheet(isPresented: $isPresented) {
-                WhatToRecordSheet(profile: profile, tab: tab, closeIdentifier: "\(identifier).closeButton")
+                Sheet(tab: tab, closeIdentifier: "\(identifier).closeButton")
             }
+    }
+
+    /// Reads the profile only once the sheet opens, so a card that shows the link (About, in snapshots and previews)
+    /// needs no ProfileService of its own.
+    private struct Sheet: View {
+        let tab: RecordTemplateTab
+        let closeIdentifier: String
+
+        @Environment(ProfileService.self) private var profile
+
+        var body: some View {
+            WhatToRecordSheet(profile: profile, tab: tab, closeIdentifier: closeIdentifier)
+        }
     }
 }
