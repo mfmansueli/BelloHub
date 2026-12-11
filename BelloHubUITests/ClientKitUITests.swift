@@ -40,8 +40,8 @@ final class ClientKitUITests: XCTestCase {
         app.scrollToAndTap("fieldEditor.suggestions.addButton")
         let alert = app.alerts.firstMatch
         XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
-        alert.textFields.firstMatch.tap()
-        alert.textFields.firstMatch.typeText("Kit Word UI")
+        // The question's field has the keyboard as it opens.
+        app.typeText("Kit Word UI")
         alert.buttons.element(boundBy: 1).tap()
         let option = app.buttons["fieldEditor.suggestion.Kit Word UI"]
         XCTAssertTrue(option.waitToExist(timeout: 5), "the new word is not on the list")

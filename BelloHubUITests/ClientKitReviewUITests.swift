@@ -77,8 +77,8 @@ final class ClientKitReviewUITests: XCTestCase {
                 app.scrollToAndTap("fieldEditor.suggestions.addButton")
                 let alert = app.alerts.firstMatch
                 XCTAssertTrue(alert.waitToExist(timeout: 5), "no New option question")
-                alert.textFields.firstMatch.tap()
-                alert.textFields.firstMatch.typeText("Niacinamida")
+                // The question's field has the keyboard as it opens.
+                app.typeText("Niacinamida")
                 alert.buttons.element(boundBy: 1).tap()
                 let option = app.buttons["fieldEditor.suggestion.Niacinamida"]
                 _ = option.waitToExist(timeout: 5)
