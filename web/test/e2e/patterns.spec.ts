@@ -89,7 +89,8 @@ test('cancelling: Reschedule instead is the one primary, Cancel is destructive, 
 test('my data: asking to delete is destructive, and its last step is the red confirmation', async ({ page, mock, slugFor }) => {
   const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 50 * HOUR });
   await open(page, `/m/${token}/data`);
-  await expect(page.getByTestId('ask-delete')).toHaveClass(/btn-destructive/);
+  // CV-LK2 (D282): a row of the request list, its words in the destructive colour.
+  await expect(page.getByTestId('ask-delete')).toHaveClass(/row-danger/);
   await onePrimary(page, 'Cl-7');
   await page.getByTestId('ask-delete').click();
   await expect(page.getByTestId('send-request')).toHaveClass(/btn-destructive-confirm/);
