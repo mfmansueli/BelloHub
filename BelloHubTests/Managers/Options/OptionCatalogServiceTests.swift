@@ -47,8 +47,11 @@ struct OptionCatalogServiceTests {
         let (service, _) = makeService()
         let peel = try await service.add("Peel", to: .preference)
         try await service.add("Mask", to: .preference)
-        #expect(throws: OptionCatalogService.Problem.duplicate(existing: "Mask")) {
+        do {
             try await service.rename(peel.id, to: "MASK")
+            Issue.record("a duplicate name was accepted")
+        } catch {
+            #expect(error as? OptionCatalogService.Problem == .duplicate(existing: "Mask"))
         }
         try await service.rename(peel.id, to: "Gentle peel")
         try await service.move(in: .preference, from: IndexSet(integer: 1), to: 0)
