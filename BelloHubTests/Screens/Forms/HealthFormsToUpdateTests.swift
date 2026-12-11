@@ -15,7 +15,7 @@ struct HealthFormsToUpdateTests {
         let recent = HealthFormsToUpdate.Client(forms: [makeHealthForm(signedAt: TestClock.days(-10))], papers: [])
         let renewedOnPaper = HealthFormsToUpdate.Client(
             forms: [makeHealthForm(signedAt: TestClock.days(-400))],
-            papers: [makeConsentRecord(daysAgo: 5, kind: .healthForm)]
+            papers: [makeConsentRecord(kind: .healthForm, daysAgo: 5)]
         )
         let none = HealthFormsToUpdate.Client(forms: [], papers: [])
         let found = HealthFormsToUpdate.count(

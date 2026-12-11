@@ -49,7 +49,10 @@ struct ClientDocumentGroupsTests {
     @Test("A patch test seen later waits; a file the client sent has the dot until opened; hers has none")
     func filesAndPatchTests() {
         let document = ConsentDocument(kind: .file, fileName: "a.pdf", contentType: "com.adobe.pdf", data: Data([1]))
-        let sent = ClientFile(clientID: UUID(), createdAt: TestClock.days(-1), fromClient: true, document: document)
+        // An hour after the patch test was read, so the two never tie on the day.
+        let sent = ClientFile(
+            clientID: UUID(), createdAt: TestClock.days(-1).addingTimeInterval(3600), fromClient: true, document: document
+        )
         let opened = ClientFile(
             clientID: UUID(), createdAt: TestClock.days(-4), fromClient: true, seenAt: TestClock.now, document: document
         )

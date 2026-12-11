@@ -59,14 +59,30 @@ struct ClientDocumentsSnapshotTests {
             .state("every kind") { context in
                 ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
                     ForEach(documents) { document in
-                        ClientDocumentRow(
-                            document: document, formatters: context.formatters,
-                            isNew: document == .healthForm(form), onOpen: {}
-                        )
+                        Self.row(document, isNew: document == .healthForm(form), context)
                     }
                 }
             }
             .sweep()
+    }
+
+    /// The row as Documents builds it: its title, its line, and Remind or Send again on a link.
+    private static func row(_ document: ClientDocument, isNew: Bool, _ context: SnapshotContext) -> ClientDocumentRow {
+        ClientDocumentRow(
+            document: document,
+            title: ClientDocumentWording.title(of: document, locale: context.locale),
+            line: ClientDocumentWording.line(
+                of: document, formatters: context.formatters, locale: context.locale,
+                review: .current(dueAt: TestClock.days(150)), now: TestClock.now
+            ),
+            isNew: isNew, end: end(of: document), onOpen: {}
+        )
+    }
+
+    /// A waiting link ends in Remind, an expired one in Send again (CV-DO1).
+    private static func end(of document: ClientDocument) -> ClientDocumentRow.End? {
+        guard case .link(let link) = document, link.isShared else { return nil }
+        return link.link.sharedAt.map { $0 < TestClock.days(-30) } == true ? .sendAgain {} : .remind {}
     }
 
     @Test("What Add opens fits")
