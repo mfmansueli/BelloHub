@@ -163,3 +163,56 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | LEFT-02 | Calendar / Tests | --repeat 3 of CalendarUITests (2026-11-29): (a) with the phone behind her business zone (TZ=Pacific/Honolulu) the day page came to rest on a skeleton a year away under "2 clients today": the pages are cut again once the business zone is read and the scroll view kept its offset; (b) a tap on "Block time" while the ⋯ menu was still growing did nothing | P2 | 🔧 w5-left: `PagedScroller` corrects the page at rest again whenever the pages change; `chooseMenuItem` (open, wait hittable, tap, wait for what it opens, up to 3 tries) for This week, Block time and Blocked time in CalendarUITests, CalendarAuditUITests, EmptyStateReviewUITests; then CalendarUITests 9/9 + the readiness test, 3 times each, 0 failures | docs/agent-notes/w5-left.md |
 | CONSIST-1 | All screens | One screen drew the same kind of line several ways (owner, 2026-11-30): the record's Details label smaller than its value, Habits' value bolder, cards repeating their section title ("Próximo agendamento / Nada agendado"), the segment fallback a brown pill with a white ring beside the native gray one (IMG_7888 vs IMG_7890), content showing between the floating back and ⋯ buttons | P1 | 🔧 flow/w5-consist: `LabeledValueRow`, `SectionHeader` (action or note), `FieldHeader`, `CardMetaLine`, `LineWithAction`; every hand-built pair and section title in Screens moved (check-ui-patterns rules 10 and 11); type scale table (D139a); no repeated card title (D139b); native-looking `SegmentGrid` (D139c); hard top scroll edge on every screen and sheet (D139d); `SharedRowsSnapshotTests` | docs/02-DECISIONS.md D139a–d |
 | SHEET-1 | Sheets (all) | Import result: grey strips down both sides of the sheet around a narrower dark column (owner, iPhone 15 Pro, 2026-11-29): the scroll view took its short content's width and the sheet kept the system's grey | P1 | 🔧 flow/w5-sheets: `belloSheet` / `belloFullScreenCover` give every sheet `Palette.bg` (45 hand copies removed), `StaggeredStack` fills the width, check-ui-patterns rule 9, `SheetSurfaceAuditUITests` sweep | docs/agent-notes/w5-sheets.md |
+
+## Canvas tracks (master build plan, W3 to W6)
+
+Each track adds its rows only inside its own block (the flow files keep their own rows; a track updates the row of
+a flow it changes there, and lists here what it opened, fixed or left).
+
+### Track A: Booking page, policy and readiness (W3)
+
+<!-- track A: begin. Only track A writes between these two lines. -->
+_Nothing yet._
+<!-- track A: end -->
+
+### Track B: Record setup and options (W3)
+
+<!-- track B: begin. Only track B writes between these two lines. -->
+_Nothing yet._
+<!-- track B: end -->
+
+### Track C1: Client record, documents, answers (W4)
+
+<!-- track C1: begin. Only track C1 writes between these two lines. -->
+_Nothing yet._
+<!-- track C1: end -->
+
+### Track C2: Appointment, before the visit, Home, Alerts (W4)
+
+<!-- track C2: begin. Only track C2 writes between these two lines. -->
+_Nothing yet._
+<!-- track C2: end -->
+
+### Track D: New appointment, reschedule, block time (W5)
+
+<!-- track D: begin. Only track D writes between these two lines. -->
+_Nothing yet._
+<!-- track D: end -->
+
+### Track E: More, settings, quick access (W5)
+
+<!-- track E: begin. Only track E writes between these two lines. -->
+_Nothing yet._
+<!-- track E: end -->
+
+### Track F: Web check-in and my data (W3)
+
+<!-- track F: begin. Only track F writes between these two lines. -->
+_Nothing yet._
+<!-- track F: end -->
+
+### Track MD: Devices and keys (multi-device step 6) (W6)
+
+<!-- track MD: begin. Only track MD writes between these two lines. -->
+_Nothing yet._
+<!-- track MD: end -->

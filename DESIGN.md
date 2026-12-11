@@ -3233,3 +3233,57 @@ is supplied. The section uses the existing ToggleRow, card, spacing and text tok
 
 Proposed record/forms navigation refinements and the real-link test walkthrough are in
 `docs/plans/client-record-forms-usability-review.md`. They are proposals, not changes to the approved production UI.
+
+## Canvas tracks (master build plan, W3 to W6)
+
+Each track of `docs/plans/master-build-plan-2026-12.md` writes only inside its own block, so the tracks merge without
+touching each other's lines. The shared foundation they build on is "Shared foundation (W2, D270 to D279)" under
+Components.
+
+### Track A: Booking page, policy and readiness (W3)
+
+<!-- track A: begin. Only track A writes between these two lines. -->
+_Nothing yet._
+<!-- track A: end -->
+
+### Track B: Record setup and options (W3)
+
+<!-- track B: begin. Only track B writes between these two lines. -->
+_Nothing yet._
+<!-- track B: end -->
+
+### Track C1: Client record, documents, answers (W4)
+
+<!-- track C1: begin. Only track C1 writes between these two lines. -->
+_Nothing yet._
+<!-- track C1: end -->
+
+### Track C2: Appointment, before the visit, Home, Alerts (W4)
+
+<!-- track C2: begin. Only track C2 writes between these two lines. -->
+_Nothing yet._
+<!-- track C2: end -->
+
+### Track D: New appointment, reschedule, block time (W5)
+
+<!-- track D: begin. Only track D writes between these two lines. -->
+_Nothing yet._
+<!-- track D: end -->
+
+### Track E: More, settings, quick access (W5)
+
+<!-- track E: begin. Only track E writes between these two lines. -->
+_Nothing yet._
+<!-- track E: end -->
+
+### Track F: Web check-in and my data (W3)
+
+<!-- track F: begin. Only track F writes between these two lines. -->
+_Nothing yet._
+<!-- track F: end -->
+
+### Track MD: Devices and keys (multi-device step 6) (W6)
+
+<!-- track MD: begin. Only track MD writes between these two lines. -->
+_Nothing yet._
+<!-- track MD: end -->

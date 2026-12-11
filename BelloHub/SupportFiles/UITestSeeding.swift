@@ -131,6 +131,14 @@ enum UITestSeeding {
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)
         await SendQueueUITestSeeding.seedIfRequested(dependencies, options: options)
+        // One stub per canvas track (master build plan, W2): each track fills only its own.
+        await BookingPageUITestSeeding.seedIfRequested(dependencies, options: options)
+        await RecordSetupUITestSeeding.seedIfRequested(dependencies, options: options)
+        await ClientRecordUITestSeeding.seedIfRequested(dependencies, options: options)
+        await BeforeVisitUITestSeeding.seedIfRequested(dependencies, options: options)
+        await SchedulingUITestSeeding.seedIfRequested(dependencies, options: options)
+        await MoreUITestSeeding.seedIfRequested(dependencies, options: options)
+        await DevicesUITestSeeding.seedIfRequested(dependencies, options: options)
     }
 }
 #endif
