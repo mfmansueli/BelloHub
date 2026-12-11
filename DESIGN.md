@@ -2594,7 +2594,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Booking request card (Alerts)**: "Not verified" and the expiry in its message.
 - **Home**: one booking request opens itself; pull to
   refresh also syncs the inbox and the mailbox.
-- **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
+- **Check-in card**: quotes the option the client tapped, in the web's words (Skin: “A bit irritated”); the fourth answer, “I want to talk to {name}”, reads “Wants to talk to you” (D281).
 - **Data request card**: "Received … · answer by …" only where the deadline is verified (D73: 15 days in Brazil, one
   month in the EU/EEA and the UK); for any other business country "Received … · answer as soon as you can", no date.
   The steps taken (export opened, data deleted, chat opened); "Tell {name}" (`.belloSecondary`, a WhatsApp chat with

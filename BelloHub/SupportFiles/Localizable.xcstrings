@@ -13460,91 +13460,91 @@
       }
     },
     "alerts.mailbox.checkin.reaction" : {
-      "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.reaction: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
+      "comment" : "Check-in card: the client's fourth answer on her check-in page (web cl5.talk, \"I want to talk to {name}\", D281), said from the professional's side. Keep the page's verb (CheckinWordsTests). The client's wish, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "البشرة: «متهيجة»"
+            "value" : "يريد التحدث معك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Haut: „Gereizt“"
+            "value" : "Möchte mit dir sprechen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin: “Irritated”"
+            "value" : "Wants to talk to you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skin: “Irritated”"
+            "value" : "Wants to talk to you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Piel: “Irritada”"
+            "value" : "Quiere hablar contigo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Piel: “Irritada”"
+            "value" : "Quiere hablar contigo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Piel: “Irritada”"
+            "value" : "Quiere hablar contigo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Peau : « Irritée »"
+            "value" : "Voudrait vous parler"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "त्वचा: “जलन”"
+            "value" : "आपसे बात करना चाहते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kulit: “Iritasi”"
+            "value" : "Ingin bicara denganmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pelle: “Irritata”"
+            "value" : "Vuole parlare con te"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pele: “Irritada”"
+            "value" : "Quer falar com você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pele: “Irritada”"
+            "value" : "Quer falar consigo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cilt: “Tahriş”"
+            "value" : "Sizinle konuşmak istiyor"
           }
         }
       }
@@ -45164,7 +45164,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disdette e assenze"
+            "value" : "Annullamenti e assenze"
           }
         },
         "pt-BR" : {
@@ -49694,85 +49694,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح الصفحة كاملة. يُرجى المحاولة بعد قليل."
+            "value" : "تعذّر فتح الصفحة كاملة الآن."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die ganze Seite ließ sich nicht öffnen. Versuch es gleich noch mal."
+            "value" : "Die ganze Seite lässt sich gerade nicht öffnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't open the whole page. Try again in a moment."
+            "value" : "Couldn't open the whole page right now."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't open the whole page. Try again in a moment."
+            "value" : "Couldn't open the whole page right now."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido abrir la página completa. Inténtalo de nuevo en un momento."
+            "value" : "No se ha podido abrir la página completa en este momento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo abrir la página completa. Intenta de nuevo en un momento."
+            "value" : "No se pudo abrir la página completa en este momento."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo abrir la página completa. Intenta de nuevo en un momento."
+            "value" : "No se pudo abrir la página completa en este momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ouvrir la page entière. Réessayez dans un instant."
+            "value" : "Impossible d'ouvrir la page complète pour le moment."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा पेज नहीं खुल सका। थोड़ी देर में फिर से कोशिश करें।"
+            "value" : "पूरा पेज अभी नहीं खुल सका।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halaman lengkap tidak bisa dibuka. Coba lagi sebentar lagi."
+            "value" : "Halaman lengkap tidak bisa dibuka saat ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato possibile aprire la pagina intera. Riprova tra poco."
+            "value" : "Impossibile aprire la pagina intera in questo momento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não deu para abrir a página inteira. Tente de novo daqui a pouco."
+            "value" : "Não deu para abrir a página inteira agora."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir a página inteira. Tente novamente daqui a pouco."
+            "value" : "Não foi possível abrir a página inteira agora."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sayfanın tamamı açılamadı. Birazdan tekrar deneyin."
+            "value" : "Sayfanın tamamı şu anda açılamıyor."
           }
         }
       }
@@ -68054,91 +68054,91 @@
       }
     },
     "cancelPolicy.reschedule.toggleSubtitle" : {
-      "comment" : "Switch subtitle.",
+      "comment" : "Subtitle of the switch \"Clients reschedule themselves\". Shown in both states, so it says what happens when the switch is off.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "معطّل: يراسلونك لتغيير الموعد."
+            "value" : "عند التعطيل، يراسلونك لإعادة جدولة الموعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aus: Wer verschieben möchte, schreibt dir."
+            "value" : "Wenn deaktiviert, schreibt dir, wer verschieben möchte."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off: they message you to move a visit."
+            "value" : "When off, they message you to move a visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Off: they message you to move a visit."
+            "value" : "When off, they message you to move a visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivado: te escriben para mover la cita."
+            "value" : "Si está desactivado, te escriben para cambiar la cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivado: te escriben para mover la cita."
+            "value" : "Si está desactivado, te escriben para reprogramar la cita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivado: te escriben para mover la cita."
+            "value" : "Si está desactivado, te escriben para reprogramar la cita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Désactivé : ils vous écrivent pour déplacer le rendez-vous."
+            "value" : "Si désactivé, on vous écrit pour déplacer le rendez-vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बंद: वे समय बदलने के लिए आपको संदेश भेजते हैं।"
+            "value" : "बंद होने पर वे समय बदलने के लिए आपको संदेश भेजते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mati: mereka mengirim pesan kepada kamu untuk memindahkan janji temu."
+            "value" : "Jika nonaktif, mereka mengirim pesan untuk menjadwalkan ulang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disattivato: ti scrivono per spostare l'appuntamento."
+            "value" : "Se disattivato, ti scrivono per spostare l'appuntamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desativado: eles mandam mensagem para mudar o horário."
+            "value" : "Quando desativado, pedem para remarcar por mensagem."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desativado: enviam-lhe mensagem para mudar a marcação."
+            "value" : "Quando desativado, enviam-lhe mensagem para mudar a marcação."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kapalı: randevuyu taşımak için size mesaj yazarlar."
+            "value" : "Kapalıyken randevuyu taşımak için size mesaj yazarlar."
           }
         }
       }
