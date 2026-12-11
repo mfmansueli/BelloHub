@@ -21,7 +21,7 @@ struct ServiceChoiceRow: View {
     var body: some View {
         InlineChoiceRow(
             title: Text(verbatim: row.service.name), subtitle: subtitle, isSelected: row.isChosen,
-            reservesTrailing: true, identifier: "onboarding.services.choice.\(row.id)", action: onToggle
+            reservesTrailing: true, words: WordFitLayout.words(of: row.service.name), identifier: "onboarding.services.choice.\(row.id)", action: onToggle
         )
         .overlay(alignment: dynamicTypeSize.isAccessibilitySize ? .topTrailing : .trailing) {
             if row.isChosen { editButton }
