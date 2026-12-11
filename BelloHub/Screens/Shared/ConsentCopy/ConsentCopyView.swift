@@ -11,6 +11,7 @@ import SwiftUI
 /// it was signed and on which version (#6), before the page itself. While it opens it shows the page's shape (CV-R5).
 struct ConsentCopyView: View {
     @State private var viewModel: ConsentCopyViewModel
+    @Environment(\.locale) private var locale
 
     init(viewModel: @autoclosure () -> ConsentCopyViewModel) {
         _viewModel = State(initialValue: viewModel())
