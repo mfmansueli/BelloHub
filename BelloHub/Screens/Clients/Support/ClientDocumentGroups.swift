@@ -5,42 +5,47 @@
 
 import Foundation
 
-/// Her documents in the order she needs them: what waits (for the client's answer, or a patch test she will read
-/// later, D188 H2.6), what came and she has not looked at (answers, health forms, files the client sent, consents
-/// signed by link, D231), and what is kept, each newest first. Every document is in exactly one group. Pure.
+/// Her documents in two parts (A23a, CV-DO1, D304): what waits on the client (a link not answered yet, or a patch
+/// test she will read later, D188 H2.6) and what is on file, each newest first. What came and she has not opened yet
+/// (an answer, a health form, a file the client sent, a consent signed by link, D231) stays in its place in "On file",
+/// marked with a dot (`isNew`), instead of a third group. Every document is in exactly one part. Pure.
 struct ClientDocumentGroups: Equatable, Sendable {
     let waiting: [ClientDocument]
-    let toSee: [ClientDocument]
     let kept: [ClientDocument]
+    /// The documents that came and she has not opened yet, by id: their rows carry the dot.
+    let newIDs: Set<String>
 
-    var isEmpty: Bool { waiting.isEmpty && toSee.isEmpty && kept.isEmpty }
+    var isEmpty: Bool { waiting.isEmpty && kept.isEmpty }
 
     init(
         links: [ClientFormLinkStatus], forms: [HealthForm], newFormIDs: Set<UUID>, answers: [ClientFormAnswerLine],
         papers: [ClientDocument], files: [ClientFile] = []
     ) {
-        let newForms = forms.filter { newFormIDs.contains($0.id) }
-        let keptForms = forms.filter { !newFormIDs.contains($0.id) }
         let waitingPapers = papers.filter(Self.waits)
-        let newPapers = papers.filter(Self.isNew)
         waiting = Self.sorted(links.map(ClientDocument.link) + waitingPapers)
-        toSee = Self.sorted(newForms.map(ClientDocument.healthForm)
-            + answers.filter { !$0.isReviewed }.map(ClientDocument.answer)
-            + files.filter(\.isNew).map(ClientDocument.file) + newPapers)
-        kept = Self.sorted(keptForms.map(ClientDocument.healthForm)
-            + answers.filter(\.isReviewed).map(ClientDocument.answer)
-            + papers.filter { !Self.waits($0) && !Self.isNew($0) }
-            + files.filter { !$0.isNew }.map(ClientDocument.file))
+        let kept = Self.sorted(forms.map(ClientDocument.healthForm) + answers.map(ClientDocument.answer)
+            + papers.filter { !Self.waits($0) } + files.map(ClientDocument.file))
+        self.kept = kept
+        newIDs = Set(kept.filter { Self.isNew($0, newFormIDs: newFormIDs) }.map(\.id))
     }
+
+    func isNew(_ document: ClientDocument) -> Bool { newIDs.contains(document.id) }
 
     /// A patch test saved with "See later" waits with the links.
     private static func waits(_ document: ClientDocument) -> Bool {
         if case .patchTest(let test) = document { test.isWaiting } else { false }
     }
 
-    /// A consent signed by link she has not opened yet (`ConsentReviewRules`).
-    private static func isNew(_ document: ClientDocument) -> Bool {
-        if case .consent(let consent) = document { ConsentReviewRules.needsReview(consent) } else { false }
+    /// Came and not opened: a health form not seen yet, an answer not reviewed, a file the client sent, a consent
+    /// signed by link (`ConsentReviewRules`).
+    private static func isNew(_ document: ClientDocument, newFormIDs: Set<UUID>) -> Bool {
+        switch document {
+        case .healthForm(let form): newFormIDs.contains(form.id)
+        case .answer(let answer): !answer.isReviewed
+        case .file(let file): file.isNew
+        case .consent(let consent): ConsentReviewRules.needsReview(consent)
+        case .link, .patchTest: false
+        }
     }
 
     private static func sorted(_ documents: [ClientDocument]) -> [ClientDocument] {

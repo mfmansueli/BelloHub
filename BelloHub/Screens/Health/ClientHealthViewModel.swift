@@ -241,18 +241,25 @@ final class ClientHealthViewModel {
 
     /// Opens a file. One the client sent is marked seen first, so it leaves To see for Kept.
     func open(_ file: ClientFile) {
-        guard let fileStore, fileSheet == nil else { return }
-        var opened = file
-        if file.isNew {
-            opened.seenAt = now()
-            clientFiles = clientFiles.map { $0.id == file.id ? opened : $0 }
-            let seen = opened
-            Task { try? await fileStore.save(seen) }
-        }
+        guard fileSheet == nil else { return }
+        let opened = markSeen(file)
+        guard let fileStore else { return }
         fileSheet = ClientFileViewModel(
             clientID: clientID, existing: opened, repository: fileStore, kinds: fileKinds, visits: visits,
             photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
+    }
+
+    /// A file the client sent is seen once she opens it (F4), its detail or its editor; it loses the dot.
+    @discardableResult
+    func markSeen(_ file: ClientFile) -> ClientFile {
+        guard file.isNew, let fileStore else { return file }
+        var opened = file
+        opened.seenAt = now()
+        clientFiles = clientFiles.map { $0.id == file.id ? opened : $0 }
+        let seen = opened
+        Task { try? await fileStore.save(seen) }
+        return opened
     }
 
     private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
