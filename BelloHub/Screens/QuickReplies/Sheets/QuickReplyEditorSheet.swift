@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// One quick reply: its name, its message, buttons that add the words in curly braces, a preview filled in for an
-/// example client and the actions that fit it (save, back to the original for a built-in message, delete for one of
-/// her own). A new reply becomes an edited one after its first save, so the same sheet carries on. She reads and types
+/// One quick reply (MR-G4, D327): its name, its message, buttons that add the words in curly braces ("+ Client name"),
+/// a preview filled in for an example client (the live line) and the actions that fit it (back to the original for a
+/// built-in message, delete for one of her own). Save is the word in the corner, dimmed until something changed
+/// (`editorToolbar`, R2); a save closes the sheet. She reads and types
 /// the words in her language; `storedText` is the message as it is kept, which is what every rule and Save get.
 struct QuickReplyEditorSheet: View {
     let viewModel: QuickRepliesViewModel
@@ -16,10 +17,8 @@ struct QuickReplyEditorSheet: View {
     @State private var title: String
     /// What she reads and types, with the words in her language (`QuickReplyWords`).
     @State private var text: String
-    @State private var justSaved = false
     @State private var isWorking = false
     @State private var pendingDeletion: QuickReply?
-    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     private let locale: Locale
 
@@ -68,25 +67,13 @@ struct QuickReplyEditorSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text(current == nil ? "quickReplies.editor.addTitle" : "quickReplies.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { if hasChanges { asksDiscard = true } else { dismiss() } }
-                        .accessibilityIdentifier("quickReplyEditor.closeButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "quickReplyEditor.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
-            // Saving writes the cleaned reply back in the fields: that is not a change of hers.
-            .onChange(of: text) { _, _ in if hasChanges { justSaved = false } }
-            .onChange(of: title) { _, _ in if hasChanges { justSaved = false } }
+            .editorToolbar(
+                hasChanges: hasChanges, canSave: issue == nil && !isWorking, idPrefix: "quickReplyEditor",
+                onSave: save
+            )
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: - Parts
@@ -153,19 +140,6 @@ struct QuickReplyEditorSheet: View {
         }
     }
 
-    private var saveButton: some View {
-        Button(action: save) {
-            Text(justSaved ? "quickReplies.editor.saved" : "quickReplies.editor.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isWorking)
-        .disabled(issue != nil || justSaved)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("quickReplyEditor.saveButton")
-    }
-
     private func issueText(_ issue: QuickReplyIssue) -> LocalizedStringKey {
         switch issue {
         case .nameEmpty: "quickReplies.editor.error.name"
@@ -180,12 +154,11 @@ struct QuickReplyEditorSheet: View {
         text = QuickReplyWords.shown(QuickReplyRules.appending(variable, to: storedText), in: locale)
     }
 
-    /// The reply as it was just saved or put back.
+    /// The reply as it was just put back.
     private func show(_ reply: QuickReply) {
         current = reply
         title = reply.title
         text = QuickReplyWords.shown(reply.text, in: locale)
-        justSaved = true
     }
 
     private func save() {
@@ -199,7 +172,7 @@ struct QuickReplyEditorSheet: View {
                 saved = await viewModel.add(title: title, text: storedText)
             }
             isWorking = false
-            if let saved { show(saved) }
+            if saved != nil { dismiss() }
         }
     }
 

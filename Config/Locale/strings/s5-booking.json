@@ -3374,38 +3374,6 @@
    "لن تُملأ: %@. تُرسل كما هي مكتوبة."
   ],
   [
-   "quickReplies.editor.save",
-   "Button that saves the message.",
-   "Save message",
-   "Salvar mensagem",
-   "Guardar mensagem",
-   "Guardar mensaje",
-   "Guardar mensaje",
-   "Salva messaggio",
-   "Enregistrer le message",
-   "Nachricht speichern",
-   "Mesajı kaydet",
-   "Simpan pesan",
-   "संदेश सहेजें",
-   "حفظ الرسالة"
-  ],
-  [
-   "quickReplies.editor.saved",
-   "Button state after the message was saved.",
-   "Saved",
-   "Salvo",
-   "Guardado",
-   "Guardado",
-   "Guardado",
-   "Salvato",
-   "Enregistré",
-   "Gespeichert",
-   "Kaydedildi",
-   "Tersimpan",
-   "सहेज लिया गया",
-   "تم الحفظ"
-  ],
-  [
    "quickReplies.editor.reset",
    "Button that puts the original message back.",
    "Back to the original message",

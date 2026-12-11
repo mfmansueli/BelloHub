@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// State and actions of Language and region (7.2): a draft of the business region, language, currency, week start,
-/// clock and page languages, the previews that follow every tap, and Save. The rules live in `LanguageRegionRules`
-/// and the previews in `LocalePreview`; the ViewModel only holds the draft and talks to the Services.
+/// State and actions of Language and region (7.2, MR-A3, D331): the business region, language, currency, week start,
+/// clock and page languages, the previews that follow every tap. One way to save: each change saves at once (R3), and
+/// a change of region, time zone or currency, the big ones, says so with Undo. The rules live in
+/// `LanguageRegionRules` and the previews in `LocalePreview`; the ViewModel only holds the values and talks to the
+/// Services.
 @MainActor
 @Observable
 final class LanguageRegionViewModel {
@@ -28,6 +30,8 @@ final class LanguageRegionViewModel {
     private let toasts: ToastService?
     private let phones: any PhoneParsing
     private let now: @Sendable () -> Date
+    /// The save of the last change; the next one waits for it, so changes land in order.
+    private var saveTask: Task<Void, Never>?
 
     init(
         profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog,
@@ -65,12 +69,6 @@ final class LanguageRegionViewModel {
         BusinessTimeZones.options(current: draft.timeZoneID, preset: selectedPreset)
     }
 
-    /// Something changed since it was saved: Back asks before it drops the changes (SET-22).
-    var hasUnsavedChanges: Bool {
-        guard let stored = profile.profile else { return false }
-        return LanguageRegionRules.hasChanges(draft, profile: stored)
-    }
-
     var currencyOptions: [String] {
         LanguageRegionRules.currencyOptions(current: draft.currencyCode, presets: presets)
     }
@@ -100,40 +98,62 @@ final class LanguageRegionViewModel {
         draft.bookingLocaleIDs.contains(localization.rawValue)
     }
 
-    // MARK: - Editing
+    // MARK: - Editing (each saves)
 
     func choose(_ preset: RegionPreset) {
-        draft = LanguageRegionRules.choosing(preset, in: draft, phoneZoneID: phoneZoneID)
+        commit(LanguageRegionRules.choosing(preset, in: draft, phoneZoneID: phoneZoneID), offersUndo: true)
     }
 
     func setTimeZone(_ identifier: String) {
         guard let zone = BusinessTimeZones.choosing(identifier, current: draft.timeZoneID, preset: selectedPreset)
         else { return }
-        draft.timeZoneID = zone
+        var next = draft
+        next.timeZoneID = zone
+        commit(next, offersUndo: true)
     }
 
     func choose(_ localization: AppLocalization) {
-        draft = LanguageRegionRules.choosing(localization, in: draft)
+        commit(LanguageRegionRules.choosing(localization, in: draft), offersUndo: false)
     }
 
     func setCurrency(_ code: String) {
-        draft.currencyCode = code
+        var next = draft
+        next.currencyCode = code
+        commit(next, offersUndo: true)
     }
 
     func setFirstWeekday(_ weekday: Int) {
-        draft.firstWeekday = weekday
+        var next = draft
+        next.firstWeekday = weekday
+        commit(next, offersUndo: false)
     }
 
     func setUse24Hour(_ value: Bool) {
-        draft.use24Hour = value
+        var next = draft
+        next.use24Hour = value
+        commit(next, offersUndo: false)
     }
 
     func setClientTerm(_ term: ClientTerm) {
-        draft.clientTerm = term
+        var next = draft
+        next.clientTerm = term
+        commit(next, offersUndo: false)
     }
 
     func togglePageLanguage(_ localization: AppLocalization) {
-        draft = LanguageRegionRules.toggling(localization, in: draft)
+        commit(LanguageRegionRules.toggling(localization, in: draft), offersUndo: false)
+    }
+
+    /// Shows the change at once and saves it after the one before; `offersUndo` keeps what it replaced for Undo.
+    private func commit(_ next: LanguageRegionDraft, offersUndo: Bool) {
+        guard next != draft else { return }
+        let previous = draft
+        draft = next
+        let earlier = saveTask
+        saveTask = Task { [weak self] in
+            await earlier?.value
+            await self?.persist(undoing: offersUndo ? previous : nil)
+        }
     }
 
     // MARK: - Loading and saving
@@ -142,11 +162,13 @@ final class LanguageRegionViewModel {
         try? await bookingSetup.load(timeZoneID: timeZone.identifier)
     }
 
-    func save() {
-        Task { await saveAsync() }
+    /// Waits for the changes she made to be saved (and saves what is left, if any).
+    func saveAsync() async {
+        await saveTask?.value
+        await persist(undoing: nil)
     }
 
-    func saveAsync() async {
+    private func persist(undoing previous: LanguageRegionDraft?) async {
         guard canSave, let stored = profile.profile else { return }
         isSaving = true
         errorMessage = nil
@@ -159,14 +181,31 @@ final class LanguageRegionViewModel {
                 showHoursNotMoved(to: zone)
                 return
             }
-            // No "Saved" box any more (D125): VoiceOver hears it and the success haptic plays (toasts.md S37).
-            toasts?.announce(SettingsToastText.saved, haptic: true)
+            if let previous {
+                offerUndo(back: previous, zoneChanged: draft.timeZoneID != stored.timeZoneID)
+            } else {
+                // No "Saved" box (D125): VoiceOver hears it and the success haptic plays (toasts.md S37).
+                toasts?.announce(SettingsToastText.saved, haptic: true)
+            }
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "languageRegion.error.save",
                 defaultValue: "Couldn't save your changes. Check your iPhone's storage and try again."
             ))
         }
+    }
+
+    /// "Time zone: São Paulo · Undo", or "Saved · Undo" for a region or a currency.
+    private func offerUndo(back previous: LanguageRegionDraft, zoneChanged: Bool) {
+        let city = TimeZoneLabel.city(draft.timeZoneID, locale: InterfaceLocale.current)
+        let message = zoneChanged
+            ? String(interface: LocalizedStringResource(
+                "languageRegion.timeZoneCity", defaultValue: "Time zone: \(city)"
+            ))
+            : SettingsToastText.saved
+        toasts?.show(message, action: ToastAction(.undo) { [weak self] in
+            self?.commit(previous, offersUndo: false)
+        })
     }
 
     // MARK: - Hours in the new zone

@@ -31,7 +31,7 @@ struct ImportSourcesView: View {
     // MARK: - Sections
 
     private var header: some View {
-        ScreenIntro("import.sources.subtitle")
+        ScreenIntro("import.intro")
             .accessibilityIdentifier("importClients.sources.intro")
     }
 
@@ -44,7 +44,7 @@ struct ImportSourcesView: View {
             )
             ImportSourceRow(
                 icon: .document, area: .clients, title: "import.source.spreadsheet.title",
-                subtitle: "import.source.spreadsheet.subtitle", identifier: "importClients.source.spreadsheet",
+                subtitle: "import.source.file.subtitle", identifier: "importClients.source.spreadsheet",
                 action: viewModel.chooseSpreadsheet
             )
         }
@@ -53,7 +53,7 @@ struct ImportSourcesView: View {
     private var notes: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             RegistrationLimitNote(usage: viewModel.usage)
-            FooterNote(text: "import.sources.privacy", icon: .lock)
+            FooterNote(text: "import.privacy.short", icon: .lock)
         }
     }
 

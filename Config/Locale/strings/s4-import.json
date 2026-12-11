@@ -47,22 +47,6 @@
    "اختيار الأشخاص المطلوب نقلهم"
   ],
   [
-   "import.sources.privacy",
-   "Footnote on the first import step about contacts privacy.",
-   "Only the contacts you choose are read. Nothing is kept except what you import.",
-   "Só lemos os contatos que você escolher. Nada é guardado além do que você importar.",
-   "Só lemos os contactos que escolher. Nada é guardado além do que importar.",
-   "Solo leemos los contactos que elijas. No se guarda nada salvo lo que importes.",
-   "Solo leemos los contactos que elijas. No se guarda nada salvo lo que importes.",
-   "Leggiamo solo i contatti che scegli. Non viene conservato nulla oltre a ciò che importi.",
-   "Seuls les contacts que vous choisissez sont lus. Rien n’est conservé, sauf ce que vous importez.",
-   "Es werden nur die Kontakte gelesen, die du auswählst. Gespeichert wird nur, was du importierst.",
-   "Yalnızca seçtiğiniz kişiler okunur. İçe aktardıklarınız dışında hiçbir şey saklanmaz.",
-   "Hanya kontak yang kamu pilih yang dibaca. Tidak ada yang disimpan kecuali yang kamu impor.",
-   "सिर्फ़ वही कॉन्टैक्ट पढ़े जाते हैं जो आप चुनते हैं। इम्पोर्ट किए गए के अलावा कुछ भी सहेजा नहीं जाता।",
-   "لا نقرأ إلا جهات الاتصال المختارة. لا يُحفظ شيء سوى ما يتم استيراده."
-  ],
-  [
    "import.openSettings",
    "Button that opens the iOS Settings app.",
    "Open Settings",

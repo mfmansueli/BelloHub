@@ -38,14 +38,31 @@ struct LanguageRegionToastTests {
         return World(booking: booking, bookingSetup: bookingSetup, probe: probe, viewModel: viewModel)
     }
 
-    @Test("A new zone with her hours moved says Saved to VoiceOver, with no pill")
-    func savedIsAnnounced() async throws {
+    @Test("A new zone saves at once with her hours moved and says so with Undo; Undo puts the old zone back")
+    func zoneOffersUndo() async throws {
         let world = try await makeWorld()
         world.viewModel.setTimeZone("America/Manaus")
 
         await world.viewModel.saveAsync()
 
         #expect(world.bookingSetup.availability.timeZoneID == "America/Manaus")
+        #expect(world.viewModel.saved)
+        #expect(world.probe.actionTitle == .undo)
+        #expect(world.probe.message?.contains("Manaus") == true)
+
+        world.probe.tapAction()
+        #expect(await Wait.untilMain { world.viewModel.draft.timeZoneID == "America/Sao_Paulo" })
+        await world.viewModel.saveAsync()
+        #expect(world.bookingSetup.availability.timeZoneID == "America/Sao_Paulo")
+    }
+
+    @Test("A small change saves at once and says Saved to VoiceOver, with no pill")
+    func savedIsAnnounced() async throws {
+        let world = try await makeWorld()
+        world.viewModel.setUse24Hour(false)
+
+        await world.viewModel.saveAsync()
+
         #expect(world.viewModel.saved)
         #expect(world.probe.spoken == [SettingsToastText.saved])
         #expect(world.probe.current == nil)

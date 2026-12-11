@@ -8,7 +8,7 @@ import SwiftUI
 /// The whole send queue (canvas board "Ver tudo"): "Send one by one", then Now, Later today (with each time), the next
 /// days, Done today (each with "I didn't send it") and one line for what was left behind today, with "Send anyway". A
 /// client with no number says so and offers "Add", which opens her record's edit. Empty, loading and error states are
-/// `ScreenStateView`'s.
+/// `ScreenStateView`'s. At the end, "When to suggest" opens Messages to send, where each kind's time is set (MR-G3).
 struct SendQueueContentView: View {
     @State private var viewModel: SendQueueViewModel
     @State private var oneByOne: SendQueueRun?
@@ -17,6 +17,7 @@ struct SendQueueContentView: View {
     @State private var formLinkItem: SendQueueItem?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
+    @Environment(NotificationSettingsService.self) private var notifications: NotificationSettingsService?
 
     init(viewModel: SendQueueViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -47,8 +48,7 @@ struct SendQueueContentView: View {
             }
             .accessibilityIdentifier("sendQueue.screen")
         }
-        .environment(\.isOnMist, true)
-        .background { MistBackdrop() }
+        .screenMist()
         .navigationTitle(Text(LocalizedStringResource("sendQueue.title")))
         .toolbarTitleDisplayMode(.inlineLarge)
         .refreshable { await viewModel.refreshAsync() }
@@ -87,6 +87,28 @@ struct SendQueueContentView: View {
                 .done
             }
             leftBehind(queue.leftBehind, wording: wording)
+            whenToSuggest
+        }
+    }
+
+    /// The door to the settings of the queue: the kinds, their times and the notice (D176).
+    @ViewBuilder
+    private var whenToSuggest: some View {
+        if let notifications {
+            let prefs = notifications.prefs
+            let time = formatters.time(minutes: prefs.reminderTimeMinutes)
+            ListCard(dividerInset: 72) {
+                NavigationLink { SendQueueSettingsView() } label: {
+                    LinkedSettingRow(
+                        icon: .send, area: .messages, title: Text("sendQueue.door.whenToSuggest"),
+                        value: Text(verbatim: SendQueueDoorText.value(prefs, reminderTime: time, locale: locale))
+                    )
+                }
+                .buttonStyle(.belloRow)
+                .accessibilityIdentifier("sendQueue.whenToSuggest")
+            }
+            .environment(\.isOnMist, false)
+            .padding(.top, Spacing.section)
         }
     }
 

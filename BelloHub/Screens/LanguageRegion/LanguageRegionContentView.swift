@@ -5,18 +5,16 @@
 
 import SwiftUI
 
-/// The business region (the presets of docs/16-MARKETS.md), the business language, what that sets, the currency,
-/// the week start and clock, the message previews, the words the app uses and the booking page languages. Nothing is
-/// stored until Save.
+/// Language and region on the mist, a row of Preferences (MR-A3, D331): the app language, the business region (the
+/// presets of docs/16-MARKETS.md), the time zone, the business language, the currency, the week start and clock, the
+/// message previews (they show the date, time and money, so no "what this sets" list), the words the app uses and the
+/// booking page languages. Every change saves at once; the big ones offer Undo.
 struct LanguageRegionContentView: View {
     @State private var viewModel: LanguageRegionViewModel
-    /// "Discard your changes?" when she leaves with something not saved (SET-22).
-    @State private var confirmsDiscard = false
     /// The section scrolled to the top; set once when the time-zone notice opens this screen at the time zone (D215).
     @State private var scrolledSection: String?
 
     @Environment(\.locale) private var locale
-    @Environment(\.dismiss) private var dismiss
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
 
     private static let timeZoneAnchor = "languageRegion.timeZoneSection"
@@ -40,7 +38,6 @@ struct LanguageRegionContentView: View {
                 TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
                     .id(Self.timeZoneAnchor)
                 BusinessLanguageSection(viewModel: viewModel)
-                setsSection
                 CurrencySection(viewModel: viewModel)
                 weekSection
                 messagesSection
@@ -54,30 +51,9 @@ struct LanguageRegionContentView: View {
         }
         .scrollPosition(id: $scrolledSection, anchor: .top)
         .onAppear(perform: showTimeZoneIfAsked)
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("languageRegion.title"))
         .navigationBarTitleDisplayMode(.inline)
-        // With changes not saved, Back becomes Cancel and asks first: a long screen with Save only at the top lost
-        // them silently (SET-22). Without changes the system Back stays.
-        .navigationBarBackButtonHidden(viewModel.hasUnsavedChanges)
-        .toolbar {
-            if viewModel.hasUnsavedChanges {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { confirmsDiscard = true }
-                        .accessibilityIdentifier("languageRegion.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $confirmsDiscard, identifier: "languageRegion.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                ToolbarConfirmButton(action: viewModel.save)
-                    .disabled(!viewModel.canSave)
-                    .accessibilityIdentifier("languageRegion.saveButton")
-            }
-        }
         .task { await viewModel.loadPolicies() }
     }
 
@@ -95,17 +71,6 @@ struct LanguageRegionContentView: View {
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("languageRegion.error")
-        }
-    }
-
-    private var setsSection: some View {
-        SettingsSection(title: "languageRegion.section.sets") {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(viewModel.preview.rows) { row in
-                    LabeledValueRow(LocalizedStringKey(row.key), verbatim: row.value)
-                        .accessibilityIdentifier(row.key)
-                }
-            }
         }
     }
 
@@ -144,7 +109,7 @@ struct LanguageRegionContentView: View {
     private var wordsSection: some View {
         SettingsSection(title: "languageRegion.section.words", subtitle: "languageRegion.section.words.subtitle") {
             ListCard(dividerInset: Spacing.md) {
-                // Editable here since the setup no longer asks (routine-a item 3); saved with the rest on Save.
+                // Editable here since the setup no longer asks (routine-a item 3); saved on change.
                 // The shared menu row (ROW-1): "Müşterilerinize verdiğiniz ad" and its value never squeeze each other.
                 MenuRow(
                     title: "languageRegion.clientTerm", selection: clientTermBinding,

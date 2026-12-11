@@ -165,6 +165,8 @@ enum Icon: String, CaseIterable {
     case drop = "drop"
     /// Appearance: the page's background and light or dark (D174).
     case appearance = "circle.lefthalf.filled"
+    /// Language and region (More canvas M1, D322): its own icon, not the booking page's globe.
+    case language = "character.bubble"
     /// A health form in Documents (D188 H3): the clipboard.
     case clipboard = "list.clipboard"
     /// A consent in Documents (D188 H3): the pen that signs.

@@ -106,21 +106,17 @@ MIST_BY_HAND_ALLOWED = (
     "Screens/Home/Card/HomeActionRow.swift",
     "Screens/Home/HomeContentView.swift",
     "Screens/Home/Offers/HomeOfferCard.swift",
-    "Screens/More/MoreView.swift",
     "Screens/Onboarding/OnboardingView.swift",
     "Screens/Plan/PlanContentView.swift",
-    "Screens/SendQueue/SendQueueContentView.swift",
     "Screens/Shared/Agenda/ToClose/VisitToCloseButtons.swift",
-    "Screens/Shared/Settings/ProfileHeaderLabel.swift",
     "Screens/SignIn/SignInView.swift",
     "Screens/Welcome/WelcomeView.swift",
 )
 # Option cards (rule 24): a checked list is InlineChoiceList / InlineChoiceRow (D274). ChoiceCard leaves in W7; these
-# callers move with their tracks (A: policy, workplace; D: cancel, no-show, block time; E and onboarding: profession).
+# callers move with their tracks (A: policy, workplace; D: cancel, no-show, block time).
 CHOICE_CARD_ALLOWED = (
     "Screens/Appointments/Cancel/CancelAppointmentContentView.swift",
     "Screens/Appointments/NoShow/NoShowMarkContentView.swift",
-    "Screens/Shared/Professions/ProfessionChoiceGrid.swift",
 )
 # System alerts (rule 25): a failure is a FailureNotice / failureNotice (D275). Alerts that name something stay (the
 # first three); the rest are failure alerts that their tracks turn into the notice (C1: clients; C2: Alerts and the
@@ -165,9 +161,7 @@ EDITOR_BY_HAND_ALLOWED = (
     "Screens/Health/Sheets/ClientFileSheet.swift",
     "Screens/Health/Sheets/ConsentRecordSheet.swift",
     "Screens/Health/Sheets/PatchTestSheet.swift",
-    "Screens/LanguageRegion/LanguageRegionContentView.swift",
     "Screens/Products/Sheets/ProductEditorSheet.swift",
-    "Screens/QuickReplies/Sheets/QuickReplyEditorSheet.swift",
     "Screens/Records/Export/ExportRecordContentView.swift",
     "Screens/Records/History/RecordCorrectionSheet.swift",
     "Screens/Records/Incident/IncidentContentView.swift",

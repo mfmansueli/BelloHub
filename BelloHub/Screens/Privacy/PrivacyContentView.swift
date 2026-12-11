@@ -5,9 +5,11 @@
 
 import SwiftUI
 
-/// Where her data lives (this iPhone, her iCloud, the booking server), the lock and its timing, photos, lock-screen
-/// names, the export, retention, Advanced (the optional backup key with no status or warning, D63, and Replace form
-/// key, `PrivacyAdvancedSection`), the legal texts and the no-analytics promise.
+/// Privacy and security on the mist (MR-F3, D325): the lock and its timing first; then the place K15 keeps for
+/// "Devices and key" (multi-device, W6); where her data is, as plain facts (this iPhone and her iCloud, how the app is
+/// locked, what Bello Hub's servers keep); the names in her calendar as a link row to their home, iPhone Calendar
+/// (R11); her clients' data (export all, one client's data); Advanced (`PrivacyAdvancedSection`) and the legal texts,
+/// whose home this is.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel
     /// The key id of her booking-form key (docs/06 section 3.2): the page shows the same code in its footer, so she
@@ -42,9 +44,10 @@ struct PrivacyContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                whereData
                 lockSection
-                photosAndNames
+                // K15–K19 (devices-and-keys canvas, W6): "Devices and key" goes here, right after the lock.
+                whereData
+                namesInCalendar
                 clientData
                 PrivacyAdvancedSection(publishing: publishing, showsReplace: inboxKeyID != nil)
                 legal
@@ -53,7 +56,7 @@ struct PrivacyContentView: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("privacy.title"))
         .navigationBarTitleDisplayMode(.inline)
         .belloSheet(isPresented: $picksClient) {
@@ -70,33 +73,50 @@ struct PrivacyContentView: View {
 
     // MARK: - Sections
 
+    /// Facts, not settings: plain sentences with no icon or arrow (MR-F3). The server line names everything Bello Hub
+    /// keeps (docs/06 sections 1 and 3, checked for the owner's line of 2026-12-10).
     private var whereData: some View {
-        SettingsSection(title: "privacy.section.where") {
+        SettingsSection(title: "privacy.where.header") {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                whereCard
-                // How the iCloud copy is protected, whatever the sync is doing (D102, docs/06 section 4).
-                Text("privacy.where.icloud.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                fact(Text(verbatim: deviceFact), identifier: "privacy.where.device")
+                fact(Text("privacy.where.serversFact"), identifier: "privacy.where.servers")
+                fact(Text("privacy.where.sealedFact"), identifier: "privacy.where.sealed")
+                fact(Text("privacy.photos.subtitle"), identifier: "privacy.where.photos")
+                if let inboxKeyID {
+                    fact(Text(spoken: inboxKeyLine(inboxKeyID), locale: locale), identifier: "privacy.inboxKeyRow")
+                }
             }
         }
     }
 
-    private var whereCard: some View {
-        ListCard(dividerInset: 72) {
-            SettingsRow(icon: .phone, area: .rest, title: Text("privacy.where.phone"),
-                    subtitle: Text("privacy.where.phone.subtitle"))
-            SettingsRow(icon: .cloud, area: .rest, title: Text("privacy.where.icloud"),
-                    subtitle: Text(iCloudLine))
-                .accessibilityIdentifier("privacy.icloudRow")
-            SettingsRow(icon: .globe, area: .rest, title: Text("privacy.where.servers"),
-                    subtitle: Text("privacy.where.servers.subtitle"))
-            SettingsRow(icon: .shield, area: .rest, title: Text("privacy.where.analytics"),
-                    subtitle: Text("privacy.where.analytics.subtitle"))
-            if let inboxKeyID {
-                SettingsRow(icon: .lock, area: .rest, title: Text("privacy.inboxKey.title"),
-                        subtitle: Text(spoken: inboxKeyLine(inboxKeyID), locale: locale))
-                    .accessibilityIdentifier("privacy.inboxKeyRow")
-            }
+    private func fact(_ text: Text, identifier: String) -> some View {
+        text.font(Typography.body).foregroundStyle(Palette.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier(identifier)
+    }
+
+    /// "On this iPhone and in your iCloud. Locked with Face ID. Up to date."
+    private var deviceFact: String {
+        let status = iCloud?.status ?? .localOnly
+        let keys = PrivacyWhereFacts.deviceKeys(
+            syncOn: status != .localOnly, lockOn: viewModel.lockEnabled, biometry: viewModel.biometryKind
+        )
+        let lines = keys.map { LocalizedStringResource(String.LocalizationValue($0)).resolved(in: locale) }
+        let sync = status == .localOnly ? [] : [String(localized: iCloudLine)]
+        return (lines + sync).joined(separator: " ")
+    }
+
+    /// "Names in the calendar · Hidden · in iPhone Calendar": the setting lives there (R11).
+    private var namesInCalendar: some View {
+        NavigationLink(value: MoreRoute.iPhoneCalendar) {
+            LinkedSettingRow(
+                icon: .calendar, area: .agenda, title: Text("notificationSettings.link.names"),
+                value: Text(viewModel.hidesNames ? "notificationSettings.link.namesHidden"
+                            : "notificationSettings.link.namesShown")
+            )
         }
+        .buttonStyle(.belloRow)
+        .accessibilityIdentifier("privacy.namesRow")
     }
 
     /// "Up to date", "Your iCloud storage is full…": the sync as it is now (docs/13 flow 19).
@@ -139,21 +159,6 @@ struct PrivacyContentView: View {
         }
     }
 
-    private var photosAndNames: some View {
-        SettingsSection(title: "privacy.section.photosAndNames") {
-            ListCard(dividerInset: 72) {
-                SettingsRow(icon: .camera, area: .clients, title: Text("privacy.photos"),
-                        subtitle: Text("privacy.photos.subtitle"))
-                ToggleRow(
-                    title: String(interface: LocalizedStringResource("privacy.hideNames")),
-                    subtitle: String(interface: LocalizedStringResource("privacy.hideNames.subtitle")),
-                    isOn: Binding(get: { viewModel.hideNames }, set: viewModel.setHideNames),
-                    identifier: "privacy.hideNamesSwitch"
-                )
-            }
-        }
-    }
-
     private var clientData: some View {
         SettingsSection(title: "privacy.section.clientData") {
             VStack(alignment: .leading, spacing: Spacing.row) {
@@ -165,14 +170,15 @@ struct PrivacyContentView: View {
                     .buttonStyle(.belloRow)
                     .accessibilityIdentifier("privacy.exportAllRow")
                     Button { picksClient = true } label: {
-                        SettingsRow(icon: .user, area: .clients, title: Text("privacy.perClient"), showsChevron: true)
+                        SettingsRow(
+                            icon: .user, area: .clients, title: Text("privacy.row.oneClient"), showsChevron: true
+                        )
                     }
                     .buttonStyle(.belloRow)
                     .disabled(navigation == nil)
                     .accessibilityIdentifier("privacy.perClientRow")
-                    SettingsRow(icon: .clock, area: .rest, title: Text("privacy.retention"),
-                            subtitle: Text("privacy.retention.subtitle"))
                 }
+                Text("privacy.retention.subtitle").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 Text("privacy.clientData.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 if let answered = mailbox?.answeredRequests, !answered.isEmpty {
                     AnsweredRequestsList(requests: answered)

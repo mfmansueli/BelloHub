@@ -5,8 +5,11 @@
 
 import SwiftUI
 
-/// Her profile (name, business name, social media @, phone, profession, region and booking link), Language and region,
-/// sign-out and the delete-account flow. Her photo is the circle at the top (`EditablePhotoAvatar`); while the booking
+/// Her account on the mist (MR-A1, D329), a pushed form: Save in the corner, dimmed until something changed, and Back
+/// becomes Cancel with a change (`editorToolbar`, R2). Her photo is the large circle at the top with its menu (the
+/// one place for it, M3); her name, business name and social media @ with the live line of how her page names her;
+/// her profession, her booking link with Copy, and how she signs in as a fact; sign-out and the delete-account flow
+/// at the end. Language and region moved to Preferences (A3). While the booking
 /// page settings show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking
 /// page too.
 struct AccountContentView: View {
@@ -37,8 +40,9 @@ struct AccountContentView: View {
                 photoOnPageNote
                 notices
                 profileSection
+                pageLine
                 factsSection
-                preferencesSection
+                signInFact
                 sessionSection
                 #if DEBUG
                 SetupPreviewRow()
@@ -48,16 +52,13 @@ struct AccountContentView: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("account.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                ToolbarConfirmButton(action: viewModel.save)
-                    .disabled(!viewModel.canSave)
-                    .accessibilityIdentifier("account.saveButton")
-            }
-        }
+        .editorToolbar(
+            hasChanges: viewModel.hasChanges, canSave: viewModel.isValid && !viewModel.isSaving,
+            presentation: .pushed, idPrefix: "account", onSave: viewModel.save
+        )
         .belloSheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)
         }
@@ -110,32 +111,47 @@ struct AccountContentView: View {
         }
     }
 
-    /// Her phone (sign-in; none with Apple) and the booking link, which she cannot change here, and her profession,
-    /// which opens the same cards as the setup (D115).
+    /// "On your page: Maria Silva · Studio Bella, with your photo." Her page's name follows what she types.
+    @ViewBuilder
+    private var pageLine: some View {
+        let name = viewModel.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let business = viewModel.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty, !business.isEmpty {
+            let hasPhoto = viewModel.stored.map { photos?.hasPhoto($0.id) == true } ?? false
+            let line = hasPhoto
+                ? LocalizedStringResource(
+                    "account.live", defaultValue: "On your page: \(name) · \(business), with your photo."
+                )
+                : LocalizedStringResource(
+                    "account.live.initials", defaultValue: "On your page: \(name) · \(business), with your initials."
+                )
+            LiveResultLine(text: Text(line), identifier: "account.live")
+        }
+    }
+
+    /// Her profession, which opens the same list as the setup (D115), and the booking link, which she cannot change
+    /// here.
     private var factsSection: some View {
         SettingsSection(title: "account.section.details") {
             ListCard(dividerInset: Spacing.md) {
-                if viewModel.showsSignInPhone {
-                    factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
-                }
                 professionRow
                 bookingLinkRow
             }
         }
     }
 
-    private var preferencesSection: some View {
-        SettingsSection(title: "account.section.preferences") {
-            ListCard(dividerInset: 72) {
-                NavigationLink(value: MoreRoute.languageRegion) {
-                    SettingsRow(
-                        icon: .globe, area: .rest, title: Text("account.row.languageRegion"),
-                        subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
-                    )
-                }
-                .buttonStyle(.belloRow)
-                .accessibilityIdentifier("account.languageRegionRow")
-            }
+    /// How she signs in, as a fact (MR-A1): her phone, or her Apple Account.
+    @ViewBuilder
+    private var signInFact: some View {
+        if viewModel.showsSignInPhone {
+            let phone = phoneText
+            Text(LocalizedStringResource("account.signIn.phone", defaultValue: "You sign in with \(phone)."))
+                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .accessibilityIdentifier("account.phoneRow")
+        } else if viewModel.signInMethod == .apple {
+            Text("account.signIn.apple")
+                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .accessibilityIdentifier("account.signInFact")
         }
     }
 
@@ -210,10 +226,19 @@ struct AccountContentView: View {
     /// "Copied" for a moment and the haptic confirms it.
     private var bookingLinkRow: some View {
         let link = bookingSetup.setup.slug.map { BookingLink(slug: $0) }
-        return factRow(
-            "account.field.bookingLink", value: viewModel.copiedLink ? copiedText : bookingLinkText,
-            identifier: "account.bookingLinkRow"
-        )
+        return HStack(spacing: Spacing.sm) {
+            factRow(
+                "account.field.bookingLink", value: viewModel.copiedLink ? copiedText : bookingLinkText,
+                identifier: "account.bookingLinkRow"
+            )
+            // Copy in sight (MR-A1); the long press keeps it too.
+            if let link {
+                Button { viewModel.copyBookingLink(link) } label: { Text("bookingSettings.link.copy") }
+                    .buttonStyle(.belloLink)
+                    .padding(.trailing, Spacing.md)
+                    .accessibilityIdentifier("account.bookingLinkCopy")
+            }
+        }
         .contentShape(.rect)
         .contextMenu {
             if let link {
@@ -261,12 +286,5 @@ struct AccountContentView: View {
 
     private var bookingLinkText: String {
         bookingSetup.setup.slug.map { BookingLink(slug: $0).display } ?? ""
-    }
-
-    private var regionText: String {
-        guard let current = viewModel.stored else { return "" }
-        let region = locale.localizedString(forRegionCode: current.regionCode) ?? current.regionCode
-        let language = AppLocalization(rawValue: current.appLocaleID)?.nativeName ?? current.appLocaleID
-        return "\(region) · \(language)"
     }
 }

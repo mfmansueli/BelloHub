@@ -75,9 +75,6 @@ struct NotificationSettingsViewModelTests {
         #expect(viewModel.prefs.quietHours == QuietHoursWindow(fromMinutes: 21 * 60, untilMinutes: 8 * 60))
         #expect(NotificationSettingsRules.minutes(of: viewModel.quietFrom, calendar: viewModel.calendar) == 21 * 60)
 
-        viewModel.setReminderTime(NotificationSettingsRules.date(forMinutes: 19 * 60, calendar: viewModel.calendar))
-        #expect(viewModel.prefs.reminderTimeMinutes == 19 * 60)
-
         viewModel.setQuietHours(on: false)
         #expect(viewModel.prefs.quietHours == nil)
     }

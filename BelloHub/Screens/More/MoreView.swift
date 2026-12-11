@@ -5,12 +5,15 @@
 
 import SwiftUI
 
-/// 2.5 More, on the mist: the dark card with her name and face (which opens her account), then her business (services,
-/// products, booking page, availability, credentials, team), the tags, record fields and forms of her clients, her
-/// messages, her preferences (plan, notifications, integrations, privacy, help) and the lock. Sign out and delete
-/// account live in Account (7.1). Rows that open a screen are `NavigationLink`s on the typed `MoreRoute`; the stack and
-/// its destinations belong to `MoreTab`.
+/// 2.5 More, on the mist (More canvas M1–M2b, D322): the dark card with her name and face, which opens her account (one
+/// tap, one action: the photo menu lives in Account, M3), then four groups: her business (booking page, services,
+/// availability), her clients (forms, what to record, tags, import), her messages and her preferences, each row with
+/// its own icon, its area's color and a status line in plain words (`SettingsItem`, `SettingsSubtitles`). Lock now
+/// sits alone at the end: it is used in a hurry. Rows that open a screen are `NavigationLink`s on the typed
+/// `MoreRoute`; the stack and its destinations belong to `MoreTab`.
 struct MoreView: View {
+    @State private var viewModel = MoreViewModel()
+
     @Environment(ProfileService.self) private var profile
     @Environment(AppLockService.self) private var lock
     @Environment(BookingSetupService.self) private var bookingSetup
@@ -19,35 +22,38 @@ struct MoreView: View {
     @Environment(PublishingService.self) private var publishing
     @Environment(MainNavigation.self) private var navigation
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
+    @Environment(VaultService.self) private var vault: VaultService?
+    @Environment(NotificationSettingsService.self) private var notifications: NotificationSettingsService?
+    @Environment(CalendarIntegrationService.self) private var calendar: CalendarIntegrationService?
     @Environment(\.locale) private var locale
 
     /// Her Appearance choices (D174), for the line under its row.
     @AppStorage(DefaultsKey.appearanceBackground) private var background = BackgroundChoice.standard
     @AppStorage(DefaultsKey.appearanceLightDark) private var lightDark = LightDarkChoice.standard
 
-    /// The import sheet of 4.6, from the "Import contacts" row of the clients section (SET-25).
+    /// The import sheet of 4.6: a task over More, not a screen (MR-C7).
     @State private var showsImport = false
 
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
                 profileCard
-                businessSection
-                clientsSection
-                messagesSection
-                preferencesSection
-                accountSection
+                ForEach(SettingsItem.Group.allCases, id: \.self) { group in
+                    section(group)
+                }
+                lockNow
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
-        .background { MistBackdrop() }
+        .screenMist()
         .navigationTitle(Text("main.tab.more"))
         .toolbarTitleDisplayMode(.inlineLarge)
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
         .task { await registration?.refreshUsage() }
+        .task { await viewModel.load(vault?.repository) }
         .belloSheet(isPresented: $showsImport) {
             ImportClientsView(
                 businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
@@ -61,7 +67,7 @@ struct MoreView: View {
 
     // MARK: - Sections
 
-    /// Her name with her face on the dark card (`ProfileHeader`); it opens her account (7.1).
+    /// Her name with her face on the dark card (`ProfileHeader`); the whole card opens her account (7.1).
     private var profileCard: some View {
         HeroCard {
             ProfileHeader(
@@ -72,156 +78,44 @@ struct MoreView: View {
         }
     }
 
-    /// Her plan, the look of the app (D174), notifications, integrations, privacy and help (S10). The AI settings row
-    /// (7.5) is hidden until the assistant ships in wave 6 (D69, D83): it only said "Not available yet".
-    /// `MoreRoute.aiSettings` and `AISettingsView` stay for then, as the Team row's do.
-    private var preferencesSection: some View {
+    /// One group of rows under its header; the clients' group is titled with the word she uses for them, as the tab
+    /// is. The AI settings and Team rows stay hidden until they ship (D69, D83, D62-13).
+    private func section(_ group: SettingsItem.Group) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(Text("more.section.preferences"))
+            sectionHeader(title(of: group))
             ListCard(dividerInset: 72) {
-                link(.plan, identifier: "more.planRow") {
-                    SettingsRow(
-                        icon: .star, area: .rest, title: Text("more.row.plan"), subtitle: planSubtitle,
-                        showsChevron: true
-                    )
-                }
-                link(.appearance, identifier: "more.appearanceRow") {
-                    SettingsRow(
-                        icon: .appearance, area: .rest, title: Text("more.row.appearance"),
-                        subtitle: appearanceSubtitle, showsChevron: true
-                    )
-                }
-                link(.notifications, identifier: "more.notificationsRow") {
-                    SettingsRow(icon: .bell, area: .rest, title: Text("more.row.notifications"), showsChevron: true)
-                }
-                link(.integrations, identifier: "more.integrationsRow") {
-                    SettingsRow(icon: .link, area: .rest, title: Text("more.row.integrations"), showsChevron: true)
-                }
-                link(.privacy, identifier: "more.privacyRow") {
-                    SettingsRow(icon: .shield, area: .rest, title: Text("more.row.privacy"), showsChevron: true)
-                }
-                link(.help, identifier: "more.helpRow") {
-                    SettingsRow(icon: .help, area: .rest, title: Text("more.row.help"), showsChevron: true)
+                ForEach(SettingsItem.items(in: group)) { item in
+                    row(item)
                 }
             }
         }
     }
 
-    /// Services, products, the booking page, availability and credentials, above the clients as in the prototype. The
-    /// Team row is hidden until teams exist (D62-13); `MoreRoute.team` and `TeamView` stay for then.
-    private var businessSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(Text("more.section.business"))
-            ListCard(dividerInset: 72) {
-                link(.services, identifier: "more.servicesRow") {
-                    SettingsRow(icon: .scissors, area: .rest, title: Text("more.row.services"), showsChevron: true)
-                }
-                link(.products, identifier: "more.productsRow") {
-                    SettingsRow(icon: .box, area: .rest, title: Text("more.row.products"), showsChevron: true)
-                }
-                link(.bookingPage, identifier: "more.bookingPageRow") {
-                    SettingsRow(
-                        icon: .globe, area: .agenda, title: Text("more.row.bookingPage"),
-                        subtitle: bookingPageSubtitle, showsChevron: true
-                    )
-                }
-                link(.availability, identifier: "more.availabilityRow") {
-                    SettingsRow(
-                        icon: .clock, area: .agenda, title: Text("more.row.availability"),
-                        subtitle: availabilitySubtitle, showsChevron: true
-                    )
-                }
-                link(.credentials, identifier: "more.credentialsRow") {
-                    SettingsRow(icon: .star, area: .rest, title: Text("more.row.credentials"), showsChevron: true)
-                }
-            }
-        }
-    }
-
-    /// The messages she sends clients: quick replies now, templates and channels later.
-    private var messagesSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(Text("more.section.messages"))
-            ListCard(dividerInset: 72) {
-                link(.quickReplies, identifier: "more.quickRepliesRow") {
-                    SettingsRow(
-                        icon: .chat, area: .messages, title: Text("more.row.quickReplies"),
-                        subtitle: Text("more.row.quickReplies.subtitle"), showsChevron: true
-                    )
-                }
-                link(.sendQueueSettings, identifier: "more.sendQueueRow") {
-                    SettingsRow(
-                        icon: .clock, area: .messages,
-                        title: Text(LocalizedStringResource("more.row.sendQueue", defaultValue: "Messages to send")),
-                        subtitle: Text(LocalizedStringResource(
-                            "more.row.sendQueue.subtitle", defaultValue: "What to suggest, and when"
-                        )),
-                        showsChevron: true
-                    )
-                }
-            }
-        }
-    }
-
-    /// Titled with the word she uses for the people she serves, as the tab is. "Import contacts" opens the import
-    /// sheet (4.6), the same one as Integrations and the Clients tab (SET-25).
-    private var clientsSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
-            ListCard(dividerInset: 72) {
-                // D130: Formulários first (FORMS-A owns its screen), then Ficha e atendimento, Respostas salvas,
-                // Etiquetas and Importar clientes, as the approved prototype orders them.
-                link(.formTemplates, identifier: "more.formsRow") {
-                    SettingsRow(
-                        icon: .document, area: .forms, title: Text("more.row.forms"),
-                        subtitle: Text("more.row.forms.subtitle"), badge: formsToSee, showsChevron: true
-                    )
-                }
-                link(.recordTemplate, identifier: "more.recordFieldsRow") {
-                    SettingsRow(
-                        icon: .sliders, area: .clients, title: Text("more.row.recordFields"),
-                        subtitle: Text("more.row.recordFields.subtitle"), showsChevron: true
-                    )
-                }
-                link(.personalization, identifier: "more.personalizationRow") {
-                    SettingsRow(
-                        icon: .list, area: .clients, title: Text("more.row.personalization"),
-                        subtitle: Text("more.row.personalization.subtitle"), showsChevron: true
-                    )
-                }
-                link(.tags, identifier: "more.tagsRow") {
-                    SettingsRow(
-                        icon: .tag, area: .clients, title: Text("more.row.tags"),
-                        subtitle: Text("more.row.tags.subtitle"), showsChevron: true
-                    )
-                }
-                Button { showsImport = true } label: {
-                    SettingsRow(
-                        icon: .download, area: .clients, title: Text("more.row.import"),
-                        subtitle: Text("more.row.import.subtitle"), showsChevron: true
-                    )
-                }
+    @ViewBuilder
+    private func row(_ item: SettingsItem) -> some View {
+        let label = SettingsRow(
+            icon: item.icon, area: item.area, title: Text(item.title), subtitle: status(of: item),
+            badge: item == .forms ? formsToSee : nil, showsChevron: true
+        )
+        if let route = item.path?.first {
+            NavigationLink(value: route) { label }
                 .buttonStyle(.belloRow)
-                .accessibilityIdentifier("more.importRow")
-            }
+                .accessibilityIdentifier(item.moreIdentifier)
+        } else {
+            Button { showsImport = true } label: { label }
+                .buttonStyle(.belloRow)
+                .accessibilityIdentifier(item.moreIdentifier)
         }
     }
 
-    private var accountSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(Text("more.section.account"))
-            ListCard(dividerInset: 72) {
-                link(.account, identifier: "more.accountRow") {
-                    SettingsRow(
-                        icon: .user, area: .rest, title: Text("more.row.account"),
-                        subtitle: Text("more.row.account.subtitle"), showsChevron: true
-                    )
-                }
-                Button { lock.lockNow() } label: {
-                    SettingsRow(icon: .lock, area: .rest, title: Text("more.lockNow"))
-                }
-                .accessibilityIdentifier("more.lockNowButton")
+    /// Alone at the end, an action (a lock, no arrow): used in a hurry, before handing the iPhone to someone.
+    private var lockNow: some View {
+        ListCard(dividerInset: 72) {
+            Button { lock.lockNow() } label: {
+                SettingsRow(icon: .lock, area: .rest, title: Text("more.lockNow"))
             }
+            .buttonStyle(.belloRow)
+            .accessibilityIdentifier("more.lockNowButton")
         }
     }
 
@@ -234,37 +128,34 @@ struct MoreView: View {
             .padding(.bottom, Spacing.row)
     }
 
-    private func link<Label: View>(
-        _ route: MoreRoute, identifier: String, @ViewBuilder label: () -> Label
-    ) -> some View {
-        NavigationLink(value: route, label: label)
-            .buttonStyle(.belloRow)
-            .accessibilityIdentifier(identifier)
+    private func title(of group: SettingsItem.Group) -> Text {
+        switch group {
+        case .business: Text("more.section.business")
+        case .clients: Text(verbatim: profile.clientTerm.titlePlural(in: locale))
+        case .messages: Text("more.section.messages")
+        case .preferences: Text("more.section.preferences")
+        }
     }
 
     private var subtitles: SettingsSubtitles {
         SettingsSubtitles(
             profile: profile, bookingSetup: bookingSetup, publishing: publishing, subscription: subscription,
-            locale: locale, registrations: registration?.usage
+            locale: locale, registrations: registration?.usage, services: viewModel.services,
+            notifications: notifications, calendar: calendar, lock: lock
         )
     }
 
-    private var planSubtitle: Text? { subtitles.plan }
+    private func status(of item: SettingsItem) -> Text? {
+        item == .appearance
+            ? Text(AppearanceRule.summary(background: background, lightDark: lightDark, locale: locale))
+            : subtitles.status(of: item)
+    }
 
     /// "2 to see": answers to her forms she has not seen yet, on any form.
     private var formsToSee: Text? {
         guard let count = formResponses?.newResponses.count, count > 0 else { return nil }
         return Text(FormsWording.toSee(count))
     }
-
-    private var bookingPageSubtitle: Text? { subtitles.bookingPage() }
-
-    /// "Mist · Same as iPhone".
-    private var appearanceSubtitle: Text {
-        Text(AppearanceRule.summary(background: background, lightDark: lightDark, locale: locale))
-    }
-
-    private var availabilitySubtitle: Text? { subtitles.availability }
 }
 
 #if DEBUG

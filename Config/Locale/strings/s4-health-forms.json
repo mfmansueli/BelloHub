@@ -829,38 +829,6 @@
    "الإصدار الحالي: %lld"
   ],
   [
-   "formTemplates.save",
-   "Primary button of 6.14",
-   "Save changes",
-   "Salvar alterações",
-   "Guardar alterações",
-   "Guardar cambios",
-   "Guardar cambios",
-   "Salva modifiche",
-   "Enregistrer les modifications",
-   "Änderungen speichern",
-   "Değişiklikleri kaydet",
-   "Simpan perubahan",
-   "बदलाव सहेजें",
-   "حفظ التغييرات"
-  ],
-  [
-   "formTemplates.saved",
-   "The primary button of 6.14 after saving",
-   "Saved",
-   "Salvo",
-   "Guardado",
-   "Guardado",
-   "Guardado",
-   "Salvato",
-   "Enregistré",
-   "Gespeichert",
-   "Kaydedildi",
-   "Tersimpan",
-   "सहेज लिया गया",
-   "تم الحفظ"
-  ],
-  [
    "formTemplates.needOne",
    "Hint when every health question is switched off",
    "Keep at least one question on.",

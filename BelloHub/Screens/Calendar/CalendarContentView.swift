@@ -48,8 +48,8 @@ struct CalendarContentView: View {
             cancel: { agendaSheet = .cancel(appointmentID: $0) },
             editBlock: editBlock,
             openDay: openDay,
-            openBookingPage: { navigation?.openMore(QuickAccessItem.bookingPage.path) },
-            openHours: { navigation?.openMore(QuickAccessItem.availability.path) },
+            openBookingPage: { navigation?.openMore([.bookingPage]) },
+            openHours: { navigation?.openMore([.availability]) },
             showDayView: { viewModel.mode = .day }
         )
     }
@@ -154,7 +154,7 @@ struct CalendarContentView: View {
             TimeZoneNoticeView(placement: .calendar, formatters: formatters, now: now)
                 .padding(.horizontal, Spacing.gutter)
         case .sync(let sync)?:
-            SyncNoticeLine(notice: sync) { navigation?.openMore(QuickAccessItem.bookingPage.path) }
+            SyncNoticeLine(notice: sync) { navigation?.openMore([.bookingPage]) }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.xs)
         case nil:

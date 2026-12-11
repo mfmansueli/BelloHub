@@ -1,5 +1,5 @@
 //
-//  IntegrationsToastTests.swift
+//  IPhoneCalendarToastTests.swift
 //  BelloHubTests
 //
 
@@ -7,17 +7,18 @@
 import Foundation
 import Testing
 
-/// Apple Calendar on and off (toasts.md S35): switching on is announced; a write or a removal the calendar refused,
+/// iPhone Calendar's "Show my appointments" on and off (toasts.md S35): switching on is announced; a write or a
+/// removal the calendar refused,
 /// which used to pass in silence, is a problem toast whose Try again repeats the switch.
 @MainActor
-@Suite("IntegrationsViewModel toasts")
-struct IntegrationsToastTests {
+@Suite("IPhoneCalendarViewModel toasts")
+struct IPhoneCalendarToastTests {
     private struct Rig {
         let world: CalendarWorld
         let writer: FakeCalendarEventWriter
         let calendar: CalendarIntegrationService
         let probe: SettingsToastProbe
-        let viewModel: IntegrationsViewModel
+        let viewModel: IPhoneCalendarViewModel
         let defaults: UserDefaults
         let suite: String
 
@@ -30,7 +31,7 @@ struct IntegrationsToastTests {
 
     private func makeRig(enabled: Bool) async throws -> Rig {
         let world = try await CalendarWorld.make()
-        let suite = "integrations-toast-\(UUID().uuidString)"
+        let suite = "iphone-calendar-toast-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         defaults.set(enabled, forKey: DefaultsKey.appleCalendarEnabled)
         let writer = FakeCalendarEventWriter()
@@ -39,8 +40,10 @@ struct IntegrationsToastTests {
             vault: world.vault, defaults: defaults, now: { TestClock.now }
         )
         let probe = SettingsToastProbe()
-        let viewModel = IntegrationsViewModel(
-            calendar: calendar, messagingChannel: .whatsapp, settings: FakeSettingsOpener(), toasts: probe.service
+        let viewModel = IPhoneCalendarViewModel(
+            calendar: calendar,
+            notifications: NotificationSettingsService(permissions: PermissionService(), defaults: defaults),
+            settings: FakeSettingsOpener(), toasts: probe.service
         )
         try await world.appointments.book(
             makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-02 10:00"))
@@ -56,10 +59,10 @@ struct IntegrationsToastTests {
         let rig = try await makeRig(enabled: false)
         defer { rig.tearDown() }
 
-        await rig.viewModel.setAppleCalendarAsync(on: true)
+        await rig.viewModel.setShowsAppointmentsAsync(true)
 
         #expect(rig.writer.events.count == 1)
-        #expect(rig.probe.spoken == [IntegrationsViewModel.visitsInCalendarText])
+        #expect(rig.probe.spoken == [IPhoneCalendarViewModel.visitsInCalendarText])
         #expect(rig.probe.current == nil)
     }
 
@@ -69,19 +72,19 @@ struct IntegrationsToastTests {
         defer { rig.tearDown() }
         rig.writer.setFails(true)
 
-        await rig.viewModel.setAppleCalendarAsync(on: true)
+        await rig.viewModel.setShowsAppointmentsAsync(true)
 
-        #expect(rig.viewModel.appleCalendarOn, "the switch stays on; the calendar did not follow")
+        #expect(rig.viewModel.showsAppointments, "the switch stays on; the calendar did not follow")
         #expect(rig.probe.kind == .problem)
         #expect(rig.probe.current?.feedback == .needsAttention)
-        #expect(rig.probe.message == IntegrationsViewModel.calendarProblemText)
+        #expect(rig.probe.message == IPhoneCalendarViewModel.calendarProblemText)
         #expect(rig.probe.actionTitle == .tryAgain)
 
         rig.writer.setFails(false)
         rig.probe.tapAction()
 
         #expect(await Wait.untilMain { rig.writer.events.count == 1 })
-        #expect(await Wait.untilMain { rig.probe.spoken.last == IntegrationsViewModel.visitsInCalendarText })
+        #expect(await Wait.untilMain { rig.probe.spoken.last == IPhoneCalendarViewModel.visitsInCalendarText })
     }
 
     @Test("A removal the calendar refused is a problem with Try again, which removes it")
@@ -90,11 +93,11 @@ struct IntegrationsToastTests {
         defer { rig.tearDown() }
         rig.writer.setFails(true)
 
-        await rig.viewModel.setAppleCalendarAsync(on: false)
+        await rig.viewModel.setShowsAppointmentsAsync(false)
 
-        #expect(!rig.viewModel.appleCalendarOn)
+        #expect(!rig.viewModel.showsAppointments)
         #expect(rig.probe.kind == .problem)
-        #expect(rig.probe.message == IntegrationsViewModel.calendarProblemText)
+        #expect(rig.probe.message == IPhoneCalendarViewModel.calendarProblemText)
         #expect(rig.probe.actionTitle == .tryAgain)
         #expect(rig.writer.removals == 0)
 
