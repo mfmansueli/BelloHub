@@ -35,7 +35,7 @@ struct TreatmentFlowView: View {
                 names: TreatmentFlowViewModel.FieldNames(
                     serviceFallback: text("treatmentFlow.serviceFallback", "Treatment"),
                     notes: text("treatmentFlow.field.notes", "Observations"),
-                    recommendation: text("treatmentFlow.review.nextTime", "Next time"),
+                    recommendation: text("treatmentFlow.field.recommendation", "Recommendation"),
                     aftercare: text("record.field.aftercare", "Aftercare"),
                     reaction: text("record.field.reaction", "Reaction"),
                     reminder: text("record.field.nextVisitReminder", "Remember next time")
