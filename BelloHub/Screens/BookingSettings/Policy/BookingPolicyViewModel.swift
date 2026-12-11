@@ -1,28 +1,20 @@
 //
-//  CancelPolicyViewModel.swift
+//  BookingPolicyViewModel.swift
 //  BelloHub
 //
 
 import Foundation
 import Observation
 
-/// State and actions of Cancellations and changes (6.16): the free window, rescheduling, what clients may do after it,
-/// the reminder and the grace for late arrivals, with the text clients read built from them by `PolicyRuleText`. Every
-/// change is saved as she makes it, through the shared `BookingSetupEditor`.
+/// State and actions of Cancellations and no-shows (MR-P1 to P3, D285): the free window, rescheduling, what clients may
+/// do after it, the reminder, late arrivals and the no-show protection, with the text clients read built from them by
+/// `PolicyRuleText`. One screen since the two shared the free window and linked to each other. Every change is saved as
+/// she makes it, through the `BookingSetupEditor` the booking page shares.
 @MainActor
 @Observable
-final class CancelPolicyViewModel {
-    /// What the note under the cancelling choices says.
-    enum CancelNote: Equatable {
-        /// Clients must message: they cannot cancel by themselves.
-        case blocked
-        /// Late cancellations count toward the no-show limit.
-        case counts
-        case notCounted
-    }
-
+final class BookingPolicyViewModel {
     static let graceOptions = [5, 10, 15, 20]
-    /// How many times a visit may be moved, in the order of the chips; nil is "no limit".
+    /// How many times a visit may be moved, in menu order; nil is "no limit".
     static let rescheduleOptions: [Int?] = [1, 2, 3, nil]
 
     let editor: BookingSetupEditor
@@ -41,22 +33,20 @@ final class CancelPolicyViewModel {
 
     // MARK: - Reading
 
-    var policy: CancellationPolicy { editor.setup.cancellation }
+    var cancellation: CancellationPolicy { editor.setup.cancellation }
     var noShow: NoShowPolicy { editor.setup.noShow }
 
-    /// The sentences clients read, in the business language.
+    /// Every sentence clients read, cancellation and no-shows together, as the page shows them (MR-P3).
     var ruleLines: [String] {
-        ruleText.lines(cancellation: policy, noShow: noShow)
+        ruleText.lines(cancellation: cancellation, noShow: noShow)
     }
 
-    var cancelNote: CancelNote {
-        if policy.afterWindowCancel == .message { return .blocked }
-        return noShow.isOn && noShow.lateCancelCounts ? .counts : .notCounted
-    }
+    /// The free-window sentence, quoted by the live line under "Free changes".
+    var freeWindowLine: String { ruleText.freeWindow(cancellation.freeWindowHours) }
 
     var errorMessage: String? { editor.saveErrorMessage }
 
-    // MARK: - Editing
+    // MARK: - Cancellations
 
     func appear() {
         editor.adoptStored()
@@ -90,13 +80,37 @@ final class CancelPolicyViewModel {
         change { $0.cancellation.graceMinutes = minutes }
     }
 
+    // MARK: - No-shows
+
+    func setProtection(_ value: Bool) {
+        change { $0.noShow.isOn = value }
+    }
+
+    /// The limit, kept inside 1 to 5.
+    func setLimit(_ value: Int) {
+        let limit = min(max(value, NoShowPolicy.limitRange.lowerBound), NoShowPolicy.limitRange.upperBound)
+        change { $0.noShow.limit = limit }
+    }
+
+    func setAction(_ value: NoShowAction) {
+        change { $0.noShow.action = value }
+    }
+
+    func setLateCancelCounts(_ value: Bool) {
+        change { $0.noShow.lateCancelCounts = value }
+    }
+
+    func setCountingMonths(_ months: Int) {
+        change { $0.noShow.countingMonths = months }
+    }
+
     func dismissError() {
         editor.dismissSaveError()
     }
 
     // MARK: - Private
 
-    /// Fire-and-forget for a switch or a chip; the editor shows the change at once.
+    /// Fire-and-forget for a switch or a menu; the editor shows the change at once.
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
         editor.change(edit, toasts: toasts)
     }

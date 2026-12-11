@@ -22,6 +22,15 @@ enum CredentialRules {
     }
 
     /// Her registration, when she entered one.
+    /// Her training names as the live line under "Show on my page" quotes them (MR-T1), in the list form of the
+    /// language; nil when the page shows none. Only what the page lists (`PublishPayloads.credentialsLimit`).
+    static func pageNames(_ trainings: [Credential], showsOnPage: Bool, locale: Locale) -> String? {
+        guard showsOnPage, !trainings.isEmpty else { return nil }
+        let formatter = ListFormatter()
+        formatter.locale = locale
+        return formatter.string(from: trainings.prefix(PublishPayloads.credentialsLimit).map(\.title))
+    }
+
     static func registration(_ all: [Credential]) -> Credential? {
         all.first { $0.kind == .registration }
     }

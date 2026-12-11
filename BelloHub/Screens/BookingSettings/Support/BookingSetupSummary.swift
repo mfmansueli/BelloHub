@@ -5,23 +5,21 @@
 
 import Foundation
 
-/// The one-line summaries under the rows of the booking screens ("Free up to 24 h", "On · limit 3", "Paused until Oct
-/// 20"). One owner, so the booking page settings, the cancel policy, the no-show policy and More say the same thing.
+/// The one-line summaries under the rows of the booking screens ("Free up to 24 h before · limit of 2 no-shows",
+/// "Paused until Oct 20"). One owner, so the booking page and More say the same thing.
 enum BookingSetupSummary {
-    /// "Free up to 24 h".
-    static func cancellation(_ policy: CancellationPolicy, formatters: Formatters) -> LocalizedStringResource {
-        let window = formatters.hours(policy.freeWindowHours)
-        return LocalizedStringResource(
-            "bookingSettings.cancel.summary", defaultValue: "Free up to \(window)", locale: formatters.locale
-        )
-    }
-
-    /// "On · limit 3" or "Off".
-    static func noShow(_ policy: NoShowPolicy) -> LocalizedStringResource {
-        guard policy.isOn else {
-            return LocalizedStringResource("bookingSettings.noShow.off", defaultValue: "Off")
-        }
-        return LocalizedStringResource("bookingSettings.noShow.on", defaultValue: "On · limit \(policy.limit)")
+    /// "Free up to 24 h before · limit of 2 no-shows": the value of the Cancellations and no-shows row (MR-BB5); the
+    /// limit only while Protect my calendar is on.
+    static func policy(_ cancellation: CancellationPolicy, noShow: NoShowPolicy, locale: Locale) -> String {
+        let hours = cancellation.freeWindowHours
+        let free = LocalizedStringResource(
+            "bookingSettings.policy.value.free", defaultValue: "Free up to \(hours) h before"
+        ).resolved(in: locale)
+        guard noShow.isOn else { return free }
+        let limit = LocalizedStringResource(
+            "bookingSettings.policy.value.limit", defaultValue: "limit of \(noShow.limit) no-shows"
+        ).resolved(in: locale)
+        return "\(free) · \(limit)"
     }
 
     /// The More row of the booking page: whether it takes bookings, and until when it is paused.

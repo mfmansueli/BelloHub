@@ -136,51 +136,31 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.element("availability.daysOff.empty").waitToExist(timeout: 5))
     }
 
-    func testPolicyScreensDoNotStackInALoop() {
-        let app = XCUIApplication.launchedOnBookingSetup()
-        app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]))
-        app.tapButton("bookingSettings.noShowRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.freePeriodRow"]))
-        app.tapButton("noShowPolicy.freePeriodRow")
-        XCTAssertTrue(app.element("cancelPolicy.ruleText").waitToExist(timeout: 5))
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["cancelPolicy.noShowRow"]))
-        app.tapButton("cancelPolicy.noShowRow")
-        XCTAssertTrue(app.waitUntilGone(app.element("cancelPolicy.ruleText")))
-        XCTAssertTrue(app.buttons["noShowPolicy.freePeriodRow"].waitToExist(timeout: 5), "back on No-show")
-
-        // One back reaches the booking page: the stack held only the two policy screens.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["bookingSettings.noShowRow"].waitToExist(timeout: 5))
-    }
-
     func testPoliciesAndQuickReplies() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.cancelRow"]))
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]))
 
         // Cancellations: a longer free window changes what clients read.
-        app.tapButton("bookingSettings.cancelRow")
+        app.tapButton("bookingSettings.policyRow")
         // The free window is a native menu (PICK-1); its items carry the formatted length, not an identifier.
-        app.tapButton("cancelPolicy.windowMenu")
+        app.tapButton("bookingPolicy.windowMenu")
         let fortyEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '48'")).firstMatch
         XCTAssertTrue(fortyEight.waitToExist(timeout: 5), "the 48-hour option is in the menu")
         fortyEight.tap()
-        XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")))
-        XCTAssertTrue(app.element("cancelPolicy.ruleText").label.contains("48"),
-            app.element("cancelPolicy.ruleText").label)
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")))
+        XCTAssertTrue(app.element("bookingPolicy.ruleText").label.contains("48"),
+            app.element("bookingPolicy.ruleText").label)
+        // No-show protection, on the same screen (D285): switch it off and its sentence leaves what clients read.
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.protectSwitch")))
+        app.flipSwitch("bookingPolicy.protectSwitch")
+        XCTAssertTrue(app.element("bookingPolicy.offNote").waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")))
+        XCTAssertFalse(app.element("bookingPolicy.ruleText").label.contains("missed"))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitForLabel(app.buttons["bookingSettings.cancelRow"], containing: "48"))
-
-        // No-show protection: switch it off and the sentence goes away.
-        app.tapButton("bookingSettings.noShowRow")
-        XCTAssertTrue(app.element("noShowPolicy.ruleText").waitToExist(timeout: 5))
-        app.flipSwitch("noShowPolicy.masterSwitch")
-        XCTAssertTrue(app.element("noShowPolicy.offNote").waitToExist(timeout: 5))
-        XCTAssertTrue(app.waitUntilGone(app.element("noShowPolicy.ruleText")))
+        XCTAssertTrue(waitForLabel(app.buttons["bookingSettings.policyRow"], containing: "48"))
 
         // Quick replies: edit the first one and see it saved.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.quickRepliesRow")
         let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'quickReplies.row.'")).firstMatch

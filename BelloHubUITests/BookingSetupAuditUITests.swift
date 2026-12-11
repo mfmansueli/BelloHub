@@ -132,7 +132,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("bookingSettings.pauseSheet.confirmButton")
         XCTAssertTrue(app.element("bookingSettings.returnDatePicker").waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page paused")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]), "\(tag) rules")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]), "\(tag) rules")
         try audit(app, "\(tag) booking page paused, rules")
 
         // The share link, with an address saved.
@@ -210,27 +210,21 @@ final class BookingSetupAuditUITests: XCTestCase {
 
     private func walkPoliciesAndReplies(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.cancelRow"]), "\(tag) cancel row")
-        app.tapButton("bookingSettings.cancelRow")
-        XCTAssertTrue(app.element("cancelPolicy.ruleText").waitToExist(timeout: 8), "\(tag) cancel policy")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]), "\(tag) cancel row")
+        app.tapButton("bookingSettings.policyRow")
+        XCTAssertTrue(app.element("bookingPolicy.ruleText").waitToExist(timeout: 8), "\(tag) cancel policy")
         try audit(app, "\(tag) cancel policy")
-        XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.noShowRow")), "\(tag) cancel policy, related")
-        try audit(app, "\(tag) cancel policy, scrolled")
-
-        app.tapButton("cancelPolicy.noShowRow")
-        XCTAssertTrue(app.element("noShowPolicy.ruleText").waitToExist(timeout: 8), "\(tag) no-show")
-        try audit(app, "\(tag) no-show")
-        XCTAssertTrue(app.scrollUntilExists(app.element("noShowPolicy.messagesRow")), "\(tag) no-show, messages")
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.messagesRow")), "\(tag) no-show, messages")
         try audit(app, "\(tag) no-show, scrolled")
-        app.flipSwitch("noShowPolicy.masterSwitch")
-        XCTAssertTrue(app.element("noShowPolicy.offNote").waitToExist(timeout: 5), "\(tag) no-show off")
+        app.flipSwitch("bookingPolicy.protectSwitch")
+        XCTAssertTrue(app.element("bookingPolicy.offNote").waitToExist(timeout: 5), "\(tag) no-show off")
         try audit(app, "\(tag) no-show off")
 
         // The quick replies: from the no-show screen's own row.
-        XCTAssertTrue(app.scrollUntilExists(app.element("noShowPolicy.masterSwitch")), "\(tag) switch back")
-        app.flipSwitch("noShowPolicy.masterSwitch")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.messagesRow"]), "\(tag) messages row")
-        app.tapButton("noShowPolicy.messagesRow")
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.protectSwitch")), "\(tag) switch back")
+        app.flipSwitch("bookingPolicy.protectSwitch")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingPolicy.messagesRow"]), "\(tag) messages row")
+        app.tapButton("bookingPolicy.messagesRow")
         let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'quickReplies.row.'")).firstMatch
         XCTAssertTrue(first.waitToExist(timeout: 8), "\(tag) quick replies")
         try audit(app, "\(tag) quick replies")

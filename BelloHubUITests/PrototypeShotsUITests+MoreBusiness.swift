@@ -89,16 +89,16 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.cancelRow")
-            screen.waits("cancelPolicy.ruleText")
-            screen.peek("MA-91", "cancelPolicy.windowMenu")
-            screen.peek("MA-92", "cancelPolicy.timesMenu")
+            screen.tap("bookingSettings.policyRow")
+            screen.waits("bookingPolicy.ruleText")
+            screen.peek("MA-91", "bookingPolicy.windowMenu")
+            screen.peek("MA-92", "bookingPolicy.timesMenu")
             screen.strayed()
-            screen.peek("MA-96", "cancelPolicy.graceMenu")
+            screen.peek("MA-96", "bookingPolicy.graceMenu")
         }
         for (row, code, ready) in [
-            ("bookingSettings.cancelRow", "MA-19", "cancelPolicy.ruleText"),
-            ("bookingSettings.noShowRow", "MA-20", "noShowPolicy.ruleText"),
+            ("bookingSettings.policyRow", "MA-19", "bookingPolicy.ruleText"),
+            ("bookingSettings.policyRow", "MA-20", "bookingPolicy.ruleText"),
             ("bookingSettings.whatsAppRow", "MA-21", "clientWhatsApp.numberField")
         ] {
             walk(Self.more) { screen in

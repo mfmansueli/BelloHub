@@ -42,4 +42,8 @@ struct OfflineBookingRepository: BookingRepository {
     func servedPage(slug: String) async throws -> ServedPage? {
         throw BookingRepositoryError.notPublishedYet
     }
+
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview {
+        throw BookingRepositoryError.notPublishedYet
+    }
 }

@@ -115,7 +115,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         XCTAssertTrue(app.buttons["more.bookingPageRow"].waitToExist(timeout: 8), "pseudo more")
         app.bringIntoView(app.buttons["more.bookingPageRow"])
         app.tapButton("more.bookingPageRow")
-        let cancelRow = app.buttons["bookingSettings.cancelRow"]
+        let cancelRow = app.buttons["bookingSettings.policyRow"]
         XCTAssertTrue(app.scrollUntilExists(cancelRow), "pseudo: Cancellations row reachable")
         app.bringIntoView(cancelRow)
         XCTAssertTrue(cancelRow.isHittable, "pseudo: Cancellations row can be tapped")
@@ -167,11 +167,11 @@ final class LocalizationScreenshotUITests: XCTestCase {
         app.tab(4).tap()
         XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) more")
         try check(app, locale, "more")
-        let cancelRow = app.buttons["bookingSettings.cancelRow"]
+        let cancelRow = app.buttons["bookingSettings.policyRow"]
         try open(app, row: "more.bookingPageRow", first: cancelRow, screen: (locale, "booking-page")) {
-            app.bringIntoView(app.buttons["bookingSettings.cancelRow"])
-            app.tapButton("bookingSettings.cancelRow")
-            XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")), "\(locale) cancellations")
+            app.bringIntoView(app.buttons["bookingSettings.policyRow"])
+            app.tapButton("bookingSettings.policyRow")
+            XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")), "\(locale) cancellations")
             app.swipeDown()
             app.swipeDown()
             try self.check(app, locale, "cancel-policy")

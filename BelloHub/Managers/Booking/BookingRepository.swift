@@ -35,4 +35,7 @@ protocol BookingRepository: Sendable {
     func servedInboxKey(slug: String) async throws -> InboxPublicKey?
     /// Her public page as clients see it (`getPublicPage`), nil when no page exists at that address (D204).
     func servedPage(slug: String) async throws -> ServedPage?
+    /// A short-lived preview of her draft page (`createPagePreview`, D280): nothing is published. Needs her claimed
+    /// address (`notFound` otherwise).
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview
 }

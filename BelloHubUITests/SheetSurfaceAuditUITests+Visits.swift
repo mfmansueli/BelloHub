@@ -159,11 +159,6 @@ extension SheetSurfaceAuditUITests {
             _ = app.scrollUntilExists(app.buttons["credentials.addButton"])
             app.tapButton("credentials.addButton")
         },
-        SheetSurfaceVisit(name: "credentials-preview", kind: .sheet, ready: "credentialsPreview.doneButton") { app in
-            app.openSettingsRow("more.credentialsRow")
-            _ = app.scrollUntilExists(app.buttons["credentials.previewButton"])
-            app.tapButton("credentials.previewButton")
-        },
         SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
             app.openSettingsRow("more.recordFieldsRow")
             app.tapButton("recordTemplate.addClientFieldButton")

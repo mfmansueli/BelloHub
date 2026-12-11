@@ -113,6 +113,14 @@ actor FakeBookingRepository: BookingRepository {
     }
 
     /// Makes the server serve this page, as when her other iPhone published it (D204).
+    private(set) var previews: [PagePreviewRequest] = []
+
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview {
+        try await enter("createPagePreview", nil)
+        previews.append(request)
+        return PagePreview(url: URL(string: "https://bellohub.app/v/token")!, expiresAt: TestClock.now)
+    }
+
     func setServedPage(_ page: ServedPage?) {
         servedPageOverride = page
     }

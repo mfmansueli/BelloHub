@@ -58,7 +58,8 @@ LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
 LANG_EXAMPLES: set[str] = set()
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
-MIXED_ADDRESS: set[str] = set()
+# The pause sheet's live line quotes the page's pause notice word for word (MR-B5, D286).
+MIXED_ADDRESS: set[str] = {"bookingSettings.pause.live", "bookingSettings.pause.liveNoDate"}
 # The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
 # by check_web_style and scripts/check-client-texts.py.
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]

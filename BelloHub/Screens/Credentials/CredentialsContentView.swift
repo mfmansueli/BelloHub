@@ -5,14 +5,14 @@
 
 import SwiftUI
 
-/// The body of 6.10: the switch that shows her credentials on her booking page, the list of courses and certificates
-/// (tap to change, swipe to delete), her professional registration number and a preview of what clients see. A native
-/// `List`, for the same reasons as the other lists of the business section.
+/// Training and certificates, opened from the booking page (MR-T1, D287): the switch that shows them on her page with
+/// the live line of what clients read there (the preview sheet went), the list of courses and certificates (tap to
+/// change, swipe to delete), "Add" in the corner and her professional registration number. A native `List`, for the
+/// same reasons as the other lists of the business section.
 struct CredentialsContentView: View {
     @State private var viewModel: CredentialsViewModel
     @State private var editor: CredentialEditorMode?
     @State private var pendingDeletion: Credential?
-    @State private var showsPreview = false
     @FocusState private var isRegistrationFocused: Bool
     @Environment(\.locale) private var locale
 
@@ -32,14 +32,32 @@ struct CredentialsContentView: View {
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
             }
             notices
-            Section { pageSwitch }
+            Section {
+                pageSwitch
+                if let line = viewModel.pageLine {
+                    LiveResultLine(
+                        text: Text(spoken: LocalizedStringResource(
+                            "credentials.live", defaultValue: "Clients see: “Training · \(line)”"
+                        ), locale: locale),
+                        identifier: "credentials.live"
+                    )
+                    .listRowBackground(Palette.surface)
+                    .listRowInsets(EdgeInsets())
+                }
+            }
             credentialsSection
             registrationSection
-            Section { previewButton.listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .background(Palette.bg)
+        .screenMist()
+        .toolbar {
+            if viewModel.hasLoaded {
+                ToolbarItem(placement: .topBarTrailing) {
+                    AddMenu.single(identifier: "credentials.addButton") { editor = .add }
+                }
+            }
+        }
         .navigationTitle(Text("credentials.title"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
@@ -50,12 +68,6 @@ struct CredentialsContentView: View {
         .onDisappear { viewModel.commitRegistration() }
         .belloSheet(item: $editor) { mode in
             CredentialEditorSheet(mode: mode, viewModel: viewModel)
-        }
-        .belloSheet(isPresented: $showsPreview) {
-            CredentialsPreviewSheet(
-                trainings: viewModel.trainings, registration: viewModel.registration,
-                showsOnPage: viewModel.showsOnPage, details: viewModel.details(of:)
-            )
         }
         .deletionDialog(
             $pendingDeletion,
@@ -144,11 +156,13 @@ struct CredentialsContentView: View {
                 ForEach(0..<2, id: \.self) { _ in Skeleton(height: 56).listRowBackground(Palette.surface) }
             }
             if viewModel.showsEmptyState {
-                Text("credentials.empty")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .frame(minHeight: 56, alignment: .leading)
-                    .listRowBackground(Palette.surface)
-                    .accessibilityIdentifier("credentials.empty")
+                EmptyState(
+                    icon: .star, title: "credentials.empty.title", message: "credentials.empty.message",
+                    actions: [.primary(Text("credentials.add"), id: "credentials.emptyAdd") { editor = .add }]
+                )
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+                .accessibilityIdentifier("credentials.empty")
             }
             ForEach(viewModel.trainings) { credential in
                 Button { editor = .edit(credential) } label: {
@@ -165,7 +179,7 @@ struct CredentialsContentView: View {
                 .accessibilityHint(Text("credentials.row.hint"))
             }
         } header: {
-            SectionHeader("credentials.section.yours", trailing: addTrailing, placement: .inline)
+            if !viewModel.trainings.isEmpty { SectionHeader("credentials.section.yours", placement: .inline) }
         }
     }
 
@@ -174,11 +188,6 @@ struct CredentialsContentView: View {
             title: Text("credentials.delete.action"), place: place,
             identifier: "credentials.deleteAction.\(credential.id.uuidString)"
         ) { pendingDeletion = credential }
-    }
-
-    private var addTrailing: SectionHeader.Trailing {
-        guard viewModel.hasLoaded else { return .none }
-        return .add(identifier: "credentials.addButton", hint: Text("credentials.add")) { editor = .add }
     }
 
     // MARK: - Registration
@@ -214,12 +223,4 @@ struct CredentialsContentView: View {
         }
     }
 
-    // MARK: - Preview
-
-    private var previewButton: some View {
-        Button { showsPreview = true } label: { Text("credentials.preview") }
-            .buttonStyle(.belloSecondary)
-            .padding(.vertical, Spacing.md)
-            .accessibilityIdentifier("credentials.previewButton")
-    }
 }

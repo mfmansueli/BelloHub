@@ -13,9 +13,8 @@ struct CredentialEditorSheet: View {
     let viewModel: CredentialsViewModel
 
     @State private var draft: CredentialDraft
-    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    /// The form as it opened: Save stays dimmed and Cancel asks only once something changed (D271).
     private let initialDraft: CredentialDraft
-    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: Credential?
     @Environment(\.dismiss) private var dismiss
@@ -47,18 +46,10 @@ struct CredentialEditorSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: cancel)
-                        .accessibilityIdentifier("credentialEditor.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "credentialEditor.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .editorToolbar(
+                hasChanges: draft != initialDraft, canSave: canSave && !isSaving, idPrefix: "credentialEditor",
+                onSave: save
+            )
             .onAppear { isFocused = mode.credential == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
@@ -66,7 +57,6 @@ struct CredentialEditorSheet: View {
         // deleted credential's toast waits for the sheet to close and lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -82,13 +72,13 @@ struct CredentialEditorSheet: View {
                     .accessibilityIdentifier("credentialEditor.titleField")
                 }
                 LabeledFieldRow(label: "credentials.editor.institution") {
-                    TextField(text: $draft.institution, prompt: .prompt("onb.service.pricePrompt")) {
+                    TextField(text: $draft.institution, prompt: .prompt("checklist.optional")) {
                         Text("credentials.editor.institution")
                     }
                     .accessibilityIdentifier("credentialEditor.institutionField")
                 }
                 LabeledFieldRow(label: "credentials.editor.year") {
-                    TextField(text: $draft.yearText, prompt: .prompt("onb.service.pricePrompt")) {
+                    TextField(text: $draft.yearText, prompt: .prompt("checklist.optional")) {
                         Text("credentials.editor.year")
                     }
                     .keyboardType(.numberPad)
@@ -127,21 +117,8 @@ struct CredentialEditorSheet: View {
             )
     }
 
-    private var saveButton: some View {
-        Button(action: save) {
-            Text("credentials.editor.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .disabled(!canSave)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("credentialEditor.saveButton")
-    }
-
     private var title: LocalizedStringKey {
-        mode.credential == nil ? "credentials.editor.addTitle" : "credentials.editor.editTitle"
+        mode.credential == nil ? "credentials.editor.newTitle" : "credentials.editor.editTitle"
     }
 
     // MARK: - Rules
@@ -151,10 +128,6 @@ struct CredentialEditorSheet: View {
     private var canSave: Bool { issues.isEmpty }
 
     // MARK: - Actions
-
-    private func cancel() {
-        if draft != initialDraft { asksDiscard = true } else { dismiss() }
-    }
 
     private func save() {
         guard canSave, !isSaving else { return }

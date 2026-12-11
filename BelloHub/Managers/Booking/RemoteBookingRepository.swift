@@ -71,6 +71,10 @@ struct RemoteBookingRepository: BookingRepository {
         }
     }
 
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview {
+        try await perform("createPagePreview", request)
+    }
+
     // MARK: - Mapping
 
     private func perform<Request: Encodable, Response: Decodable>(

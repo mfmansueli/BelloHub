@@ -41,7 +41,7 @@ final class SecondaryTextAuditUITests: XCTestCase {
             capturePages(app, "\(locale)-account", pages: 3)
             app.goBack()
 
-            openFromMore(app, row: "more.bookingPageRow", first: app.buttons["bookingSettings.cancelRow"])
+            openFromMore(app, row: "more.bookingPageRow", first: app.buttons["bookingSettings.policyRow"])
             app.scrollToTop()
             capturePages(app, "\(locale)-booking-page", pages: 6)
             app.goBack()

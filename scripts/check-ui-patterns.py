@@ -120,8 +120,6 @@ MIST_BY_HAND_ALLOWED = (
 CHOICE_CARD_ALLOWED = (
     "Screens/Appointments/Cancel/CancelAppointmentContentView.swift",
     "Screens/Appointments/NoShow/NoShowMarkContentView.swift",
-    "Screens/BookingSettings/CancelPolicy/CancelPolicyView.swift",
-    "Screens/BookingSettings/NoShowPolicy/NoShowPolicyView.swift",
     "Screens/BookingSettings/Workplace/WorkplaceView.swift",
     "Screens/Calendar/BlockTime/BlockTimeVisitsSection.swift",
     "Screens/Shared/Professions/ProfessionChoiceGrid.swift",
@@ -163,7 +161,6 @@ EDITOR_BY_HAND_ALLOWED = (
     "Screens/Clients/Knowledge/ClientKnowledgeView.swift",
     "Screens/Clients/Profile/Info/ClientFieldFillSheet.swift",
     "Screens/Clients/Profile/Info/ClientNoteSheet.swift",
-    "Screens/Credentials/Sheets/CredentialEditorSheet.swift",
     "Screens/Forms/Builder/FormBuilderContentView.swift",
     "Screens/Forms/Builder/Requests/FormRequestEditorSheet.swift",
     "Screens/Forms/Consent/ConsentEditorView.swift",

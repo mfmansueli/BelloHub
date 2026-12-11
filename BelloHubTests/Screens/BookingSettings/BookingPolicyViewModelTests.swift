@@ -1,5 +1,5 @@
 //
-//  PolicyViewModelTests.swift
+//  BookingPolicyViewModelTests.swift
 //  BelloHubTests
 //
 
@@ -7,11 +7,11 @@
 import Foundation
 import Testing
 
-/// The cancel-policy and no-show-policy ViewModels: each switch and chip lands in the stored policy, and the text
-/// clients read follows them.
-@Suite("Policy ViewModels")
+/// Cancellations and no-shows, one screen (D285): each switch and menu lands in the stored policy, and the text clients
+/// read follows them.
+@Suite("BookingPolicyViewModel")
 @MainActor
-struct PolicyViewModelTests {
+struct BookingPolicyViewModelTests {
     private struct Rig {
         let editor: BookingSetupEditor
         let service: BookingSetupService
@@ -27,12 +27,12 @@ struct PolicyViewModelTests {
 
     private func cancelModel(
         _ editor: BookingSetupEditor, _ localization: AppLocalization = .en
-    ) -> CancelPolicyViewModel {
-        CancelPolicyViewModel(editor: editor, localization: localization, professionalName: "Maria")
+    ) -> BookingPolicyViewModel {
+        BookingPolicyViewModel(editor: editor, localization: localization, professionalName: "Maria")
     }
 
-    private func noShowModel(_ editor: BookingSetupEditor) -> NoShowPolicyViewModel {
-        NoShowPolicyViewModel(editor: editor, localization: .en, professionalName: "Maria")
+    private func noShowModel(_ editor: BookingSetupEditor) -> BookingPolicyViewModel {
+        cancelModel(editor)
     }
 
     // MARK: - Cancellations and changes
@@ -56,7 +56,7 @@ struct PolicyViewModelTests {
         )
         await editor.changesSettled()
         #expect(service.setup.cancellation == expected)
-        #expect(model.policy == expected)
+        #expect(model.cancellation == expected)
     }
 
     @Test("The text clients read follows the policy at once")
@@ -80,25 +80,11 @@ struct PolicyViewModelTests {
         #expect(cancelModel(editor, .ptBR).ruleLines != cancelModel(editor, .en).ruleLines)
     }
 
-    @Test("The note under the cancelling choices follows the choice and the no-show rules")
-    func cancelNote() async throws {
-        let rig = try await make()
-        let editor = rig.editor
-        let model = cancelModel(editor)
-        #expect(model.cancelNote == .notCounted)
-        await editor.apply { $0.noShow.lateCancelCounts = true }
-        #expect(model.cancelNote == .counts)
-        await editor.apply { $0.noShow.isOn = false }
-        #expect(model.cancelNote == .notCounted)
-        await editor.apply { $0.cancellation.afterWindowCancel = .message }
-        #expect(model.cancelNote == .blocked)
-    }
-
     @Test("The options are the ones the policy accepts")
     func cancelOptions() {
         #expect(CancellationPolicy.freeWindowOptions == [2, 12, 24, 48, 72])
-        #expect(CancelPolicyViewModel.graceOptions.allSatisfy { CancellationPolicy.graceRange.contains($0) })
-        #expect(CancelPolicyViewModel.rescheduleOptions == [1, 2, 3, nil])
+        #expect(BookingPolicyViewModel.graceOptions.allSatisfy { CancellationPolicy.graceRange.contains($0) })
+        #expect(BookingPolicyViewModel.rescheduleOptions == [1, 2, 3, nil])
     }
 
     @Test("A failed save puts the policy back and shows the error")
@@ -111,7 +97,7 @@ struct PolicyViewModelTests {
         model.setFreeWindow(72)
         await editor.changesSettled()
         #expect(model.errorMessage != nil)
-        #expect(model.policy.freeWindowHours == CancellationPolicy.standard.freeWindowHours)
+        #expect(model.cancellation.freeWindowHours == CancellationPolicy.standard.freeWindowHours)
         model.dismissError()
         #expect(model.errorMessage == nil)
     }
@@ -124,7 +110,7 @@ struct PolicyViewModelTests {
         let editor = rig.editor
         let service = rig.service
         let model = noShowModel(editor)
-        model.setOn(true)
+        model.setProtection(true)
         model.setLimit(4)
         model.setAction(.approveNewBookings)
         model.setLateCancelCounts(true)
@@ -146,27 +132,27 @@ struct PolicyViewModelTests {
         #expect(service.setup.noShow.limit == stored)
     }
 
-    @Test("The sentence clients read follows the action and the limit, and is gone when protection is off")
+    @Test("The no-show sentence follows the action and the limit, and is gone when protection is off")
     func noShowText() async throws {
         let rig = try await make()
         let editor = rig.editor
         let model = noShowModel(editor)
-        #expect(model.ruleLine == "Maria keeps track of appointments that are missed without a message.")
+        #expect(model.ruleLines.last == "Maria keeps track of appointments that are missed without a message.")
         await editor.apply { $0.noShow.action = .pauseOnline; $0.noShow.limit = 2 }
-        #expect(model.ruleLine
+        #expect(model.ruleLines.last
             == "After 2 missed appointments without a message, online booking pauses and "
             + "you can book by writing to Maria.")
         await editor.apply { $0.noShow.isOn = false }
-        #expect(model.ruleLine == nil)
+        #expect(!model.ruleLines.contains { $0.contains("missed") })
     }
 
-    @Test("The two screens say the same no-show sentence")
-    func oneOwnerOfTheSentence() async throws {
+    @Test("The live line under Free changes quotes the free-window sentence clients read")
+    func freeWindowLine() async throws {
         let rig = try await make()
-        let editor = rig.editor
-        let cancel = cancelModel(editor)
-        let noShow = noShowModel(editor)
-        #expect(cancel.ruleLines.last == noShow.ruleLine)
+        let model = cancelModel(rig.editor)
+        #expect(model.ruleLines[1].hasPrefix(model.freeWindowLine))
+        await rig.editor.apply { $0.cancellation.freeWindowHours = 48 }
+        #expect(model.freeWindowLine.hasPrefix("Free changes up to 48 hours before."))
     }
 
     @Test("A failed save puts the policy back and shows the error")
@@ -179,18 +165,7 @@ struct PolicyViewModelTests {
         model.setLimit(5)
         await editor.changesSettled()
         #expect(model.errorMessage != nil)
-        #expect(model.policy.limit == NoShowPolicy.standard.limit)
+        #expect(model.noShow.limit == NoShowPolicy.standard.limit)
     }
 
-    @Test("The two screens work on one setup: a change on one shows on the other")
-    func sharedEditor() async throws {
-        let rig = try await make()
-        let editor = rig.editor
-        let cancel = cancelModel(editor)
-        let noShow = noShowModel(editor)
-        await editor.apply { $0.cancellation.freeWindowHours = 12 }
-        #expect(noShow.cancellation.freeWindowHours == 12)
-        await editor.apply { $0.noShow.limit = 5 }
-        #expect(cancel.noShow.limit == 5)
-    }
 }

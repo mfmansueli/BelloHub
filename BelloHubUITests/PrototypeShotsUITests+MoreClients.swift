@@ -80,8 +80,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.credentialsRow")
-            screen.tap("credentials.previewButton")
-            screen.shot("MA-55", "credentialsPreview.doneButton")
+            screen.shot("MA-55", "credentials.live")
         }
         walk(Self.more) { screen in
             screen.settings("more.integrationsRow")

@@ -36,8 +36,7 @@ struct BookingRulesSection: View {
                 bufferRow
                 noticeRow
                 windowRow
-                cancelRow
-                noShowRow
+                policyRow
             }
             moreOptions
         }
@@ -134,38 +133,25 @@ struct BookingRulesSection: View {
         )
     }
 
-    private var cancelRow: some View {
+    /// One door for Cancellations and no-shows (MR-P1, D285): the value says the free window and, while protection
+    /// is on, the limit.
+    private var policyRow: some View {
         NavigationLink {
-            CancelPolicyView(
+            BookingPolicyView(
                 editor: viewModel.editor, localization: viewModel.localization,
                 professionalName: viewModel.professionalName, toasts: viewModel.toasts
             )
         } label: {
             SettingsRow(
-                icon: .repeatArrows, area: .agenda, title: Text("bookingSettings.rules.cancel"),
-                subtitle: Text(BookingSetupSummary.cancellation(viewModel.setup.cancellation, formatters: formatters)),
+                icon: .repeatArrows, area: .agenda, title: Text("bookingPolicy.title"),
+                subtitle: Text(spoken: BookingSetupSummary.policy(
+                    viewModel.setup.cancellation, noShow: viewModel.setup.noShow, locale: locale
+                ), locale: locale),
                 showsChevron: true
             )
         }
         .buttonStyle(.belloRow)
-        .accessibilityIdentifier("bookingSettings.cancelRow")
-    }
-
-    private var noShowRow: some View {
-        NavigationLink {
-            NoShowPolicyView(
-                editor: viewModel.editor, localization: viewModel.localization,
-                professionalName: viewModel.professionalName, toasts: viewModel.toasts
-            )
-        } label: {
-            SettingsRow(
-                icon: .noShow, area: .agenda, title: Text("bookingSettings.rules.noShow"),
-                subtitle: Text(BookingSetupSummary.noShow(viewModel.setup.noShow).localized(in: locale)),
-                showsChevron: true
-            )
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("bookingSettings.noShowRow")
+        .accessibilityIdentifier("bookingSettings.policyRow")
     }
 
     // MARK: - Words

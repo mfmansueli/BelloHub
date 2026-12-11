@@ -113,20 +113,12 @@ final class ServicesAuditUITests: XCTestCase {
         app.tapButton("more.credentialsRow")
         XCTAssertTrue(app.element("credentials.showToggle").waitToExist(timeout: 8), "\(tag) credentials")
         try audit(app, "\(tag) credentials")
-        let preview = app.buttons["credentials.previewButton"]
-        let found = app.scrollUntilVisible(preview, limit: 40)
-        XCTAssertTrue(found, "\(tag) credentials, preview button")
+        // The live line replaced the preview sheet (MR-T1, D287).
+        XCTAssertTrue(
+            app.scrollUntilVisible(app.element("credentials.live"), limit: 40), "\(tag) credentials, live line"
+        )
         try audit(app, "\(tag) credentials, scrolled")
-        // The audit may leave the list elsewhere, and a list builds only the rows near the screen.
-        XCTAssertTrue(app.scrollUntilVisible(preview, limit: 40), "\(tag) credentials, preview button again")
-        // "Hittable" includes the part under the floating tab bar; at the largest size in German the tap landed there.
-        app.bringIntoView(preview)
-        preview.tap()
-        XCTAssertTrue(app.element("credentialsPreview.card").waitToExist(timeout: 5), "\(tag) preview")
-        try audit(app, "\(tag) credentials preview")
-        app.tapButton("credentialsPreview.doneButton")
-        app.scrollToTop()
-        XCTAssertTrue(app.scrollUntilVisible(app.buttons["credentials.addButton"]), "\(tag) add credential row")
+        XCTAssertTrue(app.buttons["credentials.addButton"].waitToExist(timeout: 5), "\(tag) add in the corner")
         app.tapButton("credentials.addButton")
         XCTAssertTrue(
             app.textFields["credentialEditor.titleField"].waitToExist(timeout: 5), "\(tag) credential form"
@@ -153,7 +145,7 @@ final class ServicesAuditUITests: XCTestCase {
         if screen.contains("credentials") {
             options.exceptions.custom = { kind, element in
                 (kind == .clipped || kind == .dynamicType) && element.frame.width >= 360
-                    && ["credentials.showToggle", "credentials.previewButton"].contains(element.identifier)
+                    && ["credentials.showToggle"].contains(element.identifier)
             }
         }
         try app.auditAccessibility(screen, options)
