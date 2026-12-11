@@ -3,6 +3,12 @@
 Batch: `Config/Locale/strings/w2-foundation.json` (merged with `scripts/merge-strings.py`; es-419 and en-GB derived).
 Every value is a draft (`needs_review`) for the copywriter and the translator.
 
+**Copy and language pass, 2026-12-11 (LANG-63, docs/07 §4.31):** English unchanged. (a) One retry word in the whole app:
+pt-BR *Tentar de novo*, pt-PT *Tentar novamente*, es-MX and es *Intentar de nuevo*, applied to every "Try again" key in
+its own batch file. (b) `itemState.off` is generic: fr *Désactivé*, ar *تم إلغاء التفعيل*. (c) "Only you see it." stays
+on the appointment note as its own key, `appointment.note.onlyYou` in `strings-drafts/agenda-d.json` (track D); the
+draft's own appointment live lines now reuse `note.appearsIn.appointmentDay`.
+
 | Key | English | Where | Note for the copy pass |
 |---|---|---|---|
 | `common.save` | Save | `editorToolbar`'s corner word in every editor (D271, MR-R2) | Copied from `services.editor.saveAction` in every language. |
