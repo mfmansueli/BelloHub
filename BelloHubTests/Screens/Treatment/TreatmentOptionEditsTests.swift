@@ -19,7 +19,7 @@ struct TreatmentOptionEditsTests {
     }
 
     private func makeOption(_ name: String) -> SavedOption {
-        SavedOption(context: .technique, name: name, createdAt: TestClock.now)
+        SavedOption(context: .aftercare, name: name, createdAt: TestClock.now)
     }
 
     // MARK: - Owners

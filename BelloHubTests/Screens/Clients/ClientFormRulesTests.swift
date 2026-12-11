@@ -97,6 +97,16 @@ struct ClientFormRulesTests {
         #expect(found.contains(.emailInvalid) == !plausible)
     }
 
+    @Test("Allergies chosen on the new-client form are saved with her, trimmed and once each (AL-02)")
+    func allergiesOnNewClient() throws {
+        var draft = ClientFormDraft(
+            name: "Ana", phone: .typed("11 98123-4410"), confirmPhone: .typed("11 98123-4410")
+        )
+        draft.allergies = [" Latex", "latex", "Nickel", " "]
+        let created = try #require(brazil.newClient(from: draft, id: UUID(), now: TestClock.now, calendar: calendar))
+        #expect(created.allergies == ["Latex", "Nickel"])
+    }
+
     @Test("A new client without an e-mail saves with none (D62-2), and an edit without one keeps nil")
     func blankEmail() throws {
         let newDraft = ClientFormDraft(

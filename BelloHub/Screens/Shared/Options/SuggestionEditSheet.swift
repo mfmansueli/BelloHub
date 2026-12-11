@@ -107,7 +107,7 @@ struct SuggestionEditSheet: View {
         if uses == 0 { return LocalizedStringResource("savedAnswers.usage.none").resolved(in: locale) }
         let resource: LocalizedStringResource = countsClients
             ? LocalizedStringResource("savedAnswers.usage.clients", defaultValue: "Used by \(uses) clients")
-            : LocalizedStringResource("fieldEditor.suggestion.used", defaultValue: "Used on \(uses) records")
+            : LocalizedStringResource("fieldEditor.suggestion.used", defaultValue: "Used in \(uses) records")
         return resource.resolved(in: locale)
     }
 

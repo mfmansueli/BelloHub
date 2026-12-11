@@ -77786,7 +77786,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht gespeichert werden. Deine Eingabe ist noch da."
+            "value" : "Speichern fehlgeschlagen. Deine Eingabe ist noch da."
           }
         },
         "en" : {
@@ -152462,7 +152462,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Required to finalize"
+            "value" : "Required to finalise"
           }
         },
         "es" : {
@@ -343460,7 +343460,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "required to finalize"
+            "value" : "required to finalise"
           }
         },
         "es" : {
@@ -433766,7 +433766,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't organize it right now. Your words are saved."
+            "value" : "Couldn't organise it right now. Your words are saved."
           }
         },
         "es" : {
@@ -437366,7 +437366,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Organized on this iPhone. You can still change everything in the visit."
+            "value" : "Organised on this iPhone. You can still change everything in the visit."
           }
         },
         "es" : {
