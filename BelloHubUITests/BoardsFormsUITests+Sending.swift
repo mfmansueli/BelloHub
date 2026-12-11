@@ -13,9 +13,10 @@ extension BoardsFormsUITests {
         app.openBoardForm()
         app.tapButton("formPage.send")
         shot(app, "1R", "clientPicker.list")
+        // "Who is it for?" sends at once (D220): the sheet with the chosen form between (the old board 1S) is gone.
         pick(app, "Marina Costa")
-        shot(app, "1S", "formSend.chosenForm")
-        app.createFormLink()
+        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15), "no link after choosing who")
+        app.closeShareSheet()
         shot(app, "1T", "formLink.status")
         app.tapButton("formSend.closeButton")
         _ = app.element("formLink.status").waitToVanish(timeout: 5)
@@ -44,11 +45,15 @@ extension BoardsFormsUITests {
         shot(app, "2A", "clientRecord.menu.sendForm")
         app.tapButton("clientRecord.menu.sendForm")
         shot(app, "2C", "formSend.choose")
+        // The record's Send shows what she needs first (D250): "Other" opens the rest and the create doors.
+        app.openOtherFormChoices()
+        app.scrollUntilHittable(app.buttons["formSend.create.blank"])
         app.tapButton("formSend.create.blank")
         app.type("Preparo da pele", intoField: "formBuilder.titleField")
         app.addFormQuestion()
         app.dismissKeyboard()
-        app.scrollToTop()
+        // Back up to the notice one short drag at a time: a drag past the top would close the builder's sheet.
+        scrollUp(app, to: app.element("formBuilder.returns"))
         shot(app, "2D", "formBuilder.returns")
         app.tapButton("formBuilder.save")
         _ = app.element("formBuilder.titleField").waitToVanish(timeout: 5)
@@ -76,7 +81,10 @@ extension BoardsFormsUITests {
         openClient(record, "Marina Costa")
         record.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
         shot(record, "12D", "formSend.choose")
-        record.button(withPrefix: "formSend.choice.B0A2D500").tap()
+        record.openOtherFormChoices()
+        let locked = record.button(withPrefix: "formSend.choice.B0A2D500")
+        record.scrollUntilHittable(locked)
+        locked.tap()
         shot(record, "12F", "plan.buyButton")
         record.tapButton("plan.buyButton")
         record.tapButton("plan.welcome.continueButton")
@@ -94,6 +102,17 @@ extension BoardsFormsUITests {
         app.scrollUntilHittable(row)
         XCTAssertTrue(row.exists, "no link of \(name)")
         row.tap()
+    }
+
+    /// Drags down until the element is on screen, and no further.
+    func scrollUp(_ app: XCUIApplication, to element: XCUIElement, limit: Int = 8) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        var drags = 0
+        while !(element.exists && !element.frame.isEmpty && element.isHittable), drags < limit {
+            start.press(forDuration: 0.05, thenDragTo: end)
+            drags += 1
+        }
     }
 
     func pick(_ app: XCUIApplication, _ name: String) {
