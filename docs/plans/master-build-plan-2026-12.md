@@ -204,10 +204,10 @@ Worktree w48-forms-shots, branch qa/forms-capture (base ac18d8d8a, the shipped b
 
 ### W2. Phase 0: shared foundation (agent 1, opus high, 12 h; alone on iOS)
 Gate: services merged. Extract from what services built; don't build anew.
-- [ ] D270–D279: every approved decision of both canvases at once; D253 amendment cross-referenced.
-- [ ] Placeholder blocks per track in DESIGN.md, 02-DECISIONS.md and docs/flows.
-- [ ] A stub `XxxUITestSeeding` per track, plus a strings JSON per track: `more-a.json` … `client-c2.json`, `md-keys.json`.
-- [ ] Components (DesignSystem, no Screens or Managers imports):
+- [x] D270–D279: every approved decision of both canvases at once; D253 amendment cross-referenced.
+- [x] Placeholder blocks per track in DESIGN.md, 02-DECISIONS.md and docs/flows.
+- [x] A stub `XxxUITestSeeding` per track (Booking page A, RecordSetup B, ClientRecord C1, BeforeVisit C2, Scheduling D, More E, Devices MD). The per-track strings JSONs are the agent-2 lane's (docs/plans/strings-drafts/).
+- [x] Components (DesignSystem, no Screens or Managers imports):
   - `View.screenMist()` + the client-sheet mist (decision 1).
   - `editorToolbar`:
     - corner Salvar dimmed until a change; Back becomes Cancel; closing asks;
@@ -216,19 +216,19 @@ Gate: services merged. Extract from what services built; don't build anew.
   - Save on change / on leave.
   - `AddMenu`, from `ServicesContentView.addMenu` (ids `services.addButton` / `services.add.service` kept).
   - `ItemStateLine` + swipe toggle; one chip per row (from ValueMissingChip / StatusChip).
-  - `InlineChoiceList`, which replaces ChoiceCard. Callers keep their owners; ServiceChoiceRow is decided here.
+  - `InlineChoiceList`, which replaces ChoiceCard. Callers keep their owners; ServiceChoiceRow is decided here (decided: a row of the checked list, `InlineChoiceRow`).
   - `fieldError` + `failureNotice` (on ErrorNotice, level 3, D125).
   - `LiveResultLine` (from PriceCard / PriceCardRules).
   - `LinkedSettingRow`, a SettingsRow status line (from `ChecklistRow.isLit`), a skeleton list.
   - `BelloNoteField(appearsIn:)` + `Models/Notes/NotePlace`.
-- [ ] Model stubs:
+- [x] Model stubs:
   - the decision-8 flag on `Appointment` ("written by the client"; D owns the accept path);
   - `SlotPreviewBuilder` and `OpenTimes` pure parts move to Models, so the rules fixture covers them.
-- [ ] Freeze the public entry types until the closing renames: HealthFormAnswerView, AboutClientSheet, NoShowPolicyView, BeforeVisitCareCard's API.
-- [ ] `.alert(` sites classified: failure alerts become `failureNotice`; naming and confirmation alerts stay.
-- [ ] `check-ui-patterns.py` rules for the new components (allow-lists for the tracks' not-yet-migrated files).
-- [ ] Adopt in Services (the reference screen) and delete the extracted originals.
-- [ ] Closing: fast + the Services UI classes; component snapshots; PR.
+- [x] Freeze the public entry types until the closing renames: HealthFormAnswerView, AboutClientSheet, NoShowPolicyView, BeforeVisitCareCard's API.
+- [x] `.alert(` sites classified: failure alerts become `failureNotice`; naming and confirmation alerts stay.
+- [x] `check-ui-patterns.py` rules for the new components (allow-lists for the tracks' not-yet-migrated files).
+- [x] Adopt in Services (the reference screen) and delete the extracted originals.
+- [x] Closing: fast + the Services UI classes; component snapshots; check-warnings (W2 commits on feat/w2-foundation; PR by the coordinator).
 
 **Agent 2 lane:**
 - [ ] Copywriter: English masters for tracks A–F into their JSONs (opus high, 8 h).
