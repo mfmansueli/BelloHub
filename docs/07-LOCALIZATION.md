@@ -1577,6 +1577,42 @@ and on a tr form line without *doldur*. The web style check now also reads the l
 which is how the es times and the ar hint were caught. No native person has reviewed these texts; every one stays
 `needs_review`.
 
+### 4.27 The track drafts: More, client visit, agenda (LANG-59, translator, decided 2026-12-11)
+
+The ten authored localizations of the six per-track drafts (`docs/plans/strings-drafts/*.json`: 296 keys, plus 21
+existing keys whose English changes, as rows marked CHANGE at the end of the file that lists them). English and pt-BR
+are the copywriter's; these are the localizations' calls. `scripts/check-string-drafts.py` checks the shape.
+
+- **"record" in the track texts is the client record** (the copywriter's pt-BR says *ficha*): pt-PT/es *ficha*, it *scheda*,
+  fr *dossier*, de *Akte*, tr *dosya*, id *berkas*, hi *रिकॉर्ड*, ar *السجل*; the visit's own record keeps its glossary
+  term where the English says "visit". Plural "Used in %lld records" is *Dipakai di %lld berkas* and *مستخدم في عدد من السجلات: %lld*.
+- **"Suggestions", not options**, for what a record item offers (en changed it): it *suggerimenti*, fr *suggestions*, de
+  *Vorschläge*, tr *öneriler*, id *saran*, hi *सुझाव*, ar *اقتراحات*; the row *Restore your profession's suggestions* follows.
+- **Arabic plurals avoid the six forms where a number-first line works** (*الحد: %lld*, *الأجهزة: %lld*); only "sent
+  yesterday / %lld days ago" carries all six categories, as its English changes shape at 1. id has `other` only.
+- **A time in a sentence is "a las %@" in es and es-MX**, but the day before a message is **"antes de tu cita (%@)"**
+  (the day word can be "mañana", so no article); it/fr/de/id/hi keep the bare word (*Prima di %@*, *Avant %@*).
+- **Client-facing quoted lines** ("Clients see: ...") quote the web text of the same language word for word, so de keeps *Sie*
+  inside the quotation and the app line around it keeps *du* (`bookingSettings.pause.live`, `.liveNoDate`).
+- **The message she sends** (`clientSend.message`) follows the client address rules: pt-PT *o seu formulário*, es-MX *tú*, it
+  *tu*, fr/de/tr/id/hi *vous/Sie/siz/Anda/आप*, ar impersonal (*يُرجى تعبئة*).
+- **pt-PT never writes "você" for her**: "only you see it" is *Visível só para si*; "free changes" is *gratuitas*.
+- **Names of iPhone things** use iOS's word: *Contactos / Contatti / Rehber / Kontak / संपर्क / جهات الاتصال*, *Mensajes /
+  Messaggi / Nachrichten / Pesan / संदेश / الرسائل*, lock screen *Ecrã Bloqueado / Schermata di blocco / Sperrbildschirm /
+  Kilit Ekranı / Layar Kunci / लॉक स्क्रीन / شاشة القفل*; the app *iPhone Calendar* is *Calendário do iPhone*, *iPhone-Kalender*,
+  *iPhone Takvimi*, *iPhone कैलेंडर*, *تقويم iPhone*; it uses *account Apple*, as iOS 18 does.
+- **Changed existing keys**: "Pick one / Pick several" (en stays) keep their it/fr/de/tr/id/hi/ar words; the pt-BR change is
+  pt-BR and pt-PT only. `clients.filter.dueToReturn` keeps its English and now says "to come back" in every language
+  (pt-BR *Para voltar*, es *Para volver*, fr *À revoir*, de *Rückkehr fällig*, tr *Dönüş zamanı*, id *Waktunya kembali*,
+  hi *वापसी का समय*, ar *موعد العودة*), apart from the follow-up word; it keeps *Da richiamare*.
+- **Gendered profession names (D180)** do not occur in these six drafts; the existing §4.18 forms apply where a build track adds one.
+- **Derived**: es-419 comes from es-MX; en-GB needs no override here (*Neighborhoods or city*, *buzzer*, *Hold overnight* spell
+  the same); the track build runs `scripts/derive-locales.py`.
+
+`scripts/check-string-drafts.py` (new) fails on a missing localization, a missing plural category, a placeholder that differs
+from the English, pt-PT *você*, es *clienta* and Arabic *العميلة / هل تريد*. No native person has read these texts; every one stays
+`needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
