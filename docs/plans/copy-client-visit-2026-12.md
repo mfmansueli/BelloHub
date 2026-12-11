@@ -158,7 +158,7 @@ How to read it:
 | CV-NA5 | Button | Send on WhatsApp | Enviar pelo WhatsApp |  |
 | CV-NA6 | Error (level-3 notice) | Couldn't open your clients and services. Unlock your iPhone and try again. | Não deu para abrir seus clientes e serviços. Desbloqueie o iPhone e tente de novo. |  |
 | CV-NA6 | Empty line | Add the first one to book. | Adicione o primeiro para agendar. |  |
-| CV-NA8 | Live line (appointment) | Shows in: Before you start, on this day only. Only you see it. | Aparece em: Antes de começar, só neste dia. Só você vê. |  |
+| CV-NA8 | Live line (appointment) | Shows in: Before you start, on this day only. Only you see it. | Aparece em: Antes de começar, só neste dia. Só você vê. | Settled 2026-12-11 (LANG-63): the shared `note.appearsIn.appointmentDay` ("…only on {date}.") plus its own sentence `appointment.note.onlyYou`, not shown under a note the client wrote. |
 | CV-NA10 | Selected row (accessibility value) | Selected | Selecionado | The iOS word. |
 
 ## Before and during the visit (s-antes, s-durante)

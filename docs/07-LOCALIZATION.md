@@ -1709,6 +1709,22 @@ are the copywriter's; these are the localizations' calls. `scripts/check-string-
 from the English, pt-PT *você*, es *clienta* and Arabic *العميلة / هل تريد*. No native person has read these texts; every one stays
 `needs_review`.
 
+### 4.31 W2 shared foundation: one retry word, the generic switched-off line (LANG-63, copywriter and translator, decided 2026-12-11)
+
+- **One retry word in the whole app**: every "Try again" key (the failure notice's `common.tryAgain`, the toast, every
+  screen's own retry) says the same in each language. pt-BR *Tentar de novo* (13 of 18 keys, the canvas, the booking
+  page's `common.retry`; the plain spoken form), pt-PT *Tentar novamente* (12 of 18 and the page), es-MX and es
+  *Intentar de nuevo* (the page's word in both; *Reintentar* and *Intentarlo de nuevo* retired). A new retry key copies it.
+- **The generic switched-off line** (`itemState.off`, under a service, an add-on, a field or a link) cannot agree with
+  one noun: fr takes the masculine generic *Désactivé* (§4.3; *prestation* is feminine, *supplément*, *champ*, *lien*
+  are not); ar takes the impersonal *تم إلغاء التفعيل* on the root of the action *إلغاء التفعيل* (§4.1), since both
+  *غير مفعّل* and *غير مفعّلة* agree with a noun. The add-on row (`addOns.row.off`) sits under the service rows and says
+  the same; a line about services only (`services.badge.inactive`) keeps *Désactivée* / *غير مفعّلة* (§4.27).
+- **"Only you see it" on the appointment note** is its own sentence (`appointment.note.onlyYou`, track D), after the
+  shared "Shows in" line, on New appointment and the appointment, which show the message the client gets. The visit
+  note's drafts in `more-b.json` (`visitForm.note.live`, and `visitForm.notes.live`, a copy of `note.appearsIn.visit`)
+  are for that track's pass.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

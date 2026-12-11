@@ -5966,13 +5966,13 @@
       }
     },
     "addOns.row.off" : {
-      "comment" : "Add-on row: it is switched off.",
+      "comment" : "Add-on row: it is switched off. Same words as itemState.off on the service rows above it (LANG-63).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير مفعّلة"
+            "value" : "تم إلغاء التفعيل"
           }
         },
         "de" : {
@@ -16100,7 +16100,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
@@ -23300,7 +23300,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
@@ -55616,19 +55616,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -55658,13 +55658,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar novamente"
+            "value" : "Tentar de novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -92678,19 +92678,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -115160,19 +115160,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -118010,7 +118010,7 @@
       }
     },
     "common.tryAgain" : {
-      "comment" : "The action of a failure notice (D275, More canvas R8: \"Tentar de novo\"). Same words as the mailbox retry.",
+      "comment" : "The action of a failure notice (D275, More canvas R8). The one retry word of the whole app (LANG-63): every \"Try again\" key says the same in each language.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -118040,7 +118040,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
@@ -133838,19 +133838,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -133880,13 +133880,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar novamente"
+            "value" : "Tentar de novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -173738,19 +173738,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -202196,7 +202196,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
@@ -223004,7 +223004,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
@@ -251366,13 +251366,13 @@
       }
     },
     "itemState.off" : {
-      "comment" : "Grey line under a list item she switched off (D273, More canvas R5): a service, an add-on, a field. Generic: the item can be masculine or feminine; same as services.row.off for now.",
+      "comment" : "Grey line under any list item she switched off (D273, More canvas R5): a service, an add-on, a field, a link. Generic, whatever the gender of the item (LANG-63): fr the masculine generic, ar the impersonal form on the root of the action (itemState.switchOff).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير مفعّلة"
+            "value" : "تم إلغاء التفعيل"
           }
         },
         "de" : {
@@ -251414,7 +251414,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Désactivée"
+            "value" : "Désactivé"
           }
         },
         "hi" : {
@@ -275444,7 +275444,7 @@
       }
     },
     "note.appearsIn.appointmentDay" : {
-      "comment" : "Live line under the appointment's own note (D278, CV-NT1, CV-NA8): read again in Before you start on that day only. %@ is the day as the screen formats it (\"12 Dec\").",
+      "comment" : "Live line under the appointment's own note (D278, CV-NT1, CV-NA8): read again in Before you start on that day only. %@ is the day as the screen formats it (\"12 Dec\"). On New appointment and the appointment, \"Only you see it.\" follows as its own sentence (appointment.note.onlyYou, strings-drafts/agenda-d.json; CV-NA8).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -275582,13 +275582,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Infos › À savoir et en haut de Avant de commencer, à chaque rendez-vous."
+            "value" : "Apparaît dans : Infos › À savoir et en haut d’Avant de commencer, à chaque rendez-vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: जानकारी › ज़रूरी बातें, और हर विज़िट में शुरू करने से पहले में सबसे ऊपर।"
+            "value" : "यहाँ दिखता है: जानकारी › ज़रूरी बातें, और हर विज़िट में “शुरू करने से पहले” के सबसे ऊपर।"
           }
         },
         "id" : {
@@ -313028,19 +313028,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -326858,19 +326858,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -326900,13 +326900,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar novamente"
+            "value" : "Tentar de novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -363386,7 +363386,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -385496,19 +385496,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -385538,13 +385538,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar novamente"
+            "value" : "Tentar de novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -401408,19 +401408,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -401450,13 +401450,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar novamente"
+            "value" : "Tentar de novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentar de novo"
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -406868,19 +406868,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reintentar"
+            "value" : "Intentar de nuevo"
           }
         },
         "fr" : {
@@ -433004,7 +433004,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentarlo de nuevo"
+            "value" : "Intentar de nuevo"
           }
         },
         "es-419" : {
