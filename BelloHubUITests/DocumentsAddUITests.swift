@@ -19,10 +19,8 @@ final class DocumentsAddUITests: XCTestCase {
         XCTAssertTrue(add.waitToExist(timeout: 15) || app.scrollUntilExists(add))
         app.scrollUntilHittable(add)
         add.tap()
-        // On her phone: send a form. Here: signed paper, file, patch test.
-        XCTAssertTrue(app.element("clientRecord.documents.add.part.phone").waitToExist(timeout: 10))
-        XCTAssertTrue(app.element("clientRecord.documents.add.part.here").exists)
-        XCTAssertTrue(app.buttons["clientRecord.documents.sendForm"].exists)
+        // The native Add menu (F7, D272): From paper on top, then on her phone (send a form) and here (file, ...).
+        XCTAssertTrue(app.buttons["clientRecord.documents.sendForm"].waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["clientRecord.documents.addFile"].exists)
         app.tapButton("clientRecord.documents.addFile")
 

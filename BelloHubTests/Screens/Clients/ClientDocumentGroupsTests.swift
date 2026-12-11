@@ -25,7 +25,7 @@ struct ClientDocumentGroupsTests {
         #expect(ClientDocumentGroups(links: [], forms: [], newFormIDs: [], answers: [], papers: []).isEmpty)
     }
 
-    @Test("A link waits, what she has not looked at is to see, the rest is kept, newest first, each once")
+    @Test("A link waits; everything else is on file, newest first, each once; what she has not opened has the dot")
     func groups() {
         let new = makeHealthForm(signedAt: TestClock.days(-2))
         let old = makeHealthForm(signedAt: TestClock.days(-90))
@@ -38,13 +38,15 @@ struct ClientDocumentGroupsTests {
             papers: [.consent(consent)]
         )
         #expect(found.waiting == [.link(link)])
-        #expect(found.toSee == [.answer(toSee), .healthForm(new)])
-        #expect(found.kept == [.consent(consent), .answer(seen), .healthForm(old), .healthForm(undated)])
-        let all = found.waiting + found.toSee + found.kept
+        #expect(found.kept == [
+            .answer(toSee), .healthForm(new), .consent(consent), .answer(seen), .healthForm(old), .healthForm(undated)
+        ])
+        #expect(found.newIDs == [ClientDocument.answer(toSee).id, ClientDocument.healthForm(new).id])
+        let all = found.waiting + found.kept
         #expect(Set(all.map(\.id)).count == all.count)
     }
 
-    @Test("A patch test seen later waits; a file the client sent is to see until opened; hers is kept")
+    @Test("A patch test seen later waits; a file the client sent has the dot until opened; hers has none")
     func filesAndPatchTests() {
         let document = ConsentDocument(kind: .file, fileName: "a.pdf", contentType: "com.adobe.pdf", data: Data([1]))
         let sent = ClientFile(clientID: UUID(), createdAt: TestClock.days(-1), fromClient: true, document: document)
@@ -63,11 +65,12 @@ struct ClientDocumentGroupsTests {
             files: [sent, opened, hers]
         )
         #expect(found.waiting == [.patchTest(waiting)])
-        #expect(found.toSee == [.file(sent)])
-        #expect(found.kept == [.patchTest(read), .file(hers), .file(opened)])
+        #expect(found.kept == [.file(sent), .patchTest(read), .file(hers), .file(opened)])
+        #expect(found.isNew(.file(sent)))
+        #expect(!found.isNew(.file(opened)) && !found.isNew(.file(hers)))
     }
 
-    @Test("A consent signed by link is to see until she opens it (D231); a paper and an opened one are kept")
+    @Test("A consent signed by link has the dot until she opens it (D231); a paper and an opened one have none")
     func consentsByLink() {
         let signed = makeConsentRecord(daysAgo: 1, source: .link)
         let opened = makeConsentRecord(daysAgo: 2, source: .link, seenAt: TestClock.now)
@@ -76,7 +79,7 @@ struct ClientDocumentGroupsTests {
             links: [], forms: [], newFormIDs: [], answers: [],
             papers: [.consent(paper), .consent(opened), .consent(signed)]
         )
-        #expect(found.toSee == [.consent(signed)])
-        #expect(found.kept == [.consent(opened), .consent(paper)])
+        #expect(found.kept == [.consent(signed), .consent(opened), .consent(paper)])
+        #expect(found.newIDs == [ClientDocument.consent(signed).id])
     }
 }

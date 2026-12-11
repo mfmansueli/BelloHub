@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// An answer on one page (D163, F1), in the order she reads it: the score and what changed, every answer on a line with
-/// Filter at the top, her own block of the form when it has one (D214),
-/// and her note. "Always remember" stands under an answer. Opening it reviews it (P6, D231), so the bar offers the next
-/// answer, or saves the note she changed; nothing is sent to the client.
+/// One of her forms on the one answer page (F16, CV-RE2, D306), in the order she reads it: the score and what changed,
+/// every answer on a line with Filter at the top, her own block of the form when it has one (D214), then her note
+/// (#34: always after the answers). "Keep on record" stands under an answer (CV-RE3). Opening it reviews it (P6, D231),
+/// so the bar offers the next answer, or saves the note she changed; nothing is sent to the client.
 struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel
     @State private var sheet: FormReviewSheet?
@@ -52,11 +52,8 @@ struct FormResponseReviewContentView: View {
                 NavigationStack { FormBuilderView(draft: form, startsAtPoints: true) }
                     .presentationDetents([.large])
             }
-            .alert(Text("formReview.error.saveTitle"), isPresented: saveFailed) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text("formReview.error.saveMessage")
-            }
+            // D275: a failed save is one notice where she is, never a system alert; Try again is the same save.
+            .failureNotice(saveFailure, identifier: "formReview.saveFailed", retry: viewModel.finish)
     }
 
     @ToolbarContentBuilder
@@ -72,6 +69,10 @@ struct FormResponseReviewContentView: View {
                 )
             }
         }
+    }
+
+    private var saveFailure: String? {
+        viewModel.saveFailed ? LocalizedStringResource("formReview.error.saveMessage").resolved(in: locale) : nil
     }
 
     // MARK: - States
@@ -112,14 +113,14 @@ struct FormResponseReviewContentView: View {
                 FormReviewResults(
                     content: content, gap: viewModel.comparisonGap, firstName: firstName, formatters: formatters
                 ) { sheet = .points }
-                if !viewModel.isNew { note }
                 answers(content)
                 if !viewModel.officeQuestions.isEmpty {
                     FormOfficeCard(questions: viewModel.officeQuestions, values: $viewModel.office)
                 }
                 if let kept = viewModel.remembered { rememberedNotice(kept).padding(.top, Spacing.lg) }
                 if let comparison = content.comparison { compareRow(comparison) }
-                if viewModel.isNew { note }
+                // #34: her note after the answers, the page opens on what the client said (F16).
+                note
                 FooterNote(text: "formReview.onlyYou", icon: .lock).padding(.top, Spacing.md)
             }
             .padding(.horizontal, Spacing.gutter)
@@ -134,8 +135,7 @@ struct FormResponseReviewContentView: View {
         FormAnswersLine(
             lines: FormAnswerLine.make(content), shows: content.comparison == nil ? .all : shows,
             filter: content.comparison == nil ? nil : AnyView(filter), keptQuestionIDs: viewModel.keptQuestionIDs,
-            rememberTitle: viewModel.remembered == nil && viewModel.fieldUpdates.isEmpty
-                ? "formRemember.title" : "formRemember.another"
+            rememberTitle: "keepOnRecord.title"
         ) { id in
             rememberedQuestionID = id
             sheet = .remember
@@ -286,7 +286,4 @@ struct FormResponseReviewContentView: View {
         .forms(profile: profile, locale: locale)
     }
 
-    private var saveFailed: Binding<Bool> {
-        Binding(get: { viewModel.saveFailed }, set: { if !$0 { viewModel.dismissSaveFailure() } })
-    }
 }

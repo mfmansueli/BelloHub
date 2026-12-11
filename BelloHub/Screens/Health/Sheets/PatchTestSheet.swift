@@ -9,14 +9,36 @@ import SwiftUI
 /// happened. Product and place are one tap each: her products and her profession's places (D188 H2.6). The result
 /// comes 24 to 72 hours later, so she can save with "See later": the test waits in Documents → Waiting and the app
 /// reminds her when the watch time ends, with a generic text. A saved test opens in the same sheet to be changed
-/// (CLI-05). Sealed in the vault when she saves.
+/// (CLI-05), from its detail's Edit (A23f). Her products and places are a checked list under their field (CV-DO6,
+/// D274); Save in the corner and Cancel that asks (D271); a failed save is one notice at the top (D275). Sealed in
+/// the vault when she saves.
 struct PatchTestSheet: View {
     @Bindable var viewModel: PatchTestViewModel
-    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     var body: some View {
+        NavigationStack {
+            form
+                .navigationTitle(Text(viewModel.isEditing ? "patch.edit.title" : "health.patch.record"))
+                .navigationSubtitle(Text("health.private"))
+                .navigationBarTitleDisplayMode(.inline)
+                .editorToolbar(
+                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, idPrefix: "patch",
+                    onSave: viewModel.save
+                )
+                .failureNotice(viewModel.errorMessage, identifier: "patch.error")
+                .onClientMist(viewModel.clientID)
+        }
+        .toastHost(inPresentation: true)
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .onChange(of: viewModel.didSave) { _, didSave in
+            if didSave { dismiss() }
+        }
+    }
+
+    private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -49,32 +71,7 @@ struct PatchTestSheet: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.lg)
         }
-        .pinnedHeader {
-            SheetHeader(
-                title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
-                closeLabel: "common.close",
-                closeIdentifier: "patch.closeButton",
-                // Close used to drop what she typed without asking (toasts.md 4.3, C40).
-                closeQuestion: DiscardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "patch.discardButton", onDiscard: { dismiss() }
-                ),
-                onClose: close
-            )
-        }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
-        .onClientMist(viewModel.clientID)
-        .toastHost(inPresentation: true)
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(viewModel.hasChanges)
-        .onChange(of: viewModel.didSave) { _, didSave in
-            if didSave { dismiss() }
-        }
-    }
-
-    private func close() {
-        if viewModel.hasChanges { asksDiscard = true } else { dismiss() }
     }
 
     // MARK: - Parts
@@ -132,18 +129,15 @@ struct PatchTestSheet: View {
         Formatters(locale: locale, timeZone: .current, currencyCode: "USD")
     }
 
-    /// One tap fills the field; the field stays free for anything else ("+ Other" is the field itself).
+    /// One tap fills the field, as a checked list (D274); the field stays free for anything else.
     @ViewBuilder
     private func chips(_ values: [String], selection: Binding<String>, id: String) -> some View {
         if !values.isEmpty {
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(Array(values.enumerated()), id: \.offset) { index, value in
-                    Button { selection.wrappedValue = value } label: { Text(verbatim: value) }
-                        .buttonStyle(.belloChip(selected: selection.wrappedValue == value))
-                        .accessibilityAddTraits(selection.wrappedValue == value ? .isSelected : [])
-                        .accessibilityIdentifier("\(id).\(index)")
-                }
-            }
+            InlineChoiceList(
+                options: values.enumerated().map { PatchSuggestion(id: $0.offset, words: $0.element) },
+                isSelected: { selection.wrappedValue == $0.words }, title: { Text(verbatim: $0.words) },
+                identifier: { "\(id).\($0.id)" }, onSelect: { selection.wrappedValue = $0.words }
+            )
         }
     }
 
@@ -152,22 +146,8 @@ struct PatchTestSheet: View {
         formatters.duration(minutes: hours * 60)
     }
 
-    private var saveBar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                // Level 3 (D125): a save that failed sits on a card next to the button that failed.
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message)
-                        .accessibilityAddTraits(.updatesFrequently)
-                        .accessibilityIdentifier("patch.error")
-                }
-                Button { viewModel.save() } label: { Text("health.save") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isSaving)
-                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-                    .disabled(!viewModel.canSave && !viewModel.isSaving)
-                    .accessibilityIdentifier("patch.saveButton")
-            }
-        }
+    private struct PatchSuggestion: Identifiable {
+        let id: Int
+        let words: String
     }
 }

@@ -142,9 +142,9 @@ extension ClientFlowsTourUITests {
     }
 
     func walkExport(_ app: XCUIApplication) {
-        app.chooseSegment("exportRecord.audience", index: 1)
+        app.tapButton("exportRecord.audience.healthProfessional")
         shot(app, "export-record-professional")
-        app.chooseSegment("exportRecord.audience", index: 0)
+        app.tapButton("exportRecord.audience.client")
         tap(app, "exportRecord.exportButton", scroll: false)
         if app.element("exportRecord.ready").waitToExist(timeout: 20) { shot(app, "export-record-ready") }
     }

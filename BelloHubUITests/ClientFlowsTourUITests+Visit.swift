@@ -93,11 +93,11 @@ extension ClientFlowsTourUITests {
     }
 
     func walkRecordHistory() {
-        let app = launch(["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"])
-        guard wait(app, "recordHistory.overview", timeout: 30) else { return }
+        let app = launch(["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"])
+        guard wait(app, "visitDetail.overview", timeout: 30) else { return }
         shot(app, "record-history")
         scrollShots(app, "record-history", pages: 2)
-        app.tapRow("recordHistory.change.\(Self.ana)", expecting: "recordHistory.correction.form")
+        app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         shot(app, "history-correction")
         if app.element("recordHistory.correction.problem").waitToExist(timeout: 5) {
             shot(app, "history-correction-no-reason")

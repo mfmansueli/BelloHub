@@ -24,9 +24,9 @@ final class ClientAnswerLandsUITests: XCTestCase {
         // Opened, the file is no longer new: it moves to Kept.
         app.scrollUntilHittable(sent)
         sent.tap()
-        XCTAssertTrue(app.buttons["clientFile.closeButton"].waitToExist(timeout: 15), "the file does not open")
-        app.tapButton("clientFile.closeButton")
-        XCTAssertTrue(app.buttons["clientFile.closeButton"].waitToVanish(timeout: 10))
+        XCTAssertTrue(app.buttons["clientFile.cancelButton"].waitToExist(timeout: 15), "the file does not open")
+        app.tapButton("clientFile.cancelButton")
+        XCTAssertTrue(app.buttons["clientFile.cancelButton"].waitToVanish(timeout: 10))
 
         app.showRecordSection(0)
         let line = app.element(withPrefix: "clientRecord.timeline.clientSent.")

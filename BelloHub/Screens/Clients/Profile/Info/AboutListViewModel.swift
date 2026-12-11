@@ -1,18 +1,18 @@
 //
-//  ClientKnowledgeViewModel.swift
+//  AboutListViewModel.swift
 //  BelloHub
 //
 
 import Foundation
 import Observation
 
-/// State and actions of "client knowledge" (4.4): the lists she keeps about a client (allergies,
-/// sensitivities, preferences, recurring requests).
-/// Nothing is saved until Done, which goes through the registration gate like every client write (it returns
+/// State and actions of one list of About in its own sheet (CV-SO3, D308; was the pushed 4.4 page): allergies,
+/// sensitivities, preferences or recurring requests. The other lists are read and written back as they are.
+/// Nothing is saved until Save, which goes through the registration gate like every client write (it returns
 /// `updated` and never counts). An entry handed over and not added yet (`pending`) is added by Done rather than lost.
 @MainActor
 @Observable
-final class ClientKnowledgeViewModel {
+final class AboutListViewModel {
     let clientID: UUID
     private(set) var original: Client?
     private(set) var isLoading = true

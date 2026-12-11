@@ -23,11 +23,11 @@ struct HealthDebugRoute: View {
             NavigationStack {
                 switch route {
                 case "formTemplates": FormTemplatesView()
-                case "recordHistory": RecordHistoryView(clientID: UITestSeeding.healthClientID)
+                case "lockedVisit": VisitDetailView(recordID: RecordUITestSeeding.lockedRecordID)
                 case "aiSettings": AISettingsView()
                 case "healthAnswer":
-                    HealthFormAnswerView(
-                        clientID: UITestSeeding.healthClientID, formID: HealthFormUITestSeeding.adultFormID
+                    ClientAnswerView(
+                        clientID: UITestSeeding.healthClientID, answer: .healthForm(HealthFormUITestSeeding.adultFormID)
                     )
                 default: ClientRecordScreen(clientID: UITestSeeding.healthClientID, section: .documents)
                 }

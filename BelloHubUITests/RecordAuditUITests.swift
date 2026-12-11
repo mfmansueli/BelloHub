@@ -38,8 +38,8 @@ final class RecordAuditUITests: XCTestCase {
     }
 
     private func auditHistory(locale: String, largestText: Bool, tag: String) throws {
-        let app = XCUIApplication.launchedOnRecordHistory(locale: locale, largestText: largestText)
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30), "\(tag) history")
+        let app = XCUIApplication.launchedOnLockedVisit(locale: locale, largestText: largestText)
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 30), "\(tag) history")
         try audit(app, "\(tag) history")
         app.swipeUp()
         try audit(app, "\(tag) history, lower half")
@@ -48,7 +48,7 @@ final class RecordAuditUITests: XCTestCase {
 
         app.swipeDown()
         app.swipeDown()
-        app.tapRow("recordHistory.change.\(XCUIApplication.lockedRecordID)", expecting: "recordHistory.correction.form")
+        app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         try audit(app, "\(tag) correction")
         // Save waits for a change (VISIT-2); with one and no reason it still waits, and says so under it (FC-24).
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")

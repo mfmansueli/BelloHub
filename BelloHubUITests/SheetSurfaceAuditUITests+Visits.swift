@@ -249,10 +249,10 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "record-correction", kind: .sheet,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"],
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"],
             ready: "recordHistory.correction.form"
         ) { app in
-            app.tapRow("recordHistory.change.\(ana)", expecting: "recordHistory.correction.form")
+            app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         },
         SheetSurfaceVisit(
             name: "client-merge", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],

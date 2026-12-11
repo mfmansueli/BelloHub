@@ -91,13 +91,8 @@ struct ClientsTabView: View {
                 onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
                 onMerged: { path.removeLast() }, onDeleted: { path = NavigationPath() }
             )
-        case .knowledge(let clientID):
-            ClientKnowledgeView(
-                clientID: clientID, vault: vault, registrar: registration, toasts: toasts,
-                onFinish: { path.removeLast() }
-            )
         case .healthAnswer(let clientID, let formID):
-            HealthFormAnswerView(clientID: clientID, formID: formID)
+            ClientAnswerView(clientID: clientID, answer: .healthForm(formID))
         case .sessionPlan(let clientID, let planID):
             SessionPlanView(clientID: clientID, planID: planID)
         }

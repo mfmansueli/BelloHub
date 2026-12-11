@@ -15,7 +15,7 @@ struct FormsHostPresenter: ViewModifier {
                 switch route {
                 case .page(let formID): FormPageView(formID: formID)
                 case .review(let clientID, let responseID):
-                    FormResponseReviewView(clientID: clientID, responseID: responseID)
+                    ClientAnswerView(clientID: clientID, answer: .form(responseID))
                 case .archived: ArchivedFormsView()
                 case .healthDetail: HealthFormDetailView()
                 case .health: FormTemplatesView()

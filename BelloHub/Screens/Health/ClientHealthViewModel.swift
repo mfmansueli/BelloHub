@@ -189,7 +189,12 @@ final class ClientHealthViewModel {
 
     /// The rows of the shown form, read against the questions of the version it was signed on.
     var answerRows: [HealthAnswerSummary.Row] {
-        guard let form = shownForm, let catalog else { return [] }
+        shownForm.map(rows(of:)) ?? []
+    }
+
+    /// The rows of one form, read against the questions of the version it was signed on.
+    func rows(of form: HealthForm) -> [HealthAnswerSummary.Row] {
+        guard let catalog else { return [] }
         let template = HealthFormTemplateRules.template(forVersion: form.formVersion, in: templates)
         let labels = HealthAnswerSummary.Labels(
             yes: text("health.answer.yes"), no: text("health.answer.no"), none: text("health.answer.none"),
@@ -203,6 +208,22 @@ final class ClientHealthViewModel {
 
     private func text(_ key: LocalizedStringResource) -> String {
         String(localized: key.localized(in: locale))
+    }
+
+    /// "Keep on record" from the answer (CV-RE3): the form's allergies join the record's, written once the vault takes
+    /// them. False when it did not; what she saw stays as it was.
+    func keepAllergies() async -> Bool {
+        guard let repository, var client else { return false }
+        let added = allergiesToKeep
+        guard !added.isEmpty else { return true }
+        client.allergies += added
+        do {
+            _ = try await repository.save(client)
+        } catch {
+            return false
+        }
+        self.client = client
+        return true
     }
 
     // MARK: - Sheets

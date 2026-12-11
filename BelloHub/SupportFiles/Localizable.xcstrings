@@ -94022,7 +94022,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht gespeichert werden. Deine Auswahl ist noch da."
+            "value" : "Speichern fehlgeschlagen. Deine Auswahl ist noch da."
           }
         },
         "en" : {
@@ -105103,6 +105103,96 @@
         }
       }
     },
+    "clientRecord.documents.remind" : {
+      "comment" : "CV-DO1. Record › Documents: action at the end of a waiting link's row; opens the client's chat with the same link again so she can nudge the client. Short verb, one word where the language allows. pt-BR is the canvas word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ذكِّر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erinnern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remind"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Relancer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "याद दिलाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingatkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricorda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembrar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembrar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hatırlat"
+          }
+        }
+      }
+    },
     "clientRecord.documents.reviewDue" : {
       "comment" : "Client record, Documents: amber line at the top when the health form should be asked again. %@ is a date.",
       "extractionState" : "manual",
@@ -106712,7 +106802,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invialo prima della prima visita"
+            "value" : "Invialo prima del primo appuntamento"
           }
         },
         "pt-BR" : {
@@ -117788,7 +117878,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %1$@! Vor %2$@ füllen Sie bitte Ihr Formular aus und unterschreiben die Einwilligung: %3$@"
+            "value" : "Hallo %1$@! Füll bitte vor %2$@ dein Formular aus und unterschreib die Einwilligung: %3$@"
           }
         },
         "en" : {
@@ -117836,7 +117926,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %1$@! Sebelum janji temu (%2$@), mohon isi formulir Anda dan tanda tangani persetujuan: %3$@"
+            "value" : "Halo %1$@! Sebelum janji temu (%2$@), mohon isi formulirmu dan tanda tangani persetujuannya: %3$@"
           }
         },
         "it" : {
@@ -153548,7 +153638,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir profesyonel için"
+            "value" : "Başka bir uzman için"
           }
         }
       }
@@ -220371,6 +220461,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "İmzalanan"
+          }
+        }
+      }
+    },
+    "forms.detail.usage.toUpdate" : {
+      "comment" : "Health form detail (A19-detalhe, #32), Usage row: how many clients' last health form is older than \"Ask again every\" and should be updated. A number follows. pt-BR is the canvas word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بحاجة إلى تحديث"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zu aktualisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To update"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To update"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por actualizar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por actualizar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por actualizar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À mettre à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपडेट करने हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perlu diperbarui"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da aggiornare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para atualizar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para atualizar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Güncellenecek"
           }
         }
       }
@@ -315788,7 +315968,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Qui peut la voir : vous seul"
+            "value" : "Qui peut la voir : vous uniquement"
           }
         },
         "hi" : {

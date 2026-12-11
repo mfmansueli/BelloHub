@@ -27,7 +27,7 @@ extension FormsShotsUITests {
         walkRecord([]) { screen in
             screen.shot(code("A23a-empty"), "clientRecord.documents")
             addDocument(nil, screen)
-            screen.shot(code("F7-empty"), "clientRecord.documents.add.sheet")
+            screen.shot(code("F7-empty"), "clientRecord.documents.sendForm")
         }
     }
 
@@ -37,7 +37,7 @@ extension FormsShotsUITests {
         walkRecord(seeds) { screen in
             screen.shot(code("A23a-signedByLink"), "clientRecord.documents")
             addDocument(nil, screen)
-            screen.shot(code("F7"), "clientRecord.documents.add.sheet")
+            screen.shot(code("F7"), "clientRecord.documents.sendForm")
         }
         let chooser = ["clientMode.choose.list", "clientMode.choose.empty"]
         let doors = [

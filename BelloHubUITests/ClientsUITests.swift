@@ -61,7 +61,7 @@ final class ClientsUITests: XCTestCase {
         app.type("Latex", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the allergy is not a chosen chip again")
-        app.tapButton("clientKnowledge.doneButton")
+        app.tapButton("clientKnowledge.saveButton")
         app.showRecordSection(0)
         let important = app.element("clientProfile.summary.important")
         XCTAssertTrue(important.waitToExist(timeout: 5), "no allergy warning on the profile")

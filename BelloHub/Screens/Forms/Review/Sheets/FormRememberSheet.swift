@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// "Always remember": which answer, which of her fields, and what the field will say. A field whose type does not take
-/// the answer is dimmed with the reason; with no field yet she makes one here and comes back. Nothing changes before
-/// the button, and the field and its trail are written together or not at all.
+/// "Keep on record" from one of her forms (CV-RE3, D307): which answer, which of her fields, and what the field will
+/// say. A field whose type does not take the answer is dimmed with the reason; with no field yet she makes one here and
+/// comes back. Nothing changes before Save in the corner (D271), and the field and its trail are written together or
+/// not at all. The same title, mist and corner as the health form's and the visit's (`KeepOnRecordSheet`).
 struct FormRememberSheet: View {
     let viewModel: FormResponseReviewViewModel
     let words: FormReviewContent.Words
@@ -40,6 +41,13 @@ struct FormRememberSheet: View {
                                 row: field, value: $value, now: nowText(field), source: sourceText
                             ) { showsSource = true }
                         }
+                        if !canConfirm, selectedField?.entry != nil, !hasTyped {
+                            Text("formRemember.unchanged")
+                                .font(Typography.footnote)
+                                .foregroundStyle(Palette.ink2)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("formRemember.unchanged")
+                        }
                         if let failure = viewModel.fieldFailure {
                             FormRememberFailureNotice(failure: failure, firstName: firstName).id(Self.failureAnchor)
                         }
@@ -57,9 +65,8 @@ struct FormRememberSheet: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) { bar }
             .onClientMist(viewModel.client?.id)
-            .navigationTitle(Text("formRemember.title"))
+            .navigationTitle(Text("keepOnRecord.title"))
             .navigationSubtitle(Text(LocalizedStringResource("formRemember.about", defaultValue: "About \(firstName)")))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: $showsSource) { source }
@@ -69,6 +76,11 @@ struct FormRememberSheet: View {
                         .accessibilityIdentifier("formRemember.close")
                         .keyboardShortcut(.cancelAction)
                         .modifier(discard(.close))
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    ToolbarConfirmButton(title: confirmTitle, action: confirm)
+                        .disabled(!canConfirm || viewModel.isSaving)
+                        .accessibilityIdentifier("formRemember.confirm")
                 }
             }
         }
@@ -186,28 +198,7 @@ struct FormRememberSheet: View {
     }
 
     private var confirmTitle: Text {
-        viewModel.fieldFailure == .notSaved ? Text("formSend.tryAgain") : Text("formRemember.title")
-    }
-
-    /// The one action, in the bar of every step of the path; why it is off is said over it.
-    private var bar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                if !canConfirm, selectedField?.entry != nil, !hasTyped {
-                    Text("formRemember.unchanged")
-                        .font(Typography.footnote)
-                        .foregroundStyle(Palette.ink2)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("formRemember.unchanged")
-                }
-                Button(action: confirm) { confirmTitle }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isSaving)
-                    .disabled(!canConfirm && !viewModel.isSaving)
-                    .accessibilityIdentifier("formRemember.confirm")
-            }
-        }
+        viewModel.fieldFailure == .notSaved ? Text("formSend.tryAgain") : Text("common.save")
     }
 
     // MARK: - Choosing

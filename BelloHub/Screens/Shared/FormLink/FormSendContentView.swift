@@ -48,11 +48,9 @@ struct FormSendContentView<NewForm: View>: View {
                     if answer.isConsent {
                         ConsentCopyScreen(clientID: answer.clientID, consentID: answer.answerID)
                     } else if answer.isHealth {
-                        HealthFormAnswerView(clientID: answer.clientID, formID: answer.answerID)
+                        ClientAnswerView(clientID: answer.clientID, answer: .healthForm(answer.answerID))
                     } else {
-                        FormResponseReviewView(
-                            clientID: answer.clientID, responseID: answer.answerID, offersAbout: false
-                        )
+                        ClientAnswerView(clientID: answer.clientID, answer: .form(answer.answerID), offersAbout: false)
                     }
                 }
                 .navigationDestination(item: $fix) { fix in

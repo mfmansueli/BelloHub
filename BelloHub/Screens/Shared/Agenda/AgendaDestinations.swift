@@ -31,10 +31,10 @@ extension View {
         switch route {
         case .waitlist: WaitlistView()
         case .sendQueue: SendQueueView()
-        case .healthAnswer(let clientID, let formID): HealthFormAnswerView(clientID: clientID, formID: formID)
+        case .healthAnswer(let clientID, let formID): ClientAnswerView(clientID: clientID, answer: .healthForm(formID))
         case .clientRecord(let clientID): ClientRecordScreen(clientID: clientID)
         case .formResponse(let clientID, let responseID):
-            FormResponseReviewView(clientID: clientID, responseID: responseID)
+            ClientAnswerView(clientID: clientID, answer: .form(responseID))
         case .consentCopy(let clientID, let consentID): ConsentCopyScreen(clientID: clientID, consentID: consentID)
         default: EmptyView()
         }

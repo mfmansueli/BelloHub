@@ -9,13 +9,13 @@ extension XCUIApplication {
     /// The record the seed locked two days ago (`RecordUITestSeeding.lockedRecordID`).
     static let lockedRecordID = "C0FFEE00-0000-4000-8000-00000000A001"
 
-    /// Launches on the record history (4.7) of the seeded client Ana Costa, with `-uiRecords`: one locked record with a
-    /// correction, one open record and one incident.
+    /// Launches on the locked visit's details of the seeded client Ana Costa, with `-uiRecords`: one locked record
+    /// with a correction, one open record and one incident.
     @MainActor
-    static func launchedOnRecordHistory(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {
+    static func launchedOnLockedVisit(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {
         launchedForUITests(
             locale: locale, largestText: largestText,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"]
         )
     }
 

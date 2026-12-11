@@ -112,7 +112,7 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.export")
             screen.shot("FC-29", "exportRecord.form")
-            screen.segment("exportRecord.audience", 1)
+            screen.tap("exportRecord.audience.healthProfessional")
             screen.shot("FC-30", "exportRecord.notesToggle")
             screen.tap("exportRecord.exportButton")
             screen.shot("FC-31", "exportRecord.ready", timeout: 20)
@@ -154,10 +154,10 @@ extension PrototypeShotsUITests {
     }
 
     func walkCorrection() {
-        let route = ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
+        let route = ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"]
         walk(route) { screen in
-            screen.shot("FC-23", "recordHistory.overview", timeout: 30)
-            screen.tap("recordHistory.change.\(XCUIApplication.lockedRecordID)")
+            screen.shot("FC-23", "visitDetail.overview", timeout: 30)
+            screen.tap("visitDetail.completeButton")
             screen.shot("FC-24", "recordHistory.correction.form")
             screen.type(" Sem ardência.", "recordHistory.correction.newValueField")
             screen.app.dismissKeyboard()

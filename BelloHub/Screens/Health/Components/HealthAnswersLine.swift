@@ -11,18 +11,22 @@ import SwiftUI
 struct HealthAnswersLine: View {
     let viewModel: ClientHealthViewModel
     let form: HealthForm
+    /// The answers shown before "See all" (F16); nil shows every one.
+    var limit: Int?
     @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            let rows = viewModel.answerRows
+            let all = viewModel.answerRows
+            let rows = limit.map { Array(all.prefix($0)) } ?? all
             ForEach(rows) { row in
                 HealthAnswerRow(
                     name: row.name, value: row.value, isAnswered: row.isAnswered,
-                    isLast: !form.isForMinor && row.id == rows.last?.id, identifier: "healthAnswer.answer.\(row.key)"
+                    isLast: (!form.isForMinor || limit != nil) && row.id == rows.last?.id,
+                    identifier: "healthAnswer.answer.\(row.key)"
                 )
             }
-            if form.isForMinor {
+            if form.isForMinor, limit == nil {
                 let name = form.minorName ?? ""
                 HealthAnswerRow(
                     name: text("health.minor.name"), value: name, isAnswered: !name.isEmpty, isLast: true,

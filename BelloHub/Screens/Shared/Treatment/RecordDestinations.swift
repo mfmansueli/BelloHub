@@ -10,10 +10,9 @@ extension View {
     func recordDestinations() -> some View {
         navigationDestination(for: RecordRoute.self) { route in
             switch route {
-            case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
             case .formResponse(let clientID, let responseID):
-                FormResponseReviewView(clientID: clientID, responseID: responseID)
+                ClientAnswerView(clientID: clientID, answer: .form(responseID))
             }
         }
     }
@@ -23,10 +22,9 @@ extension View {
     func recordDestination(item: Binding<RecordRoute?>) -> some View {
         navigationDestination(item: item) { route in
             switch route {
-            case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
             case .formResponse(let clientID, let responseID):
-                FormResponseReviewView(clientID: clientID, responseID: responseID)
+                ClientAnswerView(clientID: clientID, answer: .form(responseID))
             }
         }
     }

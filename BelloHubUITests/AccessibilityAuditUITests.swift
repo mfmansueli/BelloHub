@@ -177,9 +177,9 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func walkRecordHistory(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(
             locale: locale, largestText: largestText,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"]
         )
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30), "\(tag) record history")
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 30), "\(tag) record history")
         try audit(app, "\(tag) record history")
         app.swipeUp()
         try audit(app, "\(tag) record history, lower half")

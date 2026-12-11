@@ -83,10 +83,10 @@ final class VisitShotsUITests: XCTestCase {
 
     func testCorrectionAndReactionShots() {
         for combo in combos {
-            let app = launch(combo, ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"])
+            let app = launch(combo, ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"])
             let locked = XCUIApplication.lockedRecordID
-            if app.element("recordHistory.overview").waitToExist(timeout: 30) {
-                app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
+            if app.element("visitDetail.overview").waitToExist(timeout: 30) {
+                app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
                 if app.element("recordHistory.correction.form").waitToExist(timeout: 10) {
                     shot("7-correction", combo)
                     app.typeIntoNote(" Calmer.", identifier: "recordHistory.correction.newValueField")

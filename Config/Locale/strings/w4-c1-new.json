@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "clientRecord.documents.remind",
+   "CV-DO1. Record › Documents: action at the end of a waiting link's row; opens the client's chat with the same link again so she can nudge the client. Short verb, one word where the language allows. pt-BR is the canvas word.",
+   "Remind",
+   "Lembrar",
+   "Lembrar",
+   "Recordar",
+   "Recordar",
+   "Ricorda",
+   "Relancer",
+   "Erinnern",
+   "Hatırlat",
+   "Ingatkan",
+   "याद दिलाएँ",
+   "ذكِّر"
+  ],
+  [
+   "forms.detail.usage.toUpdate",
+   "Health form detail (A19-detalhe, #32), Usage row: how many clients' last health form is older than \"Ask again every\" and should be updated. A number follows. pt-BR is the canvas word.",
+   "To update",
+   "Para atualizar",
+   "Para atualizar",
+   "Por actualizar",
+   "Por actualizar",
+   "Da aggiornare",
+   "À mettre à jour",
+   "Zu aktualisieren",
+   "Güncellenecek",
+   "Perlu diperbarui",
+   "अपडेट करने हैं",
+   "بحاجة إلى تحديث"
+  ]
+ ]
+}

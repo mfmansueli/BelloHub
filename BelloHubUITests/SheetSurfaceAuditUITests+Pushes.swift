@@ -39,8 +39,8 @@ extension SheetSurfaceAuditUITests {
         ) { _ in },
         SheetSurfaceVisit(
             name: "push-record-history", kind: .push,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"],
-            ready: "recordHistory.change.\(ana)"
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"],
+            ready: "visitDetail.completeButton"
         ) { _ in },
         SheetSurfaceVisit(
             name: "push-appointment", kind: .push, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],

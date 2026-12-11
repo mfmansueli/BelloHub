@@ -24,7 +24,7 @@ struct ExportRecordContentView: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(viewModel.client?.id)
                 .navigationTitle(Text("exportRecord.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -100,17 +100,31 @@ struct ExportRecordContentView: View {
         .safeAreaInset(edge: .bottom) { exportBar }
     }
 
+    /// "For whom" as a checked list with the line that says what each copy carries (CV-DO8, D274).
     private var audience: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            SegmentedChoiceRow(
-                title: "exportRecord.audience",
-                selection: Binding(get: { viewModel.options.audience }, set: viewModel.setAudience),
-                options: ExportAudience.allCases, label: { $0.title.resolved(in: locale) },
-                identifier: "exportRecord.audience", titleStyle: .menuOnly
+            SectionHeader("exportRecord.forWhom", placement: .inline)
+            InlineChoiceList(
+                options: ExportAudience.allCases, isSelected: { viewModel.options.audience == $0 },
+                title: { audienceTitle($0) }, subtitle: { audienceDetail($0) },
+                identifier: { "exportRecord.audience.\($0.rawValue)" }, onSelect: viewModel.setAudience
             )
-            Text(viewModel.options.audience == .client
-                ? "exportRecord.audience.clientHint" : "exportRecord.audience.doctorHint")
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+        }
+    }
+
+    private func audienceTitle(_ audience: ExportAudience) -> Text {
+        switch audience {
+        case .client:
+            let name = BidiIsolate.wrap(viewModel.client?.firstName ?? "")
+            return Text(LocalizedStringResource("exportRecord.forClient", defaultValue: "For \(name)"))
+        case .healthProfessional: return Text("exportRecord.forProfessional")
+        }
+    }
+
+    private func audienceDetail(_ audience: ExportAudience) -> Text {
+        switch audience {
+        case .client: Text("exportRecord.forClient.subtitle")
+        case .healthProfessional: Text("exportRecord.forProfessional.subtitle")
         }
     }
 
@@ -151,7 +165,7 @@ struct ExportRecordContentView: View {
 
     private var includes: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            SectionHeader("exportRecord.include", placement: .inline)
+            SectionHeader("exportRecord.included", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 toggle(
                     "exportRecord.health", "exportRecord.health.detail", id: "health",

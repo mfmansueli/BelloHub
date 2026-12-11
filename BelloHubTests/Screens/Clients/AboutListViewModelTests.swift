@@ -1,5 +1,5 @@
 //
-//  ClientKnowledgeViewModelTests.swift
+//  AboutListViewModelTests.swift
 //  BelloHubTests
 //
 
@@ -8,8 +8,8 @@ import Foundation
 import Testing
 
 @MainActor
-@Suite("ClientKnowledgeViewModel", .serialized)
-struct ClientKnowledgeViewModelTests {
+@Suite("AboutListViewModel", .serialized)
+struct AboutListViewModelTests {
     private func makeClient() -> Client {
         var client = makeListedClient(name: "Ana Costa", importantNote: "Sensitive skin")
         client.sensitivities = ["Cheeks", "Eyes"]
@@ -20,10 +20,10 @@ struct ClientKnowledgeViewModelTests {
 
     private func loadedModel(
         _ world: ClientsWorld, registrar: any ClientRegistering, client: Client? = nil
-    ) async throws -> (ClientKnowledgeViewModel, Client) {
+    ) async throws -> (AboutListViewModel, Client) {
         let client = client ?? makeClient()
         try await world.repository.save(client)
-        let model = ClientKnowledgeViewModel(clientID: client.id, registrar: registrar, vault: world.vault)
+        let model = AboutListViewModel(clientID: client.id, registrar: registrar, vault: world.vault)
         await model.load()
         return (model, client)
     }
@@ -227,7 +227,7 @@ struct ClientKnowledgeViewModelTests {
     @Test("A client who is gone is said to be gone")
     func missing() async throws {
         let world = try await ClientsWorld.make()
-        let model = ClientKnowledgeViewModel(clientID: UUID(), registrar: FakeClientRegistrar(), vault: world.vault)
+        let model = AboutListViewModel(clientID: UUID(), registrar: FakeClientRegistrar(), vault: world.vault)
 
         await model.load()
 
@@ -237,7 +237,7 @@ struct ClientKnowledgeViewModelTests {
     @Test("A vault that cannot be opened is an error that can be retried")
     func unavailable() async {
         let (vault, _) = ClientsWorld.unavailable()
-        let model = ClientKnowledgeViewModel(clientID: UUID(), registrar: FakeClientRegistrar(), vault: vault)
+        let model = AboutListViewModel(clientID: UUID(), registrar: FakeClientRegistrar(), vault: vault)
 
         await model.load()
 

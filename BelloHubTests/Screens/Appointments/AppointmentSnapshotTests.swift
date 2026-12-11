@@ -190,13 +190,6 @@ struct AppointmentSnapshotTests {
                 Self.beforeVisitSection(BeforeVisitSummary(important: .nothing), context)
             }
             .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
-            .state("top of the visit form") { context in
-                AboutClientHeader(
-                    name: "Maria Aparecida dos Santos", firstName: "Maria", summary: full, onOpen: {},
-                    pills: { Text(verbatim: "Glow facial").font(Typography.metaStrong) }
-                )
-                .environment(\.locale, context.locale)
-            }
             .sweep()
     }
 
