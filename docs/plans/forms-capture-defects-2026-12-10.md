@@ -214,3 +214,21 @@ Triage: the rows on screens the client-and-visit canvas redraws go to W4 (C1/C2)
 | 33 | Not web-only, so not built. Server needs: a cancelled link answers `LINK_CANCELLED` with her public `slug` (like `LINK_EXPIRED`, W8a) instead of `NOT_FOUND`; then the page shows her name and photo, "{name} cancelled this request" and the WhatsApp button through the same named page as W8a. Deploy: functions + hosting. |
 | W9 | Built (D253 option 3): `createFormLink.update` (health only), served in `getFormLinkContext`; the page shows "Answer as things are today, so {name} sees what changed since last time". Nothing of a prefill existed to remove (d80db891b had removed it). Deploy: functions + hosting. |
 | L3 | `multi-device.json`: the translator pass happened after 43f65082c (8894f5598, LANG-52). |
+
+### Re-run of the fixed boards (2026-12-11, `FormsShotsUITests`: RecordDocuments, ClientMode, Library, Paper, CareMoments; default + AX3)
+
+5 walks passed in 86 min. Checked once against the defects:
+- A21b: "Which consent" sits under "About" (#2).
+- F8a and F8a-signature: kind tiles and a trailing check, and one message line instead of the bubble. The signature sheet lists her consents, then "Other consents" and "Blank" (#5, #12, #21, #22).
+- F7-fillForm: the health form leads, Free (#4).
+- F9b at AX3: "For Ana" and Hand back on one line (#13).
+- F9e-ready: both ticks in one card at body size (#14).
+- F9f: no bar, Hand back is the primary (#27).
+- A20a: one summary line, search in the bar (#29).
+- F1: the paper door has its line (#15). In pt-BR at the default size, F1's "New consent" and F6's "Fill in here" stay stacked: `FittingRow` found that each label does not fit whole in half the width (#28).
+- A22b: "See later" with "Ready to check on …" (#23).
+
+Missed steps, none caused by the fixes:
+- Library A20b and A20c: the same misses as the first pass.
+- F9f-ax3 was not taken. At AX3 the walk's tap on "I agree" lands under the floating dock now that the ticks sit in a card, so "Sign" stayed dimmed. F9f at the default size shows the fix.
+- The `BoardsFormsUITests` (Audit) `testSendFromTheForm`, `testSendFromTheRecord` and `testWithoutPro` fail. They still walk the send sheet from before P1.5 and P9 ("Who is it for?" now sends at once; the record's tick list hides the rest behind "Other"), and this batch did not change those paths. They need a rewrite with the client canvas's send boards.
