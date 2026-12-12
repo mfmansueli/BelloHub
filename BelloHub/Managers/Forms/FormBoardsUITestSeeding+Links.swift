@@ -31,7 +31,7 @@ extension FormBoardsUITestSeeding {
             ),
             at: now.addingTimeInterval(-2 * hour)
         )
-        // And one that expired two days ago with nothing back (Waiting's only chip, "Expired").
+        // And one that expired two days ago with nothing back (the Waiting row says when it expired, with Resend).
         let marinaExpired = FormLinkRules.shared(
             link(407, 1, now.addingTimeInterval(-32 * day), form: LinkedForm(id: id(130), title: "Hábitos das unhas")),
             via: .whatsApp, now: now.addingTimeInterval(-32 * day)
