@@ -25,7 +25,11 @@ struct DocumentDetailFacts: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             ListCard(dividerInset: Spacing.md) {
                 ForEach(rows, id: \.key) { row in
-                    LabeledValueRow(label: Text(row.label)) { Text(verbatim: row.value) }
+                    // A value can be one long word (de "Behandlungseinwilligung" is wider than the line at AX3):
+                    // it takes the largest size in which that word fits whole.
+                    LabeledValueRow(label: Text(row.label)) {
+                        WordFitTitle(text: row.value, fonts: [Typography.body], isHeader: false)
+                    }
                 }
             }
             if case .patchTest(let test) = detail, test.result == .reaction {
