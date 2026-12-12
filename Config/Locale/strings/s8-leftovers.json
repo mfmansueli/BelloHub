@@ -24,8 +24,6 @@
    "Kunci formulir halamanmu tidak cocok dengan iPhone ini, jadi publikasi dihentikan. Coba lagi; jika muncul lagi, hubungi dukungan.",
    "आपके पेज की फ़ॉर्म कुंजी इस iPhone से मेल नहीं खाती, इसलिए पब्लिश करना रुक गया। फिर से कोशिश करें; यह संदेश फिर आए तो सपोर्ट से संपर्क करें।",
    "مفتاح النموذج في صفحتك لا يطابق مفتاح هذا iPhone، لذلك توقف النشر. يُرجى المحاولة مرة أخرى؛ وإذا تكرر ذلك، يمكن التواصل مع الدعم."],
-  ["privacy.inboxKey.title", "Privacy screen row: the key her clients' health forms are sealed to.",
-   "Booking form key", "Chave do formulário de agendamento", "Chave do formulário de marcação", "Llave del formulario de reserva", "Clave del formulario de reserva", "Chiave del modulo di prenotazione", "Clé du formulaire de réservation", "Schlüssel des Buchungsformulars", "Randevu formu anahtarı", "Kunci formulir pemesanan", "बुकिंग फ़ॉर्म कुंजी", "مفتاح نموذج الحجز"],
   ["privacy.inboxKey.subtitle", "Privacy screen: %@ is the key id; the web form footer shows the same code.",
    "Form key %@. Your booking form shows the same code at the bottom.",
    "Chave do formulário %@. Seu formulário de agendamento mostra o mesmo código no rodapé.",

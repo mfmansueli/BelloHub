@@ -687,38 +687,6 @@
    "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إيقاف الحقل."
   ],
   [
-   "recordField.tab.client.line",
-   "Record fields, the line under the two tabs while \"About the client\" is open: when it is filled in and where it shows.",
-   "You fill it in once. Shows in About, on the record.",
-   "Você preenche uma vez. Aparece em Sobre, na ficha.",
-   "Preenche-se uma vez. Aparece em Sobre, na ficha.",
-   "Lo llenas una vez. Aparece en Sobre, en la ficha.",
-   "Lo rellenas una vez. Aparece en Sobre, en la ficha.",
-   "Lo compili una volta. Compare in Info, nella scheda.",
-   "À remplir une fois. S’affiche dans Infos, dans le dossier.",
-   "Du füllst es einmal aus. Steht unter Infos in der Akte.",
-   "Bir kez doldurursunuz. Dosyada Hakkında bölümünde görünür.",
-   "Diisi sekali. Tampil di Tentang, pada berkas.",
-   "एक बार भरा जाता है। रिकॉर्ड की “जानकारी” में दिखता है।",
-   "يُعبّأ مرة واحدة. يظهر في «المعلومات» ضمن السجل."
-  ],
-  [
-   "recordField.tab.visit.line",
-   "Record fields, the line under the two tabs while \"Each visit\" is open.",
-   "You fill it in each time. Shows in History.",
-   "Você preenche em cada dia. Aparece no Histórico.",
-   "Preenche-se em cada dia. Aparece no Histórico.",
-   "Lo llenas cada vez. Aparece en el Historial.",
-   "Lo rellenas cada vez. Aparece en el Historial.",
-   "Lo compili ogni volta. Compare nello Storico.",
-   "À remplir à chaque fois. S’affiche dans l’Historique.",
-   "Du füllst es jedes Mal aus. Erscheint im Verlauf.",
-   "Her seferinde doldurursunuz. Geçmiş’te görünür.",
-   "Diisi setiap kali. Tampil di Riwayat.",
-   "हर बार भरा जाता है। इतिहास में दिखता है।",
-   "يُعبّأ في كل مرة. يظهر في «السجل»."
-  ],
-  [
    "rememberAlways.done",
    "After one tap: the line is in About. %@ is the first name.",
    "It's now in About %@.",
