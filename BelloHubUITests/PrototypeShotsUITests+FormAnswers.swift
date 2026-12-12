@@ -52,7 +52,7 @@ extension PrototypeShotsUITests {
             screen.app.bringIntoView(remember, clearOf: screen.app.buttons["formReview.finish"])
             screen.strayed()
             screen.shot("FO-21", remember, named: "formReview.remember")
-            screen.tap("formReview.finish")
+            // Opening the answer already reviewed it (D231): there is no Finish to tap, FO-30 is the page as it stays.
             screen.waits("formReview.header")
             screen.app.scrollToTop(limit: 3)
             screen.shot("FO-30", "formReview.header")
