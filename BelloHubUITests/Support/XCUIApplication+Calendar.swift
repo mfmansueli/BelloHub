@@ -205,6 +205,15 @@ extension XCUIApplication {
         let first = descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "reschedule.slot.")).firstMatch
         if !first.waitToExist(timeout: timeout) { _ = scrollUntilExists(first) }
-        return chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+        var others = chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+        // Her own day can hold no other free time (a day off keeps only the visit's): the next offered day has some.
+        if others.isEmpty, let day = chips(prefix: "reschedule.day.").first(where: { !$0.isSelected }) {
+            day.tap()
+            let slot = buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND selected == NO",
+                                                    "reschedule.slot.")).firstMatch
+            _ = slot.waitToExist(timeout: timeout)
+            others = chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+        }
+        return others
     }
 }
