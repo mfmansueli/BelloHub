@@ -160,6 +160,8 @@ final class DeviceApprovalService {
     /// Signed out: everything of hers leaves memory, the new device's request too.
     func stopListening() {
         stopAsking()
+        // Signed out or deleted: no kept join outlives the session (checklist 2 and 8).
+        try? secrets.savePendingJoins([])
         userID = nil
         incoming = nil
         step = .review

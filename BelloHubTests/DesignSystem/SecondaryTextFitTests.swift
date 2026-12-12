@@ -26,7 +26,7 @@ struct SecondaryTextFitTests {
     static let oneLineKeys = [
         "availability.subtitle", "blockTime.intro",
         "bookingSettings.preview.subtitle",
-        "clientMerge.conflicts.intro",
+        "clientMerge.conflicts.intro", "recoveryKey.use.message",
         "clientMessage.subtitle.noNumber", "credentials.subtitle", "export.delivery.subtitle", "exportRecord.intro",
         "formTemplates.askHelp", "forms.archived.intro", "import.mapping.subtitle",
         "import.intro", "incident.intro", "formImport.source.intro",

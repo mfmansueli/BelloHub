@@ -351,38 +351,6 @@
    "يمكن المحاولة مرة أخرى أو استخدام رمز المرور."
   ],
   [
-   "locked.error.keyMissing.title",
-   "Locked screen: this phone has no key.",
-   "No key on this iPhone",
-   "Sem chave neste iPhone",
-   "Sem chave neste iPhone",
-   "Sin llave en este iPhone",
-   "Sin clave en este iPhone",
-   "Nessuna chiave su questo iPhone",
-   "Aucune clé sur cet iPhone",
-   "Kein Schlüssel auf diesem iPhone",
-   "Bu iPhone'da anahtar yok",
-   "Tidak ada kunci di iPhone ini",
-   "इस iPhone पर कुंजी नहीं है",
-   "لا يوجد مفتاح على هذا iPhone"
-  ],
-  [
-   "locked.error.keyMissing.message",
-   "Locked screen: this phone has no key. The restore screen arrives in S10.",
-   "It usually comes from iCloud Keychain within a few minutes.",
-   "Ela costuma chegar das Chaves do iCloud em poucos minutos.",
-   "Costuma chegar do Porta-chaves em iCloud em poucos minutos.",
-   "Suele llegar del Llavero de iCloud en unos minutos.",
-   "Suele llegar del Llavero de iCloud en unos minutos.",
-   "Di solito arriva dal Portachiavi iCloud in pochi minuti.",
-   "Elle arrive en général du trousseau iCloud en quelques minutes.",
-   "Er kommt meist innerhalb weniger Minuten aus dem iCloud-Schlüsselbund.",
-   "Genellikle birkaç dakika içinde iCloud Anahtar Zinciri’nden gelir.",
-   "Biasanya kunci datang dari Rantai Kunci iCloud dalam beberapa menit.",
-   "यह आम तौर पर कुछ मिनटों में iCloud कीचेन से आ जाती है।",
-   "يصل المفتاح عادةً من سلسلة مفاتيح iCloud خلال بضع دقائق."
-  ],
-  [
    "more.lockNow",
    "More screen row.",
    "Lock now",

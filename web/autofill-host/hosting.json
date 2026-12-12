@@ -1,0 +1,43 @@
+{
+  "//": "W6 (D349a, security notes section 9): the AutoFill-only host keys.bellohub.app. It serves the apple-app-site-association file and nothing else (no page, no form, no script), so no password field can ever be offered her recovery key. A fragment like web/hosting.json: the coordinator adds it as its own Firebase Hosting site when the owner adds the DNS record (docs/plans/owner-final-session-2026-12.md).",
+  "hosting": {
+    "site": "bellohub-keys",
+    "public": "web/autofill-host",
+    "ignore": [
+      "hosting.json"
+    ],
+    "headers": [
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+          },
+          {
+            "key": "Strict-Transport-Security",
+            "value": "max-age=63072000; includeSubDomains; preload"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          }
+        ]
+      }
+    ],
+    "rewrites": []
+  }
+}

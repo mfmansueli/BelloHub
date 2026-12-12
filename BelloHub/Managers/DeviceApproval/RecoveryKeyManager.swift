@@ -18,6 +18,9 @@ final class RecoveryKeyManager {
 
     /// When she saved it on this account (nil: never, as far as this iPhone knows).
     private(set) var savedAt: Date?
+    /// The user name of the key saved from this install, kept in memory past the account deletion's wipe of her
+    /// defaults, so the last screen can still offer to remove it (checklist 8).
+    private(set) var savedAccount: String?
     private(set) var isSaving = false
 
     @ObservationIgnored private let saver: any RecoveryKeySaving
@@ -41,6 +44,7 @@ final class RecoveryKeyManager {
     func startListening(userId: String) {
         userID = userId
         savedAt = defaults.object(forKey: key(DefaultsKey.recoveryKeySavedAt)) as? Date
+        savedAccount = defaults.string(forKey: key(DefaultsKey.recoveryKeyAccount)) ?? savedAccount
     }
 
     func stopListening() {
@@ -75,6 +79,7 @@ final class RecoveryKeyManager {
         savedAt = date
         defaults.set(date, forKey: key(DefaultsKey.recoveryKeySavedAt))
         defaults.set(accountName, forKey: key(DefaultsKey.recoveryKeyAccount))
+        savedAccount = accountName
         answerOffer()
         return true
     }
@@ -82,9 +87,10 @@ final class RecoveryKeyManager {
     /// Account deletion (security checklist 8): asks the system to remove the saved key. False when it could not
     /// (she declined, or it was never saved here): the last screen then tells her to delete it in Passwords.
     func removeSavedKey() async -> Bool {
-        guard let account = defaults.string(forKey: key(DefaultsKey.recoveryKeyAccount)) else { return false }
+        guard let account = savedAccount else { return false }
         do {
             try await saver.remove(account: account)
+            savedAccount = nil
             return true
         } catch {
             return false
