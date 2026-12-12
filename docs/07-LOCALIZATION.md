@@ -1725,6 +1725,77 @@ from the English, pt-PT *você*, es *clienta* and Arabic *العميلة / هل 
   note's drafts in `more-b.json` (`visitForm.note.live`, and `visitForm.notes.live`, a copy of `note.appearsIn.visit`)
   are for that track's pass.
 
+### 4.32 Devices and the key: multi-device step 6, native pass (LANG-64, translator, decided 2026-12-12)
+
+The eleven authored localizations of `docs/plans/md-step6-strings-draft.json` (126 rows, K2-K23 and the server
+answers; English master by the copywriter, why per group in `docs/plans/md-step6-copy-notes.md`). Numbered after §4.27
+to §4.31, which live on the W3-W6 branches. es-419 and en-GB are derived when the rows reach the catalog; the es-MX
+words below were chosen to read across Latin America (*llave*, *quitar*, *Encontrar*).
+
+- **Records are the client record**, as in `locked.*`: pt *fichas*, es *fichas*, it *schede*, fr *dossiers*, de *Akten*,
+  tr *müşteri dosyaları* (bare *dosyalar* only after the word was said), id *berkas klien*, hi *रिकॉर्ड*, ar *السجلات*. The
+  one exception is K3's count (`deviceAccess.allHere.message`, "91 clients, 340 records"): more records than clients
+  means one per visit, so it takes the treatment-record term (pt-BR *registros*, pt-PT *registos*, it *schede
+  trattamento*, fr *fiches de soin*, de *Einträge*, tr *uygulama kaydı*, id *catatan perawatan*, hi *ट्रीटमेंट रिकॉर्ड*, ar
+  *سجلات الجلسات*). If W6 counts client records there instead, the client-record word goes back in.
+- **The key**: pt *chave*, **es-MX *llave*** (every vault-key string already says it), es *clave*, it *chiave*, fr *clé*,
+  de *Schlüssel*, tr *anahtar*, id *kunci*, hi *कुंजी*, ar *مفتاح*. **The recovery key** (new glossary row "recovery key"; the
+  12-word "backup key" row stays only as retired, for the legal texts that still name it, D203) is that same key saved
+  as a password, so es-MX keeps *llave de recuperación*; pt *chave de recuperação*, es *clave de recuperación*, it *chiave di recupero*, fr *clé de secours*, de
+  *Wiederherstellungsschlüssel*, tr *kurtarma anahtarı*, id *kunci pemulihan*, hi *रिकवरी कुंजी*, ar *مفتاح الاسترداد*. These
+  match the names Apple gives its own Apple Account recovery key except in pt-BR (Apple: *Chave Reserva*), es-MX and
+  es-419 (Apple: *clave*) and hi (Apple: *रिकवरी-की*), where the app keeps its own key word (*chave*, *llave*, *कुंजी*) so
+  "your key" and "recovery key" read as one thing. The
+  K11 offer title, which only has to say "spare", uses each language's spare-key words (pt-BR *chave reserva*, pt-PT
+  *chave de reserva*, es-MX *llave de repuesto*, de *Ersatzschlüssel*, ar *مفتاح احتياطي*).
+- **Apple's names, as iOS 27.0 writes them** (simulator runtime: Passwords.app, FindingUI.app, AppleAccountUI): Passwords
+  is *Senhas, Palavras-passe, Contraseñas, Password, Mots de passe, Passwörter, Parolalar, Kata Sandi, पासवर्ड, كلمات السر*;
+  Find My is pt-BR and es *Buscar*, pt-PT and es-MX *Encontrar*, *Dov’è, Localiser, Wo ist?, Bul, Lacak*, hi *Find My*, ar
+  *تحديد الموقع*. Find My always goes with the app word (*o app Buscar*, *la app Encontrar*, *l’app Localiser*, *Bul
+  uygulaması*), because the bare name is also a verb. de quotes app names („Passwörter“, „Wo ist?“), hi and ar quote them
+  inside a sentence (“पासवर्ड”, «كلمات السر»), as LANG-31 does for Photos. pt-PT writes *Palavras-passe* with the plain
+  hyphen (iOS uses a non-breaking one). iCloud Keychain, Apple Account and Sign in with Apple keep their shipped words.
+- **Approve** a device is pt *aprovar*, es *aprobar*, it *approvare*, fr *approuver*, de ***freigeben*** (*Mit Face ID
+  freigeben*, the banking-app idiom), tr *onaylamak*, id *menyetujui*, hi *मंज़ूरी देना*, ar *الموافقة*; never the booking
+  request's de *Zusagen* or fr *Accepter*. id waits with *Menunggu disetujui*, not *persetujuan*, which is the consent
+  noun. The four buttons copy `locked.unlock.*` with the verb swapped (pt-BR *Aprovar com código*, id *kode sandi*).
+  **Remove** a device is es *quitar*, fr *retirer*, id *keluarkan*, ar *إزالة*, so it never reads as delete (*eliminar,
+  supprimer, hapus, حذف*): nothing of hers is deleted.
+- **A model name in `%@`**: no article that has to agree with it. it and fr would need *l’* before iPhone or iPad, so
+  they say *Il dispositivo %@*, *L’appareil %@*, *il tuo %@*, *votre %@*; de says *Das Gerät %@* (*der Mac*); tr never
+  adds a case suffix to the placeholder (vowel harmony is unknown), so a noun carries it (*%@ cihazınızda*, *%@ cihazı*);
+  ar puts *جهازك* before it. The list in `deviceAccess.approve.message` ("iPhone 15 Pro or iPhone 13") must be joined in
+  the app with a disjunctive `ListFormatter` in the device's language, never by the server in English.
+- **Relative times and durations** (`asked`, `approvedBy`, `lastOpened`, `rateLimited`) are placed so the formatter's own
+  phrase reads right: pt *há 3 semanas*, de *vor 3 Wochen* and *Von deinem %2$@ %1$@ freigegeben* (so *heute* stays
+  mid-sentence), tr *%2$@ cihazınız %1$@ onayladı* and *%@ sonra*, ar *آخر استخدام %@*.
+- **"min" does not inflect**, so the two waiting lines stay plain strings like the English (de *Min.*, tr *dk*, id *mnt*,
+  hi *मिनट*); ar avoids the plural with a number-last label (*الدقائق المتبقية: %lld*, LANG-62). The client count is
+  {one, other} in pt, es, it, fr, de and one form in tr, id, hi, ar (*العملاء حتى الآن: %lld*). K3's three counts are the
+  plural form until W6 makes them substitutions; tr, id and hi nouns do not change after a number, and ar uses *%lld من
+  العملاء*, so those four are right for every count already.
+- **Gender**: "Ready" under a progress row is invariant (*Tudo pronto, Todo listo, Tutto pronto, Tout est prêt, Fertig*),
+  in case W6 shows it under another row. "If it wasn't you" avoids the participle that agrees with her: it *Se non eri tu*,
+  hi *अगर यह अनुरोध आपका नहीं था*, pt-PT *Se o pedido não foi seu* (no *você*); fr "only you have it" is *Elle n’est qu’à
+  vous* (never *vous seule*); ar asks with a verbal noun (*الاحتفاظ بمفتاح احتياطي؟*) and checks identity with *نتحقق من
+  هويتك*, never *صاحب الحساب*.
+- **Quoted buttons** say the button letter for letter in the language's marks (“ ” in pt, es, it, tr, id, hi; « » with
+  no-break spaces in fr; „ “ in de; « » in ar): `deviceApproval.compare.hint` quotes `deviceApproval.notMe` and
+  `deviceApproval.expired` quotes `deviceAccess.expired.newNumber`. tr adds the case after the closing mark (*“Ben
+  değilim”e*, *“Yeni numara al”a*). "It's not me" is pt *Não fui eu*, es-MX *No fui yo*, es *No he sido yo*, it *Non sono
+  io*, fr *Ce n’est pas moi*, de *Das bin ich nicht*, tr *Ben değilim*, id *Bukan saya* (her own voice is *saya*, as in
+  the shipped first-person rows), hi *यह मैं नहीं हूँ*, ar *لست أنا*.
+- **The push** (`push.device.keyRequest`) names the event only, in every language: a new device wants to open her
+  records, tap to check. No model, number or name.
+- **Smaller calls.** pt-BR follows the approved canvas where the English kept its meaning (*Aprove no seu outro aparelho*,
+  *Este número venceu*, *Pedir um número novo*, *Salvar no Senhas*); pt-BR and es-MX *vencer* for the 10 minutes, pt-PT
+  and fr *expirar*, es *caducar*. tr "later" before the More tab is *Sonradan* (§4.7). `common.ok` and
+  `recoveryKey.saved.done` copy `common.done` in every language, so dropping `common.ok` at merge changes nothing.
+
+`scripts/check-string-drafts.py` (on the W3 to W6 branches) passes on the draft, and the `STYLE_RULES` and button-case
+checks of `scripts/check-strings.py` find nothing in it. No native person has read these texts; they stay
+`needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
