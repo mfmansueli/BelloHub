@@ -31,9 +31,6 @@ enum ClientLinkPlan {
         BuiltInQuickReply.checkIn.rawValue, BuiltInQuickReply.aftercare.rawValue
     ]
 
-    /// The path the health form has under the client's own link (web `/m/<token>/form`, D62-6).
-    static let formPath = "form"
-
     static func request(for appointment: Appointment, now: Date) -> Request {
         guard let bookingID = appointment.bookingID, !bookingID.isEmpty else { return .bookingPage(.addedByHand) }
         return isLinkable(appointment, now: now) ? .manageLink(bookingID: bookingID) : .bookingPage(.notActive)
@@ -69,22 +66,6 @@ enum ClientLinkPlan {
     /// Whether the message's link opens the client's check-in page: the client's own link, after the visit.
     static func linksToCheckIn(_ choice: ClientLinkChoice, endsAt: Date, now: Date) -> Bool {
         choice.source == .manageLink && choice.link != nil && endsAt <= now
-    }
-
-    /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the
-    /// booking site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her)
-    /// that still holds its time, the soonest first; else her next visit added by hand, which is registered for it
-    /// (`registersOnDemand`). `nil` when she has no visit to come.
-    static func formVisit(among visits: [Appointment], now: Date) -> Appointment? {
-        let upcoming = visits.filter { $0.status.holdsTime && $0.endsAt > now }
-        let onSite = upcoming.filter { !($0.bookingID ?? "").isEmpty }
-        let byHand = upcoming.filter { registersOnDemand($0, now: now) }
-        return (onSite.isEmpty ? byHand : onSite).min { $0.startsAt < $1.startsAt }
-    }
-
-    /// The client's own link opened on the health form.
-    static func formLink(_ link: String) -> String {
-        link.hasSuffix("/") ? link + formPath : link + "/" + formPath
     }
 
     /// Whether a link fetched at `fetchedAt` can still go into a message now.

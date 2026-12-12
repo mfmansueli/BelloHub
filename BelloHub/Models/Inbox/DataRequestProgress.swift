@@ -82,12 +82,6 @@ struct DataRequestProgress: Codable, Equatable, Sendable {
         return .confirmed
     }
 
-    /// D74: deleted on this iPhone, and the server deletion still waits in the outbound queue (`pending`: the ids of
-    /// the actions not yet sent).
-    func deletionWaits(pending: Set<UUID>) -> Bool {
-        deletion(pending: pending) == .waiting
-    }
-
     /// The client can be told: a copy once the export was opened; a deletion only once the server confirmed every part
     /// of it (D74), since "your data has been deleted" is not true while the server still has her.
     func canTell(isDeletion: Bool, pending: Set<UUID>) -> Bool {

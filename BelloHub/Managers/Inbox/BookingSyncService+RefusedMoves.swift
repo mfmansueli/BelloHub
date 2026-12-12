@@ -38,10 +38,4 @@ extension BookingSyncService {
         guard let moves = try? await appointments.refusedMoves() else { return }
         refusedMoves = moves
     }
-
-    /// She keeps the visit at the time the booking site holds: the refusal leaves the visit and Alerts.
-    func keepCurrentTime(appointmentID: UUID) async {
-        try? await appointments.dismissMoveRefusal(id: appointmentID)
-        await refreshRefusedMoves()
-    }
 }

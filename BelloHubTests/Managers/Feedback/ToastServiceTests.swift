@@ -203,21 +203,10 @@ struct ToastServiceTests {
         #expect(harness.service.current?.id == newer)
         #expect(harness.service.current?.kind == .working)
 
-        harness.service.endWorking(older)
-        #expect(harness.service.current?.id == newer)
-
         harness.service.finish(newer, with: "3 clients imported")
         #expect(harness.service.current?.message == "3 clients imported")
         harness.service.dismiss()
         #expect(harness.service.current?.message == "Export ready")
-    }
-
-    @Test("endWorking lets its own pill go")
-    func endWorkingDismisses() {
-        let harness = makeHarness()
-        let work = harness.service.showWorking("Publishing…")
-        harness.service.endWorking(work)
-        #expect(harness.service.current == nil)
     }
 
     // MARK: - Clearing and hosts

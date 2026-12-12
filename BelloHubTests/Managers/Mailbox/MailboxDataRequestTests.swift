@@ -64,7 +64,6 @@ struct MailboxDataRequestTests {
         let queue = rig.queue
         #expect(await Wait.untilMain { queue.waitingOn == .unreachable && !queue.isFlushing })
         #expect(serverActions.count == 1, "her visit from bk-1 is on the server")
-        #expect(rig.mailbox.deletionWaits(itemID: "dr-1"))
         #expect(!rig.mailbox.canTell(itemID: "dr-1", isDeletion: true))
 
         await rig.repository.setWriteFailure(nil)
@@ -73,7 +72,6 @@ struct MailboxDataRequestTests {
         let mailbox = rig.mailbox
         #expect(await Wait.untilMain { queue.pending.isEmpty })
         #expect(await rig.repository.writes.contains("deleteClientServerData:-:bk-1"))
-        #expect(!mailbox.deletionWaits(itemID: "dr-1"))
         #expect(mailbox.canTell(itemID: "dr-1", isDeletion: true))
     }
 

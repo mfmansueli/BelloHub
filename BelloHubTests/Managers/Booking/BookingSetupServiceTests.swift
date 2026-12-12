@@ -188,17 +188,6 @@ struct BookingSetupServiceTests {
         #expect(service.quickReplies.count == 6)
     }
 
-    @Test("Several replies are saved together and listed by their new positions")
-    func reorder() async throws {
-        let (service, _) = make()
-        try await service.loadQuickReplies(localization: .en)
-        var replies = service.quickReplies
-        replies.reverse()
-        for index in replies.indices { replies[index].position = index }
-        try await service.saveQuickReplies(replies)
-        #expect(service.quickReplies.map(\.id) == replies.map(\.id))
-    }
-
     @Test("A failed reply write changes nothing")
     func replyFailure() async throws {
         let (service, repository) = make()

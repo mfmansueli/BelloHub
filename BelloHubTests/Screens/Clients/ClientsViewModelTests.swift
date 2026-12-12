@@ -208,7 +208,7 @@ struct ClientsViewModelTests {
         #expect(await loaded(model))
         model.select(.tag(tag.id))
 
-        try await world.repository.deleteTag(id: tag.id)
+        try await world.repository.deleteTagRemovingFromClients(id: tag.id)
         await world.profile.load()
         model.tagsChanged()
 

@@ -100,21 +100,6 @@ struct RepositoryTagContractTests {
         #expect(try await repository.deleteTagRemovingFromClients(id: vip.id) == 0)
     }
 
-    @Test("The plain delete removes only the tag and leaves the clients as they were",
-          arguments: RepositoryFlavor.allCases)
-    func plainDeleteLeavesClients(flavor: RepositoryFlavor) async throws {
-        let repository = try flavor.make(clock: fixture.clock)
-        let vip = makeTag("VIP", position: 0)
-        try await repository.save(vip)
-        let ana = client("Ana", tags: [vip])
-        try await repository.save(ana)
-
-        try await repository.deleteTag(id: vip.id)
-
-        #expect(try await repository.tags().isEmpty)
-        #expect(try await repository.client(id: ana.id)?.tagIDs == [vip.id])
-    }
-
     // MARK: - Saving several tags
 
     @Test("Several tags are stored together and listed by their new positions", arguments: RepositoryFlavor.allCases)

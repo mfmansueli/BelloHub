@@ -181,7 +181,7 @@ struct VaultTwoCopiesTests {
         try first.arrive(from: second)
         #expect(try await first.repository.tags().map(\.name) == ["Regular client"])
 
-        try await first.repository.deleteTag(id: tag.id)
+        try await first.repository.deleteTagRemovingFromClients(id: tag.id)
 
         #expect(try await first.repository.tags().isEmpty)
         #expect(try first.copies(.tag) == 0)

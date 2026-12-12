@@ -32,12 +32,4 @@ enum ServerError: Error, Equatable, Sendable {
     case network
     /// An answer the app cannot read, or a code it does not know.
     case unexpected(code: String)
-
-    /// Whether the same request can succeed later without anybody changing anything.
-    var isTransient: Bool {
-        switch self {
-        case .network, .unavailable, .rateLimited: true
-        default: false
-        }
-    }
 }

@@ -70,11 +70,3 @@ protocol ClientRepository: Sendable {
     func allSessionPlans() async throws -> [SessionPlan]
     func save(_ plan: SessionPlan) async throws
 }
-
-extension ClientRepository {
-    /// A merge where every conflicting field keeps the kept profile's value.
-    @discardableResult
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) async throws -> Client {
-        try await mergeClient(keeping: keptID, merging: mergedID, takingFromMerged: [])
-    }
-}

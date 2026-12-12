@@ -69,12 +69,4 @@ struct CallableErrorMapperTests {
         struct Other: Error {}
         #expect(CallableErrorMapper.error(transport: Other()) == .unexpected(code: "TRANSPORT"))
     }
-
-    @Test("Only network trouble, a busy server and limits are worth retrying later")
-    func transient() {
-        #expect(ServerError.network.isTransient && ServerError.unavailable.isTransient)
-        #expect(ServerError.rateLimited(retryAfterSeconds: nil).isTransient)
-        #expect(!ServerError.slugTaken.isTransient && !ServerError.unauthenticated.isTransient)
-        #expect(!ServerError.invalidArgument(fields: []).isTransient)
-    }
 }
