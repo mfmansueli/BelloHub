@@ -1591,11 +1591,13 @@ words below were chosen to read across Latin America (*llave*, *quitar*, *Encont
   trattamento*, fr *fiches de soin*, de *Einträge*, tr *uygulama kaydı*, id *catatan perawatan*, hi *ट्रीटमेंट रिकॉर्ड*, ar
   *سجلات الجلسات*). If W6 counts client records there instead, the client-record word goes back in.
 - **The key**: pt *chave*, **es-MX *llave*** (every vault-key string already says it), es *clave*, it *chiave*, fr *clé*,
-  de *Schlüssel*, tr *anahtar*, id *kunci*, hi *कुंजी*, ar *مفتاح*. **The recovery key** (glossary "recovery key", which
-  replaces the dead 12-word "backup key" row, D203) is that same key saved as a password, so es-MX keeps *llave de
-  recuperación*; pt *chave de recuperação*, es *clave de recuperación*, it *chiave di recupero*, fr *clé de secours*, de
+  de *Schlüssel*, tr *anahtar*, id *kunci*, hi *कुंजी*, ar *مفتاح*. **The recovery key** (new glossary row "recovery key"; the
+  12-word "backup key" row stays only as retired, for the legal texts that still name it, D203) is that same key saved
+  as a password, so es-MX keeps *llave de recuperación*; pt *chave de recuperação*, es *clave de recuperación*, it *chiave di recupero*, fr *clé de secours*, de
   *Wiederherstellungsschlüssel*, tr *kurtarma anahtarı*, id *kunci pemulihan*, hi *रिकवरी कुंजी*, ar *مفتاح الاسترداد*. These
-  match the names Apple gives its own Apple Account recovery key everywhere except pt-BR (Apple: *Chave Reserva*), so the
+  match the names Apple gives its own Apple Account recovery key except in pt-BR (Apple: *Chave Reserva*), es-MX and
+  es-419 (Apple: *clave*) and hi (Apple: *रिकवरी-की*), where the app keeps its own key word (*chave*, *llave*, *कुंजी*) so
+  "your key" and "recovery key" read as one thing. The
   K11 offer title, which only has to say "spare", uses each language's spare-key words (pt-BR *chave reserva*, pt-PT
   *chave de reserva*, es-MX *llave de repuesto*, de *Ersatzschlüssel*, ar *مفتاح احتياطي*).
 - **Apple's names, as iOS 27.0 writes them** (simulator runtime: Passwords.app, FindingUI.app, AppleAccountUI): Passwords
