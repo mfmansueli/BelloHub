@@ -9,10 +9,12 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkFormNews() {
         walkForms { screen in
-            // Home's rows arrive with motion: the link exists a moment before it has a frame, and asking whether it
-            // can be tapped then fails the test instead of answering no.
-            _ = screen.app.buttons["home.today.seeAll"].firstMatch.waitToBeHittable(timeout: 10)
-            screen.tap("home.today.seeAll")
+            // "To sort out" sits below the first screen of Home (the page card, the next visit, the day): asking
+            // whether its link can be tapped there fails the test instead of answering no, so it is scrolled up first.
+            let seeAll = screen.app.buttons["home.today.seeAll"].firstMatch
+            guard seeAll.waitToExist(timeout: 10) else { return screen.miss("IN-33: no See all") }
+            screen.app.bringIntoView(seeAll)
+            screen.tap(seeAll, named: "home.today.seeAll")
             screen.shot("IN-33", "home.todayList")
         }
         walkForms { screen in
