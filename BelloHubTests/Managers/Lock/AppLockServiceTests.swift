@@ -166,7 +166,7 @@ struct AppLockServiceTests {
         #expect(rig.lock.isLocked)
     }
 
-    @Test("Lock now locks at once, and signing in with a code opens without a face")
+    @Test("Lock now locks at once, and signing in again asks her face before the vault opens (SEC-15)")
     func lockNowAndSignIn() async throws {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
@@ -177,7 +177,19 @@ struct AppLockServiceTests {
 
         await rig.lock.openAfterSignIn()
         #expect(!rig.lock.isLocked)
-        #expect(rig.biometrics.calls == 0)
+        #expect(rig.biometrics.calls == 1)
+    }
+
+    @Test("SEC-15: a sign-in whose Face ID is cancelled stays on Locked, keys out of memory")
+    func signInWithCancelledFaceStaysLocked() async throws {
+        let rig = makeRig([.cancelled])
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        try rig.keys.prepare(createIfMissing: false)
+
+        await rig.lock.openAfterSignIn()
+
+        #expect(rig.lock.isLocked)
+        #expect(rig.keys.status != .unlocked)
     }
 
     @Test("Leaving while already locked changes nothing")

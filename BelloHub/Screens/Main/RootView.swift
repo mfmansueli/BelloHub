@@ -94,7 +94,8 @@ struct RootView: View {
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
             profile: dependencies.profile, vault: dependencies.vault,
-            farewell: { dependencies.signOutFarewell(userID: $0) }
+            farewell: { dependencies.signOutFarewell(userID: $0) },
+            accountHasKey: { await dependencies.devices.accountHasKey(userID: $0) }
         ))
         self.regions = regions
     }
@@ -108,6 +109,7 @@ struct RootView: View {
         .belloScrollEdge().publishFailureToaster().toastHost()
         .launchOpening(isReady: model.stage != .loading || !vault.isAvailable)
         .privacyCover()
+        .devicesWiring(dependencies: dependencies, model: model)
         .environment(toasts)
         .environment(session)
         .environment(keyManager)

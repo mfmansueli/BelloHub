@@ -67,6 +67,19 @@ enum DefaultsKey {
     /// The copies of a service or tag she chose to keep apart when "Same service twice" asked (`DuplicateGroup.key`,
     /// a string array, D211). She is asked again only when another copy appears.
     static let keptDuplicates = "duplicates.kept"
+    /// When she saved the recovery key to Passwords, per user id (D340, K13, K15). A date only: the key itself is never
+    /// kept by the app.
+    static let recoveryKeySavedAt = "recoveryKey.savedAt"
+    /// The user name the recovery key was saved under, per user id, so deleting the account can ask Passwords to
+    /// remove that item (security checklist 8). Her business name, not a secret.
+    static let recoveryKeyAccount = "recoveryKey.account"
+    /// She answered the one offer of the recovery key (K11, D344), per user id: "Not now" never asks again.
+    static let recoveryKeyOfferAnswered = "recoveryKey.offerAnswered"
+    /// The seed fingerprint this iPhone already gave the server, per user id (D346), so it is sent once per key.
+    static let seedFingerprintSent = "devices.seedFingerprintSent"
+    /// This iPhone was removed from her account on another device (D345): Welcome says so once, after the local copy
+    /// was dropped and the session ended.
+    static let removedHereNotice = "devices.removedHereNotice"
 
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
@@ -79,7 +92,10 @@ enum DefaultsKey {
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the time-zone choice.
     /// (Decisions about messages and visit closings are only in her vault, D216.)
-    static let prefixesClearedOnAccountDeletion = [onboardingProgress, timeZoneNoticeKept]
+    static let prefixesClearedOnAccountDeletion = [
+        onboardingProgress, timeZoneNoticeKept, recoveryKeySavedAt, recoveryKeyAccount, recoveryKeyOfferAnswered,
+        seedFingerprintSent
+    ]
     /// The server already deleted this account (`"<userID>|<outcome>"`, `AccountService`): a retry after a wipe that
     /// failed or an app killed mid-way goes straight to the wipe instead of asking a server that no longer knows her.
     static let accountDeletionConfirmed = "account.deletionConfirmed"

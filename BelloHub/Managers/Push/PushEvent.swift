@@ -19,6 +19,9 @@ struct PushEvent: Equatable, Sendable {
         case mailbox
         /// JOURNEY-07: a client she paused tried to book; the app syncs the inbox, which reads the tries.
         case bookingAttempt
+        /// D346 (K6): a new device wants her vault key. A hint only: the app reads the open requests itself and never
+        /// acts on the payload.
+        case keyRequest
     }
 
     /// What happened to a booking (`data.event`, a word from the server's closed list); nil for other kinds and for

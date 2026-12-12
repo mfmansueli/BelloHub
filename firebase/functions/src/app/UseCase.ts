@@ -10,6 +10,10 @@ export interface CallContext {
   uid?: string;
   /** The phone number on the professional's ID token, when it has one. */
   authPhone?: string;
+  /** SEC-07 (D347): when the professional last signed in (the ID token's `auth_time`, in ms), not when the token was refreshed. */
+  authTime?: number;
+  /** D346: how this session signed in (`firebase.sign_in_provider` of the ID token: `apple.com`, `phone`), never from the request body. */
+  signInProvider?: string;
   /** A valid App Check token came with the request. */
   appCheck: boolean;
   /** Keyed hash of the caller's IP: used for rate limits only, never stored or logged. */

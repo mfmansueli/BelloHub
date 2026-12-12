@@ -47,6 +47,10 @@ enum MoreRoute: Hashable, Sendable {
     case privacy
     /// 7.8 ExportAll.
     case exportAll
+    /// K16: her devices (multi-device step 6), from Privacy and security.
+    case devices
+    /// K17: one of her devices.
+    case device(AccountDevice)
     /// 7.10 Help.
     case help
 
@@ -56,6 +60,8 @@ enum MoreRoute: Hashable, Sendable {
         case messages
         case preferences
         case account
+        /// K16, K17: her devices, under Privacy and security.
+        case devices
     }
 
     var section: Section {
@@ -67,6 +73,7 @@ enum MoreRoute: Hashable, Sendable {
              .help:
             .preferences
         case .account, .profession: .account
+        case .devices, .device: .devices
         }
     }
 }

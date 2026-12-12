@@ -45,7 +45,7 @@ struct RootStageView: View {
 
     @ViewBuilder
     private var stage: some View {
-        if !vault.isAvailable {
+        if !vault.isAvailable, !vault.isDropped {
             // Try again (ENTRY-08): once the store opens, the launch path runs again so her profile loads from it.
             StorageUnavailableView {
                 guard vault.reopen() else { return false }
@@ -116,6 +116,7 @@ struct RootStageView: View {
             .toastHost()
             .environment(toasts).environment(appLock).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
+            .environment(dependencies.devices).environment(dependencies.recoveryKey)
             .belloLocaleTypography()
             .environment(\.locale, language.locale)
             .environment(\.layoutDirection, language.layoutDirection)
