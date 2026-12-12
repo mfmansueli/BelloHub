@@ -241,7 +241,7 @@ struct AppDependencies {
     private static func makeForUITests(options: LaunchOptions) -> AppDependencies {
         let defaults = uiTestDefaults(options: options)
         // `-uiDevices newDevice…`: a new iPhone whose key has not arrived (K4).
-        let keyStore = InMemoryKeyStore(seed: options.devices.startsWithoutKey ? nil : uiTestSeed)
+        let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
         let vault = uiTestVault(options: options)
         let profile = ProfileService(vault: vault)

@@ -45,7 +45,7 @@ struct DevicesWiring: ViewModifier {
                 await devices.loadDevices()
             }
             .onChange(of: model.stage) { old, stage in
-                if stage == .app, old == .setup, recoveryKey.shouldOffer { offersKey = true }
+                if stage == .app, old == .setup, offersAfterSetup, recoveryKey.shouldOffer { offersKey = true }
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active, model.stage == .app { Task { await devices.refreshIncoming() } }
@@ -65,6 +65,16 @@ struct DevicesWiring: ViewModifier {
             get: { model.stage == .app ? devices.incoming : nil },
             set: { if $0 == nil { devices.closeIncoming() } }
         )
+    }
+
+    /// UI tests walk the setup for other flows, so there the offer shows only when a test asks for it.
+    private var offersAfterSetup: Bool {
+        #if DEBUG
+        let options = LaunchOptions.current
+        return !options.isUITesting || options.devices.recoveryKey != nil
+        #else
+        return true
+        #endif
     }
 
     private struct AppOpen: Equatable {

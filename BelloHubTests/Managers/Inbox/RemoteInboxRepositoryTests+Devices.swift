@@ -12,10 +12,12 @@ import Testing
 /// an install her other device removed hears so and drops its copy.
 @Suite("RemoteInboxRepository devices")
 struct RemoteInboxRepositoryDevicesTests {
+    private static let deviceID = "00000000-0000-4000-8000-0000000000b1"
+    private static let token = String(repeating: "t", count: 32)
     private let client = FakeCallableClient()
     private var repository: RemoteInboxRepository {
         RemoteInboxRepository(
-            client: client, firestore: FakeFirestoreClient(), device: InMemoryDeviceSecretStore(deviceID: "dev-1")
+            client: client, firestore: FakeFirestoreClient(), device: InMemoryDeviceSecretStore(deviceID: Self.deviceID)
         )
     }
 
@@ -23,14 +25,14 @@ struct RemoteInboxRepositoryDevicesTests {
     func registerSendsDeviceAndModel() async throws {
         client.answer("registerDevice", with: "{}")
 
-        try await repository.registerDevice(fcmToken: "token-1", locale: "pt-BR")
+        try await repository.registerDevice(fcmToken: Self.token, locale: "pt-BR")
 
         let call = try #require(client.calls.first)
         #expect(call.function == "registerDevice")
         #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
-        #expect(call.object["deviceId"] as? String == "dev-1")
+        #expect(call.object["deviceId"] as? String == Self.deviceID)
         #expect((call.object["model"] as? String)?.isEmpty == false)
-        #expect(call.object["fcmToken"] as? String == "token-1")
+        #expect(call.object["fcmToken"] as? String == Self.token)
     }
 
     @Test("A removed install is told so: it posts the removal for the root to drop its copy")
@@ -43,7 +45,7 @@ struct RemoteInboxRepositoryDevicesTests {
         defer { NotificationCenter.default.removeObserver(observer) }
 
         await #expect(throws: (any Error).self) {
-            try await repository.registerDevice(fcmToken: "token-1", locale: nil)
+            try await repository.registerDevice(fcmToken: Self.token, locale: nil)
         }
         #expect(posted.withLock { $0 })
     }

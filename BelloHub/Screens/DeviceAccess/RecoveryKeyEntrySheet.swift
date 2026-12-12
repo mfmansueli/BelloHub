@@ -20,7 +20,11 @@ struct RecoveryKeyEntrySheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    ScreenIntro("recoveryKey.use.message")
+                    // The title is part of the page, not the bar: "Use recovery key" is too long for an inline title in
+                    // German, and wraps here instead.
+                    Text("recoveryKey.use.title").font(Typography.title).foregroundStyle(Palette.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("recoveryKey.use.message").font(Typography.body).foregroundStyle(Palette.ink2)
                     VStack(alignment: .leading, spacing: Spacing.xs) {
                         Text("recoveryKey.use.field").font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
                         SecureField(text: $text) { Text("recoveryKey.use.field") }
@@ -52,7 +56,6 @@ struct RecoveryKeyEntrySheet: View {
                     .padding(.bottom, Spacing.md)
                     .accessibilityIdentifier("recoveryKey.openButton")
             }
-            .navigationTitle(Text("recoveryKey.use.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

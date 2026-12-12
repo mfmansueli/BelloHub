@@ -88,8 +88,10 @@ final class AppLockService {
     func openAfterSignIn() async {
         failure = nil
         guard !isEnabled else {
+            // SEC-15: signing back in (after Locked's sign-out, say) is not her face; it is asked before the vault opens.
             keyManager.lock()
             isLocked = true
+            await unlock()
             return
         }
         await open()

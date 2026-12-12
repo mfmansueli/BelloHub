@@ -30,7 +30,7 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "devices.title", "recoveryKey.use.title",
+        "devices.title",
         "keepOnRecord.title", "clientRecord.documents.healthForm", "clientFile.title", "clientFile.title.edit",
         "patch.edit.title", "health.patch.record",
         "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",

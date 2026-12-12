@@ -58,7 +58,7 @@ final class DeviceApprovalUITests: XCTestCase {
         app.buttons["deviceDetail.removeButton"].tap()
         XCTAssertTrue(app.buttons["deviceDetail.confirmRemoveButton"].waitToExist(timeout: 5), "no K18")
         keep(app, "K18 confirm")
-        app.buttons["deviceDetail.confirmRemoveButton"].tap()
+        app.buttons["deviceDetail.confirmRemoveButton"].firstMatch.tap()
         XCTAssertTrue(row.waitToVanish(timeout: 10), "the removed device stayed on the list")
         keep(app, "K19 removed")
     }

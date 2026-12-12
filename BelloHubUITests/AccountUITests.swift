@@ -109,13 +109,15 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
     }
 
-    /// D203: no 12-word backup key anywhere; her key travels with iCloud Keychain, and Privacy says where her data is.
+    /// D203, D340: no 12 words to write down; her key travels with iCloud Keychain, the optional recovery key is a
+    /// password in Passwords (K15), and Privacy says where her data is.
     func testPrivacyOffersNoBackupWords() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
         app.tapButton("more.privacyRow")
         XCTAssertTrue(app.element("privacy.icloudRow").waitToExist(timeout: 5), "Privacy did not open")
-        XCTAssertFalse(app.buttons["privacy.recoveryKeyRow"].exists, "the backup key row is gone")
+        XCTAssertTrue(app.buttons["privacy.recoveryKeyRow"].exists, "the recovery key lives in Devices and key")
+        XCTAssertFalse(app.buttons["privacy.backupKeyRow"].exists, "no 12-word backup key")
     }
 
     /// D44: an Apple account is deleted through the Apple button; the fresh authorization travels with the request
