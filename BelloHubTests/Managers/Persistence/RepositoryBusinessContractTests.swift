@@ -52,7 +52,7 @@ struct RepositoryBusinessContractTests {
         try await repository.save(renamed)
         #expect(try await repository.tags().map(\.name) == ["Bridal", "Very important"])
 
-        try await repository.deleteTagRemovingFromClients(id: bridal.id)
+        _ = try await repository.deleteTagRemovingFromClients(id: bridal.id)
         #expect(try await repository.tags().map(\.id) == [vip.id])
     }
 

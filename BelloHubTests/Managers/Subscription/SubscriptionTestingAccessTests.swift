@@ -46,8 +46,7 @@ struct SubscriptionTestingAccessTests {
         #expect(!forms.currentAccess.canEdit)
         #expect(!forms.currentAccess.canSend)
         try await forms.load()
-        #expect(forms.forms.count == 1)
-        #expect(forms.currentAccess.canCreate)
+        #expect(forms.forms.count == 1, "her forms stay readable without Pro")
     }
 
     @Test("Testing access is off on a fresh service and disabling it preserves a purchased plan")

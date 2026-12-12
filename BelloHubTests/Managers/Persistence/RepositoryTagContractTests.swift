@@ -66,7 +66,7 @@ struct RepositoryTagContractTests {
         try await repository.save(ana)
         let before = try await repository.registrationLedger()
 
-        try await repository.deleteTagRemovingFromClients(id: vip.id)
+        _ = try await repository.deleteTagRemovingFromClients(id: vip.id)
 
         #expect(try await repository.registrationLedger() == before)
         #expect(before.map(\.clientID) == [ana.id])

@@ -35,7 +35,14 @@ final class FormImportViewModel {
     private(set) var isBuilding = false
     /// The questions path: her form's title, its words to the client, and questions, as she edits them.
     var title = ""
-    var details = ""
+    /// What clients read before the questions, at most `CustomFormRules.detailsLimit`: a long introduction read from
+    /// paper is cut here, in the field she reviews, not silently on save.
+    var details = "" {
+        didSet {
+            let capped = CustomFormRules.capped(details, to: CustomFormRules.detailsLimit)
+            if capped != details { details = capped }
+        }
+    }
     var questions: [FormImportQuestion] = []
     private(set) var leftOut: [FormImportLeftOut] = []
     /// How many questions the document asks (C7): the review's summary says it, so she can check nothing was lost.

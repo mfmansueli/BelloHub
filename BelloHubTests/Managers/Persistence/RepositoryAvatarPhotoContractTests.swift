@@ -96,12 +96,12 @@ struct RepositoryAvatarPhotoContractTests {
         for client in [kept, merged, third] { try await repository.save(client) }
         try await repository.saveAvatarPhoto(ownerID: merged.id, data: makeData(1))
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
         #expect(try await repository.avatarPhotoData(ownerID: kept.id) == makeData(1))
         #expect(try await repository.avatarPhotoData(ownerID: merged.id) == nil)
 
         try await repository.saveAvatarPhoto(ownerID: third.id, data: makeData(2))
-        try await repository.mergeClient(keeping: kept.id, merging: third.id, takingFromMerged: [])
+        _ = try await repository.mergeClient(keeping: kept.id, merging: third.id, takingFromMerged: [])
         #expect(try await repository.avatarPhotoData(ownerID: kept.id) == makeData(1), "her own photo wins")
         #expect(try await repository.allAvatarPhotos().map(\.ownerID) == [kept.id])
     }
@@ -167,12 +167,12 @@ struct RepositoryAvatarPhotoContractTests {
         for client in [kept, merged, third] { try await repository.save(client) }
         try await saveFramed(1, owner: merged.id, in: repository)
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
         #expect(try await repository.avatarPhotoOriginal(ownerID: kept.id) == makeOriginal(1))
         #expect(try await repository.avatarPhotoOriginal(ownerID: merged.id) == nil)
 
         try await saveFramed(2, owner: third.id, in: repository)
-        try await repository.mergeClient(keeping: kept.id, merging: third.id, takingFromMerged: [])
+        _ = try await repository.mergeClient(keeping: kept.id, merging: third.id, takingFromMerged: [])
         #expect(try await repository.avatarPhotoOriginal(ownerID: kept.id) == makeOriginal(1), "her own photo wins")
         #expect(try await repository.avatarPhotoOriginal(ownerID: third.id) == nil)
         try await repository.saveAvatarPhoto(ownerID: third.id, data: makeData(9), original: .keep(crop: .zero))

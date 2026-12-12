@@ -42,7 +42,8 @@ struct CancelNoticeTests {
         off.isOn = false
 
         #expect(notice(by: .client, hoursBefore: 2, noShow: counting) == .clientLate(freeWindowHours: 24, counts: true))
-        #expect(notice(by: .client, hoursBefore: 2, noShow: .standard) == .clientLate(freeWindowHours: 24, counts: false))
+        let standard = notice(by: .client, hoursBefore: 2, noShow: .standard)
+        #expect(standard == .clientLate(freeWindowHours: 24, counts: false))
         #expect(notice(by: .client, hoursBefore: 2, noShow: off) == .clientLate(freeWindowHours: 24, counts: false))
     }
 
