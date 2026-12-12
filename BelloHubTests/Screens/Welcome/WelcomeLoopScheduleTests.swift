@@ -36,7 +36,6 @@ struct WelcomeLoopScheduleTests {
         #expect(WelcomeLoopSchedule.stillBeat(at: beat.keyMoment) == beat)
     }
 
-
     @Test("At each beat's main moment only its caption shows, its words in place", arguments: WelcomeLoopBeat.allCases)
     func captionAtKeyMoment(beat: WelcomeLoopBeat) {
         for other in WelcomeLoopBeat.allCases {
