@@ -199,15 +199,16 @@ struct ClientDocumentsSnapshotTests {
             id: UUID(), clientID: clientID, testedAt: TestClock.days(-2), observedHours: 48,
             product: "Tintura de sobrancelha", area: "Atrás da orelha", result: .reaction, notes: "Vermelhidão leve"
         )
-        await ComponentSnapshot("DocumentDetailSheet")
+        await ComponentSnapshot("DocumentDetailFacts")
             .state("paper") { context in self.detail(.paper(paper), context) }
             .state("file") { context in self.detail(.file(file), context) }
             .state("patch test with a reaction") { context in self.detail(.patchTest(reaction), context) }
             .sweep()
     }
 
-    private func detail(_ detail: DocumentDetail, _ context: SnapshotContext) -> DocumentDetailSheet {
-        DocumentDetailSheet(detail: detail, clientID: clientID, formatters: context.formatters, onEdit: {})
+    /// The sheet's facts, not the sheet: its NavigationStack and PDF view cannot be flattened by the renderer.
+    private func detail(_ detail: DocumentDetail, _ context: SnapshotContext) -> DocumentDetailFacts {
+        DocumentDetailFacts(detail: detail, formatters: context.formatters)
     }
 
     @Test("Keep on record's place row fits (CV-RE3)")

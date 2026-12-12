@@ -155,6 +155,11 @@ final class PrototypeWalk {
         guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
         strayed()
         field.tap()
+        // A multi-line note field can take the tap on its title, not its text (the correction sheet, C1): a tap in the
+        // empty space after the last line gives it the keyboard, as `typeIntoNote` does.
+        if !app.keyboards.firstMatch.waitToExist(timeout: 2) {
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
+        }
         field.typeText(text)
         return true
     }
