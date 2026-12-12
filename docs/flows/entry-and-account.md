@@ -93,9 +93,9 @@ Next step shown: Unlock with Face ID (also asked by itself once per appearance) 
 |---|---|---|---|---|
 | Unlock with Face ID / Touch ID / passcode | `AppLockService.unlock` | yes | ✅ | |
 | Use passcode | removed: the system Face ID sheet offers the passcode | yes | 🔧 e6adb46c | One button, one action (ENTRY-06, ENTRY-ACCOUNT-17) |
-| No key: note + "Use my 12-word backup key" | Restore sheet → unlock | yes | 🔧 e220fc8 | Unlock stays the main action (key usually arrives by iCloud Keychain, D63) |
+| No key (or one that opens none of her records): K4 asks her other device; the same 6 digits on both, Face ID there; "Use recovery key" (K14, AutoFill); "I don't have another device" (K22, K23 confirm, a new key) | K5 → app; K20 expired → new number | yes | 🔧 W6 (D349) | Removal by her other device or "It's not me" there: local drop, Welcome says so once (K21) |
 | Can't open it? → Write to support / Sign out | mailto (address also in the text) / sign out keeping the vault | yes | 🔧 fa7993e | 🔧 w5-ts6: the dialog says how many of her changes are not sent yet and that signing out deletes them (E16; Account's sign-out says the same) |
-States: not recognized → info notice; key missing → warning + restore. No client data on screen.
+States: not recognized → info notice; key missing or not hers → K4 (Device access). No client data on screen.
 Friction: none. Copy issues: none. `locked.title` "Bello Hub is locked" has no full stop (ENTRY-09, 🔧 5de8acde).
 
 ### Other workspace  (OtherWorkspace/)
@@ -176,16 +176,17 @@ Taps from Home: 2 (More, Privacy).
 | Export all my data | 7.8 Export all | yes | 🔧 e5f0d567 | PRIV-04 |
 | Export or delete one client's data | client picker → that client's Edit (Export data / Delete data) | yes | 🔧 81bfa079 | PRIV-03 |
 | How long records are kept | static text | informs | ✅ | |
-| Advanced: Backup key (optional) | 7.9 Backup key | yes | 🔧 e220fc8 | D63 |
 | Advanced: Replace form key (only while unlocked) | confirmation, then `updateInboxKey(compromised)`; the Form key row shows the new code | yes | 🔧 e53ae9dd | SC-03 (BREACH-PLAN §4); offline and failure lines, nothing changes on a failure |
 | Legal: Privacy policy, Terms (+ Impressum in German) | `LegalNoticeSheet` | yes | ✅ | Texts are being rewritten by w3-legal (2026-11 version); the de localization also lists the Impressum (`privacy.legal.impressum`, D105), 🔧 w5-imp 73c1a941 |
 States: legal text missing → inline error. Lock now lives in More (and the Home quick access footer): instant, ✅.
 Copy issues: none. PRIV-01, PRIV-02 and PRIV-05 fixed (🔧 5de8acde).
 
-### 7.9 Backup key  (RecoveryKey/)
-Reached from: Privacy, Advanced. Purpose: an optional copy of the key for an iPhone that cannot get it from iCloud Keychain.
-Next step shown: reveal the words, behind Face ID every time - ✅ (D63). Elements: reveal, Save to Files (ShareLink), Print,
-"When you need it". Restore sheet (12 words) from Locked. No status, no reminder, by decision. ✅
+### 7.9 Devices and key  (Privacy/Devices/, W6)
+Reached from: Privacy and security (K15). Devices (K16): this iPhone first, swipe or the detail (K17) removes another
+(K18 confirms; a local drop on that device, D342; toast K19). Recovery key row: "Saved to Passwords on …" or "Not
+saved"; opens the offer (K11, iOS's Save password sheet). The offer also shows once after the setup (D349e). 🔧 W6
+Her device, any screen: a new device's request (K7) after a tapped notice or at the next foreground; same 6 digits,
+fresh Face ID, approved (K9) or "It's not me" (K10). 🔧 W6
 
 ### 7.8 Export all  (ExportAll/)
 Reached from: Privacy; Delete account "Export my data first".

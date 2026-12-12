@@ -59,9 +59,10 @@ extension SettingsSubtitles {
         case .notifications: SettingsStatusText.notifications(
             quietUntil: notifications?.prefs.quietHours.map { clock($0.untilMinutes) }, locale: locale
         )
-        case .privacy: lock.flatMap {
-            SettingsStatusText.privacy(lockOn: $0.isEnabled, graceSeconds: $0.graceSeconds, locale: locale)
-        }
+        case .privacy: SettingsStatusText.privacy(
+            lockOn: lock?.isEnabled ?? false, graceSeconds: lock?.graceSeconds ?? 0, deviceCount: deviceCount,
+            locale: locale
+        )
         case .help: LocalizedStringResource("more.row.help.subtitle").resolved(in: locale)
         default: nil
         }

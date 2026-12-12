@@ -25,6 +25,8 @@ struct SettingsSubtitles {
     var calendar: CalendarIntegrationService?
     /// The app lock, for "Locks after 5 min".
     var lock: AppLockService?
+    /// How many devices her account has (K15), for "· 3 devices" on the Privacy row; nil or 0 where unread.
+    var deviceCount: Int?
 
     /// "Bello Hub Pro", or without a plan how many free registrations she used ("4 of 10 free registrations used"),
     /// "No plan yet" until that is known and while none is used (a new account: "0 of 10 used" would read as a

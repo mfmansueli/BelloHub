@@ -14,6 +14,10 @@ export interface CallInput {
   /** The verified Firebase Auth uid, when the ID token was valid. */
   uid?: string | undefined;
   authPhone?: string | undefined;
+  /** The ID token's `auth_time` in ms (SEC-07). */
+  authTime?: number | undefined;
+  /** The ID token's `firebase.sign_in_provider` (D346). */
+  signInProvider?: string | undefined;
   /** A valid App Check token came with the request. */
   appCheck: boolean;
   ipHash: string;
@@ -45,6 +49,8 @@ export async function invokeUseCase(deps: Deps, useCase: AnyUseCase, call: CallI
     const ctx: CallContext = {
       ...(call.uid ? { uid: call.uid } : {}),
       ...(call.authPhone ? { authPhone: call.authPhone } : {}),
+      ...(call.authTime !== undefined ? { authTime: call.authTime } : {}),
+      ...(call.signInProvider ? { signInProvider: call.signInProvider } : {}),
       appCheck: call.appCheck,
       ipHash: call.ipHash
     };

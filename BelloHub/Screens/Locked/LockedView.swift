@@ -7,6 +7,7 @@ import SwiftUI
 
 /// 1.11 Locked. Shown when the app opens cold or after the grace period: no client information is on screen. It
 /// asks for Face ID by itself once, and again from the button. The passcode is the system's own fallback.
+/// Without her key it is K4 (`DeviceAccessView`): her other device approves this one.
 /// "Can't open it?" is the way out when nothing works (ENTRY-ACCOUNT-08): write to support, or sign out. Signing out
 /// keeps every record on this iPhone, still sealed; nothing here erases anything.
 struct LockedView: View {
@@ -21,9 +22,17 @@ struct LockedView: View {
     @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
     @State private var showsWayOut = false
-    @State private var confirmsOtherKey = false
 
     var body: some View {
+        // K4 (multi-device step 6): without her key this iPhone asks her other device, never waits silently.
+        if lock.failure?.needsKey == true {
+            DeviceAccessView(onSignOut: onSignOut)
+        } else {
+            locked
+        }
+    }
+
+    private var locked: some View {
         // A scroll view with a minimum height of the screen: the spacers still push the button to the bottom, and
         // at the largest text sizes everything stays reachable instead of running off the screen.
         GeometryReader { proxy in
@@ -56,14 +65,13 @@ struct LockedView: View {
                 ScreenIntro("locked.subtitle")
                     .multilineTextAlignment(.center)
             }
-            if let failure = lock.failure { failureNotice(failure) }
-            if lock.failure?.needsKey == true {
-                // Her key arrives with iCloud Keychain (D63), so Unlock, which reads it again, is the way in. No words
-                // to type any more (D203).
-                FooterNote(text: "locked.noWords", icon: .lock)
-                    .accessibilityIdentifier("locked.noWords")
+            if lock.failure == .notRecognized {
+                StatusLine(
+                    title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
+                    icon: .info
+                )
+                .accessibilityIdentifier("locked.error")
             }
-            if lock.failure == .keyMismatch { continueWithThisKey }
             Spacer(minLength: Spacing.xl)
             actions
         }
@@ -72,24 +80,6 @@ struct LockedView: View {
     }
 
     // MARK: - Parts
-
-    /// D201: the way on when her other key never arrives, so a lost key never shuts her out of a working iPhone. Its
-    /// records stay sealed in the vault (nothing is erased); a native confirmation says what that means first.
-    private var continueWithThisKey: some View {
-        Button { confirmsOtherKey = true } label: { Text("locked.keyMismatch.continue") }
-            .buttonStyle(.belloTertiary)
-            .disabled(lock.isAuthenticating)
-            .accessibilityIdentifier("locked.keyMismatch.continueButton")
-            .anchoredConfirmation(Text("locked.keyMismatch.confirm.title"), isPresented: $confirmsOtherKey) {
-                Button { Task { await lock.openKeepingSealedRecords() } } label: {
-                    Text("locked.keyMismatch.confirm.action")
-                }
-                .accessibilityIdentifier("locked.keyMismatch.confirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("locked.keyMismatch.confirm.message")
-            }
-    }
 
     private var lockSeal: some View {
         Image(icon: .lock)
@@ -180,30 +170,6 @@ struct LockedView: View {
 
     private func showMailFailed() {
         toasts.show(SupportContact.mailFailedText, kind: .problem)
-    }
-
-    /// A missing or wrong key blocks the way in (a card); a face not recognized only asks her to try again (a line,
-    /// D125).
-    @ViewBuilder
-    private func failureNotice(_ failure: UnlockFailure) -> some View {
-        switch failure {
-        case .keyMissing:
-            InlineNotice(
-                style: .warning, title: "locked.error.keyMissing.title", message: "locked.error.keyMissing.message"
-            )
-            .accessibilityIdentifier("locked.error")
-        case .keyMismatch:
-            InlineNotice(
-                style: .warning, title: "locked.error.keyMismatch.title", message: "locked.error.keyMismatch.message"
-            )
-            .accessibilityIdentifier("locked.error.keyMismatch")
-        case .notRecognized:
-            StatusLine(
-                title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
-                icon: .info
-            )
-            .accessibilityIdentifier("locked.error")
-        }
     }
 }
 

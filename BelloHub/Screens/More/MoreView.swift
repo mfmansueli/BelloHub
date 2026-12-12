@@ -16,6 +16,8 @@ struct MoreView: View {
 
     @Environment(ProfileService.self) private var profile
     @Environment(AppLockService.self) private var lock
+    /// Her devices, for "· 3 devices" on the Privacy row (K15); optional so previews without it still build.
+    @Environment(DeviceApprovalService.self) private var devices: DeviceApprovalService?
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
@@ -141,7 +143,7 @@ struct MoreView: View {
         SettingsSubtitles(
             profile: profile, bookingSetup: bookingSetup, publishing: publishing, subscription: subscription,
             locale: locale, registrations: registration?.usage, services: viewModel.services,
-            notifications: notifications, calendar: calendar, lock: lock
+            notifications: notifications, calendar: calendar, lock: lock, deviceCount: devices?.devices.count
         )
     }
 

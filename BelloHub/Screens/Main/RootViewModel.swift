@@ -22,10 +22,14 @@ final class RootViewModel {
     /// returns that call, which the sign-out sends once the app has left her session: the push token leaves the server
     /// (ENTRY-ACCOUNT-07). Nil when there is nothing to send.
     private let farewell: @MainActor (String) -> (@MainActor () async -> Void)?
+    /// D346: whether her account already has a vault key (a seed fingerprint on the server), so a new iPhone never
+    /// starts a second one; nil when the server could not say.
+    private let accountHasKey: @MainActor (String) async -> Bool?
 
     init(
         session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService,
-        vault: VaultService, farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil }
+        vault: VaultService, farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil },
+        accountHasKey: @escaping @MainActor (String) async -> Bool? = { _ in nil }
     ) {
         self.session = session
         self.appLock = appLock
@@ -33,6 +37,7 @@ final class RootViewModel {
         self.profile = profile
         self.vault = vault
         self.farewell = farewell
+        self.accountHasKey = accountHasKey
     }
 
     var stage: RootStage {
@@ -72,6 +77,8 @@ final class RootViewModel {
     /// then the onboarding.
     func didSignIn() async {
         signInMode = nil
+        // A copy dropped after this iPhone was removed (D345) opens again now, and her records come back from iCloud.
+        vault.reopen()
         // Another professional's workspace: no key is read and nothing loads until it is erased or she leaves (D-B).
         guard !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
@@ -164,7 +171,11 @@ final class RootViewModel {
         defer { session.claimWorkspace() }
         prepareKeys(createIfMissing: false)
         guard keyManager.status == .needsRestore else { return }
-        if await vaultIsEmpty() {
+        // D346: an account that already has a key gets it from her other device (K4) or her recovery key, never a new
+        // one made here, even while her records have not arrived from iCloud yet.
+        if let userID = session.user?.id, await accountHasKey(userID) == true {
+            appLock.requireRestore()
+        } else if await vaultIsEmpty() {
             prepareKeys(createIfMissing: true)
         } else {
             appLock.requireRestore()
@@ -185,6 +196,20 @@ final class RootViewModel {
     private func vaultIsEmpty() async -> Bool {
         guard let repository = vault.repository else { return false }
         return (try? await repository.allClients().isEmpty) ?? false
+    }
+
+    // MARK: - Removed from her account (D345)
+
+    /// This iPhone was removed on another of her devices, or its request was refused ("It's not me"). Security
+    /// checklist 1: the keys leave memory, the local store closes and its files go, and the session ends. Never an
+    /// item deletion (`wipeEverything`), never the synced seed (`deleteSeed`): both would reach her other devices.
+    /// `refused` decides what Welcome says once.
+    func dropAfterRemoval(refused: Bool, defaults: UserDefaults) {
+        keyManager.lock()
+        vault.dropLocalCopy()
+        defaults.set(refused ? RemovedHereNotice.refused.rawValue : RemovedHereNotice.removed.rawValue,
+                     forKey: DefaultsKey.removedHereNotice)
+        signOut()
     }
 
     // MARK: - Sign-out

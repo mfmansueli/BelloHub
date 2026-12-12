@@ -17,6 +17,8 @@ final class PushService {
     private(set) var registeredToken: String?
     /// The last push received, so the inbox can open on it.
     private(set) var lastEvent: PushEvent?
+    /// K6: a new device asks for her key; `DeviceApprovalService` reads the requests (`true`: she tapped the notice).
+    @ObservationIgnored var onKeyRequest: ((Bool) -> Void)?
 
     @ObservationIgnored private let provider: any PushTokenProviding
     @ObservationIgnored private let queue: OutboundQueue
@@ -111,6 +113,8 @@ final class PushService {
             mailbox.syncNow()
         case .booking, .bookingLate, .bookingConfirmed, .rescheduleRequest, .waitlist, .bookingAttempt:
             bookings.syncNow()
+        case .keyRequest:
+            onKeyRequest?(event.wasOpened)
         }
     }
 

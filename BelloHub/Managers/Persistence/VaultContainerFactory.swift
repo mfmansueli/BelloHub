@@ -15,6 +15,24 @@ enum VaultContainerFactory {
         case standard
     }
 
+    /// Every file of a store on this iPhone: the store, its journal, and the folder beside it that holds external data
+    /// and the mirroring's own files. Empty for a store in memory.
+    static func localFiles(storage: Storage) -> [URL] {
+        let url: URL
+        switch storage {
+        case .inMemory: return []
+        case .file(let file): url = file
+        case .standard: url = ModelConfiguration(cloudKitDatabase: .none).url
+        }
+        let folder = url.deletingLastPathComponent()
+        let name = url.deletingPathExtension().lastPathComponent
+        return [
+            url, URL(fileURLWithPath: url.path + "-shm"), URL(fileURLWithPath: url.path + "-wal"),
+            folder.appendingPathComponent(".\(name)_SUPPORT", isDirectory: true),
+            folder.appendingPathComponent("\(name)_ckAssets", isDirectory: true)
+        ]
+    }
+
     /// - Parameters:
     ///   - cloudKitContainerID: `VaultCloud.containerID` syncs through the professional's private CloudKit database
     ///     (what the app does, D102). Nil keeps the vault on this phone only (tests, and the fallback of

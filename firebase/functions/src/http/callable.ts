@@ -85,6 +85,9 @@ export function defineCallable(useCase: AnyUseCase, options: { timeoutSeconds?: 
           data: request.data,
           uid: request.auth?.uid,
           authPhone: typeof request.auth?.token.phone_number === 'string' ? request.auth.token.phone_number : undefined,
+          // SEC-07: `auth_time` is in seconds and says when she signed in, not when the token was refreshed.
+          authTime: typeof request.auth?.token.auth_time === 'number' ? request.auth.token.auth_time * 1000 : undefined,
+          signInProvider: request.auth?.token.firebase.sign_in_provider,
           appCheck: request.app !== undefined,
           ipHash: ipHashOf(deps, request)
         });

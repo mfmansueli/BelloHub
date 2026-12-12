@@ -35,6 +35,7 @@ struct MoreTab: View {
         case .messages: messagesDestination(for: route)
         case .preferences: preferencesDestination(for: route)
         case .account: accountDestination(for: route)
+        case .devices: devicesDestination(for: route)
         }
     }
 
@@ -78,6 +79,12 @@ struct MoreTab: View {
         case .help: HelpView()
         default: PrivacyView()
         }
+    }
+
+    /// K16, K17 (multi-device step 6), under Privacy and security.
+    @ViewBuilder
+    private func devicesDestination(for route: MoreRoute) -> some View {
+        if case .device(let device) = route { DeviceDetailView(device: device) } else { DevicesView() }
     }
 
     @ViewBuilder
