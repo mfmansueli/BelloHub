@@ -107,7 +107,7 @@ struct DevicesView: View {
             toasts.show(LocalizedStringResource("devices.removed", defaultValue: "\(device.name) removed")
                 .resolved(in: locale))
         } else {
-            toasts.show(String(localized: "formSend.error.offline"), kind: .problem)
+            toasts.show(LocalizedStringResource("formSend.error.offline").resolved(in: locale), kind: .problem)
         }
     }
 }

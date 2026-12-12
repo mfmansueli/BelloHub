@@ -83,7 +83,7 @@ struct DeviceDetailView: View {
                 .resolved(in: locale))
             dismiss()
         } else {
-            toasts.show(String(localized: "formSend.error.offline"), kind: .problem)
+            toasts.show(LocalizedStringResource("formSend.error.offline").resolved(in: locale), kind: .problem)
         }
     }
 }
