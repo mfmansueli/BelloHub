@@ -117,7 +117,7 @@ struct EditAppointmentContent: View {
     private var form: some View {
         ScrollViewReader { proxy in
             Form {
-                clientSection
+                if let client = viewModel.time?.client { EditAppointmentClientRow(client: client) }
                 serviceSection
                 addOnsSection
                 guestsSection
@@ -141,26 +141,6 @@ struct EditAppointmentContent: View {
     private func scrollToTime(_ proxy: ScrollViewProxy) {
         withAnimation(MotionChange.animation(.settle, policy: policy)) {
             proxy.scrollTo(EditAppointmentTimeSection.anchor, anchor: .top)
-        }
-    }
-
-    /// Who the visit is for, as at the top of New appointment (CV-NA8); a booked visit keeps its client.
-    @ViewBuilder
-    private var clientSection: some View {
-        if let client = viewModel.time?.client {
-            Section {
-                LabeledContent {
-                    HStack(spacing: Spacing.sm) {
-                        PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
-                        Text(verbatim: client.name).foregroundStyle(Palette.ink)
-                    }
-                } label: {
-                    Text("newAppointment.section.client")
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("appointmentEdit.client")
-            }
-            .listRowBackground(Palette.surface)
         }
     }
 

@@ -32,7 +32,7 @@ final class EditAppointmentViewModel {
     var optionIDs: [UUID] = [] { didSet { syncTimeLength() } }
     var note = ""
     /// The add-ons she offers, in her order; `availableAddOns` shows the ones that go with the chosen service.
-    private var offeredAddOns: [AddOn] = []
+    private(set) var offeredAddOns: [AddOn] = []
     private(set) var addOnIDs: Set<UUID> = [] { didSet { syncTimeLength() } }
     /// One field per guest; a name is optional (D48).
     private(set) var guestNames: [String] = [] { didSet { syncTimeLength() } }
@@ -81,42 +81,6 @@ final class EditAppointmentViewModel {
 
     // MARK: - Reading
 
-    var canChangeService: Bool { appointment.map(AppointmentEditRules.canChangeService) ?? false }
-
-    var canChangeExtras: Bool { appointment.map(AppointmentEditRules.canChangeExtras) ?? false }
-
-    var canAddGuest: Bool { canChangeExtras && guestNames.count < NewAppointmentViewModel.maximumGuests }
-
-    /// The visit's own service is not among the active ones: the picker offers it by its name, as "keep it".
-    var keepsUnlistedService: Bool {
-        guard let appointment else { return false }
-        return !services.contains { $0.id == appointment.serviceID }
-    }
-
-    private var chosenService: Service? { services.first { $0.id == serviceID } }
-
-    /// The add-ons she can tick: hers that show with the chosen service ("Shows with", D190; every one while the visit
-    /// keeps a service no longer on her list), then the ones the visit was booked with that are not among them, kept
-    /// as they were booked. The same rule as New appointment (`AddOnShowsWith`).
-    var availableAddOns: [AppointmentAddOn] {
-        let shown = AddOnShowsWith.offered(offeredAddOns, with: chosenService)
-            .map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) }
-        let shownIDs = Set(shown.map(\.addOnID))
-        return shown + (appointment?.addOns ?? []).filter { !shownIDs.contains($0.addOnID) }
-    }
-
-    /// The ones of `availableAddOns` that are on her list, so their rows offer Edit and Delete (PICK-2); the others are
-    /// the visit's own, kept as they were booked.
-    var offeredAddOnIDs: Set<UUID> { Set(offeredAddOns.map(\.id)) }
-
-    /// Whether the chosen service still needs its options (a service with options asks for them, D183).
-    var needsOptions: Bool { chosenService.map { !ServiceOptionRules.isValidChoice(optionIDs, for: $0) } ?? false }
-
-    /// The service row's value: "Laser hair removal: Underarm + Upper lip".
-    var serviceSummary: String? {
-        chosenService.map { ServiceChooserRules.summary(of: $0, options: optionIDs) }
-    }
-
     /// The chooser's answer: the service and its options.
     func chooseService(_ id: UUID?, options: [UUID]) {
         serviceID = id
@@ -161,12 +125,6 @@ final class EditAppointmentViewModel {
     /// re-checked by the server, which would refuse, so Save waits there. A new time never waits (D338): its lines
     /// say what it meets, as Reschedule's did.
     private var blocksOnOverlap: Bool { !overlaps.isEmpty && appointment?.bookingID != nil }
-
-    /// D278: the note still reads as the client wrote it on the page (no "Only you see it.").
-    var noteIsByClient: Bool {
-        guard let appointment, appointment.isNoteByClient else { return false }
-        return AppointmentEditRules.storedNote(note) == appointment.privateNote
-    }
 
     // MARK: - Loading
 
@@ -353,11 +311,6 @@ final class EditAppointmentViewModel {
     }
 
     // MARK: - Plan
-
-    /// The session this visit is in `choice`: its own place when it already counts there, else the next one.
-    func session(in choice: SessionPlanChoice) -> Int {
-        choice.progress.sessionNumber(ofAppointment: appointmentID) ?? choice.nextSession
-    }
 
     /// Reads the client's plans. A plan that cannot be read hides the picker; the edit never depends on it.
     private func loadPlans(of visit: Appointment) async {

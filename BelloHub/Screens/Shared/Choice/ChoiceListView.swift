@@ -153,7 +153,9 @@ struct ChoiceListView<ID: Hashable>: View {
     /// The options of `group` with their place in the whole list.
     private func numbered(in group: ChoiceGroup<ID>) -> [(offset: Int, element: ChoiceOption<ID>)] {
         let ids = Set(group.ids)
-        return shown.enumerated().filter { ids.contains($0.element.id) }.map { (offset: $0.offset, element: $0.element) }
+        return shown.enumerated()
+            .filter { ids.contains($0.element.id) }
+            .map { (offset: $0.offset, element: $0.element) }
     }
 
     private var emptyState: some View {
