@@ -1276,8 +1276,8 @@
     "other": "%lld étiquettes"
    },
    {
-    "one": "%lld Etikett",
-    "other": "%lld Etiketten"
+    "one": "%lld Markierung",
+    "other": "%lld Markierungen"
    },
    {
     "one": "%lld etiket",
@@ -1291,12 +1291,12 @@
     "other": "%lld टैग"
    },
    {
-    "zero": "لا وسوم",
-    "one": "وسم واحد",
-    "two": "وسمان",
-    "few": "%lld وسوم",
-    "many": "%lld وسمًا",
-    "other": "%lld وسم"
+    "zero": "لا تصنيفات",
+    "one": "تصنيف واحد",
+    "two": "تصنيفان",
+    "few": "%lld تصنيفات",
+    "many": "%lld تصنيفًا",
+    "other": "%lld تصنيف"
    }
   ],
   [

@@ -37952,79 +37952,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Termin konnte nicht als erledigt markiert werden. Es hat sich nichts geändert."
+            "value" : "Der Termin konnte nicht als abgeschlossen markiert werden. Es hat sich nichts geändert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't mark it as done. Nothing changed."
+            "value" : "Couldn't mark the appointment as completed. Nothing changed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't mark it as done. Nothing changed."
+            "value" : "Couldn't mark the appointment as completed. Nothing changed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido marcar como hecho. No ha cambiado nada."
+            "value" : "No se ha podido marcar la cita como completada. No ha cambiado nada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo marcar como hecho. No cambió nada."
+            "value" : "No se pudo marcar la cita como completada. No cambió nada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo marcar como hecho. No cambió nada."
+            "value" : "No se pudo marcar la cita como completada. No cambió nada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de le marquer comme fait. Rien n’a changé."
+            "value" : "Impossible de marquer le rendez-vous comme terminé. Rien n’a changé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा चिह्नित नहीं हो सका। कुछ नहीं बदला।"
+            "value" : "अपॉइंटमेंट को पूरा चिह्नित नहीं किया जा सका। कुछ नहीं बदला।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak bisa ditandai selesai. Tidak ada yang berubah."
+            "value" : "Janji temu tidak bisa ditandai selesai. Tidak ada yang berubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile segnarlo come fatto. Non è cambiato nulla."
+            "value" : "Impossibile segnare l’appuntamento come completato. Non è cambiato nulla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não deu para marcar como feito. Nada mudou."
+            "value" : "Não deu para marcar o agendamento como concluído. Nada mudou."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível marcar como feito. Nada mudou."
+            "value" : "Não foi possível dar a marcação como concluída. Nada mudou."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tamamlandı olarak işaretlenemedi. Hiçbir şey değişmedi."
+            "value" : "Randevu tamamlandı olarak işaretlenemedi. Hiçbir şey değişmedi."
           }
         }
       }
@@ -105290,7 +105290,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ذكِّر"
+            "value" : "تذكير"
           }
         },
         "de" : {
@@ -188072,7 +188072,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متوقفة"
+            "value" : "غير مفعّلة"
           }
         },
         "de" : {
@@ -220478,19 +220478,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zu aktualisieren"
+            "value" : "Aktualisierung fällig"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To update"
+            "value" : "Due for update"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "To update"
+            "value" : "Due for update"
           }
         },
         "es" : {
@@ -271889,37 +271889,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld وسوم"
+                  "value" : "%lld تصنيفات"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld وسمًا"
+                  "value" : "%lld تصنيفًا"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "وسم واحد"
+                  "value" : "تصنيف واحد"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld وسم"
+                  "value" : "%lld تصنيف"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "وسمان"
+                  "value" : "تصنيفان"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لا وسوم"
+                  "value" : "لا تصنيفات"
                 }
               }
             }
@@ -271931,13 +271931,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Etikett"
+                  "value" : "%lld Markierung"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Etiketten"
+                  "value" : "%lld Markierungen"
                 }
               }
             }
@@ -284264,13 +284264,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يظهر في: هذا الموعد، وفي «آخر مرة» في الموعد التالي."
+            "value" : "يظهر في: هذه الزيارة، وفي «آخر مرة» في الزيارة التالية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erscheint in: diesem Termin und unter „Letztes Mal“ beim nächsten."
+            "value" : "Erscheint in: diesem Besuch und beim nächsten unter „Letztes Mal“."
           }
         },
         "en" : {
@@ -284288,31 +284288,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece en: esta cita y en «Última vez» en la siguiente."
+            "value" : "Aparece en: esta visita y en «Última vez» en la siguiente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece en: esta cita y en “Última vez” en la siguiente."
+            "value" : "Aparece en: esta visita y en “Última vez” en la siguiente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece en: esta cita y en “Última vez” en la siguiente."
+            "value" : "Aparece en: esta visita y en “Última vez” en la siguiente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : ce rendez-vous et dans « Dernière fois » au suivant."
+            "value" : "Apparaît dans : cette visite et dans « Dernière fois » à la suivante."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: इस विज़िट में, और अगली बार “पिछली बार” में।"
+            "value" : "यहाँ दिखता है: इस विज़िट में, और अगली विज़िट में “पिछली बार” में।"
           }
         },
         "id" : {
@@ -284324,7 +284324,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compare in: questo appuntamento e in “Ultima volta” al prossimo."
+            "value" : "Compare in: questa visita e in “Ultima volta” alla successiva."
           }
         },
         "pt-BR" : {
@@ -284342,7 +284342,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şurada görünür: bu randevu ve bir sonrakinde “Son sefer”."
+            "value" : "Şurada görünür: bu ziyaret ve bir sonrakinde “Son sefer”."
           }
         }
       }

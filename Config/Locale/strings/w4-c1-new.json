@@ -28,19 +28,19 @@
    "Hatırlat",
    "Ingatkan",
    "याद दिलाएँ",
-   "ذكِّر"
+   "تذكير"
   ],
   [
    "forms.detail.usage.toUpdate",
    "Health form detail (A19-detalhe, #32), Usage row: how many clients' last health form is older than \"Ask again every\" and should be updated. A number follows. pt-BR is the canvas word.",
-   "To update",
+   "Due for update",
    "Para atualizar",
    "Para atualizar",
    "Por actualizar",
    "Por actualizar",
    "Da aggiornare",
    "À mettre à jour",
-   "Zu aktualisieren",
+   "Aktualisierung fällig",
    "Güncellenecek",
    "Perlu diperbarui",
    "अपडेट करने हैं",
