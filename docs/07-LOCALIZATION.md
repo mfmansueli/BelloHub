@@ -1767,11 +1767,14 @@ lines search for “bellohub” instead of naming a host.
   hyphen (iOS uses a non-breaking one). iCloud Keychain, Apple Account and Sign in with Apple keep their shipped words.
 - **Finding the key in Passwords** (W7): no host in the copy (the AutoFill host is keys.bellohub.app, D349a); every
   line says search for “bellohub” in the language's marks (fr « bellohub » with no-break spaces, de „bellohub“, ar
-  «bellohub»). it sends her into the app with the app word, *Nell’app Password, cerca*, *apri l’app Password*, *è ancora
-  nell’app Password*, because bare *Password* is also the common noun (as Find My above); short labels keep *in Password*
-  (*Salva in Password*). de puts two quoted names side by side, each in „ “ (*Such in „Passwörter“ nach „bellohub“*);
-  that is not nesting, and a quote inside a quote would take ‚ ‘. de imperatives drop the -e, as *Versuch es noch
-  einmal* does (*Such*, *Frag erneut an*). ar says whose key it is (*مفتاحك الاحتياطي*).
+  «bellohub»). it names the app with the app word wherever she has to go there (find, open, search, the key is still, also or
+  no longer there): *Nell’app Password, cerca*, *apri l’app Password*, *è ancora nell’app Password*, *La trovi anche
+  nell’app Password*, *Non è più nell’app Password?*, because bare *Password* is also the common noun (as Find My
+  above); what the save did keeps the bare name, as the iOS save sheet does (*Salva in Password*, *Salvata in Password
+  il %@*, *Non è stata salvata in Password*, *quella salvata in Password*). de puts two quoted names side by side, each
+  in „ “ (*Suche in „Passwörter“ nach „bellohub“*); that is not nesting, and a quote inside a quote would take ‚ ‘. de
+  imperatives keep the -e as most of the app does (*Tippe*, *Suche*, *Frage erneut an*, *Wähle*); *Versuch es noch
+  einmal* is the fixed retry phrase. ar says whose key it is (*مفتاحك الاحتياطي*).
 - **Approve** a device is pt *aprovar*, es *aprobar*, it *approvare*, fr *approuver*, de ***freigeben*** (*Mit Face ID
   freigeben*, the banking-app idiom), tr *onaylamak*, id *menyetujui*, hi *मंज़ूरी देना*, ar *الموافقة*; never the booking
   request's de *Zusagen* or fr *Accepter*. id waits with *Menunggu disetujui*, not *persetujuan*, which is the consent

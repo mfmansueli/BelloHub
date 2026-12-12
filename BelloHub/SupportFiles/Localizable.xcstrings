@@ -1376,7 +1376,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Ersatzschlüssel ist noch in „Passwörter“. Such dort nach „bellohub“, um ihn zu löschen."
+            "value" : "Dein Ersatzschlüssel ist noch in „Passwörter“. Suche dort nach „bellohub“, um ihn zu löschen."
           }
         },
         "en" : {
@@ -142406,7 +142406,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Anfrage wurde nicht innerhalb von 10 Minuten freigegeben. Frag erneut an und gib sie auf deinem anderen Gerät frei."
+            "value" : "Die Anfrage wurde nicht innerhalb von 10 Minuten freigegeben. Frage erneut an und gib sie auf deinem anderen Gerät frei."
           }
         },
         "en" : {
@@ -370634,7 +370634,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è più in Password? Tocca per salvarla di nuovo: la chiave è la stessa."
+            "value" : "Non è più nell’app Password? Tocca per salvarla di nuovo: la chiave è la stessa."
           }
         },
         "pt-BR" : {
@@ -370760,7 +370760,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brauchst du ihn einmal, schlägt ein neues iPhone ihn vor, sobald du auf das Feld tippst. Such in „Passwörter“ nach „bellohub“."
+            "value" : "Brauchst du ihn einmal, schlägt ein neues iPhone ihn vor, sobald du auf das Feld tippst. Suche in „Passwörter“ nach „bellohub“."
           }
         },
         "en" : {
@@ -370904,7 +370904,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La trovi anche in Password su un Mac o un iPad con lo stesso Account Apple."
+            "value" : "La trovi anche nell’app Password su un Mac o un iPad con lo stesso Account Apple."
           }
         },
         "pt-BR" : {
@@ -371120,7 +371120,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippe auf das Feld, dann schlägt dein iPhone ihn vor. Such in „Passwörter“ nach „bellohub“."
+            "value" : "Tippe auf das Feld, dann schlägt dein iPhone ihn vor. Suche in „Passwörter“ nach „bellohub“."
           }
         },
         "en" : {
@@ -371300,7 +371300,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffne auf einem Mac oder iPad „Passwörter“ und such nach „bellohub“."
+            "value" : "Öffne auf einem Mac oder iPad „Passwörter“ und suche nach „bellohub“."
           }
         },
         "en" : {
