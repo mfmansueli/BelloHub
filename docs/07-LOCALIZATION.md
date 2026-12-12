@@ -1725,7 +1725,7 @@ from the English, pt-PT *você*, es *clienta* and Arabic *العميلة / هل 
   note's drafts in `more-b.json` (`visitForm.note.live`, and `visitForm.notes.live`, a copy of `note.appearsIn.visit`)
   are for that track's pass.
 
-### 4.32 W3 to W5 strings, native pass (LANG-65, translator, decided 2026-12-12)
+### 4.33 W3 to W5 strings, native pass (LANG-65, translator, decided 2026-12-12)
 
 The new and changed keys of W3 (late), W4 and W5 (`docs/plans/w3-a`, `w3-b2`, `w4-c1`, `w4-c2`, `w4-finish`,
 `w5-d`, `w5-e-new-strings.md`), read in all fourteen localizations after the copywriter's English (commits 7f276af83,

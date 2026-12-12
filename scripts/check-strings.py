@@ -366,7 +366,7 @@ LANG60_KEYS = r"^(" + "|".join(re.escape(key) for key in (
     "services.invitation.message", "services.invitation.setPrices", "onb.services.laterNote", "onb.service.laterNote",
 )) + r")$"
 
-# LANG-65 (docs/07 §4.32): the keys of the W3 to W5 native pass.
+# LANG-65 (docs/07 §4.33): the keys of the W3 to W5 native pass.
 LANG65_KEYS = r"^(" + "|".join(re.escape(key) for key in (
     "beforeVisit.markFailed", "note.appearsIn.visit", "note.appearsIn.importantToKnow", "note.appearsIn.appointmentDay",
     "newAppointment.note.live", "clientRecord.documents.remind", "more.row.quickReplies.count", "more.row.tags.count",
@@ -376,7 +376,7 @@ LANG65_KEYS = r"^(" + "|".join(re.escape(key) for key in (
     "reschedule.title", "reschedule.done.title", "reschedule.error.save", "newAppointment.blockInstead",
 )) + r")$"
 
-# LANG-65: every "Shows in" line (docs/07 §4.32).
+# LANG-65: every "Shows in" line (docs/07 §4.33).
 SHOWS_IN_KEYS = (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.showsIn$|(keepOnRecord|healthAnswer\.note|"
                  r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$)")
 
@@ -548,7 +548,7 @@ KEY_RULES = [
     (r"^formSend\.batch\.messageNote$", ("de",), r"Bearbeiten", True, "LANG-61 de: Nachrichten bearbeiten, as Quick replies"),
     (r"^formSend\.batch\.messageNote$", ("tr",), r"düzenle", True, "LANG-61 tr: mesaj düzenlenir, as Quick replies"),
     (r"^consent\.which\.note$", ("id",), r"^Dianggap", True, "LANG-61 id: counts as is dianggap, never dihitung"),
-    # LANG-65 (docs/07 §4.32): the native pass over the W3 to W5 keys.
+    # LANG-65 (docs/07 §4.33): the native pass over the W3 to W5 keys.
     (LANG65_KEYS, ("fr", "it"), r"'", False, "LANG-65: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
     (LANG65_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-65 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
     (TAG_KEYS, ("de",), r"\bTags?\b|Etikett", False, "LANG-65 de: a tag is a Markierung (Tag is a day; glossary tag)"),
