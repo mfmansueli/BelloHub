@@ -18,9 +18,11 @@ struct BeforeVisitCheckRow: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var lineLayout: AnyLayout { BeforeVisitLineLayout.line(typeSize) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            BeforeVisitLineLayout.line(typeSize) {
+            lineLayout {
                 Image(icon: .alert)
                     .iconFont(15, weight: .semibold)
                     .iconFrame(width: IconTile.side)

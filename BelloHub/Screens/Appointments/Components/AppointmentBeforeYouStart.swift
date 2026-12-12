@@ -120,8 +120,10 @@ struct AppointmentBeforeYouStart: View {
         .accessibilityIdentifier("preVisit.line.consentWaiting")
     }
 
+    private var lineLayout: AnyLayout { BeforeVisitLineLayout.line(typeSize) }
+
     private func rowLayout(icon: Icon, @ViewBuilder content: () -> some View) -> some View {
-        BeforeVisitLineLayout.line(typeSize) {
+        lineLayout {
             Image(icon: icon)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)

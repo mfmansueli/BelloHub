@@ -8,6 +8,7 @@ import SwiftUI
 /// How a line of "Before you start" sits beside its icon, for every row of the card (the checks, "Up to date", the
 /// reminder, the photos). At the accessibility sizes the icon goes over the words and the steps take the whole width,
 /// as on Home's summary: beside the icon a long word ("Anamnesebogen", "memerlukannya") would break inside itself.
+@MainActor
 enum BeforeVisitLineLayout {
     static func line(_ size: DynamicTypeSize) -> AnyLayout {
         size.isAccessibilitySize

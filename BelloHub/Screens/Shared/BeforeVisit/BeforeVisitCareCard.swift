@@ -181,8 +181,10 @@ struct BeforeVisitCareCard<Extra: View>: View {
         }
     }
 
+    private var lineLayout: AnyLayout { BeforeVisitLineLayout.line(typeSize) }
+
     private var upToDateRow: some View {
-        BeforeVisitLineLayout.line(typeSize) {
+        lineLayout {
             Image(icon: .check)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
