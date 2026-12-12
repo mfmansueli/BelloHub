@@ -31,7 +31,7 @@ final class OnboardingProgressStore {
         do {
             defaults.set(try JSONEncoder().encode(progress), forKey: key)
         } catch {
-            logger.error("Setup progress not saved: \(String(describing: type(of: error)), privacy: .public)")
+            logger.error("Setup progress not saved")
         }
     }
 
