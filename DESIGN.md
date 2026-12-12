@@ -42,7 +42,7 @@ without Increase Contrast), and `HeroContrastTests` measures text on the hero wh
 |---|---|---|---|
 The family names are kept from the earlier palette because a client tag stores `rose`, `sage`, `peach` or `sand` as
 its color token, so renaming them would orphan saved tags. The name now means the role: **`rose…` is the orange
-family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
+family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey. A tag color is named as drawn wherever she reads or hears it: Orange, Green, Blue, Gray (D355).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
