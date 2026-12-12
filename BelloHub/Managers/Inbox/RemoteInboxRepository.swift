@@ -9,17 +9,23 @@ import Foundation
 /// (sections 6.3, 6.5, 6.6). It builds nothing and decides nothing; it speaks the contract and turns `ServerError`
 /// into `BookingRepositoryError` through `RemoteBookingRepository.map`, so the two servers fail in the same words.
 struct RemoteInboxRepository: InboxRepository {
-    private let client: any CallableClient
+    let client: any CallableClient
     private let firestore: any FirestoreClient
+    /// This install's id (D345), sent with its token.
+    let device: any DeviceSecretStoring
 
     /// Never more than this many documents per read; bookings are purged 7 days after the visit, so a window is short.
     static let pageLimit = 500
     /// 10 pages of 500 bookings: far beyond a real agenda, and a bound if the server ever answered in a loop.
     static let maxPages = 10
 
-    init(client: any CallableClient, firestore: any FirestoreClient) {
+    init(
+        client: any CallableClient, firestore: any FirestoreClient,
+        device: any DeviceSecretStoring = KeychainDeviceSecretStore()
+    ) {
         self.client = client
         self.firestore = firestore
+        self.device = device
     }
 
     // MARK: - Reads
@@ -170,16 +176,6 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("acknowledgeMailboxItem", ItemIDRequest(itemId: id))
     }
 
-    func registerDevice(fcmToken: String, locale: String?) async throws {
-        let _: Acknowledged = try await perform(
-            "registerDevice", RegisterDeviceRequest(fcmToken: fcmToken, platform: "ios", locale: locale)
-        )
-    }
-
-    func unregisterDevice(fcmToken: String) async throws {
-        let _: Acknowledged = try await perform("unregisterDevice", UnregisterDeviceRequest(fcmToken: fcmToken))
-    }
-
     // MARK: - Mapping
 
     private func read<Row: Decodable>(_ rows: () async throws -> [Data]) async throws -> [Row] {
@@ -308,14 +304,6 @@ struct RemoteInboxRepository: InboxRepository {
         let createdAt: Date
         let envelope: SealedEnvelope
     }
-
-    private struct RegisterDeviceRequest: Encodable {
-        let fcmToken: String
-        let platform: String
-        let locale: String?
-    }
-
-    private struct UnregisterDeviceRequest: Encodable { let fcmToken: String }
 
     private struct DeleteClientRequest: Encodable {
         let phone: String?

@@ -17,18 +17,19 @@ final class KeyManager {
     enum Status: Equatable {
         /// Not looked at yet.
         case unknown
-        /// This device has no seed: new phone with iCloud Keychain off. Restore with the 12 words.
+        /// This device has no seed: a new phone whose iCloud Keychain has not brought it (yet). Her other device
+        /// approves this one (K4), or her recovery key opens it (K14).
         case needsRestore
         case locked
         case unlocked
     }
 
-    private(set) var status: Status = .unknown
+    var status: Status = .unknown
     /// The inbox key generation her booking page publishes (docs/06 section 4.3). Observed, so the form key Privacy
     /// shows changes the moment she replaces it. Not a secret: it only says which derived key is current.
     private(set) var inboxGeneration = KeyRotationPlan.firstGeneration
-    private let store: any KeyStoring
-    private let holder: VaultKeyHolder
+    let store: any KeyStoring
+    let holder: VaultKeyHolder
 
     /// What the repository's codec reads keys from.
     var keyProvider: any VaultKeyProviding { holder }
@@ -99,7 +100,7 @@ final class KeyManager {
 
     /// The stored generation, or the first one when she never replaced her key. A Keychain that does not answer fails
     /// the unlock like the seed would: guessing generation 1 would publish a key the server may have closed.
-    private func loadInboxGeneration() throws {
+    func loadInboxGeneration() throws {
         inboxGeneration = KeyRotationPlan(
             currentGeneration: try store.loadInboxGeneration() ?? KeyRotationPlan.firstGeneration
         ).currentGeneration

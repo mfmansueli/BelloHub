@@ -116,6 +116,7 @@ struct RootStageView: View {
             .toastHost()
             .environment(toasts).environment(appLock).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
+            .environment(dependencies.devices).environment(dependencies.recoveryKey)
             .belloLocaleTypography()
             .environment(\.locale, language.locale)
             .environment(\.layoutDirection, language.layoutDirection)

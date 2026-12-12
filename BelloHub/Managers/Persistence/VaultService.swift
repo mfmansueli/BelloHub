@@ -50,6 +50,21 @@ final class VaultService {
         return isAvailable
     }
 
+    /// D345, security checklist 1: this iPhone was removed from her account (or its request was refused). The store
+    /// closes, which stops its CloudKit mirroring, and its files leave this iPhone; nothing else happens. No item is
+    /// deleted (`wipeEverything` deletes item by item and CloudKit would carry every deletion to her other devices),
+    /// and the synced seed stays where it is. The store opens again only through `reopen()`, at her next sign-in,
+    /// when her records come back from her iCloud.
+    func dropLocalCopy() {
+        guard let repository else { return }
+        self.repository = nil
+        if repository is SwiftDataClientRecordRepository {
+            for url in VaultContainerFactory.localFiles(storage: .standard) {
+                try? FileManager.default.removeItem(at: url)
+            }
+        }
+    }
+
     /// Whether the open store mirrors to her private iCloud (D102). False when sync is off for this build or the store
     /// had to open on this iPhone only (`openContainer`), and while the vault is unavailable.
     var syncsWithICloud: Bool {

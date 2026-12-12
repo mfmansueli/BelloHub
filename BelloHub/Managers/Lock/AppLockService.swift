@@ -82,9 +82,16 @@ final class AppLockService {
         await open()
     }
 
-    /// She just proved who she is with an SMS code, so the vault opens without asking for her face as well.
+    /// She signed in again on an iPhone that already holds her workspace. SEC-15: a sign-in is not the owner's face (a
+    /// stolen SIM receives the SMS code), so with the lock on the vault waits for Face ID on Locked, as at a cold
+    /// launch; with it off it opens.
     func openAfterSignIn() async {
         failure = nil
+        guard !isEnabled else {
+            keyManager.lock()
+            isLocked = true
+            return
+        }
         await open()
     }
 
@@ -118,31 +125,45 @@ final class AppLockService {
         isLocked = true
     }
 
-    /// "Continue without them" on Locked (D201): she goes on with the key this iPhone has, after Face ID or the
-    /// passcode (the Locked screen may have waited in the background). The records it cannot open stay in the vault,
-    /// sealed, and are left out of her lists; nothing is erased or sealed again.
-    func openKeepingSealedRecords() async {
-        guard isLocked, failure == .keyMismatch, !isAuthenticating, let keyCheck else { return }
+    /// K23 "Start with a new key" (D201 kept, K22): she goes on with a key for this iPhone, after Face ID or the
+    /// passcode. The key it has (one that opens none of her records), or a new one when it has none, becomes the
+    /// account's key through `replaceAccountKey` (the server's fingerprint, which needs a recent sign-in, D347). The
+    /// records it cannot open stay in the vault, sealed, and are left out of her lists; nothing is erased or sealed
+    /// again. Nil when it opened or she cancelled; the server's refusal otherwise (then nothing changed).
+    func startWithNewKey(replaceAccountKey: () async -> DeviceApprovalError?) async -> DeviceApprovalError? {
+        guard isLocked, failure?.needsKey == true, !isAuthenticating, let keyCheck else { return nil }
         isAuthenticating = true
         defer { isAuthenticating = false }
         let reason = String(interface: LocalizedStringResource(
             "locked.reason", defaultValue: "Open your clients and records."
         ))
         switch await biometrics.authenticate(reason: reason) {
-        case .success, .unavailable:
-            do {
-                try keyManager.unlock()
-            } catch {
-                failure = .keyMissing
-                return
-            }
-            keyCheck.acceptCurrentKey()
-            await open()
-        case .cancelled:
-            break
+        case .success, .unavailable: break
+        case .cancelled: return nil
         case .failed:
             failure = .notRecognized
+            return nil
         }
+        do {
+            try keyManager.prepare(createIfMissing: true)
+        } catch {
+            failure = .keyMissing
+            return .server
+        }
+        if let refusal = await replaceAccountKey() {
+            keyManager.lock()
+            return refusal
+        }
+        keyCheck.acceptCurrentKey()
+        await open()
+        return nil
+    }
+
+    /// K5, K14: her key arrived and `DeviceApprovalService` found it opens her records. Her other device's Face ID
+    /// approved it (or her recovery key did), right after she signed in here, so the app opens.
+    func openWithArrivedKey() async {
+        failure = nil
+        await open()
     }
 
     /// "Hand back" and "Continue" in client mode (P4, D240): she proves it is her with Face ID or the passcode

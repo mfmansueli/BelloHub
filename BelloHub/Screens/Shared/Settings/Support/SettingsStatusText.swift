@@ -66,12 +66,22 @@ enum SettingsStatusText {
         }
     }
 
-    /// "Locks after 5 min" while the lock is on with a wait of a minute or more; the devices part joins in W6 (K15).
-    static func privacy(lockOn: Bool, graceSeconds: Int, locale: Locale) -> String? {
-        guard lockOn, graceSeconds >= 60 else { return nil }
-        let minutes = graceSeconds / 60
-        return LocalizedStringResource("more.row.privacy.locksAfter", defaultValue: "Locks after \(minutes) min")
-            .resolved(in: locale)
+    /// "Locks after 5 min · 3 devices": the lock while it is on with a wait of a minute or more, and her devices once
+    /// the list was read (K15).
+    static func privacy(lockOn: Bool, graceSeconds: Int, deviceCount: Int? = nil, locale: Locale) -> String? {
+        var parts: [String] = []
+        if lockOn, graceSeconds >= 60 {
+            let minutes = graceSeconds / 60
+            parts.append(
+                LocalizedStringResource("more.row.privacy.locksAfter", defaultValue: "Locks after \(minutes) min")
+                    .resolved(in: locale)
+            )
+        }
+        if let deviceCount, deviceCount > 0 {
+            parts.append(LocalizedStringResource("more.row.privacy.devices", defaultValue: "\(deviceCount) devices")
+                .resolved(in: locale))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: separator)
     }
 
     /// "Português (Brasil) · R$ · 24-hour".

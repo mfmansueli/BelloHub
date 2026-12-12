@@ -23,8 +23,10 @@ struct LocalAuthenticationBiometrics: BiometricAuthenticating {
     func authenticate(reason: String) async -> BiometricResult {
         let context = LAContext()
         var error: NSError?
+        // SEC-28: only an iPhone with no passcode at all counts as "cannot ask" (and then opens, as the lock does);
+        // any other refusal of the policy is a failed check, never a way in.
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            return .unavailable
+            return (error as? LAError)?.code == .passcodeNotSet ? .unavailable : .failed
         }
         do {
             let allowed = try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
@@ -32,7 +34,7 @@ struct LocalAuthenticationBiometrics: BiometricAuthenticating {
         } catch let failure as LAError {
             switch failure.code {
             case .userCancel, .systemCancel, .appCancel: return .cancelled
-            case .passcodeNotSet, .biometryNotAvailable: return .unavailable
+            case .passcodeNotSet: return .unavailable
             default: return .failed
             }
         } catch {
