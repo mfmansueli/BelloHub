@@ -1021,22 +1021,6 @@
    "تبقى الإصدارات السابقة كما هي."
   ],
   [
-   "formBuilder.questions.count",
-   "Builder section title. %lld is how many questions",
-   "Questions (%lld)",
-   "Perguntas (%lld)",
-   "Perguntas (%lld)",
-   "Preguntas (%lld)",
-   "Preguntas (%lld)",
-   "Domande (%lld)",
-   "Questions (%lld)",
-   "Fragen (%lld)",
-   "Sorular (%lld)",
-   "Pertanyaan (%lld)",
-   "सवाल (%lld)",
-   "الأسئلة (%lld)"
-  ],
-  [
    "formBuilder.noQuestions.title",
    "Builder of a form with no question",
    "Add at least one question",
@@ -1067,22 +1051,6 @@
    "Tanpa pertanyaan, formulir tidak bisa dites, disimpan, atau dikirim. Draf tetap ada.",
    "सवाल के बिना फ़ॉर्म न टेस्ट हो सकता है, न सहेजा या भेजा जा सकता है। ड्राफ़्ट रखा रहेगा।",
    "بدون أسئلة لا يمكن التجربة أو الحفظ أو الإرسال. تبقى المسودة محفوظة."
-  ],
-  [
-   "formBuilder.useTemplate",
-   "Builder of a form with no question: menu of templates",
-   "Use a template",
-   "Usar um modelo",
-   "Usar um modelo",
-   "Usar una plantilla",
-   "Usar una plantilla",
-   "Usa un modello",
-   "Utiliser un modèle",
-   "Vorlage verwenden",
-   "Şablon kullan",
-   "Pakai templat",
-   "टेम्पलेट इस्तेमाल करें",
-   "استخدام قالب"
   ],
   [
    "formOrder.action",
@@ -2610,22 +2578,6 @@
    "Selalu ingat",
    "हमेशा याद रखें",
    "التذكّر دائمًا"
-  ],
-  [
-   "formRemember.another",
-   "The same row after one answer was kept",
-   "Remember one more",
-   "Lembrar mais uma",
-   "Lembrar mais uma",
-   "Recordar otra más",
-   "Recordar otra más",
-   "Ricordane un’altra",
-   "En retenir une autre",
-   "Noch eine merken",
-   "Bir tane daha hatırla",
-   "Ingat satu lagi",
-   "एक और याद रखें",
-   "إضافة إجابة أخرى للتذكّر"
   ],
   [
    "formRemember.about",

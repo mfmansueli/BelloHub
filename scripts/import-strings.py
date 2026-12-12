@@ -120,7 +120,7 @@ def self_test():
                 for row in export.rows_for(lib.load_catalog(), "pt-PT")]
         assert import_app("pt-PT", rows, reviewed=False) == (0, 0), "an unchanged export must import as no change"
         single = next(row for row in rows if row["key"] == "common.close")
-        plural = next(row for row in rows if row["key"] == "tags.row.count|other")
+        plural = next(row for row in rows if row["key"] == "tags.delete.message|other")
         single["pt-PT"], plural["pt-PT"] = "Fechar já", "%lld pessoas ao todo"
         changed, approved = import_app("pt-PT", [single, plural], reviewed=True)
         assert (changed, approved) == (2, 2), (changed, approved)
@@ -128,7 +128,7 @@ def self_test():
                    for batch in [json.load(open(path, encoding="utf-8"))] for row in batch["strings"]}
         row, languages = batches["common.close"]
         assert row[2 + languages.index("pt-PT")] == "Fechar já"
-        row, languages = batches["tags.row.count"]
+        row, languages = batches["tags.delete.message"]
         assert row[2 + languages.index("pt-PT")]["other"] == "%lld pessoas ao todo"
         reviewed = json.load(open(os.path.join(lib.REVIEWED_DIR, "pt-PT.json"), encoding="utf-8"))
         assert reviewed["common.close"] == lib.fingerprint("Fechar já")

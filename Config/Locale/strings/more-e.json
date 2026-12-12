@@ -523,70 +523,6 @@
    "+ رابطك"
   ],
   [
-   "quickReplies.token.name",
-   "MR-G4. Quick reply editor: chip shown inside the text for the client name. Lowercase.",
-   "name",
-   "nome",
-   "nome",
-   "nombre",
-   "nombre",
-   "nome",
-   "nom",
-   "Name",
-   "ad",
-   "nama",
-   "नाम",
-   "الاسم"
-  ],
-  [
-   "quickReplies.token.date",
-   "MR-G4. Quick reply editor: chip inside the text for the date.",
-   "date",
-   "data",
-   "data",
-   "fecha",
-   "fecha",
-   "data",
-   "date",
-   "Datum",
-   "tarih",
-   "tanggal",
-   "तारीख़",
-   "التاريخ"
-  ],
-  [
-   "quickReplies.token.time",
-   "MR-G4. Quick reply editor: chip inside the text for the time.",
-   "time",
-   "hora",
-   "hora",
-   "hora",
-   "hora",
-   "ora",
-   "heure",
-   "Uhrzeit",
-   "saat",
-   "jam",
-   "समय",
-   "الوقت"
-  ],
-  [
-   "quickReplies.token.service",
-   "MR-G4. Quick reply editor: chip inside the text for the service.",
-   "service",
-   "serviço",
-   "serviço",
-   "servicio",
-   "servicio",
-   "servizio",
-   "prestation",
-   "Leistung",
-   "hizmet",
-   "layanan",
-   "सेवा",
-   "الخدمة"
-  ],
-  [
    "sendQueue.settings.whatToSuggest",
    "MR-G2. Messages to send settings: group header over the message kinds and their timing.",
    "What to suggest",
@@ -811,22 +747,6 @@
    {
     "*": "الأنواع المفعّلة: %lld"
    }
-  ],
-  [
-   "languageRegion.pageLanguages",
-   "MR-A3. Language and region: row; the languages her booking page offers.",
-   "Page languages",
-   "Idiomas da página",
-   "Idiomas da página",
-   "Idiomas de la página",
-   "Idiomas de la página",
-   "Lingue della pagina",
-   "Langues de la page",
-   "Sprachen der Seite",
-   "Sayfa dilleri",
-   "Bahasa halaman",
-   "पेज की भाषाएँ",
-   "لغات الصفحة"
   ],
   [
    "languageRegion.timeZoneCity",

@@ -655,22 +655,6 @@
    "تعذّر فتح السجل"
   ],
   [
-   "recordHistory.error.load",
-   "4.7 load error",
-   "We could not read this record. Try again.",
-   "Não foi possível ler esta ficha. Tente de novo.",
-   "Não foi possível ler esta ficha. Tente novamente.",
-   "No pudimos leer esta ficha. Inténtalo de nuevo.",
-   "No pudimos leer esta ficha. Inténtalo de nuevo.",
-   "Non siamo riusciti a leggere questa scheda. Riprova.",
-   "Impossible de lire ce dossier. Réessayez.",
-   "Diese Akte ließ sich nicht lesen. Versuche es noch einmal.",
-   "Bu dosya okunamadı. Tekrar deneyin.",
-   "Berkas ini tidak bisa dibaca. Coba lagi.",
-   "यह रिकॉर्ड नहीं पढ़ा जा सका। फिर कोशिश करें।",
-   "تعذّرت قراءة هذا السجل. يُرجى المحاولة مرة أخرى."
-  ],
-  [
    "recordHistory.error.retry",
    "4.7 retry button",
    "Try again",
@@ -719,38 +703,6 @@
    "تجاهل"
   ],
   [
-   "recordHistory.empty.title",
-   "4.7 empty",
-   "No records yet",
-   "Nenhum registro ainda",
-   "Ainda sem registos",
-   "Aún no hay registros",
-   "Aún no hay registros",
-   "Ancora nessuna scheda trattamento",
-   "Aucun enregistrement pour l'instant",
-   "Noch keine Einträge",
-   "Henüz kayıt yok",
-   "Belum ada catatan",
-   "अभी कोई रिकॉर्ड नहीं",
-   "لا توجد سجلات بعد"
-  ],
-  [
-   "recordHistory.empty.message",
-   "4.7 empty",
-   "Treatments you register show here, with their edit trail.",
-   "Os atendimentos que você registrar aparecem aqui, com o histórico de edição.",
-   "Os atendimentos que registar aparecem aqui, com o histórico de edições.",
-   "Los tratamientos que registres aparecen aquí, con su historial de cambios.",
-   "Los tratamientos que registres aparecen aquí, con su historial de cambios.",
-   "I trattamenti che registri compaiono qui, con la cronologia delle modifiche.",
-   "Les soins que vous enregistrez apparaissent ici, avec l’historique des modifications.",
-   "Erfasste Behandlungen erscheinen hier mit ihrem Änderungsverlauf.",
-   "Kaydettiğiniz işlemler düzenleme geçmişiyle burada görünür.",
-   "Perawatan yang kamu catat muncul di sini, lengkap dengan riwayat perubahannya.",
-   "आप जो ट्रीटमेंट दर्ज करेंगे, वे बदलावों के इतिहास के साथ यहाँ दिखेंगे।",
-   "تظهر هنا الجلسات المسجّلة مع سجل تعديلاتها."
-  ],
-  [
    "recordHistory.locked.message",
    "4.7 lock notice",
    "Originals can't be edited. Changes are added below as dated corrections.",
@@ -783,38 +735,6 @@
    "مقفل"
   ],
   [
-   "recordHistory.lock.open",
-   "4.7 lock chip: still editable",
-   "Open",
-   "Aberto",
-   "Aberto",
-   "Abierto",
-   "Abierto",
-   "Aperto",
-   "Ouvert",
-   "Offen",
-   "Açık",
-   "Terbuka",
-   "खुला",
-   "مفتوح"
-  ],
-  [
-   "recordHistory.lock.remaining",
-   "4.7 time left before the lock; %@ is a duration such as 3 hr, 20 min",
-   "Locks in %@",
-   "Bloqueia em %@",
-   "Bloqueia dentro de %@",
-   "Se bloquea en %@",
-   "Se bloquea en %@",
-   "Si blocca tra %@",
-   "Se verrouille dans %@",
-   "Gesperrt in %@",
-   "%@ sonra kilitlenir",
-   "Terkunci dalam %@",
-   "%@ में लॉक हो जाएगा",
-   "يُقفل بعد %@"
-  ],
-  [
    "recordHistory.addCorrection",
    "4.7 button on a locked record",
    "Add correction",
@@ -829,22 +749,6 @@
    "Tambah koreksi",
    "सुधार जोड़ें",
    "إضافة تصحيح"
-  ],
-  [
-   "recordHistory.edit",
-   "4.7 button on an open record",
-   "Edit",
-   "Editar",
-   "Editar",
-   "Editar",
-   "Editar",
-   "Modifica",
-   "Modifier",
-   "Bearbeiten",
-   "Düzenle",
-   "Edit",
-   "संपादित करें",
-   "تعديل"
   ],
   [
    "recordHistory.trail.created",
@@ -1437,22 +1341,6 @@
    "Mungkin sudah dihapus.",
    "शायद इसे हटा दिया गया है।",
    "ربما حُذفت."
-  ],
-  [
-   "recordHistory.incidents.title",
-   "4.7 incidents section",
-   "Reactions",
-   "Reações",
-   "Reações",
-   "Reacciones",
-   "Reacciones",
-   "Reazioni",
-   "Réactions",
-   "Reaktionen",
-   "Reaksiyonlar",
-   "Reaksi",
-   "प्रतिक्रियाएँ",
-   "التفاعلات"
   ],
   [
    "incident.title",

@@ -252,22 +252,6 @@
    "في السجل يظهر هكذا:"
   ],
   [
-   "fieldEditor.howYouAnswer",
-   "MR-C4. Item sheet: row that opens the answer kind picker.",
-   "How you answer",
-   "Como você responde",
-   "Como responde",
-   "Cómo respondes",
-   "Cómo respondes",
-   "Come rispondi",
-   "Comment vous répondez",
-   "So antwortest du",
-   "Nasıl yanıtlarsınız",
-   "Cara kamu menjawab",
-   "आप कैसे जवाब देते हैं",
-   "طريقة الإجابة"
-  ],
-  [
    "fieldEditor.group.onRecord",
    "MR-C4. Item sheet: group header over Required to finalize, Show in Important to know and Shows in.",
    "On the record",
@@ -462,22 +446,6 @@
    "لا شيء بعد. عند كتابة طلب في سجل، يمكن حفظه هنا بنقرة واحدة."
   ],
   [
-   "visitForm.newWord.justThisTime",
-   "MR-C16. Visit and every note field: choice after she types a word that is not a suggestion yet (paired with visitForm.newWord.saveToSuggestions). Also New appointment and the record (tracks C1, D reuse).",
-   "Just this time",
-   "Só desta vez",
-   "Só desta vez",
-   "Solo esta vez",
-   "Solo esta vez",
-   "Solo questa volta",
-   "Juste cette fois",
-   "Nur dieses Mal",
-   "Sadece bu seferlik",
-   "Hanya kali ini",
-   "सिर्फ़ इस बार",
-   "هذه المرة فقط"
-  ],
-  [
    "visitForm.newWord.saveToSuggestions",
    "MR-C16. Visit: the other choice after a new word; saves it to the item's suggestions in What to record.",
    "Save to suggestions",
@@ -494,22 +462,6 @@
    "الحفظ في الاقتراحات"
   ],
   [
-   "visitForm.field.tapToWrite",
-   "MR-O9. Visit: placeholder of an empty text item.",
-   "Tap to write",
-   "Toque para escrever",
-   "Toque para escrever",
-   "Toca para escribir",
-   "Toca para escribir",
-   "Tocca per scrivere",
-   "Touchez pour écrire",
-   "Tippen zum Schreiben",
-   "Yazmak için dokunun",
-   "Ketuk untuk menulis",
-   "लिखने के लिए टैप करें",
-   "انقر للكتابة"
-  ],
-  [
    "visitForm.editWhatToRecord",
    "MR-O9. Visit and record (About): quiet link at the end; opens More › What to record, which changes every client's record, not only this one. Track C1 reuses it.",
    "Edit what to record",
@@ -524,72 +476,6 @@
    "Ubah yang dicatat",
    "क्या दर्ज करें, यह बदलें",
    "تعديل ما يُدوَّن"
-  ],
-  [
-   "products.used",
-   "MR-S1. Products: subtitle of a product row. %lld = records that use it. pt \"Usado\" agrees with produto.",
-   {
-    "one": "Used in %lld record",
-    "other": "Used in %lld records"
-   },
-   {
-    "one": "Usado em %lld ficha",
-    "other": "Usado em %lld fichas"
-   },
-   {
-    "one": "Usado em %lld ficha",
-    "other": "Usado em %lld fichas"
-   },
-   {
-    "one": "Usado en %lld ficha",
-    "other": "Usado en %lld fichas"
-   },
-   {
-    "one": "Usado en %lld ficha",
-    "other": "Usado en %lld fichas"
-   },
-   {
-    "one": "Usato in %lld scheda",
-    "other": "Usato in %lld schede"
-   },
-   {
-    "one": "Utilisé dans %lld dossier",
-    "other": "Utilisé dans %lld dossiers"
-   },
-   {
-    "one": "In %lld Akte verwendet",
-    "other": "In %lld Akten verwendet"
-   },
-   {
-    "one": "%lld dosyada kullanıldı",
-    "other": "%lld dosyada kullanıldı"
-   },
-   {
-    "other": "Dipakai di %lld berkas"
-   },
-   {
-    "one": "%lld रिकॉर्ड में इस्तेमाल हुआ",
-    "other": "%lld रिकॉर्ड में इस्तेमाल हुआ"
-   },
-   {
-    "*": "مستخدم في عدد من السجلات: %lld"
-   }
-  ],
-  [
-   "products.editor.purpose",
-   "MR-S2. Product sheet: field label.",
-   "What it's for (optional)",
-   "Para que serve (opcional)",
-   "Para que serve (opcional)",
-   "Para qué sirve (opcional)",
-   "Para qué sirve (opcional)",
-   "A cosa serve (facoltativo)",
-   "À quoi il sert (facultatif)",
-   "Wofür er ist (optional)",
-   "Ne için kullanıldığı (isteğe bağlı)",
-   "Fungsinya (opsional)",
-   "यह किसलिए है (वैकल्पिक)",
-   "الغرض منه (اختياري)"
   ],
   [
    "clientEdit.booking.throughLink",
@@ -638,86 +524,6 @@
    "Gabungkan dengan berkas lain",
    "दूसरे रिकॉर्ड से मिलाएँ",
    "دمج مع سجل آخر"
-  ],
-  [
-   "clientForm.about.subtitle",
-   "CV-NT3. New client: subtitle of the row that lists what she filled in. %@ = the filled items, joined with the locale's list separator.",
-   "%@ · in About",
-   "%@ · em Sobre",
-   "%@ · em Sobre",
-   "%@ · en Sobre",
-   "%@ · en Sobre",
-   "%@ · in Info",
-   "%@ · dans Infos",
-   "%@ · unter Infos",
-   "%@ · Hakkında’da",
-   "%@ · di Tentang",
-   "%@ · जानकारी में",
-   "%@ · في المعلومات"
-  ],
-  [
-   "visitForm.chip.remove",
-   "CV-DU1. Visit: action on a chosen chip (removes it from this visit only).",
-   "Remove",
-   "Tirar",
-   "Retirar",
-   "Quitar",
-   "Quitar",
-   "Rimuovi",
-   "Retirer",
-   "Entfernen",
-   "Kaldır",
-   "Hapus",
-   "हटाएँ",
-   "إزالة"
-  ],
-  [
-   "visitForm.bar.nextItem",
-   "CV-DU1. Visit: hint in the bottom bar. %@ = the next empty item's name.",
-   "Next: %@",
-   "Próximo: %@",
-   "Seguinte: %@",
-   "Siguiente: %@",
-   "Siguiente: %@",
-   "Prossimo: %@",
-   "Suivant : %@",
-   "Als Nächstes: %@",
-   "Sıradaki: %@",
-   "Berikutnya: %@",
-   "अगला: %@",
-   "التالي: %@"
-  ],
-  [
-   "visitForm.newWord.chip",
-   "CV-DU2. Visit: subtitle of a chip with a word that is not a suggestion.",
-   "New word · this visit only",
-   "Palavra nova · só neste atendimento",
-   "Palavra nova · só neste atendimento",
-   "Palabra nueva · solo esta visita",
-   "Palabra nueva · solo esta visita",
-   "Parola nuova · solo questa visita",
-   "Nouveau mot · cette visite seulement",
-   "Neues Wort · nur dieser Besuch",
-   "Yeni sözcük · yalnızca bu ziyaret",
-   "Kata baru · hanya kunjungan ini",
-   "नया शब्द · सिर्फ़ इस विज़िट के लिए",
-   "كلمة جديدة · لهذه الزيارة فقط"
-  ],
-  [
-   "visitForm.newWord.question",
-   "CV-DU2. Visit: question after a new word; answers visitForm.newWord.justThisTime / saveToSuggestions. %@ = the word.",
-   "Use “%@” again?",
-   "Usar “%@” de novo?",
-   "Usar «%@» outra vez?",
-   "¿Usar «%@» otra vez?",
-   "¿Usar «%@» otra vez?",
-   "Usare «%@» di nuovo?",
-   "Réutiliser « %@ » ?",
-   "„%@“ wieder verwenden?",
-   "“%@” yine kullanılsın mı?",
-   "Pakai “%@” lagi?",
-   "“%@” फिर इस्तेमाल करें?",
-   "استخدام «%@» مرة أخرى؟"
   ],
   [
    "treatmentFlow.mic.off",
@@ -910,56 +716,6 @@
    "Tindak lanjut dalam",
    "फ़ॉलो-अप कब",
    "المتابعة بعد"
-  ],
-  [
-   "visitForm.bar.left",
-   "CV-DT9. Visit: bottom hint, joined with \" · \" to the next item's name. %lld = empty required items.",
-   {
-    "one": "%lld left",
-    "other": "%lld left"
-   },
-   {
-    "one": "Falta %lld",
-    "other": "Faltam %lld"
-   },
-   {
-    "one": "Falta %lld",
-    "other": "Faltam %lld"
-   },
-   {
-    "one": "Falta %lld",
-    "other": "Faltan %lld"
-   },
-   {
-    "one": "Falta %lld",
-    "other": "Faltan %lld"
-   },
-   {
-    "one": "Manca %lld",
-    "other": "Mancano %lld"
-   },
-   {
-    "one": "Reste %lld",
-    "other": "Restent %lld"
-   },
-   {
-    "one": "%lld offen",
-    "other": "%lld offen"
-   },
-   {
-    "one": "%lld kaldı",
-    "other": "%lld kaldı"
-   },
-   {
-    "other": "Sisa %lld"
-   },
-   {
-    "one": "%lld बाकी",
-    "other": "%lld बाकी"
-   },
-   {
-    "*": "المتبقي: %lld"
-   }
   ]
  ]
 }

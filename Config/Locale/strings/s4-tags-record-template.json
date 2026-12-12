@@ -95,61 +95,6 @@
    "تصنيف جديد"
   ],
   [
-   "tags.row.count",
-   "Under a tag name: how many people carry it. %lld is the number. Deliberately says people, not the word she uses for clients, so number and gender agreement never depend on her choice of term.",
-   {
-    "one": "%lld person",
-    "other": "%lld people"
-   },
-   {
-    "one": "%lld pessoa",
-    "other": "%lld pessoas"
-   },
-   {
-    "one": "%lld pessoa",
-    "other": "%lld pessoas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld personas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld personas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld persone"
-   },
-   {
-    "one": "%lld personne",
-    "other": "%lld personnes"
-   },
-   {
-    "one": "%lld Person",
-    "other": "%lld Personen"
-   },
-   {
-    "one": "%lld kişi",
-    "other": "%lld kişi"
-   },
-   {
-    "other": "%lld orang"
-   },
-   {
-    "one": "%lld व्यक्ति",
-    "other": "%lld लोग"
-   },
-   {
-    "zero": "لا أحد",
-    "one": "شخص واحد",
-    "two": "شخصان",
-    "few": "%lld أشخاص",
-    "many": "%lld شخصًا",
-    "other": "%lld شخص"
-   }
-  ],
-  [
    "tags.row.hint",
    "VoiceOver hint on a tag row.",
    "Opens the tag to rename, recolor or delete it.",
@@ -523,22 +468,6 @@
    "Pasir",
    "रेत",
    "رملي"
-  ],
-  [
-   "recordTemplate.section.yours",
-   "Record fields: section of the fields she added herself.",
-   "Yours",
-   "Seus campos",
-   "Os seus campos",
-   "Tus campos",
-   "Tus campos",
-   "I tuoi campi",
-   "Vos champs",
-   "Deine Felder",
-   "Kendi alanlarınız",
-   "Kolom kamu",
-   "आपके फ़ील्ड",
-   "حقولك"
   ],
   [
    "recordTemplate.limit",

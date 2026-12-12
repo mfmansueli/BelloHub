@@ -479,22 +479,6 @@
    "تعذّر فتح هذه الإجابة."
   ],
   [
-   "formReview.error.saveTitle",
-   "Alert title when saving the review failed",
-   "Couldn't save",
-   "Não foi possível salvar",
-   "Não foi possível guardar",
-   "No se pudo guardar",
-   "No se ha podido guardar",
-   "Impossibile salvare",
-   "Enregistrement impossible",
-   "Speichern fehlgeschlagen",
-   "Kaydedilemedi",
-   "Gagal menyimpan",
-   "सहेजा नहीं जा सका",
-   "تعذّر الحفظ"
-  ],
-  [
    "formReview.error.saveMessage",
    "Alert message: what she wrote is still on screen",
    "What you wrote is still here. Try again.",

@@ -166,38 +166,6 @@
    "Pro"
   ],
   [
-   "formSend.create.title",
-   "Send form list, last row: opens the form builder to make a new form of her own (Pro).",
-   "Create new form",
-   "Criar formulário novo",
-   "Criar novo formulário",
-   "Crear formulario nuevo",
-   "Crear formulario nuevo",
-   "Crea nuovo modulo",
-   "Créer un formulaire",
-   "Neues Formular erstellen",
-   "Yeni form oluştur",
-   "Buat formulir baru",
-   "नया फ़ॉर्म बनाएँ",
-   "إنشاء نموذج جديد"
-  ],
-  [
-   "formSend.create.detail",
-   "Subtitle of Create new form: after saving it in the builder, the new form comes back to this sheet already selected. One short line.",
-   "Comes back here, ready to send",
-   "Volta para cá, pronto para enviar",
-   "Volta aqui, pronto a enviar",
-   "Al guardarlo, vuelve aquí listo para enviar",
-   "Al guardarlo, vuelve aquí listo para enviar",
-   "Salvato, torna qui pronto da inviare",
-   "Revient ici, prêt à être envoyé",
-   "Kommt sendebereit hierher zurück",
-   "Gönderilmeye hazır olarak buraya döner",
-   "Kembali ke sini, siap dikirim",
-   "यहीं लौटेगा, भेजने के लिए तैयार",
-   "يعود إلى هنا جاهزًا للإرسال"
-  ],
-  [
    "formSend.notice.message",
    "Send form info notice: the client answers in a web browser; the answers are sealed and open only on her iPhone (privacy; never 'safe' or 'secure' claims beyond this).",
    "The client answers in the browser. The answers open only on your iPhone.",

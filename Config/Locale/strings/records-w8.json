@@ -79,22 +79,6 @@
    "تسجيل تلك الزيارة"
   ],
   [
-   "beforeVisit.nothingAbout",
-   "Nothing is written about the client. %@ is the first name.",
-   "Nothing noted about %@ yet.",
-   "Ainda não há nada anotado sobre %@.",
-   "Ainda não há nada anotado sobre %@.",
-   "Todavía no hay nada anotado sobre %@.",
-   "Todavía no hay nada anotado sobre %@.",
-   "Ancora nessuna nota su %@.",
-   "Aucune note sur %@ pour l’instant.",
-   "Noch nichts über %@ notiert.",
-   "%@ hakkında henüz not yok.",
-   "Belum ada catatan tentang %@.",
-   "%@ के बारे में अभी कुछ नहीं लिखा गया।",
-   "لا ملاحظات بعد عن %@."
-  ],
-  [
    "beforeVisit.nothingNoted",
    "The last visit has nothing written.",
    "Nothing noted that day.",
@@ -543,22 +527,6 @@
    "حذف الخيار %lld"
   ],
   [
-   "recordField.options.hint",
-   "Field sheet, under the options: where they live afterwards (\"Saved options\" is the screen in More).",
-   "Kept in Saved options.",
-   "Ficam em Opções salvas.",
-   "Ficam em Opções guardadas.",
-   "Quedan en Opciones guardadas.",
-   "Quedan en Opciones guardadas.",
-   "Restano in Opzioni salvate.",
-   "Conservées dans Options enregistrées.",
-   "Stehen unter Gespeicherte Optionen.",
-   "Kayıtlı seçenekler’de durur.",
-   "Tersimpan di Opsi tersimpan.",
-   "“सहेजे गए विकल्प” में रहते हैं।",
-   "تبقى في «الخيارات المحفوظة»."
-  ],
-  [
    "recordField.options.prompt",
    "Field sheet: placeholder and VoiceOver name of option %lld, in the order she lists them.",
    "Option %lld",
@@ -751,22 +719,6 @@
    "يُعبّأ في كل مرة. يظهر في «السجل»."
   ],
   [
-   "recordField.yours.builtIn",
-   "Record fields, \"About the client\" tab, under her own fields: what every record has without creating anything.",
-   "Allergies, sensitivities, preferences, requests and the note are already there.",
-   "Alergias, sensibilidades, preferências, pedidos e observação já vêm prontos.",
-   "Alergias, sensibilidades, preferências, pedidos e observação já vêm incluídos.",
-   "Alergias, sensibilidades, preferencias, pedidos y nota ya vienen incluidos.",
-   "Alergias, sensibilidades, preferencias, peticiones y nota ya vienen incluidas.",
-   "Allergie, sensibilità, preferenze, richieste e nota ci sono già.",
-   "Allergies, sensibilités, préférences, demandes et note y sont déjà.",
-   "Allergien, Empfindlichkeiten, Vorlieben, Wünsche und Notiz sind schon dabei.",
-   "Alerjiler, hassasiyetler, tercihler, istekler ve not zaten var.",
-   "Alergi, sensitivitas, preferensi, permintaan, dan catatan sudah tersedia.",
-   "एलर्जी, संवेदनशीलता, पसंद, अनुरोध और नोट पहले से मौजूद हैं।",
-   "الحساسية والتحسس والتفضيلات والطلبات والملاحظة موجودة مسبقًا."
-  ],
-  [
    "rememberAlways.done",
    "After one tap: the line is in About. %@ is the first name.",
    "It's now in About %@.",
@@ -941,22 +893,6 @@
    "Kunjungan %@ hanya mengisi kolom yang kosong.",
    "%@ की विज़िट से सिर्फ़ खाली फ़ील्ड भरे जाते हैं।",
    "من زيارة يوم %@ تُملأ الحقول الفارغة فقط."
-  ],
-  [
-   "savedOptions.intro",
-   "Under the title \"Saved options\": what they are.",
-   "Ready words that show up when you write.",
-   "As palavras prontas que aparecem quando você anota.",
-   "As palavras prontas que aparecem quando anota.",
-   "Las palabras listas que aparecen cuando anotas.",
-   "Las palabras listas que aparecen cuando anotas.",
-   "Le parole pronte che compaiono quando annoti.",
-   "Les mots tout prêts qui s’affichent quand vous notez.",
-   "Die fertigen Wörter, die beim Notieren erscheinen.",
-   "Not alırken çıkan hazır sözcükler.",
-   "Kata siap pakai yang muncul saat kamu mencatat.",
-   "तैयार शब्द जो लिखते समय दिखते हैं।",
-   "الكلمات الجاهزة التي تظهر عند التدوين."
   ],
   [
    "savedOptions.title",

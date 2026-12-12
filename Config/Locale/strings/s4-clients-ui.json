@@ -1747,22 +1747,6 @@
    "إعادة إلى قوائمك"
   ],
   [
-   "clientEdit.merge.title",
-   "Edit screen: row that merges a duplicate profile into this one.",
-   "Merge with a duplicate",
-   "Mesclar com uma duplicata",
-   "Juntar com um duplicado",
-   "Combinar con un duplicado",
-   "Combinar con un duplicado",
-   "Unisci con un duplicato",
-   "Fusionner avec un doublon",
-   "Mit einem Duplikat zusammenführen",
-   "Yinelenenle birleştir",
-   "Gabungkan dengan duplikat",
-   "डुप्लीकेट के साथ मिलाएँ",
-   "دمج مع نسخة مكررة"
-  ],
-  [
    "clientEdit.merge.subtitle",
    "Edit screen: what merging does.",
    "Combine two profiles into one",

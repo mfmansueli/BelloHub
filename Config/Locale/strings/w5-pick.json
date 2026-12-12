@@ -698,22 +698,6 @@
    "تم حذف الفئة"
   ],
   [
-   "personalization.delete",
-   "Personalization and her saved words: the swipe action and the destructive button of the dialog before a saved word is deleted.",
-   "Delete",
-   "Excluir",
-   "Eliminar",
-   "Eliminar",
-   "Eliminar",
-   "Elimina",
-   "Supprimer",
-   "Löschen",
-   "Sil",
-   "Hapus",
-   "हटाएँ",
-   "حذف"
-  ],
-  [
    "personalization.delete.title",
    "Title of the dialog before one of her saved words (a technique, a reaction, an aftercare line) is deleted. %@ is the word as she wrote it.",
    "Delete “%@”?",

@@ -565,7 +565,7 @@ KEY_RULES = [
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
-SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
+SAME_WORDS = [("visitForm.row.needed", "fieldEditor.required"),
               ("clientRecord.about.readOnly", "forms.row.readOnly"),
               ("alerts.mailbox.imported.done", "deletedElsewhere.done")]
 

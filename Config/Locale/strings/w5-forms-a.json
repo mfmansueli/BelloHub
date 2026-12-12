@@ -397,22 +397,6 @@
    "ما يقرؤه العميل قبل الأسئلة"
   ],
   [
-   "formBuilder.section.questions",
-   "Section header: the questions",
-   "Questions",
-   "Perguntas",
-   "Perguntas",
-   "Preguntas",
-   "Preguntas",
-   "Domande",
-   "Questions",
-   "Fragen",
-   "Sorular",
-   "Pertanyaan",
-   "सवाल",
-   "الأسئلة"
-  ],
-  [
    "formBuilder.question.required",
    "Question row subtitle part; the same word as the editor's switch (pt: feminine, agrees with pergunta)",
    "Required",

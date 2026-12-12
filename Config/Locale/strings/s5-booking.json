@@ -546,22 +546,6 @@
    "إغلاق"
   ],
   [
-   "bookingSetup.footer.autosave",
-   "Footnote: changes are saved as soon as they are made.",
-   "Changes save automatically.",
-   "As alterações são salvas automaticamente.",
-   "As alterações são guardadas automaticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Le modifiche vengono salvate automaticamente.",
-   "Les modifications sont enregistrées automatiquement.",
-   "Änderungen werden automatisch gespeichert.",
-   "Değişiklikler otomatik olarak kaydedilir.",
-   "Perubahan tersimpan otomatis.",
-   "बदलाव अपने आप सहेज लिए जाते हैं।",
-   "تُحفَظ التغييرات تلقائيًا."
-  ],
-  [
    "more.row.bookingPage.taking",
    "More row subtitle: the booking page accepts bookings.",
    "Taking bookings",
@@ -1698,22 +1682,6 @@
    "اختيار تاريخ عودة"
   ],
   [
-   "bookingSettings.pauseSheet.confirm",
-   "Button that pauses the booking page.",
-   "Pause bookings",
-   "Pausar agendamentos",
-   "Pausar marcações",
-   "Pausar reservas",
-   "Pausar reservas",
-   "Metti in pausa",
-   "Mettre en pause",
-   "Buchungen pausieren",
-   "Randevuları duraklat",
-   "Jeda pemesanan",
-   "बुकिंग रोकें",
-   "إيقاف الحجوزات مؤقتًا"
-  ],
-  [
    "bookingSettings.confirmNew.title",
    "Switch title: new clients wait for her approval.",
    "Confirm new clients first",
@@ -2638,61 +2606,6 @@
    "Berapa kali per janji temu",
    "हर अपॉइंटमेंट पर कितनी बार",
    "كم مرة لكل موعد"
-  ],
-  [
-   "cancelPolicy.times",
-   "Chip: how many times a visit can be moved. %lld is 1, 2 or 3.",
-   {
-    "one": "%lld time",
-    "other": "%lld times"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld vezes"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld vezes"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld veces"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld veces"
-   },
-   {
-    "one": "%lld volta",
-    "other": "%lld volte"
-   },
-   {
-    "one": "%lld fois",
-    "other": "%lld fois"
-   },
-   {
-    "one": "%lld Mal",
-    "other": "%lld Mal"
-   },
-   {
-    "one": "%lld kez",
-    "other": "%lld kez"
-   },
-   {
-    "other": "%lld kali"
-   },
-   {
-    "one": "%lld बार",
-    "other": "%lld बार"
-   },
-   {
-    "zero": "%lld مرة",
-    "one": "مرة واحدة",
-    "two": "مرتان",
-    "few": "%lld مرات",
-    "many": "%lld مرة",
-    "other": "%lld مرة"
-   }
   ],
   [
    "cancelPolicy.times.unlimited",

@@ -31,22 +31,6 @@
    "تصدير البيانات"
   ],
   [
-   "clientEdit.exportData.subtitle",
-   "Edit client: under the export row, when to use it.",
-   "A PDF of the record when a copy is asked for",
-   "Um PDF da ficha quando pedem uma cópia",
-   "Um PDF da ficha quando é pedida uma cópia",
-   "Un PDF de la ficha cuando piden una copia",
-   "Un PDF de la ficha cuando se pide una copia",
-   "Un PDF della scheda quando viene chiesta una copia",
-   "Un PDF du dossier quand une copie est demandée",
-   "Ein PDF der Akte, wenn eine Kopie gewünscht wird",
-   "Kopya istendiğinde dosyanın PDF'i",
-   "PDF berkas saat salinan diminta",
-   "कॉपी माँगे जाने पर रिकॉर्ड का PDF",
-   "ملف PDF للسجل عند طلب نسخة"
-  ],
-  [
    "integrations.apple.eventTitle",
    "Title of each event the app writes into her Bello Hub calendar while names are hidden from the lock screen (no client or service name).",
    "Bello Hub appointment",
