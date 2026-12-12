@@ -113,7 +113,7 @@ final class BookingStatusUITests: XCTestCase {
 
         app.scrollToAndTap("appointment.rescheduleButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5))
-        let times = app.otherTimeChips
+        let times = app.otherTimeChips()
         XCTAssertFalse(times.isEmpty, "no free time to move the visit to")
         times.last?.tap()
         app.tapButton("appointmentEdit.saveButton")

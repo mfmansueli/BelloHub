@@ -199,8 +199,12 @@ extension XCUIApplication {
             .allElementsBoundByIndex
     }
 
-    /// The free times Edit appointment offers other than the visit's own, which it opens on, chosen (D338).
-    var otherTimeChips: [XCUIElement] {
-        chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+    /// The free times Edit appointment offers other than the visit's own, which it opens on, chosen (D338). Its form is
+    /// a lazy list: the times exist once Date and time is on screen.
+    func otherTimeChips(timeout: TimeInterval = 8) -> [XCUIElement] {
+        let first = descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "reschedule.slot.")).firstMatch
+        if !first.waitToExist(timeout: timeout) { _ = scrollUntilExists(first) }
+        return chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
     }
 }

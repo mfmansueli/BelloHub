@@ -80,7 +80,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.rescheduleButton")
             XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "\(name(hook)): no move")
-            app.otherTimeChips.last?.tap()
+            app.otherTimeChips().last?.tap()
             app.tapButton("appointmentEdit.saveButton")
             XCTAssertTrue(app.element("reschedule.done").waitToExist(timeout: 8), "\(name(hook)): not moved")
             app.tapButton("reschedule.done.backButton")

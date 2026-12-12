@@ -78,7 +78,8 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("appointment.editButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
         let note = app.element("appointmentEdit.noteField")
-        XCTAssertTrue(note.waitToExist(timeout: 5))
+        // A lazy form: the note's row exists once it is scrolled to, under Date and time (D338).
+        XCTAssertTrue(note.waitToExist(timeout: 5) || app.scrollUntilExists(note))
         // The note now sits low on the form, under its Shows in line (D318): bring it up before the tap.
         app.bringIntoView(note)
         // In the form's row the field reads as one element with the title above it: its text view takes the tap.

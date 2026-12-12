@@ -22,10 +22,11 @@ struct EditAppointmentTimeSection: View {
             content
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
+                // On the row, not the section: the list scrolls to rows.
+                .id(Self.anchor)
         } header: {
             Text("newAppointment.section.time").foregroundStyle(Palette.ink2)
         }
-        .id(Self.anchor)
     }
 
     @ViewBuilder
