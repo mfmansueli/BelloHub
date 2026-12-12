@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import os
 import Testing
 
 /// Both devices of a key request against one fake server (D348, security checklist 3-7): the numbers match, a swapped

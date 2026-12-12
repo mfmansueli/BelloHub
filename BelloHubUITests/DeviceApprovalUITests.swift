@@ -88,6 +88,7 @@ final class DeviceApprovalUITests: XCTestCase {
         return app
     }
 
+    @MainActor
     private func keep(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name
