@@ -20,7 +20,7 @@ extension FormBoardsUITestSeeding {
             link(404, 2, now.addingTimeInterval(-4 * day)), answerID: id(202), at: now.addingTimeInterval(-day)
         )
         // Marina's own Waiting part of Documents (A23a, A23a-link): the satisfaction form sent yesterday, opened this
-        // morning; her skin link above is answered, so without this one Documents had nothing waiting.
+        // morning; her skin link above is answered, so without these Documents had nothing waiting.
         let marinaWaiting = FormLinkRules.opened(
             FormLinkRules.shared(
                 link(406, 1, now.addingTimeInterval(-day), form: (id(120), "Satisfação com o atendimento", 4)),
@@ -28,7 +28,14 @@ extension FormBoardsUITestSeeding {
             ),
             at: now.addingTimeInterval(-2 * hour)
         )
-        let links = [shared, copied, marina, marinaWaiting, bia, link(405, 5, now.addingTimeInterval(-40 * day))]
+        // And one that expired two days ago with nothing back (Waiting's only chip, "Expired").
+        let marinaExpired = FormLinkRules.shared(
+            link(407, 1, now.addingTimeInterval(-32 * day), form: (id(130), "Hábitos das unhas", 4)),
+            via: .whatsApp, now: now.addingTimeInterval(-32 * day)
+        )
+        let links = [
+            shared, copied, marina, marinaWaiting, marinaExpired, bia, link(405, 5, now.addingTimeInterval(-40 * day))
+        ]
         for link in links {
             try await repository.save(link)
         }
