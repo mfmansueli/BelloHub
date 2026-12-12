@@ -69,8 +69,8 @@ enum TagColor: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The name VoiceOver and the color choice read ("Rose"). The color is never the only way to tell tags apart: a
-    /// tag always has its name next to the dot.
+    /// The name VoiceOver and the color choice read, as the color is drawn ("Orange" for the `rose` token, W8). The
+    /// color is never the only way to tell tags apart: a tag always has its name next to the dot.
     var name: LocalizedStringResource {
         switch self {
         case .rose: "tag.color.rose"
