@@ -41,10 +41,11 @@
   "one": "%lld person on your waiting list asked for it and stays on the list.",
   "other": "%lld people on your waiting list asked for it and stay on the list."
  },
+ "tag.color.sand": "Grey",
  "tags.duplicates.message": "The first copy of each stays, with its colour. Clients tagged with any copy keep the tag.",
  "tags.editor.color": "Colour",
- "toast.waitlist.removed": "Removed from the waiting list",
  "toast.waitlist.removeFailed": "Couldn't remove them from the waiting list",
+ "toast.waitlist.removed": "Removed from the waiting list",
  "treatmentFlow.error.organize": "Your words could not be organised. They are kept as notes you can edit.",
  "treatmentFlow.organize.failed": "Couldn't organise it right now. Your words are saved.",
  "treatmentFlow.organizing.title": "Organising your record",

@@ -420422,361 +420422,361 @@
       }
     },
     "tag.color.peach" : {
-      "comment" : "Name of the peach tag color.",
+      "comment" : "Name of the blue-grey tag color (token 'peach', the slate family).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خوخي"
+            "value" : "أزرق"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pfirsich"
+            "value" : "Blau"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peach"
+            "value" : "Blue"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Peach"
+            "value" : "Blue"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melocotón"
+            "value" : "Azul"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durazno"
+            "value" : "Azul"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durazno"
+            "value" : "Azul"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pêche"
+            "value" : "Bleu"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आड़ू"
+            "value" : "नीला"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persik"
+            "value" : "Biru"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesca"
+            "value" : "Blu"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pêssego"
+            "value" : "Azul"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pêssego"
+            "value" : "Azul"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şeftali"
+            "value" : "Mavi"
           }
         }
       }
     },
     "tag.color.rose" : {
-      "comment" : "Name of the rose tag color (choice and VoiceOver).",
+      "comment" : "Name of the orange tag color (choice and VoiceOver). The token is still 'rose' (DESIGN.md: the family names kept their tokens; rose is now the orange family), so the name says the color she sees.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وردي"
+            "value" : "برتقالي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosé"
+            "value" : "Orange"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rose"
+            "value" : "Orange"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rose"
+            "value" : "Orange"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Naranja"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Naranja"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Naranja"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rose"
+            "value" : "Orange"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "गुलाबी"
+            "value" : "नारंगी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mawar"
+            "value" : "Oranye"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Arancione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Laranja"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rosa"
+            "value" : "Laranja"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gül"
+            "value" : "Turuncu"
           }
         }
       }
     },
     "tag.color.sage" : {
-      "comment" : "Name of the sage (soft green) tag color.",
+      "comment" : "Name of the green tag color (token 'sage').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أخضر مريمي"
+            "value" : "أخضر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salbei"
+            "value" : "Grün"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sage"
+            "value" : "Green"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sage"
+            "value" : "Green"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvia"
+            "value" : "Verde"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvia"
+            "value" : "Verde"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvia"
+            "value" : "Verde"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sauge"
+            "value" : "Vert"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेज हरा"
+            "value" : "हरा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hijau sage"
+            "value" : "Hijau"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvia"
+            "value" : "Verde"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verde-sálvia"
+            "value" : "Verde"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verde-sálvia"
+            "value" : "Verde"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adaçayı"
+            "value" : "Yeşil"
           }
         }
       }
     },
     "tag.color.sand" : {
-      "comment" : "Name of the sand (warm neutral) tag color.",
+      "comment" : "Name of the light grey tag color (token 'sand', the neutral one).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رملي"
+            "value" : "رمادي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sand"
+            "value" : "Grau"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sand"
+            "value" : "Gray"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sand"
+            "value" : "Grey"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arena"
+            "value" : "Gris"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arena"
+            "value" : "Gris"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arena"
+            "value" : "Gris"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sable"
+            "value" : "Gris"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रेत"
+            "value" : "धूसर"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pasir"
+            "value" : "Abu-abu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sabbia"
+            "value" : "Grigio"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Areia"
+            "value" : "Cinza"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Areia"
+            "value" : "Cinzento"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kum"
+            "value" : "Gri"
           }
         }
       }
