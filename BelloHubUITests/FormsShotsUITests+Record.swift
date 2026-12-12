@@ -26,8 +26,8 @@ extension FormsShotsUITests {
     func walkDocumentsEmpty() {
         walkRecord([]) { screen in
             screen.shot(code("A23a-empty"), "clientRecord.documents")
-            addDocument(nil, screen)
-            screen.shot(code("F7-empty"), "clientRecord.documents.sendForm")
+            guard addDocument(nil, screen) else { return }
+            screen.shot(code("F7-empty"), addItem("clientRecord.documents.sendForm", screen), named: "sendForm")
         }
     }
 
@@ -36,8 +36,8 @@ extension FormsShotsUITests {
         let seeds = ["-uiClientMode", "-uiConsentByLink", "-uiCamera", "scripted"]
         walkRecord(seeds) { screen in
             screen.shot(code("A23a-signedByLink"), "clientRecord.documents")
-            addDocument(nil, screen)
-            screen.shot(code("F7"), "clientRecord.documents.sendForm")
+            guard addDocument(nil, screen) else { return }
+            screen.shot(code("F7"), addItem("clientRecord.documents.sendForm", screen), named: "sendForm")
         }
         let chooser = ["clientMode.choose.list", "clientMode.choose.empty"]
         let doors = [
@@ -74,8 +74,12 @@ extension FormsShotsUITests {
             guard screen.app.scrollUntilExists(filter) else { return screen.miss("A23b-filtro: no filter") }
             screen.app.scrollAboveBottomBar(filter)
             screen.tap(filter, named: "clientRecord.documents.filter")
-            screen.shot(code("A23b-filtro"), screen.app.buttons["clientRecord.documents.filter.all"].firstMatch,
-                        named: "filter.all")
+            // The filter is a native menu: its items read by their words.
+            let item = screen.app.descendants(matching: .any).matching(NSPredicate(
+                format: "elementType == %d OR identifier BEGINSWITH %@",
+                XCUIElement.ElementType.menuItem.rawValue, "clientRecord.documents.filter."
+            )).firstMatch
+            screen.shot(code("A23b-filtro"), item, named: "filter menu")
         }
     }
 
@@ -88,9 +92,9 @@ extension FormsShotsUITests {
             screen.shot(code("F17"), "consentCopy.share")
         }
         let rows = [
-            Door("A23d", "clientRecord.documents.consent.", ["consent.saveButton", "consent.documentPreview"]),
-            Door("A23e", "clientRecord.documents.file.", ["clientFile.saveButton", "clientFile.nameField"]),
-            Door("A23f", "clientRecord.documents.patchTest.", ["patch.saveButton", "patch.resultPicker"])
+            Door("A23d", "clientRecord.documents.consent.", ["documentDetail.close", "consent.saveButton"]),
+            Door("A23e", "clientRecord.documents.file.", ["documentDetail.close", "clientFile.nameField"]),
+            Door("A23f", "clientRecord.documents.patchTest.", ["documentDetail.close", "patch.resultPicker"])
         ]
         for row in rows {
             walkRecord(["-uiDocuments"]) { screen in
