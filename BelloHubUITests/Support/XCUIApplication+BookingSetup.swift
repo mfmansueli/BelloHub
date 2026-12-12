@@ -102,7 +102,7 @@ extension XCUIApplication {
     func bringIntoView(_ element: XCUIElement, clearOf bar: XCUIElement? = nil, attempts: Int = 24) {
         // A bar that is not there (the answer page shows Finish only while an answer is new, C1) is no limit: reading
         // the frame of a missing element stops the test.
-        let bottomBar = bar.flatMap { $0.exists ? $0 : nil }
+        let bottomBar = bar.map(\.firstMatch).flatMap { $0.exists ? $0 : nil }
         let screen = windows.firstMatch.frame
         for _ in 0..<attempts {
             let frame = element.frame
