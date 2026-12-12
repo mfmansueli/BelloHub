@@ -33,10 +33,6 @@ final class VaultKeyHolder: VaultKeyProviding, Sendable {
         }
     }
 
-    var isUnlocked: Bool {
-        keys.withLock { $0.vault != nil }
-    }
-
     func vaultKey() throws -> SymmetricKey {
         guard let key = keys.withLock({ $0.vault }) else { throw VaultError.locked }
         return key
