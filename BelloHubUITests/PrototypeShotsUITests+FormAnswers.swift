@@ -100,7 +100,8 @@ extension PrototypeShotsUITests {
             screen.shot("FO-72", "fieldEditor.saveButton")
             screen.strayed()
             screen.tap("fieldEditor.cancelButton")
-            let discard = screen.app.buttons["fieldEditor.discardButton"]
+            // The question hangs from Cancel in a popover, where the tree lists its button twice: one is enough.
+            let discard = screen.app.buttons["fieldEditor.discardButton"].firstMatch
             if discard.waitToExist(timeout: 2) { screen.tap(discard, named: "discard") }
             screen.waits("formRemember.confirm")
             screen.tap("formRemember.confirm")
