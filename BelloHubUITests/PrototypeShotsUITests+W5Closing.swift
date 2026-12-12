@@ -43,8 +43,10 @@ extension PrototypeShotsUITests {
             screen.settings("more.profileCard")
             screen.shot("W5-A1", bringing: "account.live")
         }
-        walk(Self.more + ["-uiMore", "paused"]) { screen in
-            screen.settings("more.bookingPageRow")
+        // MR-BB14 draws a page that is live and paused: the fake server takes her page live first.
+        walk(Self.more + ["-uiMore", "paused", "-uiOnline", "fake"]) { screen in
+            guard screen.settings("more.bookingPageRow"), screen.tap("bookingSettings.goOnlineButton", timeout: 15),
+                  screen.waits("bookingSettings.viewPageButton", timeout: 15) else { return }
             screen.shot("W5-BB14", "bookingSettings.acceptingSwitch", timeout: 15)
         }
         walk(Self.more) { screen in
