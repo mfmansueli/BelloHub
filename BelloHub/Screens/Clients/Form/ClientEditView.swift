@@ -80,7 +80,8 @@ struct ClientEditView: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    ToolbarConfirmButton { viewModel.save() }
+                    // An editor says "Save", never a bare check (D271).
+                    ToolbarConfirmButton(title: Text("common.save")) { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
                 }
