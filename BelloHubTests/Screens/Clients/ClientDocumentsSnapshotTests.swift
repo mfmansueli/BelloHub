@@ -91,25 +91,25 @@ struct ClientDocumentsSnapshotTests {
             .state("documents") { context in
                 AddChoicesSheet(
                     title: "clientRecord.documents.add.title", identifier: "snapshot",
-                    choices: [
+                    groups: [AddChoiceGroup(id: "all", choices: [
                         AddChoice(
                             id: "form", title: Text(verbatim: context.string("clientRecord.documents.sendForm")),
                             detail: Text(verbatim: context.string("clientRecord.documents.add.form.detail")),
                             picture: .init(icon: .send, area: .forms), perform: {}
                         )
-                    ],
+                    ])],
                     onChoose: { _ in }
                 )
             }
             .state("about") { context in
                 AddChoicesSheet(
                     title: "clientRecord.about.add.title", identifier: "snapshot",
-                    choices: KnowledgeSection.allCases.map { section in
+                    groups: [AddChoiceGroup(id: "all", choices: KnowledgeSection.allCases.map { section in
                         AddChoice(
                             id: section.id, title: Text(verbatim: section.titleResource.resolved(in: context.locale)),
                             perform: {}
                         )
-                    },
+                    })],
                     note: "clientRecord.about.add.note", onChoose: { _ in }
                 )
             }
