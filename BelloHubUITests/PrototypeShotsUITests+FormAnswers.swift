@@ -84,10 +84,13 @@ extension PrototypeShotsUITests {
             screen.tap("formAnswers.row.B0A2D500-0000-4000-8000-000000000202")
             screen.shot("FO-68", "formReview.compareGap")
         }
+        // Opening the answer reviews it (D231), so Finish is "Save note" and only shows once a note is written; a failed
+        // save is a notice on the page, not an alert (D275).
         walkFormPage(["-uiFormFailure", "review"]) { screen in
             guard openFormAnswer(screen) else { return }
+            screen.app.typeIntoNote("Pele mais sensível.", identifier: "formReview.note")
             screen.tap("formReview.finish")
-            screen.shot("FO-69", screen.app.alerts.firstMatch, named: "the failure")
+            screen.shot("FO-69", bringing: "formReview.saveFailed")
         }
     }
 
