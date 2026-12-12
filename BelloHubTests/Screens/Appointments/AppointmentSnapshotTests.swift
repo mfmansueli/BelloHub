@@ -175,10 +175,9 @@ struct AppointmentSnapshotTests {
                 )
             }
             .state("the reminder not sent in time, Call beside it") { context in
-                Self.card(
-                    BeforeVisitCare(health: .current(answeredAt: TestClock.days(-20)), consents: []),
-                    about: BeforeVisitAbout(summary: unwritten, now: TestClock.now), reminder: .missed, context
-                )
+                Self.card(BeforeVisitCare(health: .missing, consents: []), about: BeforeVisitAbout(
+                    summary: unwritten, now: TestClock.now
+                ), reminder: .missed, context)
             }
             .sweep()
     }

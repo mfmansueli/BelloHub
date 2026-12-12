@@ -3402,7 +3402,7 @@ Track E built the More canvas's settings (D322–D332):
 - Differences from the canvas: the More card has no photo menu (Account's is the one place); Language and region keeps its page-languages list as before (the canvas's one-line "Page languages" row is the same list); the closing renames were done at the W5 closing (D333f).
 <!-- track E: end -->
 
-### W5 closing (D333a to D333f)
+### W5 closing (D333a to D333g)
 
 <!-- w5 closing: begin. Only the W5 closing writes between these two lines. -->
 - **Register's Before you start** (CV-NT4, D333a): `VisitSignHereCard` is the one `BeforeVisitCareCard` with its about
@@ -3422,6 +3422,9 @@ Track E built the More canvas's settings (D322–D332):
 - **iPhone Calendar toasts** say iPhone Calendar (`toast.iPhoneCalendar.on`, `.failed`); the Apple Calendar keys are
   gone. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
 - **Renames** (D333f): `NoShowPolicyView` is gone; "Change my rule" opens `BookingPolicyView(startsAt: .noShows)`.
+- **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
+  which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link
+  first, so the page card says "Paused until" as MR-BB14 draws it.
 - **Differs from the canvas**: the words in a quick reply stay plain text in the message field ("{Name}"), with the
   "+ Client name" capsules under it (MR-G4 draws them as capsules inside the text): a native text field cannot hold an
   inline capsule, and a rich editor restyled on each keystroke moves the cursor. "Continue" sits under the words, not

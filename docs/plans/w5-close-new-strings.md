@@ -9,6 +9,7 @@ For the coordinator's copy pass (W7, with the copywriter and translator batch). 
 | `toast.iPhoneCalendar.failed` | Couldn't update iPhone Calendar | More › iPhone Calendar, the calendar refused (problem toast with Try again) | Replaces `toast.integrations.calendarFailed`, deleted. |
 | `account.live.nameOnly` | On your page: %@, with your photo. | More › Account, live line under the names, no business name | D333d: the page shows her name alone (web `pageIdentity`). |
 | `account.live.nameOnly.initials` | On your page: %@, with your initials. | More › Account, the same without a photo | D333d. |
+| `quickReplies.insert.word` | + %@ | Quick reply editor, the chips of Address, Business name and Aftercare | D333g: every chip reads "+ word" like the five of MR-G4. |
 
 Changed comments (same words): `sendQueue.row.readyAt` and `sendQueue.row.endedAt` (`more-e.json`) are now used, by
 Alerts › To send and Messages to send; their %1$@ is the row's whole line ("Reminder · tomorrow, 10:00", "Aftercare ·

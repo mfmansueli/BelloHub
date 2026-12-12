@@ -80,6 +80,22 @@
    "Di halamanmu: %@, dengan inisialmu.",
    "आपके पेज पर: %@, आपके नाम के पहले अक्षरों के साथ।",
    "في صفحتك: %@، مع الأحرف الأولى من اسمك."
+  ],
+  [
+   "quickReplies.insert.word",
+   "MR-G4, D333g. Quick reply editor: insert chip for a word that has no insert title of its own (Address, Business name, Aftercare); %@ is the word's name. Same \"+ \" form as quickReplies.insert.date.",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@",
+   "+ %@"
   ]
  ]
 }

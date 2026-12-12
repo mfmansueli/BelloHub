@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The chips that add a word in curly braces to a message (MR-G4): "+ Client name", "+ Date", … They add, they do
-/// not choose, so they stay capsules. The words without a "+" label of their own are named in her language
-/// (`QuickReplyVariable.label`). Identifiers: `quickReplyEditor.word.<word>`.
+/// not choose, so they stay capsules. The words without a "+" label of their own get one around their name in her
+/// language (`QuickReplyVariable.label`), so every chip reads the same. Identifiers: `quickReplyEditor.word.<word>`.
 struct QuickReplyWordChips: View {
     let onAdd: (QuickReplyVariable) -> Void
 
@@ -17,7 +17,7 @@ struct QuickReplyWordChips: View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             ForEach(QuickReplyVariable.allCases) { variable in
                 let label = variable.label(in: locale)
-                Button { onAdd(variable) } label: { Text(verbatim: insertTitle(variable) ?? label) }
+                Button { onAdd(variable) } label: { Text(verbatim: insertTitle(variable) ?? addTitle(label)) }
                     .buttonStyle(.belloChip(selected: false))
                     .accessibilityHint(Text(LocalizedStringResource(
                         "quickReplies.editor.insertHint", defaultValue: "Adds \(label) to the message."
@@ -40,6 +40,11 @@ extension QuickReplyWordChips {
         default: nil
         }
         return key.map { LocalizedStringResource($0).resolved(in: locale) }
+    }
+
+    /// "+ Address": the same "+" for the words that have no insert title of their own.
+    private func addTitle(_ label: String) -> String {
+        LocalizedStringResource("quickReplies.insert.word", defaultValue: "+ \(label)").resolved(in: locale)
     }
 }
 

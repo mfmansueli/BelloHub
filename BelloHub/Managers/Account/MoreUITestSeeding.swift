@@ -47,6 +47,8 @@ enum MoreUITestSeeding {
               let profile = try? await repository.profile() else { return }
         let zone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let now = Date()
+        // MR-BB14 draws a page that is live and then paused: her link has to exist for the hero to say "Paused".
+        if setup.slug == nil { setup.slug = "maria-silva" }
         setup.page = BookingPause.pausing(
             setup.page, until: now.addingTimeInterval(24 * 24 * 3_600), now: now, timeZone: zone
         )
