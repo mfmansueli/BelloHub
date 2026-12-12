@@ -6,12 +6,6 @@
 import Foundation
 import UniformTypeIdentifiers
 
-/// Why a spreadsheet could not be read.
-enum ImportFileError: Error, Equatable, Sendable {
-    case unreadable
-    case tooLarge
-}
-
 /// How the import turns a file she chose into text. The real reader opens the file the system's file importer returned;
 /// a test passes a fake with the text in memory. Excel's own `.xlsx` format is not read in v1: she exports a CSV from
 /// Excel or Numbers, and the screen says so.

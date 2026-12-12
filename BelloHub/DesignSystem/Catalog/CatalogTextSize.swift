@@ -1,27 +1,9 @@
 //
-//  CatalogChoices.swift
+//  CatalogTextSize.swift
 //  BelloHub
 //
 
-#if DEBUG
 import SwiftUI
-
-/// Appearance the catalog previews, independent of the system setting.
-enum CatalogAppearance: String, CaseIterable, Identifiable {
-    case system
-    case light
-    case dark
-
-    var id: String { rawValue }
-
-    var colorScheme: ColorScheme? {
-        switch self {
-        case .system: nil
-        case .light: .light
-        case .dark: .dark
-        }
-    }
-}
 
 /// Dynamic Type sizes the catalog previews, from the smallest to the largest accessibility size.
 enum CatalogTextSize: String, CaseIterable, Identifiable {
@@ -43,4 +25,3 @@ enum CatalogTextSize: String, CaseIterable, Identifiable {
         }
     }
 }
-#endif

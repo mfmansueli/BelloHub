@@ -8,11 +8,11 @@ import SwiftUI
 /// One option of a checked list (More canvas R6, D274), the in-place form of the rows `ChoiceListView` pushes: an
 /// optional icon tile in its area's color, the option's words, an optional line under them when the option needs one,
 /// and a check at the end while chosen. It replaced the option cards in settings, onboarding and the appointment
-/// sheets. Several rows sit in one `ListCard` (`InlineChoiceList` builds it from a list of options). A control drawn over
-/// the row's end (the setup's pencil) keeps its place with `reservesTrailing`. At the accessibility text sizes the
+/// sheets. Several rows sit in one `ListCard` (`InlineChoiceList` builds it from a list of options). A control drawn
+/// over the row's end (the setup's pencil) keeps its place with `reservesTrailing`. At the accessibility text sizes the
 /// icon and the check go on a line of their own above the words, so the words keep the row's whole width, and a word
-/// wider than that (`words`) keeps whole at the largest size that fits. Reads as one element
-/// ("Haircut, 60 min, selected"); the change gives the selection haptic.
+/// wider than that (`words`) keeps whole at the largest size that fits. Reads as one element ("Haircut, 60 min,
+/// selected"); the change gives the selection haptic.
 struct InlineChoiceRow: View {
     let title: Text
     var subtitle: Text?
