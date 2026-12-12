@@ -1331,8 +1331,8 @@
     "other": "%lld réponses prêtes"
    },
    {
-    "one": "%lld fertige Antwort",
-    "other": "%lld fertige Antworten"
+    "one": "%lld Schnellantwort",
+    "other": "%lld Schnellantworten"
    },
    {
     "one": "%lld hızlı yanıt",

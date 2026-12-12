@@ -37994,7 +37994,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट को पूरा हुआ के रूप में चिह्नित नहीं किया जा सका। कुछ नहीं बदला।"
+            "value" : "अपॉइंटमेंट को “पूरा हुआ” के रूप में चिह्नित नहीं किया जा सका। कुछ नहीं बदला।"
           }
         },
         "id" : {
@@ -49826,7 +49826,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ouvrir la page complète pour le moment."
+            "value" : "Impossible d’ouvrir la page complète pour le moment."
           }
         },
         "hi" : {
@@ -93656,13 +93656,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاسم أو الوسم أو الهاتف"
+            "value" : "الاسم أو التصنيف أو الهاتف"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name, Tag oder Telefon"
+            "value" : "Name, Markierung oder Telefon"
           }
         },
         "en" : {
@@ -105260,7 +105260,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ricorda"
+            "value" : "Sollecita"
           }
         },
         "pt-BR" : {
@@ -146270,13 +146270,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الوسوم"
+            "value" : "التصنيفات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tags"
+            "value" : "Markierungen"
           }
         },
         "en" : {
@@ -146324,7 +146324,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tag"
+            "value" : "Label"
           }
         },
         "it" : {
@@ -147620,13 +147620,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بيانات الاتصال والوسوم والملاحظات وما يجب تذكّره وحقولك، في جداول بيانات"
+            "value" : "بيانات الاتصال والتصنيفات والملاحظات وما يجب تذكّره وحقولك، في جداول بيانات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontaktdaten, Tags, Notizen, Gemerktes und deine Felder als Tabellen"
+            "value" : "Kontaktdaten, Markierungen, Notizen, Gemerktes und deine Felder als Tabellen"
           }
         },
         "en" : {
@@ -147674,7 +147674,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Detail kontak, tag, catatan, hal yang perlu diingat, dan isi kolommu, sebagai spreadsheet"
+            "value" : "Detail kontak, label, catatan, hal yang perlu diingat, dan isi kolommu, sebagai spreadsheet"
           }
         },
         "it" : {
@@ -270839,13 +270839,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld fertige Antwort"
+                  "value" : "%lld Schnellantwort"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld fertige Antworten"
+                  "value" : "%lld Schnellantworten"
                 }
               }
             }
@@ -275552,13 +275552,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Avant de commencer, ce jour-là."
+            "value" : "Apparaît dans : Avant de commencer, ce jour-là."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: शुरू करने से पहले, उसी दिन।"
+            "value" : "इनमें दिखता है: शुरू करने से पहले, उसी दिन।"
           }
         },
         "id" : {
@@ -284036,13 +284036,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Avant de commencer, seulement le %@."
+            "value" : "Apparaît dans : Avant de commencer, seulement le %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: शुरू करने से पहले, सिर्फ़ %@ को।"
+            "value" : "इनमें दिखता है: शुरू करने से पहले, सिर्फ़ %@ को।"
           }
         },
         "id" : {
@@ -284126,13 +284126,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Infos › À savoir et en haut d’Avant de commencer, à chaque rendez-vous."
+            "value" : "Apparaît dans : Infos › À savoir et en haut d’Avant de commencer, à chaque rendez-vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: जानकारी › ज़रूरी बातें, और हर विज़िट में “शुरू करने से पहले” के सबसे ऊपर।"
+            "value" : "इनमें दिखता है: जानकारी › ज़रूरी बातें, और हर विज़िट में “शुरू करने से पहले” के सबसे ऊपर।"
           }
         },
         "id" : {
@@ -284216,13 +284216,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : cette visite et dans « Dernière fois » à la suivante."
+            "value" : "Apparaît dans : cette visite et dans « Dernière fois » à la suivante."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ दिखता है: इस विज़िट में, और अगली विज़िट में “पिछली बार” में।"
+            "value" : "इनमें दिखता है: इस विज़िट में, और अगली विज़िट के “पिछली बार” में।"
           }
         },
         "id" : {
@@ -284252,7 +284252,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şurada görünür: bu ziyaret ve bir sonrakinde “Son sefer”."
+            "value" : "Şurada görünür: bu ziyarette ve bir sonrakinde “Son sefer” bölümünde."
           }
         }
       }
