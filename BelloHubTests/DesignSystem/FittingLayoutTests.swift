@@ -9,7 +9,7 @@ import Testing
 
 /// Fixed-size boxes stand in for labels: a box's natural width is what a label needs on one line.
 @MainActor
-@Suite("FittingRow and FittingGrid")
+@Suite("FittingRow")
 struct FittingLayoutTests {
     private func box(width: CGFloat = 100) -> some View {
         Color.clear.frame(width: width, height: 20)
@@ -75,17 +75,5 @@ struct FittingLayoutTests {
         let second = try #require(probe.frames["second"])
         #expect(abs(first.maxX - 300) < 0.5)
         #expect(second.maxX <= first.minX)
-    }
-
-    @Test("Two columns while every card fits half the width")
-    func gridTwoColumns() {
-        let grid = FittingGrid(spacing: 8) { box(); box(); box(); box() }
-        #expect(size(of: grid, width: 300).height == 48)
-    }
-
-    @Test("One card per row when one card does not fit half the width")
-    func gridOneColumn() {
-        let grid = FittingGrid(spacing: 8) { box(); box(); box(width: 200); box() }
-        #expect(size(of: grid, width: 300).height == 104)
     }
 }

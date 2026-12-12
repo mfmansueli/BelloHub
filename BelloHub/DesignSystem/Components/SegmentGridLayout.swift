@@ -8,7 +8,7 @@ import SwiftUI
 /// Equal cells in rows: the layout of `SegmentGrid` (one row since D136). Its ideal width is the column count times the
 /// widest cell's ideal width (each cell's widest word, `WordFitLayout`) plus the gaps, so inside a `ViewThatFits` the
 /// grid shows only while every word fits its cell whole. Every cell of the grid takes the tallest cell's height, so
-/// the rows line up. SwiftUI mirrors the x positions in right-to-left by itself (as `FittingGrid`), so the first
+/// the rows line up. SwiftUI mirrors the x positions in right-to-left by itself, so the first
 /// option sits at the leading edge in Arabic too.
 struct SegmentGridLayout: Layout {
     var columns: Int
