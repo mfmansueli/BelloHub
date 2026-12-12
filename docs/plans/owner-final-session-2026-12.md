@@ -13,7 +13,7 @@ Kept by the coordinator. One session, booked with the owner first ([[feedback-ow
 - Booking page preview (BB11) on his real page.
 
 ## Accounts and DNS
-- A DNS record for the AutoFill-only host `keys.bellohub.app` (D349a): it serves only apple-app-site-association (web/autofill-host/, deployed with the Firebase deploy as its own hosting site; security review 2026-12-11: no pages on that host, so no password field can be offered the key). Until it resolves, saving the spare key to Passwords fails quietly.
+- A DNS record for the AutoFill-only host `keys.bellohub.app` (D349a): it serves only apple-app-site-association (web/autofill-host/, deployed with the Firebase deploy as its own hosting site; security review 2026-12-11: no pages on that host, so no password field can be offered the key). Steps, in this order: (1) his yes to create the Hosting site `bellohub-keys` on bello-hub (`firebase hosting:sites:create bellohub-keys`, or the console); (2) the coordinator adds web/autofill-host/hosting.json to firebase.json and deploys that site; (3) in the console, Hosting › bellohub-keys › Add custom domain `keys.bellohub.app`: it shows the DNS records he adds at the domain registrar; (4) once verified, the coordinator checks https://keys.bellohub.app/.well-known/apple-app-site-association. Until it resolves, saving the spare key to Passwords fails quietly (the offer says so).
 
 ## Legal (his yes)
 - A new version of the Terms and of the accessibility statement: both still describe the 12-word backup key D203 removed. The new version describes the spare key (Passwords) and the device approval. The fr text must not reuse "clé de secours" (now Apple's own word). Published versions stay as they are; this is a new version.
