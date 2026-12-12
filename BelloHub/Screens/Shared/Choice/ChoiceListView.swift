@@ -31,6 +31,9 @@ struct ChoiceListView<ID: Hashable>: View {
     var isLoading = false
     var errorMessage: String?
     var retry: (() -> Void)?
+    /// Headed parts of the list (CV-NA2: "Recent", then "Everyone"). Empty keeps one plain section; while she searches
+    /// the parts give way to one list of what matches, as `ClientPickerList` does.
+    var groups: [ChoiceGroup<ID>] = []
     /// Her own rows (`ChoiceOption.isEditable`): Edit opens the item's own editor; Delete asks first with the same
     /// words as the item's management screen and deletes through the same Service call (the caller owns both, one rule
     /// per item). After a deletion the caller drops the item from the choice.
@@ -98,23 +101,27 @@ struct ChoiceListView<ID: Hashable>: View {
                         .accessibilityIdentifier("\(idPrefix).newButton")
                 }
             }
-            Section {
-                if let noneTitle, query.isEmpty {
-                    row(RowContent(title: noneTitle), isSelected: singleValue == nil,
-                        identifier: "\(idPrefix).none") { choose(nil) }
-                }
-                ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
-                    let identifier = "\(idPrefix).\(option.identifier ?? String(index))"
-                    row(RowContent(option), isSelected: isSelected(option.id), identifier: identifier) {
-                        choose(option.id)
+            if groups.isEmpty || !query.isEmpty {
+                Section {
+                    if let noneTitle, query.isEmpty {
+                        row(RowContent(title: noneTitle), isSelected: singleValue == nil,
+                            identifier: "\(idPrefix).none") { choose(nil) }
                     }
-                        .modifier(ChoiceRowActions(
-                            isOn: option.isEditable, identifier: identifier,
-                            onEdit: onEdit.map { edit in { edit(option.id) } },
-                            onDelete: onDelete.map { delete in { delete(option.id) } }
-                        ))
-                        // The caller's Delete question opens from this row (`anchor: .row` keyed by the option's id).
-                        .confirmationRow(option.id)
+                    optionRows(Array(shown.enumerated()))
+                }
+            } else {
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    let rows = numbered(in: group)
+                    if !rows.isEmpty {
+                        Section {
+                            optionRows(rows)
+                        } header: {
+                            SectionHeader(title: Text(group.title.localized(in: locale)), placement: .inline)
+                                .listRowInsets(
+                                    EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0)
+                                )
+                        }
+                    }
                 }
             }
         }
@@ -124,6 +131,31 @@ struct ChoiceListView<ID: Hashable>: View {
             if shown.isEmpty && !query.isEmpty { ContentUnavailableView.search(text: query) }
         }
         .accessibilityIdentifier("\(idPrefix).list")
+    }
+
+    /// The rows of one part, each keeping its place in the whole list for its identifier.
+    private func optionRows(_ rows: [(offset: Int, element: ChoiceOption<ID>)]) -> some View {
+        ForEach(rows, id: \.element.id) { index, option in
+            let identifier = "\(idPrefix).\(option.identifier ?? String(index))"
+            row(RowContent(option), isSelected: isSelected(option.id), identifier: identifier) {
+                choose(option.id)
+            }
+                .modifier(ChoiceRowActions(
+                    isOn: option.isEditable, identifier: identifier,
+                    onEdit: onEdit.map { edit in { edit(option.id) } },
+                    onDelete: onDelete.map { delete in { delete(option.id) } }
+                ))
+                // The caller's Delete question opens from this row (`anchor: .row` keyed by the option's id).
+                .confirmationRow(option.id)
+        }
+    }
+
+    /// The options of `group` with their place in the whole list.
+    private func numbered(in group: ChoiceGroup<ID>) -> [(offset: Int, element: ChoiceOption<ID>)] {
+        let ids = Set(group.ids)
+        return shown.enumerated()
+            .filter { ids.contains($0.element.id) }
+            .map { (offset: $0.offset, element: $0.element) }
     }
 
     private var emptyState: some View {

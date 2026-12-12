@@ -1725,6 +1725,53 @@ from the English, pt-PT *você*, es *clienta* and Arabic *العميلة / هل 
   note's drafts in `more-b.json` (`visitForm.note.live`, and `visitForm.notes.live`, a copy of `note.appearsIn.visit`)
   are for that track's pass.
 
+### 4.33 W3 to W5 strings, native pass (LANG-65, translator, decided 2026-12-12)
+
+The new and changed keys of W3 (late), W4 and W5 (`docs/plans/w3-a`, `w3-b2`, `w4-c1`, `w4-c2`, `w4-finish`,
+`w5-d`, `w5-e-new-strings.md`), read in all fourteen localizations after the copywriter's English (commits 7f276af83,
+6b9bc94a1, fc69ec212). Values only; no key changed.
+
+- **One word for tags** (glossary row *tag*): de *Markierung* in every tag key, never *Tag* (a day: "Name, Tag oder
+  Telefon" read as a day in the client search) or *Etikett*; the export column and its subtitle follow (*Markierungen*;
+  the import does not read this header). ar *تصنيف / التصنيفات*, never *وسم*; id *label*, never *tag*. The other
+  languages already said the word of `tags.title` everywhere.
+- **A count beside its row title says the title's noun**: de *%lld Schnellantwort(en)* under *Schnellantworten*
+  (*fertige Antwort* read as a finished reply; *Fertig* is the app's Done), as tr *hızlı yanıt*; the languages whose
+  title is an adjective phrase keep the master's "ready replies" (*respostas prontas*, *réponses prêtes*, *तैयार जवाब*).
+- **Arabic counts on More rows carry all six plural forms** (`more.row.tags.count`, `more.row.quickReplies.count`,
+  as `clientForm.tags.count`): an exception to §4.30's number-first line, which would put *التصنيفات: %lld* beside the
+  row title *التصنيفات*. few takes the plural (*%lld تصنيفات*), many the accusative singular (*%lld تصنيفًا*), other the
+  genitive singular (*%lld تصنيف*).
+- **"Remind" on a waiting link is not "Remember"**: it *Sollecita* (fr *Relancer*), because *Ricorda* is already
+  `rememberAlways.remember` and reads as "remember" on its own. pt *Lembrar* (the canvas word) and es *Recordar* stay:
+  they sit under "Waiting for an answer", on another screen than the Remember button, and read as remind there.
+- **The failure line repeats the button where the language can**: hi quotes the status inside it,
+  *अपॉइंटमेंट को “पूरा हुआ” के रूप में …* (a quoted status keeps its own words, so the masculine label does not clash
+  with feminine *अपॉइंटमेंट*). pt-PT says *dar a marcação como concluída*: repeating the button would give
+  *marcar a marcação*; *concluída* keeps the status word.
+- **"Shows in:" lines**: hi *इनमें दिखता है:* in every one (the header `fieldEditor.showsIn` and the client-record lines;
+  *यहाँ दिखता है* retired), and one *में* per place: *अगली विज़िट के “पिछली बार” में*. tr names the place in the locative
+  and a quoted label takes its noun (LANG-56): *bu ziyarette ve bir sonrakinde “Son sefer” bölümünde*. fr *Apparaît
+  dans :* with the no-break space, and inside « » (LANG-38).
+- **Quotation marks in these keys**: pt-BR, pt-PT, es-MX, it, tr, id, hi “ ”; es (Spain) « » (RAE); fr « » with
+  no-break spaces; de „ “; ar « ». pt-PT keeps “ ” as iOS pt-PT and most of the app write it; older keys with « » in
+  pt-PT, es-MX or it change when they are touched, not in bulk (as LANG-21).
+- **Agreement in the sealed-mailbox line** (`privacy.where.sealedFact`): hi sums a mixed-gender list with *वे* and a
+  masculine plural verb (*रहते हैं*), the standard form for things of different genders; pt, es, it and fr take the
+  masculine plural (*selados, sellados, sigillati, scellés*); ar a feminine singular verb for the non-human plural
+  (*تنتظر*). tr *onamlar* and id *persetujuan* are the glossary's consent words.
+- **Typography**: fr writes the typographic apostrophe in `bookingSettings.fullPreview.failed` (*d’ouvrir*, LANG-16) and `reschedule.error.save` (*n’a été*), it in
+  `newAppointment.blockInstead` (*Blocca l’orario*, LANG-21).
+- **tr a moved visit is *taşındı*** (the Edit appointment confirmation, its title and its failure: *Randevuyu taşı*,
+  *Taşındı.*, *Bu randevu taşınamadı.*), as `toast.inbox.moved` and `rescheduleRequest.accepted`; *ertelemek* is to
+  postpone, and a visit can move earlier.
+
+`LANG65_KEYS` rules in scripts/check-strings.py check the fr and it apostrophes and spaces of these keys, the tag word in
+de, ar and id, the hi *इनमें दिखता है* opening and the fr spaces of every "Shows in" line, it *Sollecita*, de
+*Schnellantwort* and tr *taşı* on the moved visit. Open for the copywriter:
+`toast.integrations.calendarOn` and `.calendarFailed` still say "Apple Calendar" in the English master, on the screen
+now called iPhone Calendar (D324). No native person has read these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

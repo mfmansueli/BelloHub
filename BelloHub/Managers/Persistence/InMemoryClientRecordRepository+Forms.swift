@@ -26,8 +26,9 @@ extension InMemoryClientRecordRepository {
         changes.notify()
     }
 
-    func patchTests(for clientID: UUID) -> [PatchTest] {
-        patchTestsByID.values.filter { $0.clientID == clientID }
+    func patchTests(for clientID: UUID) throws -> [PatchTest] {
+        try ClientPapersReadTestHook.beforeReadingPapers()
+        return patchTestsByID.values.filter { $0.clientID == clientID }
             .sorted { ($0.testedAt, $0.id.uuidString) > ($1.testedAt, $1.id.uuidString) }
     }
 

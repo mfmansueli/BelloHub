@@ -151,10 +151,16 @@ final class PrototypeWalk {
             app.dismissKeyboard()
             guard app.scrollUntilExists(field, limit: 6) else { return lose("no field \(identifier)") }
         }
-        if !field.isHittable { app.scrollAboveBottomBar(field) }
+        // A field half under the bottom edge (the correction sheet's, C1) reads as hittable yet takes no keyboard.
+        if !field.isHittable || field.frame.maxY > app.windows.firstMatch.frame.maxY - 120 { app.bringIntoView(field) }
         guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
         strayed()
         field.tap()
+        // A multi-line note field can take the tap on its title, not its text (the correction sheet, C1): a tap in the
+        // empty space after the last line gives it the keyboard, as `typeIntoNote` does.
+        if !app.keyboards.firstMatch.waitToExist(timeout: 2) {
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
+        }
         field.typeText(text)
         return true
     }

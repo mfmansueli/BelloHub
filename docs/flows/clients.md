@@ -57,7 +57,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Photos by kind and compare | kept | Photos: Filter menu, latest before and after, one Compare, the one-photo notice (D161) |
 | Details, next booking, habits | kept, moved (D161) | About › Details and Habits; next booking: first line of History |
 | What you know / "From your list" | refined, joined | About › About <client> (only filled rows; one Add lists the rest; a row opens what it shows: the lists editor, the note line by line, or the field) |
-| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161); the folder is gone, a health form opens its answer page (D173). P6 (D230): a waiting link says "Sent yesterday · opened today, 9:12"; an expired one stays 7 days with the Expired chip and opens its screen (Send another); Kept rows have no chip |
+| Documents; Health and consents; health form up to date or to review | refined, joined | Documents in two parts, "Waiting on the client · n" and "On file · n" (D304, CV-DO1), Add as the native menu with "From paper" on top (CV-DO2), Export as a quiet link under what she keeps (CV-DO8); a kept paper, file or patch test opens read-only with Edit in the corner (D305, CV-DO5/DO6); the folder is gone, a health form opens its answer page (D173). P6 (D230): a waiting link says "Sent yesterday · opened today, 9:12"; an expired one stays 7 days with the Expired chip and opens its screen (Send another); Kept rows have no chip |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
 | Pending from the agenda: Register | kept | History line "Visit with no record" › Register |
 | Appointment open / register | kept | History lines and Next step |
@@ -216,7 +216,7 @@ Taps from Home / appointment / client: 4 / 3 / 2 (About, a row)
 | "New option" at the end of a list; long press on a saved word: rename, delete (D137) | `OptionAddSheet`; the word is this client's only (D297), her suggestions live in What to record | yes | 🔧 D163, D297 | Replaces the chips, "+ Add" and the entries as text fields (CLI-17) |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |
 States: loading skeleton ✅ · error Try again ✅ · missing text ✅ · save error as one notice with Try again (D275) ✅.
-Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).
+Copy issues: (the "Client knowledge" title went with the pushed page: each sheet is titled by its list, "Allergies of Marina"); `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).
 
 ### 4.5 Answer page  (`Forms/Review/ClientAnswerView.swift` over `Health/Answer/HealthAnswerPage.swift`, D306, `HealthMinorLine.swift`, `ClientHealthViewModel.swift`)
 D173 replaced the "Health and consents" folder with this page. Her papers (health forms, consents, patch tests, the review line, one Add) are on the record's Documents.

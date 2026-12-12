@@ -79,12 +79,16 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("appointment.editButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
         let note = app.element("appointmentEdit.noteField")
-        XCTAssertTrue(note.waitToExist(timeout: 5))
+        // A lazy form: the note's row exists once it is scrolled to, under Date and time (D338).
+        XCTAssertTrue(note.waitToExist(timeout: 5) || app.scrollUntilExists(note))
         // The note now sits low on the form, under its Shows in line (D318): bring it up before the tap.
         app.bringIntoView(note)
         // In the form's row the field reads as one element with the title above it: its text view takes the tap.
         let input = note.textViews.firstMatch.exists ? note.textViews.firstMatch : note
+        // Date and time above it makes the form long (D338): a tap while the scroll still settles can land on a time.
+        _ = input.waitToBeHittable(timeout: 5)
         input.tap()
+        if !app.keyboards.firstMatch.waitToExist(timeout: 3) { input.tap() }
         XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "the note did not take the keyboard")
         app.typeText("Bring the serum")
         app.tapButton("appointmentEdit.saveButton")
@@ -140,8 +144,8 @@ final class AppointmentUITests: XCTestCase {
         let reschedule = app.button(withPrefix: "runningLate.reschedule.")
         XCTAssertTrue(reschedule.waitToExist(timeout: 5))
         reschedule.tap()
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 10), "Reschedule did not open")
-        app.tapButton("reschedule.closeButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 10), "Reschedule did not open")
+        app.tapButton("appointmentEdit.cancelButton")
         XCTAssertTrue(app.element("runningLate.form").waitToExist(timeout: 5), "back on the running-late sheet")
     }
 

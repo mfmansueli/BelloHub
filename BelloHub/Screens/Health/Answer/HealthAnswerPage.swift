@@ -46,7 +46,8 @@ struct HealthAnswerPage: View {
             if let form = viewModel.shownForm { page(form) } else { missingState }
         } else if viewModel.errorMessage != nil {
             EmptyState(
-                icon: .document, title: Text("clientProfile.error.title"), message: Text("healthAnswer.openFailed"),
+                // The page is her answers, not the profile (CV-RE4).
+                icon: .document, title: Text("formAnswers.failed.title"), message: Text("healthAnswer.openFailed"),
                 actions: [.primary(Text("common.tryAgain"), id: "healthAnswer.retry", action: viewModel.reload)]
             )
             .accessibilityIdentifier("healthAnswer.error")

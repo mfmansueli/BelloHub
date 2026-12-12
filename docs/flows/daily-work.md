@@ -165,23 +165,24 @@ States: loading / missing / error - `VisitStateView` (`:66`); save error - inlin
 Friction: the service's "Remind me to take before and after photos" switch never shows here (BS-05 open, `BelloHub/Models/Business/Service.swift:19` has no reader outside Services).
 Copy issues: "Client knowledge · noted by you" lock label; "Open health and consent" vs the screen name "Health and consents". Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
-### 3.4 Reschedule  (Calendar/Reschedule/)
-Reached from: Appointment link; Calendar long-press; Move refused notice.
+### 3.4 Reschedule  (Appointments/Edit/, D338)
+Reached from: Appointment link; Calendar long-press; Running late; Cancel's "Reschedule instead"; Move refused notice;
+closing hours; Inbox (all through `AgendaSheet.reschedule`).
 Purpose: move the visit and tell the client.
-Next step shown: "Confirm new time" / "Move anyway" (`RescheduleContent.swift:195-206`) - ✅
+W4 finish (D338, CV-NA8): Reschedule is Edit appointment opened scrolled to Date and time, the visit's own day and time
+chosen; Save in the corner (dimmed until a new time or another change) moves it through `AppointmentService.reschedule`.
+Next step shown: Save in the corner, then "Moved." with "Message {name}" and Done (`EditAppointmentMovedView`) - ✅
 Taps from Home / appointment / client: 2 / 1 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Day, time, show all, another time | new start (`:94-99`) | yes | ✅ | |
-| Warnings | informs (`:166-175`) | yes | ✅ | |
-| "Message X on WhatsApp" toggle (on by default) | shows a Message button on the done screen (`:177-188`, `RescheduleViewModel.swift:34`) | yes | 🔧 c2afa701 | a switch that only reveals a later button; the done screen could always offer Message (w4-work: toggle removed; done always offers Message) |
-| Confirm | moves, published or sent to the server for link visits (`:195`) | yes | 🔧 | 51dd3d9: closed visits show "This appointment is closed" (`:68`) |
-| Occupied time | button reads "Choose another time" but is disabled (`:198, 205`) | no | 🔧 c2afa701 | CA-14 open; New appointment scrolls instead (w4-work: "Choose another time" scrolls back to the times) |
-| The visit on top (`RescheduleVisitHeader.swift`) | informs: client, service, when it is now | yes | ✅ D170 | face and name as at the top of a booking |
-| Done: Message the client / Back to calendar | 3.6 Message / dismiss (`:121, 127`) | yes | 🔧 c2afa701 | "Back to calendar" also when opened from the appointment; no "Open appointment" (CA-14) (w4-work: done offers Message first, then Done) |
-States: loading - skeletons (`:55`); not found - empty state (`:81`); error - Try again (`:78`); closed - notice (`:68`); save error - inline (`:192`); done - "Moved." + time.
-Friction: two steps to tell the client (toggle, then button, then the message sheet, then WhatsApp).
-Copy issues: toggle says "on WhatsApp" even without a number (CA-14); "Moved." title.
+| Day, time, show all, another time | new start (`EditAppointmentTimeSection` over `SchedulingTimeSection`) | yes | ✅ | |
+| Warnings | informs; an overlap offers "Pick another time" (scrolls to the times) | yes | ✅ | D317: no line blocks |
+| Save | the rest first, then the move (`EditAppointmentViewModel.saveAsync`) | yes | ✅ | D338; closed meanwhile says so |
+| The client on top | the client row (avatar and name), as in New appointment | yes | ✅ | CV-NA8 |
+| Done: Message the client / Done | 3.6 Message / dismiss | yes | ✅ | WORK-22 kept |
+States: loading - the time part's skeleton; error - Try again in the time part (the rest stays editable); closed -
+"appointmentEdit.closed"; save error - the failure notice; done - "Moved." + time.
+Friction: none known.
 
 ### 3.5 Cancel appointment  (Appointments/Cancel/)
 Reached from: Appointment link; Calendar long-press; To close card (Home/Alerts).

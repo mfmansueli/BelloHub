@@ -32,17 +32,16 @@ struct NewAppointmentCardSnapshotTests {
             .sweep()
     }
 
-    @Test("The visit at the top of Reschedule keeps its words whole")
-    func rescheduleHeader() async {
+    @Test("Moved, after Edit saved a new time, keeps its words whole (D338)")
+    func moved() async {
         let visit = makeAppointment(
-            clientID: UUID(), daysFromNow: 3, minutes: 90, status: .confirmed, serviceName: "Limpeza de pele profunda"
+            clientID: UUID(), daysFromNow: 3, minutes: 90, status: .booked, serviceName: "Limpeza de pele profunda"
         )
-        await ComponentSnapshot("RescheduleVisitHeader")
-            .state("long name and service") { context in
-                RescheduleVisitHeader(
-                    clientName: "Maria Fernanda de Albuquerque", appointment: visit, formatters: context.formatters
+        await ComponentSnapshot("EditAppointmentMovedView")
+            .state("long name") { context in
+                EditAppointmentMovedView(
+                    moved: visit, clientName: "Maria Fernanda de Albuquerque", formatters: context.formatters
                 )
-                .environment(\.isOnMist, true)
             }
             .sweep()
     }

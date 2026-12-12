@@ -2136,11 +2136,11 @@
    "Contacto, etiquetas, notas, lo que quieres recordar y tus campos, en hojas de cálculo",
    "Contatti, etichette, note, cose da ricordare e i tuoi campi, in fogli di calcolo",
    "Coordonnées, étiquettes, notes, ce qu’il faut retenir et vos champs, en tableur",
-   "Kontaktdaten, Tags, Notizen, Gemerktes und deine Felder als Tabellen",
+   "Kontaktdaten, Markierungen, Notizen, Gemerktes und deine Felder als Tabellen",
    "İletişim bilgileri, etiketler, notlar, hatırlanacaklar ve alanlarınız, tablo olarak",
-   "Detail kontak, tag, catatan, hal yang perlu diingat, dan isi kolommu, sebagai spreadsheet",
+   "Detail kontak, label, catatan, hal yang perlu diingat, dan isi kolommu, sebagai spreadsheet",
    "संपर्क विवरण, टैग, नोट, याद रखने की बातें और आपके फ़ील्ड, स्प्रेडशीट के रूप में",
-   "بيانات الاتصال والوسوم والملاحظات وما يجب تذكّره وحقولك، في جداول بيانات"
+   "بيانات الاتصال والتصنيفات والملاحظات وما يجب تذكّره وحقولك، في جداول بيانات"
   ],
   [
    "export.include.appointments",
@@ -2472,11 +2472,11 @@
    "Etiquetas",
    "Etichette",
    "Étiquettes",
-   "Tags",
+   "Markierungen",
    "Etiketler",
-   "Tag",
+   "Label",
    "टैग",
-   "الوسوم"
+   "التصنيفات"
   ],
   [
    "export.csv.visits",

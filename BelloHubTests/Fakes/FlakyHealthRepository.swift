@@ -123,7 +123,7 @@ actor FlakyHealthRepository: HealthRepository {
 
     func patchTests(for clientID: UUID) async throws -> [PatchTest] {
         try readOrFail()
-        return await vault.patchTests(for: clientID)
+        return try await vault.patchTests(for: clientID)
     }
 
     func save(_ patchTest: PatchTest) async throws {

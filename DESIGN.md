@@ -1692,9 +1692,8 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   opens a native form sheet: the service (a picker of active services; a visit her booking page holds shows its service
   read-only with a footer: "The client booked this service through your link" for a link visit, "This visit is already
   on your booking page" for one she booked herself), its length, a warning when a longer service runs into another visit
-  (Save stays off), the time with "Change time" (hands over to Reschedule), and her private note with a lock header
-  and "Only you see this note" footer. Save in the toolbar. Identifiers `appointment.editButton`,
-  `appointmentEdit.*`.
+  (Save stays off), Date and time in place (D338: Reschedule is this sheet, scrolled there), and her note for this
+  visit. Save in the toolbar. Identifiers `appointment.editButton`, `appointmentEdit.*`, the time part `reschedule.*`.
 - **4.3 Merge, "Choose what to keep"** (`ClientMergeConflictsView`, CLI-03): pushed in the merge sheet only when both
   profiles have a different name, phone, e-mail or birthday; one native inline picker per field (the kept profile's
   value chosen at first), a destructive "Merge profiles" button and a "cannot be undone" footer. Without a conflict the
@@ -2561,9 +2560,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   (`AddRowLabel`). The day grid, the week grid and the month stay as they are. When the date and its
   buttons do not fit one row (English at AX5), Today, previous and next go under the date instead of pushing the
   tab wider than the screen.
-- **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
-  always offers "Message {name}" first, then Done. D170: `RescheduleVisitHeader` is the face and the name, as at the top
-  of a booking, with "Now" as quiet text; both steps' buttons are in the `FloatingDock`.
+- **Reschedule** (D338): Edit appointment opened at Date and time, the visit's own day and time chosen; a taken time
+  offers "Pick another time", which scrolls back to the times; after Save "Moved." always offers "Message {name}"
+  first, then Done, in the `FloatingDock`.
 - **This week**: day rows and "Visits left today" open that day in Calendar (tile labels are sentence-case labels of their own, never fragments read with the number), "Open slots" scrolls to the free times, a
   waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
 - **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
@@ -3339,7 +3338,26 @@ Components.
 ### Track C1: Client record, documents, answers (W4)
 
 <!-- track C1: begin. Only track C1 writes between these two lines. -->
-_Nothing yet._
+- **Built** (D304–D309; the rows live in the screen inventory above): Documents in two parts, Waiting and On file, with
+  Add as the native menu ("From paper" on top) and Export as a quiet link (CV-DO1–DO3, DO8, A23a, F7); a kept
+  paper, file or patch test opens read-only in `DocumentDetailSheet` with Edit in the corner, a consent signed by the
+  client opens its signed copy (CV-DO5–DO7); one answer page `ClientAnswerView` for a health form and her own forms,
+  allergies first with Keep on record (CV-RE1, RE2); one "Keep on record" sheet (`KeepOnRecordSheet`,
+  `KeepOnRecordPlaceRow`, CV-RE3); About's lists open one at a time in `AboutListSheet` (CV-SO3); "To update" on the
+  health form's Usage (A19). Records/History 4.7, `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
+  and VM are gone.
+- **Seeding** (`ClientRecordUITestSeeding`, W4 finish): the boards' data comes from `-uiDocuments`, `-uiHealthForms`,
+  `-uiConsentByLink` and `-uiFormAnswers` on `-uiSeed clientWithHealth`; `-uiClientRecord papersSlow` /
+  `papersFail` make the client's papers slow or fail to read (`ClientPapersReadTestHook`, the in-memory vault only:
+  Documents' skeleton and "didn't open", CV-DO4; the answer page's, CV-RE4); `-uiVaultWrites failClient` is armed here
+  too, so About's list sheet meets a failed save (CV-SO4). The capture walk is
+  `PrototypeShotsUITests.testTrackC1Boards`.
+- **Snapshots**: `DocumentDetailSheet` (paper, file, patch test with a reaction) and `KeepOnRecordPlaceRow` in
+  `ClientDocumentsSnapshotTests`.
+- **Capture pass** (W4 finish): Documents' part titles showed their raw keys (the counted key had no number); they now
+  read "Waiting on the client · n" / "On file · n". The answer page's error said "Couldn't load this profile"; it now
+  says "Couldn't open the answers". **Differs from the canvas:** a kept file whose copy cannot be drawn shows its name
+  and Open under an empty preview; Documents' "didn't open" keeps the health wording the vault already had.
 <!-- track C1: end -->
 
 ### Track C2: Appointment, before the visit, Home, Alerts (W4)
@@ -3360,8 +3378,8 @@ _Nothing yet._
   is the brand `EmptyState` with "Add service" (opens New service in place, CV-NA6); a failure to open or to save is
   one `FailureNotice` with Try again at the top. Cancel with choices asks (CV-NA7, by hand: `editorToolbar` would dim
   Book on a door that fills everything in).
-- **Client list** (pushed from the Client row, CV-NA2): the checked `ChoiceListView`, her recent clients as its first
-  rows (`pickerClients`), "Add" in the corner (`newAppointment.client.newButton`); with nobody yet the empty state
+- **Client list** (pushed from the Client row, CV-NA2): the checked `ChoiceListView`, her recent clients under
+  "Recent" and the rest under "Everyone" (`ChoiceGroup`, D339; a search is one list), "Add" in the corner (`newAppointment.client.newButton`); with nobody yet the empty state
   offers New client. `ClientPickerList` (Home › Register, Send form) also says "Add" in the corner instead of a plus.
 - **Scheduling lines** (`SchedulingWarningsView`, D317): nothing blocks (decision 9). An overlap is the amber card
   "Overlaps Beatriz Moura at 14:30." with "Pick another time" (scrolls to the times) and, in New appointment, "Book
@@ -3372,16 +3390,21 @@ _Nothing yet._
   Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
   (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
   (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".
-- **Edit appointment** (`Appointments/Edit`, CV-NA8): `editorToolbar` (Save dimmed until a change, Cancel asks),
-  `failureNotice` instead of the alert, a skeleton while it loads, and the note as **Note for this visit** with the
-  same live line; "Only you see it." is left out while the note is still the client's own words (D278).
+- **Edit appointment** (`Appointments/Edit`, CV-NA8, D338): the pieces of New appointment in its order, the client row
+  (avatar and name) on top, then service, add-ons, guests, plan, **Date and time** (`EditAppointmentTimeSection`: the
+  days with room, the free times with the visit's own chosen, the scheduling lines with "Pick another time") and the
+  note as **Note for this visit** with the same live line; "Only you see it." is left out while the note is still the
+  client's own words (D278). `editorToolbar` (Save dimmed until a change, Cancel asks), `failureNotice` instead of the
+  alert, a skeleton while it loads. **Reschedule is this sheet** opened scrolled to Date and time (every Reschedule
+  door, through `AgendaSheet.reschedule`); a saved new time shows "Moved." with "Message <name>" and Done
+  (`EditAppointmentMovedView`).
 - **Booking request** (`Inbox/BookingRequest`, CV-NT13, D319): the client's note is labelled "Written by the client";
   before she answers, the line under it says it goes to Before you start on accept.
 - **Block time**: what happens to the visits inside the block is an `InlineChoiceList` (D274), no more choice cards.
-- **Differs from the canvas**: Edit appointment keeps its own rows and opens Reschedule for the time (Reschedule is
-  not folded into Edit; CV-NA8's inline Date and time is left for a later pass); the client list has no "Recent" /
-  "Everyone" headers (the shared `ChoiceListView` has one section; the recent clients are its first rows); the
-  "Important to know" line leaves out her own marked record fields (this screen does not read the record template).
+- **Important to know** under the Client row reads her marked record fields too (D339), as Home's card does.
+- **Differs from the canvas**: Edit appointment stays a native form (sections on the mist) rather than New
+  appointment's cards, and its client row is read-only (a booked visit keeps its client); the service there is the
+  shared chooser row, as before.
 <!-- track D: end -->
 
 ### Track E: More, settings, quick access (W5)

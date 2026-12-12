@@ -221,14 +221,10 @@ struct AppointmentSnapshotTests {
         .environment(\.locale, context.locale)
     }
 
-    @Test("Edit appointment's add-a-guest row and change-time link fit in every language, theme, text size and width")
+    @Test("Edit appointment's add-a-guest row fits in every language, theme, text size and width")
     func editRows() async {
         await ComponentSnapshot("EditAppointmentRows")
             .state("add a guest") { _ in AddRowLabel(title: "newAppointment.guests.add") }
-            .state("change the time") { context in
-                Button {} label: { Text(verbatim: context.string("appointmentEdit.changeTime")) }
-                    .buttonStyle(.belloLink)
-            }
             .sweep()
     }
 

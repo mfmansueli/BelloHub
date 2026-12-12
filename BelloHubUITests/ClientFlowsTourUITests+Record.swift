@@ -40,7 +40,6 @@ extension ClientFlowsTourUITests {
         if tap(app, "clientProfile.knowledge.allergies", timeout: 5) {
             shot(app, "knowledge-editor")
             scrollShots(app, "knowledge-editor", pages: 2)
-            if tap(app, prefix: "clientKnowledge.addButton.", timeout: 3) { shot(app, "knowledge-add") }
             if tap(app, prefix: "clientKnowledge.pick.", timeout: 3) {
                 shot(app, "knowledge-pick")
                 close(app)

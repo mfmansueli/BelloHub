@@ -187,4 +187,40 @@ struct ClientDocumentsSnapshotTests {
             .state("open") { _ in HabitsCard(habits: habits, source: .manual, clientID: clientID, isOpen: true) }
             .sweep()
     }
+    @Test("A kept paper, file and patch test open read-only and fit (D305, CV-DO5–DO7)")
+    func paperDetail() async {
+        var paper = makeConsentRecord(clientID: clientID, kind: .treatment)
+        paper.label = "Termo de consentimento do peeling químico"
+        paper.document = pdf
+        let file = ClientFile(
+            clientID: clientID, createdAt: TestClock.days(-5), label: "Exame de sangue", document: pdf
+        )
+        let reaction = PatchTest(
+            id: UUID(), clientID: clientID, testedAt: TestClock.days(-2), observedHours: 48,
+            product: "Tintura de sobrancelha", area: "Atrás da orelha", result: .reaction, notes: "Vermelhidão leve"
+        )
+        await ComponentSnapshot("DocumentDetailFacts")
+            .state("paper") { context in self.detail(.paper(paper), context) }
+            .state("file") { context in self.detail(.file(file), context) }
+            .state("patch test with a reaction") { context in self.detail(.patchTest(reaction), context) }
+            .sweep()
+    }
+
+    /// The sheet's facts, not the sheet: its NavigationStack and PDF view cannot be flattened by the renderer.
+    private func detail(_ detail: DocumentDetail, _ context: SnapshotContext) -> DocumentDetailFacts {
+        DocumentDetailFacts(detail: detail, formatters: context.formatters)
+    }
+
+    @Test("Keep on record's place row fits (CV-RE3)")
+    func keepOnRecordPlace() async {
+        await ComponentSnapshot("KeepOnRecordPlaceRow")
+            .state("allergies") { context in
+                let title = KnowledgeSection.allergies.titleResource.resolved(in: context.locale)
+                return KeepOnRecordPlaceRow(title: Text(verbatim: title))
+            }
+            .state("a long field") { _ in
+                KeepOnRecordPlaceRow(title: Text(verbatim: "Cuidados em casa recomendados depois do procedimento"))
+            }
+            .sweep()
+    }
 }
