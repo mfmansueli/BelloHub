@@ -34,13 +34,6 @@ struct TagColorTests {
 
 @Suite("TagColor contrast")
 struct TagColorContrastTests {
-    /// The chip a tag color can sit in: its text on its wash.
-    static let textPairs: [ContrastPair] = TagColor.allCases.map {
-        ContrastPair(
-            name: "\($0.rawValue) washText on wash", foreground: $0.washText, background: $0.wash, minimum: 4.5
-        )
-    }
-
     /// The ring of the dot must keep the shape visible on every surface the dot sits on: the list row (`surface`), the
     /// page (`bg`) and the unselected color choice (`sunken`).
     static let partPairs: [ContrastPair] = TagColor.allCases.flatMap { color in
@@ -49,15 +42,6 @@ struct TagColorContrastTests {
                 name: "\(color.rawValue) outline on \(name)", foreground: color.outline, background: background,
                 minimum: 3
             )
-        }
-    }
-
-    @Test("Every tag chip text reaches 4.5:1 in every appearance", arguments: Appearance.all)
-    @MainActor
-    func textPairsMeetAA(appearance: Appearance) {
-        for pair in Self.textPairs {
-            let ratio = pair.ratio(in: appearance)
-            #expect(ratio >= pair.minimum, "\(pair.name) is \(ratio):1 in \(appearance.testDescription)")
         }
     }
 
@@ -76,7 +60,7 @@ struct TagColorContrastTests {
         let normal = Appearance(isDark: isDark, isIncreasedContrast: false)
         let increased = Appearance(isDark: isDark, isIncreasedContrast: true)
 
-        for pair in Self.textPairs + Self.partPairs {
+        for pair in Self.partPairs {
             #expect(
                 pair.ratio(in: increased) >= pair.ratio(in: normal) - 0.001,
                 "\(pair.name) got worse with Increase Contrast (\(isDark ? "dark" : "light"))"

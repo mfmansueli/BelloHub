@@ -44,7 +44,6 @@ enum ToastMotion {
     /// How far the plane slides in the reading direction (leftwards in Arabic, through `Directional`).
     static let planeTravel: CGFloat = 6
     static let clockDelay = 0.2
-    static let shakeDelay = 0.2
     /// The "!" shakes pinned at its foot: these angles, evenly over `shakeDuration`.
     static let shakeAngles: [Double] = [-12, 9, -4, 0]
     static let shakeDuration = 0.4
@@ -58,10 +57,6 @@ enum ToastMotion {
         return .drop(offset: dropOffset, duration: entranceDuration)
     }
 
-    static func exit(policy: MotionPolicy) -> Double {
-        policy.allowsFade ? exitDuration : 0
-    }
-
     static func glyphArrival(policy: MotionPolicy) -> GlyphArrival {
         policy.allowsMovement ? .animated : .settled
     }
@@ -69,12 +64,6 @@ enum ToastMotion {
     /// The haptic waits for the glyph to land; with nothing moving it plays at once.
     static func hapticDelay(policy: MotionPolicy) -> Double {
         policy.allowsMovement ? glyphLands : 0
-    }
-
-    /// When the last movement ends, for the "over by about 0.65 s" budget.
-    static var settlesBy: Double {
-        [discDelay + discDuration, checkDelay + checkDuration, planeDelay + planeDuration, shakeDelay + shakeDuration]
-            .max() ?? 0
     }
 
     /// The transition the pill uses for an entrance.

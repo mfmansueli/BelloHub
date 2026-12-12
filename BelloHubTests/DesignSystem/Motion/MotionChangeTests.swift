@@ -52,22 +52,13 @@ struct MotionChangeTests {
         #expect(MotionChange.numberStyle(policy: testing) == .instant)
     }
 
-    @Test("A value that did not change, or the first one, never animates; a real change does")
-    func valueChanges() {
-        #expect(!MotionChange.animatesValue(from: nil, to: 3, policy: normal))
-        #expect(!MotionChange.animatesValue(from: 3, to: 3, policy: normal))
-        #expect(MotionChange.animatesValue(from: 3, to: 4, policy: normal))
-        #expect(MotionChange.animatesValue(from: "1 h 20 min", to: "1 h 19 min", policy: reduced))
-        #expect(!MotionChange.animatesValue(from: 3, to: 4, policy: testing))
-    }
-
     // MARK: - Rows
 
     @Test("The change between two lists counts what came, what went and a pure reorder")
     func rowChange() {
         typealias Change = MotionChange.RowChange
         func change(_ old: [Int], _ new: [Int]) -> Change { MotionChange.rowChange(from: old, to: new) }
-        #expect(change([1, 2, 3], [1, 2, 3]).isNone)
+        #expect(change([1, 2, 3], [1, 2, 3]) == Change(inserted: 0, removed: 0, isReorder: false))
         #expect(change([1, 2, 3], [1, 2, 3, 4]) == Change(inserted: 1, removed: 0, isReorder: false))
         #expect(change([1, 2, 3], [1, 3]) == Change(inserted: 0, removed: 1, isReorder: false))
         #expect(change([1, 2, 3], [3, 2, 1]) == Change(inserted: 0, removed: 0, isReorder: true))

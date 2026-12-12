@@ -49,26 +49,6 @@ enum TagColor: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Background of a chip in this color.
-    var wash: Color {
-        switch self {
-        case .rose: Palette.roseWash
-        case .sage: Palette.sageWash
-        case .peach: Palette.peachWash
-        case .sand: Palette.neutralWash
-        }
-    }
-
-    /// Text on `wash`: 4.5:1 or more.
-    var washText: Color {
-        switch self {
-        case .rose: Palette.roseDeepText
-        case .sage: Palette.sageText
-        case .peach: Palette.peachText
-        case .sand: Palette.neutralText
-        }
-    }
-
     /// The name VoiceOver and the color choice read ("Rose"). The color is never the only way to tell tags apart: a
     /// tag always has its name next to the dot.
     var name: LocalizedStringResource {
