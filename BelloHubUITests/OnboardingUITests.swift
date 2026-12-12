@@ -206,12 +206,10 @@ final class OnboardingUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
-        let languageRegion = app.buttons["account.languageRegionRow"]
+        let languageRegion = app.buttons["more.languageRegionRow"]
         XCTAssertTrue(app.scrollUntilExists(languageRegion), "no Language and region row")
         app.bringIntoView(languageRegion)
-        app.tapButton("account.languageRegionRow")
+        app.tapButton("more.languageRegionRow")
         let stored = app.buttons["languageRegion.timeZoneMenu"]
         XCTAssertTrue(app.scrollUntilExists(stored), "no time zone in Language and region")
         XCTAssertTrue(stored.label.contains("Central"), stored.label)

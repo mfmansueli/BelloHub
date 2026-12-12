@@ -90,8 +90,7 @@ final class RowLayoutAuditUITests: XCTestCase {
     }
 
     private func moreScreens(_ app: XCUIApplication, _ locale: String) {
-        for (row, name) in [("more.servicesRow", "services"), ("more.personalizationRow", "personalization"),
-                            ("more.recordFieldsRow", "record-fields")] {
+        for (row, name) in [("more.servicesRow", "services"), ("more.recordFieldsRow", "record-fields")] {
             app.tab(4).tap()
             let button = app.buttons[row]
             XCTAssertTrue(app.scrollUntilExists(button), "\(locale) \(row)")
@@ -107,12 +106,11 @@ final class RowLayoutAuditUITests: XCTestCase {
     /// and client-term menus (`MenuRow`), each value beside its label only while both fit whole.
     private func languageRegion(_ app: XCUIApplication, _ locale: String) {
         app.tab(4).tap()
-        let account = app.buttons["more.accountRow"]
-        XCTAssertTrue(app.scrollUntilExists(account), "\(locale) account row")
-        app.bringIntoView(account)
-        account.tap()
-        app.tapButton("account.languageRegionRow")
-        let currency = app.element("languageRegion.sets.currency")
+        let row = app.buttons["more.languageRegionRow"]
+        XCTAssertTrue(app.scrollUntilExists(row), "\(locale) language and region row")
+        app.bringIntoView(row)
+        row.tap()
+        let currency = app.buttons["languageRegion.regionRow"]
         XCTAssertTrue(currency.waitToExist(timeout: 8), "\(locale) language and region")
         check(app, locale, "language-region")
         app.scrollToBottom(limit: 2)

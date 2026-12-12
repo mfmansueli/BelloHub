@@ -3389,7 +3389,19 @@ _Nothing yet._
 ### Track E: More, settings, quick access (W5)
 
 <!-- track E: begin. Only track E writes between these two lines. -->
-_Nothing yet._
+Track E built the More canvas's settings (D322–D332):
+- **More**: one `SettingsItem` list in four groups (business, clients, messages, preferences) with one icon each; every row carries its status line (`SettingsSubtitles.status(of:)`, words in `SettingsStatusText`). The profile card (photo, name, "View account") opens Account; Lock now is alone in the last card; on the mist.
+- **Quick access** shows a subset of the same list with the same status lines.
+- **iPhone Calendar** (new, replaces Integrations): Show appointments switch (or a row to Settings), Hide names switch, live line with what an event reads.
+- **Privacy**: lock, a reserved slot for W6 (K15–K19), "Where your data is" as text facts (iPhone, servers, sealed mailbox, photos), names in the calendar as a door, client data, advanced, legal.
+- **Notifications**: icon tiles, daily summary time, Hold overnight, doors to Messages to send and iPhone Calendar, lock-screen footer.
+- **Messages to send settings**: each kind with icon and timing, live example while the reminder is on; the queue ends with a "When to suggest" door.
+- **Quick replies, Tags**: Add in the corner; editors save in the corner (`editorToolbar`); a tag nobody has says "No one yet".
+- **Account**: pushed form with corner Save, live page line, Copy beside the link, sign-in fact; Language and region moved to Preferences.
+- **Profession**: `ProfessionChoiceList` (checked list with icons) in the setup and Account; Account saves per tap; the setup step has a live line of what her records ask for.
+- **Language and region**: saves on change, Undo for region, time zone and currency; no "what this sets" list.
+- **Form templates**: corner Save instead of the floating bar.
+- Differences from the canvas: the More card has no photo menu (Account's is the one place); Language and region keeps its page-languages list as before (the canvas's one-line "Page languages" row is the same list); the closing renames wait for C1/C2 (D333).
 <!-- track E: end -->
 
 ### Track F: Web check-in and my data (W3)

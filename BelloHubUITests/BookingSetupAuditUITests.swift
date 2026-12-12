@@ -234,7 +234,9 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("quickReplyEditor.word.link")
         XCTAssertTrue(app.scrollUntilExists(app.element("quickReplyEditor.preview")), "\(tag) preview")
         try audit(app, "\(tag) quick reply editor, scrolled")
-        app.tapButton("quickReplyEditor.closeButton")
+        app.tapButton("quickReplyEditor.cancelButton")
+        let discard = app.buttons["quickReplyEditor.discardButton"].firstMatch
+        if discard.waitToExist(timeout: 2) { discard.tap() }
     }
 
     // MARK: - Audit

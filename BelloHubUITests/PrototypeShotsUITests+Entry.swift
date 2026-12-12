@@ -115,7 +115,7 @@ extension PrototypeShotsUITests {
 
     func walkAccount() {
         walk(Self.more) { screen in
-            screen.settings("more.accountRow")
+            screen.settings("more.profileCard")
             screen.shot("EN-24", "account.nameField")
             screen.peek("EN-37", "account.photo")
             screen.waits("account.nameField")
@@ -124,24 +124,24 @@ extension PrototypeShotsUITests {
             screen.shot("EN-26", "account.signOutConfirmButton")
         }
         walk(Self.more) { screen in
-            screen.settings("more.accountRow")
+            screen.settings("more.profileCard")
             screen.tap("account.professionRow")
-            screen.shot("EN-27", "profession.saveButton")
+            screen.shot("EN-27", "profession.choice.esthetician")
         }
     }
 
     func walkAccountPhoto() {
         walk(Self.more + ["-uiAvatarPhoto"]) { screen in
-            screen.tab(4)
-            screen.tap("more.profileCard.photo")
-            screen.shot("EN-28", "more.profileCard.photo.view")
-            screen.tap("more.profileCard.photo.view")
+            screen.settings("more.profileCard")
+            screen.tap("account.photo")
+            screen.shot("EN-28", "account.photo.view")
+            screen.tap("account.photo.view")
             screen.shot("EN-29", "avatarPhoto.viewer")
         }
         walk(Self.more + ["-uiAvatarPhoto"]) { screen in
-            screen.tab(4)
-            screen.tap("more.profileCard.photo")
-            screen.tap("more.profileCard.photo.adjust")
+            screen.settings("more.profileCard")
+            screen.tap("account.photo")
+            screen.tap("account.photo.adjust")
             screen.shot("EN-30", "avatarFraming.photo")
         }
     }
@@ -195,7 +195,7 @@ extension PrototypeShotsUITests {
     }
 
     private func openDeletion(_ screen: PrototypeWalk) {
-        screen.settings("more.accountRow")
+        screen.settings("more.profileCard")
         screen.tap("account.deleteButton")
     }
 }

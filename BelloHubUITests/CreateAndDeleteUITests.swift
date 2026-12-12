@@ -179,7 +179,7 @@ final class CreateAndDeleteUITests: XCTestCase {
     func testCancelKeepsAProductAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedOnHome()
         // Products live in the products field of What to record (MR-S1, D292).
-        app.openBusinessScreen(row: "more.productsRow")
+        app.openBusinessScreen(row: "more.recordFieldsRow")
         let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
         XCTAssertTrue(app.scrollUntilExists(field), "no products field in What to record")
         field.tap()
@@ -253,9 +253,8 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(message.waitToExist(timeout: 5))
         message.tap()
         message.typeText("See you soon!")
+        // Save in the corner closes the editor (R2).
         app.tapButton("quickReplyEditor.saveButton")
-        let close = app.buttons["quickReplyEditor.closeButton"]
-        if close.waitToExist(timeout: 2) { close.tap() }
         if replyRow.waitToExist(timeout: 3) { replyRow.tap() }
         let row = app.button(prefix: "messageClient.reply.", containing: "Thanks UI")
         XCTAssertTrue(row.waitToExist(timeout: 5), "the new reply is on the list")

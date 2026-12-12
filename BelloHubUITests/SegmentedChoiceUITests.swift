@@ -80,7 +80,7 @@ final class SegmentedChoiceUITests: XCTestCase {
                 keepScreenshot(app, named: "seg-\(locale)-timeZone-brazil-list")
                 app.goBack()
             }
-            XCTAssertTrue(app.buttons["languageRegion.saveButton"].waitToExist(timeout: 5), "\(locale): back")
+            XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5), "\(locale): back")
 
             // Her region, Italy (not saved: the test never taps Save): Rome in her language.
             chooseRegion("IT", named: zoneCase.italy, in: app)
@@ -166,13 +166,11 @@ final class SegmentedChoiceUITests: XCTestCase {
 
     private func openLanguageAndRegion(_ app: XCUIApplication) {
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
-        let row = app.buttons["account.languageRegionRow"]
+        let row = app.buttons["more.languageRegionRow"]
         XCTAssertTrue(app.scrollUntilExists(row), "no Language and region row")
         app.bringIntoView(row)
-        app.tapButton("account.languageRegionRow")
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].waitToExist(timeout: 8), "Language and region")
+        app.tapButton("more.languageRegionRow")
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 8), "Language and region")
     }
 
     private func chooseRegion(_ code: String, named name: String, in app: XCUIApplication) {
@@ -188,6 +186,6 @@ final class SegmentedChoiceUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(choice), "no \(name)")
         app.bringIntoView(choice)
         choice.tap()
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].waitToExist(timeout: 5), "back from the regions")
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5), "back from the regions")
     }
 }

@@ -36,8 +36,8 @@ final class LayoutRoundChecksUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.profileCard"]), "no Account row")
+        app.tapButton("more.profileCard")
         let circle = app.buttons["account.photo"]
         XCTAssertTrue(circle.waitToExist(timeout: 10), "no photo circle on Account")
         waitUntilStill(circle)
@@ -81,8 +81,8 @@ final class LayoutRoundChecksUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiAnimate"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.profileCard"]), "no Account row")
+        app.tapButton("more.profileCard")
         checkOneTap(on: app.textFields["account.nameField"], in: app, named: "account.nameField")
     }
 

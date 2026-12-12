@@ -14,32 +14,20 @@ final class AccountUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testChangingTheRegionChangesThePreviews() {
+    func testChangingTheRegionChangesThePreviewsAndSavesAtOnce() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
-        app.tapButton("more.accountRow")
-        XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
-        XCTAssertEqual(app.textFields["account.nameField"].value as? String, "Maria Silva")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.languageRegionRow"]), "no Language and region row")
+        app.tapButton("more.languageRegionRow")
+        let message = app.element("languageRegion.message.0")
+        XCTAssertTrue(app.scrollUntilExists(message))
+        let before = message.label
 
-        app.tapButton("account.languageRegionRow")
-        let currency = app.element("languageRegion.sets.currency")
-        let privacyLaw = app.element("languageRegion.sets.privacyLaw")
-        XCTAssertTrue(currency.waitToExist(timeout: 5))
-        let currencyBefore = currency.label
-        let privacyBefore = privacyLaw.label
-        XCTAssertTrue(privacyBefore.contains("LGPD"), privacyBefore)
-        XCTAssertFalse(app.buttons["languageRegion.saveButton"].isEnabled, "nothing changed yet")
-
-        // Germany: the currency, the privacy law and the message previews follow, and the page offers German.
+        // Germany: the message previews follow, it saves at once with Undo (MR-A3), and the page offers German.
         app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
-        XCTAssertTrue(waitUntil { currency.label != currencyBefore }, "currency row: \(currency.label)")
-        XCTAssertTrue(currency.label.contains("€"), currency.label)
-        XCTAssertTrue(privacyLaw.label.contains("GDPR"), privacyLaw.label)
-        XCTAssertTrue(app.element("languageRegion.message.0").label.contains("Ana"))
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].isEnabled)
-        app.tapButton("languageRegion.saveButton")
-        // No "Saved." box (D125): the save shows as Save greying out once nothing is left to save.
-        XCTAssertTrue(waitUntil { !app.buttons["languageRegion.saveButton"].isEnabled }, "not saved")
+        XCTAssertTrue(waitUntil { message.label != before }, "previews: \(message.label)")
+        XCTAssertTrue(message.label.contains("Ana"))
+        XCTAssertTrue(app.buttons["toast.action"].waitToExist(timeout: 5), "no Undo after a region change")
 
         // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
         // Portuguese left with the region.
@@ -55,7 +43,7 @@ final class AccountUITests: XCTestCase {
     func testDeletingSaysHowManyOnlineVisitsWillBeCancelled() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
         openMore(app)
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
@@ -77,7 +65,7 @@ final class AccountUITests: XCTestCase {
     func testDeletingSaysOnHowManyDevicesTheAccountIsErased() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSignedInDevices", "2"])
         openMore(app)
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
@@ -89,21 +77,16 @@ final class AccountUITests: XCTestCase {
         XCTAssertFalse(app.element("deleteAccount.otherDevices").exists, "one sentence, not both")
     }
 
-    /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
-    func testLanguageAndRegionShowsTheTimeZoneAndAsksBeforeDroppingChanges() {
+    /// SET-12: the business time zone is shown; Language and region has no Save and no Cancel (it saves on change).
+    func testLanguageAndRegionShowsTheTimeZoneAndHasNoSave() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
-        app.tapButton("more.accountRow")
-        app.tapButton("account.languageRegionRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.languageRegionRow"]), "no Language and region row")
+        app.tapButton("more.languageRegionRow")
         XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitToExist(timeout: 5)
             || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
-        XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
-
-        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
-        app.tapButton("languageRegion.cancelButton")
-        app.tapButton("languageRegion.discardButton")
-        XCTAssertTrue(app.buttons["account.languageRegionRow"].waitToExist(timeout: 5), "back on Account")
-        XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
+        XCTAssertFalse(app.buttons["languageRegion.regionRow"].exists, "saves on change")
+        XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "the system Back")
     }
 
     /// PRIV-03: "Export or delete one client's data" opens the client picker, then that client's Edit, where Export
@@ -144,7 +127,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
         openMore(app)
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         // Apple gives no phone: no empty "Sign-in phone" fact (the profession fact is there).
         XCTAssertTrue(app.element("account.professionRow").waitToExist(timeout: 5))
@@ -168,7 +151,7 @@ final class AccountUITests: XCTestCase {
     func testDeletingWithAPlanPointsToTheSubscription() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "active"])
         openMore(app)
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         // One action line says who bills her and ends in Manage subscription (D125); what to do about it stays visible
@@ -184,7 +167,7 @@ final class AccountUITests: XCTestCase {
         app.terminate()
         let free = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
         openMore(free)
-        free.tapButton("more.accountRow")
+        free.tapButton("more.profileCard")
         free.bringIntoView(free.buttons["account.deleteButton"])
         free.tapButton("account.deleteButton")
         XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
@@ -264,7 +247,7 @@ final class AccountUITests: XCTestCase {
     private func openMore(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5))
     }
 
     private func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {

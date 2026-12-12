@@ -57,10 +57,6 @@ extension ClientFlowsTourUITests {
             shot(app, "tag-row-swipe")
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
         }
-        if tap(app, "tags.editButton", timeout: 3, scroll: false) {
-            shot(app, "tags-edit-mode")
-            tap(app, "tags.editButton", timeout: 2, scroll: false)
-        }
         app.terminate()
     }
 

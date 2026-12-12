@@ -224,7 +224,15 @@ _Nothing yet._
 ### Track E: More, settings, quick access (W5)
 
 <!-- track E: begin. Only track E writes between these two lines. -->
-_Nothing yet._
+- [x] MR-M1 More index, MR-M2 status lines, Quick access from the same list (D322, D323)
+- [x] MR-F1 Notifications, MR-F2 iPhone Calendar, MR-F3 Privacy facts with the sealed mailbox line (D324–D326)
+- [x] MR-G2 to G4 Messages to send settings, door, Quick replies (D327)
+- [x] MR-C6 Tags, MR-C7 Import (D328)
+- [x] MR-A1 Account, MR-A2/O2/O11 Profession list and live line, MR-A3 Language and region (D329–D331)
+- [x] MR-K2 Form templates corner Save (D332)
+- [ ] K15–K19 under Privacy: reserved for W6
+- [ ] Closing renames (HealthFormAnswerView, AboutClientSheet, NoShowPolicyView, BeforeVisitCareCard): after C1/C2 merge (D333)
+- [ ] `toast.integrations.*` keys still say "Apple Calendar"; rename to iPhone Calendar words with the copywriter
 <!-- track E: end -->
 
 ### Track F: Web check-in and my data (W3)

@@ -86,7 +86,7 @@ extension PrototypeShotsUITests {
             screen.shot("MR-C8", "fieldEditor.preview")
         }
         walk(Self.more + ["-uiRecordSetup", "full"]) { screen in
-            screen.settings("more.productsRow")
+            screen.settings("more.recordFieldsRow")
             screen.tap(prefix: "recordTemplate.field.esthetician.products")
             screen.shot("MR-S1", bringing: "products.row.B2000000-0000-4000-8000-0000000000A2")
         }

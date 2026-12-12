@@ -30,13 +30,30 @@ final class MoreUITests: XCTestCase {
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["more.helpRow"]))
         XCTAssertFalse(app.element("more.aiSettingsRow").exists, "no AI settings row until the assistant ships")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.integrationsRow"]))
-        app.tapButton("more.integrationsRow")
-        XCTAssertTrue(app.switches["integrations.appleSwitch"].waitToExist(timeout: 5))
-        XCTAssertFalse(app.element("integrations.googleRow").exists, "no Google Calendar row until it is built")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["integrations.instagramRow"]))
-        app.tapButton("integrations.instagramRow")
-        XCTAssertTrue(app.textFields["shareLink.addressField"].waitToExist(timeout: 8), "Share your link opens")
+        // iPhone Calendar replaced Integrations (MR-F2, D324): the show switch, and Hide names while it is on.
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.iPhoneCalendarRow"]))
+        app.tapButton("more.iPhoneCalendarRow")
+        XCTAssertTrue(app.element("iPhoneCalendar.showSwitch").waitToExist(timeout: 5)
+            || app.buttons["iPhoneCalendar.settingsButton"].waitToExist(timeout: 2), "iPhone Calendar opens")
+    }
+
+    /// MR-F3, MR-F1, MR-G2 (D325 to D327): Privacy says where her data is (with the sealed mailbox), and Notifications
+    /// links to Messages to send, whose settings show the example while the reminder is on.
+    func testPrivacyFactsAndNotificationLinks() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiMore", "quiet"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
+        app.tab(4).tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.privacyRow"]))
+        app.tapButton("more.privacyRow")
+        XCTAssertTrue(app.scrollUntilExists(app.element("privacy.where.sealed")), "no sealed mailbox line")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["privacy.namesRow"]), "no door to iPhone Calendar")
+        app.goBack()
+
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.notificationsRow"]))
+        app.tapButton("more.notificationsRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["notificationSettings.remindersLink"]))
+        app.tapButton("notificationSettings.remindersLink")
+        XCTAssertTrue(app.element("sendQueueSettings.example").waitToExist(timeout: 5), "no example line")
     }
 
     func testManagingTagsAndRecordFields() {

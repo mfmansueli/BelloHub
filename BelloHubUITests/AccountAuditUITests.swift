@@ -36,7 +36,7 @@ final class AccountAuditUITests: XCTestCase {
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "\(tag) home")
             app.tab(4).tap()
-            XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
+            XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) more")
             try walkAccount(app, tag: tag)
             try walk(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
             try walkNotificationsAndIntegrations(app, tag: tag)
@@ -51,11 +51,11 @@ final class AccountAuditUITests: XCTestCase {
     }
 
     private func walkAccount(_ app: XCUIApplication, tag: String) throws {
-        try walk(app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account") {
-            app.tapButton("account.languageRegionRow")
-            XCTAssertTrue(app.element("languageRegion.sets.currency").waitToExist(timeout: 5))
-            try self.audit(app, "\(tag) language and region")
-            self.back(app)
+        try walk(
+            app, row: "more.languageRegionRow", first: app.buttons["languageRegion.regionRow"],
+            tag: "\(tag) language and region"
+        )
+        try walk(app, row: "more.profileCard", first: app.textFields["account.nameField"], tag: "\(tag) account") {
             app.bringIntoView(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
             XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
@@ -79,8 +79,8 @@ final class AccountAuditUITests: XCTestCase {
             try self.audit(app, "\(tag) notifications with quiet hours")
         }
         try walk(
-            app, row: "more.integrationsRow", first: app.switches["integrations.appleSwitch"],
-            tag: "\(tag) integrations"
+            app, row: "more.iPhoneCalendarRow", first: app.element("iPhoneCalendar.showSwitch"),
+            tag: "\(tag) iPhone Calendar"
         )
     }
 
@@ -109,7 +109,7 @@ final class AccountAuditUITests: XCTestCase {
         try audit(app, tag)
         try more()
         back(app)
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) back on More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) back on More")
     }
 
     private func back(_ app: XCUIApplication) {

@@ -40,15 +40,12 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.tagsRow")
             screen.shot("MA-49", "tags.intro")
-            screen.tap("tags.editButton")
-            screen.shot("MA-112", "tags.intro")
-            screen.tap("tags.editButton")
             screen.tap("tags.newButton")
             screen.shot("MA-50", "tagEditor.nameField")
         }
         walk(Self.more) { screen in
             // D295: products live in the products field of What to record.
-            screen.settings("more.productsRow")
+            screen.settings("more.recordFieldsRow")
             screen.tap("recordTemplate.field.esthetician.products")
             screen.shot("MA-51", "fieldEditor.products.addButton")
             screen.tap("fieldEditor.products.addButton")
@@ -60,18 +57,20 @@ extension PrototypeShotsUITests {
 
     func walkCredentials() {
         walk(Self.more) { screen in
-            screen.settings("more.credentialsRow")
+            screen.settings("more.bookingPageRow")
+            screen.tap("bookingSettings.trainingRow")
             screen.shot("MA-53", "credentials.registrationField")
             screen.tap("credentials.addButton")
             screen.shot("MA-54", "credentialEditor.titleField")
         }
         walk(Self.more) { screen in
-            screen.settings("more.credentialsRow")
+            screen.settings("more.bookingPageRow")
+            screen.tap("bookingSettings.trainingRow")
             screen.shot("MA-55", "credentials.live")
         }
         walk(Self.more) { screen in
-            screen.settings("more.integrationsRow")
-            screen.shot("MA-56", "integrations.appleSwitch")
+            screen.settings("more.iPhoneCalendarRow")
+            screen.shot("MA-56", "iPhoneCalendar.showSwitch")
         }
     }
 }

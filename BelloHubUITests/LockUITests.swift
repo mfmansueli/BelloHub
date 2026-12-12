@@ -140,7 +140,7 @@ final class LockUITests: XCTestCase {
 
         // Sign out lives in Account (7.1) since S10.
         app.tab(4).tap()
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         app.bringIntoView(app.buttons["account.signOutButton"])
         app.tapButton("account.signOutButton")
         app.tapButton("account.signOutConfirmButton")

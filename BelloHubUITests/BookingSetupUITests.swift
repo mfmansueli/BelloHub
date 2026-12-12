@@ -169,7 +169,7 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.element("quickReplyEditor.messageField").waitToExist(timeout: 5))
         app.tapButton("quickReplyEditor.word.link")
         app.tapButton("quickReplyEditor.saveButton")
-        XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].label.contains("Saved"))
+        XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].waitToVanish(timeout: 5), "Save closes the editor")
     }
 
     /// MR-BB2, BB11 (D286, D289): each part of the page's thumbnail opens the screen its row opens, and "See the whole

@@ -109,10 +109,10 @@ final class AccessibilityAuditUITests: XCTestCase {
         try audit(app, "\(tag) alerts")
 
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) more")
         try audit(app, "\(tag) more")
         try walkSettingsRow(
-            app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account"
+            app, row: "more.profileCard", first: app.textFields["account.nameField"], tag: "\(tag) account"
         )
         try walkSettingsRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
         try walkSettingsRow(
@@ -202,7 +202,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.swipeUp()
         try audit(app, "\(tag), lower half")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) back on More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) back on More")
     }
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`, whose filter was
