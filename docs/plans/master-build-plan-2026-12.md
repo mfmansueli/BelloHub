@@ -374,26 +374,26 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
 - Products leaves Services (ServicesLinksSection gone); B takes Products.
 
 ## 4. Dead code to delete (owner track in brackets)
-- [ ] AboutClientHeader [C1]
-- [ ] Records/History 4.7, after moving RecordCorrectionSheet [C1]
-- [ ] IntakeItem, IntakeSetting, `RecordTemplate.intake`, onb.record.intake [B]
-- [ ] Personalization screens [B]
+- [x] AboutClientHeader [C1] (gone, checked W7b)
+- [x] Records/History 4.7, after moving RecordCorrectionSheet [C1] (the sheet lives in Records/Visit)
+- [x] IntakeItem, IntakeSetting, `RecordTemplate.intake`, onb.record.intake [B] (the keys pruned in W7b)
+- [x] Personalization screens [B] (their saved-word view model halves went in W7b)
 - [x] Integrations folder [E]
-- [ ] ClientWhatsApp view + VM [C1]
-- [ ] CredentialsPreviewSheet [A]
-- [ ] CancelPolicy + NoShowPolicy, merged [A]
-- [ ] Clients/Knowledge [C1]
-- [ ] AboutClientSheet [C2]
-- [ ] HealthFormAnswerView, merged [C1]
+- [x] ClientWhatsApp view + VM [C1] (view gone; D288 keeps the VM for the row)
+- [x] CredentialsPreviewSheet [A]
+- [x] CancelPolicy + NoShowPolicy, merged [A]
+- [x] Clients/Knowledge [C1] (KnowledgeChoice/KnowledgeListRules leftovers listed in the W7b report)
+- [x] AboutClientSheet [C2]
+- [x] HealthFormAnswerView, merged [C1] (HealthAnswerPage)
 - [ ] FormRememberSheet / RememberAlways, one sheet [C1]
-- [ ] HealthFormNextStepCard + `ClientMessageRequest.healthForm` [C2]
+- [x] HealthFormNextStepCard + `ClientMessageRequest.healthForm` [C2]
 - [ ] Shared/AddChoices [Phase 0, after callers move]
 - [ ] SheetConfirmButton [Phase 0 → W7]
-- [ ] ChoiceCard [Phase 0 → W7]
-- [ ] AddLinkButton outside Forms [W7]
+- [x] ChoiceCard [Phase 0 → W7] (W7b, D353)
+- [x] AddLinkButton outside Forms [W7] (every caller is in Forms)
 - [ ] SectionHeader `.add` [W7]
 - [ ] ToolbarConfirmButton check-only mode [W7]
-- [ ] MoreRoute products, credentials, personalization, savedAnswerList, integrations, and shareLink once it has no door [E]
+- [x] MoreRoute products, credentials, personalization, savedAnswerList, integrations, and shareLink once it has no door [E]
 - [ ] Stale docs [W7]
 
 ## 5. Leftovers: what is done, what stays (checked in the code 2026-12-10)
