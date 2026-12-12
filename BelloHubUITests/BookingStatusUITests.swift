@@ -112,11 +112,11 @@ final class BookingStatusUITests: XCTestCase {
         XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
 
         app.scrollToAndTap("appointment.rescheduleButton")
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5))
         let times = app.chips(prefix: "reschedule.slot.")
         XCTAssertFalse(times.isEmpty, "no free time to move the visit to")
         times.last?.tap()
-        app.tapButton("reschedule.confirmButton")
+        app.tapButton("appointmentEdit.saveButton")
         XCTAssertTrue(app.element("reschedule.done").waitToExist(timeout: 8), "the move was not confirmed")
         app.tapButton("reschedule.done.backButton")
 

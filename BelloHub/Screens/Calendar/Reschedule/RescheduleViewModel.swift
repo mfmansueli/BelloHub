@@ -6,9 +6,10 @@
 import Foundation
 import Observation
 
-/// State and actions of the Reschedule sheet (3.4): the next days that have room for this visit, the free times of the
-/// chosen day, and the move itself through `AppointmentService.reschedule` (which keeps the visit's length, counts the
-/// move and puts it back to "booked"). A time outside the free ones can still be typed; the engine then warns.
+/// The day and time part of Edit appointment (3.4, CV-NA8, D338: Reschedule opens Edit with Date and time in focus):
+/// the next days that have room for this visit, the free times of the chosen day, and the move itself through
+/// `AppointmentService.reschedule` (which keeps the visit's length, counts the move and puts it back to "booked"). A
+/// time outside the free ones can still be typed; the engine then warns.
 @MainActor
 @Observable
 final class RescheduleViewModel {
@@ -34,6 +35,9 @@ final class RescheduleViewModel {
     private(set) var errorMessage: String?
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
+    /// The visit's length as Edit has it now (a new service or add-ons), so the free times fit it; nil is the stored
+    /// one.
+    var lengthMinutes: Int?
 
     let days: CalendarDays
     let appointmentID: UUID
@@ -95,7 +99,7 @@ final class RescheduleViewModel {
     var warnings: [SchedulingWarning] {
         guard let appointment, let start else { return [] }
         return SchedulingWarningEngine.warnings(for: SchedulingWarningInput(
-            interval: DateInterval(start: start, duration: TimeInterval(appointment.totalMinutes * 60)),
+            interval: DateInterval(start: start, duration: TimeInterval(length(of: appointment) * 60)),
             settings: availability, appointments: context.appointments, blocks: context.blocks, service: nil,
             clientID: nil, ignoring: appointment.id, now: now(), services: services, timing: timing(of: appointment)
         ))
@@ -202,14 +206,31 @@ final class RescheduleViewModel {
         saveErrorMessage = nil
     }
 
+    /// Edit opens on the visit's own day and time, chosen, so the chips say when it is now; a day past the offered ones
+    /// joins them.
+    func keepCurrentTime() {
+        guard phase == .choosing, let appointment else { return }
+        let current = days.start(of: appointment.startsAt)
+        if !offeredDays.contains(where: { $0.day == current }) {
+            offeredDays.append((day: current, slots: []))
+            offeredDays.sort { $0.day < $1.day }
+        }
+        day = current
+        start = appointment.startsAt
+    }
+
     // MARK: - Private
 
     private func request(for appointment: Appointment) -> OpenTimes.Request {
         OpenTimes.Request(
-            durationMinutes: appointment.totalMinutes, settings: availability, appointments: context.appointments,
+            durationMinutes: length(of: appointment), settings: availability, appointments: context.appointments,
             blocks: context.blocks, now: now(), ignoring: appointment.id, services: services,
             timing: timing(of: appointment)
         )
+    }
+
+    private func length(of appointment: Appointment) -> Int {
+        lengthMinutes ?? appointment.totalMinutes
     }
 
     /// The moved visit keeps the shape of its service (none when the service is gone).

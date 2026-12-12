@@ -70,8 +70,8 @@ final class CalendarAuditUITests: XCTestCase {
             app.chooseVisitMenuItem(
                 "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.calendarVisits.firstMatch
             )
-            XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), "\(tag) week reschedule")
-            app.tapButton("reschedule.closeButton")
+            XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5), "\(tag) week reschedule")
+            app.tapButton("appointmentEdit.cancelButton")
             XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "\(tag) back on the week")
         }
         try audit(app, "\(tag) week")
@@ -119,9 +119,9 @@ final class CalendarAuditUITests: XCTestCase {
         XCTAssertTrue(visit.exists, "\(tag) a visit to reschedule")
         if !visit.isHittable { app.swipeUp() }
         app.chooseVisitMenuItem("calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: visit)
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), "\(tag) reschedule")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5), "\(tag) reschedule")
         try audit(app, "\(tag) reschedule")
-        app.tapButton("reschedule.closeButton")
+        app.tapButton("appointmentEdit.cancelButton")
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
     }
 

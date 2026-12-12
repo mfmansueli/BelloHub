@@ -141,9 +141,9 @@ extension PrototypeShotsUITests {
             screen.shot("AD-18", "runningLate.form")
             screen.tap("runningLate.delay.30")
             screen.tap(prefix: "runningLate.reschedule.")
-            screen.shot("AD-19", "reschedule.visit")
+            screen.shot("AD-19", "appointmentEdit.form")
             screen.tap("reschedule.showAllTimesButton")
-            screen.shot("AD-51", "reschedule.visit")
+            screen.shot("AD-51", "appointmentEdit.form")
             screen.tap("reschedule.anotherTimeButton")
             screen.shot("AD-52", "reschedule.anotherTimeButton")
         }
@@ -152,12 +152,12 @@ extension PrototypeShotsUITests {
             else { return }
             screen.tap(screen.app.firstCalendarVisitOnScreen, named: "calendar visit")
             screen.tap("appointment.rescheduleButton")
-            screen.waits("reschedule.visit")
+            screen.waits("appointmentEdit.form")
             guard let time = screen.app.chips(prefix: "reschedule.slot.").last else {
                 return screen.miss("AD-20: no free time")
             }
             screen.tap(time, named: "a free time")
-            screen.tap("reschedule.confirmButton")
+            screen.tap("appointmentEdit.saveButton")
             screen.shot("AD-20", "reschedule.done")
         }
     }
@@ -196,12 +196,12 @@ extension PrototypeShotsUITests {
             guard screen.waits("home.next", timeout: 20) else { return }
             screen.tap("home.next.open")
             screen.tap("appointment.rescheduleButton")
-            screen.waits("reschedule.visit")
+            screen.waits("appointmentEdit.form")
             guard let time = screen.app.chips(prefix: "reschedule.slot.").last else {
                 return screen.miss("AD-27: no free time")
             }
             screen.tap(time, named: "a free time")
-            screen.tap("reschedule.confirmButton")
+            screen.tap("appointmentEdit.saveButton")
             screen.waits("reschedule.done")
             screen.tap("reschedule.done.backButton")
             screen.shot("AD-27", "appointment.moveRefused", timeout: 20)

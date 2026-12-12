@@ -6,10 +6,11 @@
 import Foundation
 import Observation
 
-/// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service, the add-ons and the guests (on a
-/// visit the booking site knows they reach it through `updateBookingByOwner`), the treatment plan it is a session of
-/// (FT-02, on the iPhone only) and her private note. The rules are `AppointmentEditRules`; the time is changed in
-/// Reschedule.
+/// State and actions of the Edit appointment sheet (D62-7, WORK-07, CV-NA8): the service, the add-ons and the guests
+/// (on a visit the booking site knows they reach it through `updateBookingByOwner`), the treatment plan it is a session
+/// of (FT-02, on the iPhone only), her private note, and the day and time (`time`, D338: Reschedule is this sheet with
+/// Date and time in focus). The rules are `AppointmentEditRules`; a new time is moved by
+/// `AppointmentService.reschedule`, its one owner, after the rest is saved.
 @MainActor
 @Observable
 final class EditAppointmentViewModel {
@@ -26,15 +27,15 @@ final class EditAppointmentViewModel {
     /// Her active services, offered in the picker.
     private(set) var services: [Service] = []
     /// The service chosen; nil keeps the visit's own (a service switched off or deleted since).
-    var serviceID: UUID?
+    var serviceID: UUID? { didSet { syncTimeLength() } }
     /// The options of the chosen service (D183), as the visit has them until she picks others.
-    var optionIDs: [UUID] = []
+    var optionIDs: [UUID] = [] { didSet { syncTimeLength() } }
     var note = ""
     /// The add-ons she offers, in her order; `availableAddOns` shows the ones that go with the chosen service.
     private var offeredAddOns: [AddOn] = []
-    private(set) var addOnIDs: Set<UUID> = []
+    private(set) var addOnIDs: Set<UUID> = [] { didSet { syncTimeLength() } }
     /// One field per guest; a name is optional (D48).
-    private(set) var guestNames: [String] = []
+    private(set) var guestNames: [String] = [] { didSet { syncTimeLength() } }
     /// The client's running plans, plus the one the visit is in (`SessionPlanChoice.choices`); empty hides the picker.
     private(set) var planChoices: [SessionPlanChoice] = []
     /// The plan chosen; nil is "No plan".
@@ -47,8 +48,12 @@ final class EditAppointmentViewModel {
     private(set) var saveErrorMessage: String?
     /// The visits around this one, for "runs into another visit".
     private var nearby: [Appointment] = []
+    /// The visit as moved, once Save moved it: the sheet then offers to tell the client (WORK-22).
+    private(set) var moved: Appointment?
 
     let appointmentID: UUID
+    /// The day and time (CV-NA8); nil where a test edits only the rest.
+    let time: RescheduleViewModel?
     private let appointments: AppointmentService
     private let vault: VaultService
     private let clientLinks: ClientLinkService?
@@ -60,10 +65,11 @@ final class EditAppointmentViewModel {
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService,
         clientLinks: ClientLinkService? = nil, toasts: ToastService = ToastService(),
-        timeZoneID: String = TimeZone.current.identifier, locale: String? = nil,
+        timeZoneID: String = TimeZone.current.identifier, locale: String? = nil, time: RescheduleViewModel? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
+        self.time = time
         self.appointments = appointments
         self.vault = vault
         self.clientLinks = clientLinks
@@ -132,23 +138,28 @@ final class EditAppointmentViewModel {
         appointment.map { AppointmentEditRules.edited($0, change: change) }
     }
 
-    /// The visits the chosen service now runs into.
+    /// The visits the chosen service now runs into at the visit's own time; a new time has its own lines (`time`).
     var overlaps: [Appointment] {
-        preview.map { AppointmentEditRules.overlaps($0, among: nearby) } ?? []
+        guard !changesTime else { return [] }
+        return preview.map { AppointmentEditRules.overlaps($0, among: nearby) } ?? []
     }
 
-    var hasChanges: Bool {
+    /// Something other than the time changed.
+    var changesDetails: Bool {
         guard let appointment else { return false }
         return AppointmentEditRules.changes(appointment, change: change)
     }
 
+    var hasChanges: Bool { changesDetails || changesTime }
+
     var canSave: Bool {
         phase == .editing && hasChanges && !needsOptions && !blocksOnOverlap && !isSaving
-            && !VisitDuration.exceedsMaximum(preview?.totalMinutes ?? 0)
+            && !VisitDuration.exceedsMaximum(preview?.totalMinutes ?? 0) && (!changesTime || canMove)
     }
 
     /// Decision 9 (D317): running into another visit never stops her own visit; a visit her booking page holds is
-    /// re-checked by the server, which would refuse, so Save waits there.
+    /// re-checked by the server, which would refuse, so Save waits there. A new time never waits (D338): its lines
+    /// say what it meets, as Reschedule's did.
     private var blocksOnOverlap: Bool { !overlaps.isEmpty && appointment?.bookingID != nil }
 
     /// D278: the note still reads as the client wrote it on the page (no "Only you see it.").
@@ -185,6 +196,7 @@ final class EditAppointmentViewModel {
             addOnIDs = Set(found.addOns.map(\.addOnID))
             guestNames = AppointmentEditRules.guestFields(of: found)
             await loadPlans(of: found)
+            await loadTime()
             let day: TimeInterval = 86_400
             nearby = (try? await appointments.appointments(
                 in: DateInterval(start: found.startsAt.addingTimeInterval(-day), duration: 3 * day)
@@ -205,12 +217,28 @@ final class EditAppointmentViewModel {
         Task { await saveAsync() }
     }
 
+    /// The rest first, so a new service's length is the one the move keeps; then the new time, if any. A visit only
+    /// edited closes the sheet; a moved one shows "Moved." with the message to the client.
     @discardableResult
     func saveAsync() async -> Bool {
         guard canSave else { return false }
         isSaving = true
         saveErrorMessage = nil
         defer { isSaving = false }
+        if changesDetails {
+            guard await saveDetails(announces: !changesTime) else { return false }
+        }
+        if changesTime {
+            guard let visit = await moveTime() else { return false }
+            appointment = visit
+            moved = visit
+            return true
+        }
+        didSave = true
+        return true
+    }
+
+    private func saveDetails(announces: Bool) async -> Bool {
         let change = change
         do {
             let saved = try await appointments.edit(id: appointmentID, now: now()) {
@@ -228,11 +256,12 @@ final class EditAppointmentViewModel {
             } else {
                 tellsClient = false
             }
-            toasts.showOnReturn(
-                tellsClient ? AgendaToast.savedClientTold : AgendaToast.saved, kind: tellsClient ? .sent : .done
-            )
+            if announces {
+                toasts.showOnReturn(
+                    tellsClient ? AgendaToast.savedClientTold : AgendaToast.saved, kind: tellsClient ? .sent : .done
+                )
+            }
             appointment = saved
-            didSave = true
             return true
         } catch AppointmentTransitions.Refusal.closed {
             phase = .closed
@@ -244,6 +273,19 @@ final class EditAppointmentViewModel {
             ))
             return false
         }
+    }
+
+    /// Moves the visit to the chosen time through Reschedule's one owner of a move. Nil when it did not move: a visit
+    /// closed meanwhile says so, any other failure is the sheet's notice with Try again.
+    private func moveTime() async -> Appointment? {
+        guard let time else { return nil }
+        if await time.confirmAsync(), case .moved(let visit) = time.phase { return visit }
+        if time.phase == .closed {
+            phase = .closed
+        } else {
+            saveErrorMessage = time.saveErrorMessage
+        }
+        return nil
     }
 
     // MARK: - Add-ons and guests

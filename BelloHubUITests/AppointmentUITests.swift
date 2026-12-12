@@ -138,8 +138,8 @@ final class AppointmentUITests: XCTestCase {
         let reschedule = app.button(withPrefix: "runningLate.reschedule.")
         XCTAssertTrue(reschedule.waitToExist(timeout: 5))
         reschedule.tap()
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 10), "Reschedule did not open")
-        app.tapButton("reschedule.closeButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 10), "Reschedule did not open")
+        app.tapButton("appointmentEdit.cancelButton")
         XCTAssertTrue(app.element("runningLate.form").waitToExist(timeout: 5), "back on the running-late sheet")
     }
 

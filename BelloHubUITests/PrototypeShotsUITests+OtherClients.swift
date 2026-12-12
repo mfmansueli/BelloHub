@@ -30,7 +30,7 @@ extension PrototypeShotsUITests {
             screen.tap(screen.app.firstCalendarVisitOnScreen, named: "calendar visit")
             screen.shot("AD-57", "appointment.clientRecordLink")
             screen.tap("appointment.rescheduleButton")
-            screen.shot("AD-58", "reschedule.visit")
+            screen.shot("AD-58", "appointmentEdit.form")
         }
     }
 

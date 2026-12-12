@@ -58,11 +58,11 @@ final class CalendarUITests: XCTestCase {
 
         // Move it from its menu: pick the last free time offered.
         app.chooseVisitMenuItem("calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: visit)
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5))
         let times = app.chips(prefix: "reschedule.slot.")
         XCTAssertFalse(times.isEmpty, "no free time to move the appointment to")
         times.last?.tap()
-        let move = app.buttons["reschedule.confirmButton"]
+        let move = app.buttons["appointmentEdit.saveButton"]
         XCTAssertTrue(move.waitToExist(timeout: 5))
         XCTAssertTrue(move.isEnabled, "the new time was not accepted")
         move.tap()
@@ -302,14 +302,14 @@ extension CalendarUITests {
             "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.firstCalendarVisitOnScreen,
             file: file, line: line
         )
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 5), file: file, line: line)
         let offeredDays = app.chips(prefix: "reschedule.day.")
         XCTAssertGreaterThan(offeredDays.count, 2, "too few days offered", file: file, line: line)
         offeredDays[2].tap()
         let times = app.chips(prefix: "reschedule.slot.")
         XCTAssertFalse(times.isEmpty, "the chosen day has no free time", file: file, line: line)
         times.first?.tap()
-        app.tapButton("reschedule.confirmButton")
+        app.tapButton("appointmentEdit.saveButton")
         let done = app.element("reschedule.done.time")
         XCTAssertTrue(done.waitToExist(timeout: 5), "the move was not confirmed", file: file, line: line)
         let chosenDay = Self.day(of: done.label)
