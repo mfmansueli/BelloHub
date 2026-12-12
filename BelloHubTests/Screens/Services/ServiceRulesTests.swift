@@ -10,8 +10,6 @@ import Testing
 @Suite("ServiceRules")
 struct ServiceRulesTests {
     private let english = Locale(identifier: "en_US")
-    private let brazil = Locale(identifier: "pt_BR")
-    private let arabic = Locale(identifier: "ar_SA")
 
     private func draft(
         name: String = "Glow Facial", price: String = "", category: String = "Facial", minutes: Int = 60

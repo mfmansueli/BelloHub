@@ -27,11 +27,6 @@ final class FakeImportFileReader: ImportFileReading, Sendable {
         }
     }
 
-    var text: String {
-        get { state.withLock { $0.text } }
-        set { state.withLock { $0.text = newValue } }
-    }
-
     var error: (any Error)? {
         get { state.withLock { $0.error } }
         set { state.withLock { $0.error = newValue } }

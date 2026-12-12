@@ -13,17 +13,6 @@ struct CalendarRotorEntriesTests {
         locale: Locale(identifier: "en_US"), timeZone: TestClock.saoPaulo, currencyCode: "BRL", firstWeekday: 2
     )
 
-    /// Friday 2026-10-02, 08:00 to 20:00 shown; she works 09:00 to 19:00 with lunch 12:30 to 13:30.
-    private func layout(appointments: [Appointment] = [], day: String = "2026-10-02") -> CalendarDayLayout {
-        CalendarDayLayout.make(
-            day: TestClock.date("\(day) 00:00"), appointments: appointments, blocks: [],
-            scale: CalendarDayLayout.Scale(
-                settings: makeAvailability(), visible: CalendarDayLayout.VisibleMinutes(start: 8 * 60, end: 20 * 60),
-                days: CalendarDays(timeZone: TestClock.saoPaulo)
-            )
-        )
-    }
-
     @Test("The Appointments rotor goes visit to visit in time order, whatever order they come in")
     func visitsInTimeOrder() {
         let late = makeVisit(start: friday("15:00"), serviceName: "Deep Cleansing")

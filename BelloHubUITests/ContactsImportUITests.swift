@@ -116,13 +116,6 @@ final class ContactsImportUITests: XCTestCase {
         app.otherElements["ContactsListView"].cells.containing(.image, identifier: "circle")
     }
 
-    /// Ticks the first `count` contacts. A ticked row loses its empty circle, so the first match is always the next.
-    private func tickContacts(_ app: XCUIApplication, count: Int) throws {
-        guard contactCells(app).count >= count else { throw XCTSkip("Fewer than \(count) contacts on this phone.") }
-        for _ in 0..<count { contactCells(app).element(boundBy: 0).tap() }
-        note("contacts ticked: \(count)")
-    }
-
     /// Ticks the simulator's sample contacts whose name holds each of `names`. Skips when one is not there (a
     /// simulator whose contacts were changed).
     private func tickContacts(_ app: XCUIApplication, named names: [String]) throws {
@@ -155,34 +148,6 @@ final class ContactsImportUITests: XCTestCase {
 
     private func choiceRowCount(_ app: XCUIApplication) -> Int {
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'importClients.row.'")).count
-    }
-
-    private func skippedRowCount(_ app: XCUIApplication) -> Int {
-        app.descendants(matching: .any)
-            .matching(NSPredicate(
-                format: "identifier BEGINSWITH 'importClients.skipped.' AND identifier != 'importClients.skipped.title'"
-            )).count
-    }
-
-    /// Launches the installed app as she uses it and waits for Home, through the Face ID lock if it shows.
-    private func launchSignedIn() throws -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launch()
-        if app.staticTexts["home.greeting"].waitToExist(timeout: 8) { return app }
-        if app.staticTexts["locked.title"].exists {
-            if app.buttons["locked.unlockButton"].exists { app.buttons["locked.unlockButton"].tap() }
-            if app.staticTexts["home.greeting"].waitToExist(timeout: 45) { return app }
-            // A missing key, or one that opens none of her records, asks her other device (K4, W6). Said by itself, so
-            // a run tells it from a missed Face ID.
-            if app.descendants(matching: .any)["deviceAccess.title"].exists {
-                keep(app, "00 Key does not open her records")
-                note("locked: this iPhone has no key that opens her records (K4)")
-                throw XCTSkip("This iPhone has no key for her records: approve it from her other device first.")
-            }
-            throw XCTSkip("Still locked: look at the iPhone for Face ID, or turn the lock off in More > Privacy.")
-        }
-        keep(app, "00 Not on Home")
-        throw XCTSkip("Not signed in to a set-up workspace on this iPhone.")
     }
 
     /// A screenshot in the result bundle. `private` ones may show her contacts, so they are kept only on a failure.

@@ -56,13 +56,6 @@ extension XCUIApplication {
             .firstMatch
     }
 
-    @MainActor
-    func tapAdd(in list: String, file: StaticString = #filePath, line: UInt = #line) {
-        let button = addButton(of: list)
-        XCTAssertTrue(button.waitToBeHittable(timeout: 5), "no Add in \(list)", file: file, line: line)
-        button.tap()
-    }
-
     /// Drags down until the top of the screen is showing again.
     @MainActor
     func scrollToTop(limit: Int = 8) {

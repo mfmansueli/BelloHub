@@ -10,8 +10,6 @@ import XCTest
 /// held to the same rule by `scripts/check-ui-patterns.sh` (rule 9: every presentation through `belloSheet` /
 /// `belloFullScreenCover`).
 extension SheetSurfaceAuditUITests {
-    static let ana = "C0FFEE00-0000-4000-8000-00000000A001"
-
     static let sheets: [SheetSurfaceVisit] =
         importSheets + homeSheets + moreSheets + recordSheets + agendaSheets + otherSheets
 

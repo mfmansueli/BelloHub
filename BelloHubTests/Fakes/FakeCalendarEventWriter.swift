@@ -27,11 +27,6 @@ final class FakeCalendarEventWriter: CalendarEventWriting, Sendable {
         state.withLock { $0.fails = fails }
     }
 
-    /// An event she (or another app) put in the "Bello Hub" calendar by hand.
-    func addForeign(_ record: CalendarEventRecord) {
-        state.withLock { $0.events[record.identifier] = record }
-    }
-
     func events(in range: DateInterval) async throws -> [CalendarEventRecord] {
         try state.withLock { state in
             if state.fails { throw CalendarWriteError.noSource }
