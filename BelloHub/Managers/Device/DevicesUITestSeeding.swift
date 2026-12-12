@@ -13,7 +13,8 @@ enum DevicesUITestSeeding {
     /// in-memory store is emptied here, never a Keychain.
     @MainActor
     static func seedIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
-        guard options.devices.startsWithoutKey else { return }
+        guard options.isUITesting, options.devices.startsWithoutKey,
+              dependencies.keyManager.store is InMemoryKeyStore else { return }
         try? dependencies.keyManager.store.deleteSeed()
         dependencies.keyManager.lock()
     }

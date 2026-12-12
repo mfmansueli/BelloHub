@@ -63,6 +63,24 @@ final class DeviceApprovalUITests: XCTestCase {
         keep(app, "K19 removed")
     }
 
+    /// K16's swipe: Remove on the row, the question asked from that row, then the row leaves the list.
+    @MainActor
+    func testSwipingRemovesAnotherDevice() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDevices", "devices"])
+        app.openSettingsRow("more.privacyRow")
+        app.tapButton("privacy.devicesRow")
+        let row = app.descendants(matching: .any)["devices.row.00000000-0000-4000-8000-0000000000b3"].firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "no old device on the list")
+        row.swipeLeft()
+        let remove = app.buttons["devices.removeAction"].firstMatch
+        XCTAssertTrue(remove.waitToExist(timeout: 5), "no Remove on the swipe")
+        remove.tap()
+        let confirm = app.buttons["devices.confirmRemoveButton"].firstMatch
+        XCTAssertTrue(confirm.waitToExist(timeout: 5), "no question after the swipe")
+        confirm.tap()
+        XCTAssertTrue(row.waitToVanish(timeout: 10), "the removed device stayed on the list")
+    }
+
     @MainActor
     func testPrivacyShowsDevicesAndTheRecoveryKeyOffer() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDevices", "devices"])

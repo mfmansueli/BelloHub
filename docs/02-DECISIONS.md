@@ -466,6 +466,7 @@ When this file disagrees with the prototype or with another document, **this fil
 | D349c | **Her device joins only when she opened the request.** A tapped notice joins at once; a sheet the app opened by itself on the foreground shows "Show the number" first, so an iPad she merely opened never takes the request from her iPhone (only the first device to join can approve). The value and commitment kept at the join are in this device's Keychain (`ThisDeviceOnly`) until the request ends, and purged after 10 minutes. |
 | D349d | **No passcode, no approval.** On an iPhone without a passcode the sheet says how to set one (`deviceApproval.cannotApprove`) instead of the Approve button; "It's not me" stays. |
 | D349e | **The recovery key is offered once, after the setup.** `RecoveryKeyOfferSheet` (K11) opens when the stage moves from setup to the app, and from Privacy and security any time (K15, K16); closing it or "Not now" never asks again (D344). |
+| D349f | **Signing back in asks for her face (SEC-15, W6, 2026-12-12; decided by the agent for the owner).** Before, signing out on Locked and back in opened the vault without Face ID, and a sign-in is not the owner (a stolen SIM receives the SMS code). With the lock on, `AppLockService.openAfterSignIn` now locks and asks Face ID or the passcode, as a cold launch does; a failed or cancelled face stays on Locked; with the lock off it opens as before. Supersedes the earlier "a sign-in opens it without Face ID" behaviour (LockUITests). | W6 |
 
 
 ## Still open (a human decides; you proceed with the default)
