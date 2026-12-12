@@ -20,8 +20,8 @@
   [
    "toast.iPhoneCalendar.on",
    "MR-F2, D333e. VoiceOver announcement (no pill) after she switched on Show appointments in iPhone Calendar and her visits were written to it. Name the calendar as iPhoneCalendar.title does. At most 40 characters in English.",
-   "Your visits are in iPhone Calendar",
-   "Seus atendimentos estão no Calendário do iPhone",
+   "Your appointments are in iPhone Calendar",
+   "Seus agendamentos estão no Calendário do iPhone",
    "As suas marcações estão no Calendário do iPhone",
    "Tus citas están en el Calendario del iPhone",
    "Tus citas están en el Calendario del iPhone",
@@ -30,7 +30,7 @@
    "Deine Termine sind im iPhone-Kalender",
    "Randevularınız iPhone Takvimi’nde",
    "Janji temu kamu ada di Kalender iPhone",
-   "आपके अपॉइंटमेंट iPhone कैलेंडर में हैं",
+   "आपकी अपॉइंटमेंट iPhone कैलेंडर में हैं",
    "مواعيدك الآن في تقويم iPhone"
   ],
   [
@@ -43,7 +43,7 @@
    "No se ha podido actualizar el Calendario del iPhone",
    "Impossibile aggiornare il Calendario dell’iPhone",
    "Impossible de mettre à jour le Calendrier de l’iPhone",
-   "iPhone-Kalender konnte nicht aktualisiert werden",
+   "Der iPhone-Kalender konnte nicht aktualisiert werden",
    "iPhone Takvimi güncellenemedi",
    "Kalender iPhone tidak bisa diperbarui",
    "iPhone कैलेंडर अपडेट नहीं हो सका",

@@ -426998,7 +426998,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone-Kalender konnte nicht aktualisiert werden"
+            "value" : "Der iPhone-Kalender konnte nicht aktualisiert werden"
           }
         },
         "en" : {
@@ -427094,13 +427094,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your visits are in iPhone Calendar"
+            "value" : "Your appointments are in iPhone Calendar"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your visits are in iPhone Calendar"
+            "value" : "Your appointments are in iPhone Calendar"
           }
         },
         "es" : {
@@ -427130,7 +427130,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके अपॉइंटमेंट iPhone कैलेंडर में हैं"
+            "value" : "आपकी अपॉइंटमेंट iPhone कैलेंडर में हैं"
           }
         },
         "id" : {
@@ -427148,7 +427148,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus atendimentos estão no Calendário do iPhone"
+            "value" : "Seus agendamentos estão no Calendário do iPhone"
           }
         },
         "pt-PT" : {

@@ -96,7 +96,7 @@ final class IPhoneCalendarViewModel {
 
     static var visitsInCalendarText: String {
         String(interface: LocalizedStringResource(
-            "toast.iPhoneCalendar.on", defaultValue: "Your visits are in iPhone Calendar"
+            "toast.iPhoneCalendar.on", defaultValue: "Your appointments are in iPhone Calendar"
         ))
     }
 

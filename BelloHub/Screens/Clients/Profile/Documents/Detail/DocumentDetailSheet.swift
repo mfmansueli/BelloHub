@@ -33,7 +33,7 @@ struct DocumentDetailSheet: View {
                     if let document = detail.document {
                         ConsentDocumentPreview(document: document)
                         ShareLink(item: SharedDocument(document: document), preview: SharePreview(title)) {
-                            Label { Text("toast.action.open") } icon: { Image(icon: .share) }
+                            Label { Text("shareLink.share") } icon: { Image(icon: .share) }
                         }
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("documentDetail.open")
