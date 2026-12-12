@@ -31,10 +31,6 @@ struct TreatmentDraft: Equatable, Sendable {
             .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 
-    mutating func setLines(_ lines: [String], for key: String) {
-        set(lines.joined(separator: RecordFieldEntry.optionSeparator), for: key)
-    }
-
     /// Nothing worth saving: no result and every answer blank.
     var isEmpty: Bool { result == nil && values.isEmpty }
 

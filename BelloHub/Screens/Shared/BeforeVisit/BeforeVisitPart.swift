@@ -17,8 +17,6 @@ struct BeforeVisitPart<Lines: View>: View {
     @ViewBuilder let lines: Lines
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// Where the words start, for the line between two parts.
-    static var textInset: CGFloat { Spacing.md + iconWidth + Spacing.row }
     private static var iconWidth: CGFloat { 22 }
 
     var body: some View {

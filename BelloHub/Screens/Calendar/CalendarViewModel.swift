@@ -160,10 +160,6 @@ final class CalendarViewModel {
         !FreeSlotsCalculator.workingWindows(on: day, settings: availability).isEmpty
     }
 
-    func appointment(id: UUID) -> Appointment? {
-        appointments.first { $0.id == id }
-    }
-
     func clientName(of appointment: Appointment) -> String {
         clients[appointment.clientID]?.name ?? ""
     }

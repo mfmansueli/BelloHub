@@ -27,10 +27,6 @@ final class SavedWordsViewModel {
 
     // MARK: - Reading
 
-    func load() async {
-        await options.loadIfNeeded()
-    }
-
     func active(in context: OptionContext) -> [SavedOption] {
         options.options(in: context)
     }
@@ -50,10 +46,6 @@ final class SavedWordsViewModel {
 
     // MARK: - Changes
 
-    func add(_ name: String, to context: OptionContext) {
-        Task { await perform { [options] in _ = try await options.add(name, to: context) } }
-    }
-
     func rename(_ id: UUID, to name: String) {
         Task { await renameAsync(id, to: name) }
     }
@@ -62,14 +54,6 @@ final class SavedWordsViewModel {
     @discardableResult
     func renameAsync(_ id: UUID, to name: String) async -> Bool {
         await perform { [options] in try await options.rename(id, to: name) }
-    }
-
-    func move(in context: OptionContext, from source: IndexSet, to destination: Int) {
-        Task { await perform { [options] in try await options.move(in: context, from: source, to: destination) } }
-    }
-
-    func archive(_ id: UUID) {
-        Task { await archiveAsync(id) }
     }
 
     func archiveAsync(_ id: UUID) async {
@@ -86,16 +70,8 @@ final class SavedWordsViewModel {
         })
     }
 
-    func restore(_ id: UUID) {
-        Task { await restoreAsync(id) }
-    }
-
     func restoreAsync(_ id: UUID) async {
         await perform { [options] in try await options.setArchived(id, false) }
-    }
-
-    func delete(_ id: UUID) {
-        Task { await deleteAsync(id) }
     }
 
     /// Deletes the option from her list; what she wrote with it stays. Confirmed first, so "Deleted" has no Undo.

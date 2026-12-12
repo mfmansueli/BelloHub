@@ -82,7 +82,6 @@ final class FormsLibraryViewModel {
     var planEnded: Bool { access.hasEnded(ownsForms: !forms.forms.isEmpty) }
     /// The answers could not be counted: said once, over the list, never as zero.
     var countsFailed: Bool { responses?.countsFailed ?? false }
-    var templates: [FormTemplate] { forms.templates(for: professions(), localization: localization) }
     /// Every template of the library, for the gallery's profession filter (A20a).
     var allTemplates: [FormTemplate] { forms.allTemplates(localization: localization) }
     var access: FormsAccess { forms.currentAccess }

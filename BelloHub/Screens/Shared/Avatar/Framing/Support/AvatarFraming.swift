@@ -95,10 +95,6 @@ struct AvatarFraming: Equatable {
         zoom > 1 + Self.tolerance
     }
 
-    var canZoomIn: Bool {
-        zoom < maximumZoom - Self.tolerance
-    }
-
     /// The framed square as fractions of the photo's width and height (0 to 1), top-left origin.
     var cropRect: CGRect {
         let photo = size

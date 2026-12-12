@@ -139,8 +139,6 @@ final class BookingSettingsViewModel {
     /// Her hours are still the suggested starter week: nothing she chose (BS-18).
     var hoursAreStarter: Bool { service.isStarterAvailability }
 
-    var showsSkeleton: Bool { isLoading && !hasLoaded }
-
     var saveErrorMessage: String? { editor.saveErrorMessage ?? availabilityErrorMessage }
 
     // MARK: - Preview and suggestions (routine item 10)

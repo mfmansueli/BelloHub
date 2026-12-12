@@ -17,7 +17,6 @@ struct AlertsContentView: View {
     @State private var oneByOne: SendQueueRun?
     /// A "Follow-up photos" row: its form's send sheet (P8).
     @State private var formLinkItem: SendQueueItem?
-    @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale

@@ -202,10 +202,6 @@ final class RescheduleViewModel {
         }
     }
 
-    func dismissSaveError() {
-        saveErrorMessage = nil
-    }
-
     /// Edit opens on the visit's own day and time, chosen, so the chips say when it is now; a day past the offered ones
     /// joins them.
     func keepCurrentTime() {

@@ -15,7 +15,6 @@ struct PlanContentView: View {
     /// The page's height between the bars, for `PlanLayout`.
     @State private var visibleHeight: CGFloat = 0
 
-    @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Her free registrations, for the line under the wordmark from More (`PlanAllowance`).
     private let registrations: RegistrationUsage?

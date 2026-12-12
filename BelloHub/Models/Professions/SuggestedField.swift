@@ -15,13 +15,6 @@ struct SuggestedField: Identifiable, Hashable, Codable, Sendable {
 
     var id: String { key }
 
-    init(key: String, name: String, on: Bool, tags: [String] = []) {
-        self.key = key
-        self.name = name
-        self.on = on
-        self.tags = tags
-    }
-
     private enum CodingKeys: String, CodingKey {
         case key, name, on, tags
     }

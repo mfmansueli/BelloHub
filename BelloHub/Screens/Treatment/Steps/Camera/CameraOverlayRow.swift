@@ -13,7 +13,6 @@ struct CameraOverlayRow: View {
 
     private let tip = AlignmentTip()
     @Environment(\.locale) private var locale
-    @Environment(\.motionPolicy) private var motion
 
     var body: some View {
         HStack(spacing: Spacing.xxs) {

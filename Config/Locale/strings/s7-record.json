@@ -703,22 +703,6 @@
    "تجاهل"
   ],
   [
-   "recordHistory.locked.message",
-   "4.7 lock notice",
-   "Originals can't be edited. Changes are added below as dated corrections.",
-   "Os originais não podem ser editados. As mudanças entram abaixo como correções com data e hora.",
-   "Os originais não podem ser editados. As alterações entram abaixo como correções datadas.",
-   "Los originales no se pueden editar. Los cambios se agregan abajo como correcciones con fecha.",
-   "Los originales no se pueden editar. Los cambios se añaden abajo como correcciones con fecha.",
-   "Gli originali non si possono modificare. Le modifiche si aggiungono sotto come correzioni datate.",
-   "Les originaux ne peuvent pas être modifiés. Les modifications s’ajoutent ci-dessous en corrections datées.",
-   "Ursprüngliche Einträge lassen sich nicht bearbeiten. Änderungen kommen unten als datierte Korrekturen hinzu.",
-   "Asıl kayıtlar düzenlenemez. Değişiklikler aşağıya tarihli düzeltme olarak eklenir.",
-   "Entri asli tidak bisa diedit. Perubahan ditambahkan di bawah sebagai koreksi bertanggal.",
-   "मूल प्रविष्टियाँ बदली नहीं जा सकतीं। बदलाव नीचे तारीख़ के साथ सुधार के रूप में जुड़ते हैं।",
-   "لا يمكن تعديل الإدخالات الأصلية. تُضاف التغييرات أدناه كتصحيحات مؤرَّخة."
-  ],
-  [
    "recordHistory.lock.locked",
    "4.7 lock chip",
    "Locked",

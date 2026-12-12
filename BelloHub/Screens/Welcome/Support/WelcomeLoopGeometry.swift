@@ -121,11 +121,6 @@ enum WelcomeLoopGeometry {
 
     // MARK: - Mirroring
 
-    /// The across position `value` of a point in right to left.
-    static func mirrored(_ value: CGFloat, isRightToLeft: Bool) -> CGFloat {
-        isRightToLeft ? width - value : value
-    }
-
     /// `rect`'s leading edge in right to left.
     static func mirrored(_ rect: CGRect, isRightToLeft: Bool) -> CGRect {
         guard isRightToLeft else { return rect }

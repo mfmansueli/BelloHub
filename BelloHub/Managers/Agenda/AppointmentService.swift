@@ -183,11 +183,6 @@ final class AppointmentService {
         return try await change(id) { AppointmentTransitions.reopened($0, now: now) }
     }
 
-    @discardableResult
-    func reportLate(id: UUID, byMinutes minutes: Int, now: Date = Date()) async throws -> Appointment {
-        try await change(id) { AppointmentTransitions.late($0, byMinutes: minutes, now: now) }
-    }
-
     /// Remembers that she opened a reminder chat for the visit (D31: "Reminders ready" then shows it as opened). The
     /// app never sends by itself, so this means "she was about to send".
     @discardableResult

@@ -117,7 +117,6 @@ struct CancelAppointmentContentView: View {
                 identifier: { "cancelAppointment.who.\($0.by.rawValue)" },
                 onSelect: { viewModel.cancelledBy = $0.by }
             )
-            .environment(\.isOnMist, false)
         }
     }
 

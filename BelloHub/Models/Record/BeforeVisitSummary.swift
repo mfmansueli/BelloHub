@@ -113,9 +113,6 @@ struct BeforeVisitSummary: Equatable, Sendable {
         return (alwaysWhole + rest).prefix(limit).map { ImportantToKnow.text(of: $0, in: locale) }
     }
 
-    /// How many of the short version's first lines are allergies and sensitivities.
-    var briefAlerts: Int { alwaysWhole.count }
-
     /// Only the allergies and sensitivities, in one line; nil when there are none.
     func alert(in locale: Locale) -> String? {
         important.alert(in: locale)

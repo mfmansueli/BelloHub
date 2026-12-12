@@ -18,7 +18,6 @@ struct PhotoPostPreview: View {
     private static let height: CGFloat = 320
     private static let brushHeight: CGFloat = 460
 
-    @Environment(\.locale) private var locale
     @State private var width: CGFloat = 0
 
     private var scale: CGFloat {

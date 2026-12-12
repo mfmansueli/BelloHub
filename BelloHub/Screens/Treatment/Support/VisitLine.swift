@@ -50,11 +50,6 @@ struct VisitLine: Equatable, Sendable {
         return order.first { !$0.isFilled && $0.id != open }
     }
 
-    /// The written fields, for Previous and Next of the writing page.
-    var written: [TreatmentFormField] {
-        entries.compactMap(\.field).filter { $0.input == .text }
-    }
-
     /// The entry a field is on: its own, or "How it went" for the reaction.
     func entryID(ofField key: String) -> String? {
         entries.first { entry in

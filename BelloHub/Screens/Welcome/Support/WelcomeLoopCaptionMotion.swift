@@ -10,8 +10,6 @@ import Foundation
 /// caption comes back over the loop's last half second, so the round closes on it. With Reduce Motion a caption only
 /// fades (`still` tracks). Pure, so the timings are tested.
 enum WelcomeLoopCaptionMotion {
-    typealias Key = WelcomeLoopKey
-
     /// When the first caption comes back, over the record folding into the agenda.
     static let firstReturn = 14.45
     /// The first caption's words rise again from here.

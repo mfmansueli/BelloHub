@@ -10,8 +10,4 @@ extension ToastService {
     func show(_ feedback: ClientFormFeedback, action: ToastAction? = nil) {
         show(feedback.text, kind: feedback.feedback.toastKind, feedback: feedback.feedback, action: action)
     }
-
-    func showOnReturn(_ feedback: ClientFormFeedback, action: ToastAction? = nil) {
-        showOnReturn(feedback.text, kind: feedback.feedback.toastKind, feedback: feedback.feedback, action: action)
-    }
 }

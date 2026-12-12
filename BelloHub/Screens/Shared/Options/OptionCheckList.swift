@@ -53,8 +53,6 @@ struct OptionCheckList: View {
     var detail: ((String) -> AnyView?)?
 
     @State private var isAdding = false
-    @Environment(\.controlSize) private var controlSize
-    @Environment(\.isOnMist) private var isOnMist
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -142,19 +140,6 @@ struct OptionCheckList: View {
 }
 
 extension OptionCheckList {
-    /// One option or none: tapping the chosen one clears it.
-    init(
-        title: Text, options: [String], selection: Binding<String?>, label: @escaping (String) -> String = { $0 },
-        identifier: @escaping (String) -> String, newOption: NewOption? = nil
-    ) {
-        self.init(
-            title: title, options: options, isSelected: { selection.wrappedValue == $0 }, label: label,
-            identifier: identifier,
-            onTap: { selection.wrappedValue = OptionChipsRules.tappedSingle($0, current: selection.wrappedValue) },
-            newOption: newOption
-        )
-    }
-
     /// Several options, kept in the list's order.
     init(
         title: Text, options: [String], selection: Binding<[String]>, label: @escaping (String) -> String = { $0 },

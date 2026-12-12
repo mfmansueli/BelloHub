@@ -14,7 +14,6 @@ struct ClientModeSelfieView: View {
     @State private var showsCamera = false
     /// The camera opened once by itself; after Cancel this screen stays, with "Take selfie" to try again.
     @State private var openedCamera = false
-    @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {

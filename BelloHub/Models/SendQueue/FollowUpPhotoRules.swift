@@ -10,7 +10,6 @@ import Foundation
 enum FollowUpPhotoRules {
     /// "In 3 days" to "In 30 days": a link lasts 30 days, so later than that it would be sent another way.
     static let dayOptions = [3, 7, 14, 30]
-    static let defaultDays = 7
 
     /// Her form for follow-up photos: of her current forms (not consents, not archived) with a photo request, one that
     /// asks only for photos first, then the one she changed last. Nil when none asks for photos: the step is not

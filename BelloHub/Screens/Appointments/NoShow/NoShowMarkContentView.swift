@@ -120,7 +120,6 @@ struct NoShowMarkContentView: View {
             identifier: { "noShowMark.kind.\($0.id)" },
             onSelect: { viewModel.countsAgainstClient = $0.counts }
         )
-        .environment(\.isOnMist, false)
     }
 
     private func note(name: String) -> some View {

@@ -8,26 +8,6 @@ import Foundation
 // MARK: - The lists of "Ficha e atendimento" (D130)
 
 extension RecordTemplateViewModel {
-    /// "Atendimento › Em uso": the visit fields switched on, the catalog's and hers, in the form's order (D130).
-    func fieldsInUse(for profession: ProfessionID) -> [RecordFieldSetting] {
-        template.visitFields(for: profession).filter(\.isOn)
-    }
-
-    /// "Atendimento › Desligados": the visit fields switched off; what records hold for them stays.
-    func switchedOffFields(for profession: ProfessionID) -> [RecordFieldSetting] {
-        template.visitFields(for: profession).filter { !$0.isOn }
-    }
-
-    /// "Sobre o cliente › Seus campos": her client fields the record asks, in her order.
-    func clientFieldsInUse(for profession: ProfessionID) -> [RecordFieldSetting] {
-        clientFields(for: profession).filter(\.isOn)
-    }
-
-    /// "Sobre o cliente › Desligados": her client fields the record no longer asks; what was written stays (8I).
-    func switchedOffClientFields(for profession: ProfessionID) -> [RecordFieldSetting] {
-        clientFields(for: profession).filter { !$0.isOn }
-    }
-
     /// Her client fields, on and off, in her order (D130).
     func clientFields(for profession: ProfessionID) -> [RecordFieldSetting] {
         template.clientFields(for: profession)

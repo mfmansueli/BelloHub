@@ -13,7 +13,6 @@ struct WelcomeLoopScene: View {
     let time: Double
     let sample: WelcomeLoopSample
     let scale: WelcomeLoopScale
-    @Environment(\.motionPolicy) private var policy
 
     private typealias Places = WelcomeLoopGeometry
 

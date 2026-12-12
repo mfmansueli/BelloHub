@@ -63,11 +63,4 @@ struct ChoiceRow<Leading: View>: View {
 }
 
 extension ChoiceRow where Leading == EmptyView {
-    init(
-        title: LocalizedStringResource, value: String?, placeholder: LocalizedStringResource? = nil,
-        isListRow: Bool = false
-    ) {
-        self.init(title: title, value: value, isListRow: isListRow) { EmptyView() }
-        if let placeholder { self.placeholder = placeholder }
-    }
 }

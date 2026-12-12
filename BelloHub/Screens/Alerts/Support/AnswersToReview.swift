@@ -38,8 +38,6 @@ struct AnswersToReview: Equatable, Sendable {
 
     var isEmpty: Bool { items.isEmpty }
 
-    static let empty = AnswersToReview(items: [])
-
     static func make(
         _ responses: [FormResponse], healthForms: [HealthFormImport] = [], consents: [ConsentToReview] = [],
         clientNames: [UUID: String], formTitle: (UUID) -> String?

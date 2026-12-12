@@ -76,11 +76,6 @@ final class NoShowMarkViewModel {
         visit?.appointment.bookingID != nil
     }
 
-    /// Counting this one is what takes her to the limit.
-    var reachesLimit: Bool {
-        countsAgainstClient && (projection?.reachesLimit ?? false)
-    }
-
     // MARK: - Actions
 
     func load() {

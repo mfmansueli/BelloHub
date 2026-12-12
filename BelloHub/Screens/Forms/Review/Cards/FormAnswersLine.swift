@@ -17,8 +17,6 @@ struct FormAnswersLine: View {
     var rememberTitle: LocalizedStringKey?
     var onRemember: (UUID) -> Void = { _ in }
 
-    @Environment(\.locale) private var locale
-
     var body: some View {
         let shown = FormAnswerLine.shown(lines, shows)
         let remember = rememberTitle == nil ? nil : FormAnswerLine.offersRemember(lines, kept: keptQuestionIDs)

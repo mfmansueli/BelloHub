@@ -22,7 +22,6 @@ struct OptionAddSheet: View {
     @State private var text = ""
     @FocusState private var isFocused: Bool
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
 
     var body: some View {
         // The kit's sheet (D126): ✕ and "New option" at the top, the list's name over the field, one "Add" at the

@@ -259,10 +259,6 @@ final class ConsentEditorViewModel {
 
     // MARK: - Saving
 
-    func save() {
-        Task { await saveAsync() }
-    }
-
     /// How many clients signed a version before the one this save makes (A24a); 0 when the links are not read.
     var signedEarlier: Int {
         guard let stored, let links else { return 0 }

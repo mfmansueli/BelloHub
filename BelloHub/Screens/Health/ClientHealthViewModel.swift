@@ -11,7 +11,7 @@ import Observation
 /// The app keeps a record of each paper (label, date, a photo or file of it); it asks no questions itself. It loads
 /// from the vault, derives what the screens show with the pure rules, and owns the two sheets (a patch test, a form or
 /// consent record) so their lifetime is the screen's. The record's Documents uses it for the papers, the sheets and
-/// the review rule; the health form answer page (`HealthFormAnswerView`, D173) uses it for one form's answers; the
+/// the review rule; the health form answer page (`HealthAnswerPage`, D173) uses it for one form's answers; the
 /// pre-visit line uses it to open a sheet (`HealthStartSheets`). It used to back the "Health and consents" folder,
 /// which D173 removed.
 @MainActor

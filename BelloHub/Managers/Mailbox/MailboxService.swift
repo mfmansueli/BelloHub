@@ -359,12 +359,6 @@ extension MailboxService {
         persist()
     }
 
-    /// She opened the imported forms from the inbox.
-    func markImportsSeen() {
-        imports = []
-        persist()
-    }
-
     /// She opened (or set aside) one imported form: only that one leaves the inbox.
     func markImportSeen(id: String) {
         imports.removeAll { $0.id == id }

@@ -180,7 +180,6 @@ resolves to `wght` 500 and automatic optical size (checked against an explicit v
 | `meta`, `metaStrong` | DM Sans | 15 / 400, 600 |
 | `footnote`, `footnoteStrong` | DM Sans | 13 / 400, 600 |
 | `caption` | DM Sans | 12 / 600 |
-| `tabLabel` | DM Sans | 11 / 600 |
 
 **One token per level (D139a, owner 2026-11-30: "the app must be consistent as a whole").** Every text of a screen
 is one of these levels, and each level has one token and one color, drawn by one shared component wherever there is
@@ -422,7 +421,6 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing A child longer than the row wraps inside it (`wrapsLongChildren`, on unless a host turns it off). |
-| `.heroRaised(cornerRadius:)` | A quiet chip or row on a hero: `HeroPalette.raised` (deep blue in light, lighter graphite in dark) with a 1 pt edge (`HeroPalette.raisedEdge`, 3:1 on every point of the hero). The client card's labels and its form-link row use it. |
 | `ClientLinkMessage` + `ClientLinkShareButton` (`Models/Messages`, `Screens/Shared/ClientMessage`) | A link to a client never goes alone: its sentence and the link are shared or copied as one text (booking link, form link, suggested time). `ClientLinkShareButton` (the share sheet) is only for a link meant for anyone: her booking page (booking settings card, "Fill this day", Share link). "Copy link" of the booking page stays the bare address, because it goes into a bio. |
 | `ClientSendButton` / `ClientSendControls` + `ClientSendViewModel` (`Screens/Shared/ClientMessage`, rule `ClientSendPlan` in `Models/Messages`, D179) | The one way to send something to ONE client. The primary button opens her own chat with the text and link ready, so she only taps Send: "Open in WhatsApp", or "Send by SMS" when that is the app she used with this client last (remembered in `SendQueueService`) or her region's usual one. Under it, a link-style "Another way" menu: the other chat app and the share sheet (the screen's share words, e.g. "Share link"). With no number, or when neither chat app opened, the primary button is the share sheet; a failed chat is said in place (`StatusLine` "WhatsApp and Messages are not available"), never a surprise popup. Each send reports how it left (WhatsApp, SMS, another app, copied). Ids: the caller's main id, `<screen>.otherWay`, `.otherWay.whatsApp` / `.sms` / `.share`, `<screen>.chatsFailed`. Used by the form send (choose and link status) and the suggested time; "Send one by one" uses the same words and channel rule. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
@@ -862,7 +860,7 @@ options (B); the form review save (C1). None was in Services.
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
 | Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostSignatureCard`, `PhotoPostHandleSheet`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.dates`, `photoPost.name`, `photoPost.handle[.addButton, .field, .saveButton, .cancelButton, .error]`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.saveButton`, `photoPost.closeButton` |
-| Respostas salvas (More, Clients; D130) | `Screens/Personalization/PersonalizationView` → `SavedAnswersContentView` (index) and `SavedAnswerListView` (one list; archive and delete on the row's swipe and menu), `SavedAnswerEditSheet` (only the words, 8L; lists with nothing wait in the last section, 8K) | `SavedAnswersViewModel` (`SavedAnswerGroups`, `AnswerUsage`, `FieldAnswerRules` pure) | `savedAnswers.*`, `personalization.option.<name>`, `personalization.archiveAction.<name>`, `personalization.deleteAction.<name>`, `personalization.restore.<name>`, `personalization.addButton`, `personalization.renameField`, `personalization.renameSaveButton` |
+| Respostas salvas (More, Clients; D130) | *Gone (W3 B, D277): the saved lists live in What to record; `Screens/Personalization` was deleted.* | | |
 | New option (sheet from "New option", the last line of an `OptionCheckList`, D163) | `Screens/Shared/Options/OptionAddSheet` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
 | 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
@@ -870,7 +868,7 @@ options (B); the form review save (C1). None was in Services.
 | 4.5 HealthFormAnswer: one health form's answers (pushed from a health form on Documents or History, Alerts, the send sheet; D173 replaced the "Health and consents" folder). The patch test and record sheets open from Documents, from the answer page (guardian consent) and from the visit's "Before you start" line (`HealthStartSheets`) | `Screens/Forms/Review/ClientAnswerView` (one answer page, D306) over `Screens/Health/Answer/` (`HealthAnswerPage`, `HealthMinorLine`), `Health/Components/HealthAnswersLine`, `Health/Sheets/`, shared header `Screens/Shared/Client/ClientAnswerHeader` | `ClientHealthViewModel` (one owner for the papers, the sheets, the review rule and one form's answers), `PatchTestViewModel`, `ConsentRecordViewModel` | `healthAnswer[.header, .minor, .minor.recordConsent, .answer.<key>, .minorName, .reportedBy, .loading, .error, .missing, .page]`, `patch.*`, `consent.*` (D55, D60, D173) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
 | 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 add-on form; categories and add-ons are blocks of the list, D262) | `Screens/Services/ServicesView` -> `ServicesContentView` (`Sections/`, `Rows/`), `AddOns/`, `Categories/` (alerts and dialogs) | `ServicesViewModel`, `AddOnsViewModel` | `services.*` (`services.duplicates`, `.mergeButton`, `.keepButton`, D211; `services.addButton`, `services.add.*`, `services.blockMenu.*`, `services.invitation*`), `serviceEditor.*`, `packageEditor.*`, `addOnEditor.*`, `addOns.*` |
-| 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
+| 6.4 Products | No screen of its own (W3 B): What to record's field editor and the visit form open `Screens/Products/Sheets/ProductEditorSheet` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
 | 6.5 Availability (+ hours, break, days-off sheets) | `Screens/Availability/AvailabilityView` | `AvailabilityViewModel` | `availability.*` |
@@ -1870,8 +1868,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   card's main button stays Go online whatever is missing (D261, below);
   once live, "View my page" (`bookingSettings.viewPageButton`, `shareLink.viewPageButton`) opens her page in the
   system's in-app browser (`SafariView`, full-screen cover). A "How clients reach you" section holds "WhatsApp for
-  clients" (`bookingSettings.whatsAppRow` → `ClientWhatsAppView`: `clientWhatsApp.{numberField,saveButton,hideButton,
-  hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
+  clients" (edited in place on Booking page since D288; the screen is gone, `ClientWhatsAppViewModel` drives the row:
+  `clientWhatsApp.{numberField,saveButton,hideButton,hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
   "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations
   (`notificationSettings.{newBookingsSwitch,cancellationsSwitch}`) are read by the server's pushes (SET-02,
   `setNotificationPrefs`), with one line under them on what always comes (`notificationSettings.fromPageNote`:
@@ -2057,7 +2055,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Lock screen logo (item 2).** `BrandMark` is the official icon (see Components).
 - **Setup (item 3).** Three counted steps and Ready: About you, Profession, **Your services** (1.4:
   six to twelve suggestions per profession, grouped by ready-made category since WP4 (see "Services by category,
-  onboarding"), the usual ones of her business country, as `ChoiceCard` rows; some start chosen, a tap
+  onboarding"), the usual ones of her business country, as `ServiceChoiceRow`s (`InlineChoiceRow`, D274); some start chosen, a tap
   chooses, the pencil edits name, time and category; "Add your own". At least one is needed. Another country changes only
   the suggestions nobody touched, says so once, and never changes a saved service). Terminology, Tags, Record
   and Permissions (1.6 to 1.9) are no longer steps: the catalog's defaults are stored, the word for clients is a menu
@@ -2158,7 +2156,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   (`mapPin` icon) whose subtitle is the saved address on one line and who sees it, or "Not added yet".
   The pushed screen (inline title) stacks: the subtitle, the four `BelloTextField`s (street and number, postal code,
   city) and a country row with the native menu `Picker` (her business region first), the `BelloNoteField` "How to find
-  us (optional)"; "Who sees it" as two `ChoiceCard`s (only clients with a confirmed booking, the default; also on my
+  us (optional)"; "Who sees it" as a checked list (`InlineChoiceList`, D274) (only clients with a confirmed booking, the default; also on my
   booking page, with the warning that anyone sees it); "What clients see", a `surface` card with the lines
   (`bodyStrong` / `ink`), the note (`meta` / `ink2`) and two `Link`s "Apple Maps" and "Google Maps" (`metaStrong` /
   `roseText`, 44 pt, side by side or stacked by `ViewThatFits`); Save (`belloPrimary`, "Saved" when nothing changed) and
@@ -3130,9 +3128,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   count and the sum come from one pure rule (`HeldNewClients`); never a client's name. Same card as the
   registration card (`HomeOfferCard`), one offer at a time (D162). The words use her own
   term (`ClientTerm`: one key per term, `HeldClientsTexts`, like Plan's caption and the 2.10 plan notice); See
-  request is singular when it opens the one request. The text buttons' row ends the card with
-  `.textButtonsAtCardEnd()`, which gives back the empty half of their 56 pt targets so the space under the last
-  words matches the card's top inset. Prices in Arabic keep a Latin symbol in its order ("R$ ٢٤٠", never "$R"):
+  request is singular when it opens the one request. Prices in Arabic keep a Latin symbol in its order ("R$ ٢٤٠", never "$R"):
   `Formatters.money` isolates it left to right, and the booking site's `Formatter.money` does the same.
 - **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
   (destructive) or Cancel; with no client, Delete. Kept, the check-in is listed in the record's History
@@ -3447,8 +3443,9 @@ Track E built the More canvas's settings (D322–D332):
 - **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
   which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link
   and the capture takes the page live on the fake server, so MR-BB14 shows View my page, Copy and Share with the
-  paused notice. Differs: the card's status reads "Online, not taking bookings right now" without the return date
-  that MR-BB14's "Paused until Jan 5" names (PublishStatusText, left for the booking-page lane).
+  paused notice; the card's status names the return day, "Paused until Jan 5" (W7b: `PublishStatusText.linkStatus`
+  through `BookingSetupSummary.pausedUntil`, the one owner of that line for the More row, the Accepting bookings row
+  and the card; a pause with no date keeps "Online, not taking bookings right now").
 - **Differs from the canvas**: the words in a quick reply stay plain text in the message field ("{Name}"), with the
   "+ Client name" capsules under it (MR-G4 draws them as capsules inside the text): a native text field cannot hold an
   inline capsule, and a rich editor restyled on each keystroke moves the cursor. "Continue" sits under the words, not

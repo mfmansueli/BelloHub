@@ -103,8 +103,6 @@ final class AlertsViewModel {
         )
     }
 
-    var calendar: Calendar { source.days.calendar }
-
     /// Records still owed: completed bookings with nothing written, and drafts. The same list as Home's.
     func records(now: Date) -> RecordPending {
         source.records(now: now)

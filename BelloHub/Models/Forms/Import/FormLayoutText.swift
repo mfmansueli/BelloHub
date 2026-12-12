@@ -73,11 +73,6 @@ nonisolated enum FormLayoutText {
     ]
     private static let boxPattern = #"(?:\(\s*[xX✓✔]?\s*\)|\[\s*[xX✓✔]?\s*\]|[☐□▢◻❏⬜☑☒○◯❍•◦▫■口◘])"#
 
-    /// Whether the run starts with a box: "☐ Yes", "( ) sim".
-    static func startsWithBox(_ text: String) -> Bool {
-        text.range(of: "^\\s*" + boxPattern, options: .regularExpression) != nil
-    }
-
     /// Whether the text holds two or more boxes ("( ) sim ( ) não").
     static func boxCount(_ text: String) -> Int {
         (try? NSRegularExpression(pattern: boxPattern))?
@@ -120,12 +115,6 @@ nonisolated enum FormLayoutText {
             line.replaceSubrange(match, with: "○ ")
         }
         return line
-    }
-
-    /// The run without the box before it.
-    static func withoutBox(_ text: String) -> String {
-        text.replacingOccurrences(of: "^\\s*" + boxPattern + "\\s*", with: "", options: .regularExpression)
-            .trimmingCharacters(in: .whitespaces)
     }
 
     /// Fill-in blanks ("______", "..........", "__/__/____") are not words.

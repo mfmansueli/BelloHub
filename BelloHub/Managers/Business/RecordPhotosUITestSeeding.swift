@@ -16,7 +16,6 @@ enum RecordPhotosUITestSeeding {
     static let lockedAfterID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000B002") ?? UUID()
     static let lockedProgressID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000B003") ?? UUID()
     static let openBeforeID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000B004") ?? UUID()
-    static let newestSessionID = UUID(uuidString: "C0FFEE00-0000-4000-8000-00000000B104") ?? UUID()
 
     @MainActor
     static func seedIfRequested(

@@ -32,7 +32,6 @@ struct WeekGridView: View {
     private static let gutterWidth: CGFloat = 44
 
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
-    private var window: DateInterval? { layouts.first?.window }
     private var totalHeight: CGFloat {
         hourHeight * CGFloat((layouts.first?.window.duration ?? 0) / 3_600)
     }

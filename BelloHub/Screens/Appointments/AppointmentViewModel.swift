@@ -84,14 +84,6 @@ final class AppointmentViewModel {
         }
     }
 
-    func thumbnail(for photo: Photo) async -> Data? {
-        if let cached = thumbnails[photo.id] { return cached }
-        guard let repository = vault.repository,
-              let data = try? await repository.photoThumbnail(id: photo.id) else { return nil }
-        thumbnails[photo.id] = data
-        return data
-    }
-
     /// The visits before this one, for what to read before it (`BeforeVisitSummary`).
     var visitsBefore: BeforeVisitSummary.Visits {
         BeforeVisitSummary.Visits(previousVisit: previousVisit, lastBooking: checklist?.lastVisit)

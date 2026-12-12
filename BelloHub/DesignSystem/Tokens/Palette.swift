@@ -145,6 +145,4 @@ enum Palette {
 
     /// Tint for interactive text and links. System controls that need a fill use `sage` or `action`.
     static let accent = roseText
-    /// Only where the operating system expects a link.
-    static let systemBlue = Color(light: 0x0062CC, dark: 0x6EB1FF)
 }

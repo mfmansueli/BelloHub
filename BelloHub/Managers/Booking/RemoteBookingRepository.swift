@@ -124,10 +124,6 @@ struct RemoteBookingRepository: BookingRepository {
         let updatedAt: Date
     }
 
-    private struct Acknowledged: Decodable {
-        let ok: Bool
-    }
-
     private struct KeyringEntry: Decodable {
         let keyId: String
     }

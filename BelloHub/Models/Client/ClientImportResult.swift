@@ -15,6 +15,4 @@ struct ClientImportResult: Equatable, Sendable {
     var malformed = 0
     /// Rows left out because the free registrations ran out: the paywall is offered for these.
     var blocked = 0
-
-    var total: Int { registered + duplicates + malformed + blocked }
 }

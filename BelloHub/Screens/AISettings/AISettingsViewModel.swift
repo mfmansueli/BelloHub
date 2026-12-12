@@ -46,10 +46,6 @@ final class AISettingsViewModel {
 
     // MARK: - Actions
 
-    func load() {
-        Task { await loadAsync() }
-    }
-
     func loadAsync() async {
         preferences = await store.load()
         availability = await voice.availability(for: locale)

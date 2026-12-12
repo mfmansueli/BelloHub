@@ -14,7 +14,7 @@ import SwiftUI
 /// know shows no line, never an empty one.
 ///
 /// `style: .card` stands alone on a card; `.embedded` is the first row of a card the flow already has.
-/// On the appointment it says only the name: the summary under it has the rest (`BeforeVisitCard`).
+/// On the appointment it says only the name: the summary under it has the rest.
 struct ClientSummaryHeader: View {
     enum Style {
         case card

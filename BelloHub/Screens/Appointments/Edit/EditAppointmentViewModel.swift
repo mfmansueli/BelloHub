@@ -128,10 +128,6 @@ final class EditAppointmentViewModel {
 
     // MARK: - Loading
 
-    func load() {
-        Task { await loadAsync() }
-    }
-
     func loadAsync() async {
         guard phase == .loading || phase == .notFound else { return }
         phase = .loading
@@ -247,11 +243,6 @@ final class EditAppointmentViewModel {
     }
 
     // MARK: - Add-ons and guests
-
-    func toggleAddOn(_ id: UUID) {
-        guard canChangeExtras else { return }
-        if addOnIDs.contains(id) { addOnIDs.remove(id) } else { addOnIDs.insert(id) }
-    }
 
     /// The add-ons as the pushed multiple choice list reads and writes them (D108).
     func setAddOns(_ ids: Set<UUID>) {

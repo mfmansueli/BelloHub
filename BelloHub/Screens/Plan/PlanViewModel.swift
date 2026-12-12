@@ -146,10 +146,6 @@ final class PlanViewModel {
         toasts?.show(SettingsToastText.manageSubscriptionsFailed, kind: .problem)
     }
 
-    func dismissNotice() {
-        notice = nil
-    }
-
     /// Continue on the welcome: it closes and never shows again for this purchase.
     func closeWelcome() {
         showsWelcome = false

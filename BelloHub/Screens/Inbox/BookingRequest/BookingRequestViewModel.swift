@@ -152,10 +152,6 @@ final class BookingRequestViewModel {
 
     // MARK: - Actions
 
-    func load() {
-        Task { await loadAsync() }
-    }
-
     /// Finds her client with the same phone, so the no-show notice can open the history and the chip can show, and
     /// reads the registration gate for a phone that is new to her (D61).
     func loadAsync() async {

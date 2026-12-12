@@ -10,7 +10,7 @@ import Observation
 /// days off, buffer, notice and window, the pause and the policies. Read with `@Environment(PublishingService.self)`.
 ///
 /// Rules it keeps:
-/// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to
+/// - **She decides.** Nothing is published until she taps "Go online" (`goOnlineAsync()`); after that every change to
 ///   her page is published by itself, a moment after she stops editing (debounced), one publish at a time (queued),
 ///   and only when the payload differs from what the server already has (idempotent).
 /// - **Honest offline.** A failed publish never pretends. The state says what failed (`PublishFailure`), the page on
@@ -21,7 +21,7 @@ import Observation
 ///   `UserDefaults` so a relaunch resumes publishing without asking again.
 ///
 /// There is no unpublish function on the server: `stop()` publishes the page as "not taking bookings" (D15's pause,
-/// with no return date) and stops publishing changes; `goOnline()` reverses it.
+/// with no return date) and stops publishing changes; `goOnlineAsync()` reverses it.
 @MainActor
 @Observable
 final class PublishingService {
