@@ -5,7 +5,7 @@
 
 import XCTest
 
-/// Account, Profession (D115): the setup's profession cards, saved from the toolbar.
+/// Account, Profession (D330): the setup's checked list, saved on each tap.
 @MainActor
 final class ProfessionEditUITests: XCTestCase {
     override func setUp() async throws {
@@ -28,5 +28,16 @@ final class ProfessionEditUITests: XCTestCase {
         app.goBack()
         XCTAssertTrue(row.waitToExist(timeout: 5))
         XCTAssertTrue(waitUntil { row.label != before }, "the row still shows the old professions")
+    }
+
+    // MARK: - Helpers
+
+    private func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return condition()
     }
 }
