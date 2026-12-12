@@ -344,10 +344,10 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
   - Arabic AX5 Message button;
   - A11Y-02 rest, A11Y-04;
   - fix what fails (opus high).
-- [ ] SEC-35: firebase-ios-sdk bump, then Full.
+- [x] SEC-35: firebase-ios-sdk bump (13.2.0, D350, w70-w7a), then Full (at the wave end).
 - [x] SEC-34: web dev-only audit (w56-web-f 75a90e5f, in feat/w3; rechecked w70-w7a: production 0, dev 5 moderate css-what, accepted).
 - [ ] SEC-36: one functions run on Node 22. *Owner tool.*
-- [ ] R2-05: the "System Settings" copy check.
+- [x] R2-05: the "System Settings" copy check (iOS 27.0 names in all 14, `SettingsAppNameTests`, D351; re-check on the release iOS, w70-w7a).
 - [x] R2-07: release checklist (draft: docs/plans/release-checklist-2026-12.md, w70-w7a).
 - [ ] R2-06: audit suites run.
 - [ ] docs/PROGRESS.md and docs/flows closed out; memory updated.
