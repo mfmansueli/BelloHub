@@ -3,6 +3,12 @@
 Review only. Nothing in the code was changed. Written 2026-12-07 on `plan/cleanup` (tip `ed6ee1f3c`, the merge of flow/forms).
 The owner authorizes the cleanup day on Wednesday. This file is the work list for that day.
 
+**Status 2026-12-12 (W7b, feat/w7b):** re-run on the post-canvas tree with Periphery 3.8 (with and without tests) and a
+full catalog scan. Done: A2 (154 keys), A4, A5, A6 (the "unused" half; the assign-only half stays, see the W7b report),
+A7 in part (waitlist matcher, the app's cancellation decision, price totals, FittingGrid, FieldAnswerRules' editing
+copy), A9 (22 types split). Not done here: A7's remaining list, A8 (test helpers), A10 (efficiency), and anything under
+W6's files until W6 merges.
+
 ## How the review was done
 
 - **Swift dead code:** Periphery 3.8 read the index store of today's flow/forms build (same tree as this branch).
