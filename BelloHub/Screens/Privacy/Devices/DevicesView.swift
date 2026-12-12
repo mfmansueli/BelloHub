@@ -37,6 +37,12 @@ struct DevicesView: View {
                         DeviceRow(device: device, isThis: isThis(device))
                     }
                         .accessibilityIdentifier("devices.row.\(device.deviceId)")
+                        // The swipe's twin for VoiceOver and Voice Control (the detail's Remove is one level deeper).
+                        .accessibilityActions {
+                            if !isThis(device) {
+                                Button { removing = device } label: { Text("devices.remove") }
+                            }
+                        }
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             if !isThis(device) {
                                 Button(role: .destructive) { removing = device } label: { Text("devices.remove") }
