@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import os
 
 /// Keeps one user's unfinished setup (`OnboardingProgress`, JSON) in `UserDefaults` under
 /// `DefaultsKey.onboardingProgress.<userID>`, so the setup resumes after a relaunch. Cleared when the setup is saved.
@@ -11,6 +12,7 @@ import Foundation
 final class OnboardingProgressStore {
     private let defaults: UserDefaults
     private let key: String
+    private let logger = Logger(subsystem: "app.bellohub", category: "setup")
 
     init(defaults: UserDefaults, userID: String) {
         self.defaults = defaults
@@ -23,9 +25,14 @@ final class OnboardingProgressStore {
         return try? JSONDecoder().decode(OnboardingProgress.self, from: data)
     }
 
+    /// A failed encode keeps the previous save, so a relaunch resumes from an older step; it shows nothing on the
+    /// screen (the setup still works in memory) but leaves a line in the device log for a problem report (TS43-E05).
     func save(_ progress: OnboardingProgress) {
-        guard let data = try? JSONEncoder().encode(progress) else { return }
-        defaults.set(data, forKey: key)
+        do {
+            defaults.set(try JSONEncoder().encode(progress), forKey: key)
+        } catch {
+            logger.error("Setup progress not saved: \(String(describing: type(of: error)), privacy: .public)")
+        }
     }
 
     func clear() {
