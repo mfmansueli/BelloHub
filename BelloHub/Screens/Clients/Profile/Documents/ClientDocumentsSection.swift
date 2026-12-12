@@ -128,14 +128,19 @@ struct ClientDocumentsSection: View {
     private func list(_ groups: ClientDocumentGroups) -> some View {
         if !groups.waiting.isEmpty {
             SectionHeader(
-                title: Text("clientRecord.documents.waitingCount \(groups.waiting.count)"),
+                title: Text(LocalizedStringResource(
+                    "clientRecord.documents.waitingCount",
+                    defaultValue: "Waiting on the client · \(groups.waiting.count)"
+                ).localized(in: locale)),
                 trailing: .control(AnyView(addMenu)), placement: .inline
             )
             card(groups.waiting, groups: groups)
         }
         if !groups.kept.isEmpty {
             SectionHeader(
-                title: Text("clientRecord.documents.keptCount \(groups.kept.count)"),
+                title: Text(LocalizedStringResource(
+                    "clientRecord.documents.keptCount", defaultValue: "On file · \(groups.kept.count)"
+                ).localized(in: locale)),
                 trailing: keptTrailing(groups), placement: .inline
             )
             card(KeptFilterRules.filtered(groups.kept, by: keptFilter), groups: groups)
