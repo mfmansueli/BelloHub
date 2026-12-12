@@ -26,8 +26,8 @@ row in the same commit that changes the screen.
 | Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.2 About you | country | single | 24 presets | `MenuRow` | pushed list with search | done | n.a. | n.a. | the step sits in a stack with a hidden bar |
-| 1.3 Profession | her professions | multi | fixed, 13 (D181; names say the person, D180) | `ChoiceCard`s | same | already right | n.a. | n.a. | a step whose content is the choice |
-| 1.4 Your services | her services | multi | 6 to 12 per profession, by country, under the profession's ready-made categories; some start with options ("6 options", WP4) | `ChoiceCard` checklist rows | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
+| 1.3 Profession | her professions | multi | fixed, 13 (D181; names say the person, D180) | `InlineChoiceRow`s (`ProfessionChoiceList`) | same | already right | n.a. | n.a. | a step whose content is the choice |
+| 1.4 Your services | her services | multi | 6 to 12 per profession, by country, under the profession's ready-made categories; some start with options ("6 options", WP4) | `InlineChoiceRow` checklist rows | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
 | Custom service | duration, follow-up weeks | single | fixed 5–7 | menu / chips | `MenuRow` | done | n.a. | n.a. | |
 | Sign in | phone country | single | 24 | menu next to the field | same | kept (decision) | n.a. | n.a. | the calling code sits inside the phone field, as in Phone and Contacts; sign-in has no stack to push on, and v1 signs in by e-mail |
 
@@ -109,10 +109,10 @@ row in the same commit that changes the screen.
 | Booking rules | start times, buffer, notice, window | single | fixed | `MenuPickerRow` | same | already right | n.a. | n.a. | |
 | Cancel policy | free window, grace, reschedule times | single | fixed 4–5 | chips | `MenuRow` | done | n.a. | n.a. | |
 | No-show policy | counting period | single | 3 | chips | segmented (`SegmentedChoiceRow`, SEG-1) | done | n.a. | n.a. | |
-| Policies | which policy | single | 2–3 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
+| Policies | which policy | single | 2–3 | `InlineChoiceRow`s | same | already right | n.a. | n.a. | |
 | Booking preview | service previewed | single | grows | menu | row → list | done | n.a. (only picks the sample) | n.a. | |
 | Where you work | country | single | ~250 | `MenuRow` | row → searchable list | done | n.a. | n.a. | |
-| Where you work | who sees it | single | 2 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
+| Where you work | who sees it | single | 2 | `InlineChoiceRow`s | same | already right | n.a. | n.a. | |
 | Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management: each block's "···" menu in Services (D262) |
 | Service editor | price shown, follow-up | single | fixed 4 / 6 | chips | `MenuRow`s | done | n.a. | n.a. | |
 | Service editor | duration, timing | single | fixed | menus | same | already right | n.a. | n.a. | |
