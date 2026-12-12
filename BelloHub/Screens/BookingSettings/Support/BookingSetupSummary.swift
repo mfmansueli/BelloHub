@@ -22,6 +22,13 @@ enum BookingSetupSummary {
         return "\(free) · \(limit)"
     }
 
+    /// "Paused until Jan 5": the day a paused page opens again, said the same way on the More row, the Accepting
+    /// bookings row and the link card's status (MR-BB5, MR-BB14).
+    static func pausedUntil(_ day: Date, formatters: Formatters) -> LocalizedStringResource {
+        let date = formatters.dayMonth(day)
+        return LocalizedStringResource("more.row.bookingPage.pausedUntil", defaultValue: "Paused until \(date)")
+    }
+
     /// The More row of the booking page: whether it takes bookings, and until when it is paused.
     static func page(_ settings: BookingPageSettings, now: Date, timeZone: TimeZone, formatters: Formatters)
         -> LocalizedStringResource {
@@ -29,8 +36,7 @@ enum BookingSetupSummary {
         case .accepting:
             return LocalizedStringResource("more.row.bookingPage.taking", defaultValue: "Taking bookings")
         case .paused(let until?):
-            let date = formatters.dayMonth(until)
-            return LocalizedStringResource("more.row.bookingPage.pausedUntil", defaultValue: "Paused until \(date)")
+            return pausedUntil(until, formatters: formatters)
         case .paused(nil):
             return LocalizedStringResource("more.row.bookingPage.paused", defaultValue: "Paused")
         }

@@ -133,7 +133,7 @@ struct BookingSettingsContentView: View {
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
                 onGoOnline: goOnline, missingCount: viewModel.missingMinimums.count,
-                onSeeMissing: { reveal = MissingReveal(warns: false) },
+                onSeeMissing: { reveal = MissingReveal(warns: false) }, formatters: formatters,
                 chooseAddress: {
                     NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
                 }

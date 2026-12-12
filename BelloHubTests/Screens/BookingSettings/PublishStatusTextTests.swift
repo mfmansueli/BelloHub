@@ -68,6 +68,18 @@ struct PublishStatusTextTests {
         #expect(!link(.notOnline).hasPrefix("Online"))
     }
 
+    @Test("A pause with a return day names it on the link card (MR-BB14), in the business time zone")
+    func linkStatusPausedUntil() throws {
+        let zone = try #require(TimeZone(identifier: "America/Sao_Paulo"))
+        let formatters = Formatters(locale: english, timeZone: zone, currencyCode: "BRL")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let day = try #require(calendar.date(from: DateComponents(year: 2027, month: 1, day: 5)))
+        let paused = PublishStatusText.linkStatus(.paused(until: day), formatters: formatters).resolved(in: english)
+        #expect(paused == "Paused until Jan 5")
+        #expect(link(.paused(until: day)) == "Online, not taking bookings right now.")
+    }
+
     @Test("Before going online the link card counts what is missing; once online it never does (D261)")
     func linkCountsMissing() {
         let one = PublishStatusText.linkStatus(.notOnline, missing: 1).resolved(in: english)

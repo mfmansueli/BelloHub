@@ -95,6 +95,7 @@ struct QuickAccessSheet: View {
             onCopy: { if let link { viewModel.copy(link, toasts: toasts) } },
             onGoOnline: goOnline, missingCount: publishing.missingMinimums.count,
             onSeeMissing: { openMissing(warns: false) },
+            formatters: Formatters(locale: locale, timeZone: bookingSetup.availability.timeZone, currencyCode: "EUR"),
             chooseAddress: {
                 Button { open([.bookingPage]) } label: { Text("bookingSettings.link.noAddress") }
             }

@@ -53,9 +53,7 @@ struct HowClientsBookSection: View {
     private var acceptingValue: String {
         guard !viewModel.isAccepting else { return text("bookingSettings.accepting.value") }
         guard let until = viewModel.returnDate else { return text("more.row.bookingPage.paused") }
-        let date = formatters.dayMonth(until)
-        return LocalizedStringResource("more.row.bookingPage.pausedUntil", defaultValue: "Paused until \(date)")
-            .resolved(in: locale)
+        return BookingSetupSummary.pausedUntil(until, formatters: formatters).resolved(in: locale)
     }
 
     /// While paused: the return date (or "not sure yet"), the way to change it and the way to open bookings again.

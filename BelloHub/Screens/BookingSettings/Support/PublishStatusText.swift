@@ -55,8 +55,10 @@ enum PublishStatusText {
     }
 
     /// The status line on the link card and under the QR code: what clients will find at the link. Before her page is
-    /// online, with `missing` required items, it counts them ("Not online yet · 1 item missing", D261).
-    static func linkStatus(_ state: PublishState, missing: Int = 0) -> LocalizedStringResource {
+    /// online, with `missing` required items, it counts them ("Not online yet · 1 item missing", D261). A pause with a
+    /// return day names it ("Paused until Jan 5", MR-BB14) when `formatters` are given to write the day.
+    static func linkStatus(_ state: PublishState, missing: Int = 0, formatters: Formatters? = nil)
+        -> LocalizedStringResource {
         if !state.isLive, state != .stopped, missing > 0 {
             return LocalizedStringResource(
                 "bookingSettings.link.notOnlineMissing", defaultValue: "Not online yet · \(missing) items missing"
@@ -67,8 +69,12 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.status.online", defaultValue: "Online. Clients can book you with this link."
             )
-        case .paused:
-            LocalizedStringResource("publish.status.paused", defaultValue: "Online, not taking bookings right now.")
+        case .paused(let until):
+            if let until, let formatters {
+                BookingSetupSummary.pausedUntil(until, formatters: formatters)
+            } else {
+                LocalizedStringResource("publish.status.paused", defaultValue: "Online, not taking bookings right now.")
+            }
         case .publishing:
             LocalizedStringResource("publish.status.publishing", defaultValue: "Updating your page…")
         case .stopped:

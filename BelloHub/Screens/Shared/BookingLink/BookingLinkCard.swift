@@ -23,6 +23,9 @@ struct BookingLinkCard<Destination: View>: View {
     var missingCount = 0
     /// "See what's missing": shows the missing rows without the attempt; nil where the screen has no list.
     var onSeeMissing: (() -> Void)?
+    /// Writes the return day of a paused page in the status ("Paused until Jan 5", MR-BB14); without it the status
+    /// says only that the page takes no bookings.
+    var formatters: Formatters?
     @ViewBuilder let chooseAddress: () -> Destination
 
     @State private var showsPage = false
@@ -53,7 +56,10 @@ struct BookingLinkCard<Destination: View>: View {
                         .accessibilityIdentifier("bookingSettings.linkText")
                 }
                 Text("bookingSettings.link.subtitle").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                Text(spoken: PublishStatusText.linkStatus(state, missing: missingCount), locale: locale)
+                Text(
+                    spoken: PublishStatusText.linkStatus(state, missing: missingCount, formatters: formatters),
+                    locale: locale
+                )
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                     .accessibilityIdentifier(statusIdentifier)
                 if let onSeeMissing, !state.isLive, missingCount > 0 {
