@@ -15,6 +15,9 @@ import Testing
 struct DeviceApprovalServiceTests {
     private let seed = Data(repeating: 0x2A, count: KeyRequestCrypto.seedLength)
     private let userID = "user-1"
+    /// The two devices poll each other every two seconds on the main actor. Beside the main-actor-heavy fit suites of a
+    /// full run that took past 15 s (2026-12-12, four tests at 25 s); a wait returns as soon as its condition holds.
+    private static let patience: Duration = .seconds(60)
 
     private struct Device {
         let service: DeviceApprovalService
@@ -51,12 +54,12 @@ struct DeviceApprovalServiceTests {
     /// The new device asks; her device opens the notice and joins. Both reach the number.
     private func reachNumbers(new: Device, her: Device) async -> (String?, String?) {
         new.service.startAsking()
-        await Wait.untilMain(timeout: .seconds(10)) {
+        await Wait.untilMain(timeout: Self.patience) {
             if case .waitingForJoin = new.service.askPhase { return true }
             return false
         }
         await her.service.refreshIncoming(tapped: true)
-        await Wait.untilMain(timeout: .seconds(15)) {
+        await Wait.untilMain(timeout: Self.patience) {
             if case .comparing = new.service.askPhase, case .comparing = her.service.step { return true }
             return false
         }
@@ -81,7 +84,7 @@ struct DeviceApprovalServiceTests {
 
         await her.service.approve()
         #expect(her.service.step == .approved)
-        await Wait.untilMain(timeout: .seconds(10)) { arrived }
+        await Wait.untilMain(timeout: Self.patience) { arrived }
         #expect(arrived)
         #expect(try new.store.loadSeed() == seed)
         #expect(her.service.incoming != nil)
@@ -96,12 +99,12 @@ struct DeviceApprovalServiceTests {
         defer { clean(new, her) }
 
         new.service.startAsking()
-        await Wait.untilMain(timeout: .seconds(10)) {
+        await Wait.untilMain(timeout: Self.patience) {
             if case .waitingForJoin = new.service.askPhase { return true }
             return false
         }
         await her.service.refreshIncoming(tapped: true)
-        await Wait.untilMain(timeout: .seconds(15)) { her.service.step == .checkFailed }
+        await Wait.untilMain(timeout: Self.patience) { her.service.step == .checkFailed }
         #expect(her.service.step == .checkFailed)
         #expect(server.removed.contains("new-device"))
     }
@@ -147,7 +150,7 @@ struct DeviceApprovalServiceTests {
         _ = await reachNumbers(new: new, her: her)
         await her.service.refuse()
         #expect(her.service.step == .refused)
-        await Wait.untilMain(timeout: .seconds(10)) { removedAsRefused != nil }
+        await Wait.untilMain(timeout: Self.patience) { removedAsRefused != nil }
         #expect(removedAsRefused == true)
     }
 
