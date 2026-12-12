@@ -57487,96 +57487,6 @@
         }
       }
     },
-    "bookingSettings.status.seeMissing" : {
-      "comment" : "MR-BB1. Booking page: link on the status card; opens the readiness list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "عرض الناقص"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ansehen, was fehlt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See what's missing"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "See what's missing"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver qué falta"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver qué falta"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver qué falta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voir ce qui manque"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "देखें क्या बाकी है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lihat yang kurang"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vedi cosa manca"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver o que falta"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver o que falta"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eksikleri gör"
-          }
-        }
-      }
-    },
     "bookingSettings.suggested.header" : {
       "comment" : "MR-BB6b. Booking page: header of the profession suggestion; the lines below are \"{setting}: {value}\" with today's labels. %@ = her profession name (D180 form).",
       "extractionState" : "manual",
@@ -332402,91 +332312,91 @@
       }
     },
     "privacy.where.sealedFact" : {
-      "comment" : "MR-F3. Privacy: second server fact, under privacy.where.serversFact. docs/06 §3: forms and consents clients send wait in the sealed mailbox, unreadable by the server, until her iPhone collects them; then they are deleted. Added by track E so the line names everything the server keeps (owner decision 2026-12-10).",
+      "comment" : "MR-F3. Privacy: second server fact, under privacy.where.serversFact. docs/06 §3: what clients send (forms, signed consents, photos, files, their own photo) waits in the sealed mailbox, unreadable by the server, until her iPhone collects them; then they are deleted. Added by track E so the line names everything the server keeps (owner decision 2026-12-10). D325a: the line names everything the sealed mailbox holds.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنتظر النماذج التي يرسلها عملاؤك هناك مختومة حتى يستلمها جهاز iPhone الخاص بك."
+            "value" : "تنتظر النماذج والموافقات والصور والملفات التي يرسلها عملاؤك هناك مختومة حتى يستلمها جهاز iPhone الخاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulare, die deine Kundschaft sendet, warten dort versiegelt, bis dein iPhone sie abholt."
+            "value" : "Formulare, Einwilligungen, Fotos und Dateien, die deine Kundschaft sendet, warten dort versiegelt, bis dein iPhone sie abholt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forms your clients send wait there sealed until your iPhone collects them."
+            "value" : "Forms, consents, photos and files your clients send wait there sealed until your iPhone collects them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Forms your clients send wait there sealed until your iPhone collects them."
+            "value" : "Forms, consents, photos and files your clients send wait there sealed until your iPhone collects them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los formularios que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
+            "value" : "Los formularios, consentimientos, fotos y archivos que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los formularios que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
+            "value" : "Los formularios, consentimientos, fotos y archivos que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los formularios que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
+            "value" : "Los formularios, consentimientos, fotos y archivos que envían tus clientes esperan ahí sellados hasta que tu iPhone los recoge."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les formulaires envoyés par vos clients y attendent scellés jusqu’à ce que votre iPhone les récupère."
+            "value" : "Les formulaires, consentements, photos et fichiers envoyés par vos clients y attendent scellés jusqu’à ce que votre iPhone les récupère."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके क्लाइंट जो फ़ॉर्म भेजते हैं, वे आपके iPhone के लेने तक वहाँ सील होकर रहते हैं।"
+            "value" : "आपके क्लाइंट जो फ़ॉर्म, सहमति, फ़ोटो और फ़ाइलें भेजते हैं, वे आपके iPhone के लेने तक वहाँ सील होकर रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir yang dikirim klienmu menunggu di sana dalam keadaan tersegel sampai iPhone-mu mengambilnya."
+            "value" : "Formulir, persetujuan, foto, dan file yang dikirim klienmu menunggu di sana dalam keadaan tersegel sampai iPhone-mu mengambilnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I moduli che inviano i tuoi clienti restano lì sigillati finché il tuo iPhone non li ritira."
+            "value" : "Moduli, consensi, foto e file che inviano i tuoi clienti restano lì sigillati finché il tuo iPhone non li ritira."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os formulários que seus clientes enviam esperam lá selados até o seu iPhone buscá-los."
+            "value" : "Formulários, consentimentos, fotos e arquivos que seus clientes enviam esperam lá selados até o seu iPhone buscá-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os formulários que os seus clientes enviam esperam lá selados até o seu iPhone os ir buscar."
+            "value" : "Formulários, consentimentos, fotografias e ficheiros que os seus clientes enviam esperam lá selados até o seu iPhone os ir buscar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilerinizin gönderdiği formlar, iPhone’unuz alana kadar orada mühürlü bekler."
+            "value" : "Müşterilerinizin gönderdiği formlar, onamlar, fotoğraflar ve dosyalar, iPhone’unuz alana kadar orada mühürlü bekler."
           }
         }
       }
@@ -441139,96 +441049,6 @@
         }
       }
     },
-    "treatmentFlow.error.organize" : {
-      "comment" : "Treatment flow: the words could not be organized",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تعذّر تنظيم كلامك. بقي كملاحظات يمكنك تعديلها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Worte konnten nicht geordnet werden. Sie bleiben als Notizen, die du bearbeiten kannst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your words could not be organized. They are kept as notes you can edit."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your words could not be organised. They are kept as notes you can edit."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hemos podido organizar tus palabras. Se quedan como notas que puedes editar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No pudimos organizar tus palabras. Se quedan como notas que puedes editar."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No pudimos organizar tus palabras. Se quedan como notas que puedes editar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos paroles n’ont pas pu être organisées. Elles sont conservées comme notes modifiables."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपकी बात व्यवस्थित नहीं हो सकी। वह नोट्स के रूप में रखी गई है, जिन्हें आप बदल सकते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ucapanmu tidak bisa disusun. Tetap disimpan sebagai catatan yang bisa kamu ubah."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non è stato possibile organizzare ciò che hai detto. Resta come note che puoi modificare."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não foi possível organizar suas palavras. Elas ficam como observações que você pode editar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não foi possível organizar as suas palavras. Ficam como observações que pode editar."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Söyledikleriniz düzenlenemedi. Düzenleyebileceğiniz notlar olarak saklandı."
-          }
-        }
-      }
-    },
     "treatmentFlow.error.photo" : {
       "comment" : "Treatment flow: a photo could not be used",
       "extractionState" : "manual",
@@ -442485,96 +442305,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Konuşmaya başlayın. Sözleriniz burada görünür."
-          }
-        }
-      }
-    },
-    "treatmentFlow.listening.wrapUp" : {
-      "comment" : "Listening: after a long recording, offers to wrap up",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "هذا قدر كبير من التفاصيل. عند الانتهاء، يكفي الضغط على «انتهيت من الكلام»."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Das sind schon viele Details. Tippe auf „Fertig gesprochen“, wenn du so weit bist."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That is a lot of detail. Tap “Done talking” when you are ready."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "That is a lot of detail. Tap “Done talking” when you are ready."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya hay bastante detalle. Toca «He terminado de hablar» cuando quieras."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya hay bastante detalle. Toca “Terminé de hablar” cuando quieras."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya hay bastante detalle. Toca “Terminé de hablar” cuando quieras."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il y a déjà beaucoup de détails. Touchez « J’ai terminé » quand vous voulez."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "काफ़ी जानकारी हो गई है। तैयार होने पर “बोलना पूरा हुआ” पर टैप करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sudah cukup banyak detail. Ketuk “Selesai bicara” saat kamu siap."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hai già detto molto. Tocca “Ho finito di parlare” quando vuoi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Já tem bastante detalhe. Toque em “Terminei de falar” quando quiser."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Já tem bastante detalhe. Toque em “Terminei de falar” quando quiser."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Epey ayrıntı oldu. Hazır olduğunuzda “Konuşmayı bitirdim”e dokunun."
           }
         }
       }
@@ -445189,96 +444919,6 @@
         }
       }
     },
-    "treatmentFlow.register.manual" : {
-      "comment" : "Register: write it myself",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "سأكتب بنفسي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Selbst schreiben"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write it myself"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Write it myself"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escribirlo yo"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escribirlo yo"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escribirlo yo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Écrire moi-même"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "खुद लिखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tulis sendiri"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scrivo io"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prefiro escrever"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prefiro escrever"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kendim yazayım"
-          }
-        }
-      }
-    },
     "treatmentFlow.result.good" : {
       "comment" : "How it went: chip",
       "extractionState" : "manual",
@@ -446089,96 +445729,6 @@
         }
       }
     },
-    "treatmentFlow.review.footer" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote under the dictation review cards. Privacy: the dictation was organized on this iPhone (nothing went to a server); she can still change everything in the visit's record. One or two lines.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "نُظّم على هذا الـ iPhone، ويمكن تغيير كل شيء في السجل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Auf diesem iPhone geordnet. Im Eintrag kannst du noch alles ändern."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Organized on this iPhone. You can still change everything in the record."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organised on this iPhone. You can still change everything in the record."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizado en este iPhone. Aún puedes cambiar todo en el registro."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizado en este iPhone. Aún puedes cambiar todo en el registro."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizado en este iPhone. Aún puedes cambiar todo en el registro."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organisé sur cet iPhone. Vous pouvez encore tout modifier dans la fiche."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इसी iPhone पर व्यवस्थित किया गया। रिकॉर्ड में आप अब भी सब बदल सकते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disusun di iPhone ini. Kamu masih bisa mengubah semuanya di catatan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizzato su questo iPhone. Puoi ancora cambiare tutto nella scheda trattamento."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizado neste iPhone. Você ainda pode mudar tudo no registro."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizado neste iPhone. Ainda pode mudar tudo no registo."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu iPhone’da düzenlendi. Kayıtta her şeyi hâlâ değiştirebilirsiniz."
-          }
-        }
-      }
-    },
     "treatmentFlow.review.newWord" : {
       "comment" : "CV-DT6. Dictation review: line of a word that is not a suggestion. %@ = the word. pt \"Nova\" agrees with palavra.",
       "extractionState" : "manual",
@@ -446265,96 +445815,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Yeni: %@ · sadece bu seferlik"
-          }
-        }
-      }
-    },
-    "treatmentFlow.review.nextTime" : {
-      "comment" : "CV-DT6. Dictation review: group header over what she said about the next visit.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "في المرة القادمة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nächstes Mal"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next time"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Next time"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La próxima vez"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Próxima vez"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Próxima vez"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La prochaine fois"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अगली बार"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lain kali"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La prossima volta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Próxima vez"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Próxima vez"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir sonraki sefer"
           }
         }
       }
@@ -446449,96 +445909,6 @@
         }
       }
     },
-    "treatmentFlow.review.notMentioned" : {
-      "comment" : "Review: fields that were not mentioned. %@ is the list of names",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لم تُذكر، لذا تبقى فارغة بدل تخمينها: %@."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nicht erwähnt, daher bleiben sie leer, statt geraten zu werden: %@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not mentioned, so they stay empty instead of guessed: %@."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Not mentioned, so they stay empty instead of guessed: %@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No mencionados, así que quedan vacíos en lugar de adivinados: %@."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No mencionados, así que quedan vacíos en lugar de adivinados: %@."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No mencionados, así que quedan vacíos en lugar de adivinados: %@."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non mentionnés, donc laissés vides plutôt que devinés : %@."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "जिक्र नहीं हुआ, इसलिए अंदाज़े के बजाय खाली रहेंगे: %@।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tidak disebut, jadi dibiarkan kosong, bukan ditebak: %@."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non citati, quindi restano vuoti invece di essere indovinati: %@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não mencionados, então ficam vazios em vez de adivinhados: %@."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não mencionados, por isso ficam vazios em vez de adivinhados: %@."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anılmadı, bu yüzden tahmin edilmek yerine boş kalıyor: %@."
-          }
-        }
-      }
-    },
     "treatmentFlow.review.nothingChecked" : {
       "comment" : "CV-DT7. Dictation review: when nothing could be matched to an item.",
       "extractionState" : "manual",
@@ -446625,96 +445995,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hiçbir şey işaretlenmedi. Ziyaret sırasında doldurursunuz."
-          }
-        }
-      }
-    },
-    "treatmentFlow.review.nothingKept" : {
-      "comment" : "Review: every proposal was dropped",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "استُبعد كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du hast alles verworfen. Du kannst den Eintrag selbst ausfüllen oder zurückgehen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You dropped everything. You can fill in the record yourself or go back."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You dropped everything. You can fill in the record yourself or go back."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Has descartado todo. Puedes rellenar el registro tú o volver."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Descartaste todo. Puedes llenar el registro tú o volver."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Descartaste todo. Puedes llenar el registro tú o volver."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous avez tout écarté. Vous pouvez remplir la fiche vous-même ou revenir en arrière."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकते हैं या वापस जा सकते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kamu membuang semuanya. Kamu bisa mengisi catatan sendiri atau kembali."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hai scartato tutto. Puoi compilare tu la scheda trattamento o tornare indietro."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você descartou tudo. Pode preencher o registro à mão ou voltar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Descartou tudo. Pode preencher o registo por si ou voltar atrás."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Her şeyi çıkardınız. Kaydı kendiniz doldurabilir ya da geri dönebilirsiniz."
           }
         }
       }
@@ -446985,186 +446265,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Anladıklarımı kontrol edin"
-          }
-        }
-      }
-    },
-    "treatmentFlow.review.toRecord" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Primary bottom button of the dictation review: puts the values marked Use into the visit's record (the form). Full-width button, about 26 Latin characters.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "نقل إلى السجل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "In den Eintrag übernehmen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to record"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add to record"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pasar al registro"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pasar al registro"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pasar al registro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajouter à la fiche"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रिकॉर्ड में डालें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Masukkan ke catatan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Porta nella scheda trattamento"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Levar para o registro"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passar para o registo"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kayda aktar"
-          }
-        }
-      }
-    },
-    "treatmentFlow.review.use" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Chip on each dictation review card: put this value in the record. Pairs with treatmentFlow.review.dontUse. ONE short word.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "استخدام"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Übernehmen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Use"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utiliser"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pakai"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kullan"
           }
         }
       }
@@ -458079,186 +457179,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu hizmet: %@"
-          }
-        }
-      }
-    },
-    "visitForm.note.live" : {
-      "comment" : "CV-DU4. Visit: live line under the visit note.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يظهر في: هذه الزيارة، في السجل. أنت وحدك من يراه."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erscheint in: diesem Besuch, im Verlauf. Nur du siehst es."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows in: this visit, in History. Only you see it."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shows in: this visit, in History. Only you see it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita, en Historial. Solo tú lo ves."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita, en Historial. Solo tú lo ves."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita, en Historial. Solo tú lo ves."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apparaît dans : cette visite, dans Historique. Vous seul le voyez."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इनमें दिखता है: यह विज़िट, इतिहास में। सिर्फ़ आप देखते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Muncul di: kunjungan ini, di Riwayat. Hanya kamu yang melihatnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compare in: questa visita, nello Storico. Lo vedi solo tu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece em: este atendimento, no Histórico. Só você vê."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece em: este atendimento, no Histórico. Visível só para si."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Şurada görünür: bu ziyaret, Geçmiş’te. Yalnızca siz görürsünüz."
-          }
-        }
-      }
-    },
-    "visitForm.notes.live" : {
-      "comment" : "CV-NT1. Visit: live line under her notes about the visit.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يظهر في: هذه الزيارة، وفي «آخر مرة» في الزيارة التالية."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erscheint in: diesem Besuch und beim nächsten unter „Letztes Mal“."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows in: this visit, and in “Last time” at the next one."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shows in: this visit, and in “Last time” at the next one."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita y en «Última vez» en la siguiente."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita y en «Última vez» en la siguiente."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en: esta visita y en «Última vez» en la siguiente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apparaît dans : cette visite, et dans « Dernière fois » à la suivante."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इनमें दिखता है: यह विज़िट, और अगली विज़िट में “पिछली बार” में।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Muncul di: kunjungan ini, dan di “Terakhir kali” pada kunjungan berikutnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compare in: questa visita e in «Ultima volta» alla successiva."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece em: este atendimento e em “Última vez” no próximo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece em: este atendimento e em «Última vez» no seguinte."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Şurada görünür: bu ziyaret ve bir sonrakinde “Son sefer”."
           }
         }
       }
