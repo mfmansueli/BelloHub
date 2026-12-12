@@ -9,6 +9,9 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkFormNews() {
         walkForms { screen in
+            // Home's rows arrive with motion: the link exists a moment before it has a frame, and asking whether it
+            // can be tapped then fails the test instead of answering no.
+            _ = screen.app.buttons["home.today.seeAll"].firstMatch.waitToBeHittable(timeout: 10)
             screen.tap("home.today.seeAll")
             screen.shot("IN-33", "home.todayList")
         }
