@@ -47,22 +47,6 @@
    "موقَّعة حضوريًا"
   ],
   [
-   "consent.signedBy.inPerson",
-   "Consent detail: who signed, when the client signed on the professional's iPhone. %@ = the client's full name.",
-   "Signed here: %@",
-   "Assinado aqui: %@",
-   "Assinado aqui: %@",
-   "Firmado aquí: %@",
-   "Firmado aquí: %@",
-   "Firmato qui: %@",
-   "Signé ici : %@",
-   "Hier unterschrieben: %@",
-   "Burada imzalandı: %@",
-   "Ditandatangani di sini: %@",
-   "यहाँ हस्ताक्षर किए: %@",
-   "وُقّعت هنا: %@"
-  ],
-  [
    "consent.source.inPerson",
    "How a consent was signed: on the professional's iPhone, by the client, in client mode.",
    "In person",
