@@ -1370,7 +1370,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يزال المفتاح الاحتياطي في «كلمات السر»، ويمكن حذفه بعد البحث عن «bellohub»."
+            "value" : "لا يزال مفتاحك الاحتياطي في «كلمات السر»، ويمكن حذفه بعد البحث عن «bellohub»."
           }
         },
         "de" : {
@@ -1430,7 +1430,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua chiave di riserva è ancora in Password. Cerca “bellohub” ed eliminala da lì."
+            "value" : "La tua chiave di riserva è ancora nell’app Password. Cerca “bellohub” ed eliminala da lì."
           }
         },
         "pt-BR" : {
@@ -142262,7 +142262,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redemander"
+            "value" : "Refaire la demande"
           }
         },
         "hi" : {
@@ -142406,7 +142406,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Anfrage wurde nicht innerhalb von 10 Minuten freigegeben. Frage erneut an und gib sie auf deinem anderen Gerät frei."
+            "value" : "Die Anfrage wurde nicht innerhalb von 10 Minuten freigegeben. Frag erneut an und gib sie auf deinem anderen Gerät frei."
           }
         },
         "en" : {
@@ -142424,25 +142424,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha aprobado en 10 minutos. Vuelve a pedir y aprueba en tu otro dispositivo."
+            "value" : "No se ha aprobado en 10 minutos. Vuelve a pedir y apruébala en tu otro dispositivo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se aprobó en 10 minutos. Vuelve a pedir y aprueba en tu otro dispositivo."
+            "value" : "No se aprobó en 10 minutos. Vuelve a pedir y apruébala en tu otro dispositivo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se aprobó en 10 minutos. Vuelve a pedir y aprueba en tu otro dispositivo."
+            "value" : "No se aprobó en 10 minutos. Vuelve a pedir y apruébala en tu otro dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle n’a pas été approuvée dans les 10 minutes. Redemandez, puis approuvez sur votre autre appareil."
+            "value" : "Elle n’a pas été approuvée dans les 10 minutes. Refaites la demande, puis approuvez-la sur votre autre appareil."
           }
         },
         "hi" : {
@@ -142460,13 +142460,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stata approvata entro 10 minuti. Chiedi di nuovo e approva dal tuo altro dispositivo."
+            "value" : "Non è stata approvata entro 10 minuti. Chiedi di nuovo e approvala dal tuo altro dispositivo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele não foi aprovado em 10 minutos. Peça de novo e aprove no seu outro aparelho."
+            "value" : "Não foi aprovado em 10 minutos. Peça de novo e aprove no seu outro aparelho."
           }
         },
         "pt-PT" : {
@@ -142532,7 +142532,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redemander"
+            "value" : "Refaire la demande"
           }
         },
         "hi" : {
@@ -145592,7 +145592,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette demande a expiré. Sur le nouvel appareil, touchez « Redemander »."
+            "value" : "Cette demande a expiré. Sur le nouvel appareil, touchez « Refaire la demande »."
           }
         },
         "hi" : {
@@ -370814,7 +370814,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se un giorno ti serve, un nuovo iPhone te la suggerisce quando tocchi il campo. In Password, cerca “bellohub”."
+            "value" : "Se un giorno ti serve, un nuovo iPhone te la suggerisce quando tocchi il campo. Nell’app Password, cerca “bellohub”."
           }
         },
         "pt-BR" : {
@@ -371174,7 +371174,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tocca il campo e il tuo iPhone te la suggerisce. In Password, cerca “bellohub”."
+            "value" : "Tocca il campo e il tuo iPhone te la suggerisce. Nell’app Password, cerca “bellohub”."
           }
         },
         "pt-BR" : {
@@ -371354,7 +371354,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Su un Mac o un iPad, apri Password e cerca “bellohub”."
+            "value" : "Su un Mac o un iPad, apri l’app Password e cerca “bellohub”."
           }
         },
         "pt-BR" : {
@@ -435368,7 +435368,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Termine sind im iPhone-Kalender"
+            "value" : "Deine Termine stehen im iPhone-Kalender"
           }
         },
         "en" : {
