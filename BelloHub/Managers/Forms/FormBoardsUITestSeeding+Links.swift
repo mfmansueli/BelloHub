@@ -19,15 +19,29 @@ extension FormBoardsUITestSeeding {
         let bia = FormLinkRules.answered(
             link(404, 2, now.addingTimeInterval(-4 * day)), answerID: id(202), at: now.addingTimeInterval(-day)
         )
-        for link in [shared, copied, marina, bia, link(405, 5, now.addingTimeInterval(-40 * day))] {
+        // Marina's own Waiting part of Documents (A23a, A23a-link): the satisfaction form sent yesterday, opened this
+        // morning; her skin link above is answered, so without this one Documents had nothing waiting.
+        let marinaWaiting = FormLinkRules.opened(
+            FormLinkRules.shared(
+                link(406, 1, now.addingTimeInterval(-day), form: (id(120), "Satisfação com o atendimento", 4)),
+                via: .whatsApp, now: now.addingTimeInterval(-day)
+            ),
+            at: now.addingTimeInterval(-2 * hour)
+        )
+        let links = [shared, copied, marina, marinaWaiting, bia, link(405, 5, now.addingTimeInterval(-40 * day))]
+        for link in links {
             try await repository.save(link)
         }
     }
 
-    private static func link(_ last: Int, _ person: Int, _ date: Date) -> FormLink {
+    /// A link to the skin form's second version unless `form` names another (version 1 of a plain form).
+    private static func link(
+        _ last: Int, _ person: Int, _ date: Date, form: (id: UUID, title: String, questions: Int)? = nil
+    ) -> FormLink {
         FormLink(
-            id: id(last), clientID: id(person), target: .custom(formID: skinFormID, version: 2),
-            title: "Acompanhamento da pele", questionCount: 5, createdAt: date,
+            id: id(last), clientID: id(person),
+            target: .custom(formID: form?.id ?? skinFormID, version: form == nil ? 2 : 1),
+            title: form?.title ?? "Acompanhamento da pele", questionCount: form?.questions ?? 5, createdAt: date,
             expiresAt: FormLinkRules.expiry(createdAt: date), sharedAt: nil, answeredAt: nil
         )
     }
