@@ -36,6 +36,14 @@ import { setNotificationPrefs } from '../owner/setNotificationPrefs.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
+import { removeDevice } from '../owner/removeDevice.js';
+import { answerKeyRequest } from '../owner/answerKeyRequest.js';
+import { createKeyRequest } from '../owner/createKeyRequest.js';
+import { getKeyRequest } from '../owner/getKeyRequest.js';
+import { getKeyRequests } from '../owner/getKeyRequests.js';
+import { joinKeyRequest } from '../owner/joinKeyRequest.js';
+import { revealKeyRequest } from '../owner/revealKeyRequest.js';
+import { setSeedFingerprint } from '../owner/setSeedFingerprint.js';
 import { suggestBookingTime } from '../owner/suggestBookingTime.js';
 import { syncPlan } from '../owner/syncPlan.js';
 import { unregisterDevice } from '../owner/unregisterDevice.js';
@@ -78,7 +86,8 @@ export const USE_CASES: readonly AnyUseCase[] = [
   publishAvailability, createPagePreview, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
   moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, createFormLink, cancelFormLink, getFormLinkOpens, putConsentPages, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
-  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
+  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, removeDevice, setNotificationPrefs,
+  createKeyRequest, getKeyRequests, getKeyRequest, joinKeyRequest, revealKeyRequest, answerKeyRequest, setSeedFingerprint, deleteClientServerData,
   previewAccountDeletion, deleteAccount
 ];
 

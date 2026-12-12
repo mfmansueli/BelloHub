@@ -19,6 +19,8 @@ export interface TemporaryCounts {
   formLinks: number;
   /** D280: page previews, 30 minutes after they were made. */
   previews: number;
+  /** D345, D346: notes of removed devices after a year, and key requests after their 10 minutes. */
+  devices: number;
 }
 
 /**
@@ -47,6 +49,8 @@ export async function expireTemporary(deps: Deps, now: number): Promise<Temporar
     lapsedLinks: await sweep(deps, expired(C.lapsedLinks)),
     attempts: await sweep(deps, expired(C.bookingAttempts)),
     formLinks: await sweep(deps, expired(C.formLinks, 'purgeAt')),
-    previews: await sweep(deps, expired(C.pagePreviews))
+    previews: await sweep(deps, expired(C.pagePreviews)),
+    devices:
+      (await sweep(deps, deps.db.collectionGroup(C.removed).where('expiresAt', '<=', cutoff))) + (await sweep(deps, expired(C.keyRequests)))
   };
 }

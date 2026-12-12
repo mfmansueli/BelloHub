@@ -54,7 +54,9 @@ export async function notifyOwner(
       deps.log.info('push.skipped', { ownerUid, kind: message.kind, reason: 'prefs' });
       return 0;
     }
-    const targets = snapshot.docs.map((doc) => ({ id: doc.id, fcmToken: (doc.data() as DeviceDoc).fcmToken }));
+    const targets = snapshot.docs
+      .filter((doc) => doc.id !== context.exceptDeviceId)
+      .map((doc) => ({ id: doc.id, fcmToken: (doc.data() as DeviceDoc).fcmToken }));
     if (targets.length === 0) return 0;
     // SEC-09, SEC-11: one ring per window; the ones after it only wake the app (it still collects every item).
     const rang = delivery === 'silent' || !coalesce ? false : await rangRecently(deps, ownerUid, coalesce);

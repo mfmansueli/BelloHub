@@ -29,6 +29,7 @@ const NUMBER_FIELDS = [
   'lapsedLinks',
   'formLinks',
   'previews',
+  'devices',
   'attempts',
   'waitlist',
   'requests',

@@ -28,6 +28,8 @@ export interface CleanupReport {
   formLinks: number;
   /** D280: page previews past their 30 minutes. */
   previews: number;
+  /** D345, D346: removed devices' notes after a year, key requests after 10 minutes. */
+  devices: number;
   blobs: number;
   accounts: number;
   /** Key rings that lost retired keys nobody can need any more (D51). */
@@ -62,7 +64,8 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     lapsedLinks: temporary.lapsedLinks,
     attempts: temporary.attempts,
     formLinks: temporary.formLinks,
-    previews: temporary.previews
+    previews: temporary.previews,
+    devices: temporary.devices
   });
   return report;
 }

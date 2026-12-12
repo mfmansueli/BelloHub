@@ -1,0 +1,641 @@
+{
+ "_note": "English master settled by the bellohub-copywriter on 2026-12-10 (why per group: docs/plans/md-step6-copy-notes.md); the 14 localizations come in wave W6 with the app side (bellohub-translator). Multi-device step 6, canvas K1-K23 (docs/plans/multi-device-keys-canvas-2026-12.md, pt-BR canvas design/prototype/aparelhos-chaves-2026-12). Kept outside Config/Locale/strings on purpose: merge-strings.py reads every file there and this one has English only. K1 (sign-in) is unchanged and has no new strings; K8 and K12 are system sheets (only the biometric reason and the credential user name are ours). Rows not on the canvas cover server answers: DEVICE_REMOVED, SEED_MISMATCH, RECENT_SIGN_IN_REQUIRED, and, added by the copywriter, TOKEN_EXPIRED on an answer and RATE_LIMITED on a new number, plus the Touch ID, Optic ID and passcode variants of the approve button. ALREADY_ANSWERED reuses inbox.answeredElsewhere; common.ok should become the existing common.done. push.device.keyRequest is the loc-key of the server push (contracts/push-keys.json) and takes no arguments: it must reach the app catalog before the server ships.",
+ "languages": [
+  "en"
+ ],
+ "strings": [
+  [
+   "deviceAccess.restoring.title",
+   "K2, new iPhone after sign-in, the vault key arrived through iCloud Keychain: screen title while her data arrives.",
+   "Your data is on its way"
+  ],
+  [
+   "deviceAccess.restoring.message",
+   "K2, under the title: why there is no security step.",
+   "Nothing for you to do: it all arrives on its own."
+  ],
+  [
+   "deviceAccess.restoring.key",
+   "K2, progress row title: the vault key.",
+   "Your key"
+  ],
+  [
+   "deviceAccess.restoring.key.detail",
+   "K2, progress row detail under \"Your key\".",
+   "From iCloud Keychain"
+  ],
+  [
+   "deviceAccess.restoring.profile",
+   "K2, progress row title.",
+   "Profile, services and hours"
+  ],
+  [
+   "deviceAccess.restoring.ready",
+   "K2, progress row detail: this part is done.",
+   "Ready"
+  ],
+  [
+   "deviceAccess.restoring.clients",
+   "K2, progress row title.",
+   "Clients and records"
+  ],
+  [
+   "deviceAccess.restoring.clients.count",
+   "K2, progress row detail; %lld is the number of clients arrived so far (plural variants).",
+   {
+    "one": "%lld client so far",
+    "other": "%lld clients so far"
+   }
+  ],
+  [
+   "deviceAccess.restoring.photos",
+   "K2, progress row title.",
+   "Photos"
+  ],
+  [
+   "deviceAccess.restoring.photos.later",
+   "K2, progress row detail: photos come last.",
+   "After the records"
+  ],
+  [
+   "deviceAccess.restoring.footer",
+   "K2, footer above the button: she does not have to wait.",
+   "The rest keeps arriving while you work; if you close the app, it picks up where it left off."
+  ],
+  [
+   "deviceAccess.restoring.openNow",
+   "K2, primary button.",
+   "Open now"
+  ],
+  [
+   "deviceAccess.allHere.title",
+   "K3, end of the happy path; %@ is her first name.",
+   "Everything's here, %@"
+  ],
+  [
+   "deviceAccess.allHere.message",
+   "K3; three counts that arrived on this iPhone (clients, records, photos). Each number needs its own plural variants: xcstrings substitutions (one string with three plural arguments).",
+   "%1$lld clients, %2$lld records and %3$lld photos are now on this iPhone."
+  ],
+  [
+   "deviceAccess.allHere.device",
+   "K3, card detail under this device's model name; %@ is the model name of her other device.",
+   "Now in Devices, next to your %@"
+  ],
+  [
+   "deviceAccess.allHere.open",
+   "K3, primary button.",
+   "Open Bello Hub"
+  ],
+  [
+   "deviceAccess.approve.title",
+   "K4, replaces \"No key on this iPhone\" on the Locked screen: approve on another device. \"device\", not \"iPhone\": an iPad running the app can approve (D343).",
+   "Approve on your other device"
+  ],
+  [
+   "deviceAccess.approve.message",
+   "K4, under the title; %@ is the list of her other devices (\"iPhone 15 Pro or iPhone 13\"), from the server.",
+   "Open Bello Hub on your %@. You'll see a request with this number."
+  ],
+  [
+   "deviceAccess.approve.openOther",
+   "Draft by the server agent for D348, for the copywriter pass. K4 before her other device opens the request: no number yet (D348). %@ is the list of her other devices, as in deviceAccess.approve.message, which shows once the number is there.",
+   "Open Bello Hub on your %@. The same number will appear on both screens."
+  ],
+  [
+   "deviceAccess.approve.numberHint",
+   "K4, under the big 6-digit number: compare, never type.",
+   "Nothing to type: just check that the numbers match."
+  ],
+  [
+   "deviceAccess.approve.waiting",
+   "K4, status line; %lld is minutes left (plural variants).",
+   "Waiting for approval · expires in %lld min"
+  ],
+  [
+   "deviceAccess.approve.waitingForOther",
+   "Draft by the server agent for D348, for the copywriter pass. K4 status line before the join, where the number will be (D348); %lld is minutes left (plural variants), as deviceAccess.approve.waiting.",
+   "Waiting for your other device · expires in %lld min"
+  ],
+  [
+   "deviceAccess.approve.keychainNote",
+   "K4, footnote: the Keychain may still bring the key.",
+   "If iCloud Keychain brings your key first, this iPhone opens on its own."
+  ],
+  [
+   "deviceAccess.approve.useRecoveryKey",
+   "K4, K20, secondary button.",
+   "Use recovery key"
+  ],
+  [
+   "deviceAccess.approve.noOtherDevice",
+   "K4, K20, tertiary button: leads to K22.",
+   "I don't have another device"
+  ],
+  [
+   "deviceAccess.signOut",
+   "K4, K20, toolbar button.",
+   "Sign out"
+  ],
+  [
+   "deviceAccess.approved.title",
+   "K5, on the new iPhone right after approval; %@ is the model name of the device that approved.",
+   "Approved on your %@"
+  ],
+  [
+   "deviceAccess.approved.message",
+   "K5, under the title; moves on to K2 by itself.",
+   "Your key came straight from that device, sealed. Your records are next."
+  ],
+  [
+   "push.device.keyRequest",
+   "K6, lock-screen push (D67, D346): the event only, no model, no number, no name. Takes NO arguments (PushAlertStringsTests). \"device\": the asking one may be an iPad running the app.",
+   "A new device wants to open your records. Tap to check."
+  ],
+  [
+   "deviceApproval.title",
+   "K7, request sheet title on the device she already uses.",
+   "A new device wants access"
+  ],
+  [
+   "deviceApproval.asked",
+   "K7, row detail under the model name: when it asked and how it signed in. %1$@ is a relative time (\"just now\"), %2$@ is one of deviceApproval.signedInWith.*.",
+   "Asked %1$@ · %2$@"
+  ],
+  [
+   "deviceApproval.signedInWith.apple",
+   "K7, how the asking device signed in (from its sign-in, never typed).",
+   "signed in with Apple"
+  ],
+  [
+   "deviceApproval.signedInWith.phone",
+   "K7, how the asking device signed in.",
+   "signed in with your phone number"
+  ],
+  [
+   "deviceApproval.signedInWith.other",
+   "K7, how the asking device signed in, any other way.",
+   "signed in to your account"
+  ],
+  [
+   "deviceApproval.compare",
+   "K7, above the 6-digit number.",
+   "Check that the new device shows this number"
+  ],
+  [
+   "deviceApproval.compare.hint",
+   "K7, under the number.",
+   "If it's different, tap “It's not me”."
+  ],
+  [
+   "deviceApproval.gettingNumber",
+   "Draft by the server agent for D348, for the copywriter pass. K7 on her device, the second or two between opening the request and the number (D348), in place of the number.",
+   "Getting the number…"
+  ],
+  [
+   "deviceApproval.checkFailed",
+   "Draft by the server agent for D348, for the copywriter pass. K7, the new device revealed a key that does not match what it promised (D348): her device refuses it as “It's not me” on its own. Replaces the number and the buttons; the sheet closes with common.done.",
+   "This request failed the security check, so it was refused. If the new device is yours, ask again from it."
+  ],
+  [
+   "deviceApproval.approve",
+   "K7, primary button on a Face ID iPhone; Face ID follows (K8). Variants below for Touch ID, Optic ID and the passcode, as locked.unlock.*.",
+   "Approve with Face ID"
+  ],
+  [
+   "deviceApproval.approve.touchID",
+   "K7, primary button on a Touch ID iPhone (added by the copywriter, as locked.unlock.touchID).",
+   "Approve with Touch ID"
+  ],
+  [
+   "deviceApproval.approve.opticID",
+   "K7, primary button with Optic ID (added by the copywriter, as locked.unlock.opticID).",
+   "Approve with Optic ID"
+  ],
+  [
+   "deviceApproval.approve.passcode",
+   "K7, primary button with no biometrics (added by the copywriter, as locked.unlock.passcode).",
+   "Approve with passcode"
+  ],
+  [
+   "deviceApproval.notMe",
+   "K7, button: refuses and signs the new device out at once, no second question (D343).",
+   "It's not me"
+  ],
+  [
+   "deviceApproval.expired",
+   "K7, TOKEN_EXPIRED on answerKeyRequest: she opened the request after its 10 minutes (added by the copywriter; API.md 6.9). Replaces the number and the buttons; the sheet closes with common.done. ALREADY_ANSWERED reuses inbox.answeredElsewhere.",
+   "This request has expired. On the new device, tap “Get a new number”."
+  ],
+  [
+   "deviceApproval.footer",
+   "K7, footnote: the key goes sealed, Bello Hub cannot see it.",
+   "Your key goes sealed, straight to the new device: Bello Hub can't see it."
+  ],
+  [
+   "deviceApproval.faceIDReason",
+   "K8, the system biometric prompt's reason (localizedReason). Neutral: Touch ID and the passcode show it too.",
+   "Send your key to the new device."
+  ],
+  [
+   "deviceApproval.approved.title",
+   "K9, after Face ID; %@ is the model name of the new device.",
+   "%@ approved"
+  ],
+  [
+   "deviceApproval.approved.message",
+   "K9, under the title.",
+   "It's bringing in your records from iCloud now. You'll find it in More › Privacy and security › Devices."
+  ],
+  [
+   "deviceApproval.refused.title",
+   "K10, after \"It's Not Me\".",
+   "Request declined"
+  ],
+  [
+   "deviceApproval.refused.message",
+   "K10; %@ is the model name of the refused device. Says what the server did (removed); the sign-out itself is done by that device's app (D345).",
+   "The %@ didn't get your key and was removed from your account. No records were opened on it."
+  ],
+  [
+   "deviceApproval.refused.note",
+   "K10, calm second paragraph.",
+   "If it wasn't you, someone else signed in to your account. Your records stay closed to them."
+  ],
+  [
+   "deviceApproval.refused.seeDevices",
+   "K10, secondary button: opens K16.",
+   "See devices"
+  ],
+  [
+   "common.ok",
+   "K9, K10: closes the sheet. common.done already exists (en Done, pt-BR OK): reuse it and drop this row at merge.",
+   "OK"
+  ],
+  [
+   "recoveryKey.offer.title",
+   "K11, offered once at the end of setup (D344).",
+   "Want a spare key?"
+  ],
+  [
+   "recoveryKey.offer.message",
+   "K11, under the title.",
+   "A new iPhone usually opens your records on its own. This key is for the day it can't."
+  ],
+  [
+   "recoveryKey.offer.point1",
+   "K11, first point.",
+   "Kept in the Passwords app, like any password"
+  ],
+  [
+   "recoveryKey.offer.point2",
+   "K11, second point.",
+   "Nothing to write down or remember"
+  ],
+  [
+   "recoveryKey.offer.point3",
+   "K11, third point.",
+   "Only you have it: Bello Hub never sees it"
+  ],
+  [
+   "recoveryKey.offer.save",
+   "K11, primary button; the iOS \"Save password?\" sheet follows (K12).",
+   "Save to Passwords"
+  ],
+  [
+   "recoveryKey.offer.notNow",
+   "K11, secondary button: never asks again (D344).",
+   "Not now"
+  ],
+  [
+   "recoveryKey.offer.later",
+   "K11, footnote.",
+   "You can save it later in More › Privacy and security."
+  ],
+  [
+   "recoveryKey.credentialUser",
+   "K12, the user name iOS shows for the saved password; %@ is her business name.",
+   "%@ · recovery key"
+  ],
+  [
+   "recoveryKey.saved.title",
+   "K13.",
+   "Saved to Passwords"
+  ],
+  [
+   "recoveryKey.saved.message",
+   "K13, under the title.",
+   "It's under bellohub.app. If you ever need it, a new iPhone suggests it when you tap the field."
+  ],
+  [
+   "recoveryKey.saved.done",
+   "K13, button.",
+   "Done"
+  ],
+  [
+   "recoveryKey.saved.otherDevices",
+   "K13, footnote.",
+   "It's also in Passwords on a Mac or iPad with the same Apple Account."
+  ],
+  [
+   "recoveryKey.use.title",
+   "K14, from K4 \"Use recovery key\".",
+   "Use recovery key"
+  ],
+  [
+   "recoveryKey.use.message",
+   "K14, under the title.",
+   "It's in the Passwords app, under bellohub.app. Tap the field and your iPhone suggests it."
+  ],
+  [
+   "recoveryKey.use.field",
+   "K14, field label (AutoFill fills it).",
+   "Recovery key"
+  ],
+  [
+   "recoveryKey.use.otherDevices",
+   "K14, footnote.",
+   "On a Mac or iPad, find it in the Passwords app under bellohub.app."
+  ],
+  [
+   "recoveryKey.use.open",
+   "K14, primary button.",
+   "Open my records"
+  ],
+  [
+   "recoveryKey.use.wrong",
+   "K14, inline error: the code is not her key (VaultKeyChecking or SEED_MISMATCH). Not on the canvas. A device that made its own key keeps today's locked.error.keyMismatch.*.",
+   "This key doesn't open your records; try the one saved under bellohub.app."
+  ],
+  [
+   "devices.section",
+   "K15, new section header in Privacy & Security.",
+   "Devices and key"
+  ],
+  [
+   "devices.row",
+   "K15, row title; opens K16.",
+   "Devices"
+  ],
+  [
+   "recoveryKey.row",
+   "K15, row title.",
+   "Recovery key"
+  ],
+  [
+   "recoveryKey.row.saved",
+   "K15, K16, row detail; %@ is the date she saved it.",
+   "Saved to Passwords on %@"
+  ],
+  [
+   "recoveryKey.row.notSaved",
+   "K15, K16, row detail when she never saved it (draft, not on the canvas).",
+   "Not saved"
+  ],
+  [
+   "devices.title",
+   "K16, screen title.",
+   "Devices"
+  ],
+  [
+   "devices.header",
+   "K16, text above the list.",
+   "A new device gets in when one of these approves it."
+  ],
+  [
+   "devices.list.header",
+   "K16, list section header.",
+   "In your account"
+  ],
+  [
+   "devices.thisDevice",
+   "K16, row detail for the device she is holding.",
+   "This iPhone"
+  ],
+  [
+   "devices.approvedBy",
+   "K16, row detail; %1$@ is a relative day (\"today\"), %2$@ the model name of the device that approved.",
+   "Approved %1$@ by your %2$@"
+  ],
+  [
+   "devices.lastOpened",
+   "K16, K17, row detail; %@ is a relative time (\"3 weeks ago\"); the server's lastSeenAt (D345).",
+   "Last used %@"
+  ],
+  [
+   "devices.remove",
+   "K16 swipe action, K17 button.",
+   "Remove"
+  ],
+  [
+   "recoveryKey.saveAgain",
+   "K16, footnote under the recovery key row.",
+   "Not in Passwords anymore? Tap to save it again; it's the same key."
+  ],
+  [
+   "devices.detail.joined",
+   "K17, row title; the value is a date.",
+   "Added to your account"
+  ],
+  [
+   "devices.detail.howKey",
+   "K17, row title; the value is one of devices.detail.howKey.*.",
+   "How it got your key"
+  ],
+  [
+   "devices.detail.howKey.keychain",
+   "K17, value.",
+   "iCloud Keychain"
+  ],
+  [
+   "devices.detail.howKey.approval",
+   "K17, value.",
+   "Approved on another device"
+  ],
+  [
+   "devices.detail.howKey.recoveryKey",
+   "K17, value.",
+   "Recovery key"
+  ],
+  [
+   "devices.detail.lost",
+   "K17, section header.",
+   "If it was lost or stolen"
+  ],
+  [
+   "devices.detail.findMy",
+   "K17, row title: opens Apple's Find My.",
+   "Open Find My"
+  ],
+  [
+   "devices.detail.findMy.detail",
+   "K17, row detail.",
+   "Lock or erase it"
+  ],
+  [
+   "devices.detail.remove",
+   "K17, destructive button; K18 follows.",
+   "Remove this device"
+  ],
+  [
+   "devices.detail.footer",
+   "K17, footnote (D342).",
+   "Removing it signs it out of your account; to lock or erase the device itself, use Find My."
+  ],
+  [
+   "devices.remove.confirm.title",
+   "K18, native confirmation title; %@ is the model name.",
+   "Remove %@?"
+  ],
+  [
+   "devices.remove.confirm.message",
+   "K18 (D342: the owner's words: signed out, no notices, erases its copy of the records when it next opens).",
+   "It's signed out, gets no more notifications, and erases its copy of your records when it next opens. Nothing changes on this iPhone or in your iCloud."
+  ],
+  [
+   "devices.remove.confirm.action",
+   "K18, destructive action.",
+   "Remove device"
+  ],
+  [
+   "devices.removed",
+   "K19, short notice back on the list; %@ is the model name.",
+   "%@ removed"
+  ],
+  [
+   "devices.removedHere.title",
+   "DEVICE_REMOVED on the removed device itself (D345). Not on the canvas. Order for W6: sign out and erase the local copy first, then show this screen (the text says it was erased).",
+   "Removed from your account"
+  ],
+  [
+   "devices.removedHere.message",
+   "DEVICE_REMOVED on the removed device. Draft, not on the canvas.",
+   "This iPhone was removed on another of your devices, so its copy of your records was erased. Sign in again to use it."
+  ],
+  [
+   "deviceAccess.expired.title",
+   "K20, after 10 minutes without approval (D343).",
+   "This number has expired"
+  ],
+  [
+   "deviceAccess.expired.message",
+   "K20, under the title.",
+   "It wasn't approved within 10 minutes. Get a new one and approve it on your other device."
+  ],
+  [
+   "deviceAccess.expired.badge",
+   "K20, label on the expired number.",
+   "Expired"
+  ],
+  [
+   "deviceAccess.expired.newNumber",
+   "K20, primary button.",
+   "Get a new number"
+  ],
+  [
+   "deviceAccess.expired.askAgain",
+   "Draft by the server agent for D348, for the copywriter pass. K20, the one button when 10 minutes passed before her other device opened the request, so no number was shown (D348). Asks again at once.",
+   "Ask again"
+  ],
+  [
+   "deviceAccess.rateLimited",
+   "K4, K20, RATE_LIMITED on createKeyRequest (5 an hour, 10 a day; added by the copywriter, API.md 6.9). %@ is the wait from retryAfterSeconds, formatted as a duration (\"20 minutes\").",
+   "Too many new numbers for now. Try again in %@."
+  ],
+  [
+   "deviceAccess.refused.title",
+   "K21, on the new iPhone after \"It's Not Me\".",
+   "Not approved"
+  ],
+  [
+   "deviceAccess.refused.message",
+   "K21, under the title.",
+   "It was refused on your other device, and this iPhone was signed out. No records came to it."
+  ],
+  [
+   "deviceAccess.refused.mistake",
+   "K21, second paragraph.",
+   "A mistake? Sign in again, then approve on your other device."
+  ],
+  [
+   "deviceAccess.refused.signIn",
+   "K21, primary button.",
+   "Sign in again"
+  ],
+  [
+   "deviceAccess.noKey.title",
+   "K22, the honest screen: no other device and no key.",
+   "Without your key, your records stay closed"
+  ],
+  [
+   "deviceAccess.noKey.message",
+   "K22, under the title.",
+   "Only you hold it: on your devices, in iCloud Keychain and, if you saved it, in Passwords. Bello Hub never sees it and can't recover it."
+  ],
+  [
+   "deviceAccess.noKey.stays",
+   "K22, section header: what keeps working.",
+   "Still yours"
+  ],
+  [
+   "deviceAccess.noKey.stays.page",
+   "K22, item.",
+   "Your booking page, online"
+  ],
+  [
+   "deviceAccess.noKey.stays.bookings",
+   "K22, item.",
+   "Bookings and requests from your clients"
+  ],
+  [
+   "deviceAccess.noKey.stays.plan",
+   "K22, item.",
+   "Your Pro plan, which stays with Apple"
+  ],
+  [
+   "deviceAccess.noKey.sealed",
+   "K22, section header: what stays sealed, not deleted.",
+   "Sealed, not deleted"
+  ],
+  [
+   "deviceAccess.noKey.sealed.records",
+   "K22, item.",
+   "Records, health answers, consents, notes and photos, in your iCloud"
+  ],
+  [
+   "deviceAccess.noKey.sealed.reopen",
+   "K22, item.",
+   "If your key turns up on an old device, in iCloud Keychain or in Passwords, it all opens again"
+  ],
+  [
+   "deviceAccess.noKey.newKey",
+   "K22, primary button; K23 confirms.",
+   "Start with a new key"
+  ],
+  [
+   "deviceAccess.noKey.lookAgain",
+   "K22, secondary button.",
+   "Look for the key again"
+  ],
+  [
+   "deviceAccess.newKey.confirm.title",
+   "K23, the one confirmation on the path (adjusts today's locked.keyMismatch.confirm).",
+   "Start with a new key?"
+  ],
+  [
+   "deviceAccess.newKey.confirm.message",
+   "K23, under the title.",
+   "Your records stay sealed in your iCloud, not deleted, and only the old key opens them. Everything new uses the new key."
+  ],
+  [
+   "deviceAccess.newKey.confirm.action",
+   "K23, action; may ask for a fresh Sign in with Apple first (SEC-07, D347).",
+   "Start"
+  ],
+  [
+   "deviceAccess.recentSignIn",
+   "SEC-07 (D347): shown before the fresh Sign in with Apple that a key change needs (K23, Replace form key). Draft, not on the canvas.",
+   "Sign in again to change your key. It's how we know it's you."
+  ]
+ ]
+}
