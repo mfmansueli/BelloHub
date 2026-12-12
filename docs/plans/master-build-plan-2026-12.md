@@ -326,11 +326,11 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
 - [ ] Old paths left by the merges:
   - grep every deleted type, string key and MoreRoute case;
   - `merge-strings.py --prune`;
-  - stale docs: business-settings.md, entry-and-account.md, design/prototype/README.md.
+  - ✅ stale docs: business-settings.md, entry-and-account.md, design/prototype/README.md (w70-w7a).
 - [ ] Dead code from both canvas inventories: tick each item in §4 that its track already removed. Delete the rest here.
 - [ ] Small leftovers:
-  - TS43-E05: log a failed progress save to diagnostics;
-  - SEC-30: verify the https-only validation path, then fix.
+  - ✅ TS43-E05: log a failed progress save to diagnostics (w70-w7a);
+  - ✅ SEC-30: verify the https-only validation path, then fix (w70-w7a).
 - [ ] Owner's cleanup B answers. B1 (form limits) is already done in code (`CustomFormRules` limits + `FormIssue`), so it isn't asked.
   - B2 portal (keep, recommended);
   - B3 D59 functions (remove after v1, recommended). If he says yes now, the W7 deploy deletes them and the PR says so.
@@ -344,11 +344,11 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
   - Arabic AX5 Message button;
   - A11Y-02 rest, A11Y-04;
   - fix what fails (opus high).
-- [ ] SEC-35: firebase-ios-sdk bump, then Full.
-- [ ] SEC-34: web dev-only audit.
+- [x] SEC-35: firebase-ios-sdk bump (13.2.0, D350, w70-w7a), then Full (at the wave end).
+- [x] SEC-34: web dev-only audit (w56-web-f 75a90e5f, in feat/w3; rechecked w70-w7a: production 0, dev 5 moderate css-what, accepted).
 - [ ] SEC-36: one functions run on Node 22. *Owner tool.*
-- [ ] R2-05: the "System Settings" copy check.
-- [ ] R2-07: release checklist.
+- [x] R2-05: the "System Settings" copy check (iOS 27.0 names in all 14, `SettingsAppNameTests`, D351; re-check on the release iOS, w70-w7a).
+- [x] R2-07: release checklist (draft: docs/plans/release-checklist-2026-12.md, w70-w7a).
 - [ ] R2-06: audit suites run.
 - [ ] docs/PROGRESS.md and docs/flows closed out; memory updated.
 

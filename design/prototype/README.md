@@ -21,6 +21,19 @@ Every canvas shown to the owner is kept here, so that one complete prototype, fa
 | `formularios-r2-2026-12/` | Register, saved, visit, answers, forms, mist | https://claude.ai/artifact/3xRa64so5vZZo9m8RfeTvk | 2026-12-03 | Approved, planned (D163, D164) |
 | `boas-vindas-2026-12/` | Welcome that shows the app in use: the owner's 12 s loop (booking, record, before and after, WhatsApp follow-up; 15 s with the consent), two options (1 stories, 2 the record that builds itself), dark and light, pause, Reduce Motion still | https://claude.ai/artifact/JNMV9pmDcocf4vPm34ed9s | 2026-12-06 | Superseded by `boas-vindas-v2-2026-12/` (option 2 chosen) |
 | `boas-vindas-v2-2026-12/` | Welcome loop, option 2 ("the record that builds itself") refined: one continuous 15 s shot in six beats (she books, the form fills the record, consent signed by finger, before/after of an illustrated cheek (freckles and light sun spots, then even skin), follow-up on WhatsApp, the complete record), shared-element morphs, last frame = first; plays at 0.7x by default (0.5x / 0.7x / 1x), caption right under the action and above the mark and headline; controls for play/pause, scrubber, speed, Reduce Motion, Increase Contrast, light/dark, right to left, PT/EN; contrast measured on the worst point; 6 shots in `shots/` | https://claude.ai/artifact/D2TvvyCyUdKHsNigCNxtx2 | 2026-12-06 | Approved 2026-12-07 (D194), built |
+| `registrar-compacto-2026-12/` | Register screen, lighter (name and allergy in the bar, saved time as a pill) | in the folder | 2026-12-04 | Approved, built (D172) |
+| `saude-resposta-2026-12/` | A health form opens its own answer page | in the folder | 2026-12-04 | Approved, built (D173) |
+| `fundo-2026-12/` | Appearance: Mist or Plain, light or dark | in the folder | 2026-12-04 | Approved, built (D174) |
+| `ficha-abas-2026-12/` | The record's tabs keep one place | in the folder | 2026-12-04 | Approved, built (D175) |
+| `fila-envio-2026-12/` | Send queue at the top of Alerts (artifact EYDXuHBeMnU9gP9bc4ZuGL) | in the folder | 2026-12-04 | Approved, built (D176) |
+| `foto-cliente-2026-12/` | The client's own photo after booking | in the folder | 2026-12-04 | Approved, built (D177) |
+| `plano-pro-2026-12/` | The Pro screen, v4: one screen, three doors | in the folder | 2026-12-04 | Approved, built (D178) |
+| `servicos-2026-12/` | Services by category, options per area or length, and packages, in the app and on the booking page (https://claude.ai/artifact/CdkmyXcCFXv9Qa9TZZ8fy9) | in the folder | 2026-12-05 | Approved, built (D182 to D185) |
+| `formularios-refino-2026-12/`, `formularios-fotos-2026-12/`, `documentos-adicionar-2026-12/` | Easier forms; photos and files in forms; the Documents Add sheet | in the folder | 2026-12-05 | Approved, built (D188) |
+| `cartao-claro-2026-12/` | The hero card in light mode ("Anoitecer") | in the folder | 2026-12-05 | Approved, built (D192) |
+| `servicos-editor-2026-12/` | Services and the service editor in the new design language | in the folder | 2026-12-10 | Approved, built (D256) |
+| `cliente-atendimento-2026-12/` | Client and visit in the new design language (docs/plans/client-visit-canvas-2026-12.md) | in the folder | 2026-12-10 | Approved, built in W3 to W5 |
+| `mais-2026-12/` | More in the new design language, with the record setup (docs/plans/more-canvas-2026-12.md) | in the folder | 2026-12-10 | Approved (items 19 to 26 later), built in W3 to W5 (D277, D322 to D326) |
 | `../brand/icon-animation/` | The animated icon and name | https://claude.ai/artifact/EQf1bpcGia1hM9uEcsQGwq | 2026-12-03 | Approved, square letters, same size (D165) |
 
 ## The final capture of `app/`
@@ -59,7 +72,6 @@ about 4 h.
 | `testOtherClients` | CL, FC (other clients) | 3, guess |
 | `testSetupServices` | EN (services, the nine lists of two countries) | 14, guess |
 | `testVisitForm` | RA | 24, guess |
-| `servicos-2026-12/` | Services by category, options per area or length, and packages, in the app and on the booking page | https://claude.ai/artifact/CdkmyXcCFXv9Qa9TZZ8fy9 | 2026-12-05 | Waiting for the owner |
 
 A guess is the time before the scrolling, times 2 to 3 (what the four measured ones took).
 
