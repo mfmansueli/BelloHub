@@ -151,7 +151,8 @@ final class PrototypeWalk {
             app.dismissKeyboard()
             guard app.scrollUntilExists(field, limit: 6) else { return lose("no field \(identifier)") }
         }
-        if !field.isHittable { app.scrollAboveBottomBar(field) }
+        // A field half under the bottom edge (the correction sheet's, C1) reads as hittable yet takes no keyboard.
+        if !field.isHittable || field.frame.maxY > app.windows.firstMatch.frame.maxY - 120 { app.bringIntoView(field) }
         guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
         strayed()
         field.tap()
