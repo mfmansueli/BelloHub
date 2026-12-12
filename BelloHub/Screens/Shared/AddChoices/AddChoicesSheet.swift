@@ -85,13 +85,13 @@ struct AddChoicesSheet: View {
 #Preview {
     AddChoicesSheet(
         title: "clientRecord.documents.add.title", identifier: "preview",
-        choices: [
+        groups: [AddChoiceGroup(id: "all", choices: [
             AddChoice(
                 id: "form", title: Text("clientRecord.documents.sendForm"),
                 detail: Text("clientRecord.documents.add.form.detail"),
                 picture: .init(icon: .send, area: .forms), perform: {}
             )
-        ],
+        ])],
         onChoose: { _ in }
     )
 }
