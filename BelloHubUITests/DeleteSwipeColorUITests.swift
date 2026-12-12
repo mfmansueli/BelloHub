@@ -69,7 +69,8 @@ final class DeleteSwipeColorUITests: XCTestCase {
 
     func testCredentialsDeleteIsRedInDarkMode() {
         let app = launchedInDark()
-        openMore(app, row: "more.credentialsRow")
+        openMore(app, row: "more.bookingPageRow")
+        app.scrollToAndTap("bookingSettings.trainingRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["credentials.addButton"]))
         app.tapButton("credentials.addButton")
         app.type("Microneedling course", intoField: "credentialEditor.titleField")

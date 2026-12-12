@@ -203,7 +203,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.notificationsRow")
-            screen.shot("MA-38", "notificationSettings.reminderTimePicker")
+            screen.shot("MA-38", "notificationSettings.remindersLink")
         }
     }
 

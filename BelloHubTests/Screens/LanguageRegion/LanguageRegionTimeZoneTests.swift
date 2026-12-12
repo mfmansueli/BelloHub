@@ -7,7 +7,7 @@
 import Foundation
 import Testing
 
-/// SET-12: the business time zone is shown and changed in Language and region; SET-22: leaving with changes asks.
+/// SET-12: the business time zone is shown and changed in Language and region; each change saves at once (MR-A3).
 @MainActor
 @Suite("Language and region time zone")
 struct LanguageRegionTimeZoneTests {
@@ -43,7 +43,7 @@ struct LanguageRegionTimeZoneTests {
         #expect(TimeZoneLabel.text("America/New_York", among: usa, locale: english) == "Eastern Time · New York")
     }
 
-    @Test("Saving a new zone writes it to the profile and moves her stored hours to it; until then Back asks")
+    @Test("A new zone saves at once: it goes to the profile and her stored hours move to it")
     func savingTheZone() async throws {
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository()
         try await repository.save(ProfessionalProfile(
@@ -59,16 +59,14 @@ struct LanguageRegionTimeZoneTests {
             phoneZoneID: "America/Sao_Paulo", now: { TestClock.now }
         )
         #expect(viewModel.draft.timeZoneID == "America/Sao_Paulo")
-        #expect(!viewModel.hasUnsavedChanges)
 
         viewModel.setTimeZone("America/Manaus")
-        #expect(viewModel.hasUnsavedChanges && viewModel.canSave)
         #expect(viewModel.timeZone.identifier == "America/Manaus", "the previews read the new clock")
 
         await viewModel.saveAsync()
 
         #expect(profile.profile?.timeZoneID == "America/Manaus")
         #expect(bookingSetup.availability.timeZoneID == "America/Manaus")
-        #expect(!viewModel.hasUnsavedChanges)
+        #expect(!viewModel.canSave)
     }
 }

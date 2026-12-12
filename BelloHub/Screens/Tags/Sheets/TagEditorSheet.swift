@@ -19,7 +19,6 @@ struct TagEditorSheet: View {
     private let initialColor: TagColor
     @State private var isSaving = false
     @State private var pendingDeletion: Tag?
-    @State private var asksDiscard = false
     @State private var showsMore = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -60,17 +59,8 @@ struct TagEditorSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text(mode.tag == nil ? "tags.editor.addTitle" : "tags.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
-                        .accessibilityIdentifier("tagEditor.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $asksDiscard, identifier: "tagEditor.discardButton", onDiscard: { dismiss() }
-                        )
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            // Save in the corner, dimmed until something changed (R2); Cancel asks before dropping a change.
+            .editorToolbar(hasChanges: hasChanges, canSave: canSave && !isSaving, idPrefix: "tagEditor", onSave: save)
             .onSubmit { if canSave { save() } }
             .onAppear { isFocused = mode.tag == nil }
             .onDisappear { viewModel.dismissSaveError() }
@@ -80,7 +70,6 @@ struct TagEditorSheet: View {
         // so the audit read the field's error and the long color names ("Verde-sálvia") as clipped (Full run
         // 2026-11-27).
         .presentationDetents([.large])
-        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: - Parts
@@ -115,31 +104,23 @@ struct TagEditorSheet: View {
         }
     }
 
-    private var saveButton: some View {
-        Button(action: save) {
-            Text(mode.tag == nil ? "tags.editor.add" : "tags.editor.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .disabled(!canSave)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("tagEditor.saveButton")
-    }
-
     // MARK: - Rules
 
     private var check: TagNameCheck { viewModel.checkName(name, editing: mode.tag?.id) }
 
     private var canSave: Bool { check.acceptedName != nil }
 
-    /// Shown only for a name that is wrong, not for an empty field she has not typed in yet.
+    /// Shown only for a name that is wrong, not for an empty field she has not typed in yet; a repeated name says
+    /// which (MR-C6), under the field (R7).
     private var nameError: LocalizedStringKey? {
         switch check {
-        case .duplicate: "tags.error.duplicate"
-        case .tooLong: "tags.error.tooLong"
-        case .empty, .accepted: nil
+        case .duplicate:
+            let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            return LocalizedStringKey(LocalizedStringResource(
+                "tags.editor.error.duplicateName", defaultValue: "There's already a tag named \(typed)."
+            ).resolved(in: locale))
+        case .tooLong: return "tags.error.tooLong"
+        case .empty, .accepted: return nil
         }
     }
 

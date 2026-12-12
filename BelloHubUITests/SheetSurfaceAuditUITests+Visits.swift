@@ -143,8 +143,13 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("services.add.addOn")
         },
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
-            app.openSettingsRow("more.productsRow")
-            app.tapAdd(in: "products")
+            // Products live in the products field of What to record (MR-S1, D292).
+            app.openSettingsRow("more.recordFieldsRow")
+            let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
+            _ = app.scrollUntilExists(field)
+            field.tap()
+            _ = app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"])
+            app.tapButton("fieldEditor.products.addButton")
         },
         SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
             app.openSettingsRow("more.tagsRow")
@@ -155,7 +160,10 @@ extension SheetSurfaceAuditUITests {
             app.element(withPrefix: "quickReplies.row.").tap()
         },
         SheetSurfaceVisit(name: "credential-editor", kind: .sheet, ready: "credentialEditor.titleField") { app in
-            app.openSettingsRow("more.credentialsRow")
+            // Training is a part of the booking page (MR-BB2).
+            app.openSettingsRow("more.bookingPageRow")
+            _ = app.scrollUntilExists(app.buttons["bookingSettings.trainingRow"])
+            app.tapButton("bookingSettings.trainingRow")
             _ = app.scrollUntilExists(app.buttons["credentials.addButton"])
             app.tapButton("credentials.addButton")
         },
@@ -181,12 +189,12 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("privacy.perClientRow")
         },
         SheetSurfaceVisit(name: "delete-account", kind: .sheet, ready: "deleteAccount.continueButton") { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
         },
         SheetSurfaceVisit(name: "export-all", kind: .sheet, ready: "export.prepareButton") { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
             app.tapButton("deleteAccount.exportButton")
@@ -338,7 +346,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "setup-preview", kind: .cover, reachesEdges: true, ready: "onboarding.about.nameField"
         ) { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
             app.tapButton("account.previewSetupButton")
         },
@@ -348,8 +356,9 @@ extension SheetSurfaceAuditUITests {
             ready: "avatarPhoto.viewer"
         ) { app in
             app.tab(4).tap()
-            app.tapButton("more.profileCard.photo")
-            app.tapButton("more.profileCard.photo.view")
+            app.tapButton("more.profileCard")
+            app.tapButton("account.photo")
+            app.tapButton("account.photo.view")
         }
     ]
 }

@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// Opens from her avatar on Home: her profile, her booking link ready to copy or share, and the settings that keep the
-/// business running (booking page, services, hours, products, record fields, plan, notifications, language), then
-/// Lock now and All settings. A row closes the sheet and opens the same screen as in More, on the More tab: one screen
-/// per setting, so nothing here can drift from More. Her avatar opens the photo menu (PHOTO-1); that photo also shows
-/// on her booking page while "Show my photo on my booking page" is on (D109; Account says so under its circle).
+/// Opens from her avatar on Home (MR-M5): her profile, her booking link ready to copy or share, and the settings that
+/// keep the business running (booking page, services, hours, what to record, plan, notifications, language), then Lock
+/// now and All settings. The rows are More's (`SettingsItem`): the same icons and status lines. A row closes the sheet
+/// and opens the same screen as in More, on the More tab: one screen per setting, so nothing here can drift from More.
+/// The whole profile card opens Account, where the photo menu lives (M3).
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
 
@@ -18,6 +18,7 @@ struct QuickAccessSheet: View {
     @Environment(PublishingService.self) private var publishing
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(AppLockService.self) private var lock
+    @Environment(NotificationSettingsService.self) private var notifications: NotificationSettingsService?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.dismiss) private var dismiss
@@ -26,7 +27,7 @@ struct QuickAccessSheet: View {
     private var subtitles: SettingsSubtitles {
         SettingsSubtitles(
             profile: profile, bookingSetup: bookingSetup, publishing: publishing, subscription: subscription,
-            locale: locale
+            locale: locale, notifications: notifications, lock: lock
         )
     }
 
@@ -40,8 +41,8 @@ struct QuickAccessSheet: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 profileHeader
                 linkCard
-                section("more.section.business", items: QuickAccessItem.business)
-                section("more.section.preferences", items: QuickAccessItem.preferences)
+                section("more.section.business", items: SettingsItem.quickAccessBusiness)
+                section("more.section.preferences", items: SettingsItem.quickAccessPreferences)
                 footer
             }
             .padding(.horizontal, Spacing.gutter)
@@ -68,7 +69,7 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
-    /// The same header as on More: her photo is the circle itself (owner, 2026-11-28); the rest opens Account.
+    /// The same header as on More: the whole card opens Account.
     private var profileHeader: some View {
         ProfileHeader(
             subtitles: subtitles, identifierPrefix: "home.quickAccess",
@@ -95,7 +96,7 @@ struct QuickAccessSheet: View {
             onGoOnline: goOnline, missingCount: publishing.missingMinimums.count,
             onSeeMissing: { openMissing(warns: false) },
             chooseAddress: {
-                Button { open(QuickAccessItem.bookingPage.path) } label: { Text("bookingSettings.link.noAddress") }
+                Button { open([.bookingPage]) } label: { Text("bookingSettings.link.noAddress") }
             }
         )
     }
@@ -112,22 +113,22 @@ struct QuickAccessSheet: View {
 
     private func openMissing(warns: Bool) {
         navigation?.bookingPageReveal = MissingReveal(warns: warns)
-        open(QuickAccessItem.bookingPage.path)
+        open([.bookingPage])
     }
 
-    private func section(_ sectionTitle: LocalizedStringKey, items: [QuickAccessItem]) -> some View {
+    private func section(_ sectionTitle: LocalizedStringKey, items: [SettingsItem]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: sectionTitle)
             ListCard(dividerInset: 72) {
                 ForEach(items) { item in
-                    Button { open(item.path) } label: {
+                    Button { open(item.path ?? []) } label: {
                         SettingsRow(
-                            icon: icon(of: item), area: area(of: item), title: Text(title(of: item)),
-                            subtitle: subtitle(of: item), showsChevron: true
+                            icon: item.icon, area: item.area, title: Text(item.title),
+                            subtitle: subtitles.status(of: item), showsChevron: true
                         )
                     }
                     .buttonStyle(.belloRow)
-                    .accessibilityIdentifier(item.identifier)
+                    .accessibilityIdentifier(item.quickAccessIdentifier)
                 }
             }
         }
@@ -148,51 +149,6 @@ struct QuickAccessSheet: View {
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.allSettings")
-        }
-    }
-
-    // MARK: - Rows
-
-    private func icon(of item: QuickAccessItem) -> Icon {
-        switch item {
-        case .bookingPage: .globe
-        case .services: .scissors
-        case .availability: .clock
-        case .products: .box
-        case .recordFields: .sliders
-        case .plan: .star
-        case .notifications: .bell
-        case .languageRegion: .globe
-        }
-    }
-
-    private func area(of item: QuickAccessItem) -> IconTile.Area {
-        switch item {
-        case .bookingPage, .availability: .agenda
-        case .recordFields: .clients
-        case .services, .products, .plan, .notifications, .languageRegion: .rest
-        }
-    }
-
-    private func title(of item: QuickAccessItem) -> LocalizedStringKey {
-        switch item {
-        case .bookingPage: "more.row.bookingPage"
-        case .services: "more.row.services"
-        case .availability: "more.row.availability"
-        case .products: "more.row.products"
-        case .recordFields: "more.row.recordFields"
-        case .plan: "more.row.plan"
-        case .notifications: "more.row.notifications"
-        case .languageRegion: "account.row.languageRegion"
-        }
-    }
-
-    private func subtitle(of item: QuickAccessItem) -> Text? {
-        switch item {
-        case .bookingPage: subtitles.bookingPage()
-        case .availability: subtitles.availability
-        case .plan: subtitles.plan
-        default: nil
         }
     }
 

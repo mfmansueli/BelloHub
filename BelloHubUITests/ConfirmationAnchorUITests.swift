@@ -52,20 +52,19 @@ final class ConfirmationAnchorUITests: XCTestCase {
         app.cancelDeletion(confirm: "clientEdit.deleteDataConfirmButton")
     }
 
-    func testDiscardingLanguageAndRegionAsksFromCancel() {
+    func testDiscardingAccountChangesAsksFromCancel() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDark"])
         openAccount(app)
-        app.tapButton("account.languageRegionRow")
-        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5)
-            || app.element("languageRegion.regionRow").waitToExist(timeout: 2), "no Language and region")
-        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
-        let cancel = app.buttons["languageRegion.cancelButton"]
+        let name = app.textFields["account.nameField"]
+        name.tap()
+        name.typeText("a")
+        let cancel = app.buttons["account.cancelButton"]
         XCTAssertTrue(cancel.waitToExist(timeout: 5), "no Cancel after a change")
         // The popover takes the toolbar button's place, so its frame is read before the tap.
         waitUntilStill(cancel)
         let cancelFrame = cancel.frame
         cancel.tap()
-        XCTAssertTrue(app.buttons["languageRegion.discardButton"].firstMatch.waitToExist(timeout: 5), "no question")
+        XCTAssertTrue(app.buttons["account.discardButton"].firstMatch.waitToExist(timeout: 5), "no question")
         assertAnchored(app, to: cancel, seenAt: cancelFrame, named: "anchor-discard")
     }
 
@@ -89,7 +88,7 @@ final class ConfirmationAnchorUITests: XCTestCase {
     private func openAccount(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "no Home")
         app.tab(4).tap()
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5), "no Account")
     }
 }

@@ -15,8 +15,9 @@ struct LinkedSettingRow: View {
     let title: Text
     /// The current value, as its home says it.
     let value: Text
-    /// Where it is changed ("In Messages to send"), worded by the caller.
-    let home: Text
+    /// Where it is changed ("In Messages to send"), worded by the caller; nil when the value already says it ("Hidden ·
+    /// in iPhone Calendar").
+    var home: Text?
 
     var body: some View {
         SettingsRow(icon: icon, area: area, title: title, subtitle: value, status: home, showsChevron: true)

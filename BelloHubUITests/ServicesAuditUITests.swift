@@ -99,7 +99,7 @@ final class ServicesAuditUITests: XCTestCase {
 
     /// Products live in the products field of What to record (D295).
     private func walkProducts(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("more.productsRow")
+        app.tapButton("more.recordFieldsRow")
         let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
         XCTAssertTrue(app.scrollUntilExists(field), "\(tag) products field")
         field.tap()
@@ -114,7 +114,9 @@ final class ServicesAuditUITests: XCTestCase {
     }
 
     private func walkCredentials(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("more.credentialsRow")
+        // Training is a part of the booking page (MR-BB2).
+        app.tapButton("more.bookingPageRow")
+        app.scrollToAndTap("bookingSettings.trainingRow")
         XCTAssertTrue(app.element("credentials.showToggle").waitToExist(timeout: 8), "\(tag) credentials")
         try audit(app, "\(tag) credentials")
         // The live line replaced the preview sheet (MR-T1, D287).
@@ -129,6 +131,7 @@ final class ServicesAuditUITests: XCTestCase {
         )
         try audit(app, "\(tag) credential form")
         app.tapButton("credentialEditor.cancelButton")
+        app.goBack()
         app.goBack()
     }
 

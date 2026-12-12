@@ -225,7 +225,7 @@ private extension HomeContentView {
 
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
     func openBookingPage() {
-        navigation?.openMore(QuickAccessItem.bookingPage.path)
+        navigation?.openMore([.bookingPage])
     }
 
     /// "See what's missing" (H2): Booking page, on its list with the missing rows lit (D261).

@@ -262,22 +262,6 @@
    "تعذّر حفظ التغيير. يُرجى التحقق من سعة التخزين في iPhone والمحاولة مرة أخرى."
   ],
   [
-   "tags.error.duplicate",
-   "Tag sheet: another tag already has this name.",
-   "You already have a tag with this name.",
-   "Você já tem uma etiqueta com esse nome.",
-   "Já tem uma etiqueta com este nome.",
-   "Ya tienes una etiqueta con este nombre.",
-   "Ya tienes una etiqueta con este nombre.",
-   "Hai già un'etichetta con questo nome.",
-   "Vous avez déjà une étiquette portant ce nom.",
-   "Du hast bereits eine Markierung mit diesem Namen.",
-   "Bu adla bir etiketiniz zaten var.",
-   "Kamu sudah punya label dengan nama ini.",
-   "इस नाम का टैग आपके पास पहले से है।",
-   "لديك تصنيف بهذا الاسم بالفعل."
-  ],
-  [
    "tags.error.tooLong",
    "Tag sheet: the name is longer than a tag name may be.",
    "This name is too long.",
@@ -340,22 +324,6 @@
    "Warna",
    "रंग",
    "اللون"
-  ],
-  [
-   "tags.editor.save",
-   "Primary button of the edit tag sheet.",
-   "Save",
-   "Salvar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Salva",
-   "Enregistrer",
-   "Speichern",
-   "Kaydet",
-   "Simpan",
-   "सहेजें",
-   "حفظ"
   ],
   [
    "tags.editor.delete",

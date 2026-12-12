@@ -1,56 +1,56 @@
 //
-//  IntegrationsViewModel.swift
+//  IPhoneCalendarViewModel.swift
 //  BelloHub
 //
 
 import Foundation
 import Observation
 
-/// State and actions of Integrations (7.6): Apple Calendar on and off (with the system's access flow), and the
-/// states of the other rows.
+/// State and actions of iPhone Calendar (MR-F2, D324): her appointments in the iPhone's calendar (with the system's
+/// access flow) and whether they show names. Both settings save on change (R3).
 @MainActor
 @Observable
-final class IntegrationsViewModel {
+final class IPhoneCalendarViewModel {
     private(set) var isConnecting = false
-    private(set) var showsImport = false
 
     private let calendar: CalendarIntegrationService
+    private let notifications: NotificationSettingsService
     private let settings: any SettingsOpening
-    private let messagingChannel: MessagingChannel?
     private let toasts: ToastService?
 
     init(
-        calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?,
+        calendar: CalendarIntegrationService, notifications: NotificationSettingsService,
         settings: any SettingsOpening = SystemSettingsOpener(), toasts: ToastService? = nil
     ) {
         self.calendar = calendar
-        self.messagingChannel = messagingChannel
+        self.notifications = notifications
         self.settings = settings
         self.toasts = toasts
     }
 
-    var summary: IntegrationsSummary {
-        IntegrationsSummary(
-            calendarAccess: calendar.access, calendarEnabled: calendar.isEnabled, messagingChannel: messagingChannel
-        )
+    var access: IPhoneCalendarAccess {
+        IPhoneCalendarAccess(access: calendar.access, enabled: calendar.isEnabled)
     }
 
-    var appleCalendarOn: Bool { calendar.isConnected }
+    var showsAppointments: Bool { calendar.isConnected }
+
+    /// The events say "Bello Hub appointment" instead of the client and the service (on by default).
+    var hidesNames: Bool { notifications.hideNamesOnLockScreen }
 
     func refresh() {
         calendar.refresh()
     }
 
-    // MARK: - Apple Calendar
+    // MARK: - Show my appointments
 
-    func setAppleCalendar(on: Bool) {
-        Task { await setAppleCalendarAsync(on: on) }
+    func setShowsAppointments(_ on: Bool) {
+        Task { await setShowsAppointmentsAsync(on) }
     }
 
-    /// The switch and its subtitle show the state; what they cannot show is whether the calendar took the write, so
-    /// a refused write or removal is a problem toast with Try again (toasts.md S35). A refusal of access needs no
-    /// toast: the row turns into the way to Settings.
-    func setAppleCalendarAsync(on: Bool) async {
+    /// The switch shows the state; what it cannot show is whether the calendar took the write, so a refused write or
+    /// removal is a problem toast with Try again (toasts.md S35). A refusal of access needs no toast: the row turns
+    /// into the way to Settings.
+    func setShowsAppointmentsAsync(_ on: Bool) async {
         guard !isConnecting else { return }
         isConnecting = true
         defer { isConnecting = false }
@@ -69,12 +69,15 @@ final class IntegrationsViewModel {
         }
     }
 
-    func openSettings() {
-        settings.openSettings()
+    // MARK: - Hide names
+
+    /// `MainView` writes the calendar again when this changes, so the events follow at once.
+    func setHidesNames(_ value: Bool) {
+        notifications.setHideNamesOnLockScreen(value)
     }
 
-    func presentImport(_ presented: Bool) {
-        showsImport = presented
+    func openSettings() {
+        settings.openSettings()
     }
 
     // MARK: - Private
@@ -84,7 +87,7 @@ final class IntegrationsViewModel {
         toasts?.show(
             Self.calendarProblemText, kind: .problem, feedback: .needsAttention,
             action: ToastAction(.tryAgain) { [weak self] in
-                Task { await self?.setAppleCalendarAsync(on: on) }
+                Task { await self?.setShowsAppointmentsAsync(on) }
             }
         )
     }

@@ -6,8 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of Privacy and security (7.7): the lock switch and its grace, the lock-screen names switch and
-/// the legal texts to read.
+/// State and actions of Privacy and security (7.7): the lock switch and its grace and the legal texts to read. Names in
+/// the calendar are only shown here (their home is iPhone Calendar, R11).
 @MainActor
 @Observable
 final class PrivacyViewModel {
@@ -38,7 +38,8 @@ final class PrivacyViewModel {
     // MARK: - Reading
 
     var biometryKind: BiometryKind { lock.biometryKind }
-    var hideNames: Bool { notifications.hideNamesOnLockScreen }
+    /// Her events in the iPhone's calendar say "Bello Hub appointment" (iPhone Calendar keeps the switch).
+    var hidesNames: Bool { notifications.hideNamesOnLockScreen }
     var graceOptions: [Int] { LockPolicy.graceOptions }
 
     // MARK: - Lock
@@ -51,12 +52,6 @@ final class PrivacyViewModel {
     func setGraceSeconds(_ seconds: Int) {
         lock.setGraceSeconds(seconds)
         graceSeconds = lock.graceSeconds
-    }
-
-    // MARK: - Notifications
-
-    func setHideNames(_ value: Bool) {
-        notifications.setHideNamesOnLockScreen(value)
     }
 
     // MARK: - Legal

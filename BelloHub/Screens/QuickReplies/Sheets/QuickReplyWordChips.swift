@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The chips that add a word in curly braces to a message, each named in her language (`QuickReplyVariable.label`).
-/// Identifiers: `quickReplyEditor.word.<word>`.
+/// The chips that add a word in curly braces to a message (MR-G4): "+ Client name", "+ Date", … They add, they do
+/// not choose, so they stay capsules. The words without a "+" label of their own are named in her language
+/// (`QuickReplyVariable.label`). Identifiers: `quickReplyEditor.word.<word>`.
 struct QuickReplyWordChips: View {
     let onAdd: (QuickReplyVariable) -> Void
 
@@ -16,7 +17,7 @@ struct QuickReplyWordChips: View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             ForEach(QuickReplyVariable.allCases) { variable in
                 let label = variable.label(in: locale)
-                Button { onAdd(variable) } label: { Text(verbatim: label) }
+                Button { onAdd(variable) } label: { Text(verbatim: insertTitle(variable) ?? label) }
                     .buttonStyle(.belloChip(selected: false))
                     .accessibilityHint(Text(LocalizedStringResource(
                         "quickReplies.editor.insertHint", defaultValue: "Adds \(label) to the message."
@@ -24,6 +25,21 @@ struct QuickReplyWordChips: View {
                     .accessibilityIdentifier("quickReplyEditor.word.\(variable.rawValue)")
             }
         }
+    }
+}
+
+extension QuickReplyWordChips {
+    /// "+ Client name": the insert buttons of the canvas; nil for the words that keep their own name.
+    private func insertTitle(_ variable: QuickReplyVariable) -> String? {
+        let key: String.LocalizationValue? = switch variable {
+        case .name: "quickReplies.insert.clientName"
+        case .date: "quickReplies.insert.date"
+        case .time: "quickReplies.insert.time"
+        case .service: "quickReplies.insert.service"
+        case .link: "quickReplies.insert.link"
+        default: nil
+        }
+        return key.map { LocalizedStringResource($0).resolved(in: locale) }
     }
 }
 

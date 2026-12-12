@@ -165,7 +165,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
 
     private func more(_ app: XCUIApplication, _ locale: String) throws {
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) more")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 8), "\(locale) more")
         try check(app, locale, "more")
         let cancelRow = app.buttons["bookingSettings.policyRow"]
         try open(app, row: "more.bookingPageRow", first: cancelRow, screen: (locale, "booking-page")) {
@@ -177,13 +177,10 @@ final class LocalizationScreenshotUITests: XCTestCase {
             try self.check(app, locale, "cancel-policy")
             app.goBack()
         }
-        let regionRow = app.buttons["account.languageRegionRow"]
-        try open(app, row: "more.accountRow", first: regionRow, screen: (locale, "account")) {
-            app.tapButton("account.languageRegionRow")
-            XCTAssertTrue(app.element("languageRegion.sets.currency").waitToExist(timeout: 8), "\(locale) region")
-            try self.check(app, locale, "language-region")
-            app.goBack()
-        }
+        let regionRow = app.buttons["languageRegion.regionRow"]
+        try open(app, row: "more.languageRegionRow", first: regionRow, screen: (locale, "language-region")) {}
+        let nameField = app.textFields["account.nameField"]
+        try open(app, row: "more.profileCard", first: nameField, screen: (locale, "account")) {}
         try open(app, row: "more.privacyRow", first: app.element("privacy.icloudRow"), screen: (locale, "privacy")) {}
     }
 
@@ -199,7 +196,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         try check(app, locale, name)
         try then()
         app.goBack()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) back on More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 8), "\(locale) back on More")
     }
 
     // MARK: - Helpers

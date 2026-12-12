@@ -262,22 +262,6 @@
    "جهات اتصال iPhone"
   ],
   [
-   "import.source.spreadsheet.subtitle",
-   "Import source row, second line: where the CSV usually comes from (saved as CSV from these apps).",
-   "Do Excel, Numbers ou Google Planilhas",
-   "Do Excel, Numbers ou Google Sheets",
-   "De Excel, Numbers u Hojas de cálculo de Google",
-   "De Excel, Numbers u Hojas de cálculo de Google",
-   "From Excel, Numbers or Google Sheets",
-   "Da Excel, Numbers o Fogli Google",
-   "Depuis Excel, Numbers ou Google Sheets",
-   "Aus Excel, Numbers oder Google Tabellen",
-   "Excel, Numbers veya Google E-Tablolar’dan",
-   "Dari Excel, Numbers, atau Google Spreadsheet",
-   "Excel, Numbers या Google Sheets से",
-   "من Excel أو Numbers أو جداول بيانات Google"
-  ],
-  [
    "import.source.spreadsheet.title",
    "Import source row: a spreadsheet file. Only CSV is read in version 1, so the title says it.",
    "Planilha (CSV)",
@@ -292,22 +276,6 @@
    "Spreadsheet (CSV)",
    "स्प्रेडशीट (CSV)",
    "جدول بيانات (CSV)"
-  ],
-  [
-   "import.sources.subtitle",
-   "Under the headline of the first import step.",
-   "Só nome e telefone. A ficha cresce a cada atendimento.",
-   "Só nome e telefone. A ficha cresce a cada atendimento.",
-   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
-   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
-   "Names and phones will do. Records grow with every visit.",
-   "Bastano nomi e telefoni. La scheda cresce a ogni visita.",
-   "Noms et téléphones suffisent. Le dossier s’enrichit à chaque visite.",
-   "Namen und Nummern reichen. Die Akte wächst mit jedem Besuch.",
-   "İsim ve telefon yeterli. Müşteri dosyası her ziyaretle büyür.",
-   "Cukup nama dan nomor telepon. Berkas klien makin lengkap tiap kunjungan.",
-   "नाम और फ़ोन नंबर काफ़ी हैं। रिकॉर्ड हर विज़िट के साथ बढ़ता है।",
-   "تكفي الأسماء وأرقام الهاتف. يكبر السجل مع كل زيارة."
   ],
   [
    "more.row.import",
@@ -340,38 +308,6 @@
    "Kontak iPhone atau spreadsheet",
    "iPhone कॉन्टैक्ट या स्प्रेडशीट",
    "جهات اتصال iPhone أو جدول بيانات"
-  ],
-  [
-   "more.row.personalization",
-   "More › Clients row that opens Saved answers; same words as savedAnswers.title.",
-   "Opções salvas",
-   "Opções guardadas",
-   "Opciones guardadas",
-   "Opciones guardadas",
-   "Saved options",
-   "Opzioni salvate",
-   "Options enregistrées",
-   "Gespeicherte Optionen",
-   "Kayıtlı seçenekler",
-   "Opsi tersimpan",
-   "सहेजे गए विकल्प",
-   "الخيارات المحفوظة"
-  ],
-  [
-   "more.row.personalization.subtitle",
-   "Second line of the Saved answers row in More.",
-   "Para anotar com um toque",
-   "Para anotar com um toque",
-   "Para anotar con un toque",
-   "Para anotar con un toque",
-   "Fill in with one tap",
-   "Per annotare con un tocco",
-   "Pour noter d’un geste",
-   "Mit einem Tipp notieren",
-   "Tek dokunuşla not etmek için",
-   "Untuk mencatat sekali ketuk",
-   "एक टैप में नोट करने के लिए",
-   "للتدوين بلمسة واحدة"
   ],
   [
    "more.row.recordFields",
@@ -1150,22 +1086,6 @@
     "two": "استُخدم في سجلين",
     "zero": "لم يُستخدم في أي سجل"
    }
-  ],
-  [
-   "tags.editor.add",
-   "Primary button of the new tag sheet (the title already says New tag).",
-   "Adicionar",
-   "Adicionar",
-   "Agregar",
-   "Añadir",
-   "Add",
-   "Aggiungi",
-   "Ajouter",
-   "Hinzufügen",
-   "Ekle",
-   "Tambah",
-   "जोड़ें",
-   "إضافة"
   ],
   [
    "tags.editor.editTitle",

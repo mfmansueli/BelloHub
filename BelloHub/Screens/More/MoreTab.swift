@@ -41,11 +41,8 @@ struct MoreTab: View {
     @ViewBuilder
     private func businessDestination(for route: MoreRoute) -> some View {
         switch route {
-        case .products: RecordTemplateView(profile: profile, services: vault?.repository, tab: .visit)
         case .bookingPage: BookingSettingsView()
-        case .shareLink: ShareLinkScreen()
         case .availability: AvailabilityView()
-        case .credentials: CredentialsView()
         case .team: TeamView()
         default: ServicesView()
         }
@@ -64,9 +61,6 @@ struct MoreTab: View {
         switch route {
         case .recordTemplate: RecordTemplateView(profile: profile, services: vault?.repository)
         case .formTemplates: FormsLibraryView()
-        // Saved options and Products joined What to record (More canvas items 8, 9, 19; D292); track E removes the
-        // doors (MoreRoute.personalization, .products).
-        case .personalization: RecordTemplateView(profile: profile, services: vault?.repository)
         default: TagsView(profile: profile, clients: vault?.repository, merger: vault?.repository)
         }
     }
@@ -78,7 +72,8 @@ struct MoreTab: View {
         case .appearance: AppearanceView()
         case .notifications: NotificationSettingsView()
         case .aiSettings: AISettingsView()
-        case .integrations: IntegrationsView()
+        case .iPhoneCalendar: IPhoneCalendarView()
+        case .languageRegion: LanguageRegionView()
         case .exportAll: ExportAllView()
         case .help: HelpView()
         default: PrivacyView()
@@ -88,7 +83,6 @@ struct MoreTab: View {
     @ViewBuilder
     private func accountDestination(for route: MoreRoute) -> some View {
         switch route {
-        case .languageRegion: LanguageRegionView()
         case .profession: ProfessionEditView(profile: profile, toasts: toasts)
         default: AccountView(onSignOut: onSignOut)
         }

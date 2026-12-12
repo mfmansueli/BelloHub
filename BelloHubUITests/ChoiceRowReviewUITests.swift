@@ -30,8 +30,8 @@ final class ChoiceRowReviewUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(locale: locale, arguments: ["-uiSeed", "onboarded"])
             _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
             app.tab(4).tap()
-            app.tapButton("more.accountRow")
-            app.tapButton("account.languageRegionRow")
+            XCTAssertTrue(app.scrollUntilExists(app.buttons["more.languageRegionRow"]), "\(locale) no row")
+            app.tapButton("more.languageRegionRow")
             for region in ["DE", "US"] {
                 choose(region: region, locale: locale, in: app)
                 let timeZone = app.buttons["languageRegion.timeZoneMenu"]

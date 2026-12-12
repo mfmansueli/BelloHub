@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// 6.12 Tags (`TagsView` hands it the Services). The labels she puts on clients: each with its color and how many
-/// people carry it. Tap a tag to rename, recolor or delete it; swipe to delete; Edit reorders. A native `List`, because
-/// dragging, swipe actions and the edit-mode controls come with it and work with VoiceOver, Switch Control and Dynamic
-/// Type for free.
+/// 6.12 Tags on the mist (MR-C6, D328; `TagsView` hands it the Services). The labels she puts on clients: each with
+/// its color and how many people carry it ("No one yet" for none). Add is the word in the corner (R4); tap a tag to
+/// rename, recolor or delete it; swipe to delete; reorder in the long-press menu. A native `List`, because swipe
+/// actions and the menus come with it and work with VoiceOver, Switch Control and Dynamic Type for free.
 struct TagsContentView: View {
     @State private var viewModel: TagsViewModel
     @State private var editor: TagEditorMode?
@@ -26,7 +26,7 @@ struct TagsContentView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .screenMist()
             .navigationTitle(Text("tags.title"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
@@ -124,10 +124,8 @@ struct TagsContentView: View {
         .scrollContentBackground(.hidden)
         .refreshable { await viewModel.loadAsync() }
         .toolbar {
-            if !viewModel.tags.isEmpty {
-                ToolbarItem(placement: .primaryAction) {
-                    EditButton().accessibilityIdentifier("tags.editButton")
-                }
+            ToolbarItem(placement: .topBarTrailing) {
+                AddMenu.single(identifier: "tags.newButton") { editor = .add }
             }
         }
     }
@@ -137,9 +135,13 @@ struct TagsContentView: View {
         EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md)
     }
 
-    /// "2 clientes", in her client term.
+    /// "2 clientes", in her client term; "No one yet" for a tag nobody has.
     private func countText(for tag: Tag) -> String? {
-        viewModel.clientCount(for: tag).map { viewModel.clientTerm.countText($0, in: locale) }
+        viewModel.clientCount(for: tag).map { count in
+            count == 0
+                ? LocalizedStringResource("tags.row.noOne", defaultValue: "No one yet").resolved(in: locale)
+                : viewModel.clientTerm.countText(count, in: locale)
+        }
     }
 
     private var tagsSection: some View {
@@ -155,7 +157,7 @@ struct TagsContentView: View {
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
-                // tint. `onDelete` below still serves the edit-mode minus.
+                // tint.
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     SwipeDeleteButton(
                         title: Text("tags.editor.delete"), identifier: "tags.deleteAction.\(tag.id.uuidString)"
@@ -172,17 +174,8 @@ struct TagsContentView: View {
                 .confirmationRow(tag.id)
                 .accessibilityHint(Text("tags.row.hint"))
             }
-            .onMove { source, destination in viewModel.move(from: source, to: destination) }
-            .onDelete { offsets in
-                // The swipe and the edit-mode minus both land here; she is asked before anything is deleted.
-                pendingDeletion = offsets.first.map { viewModel.tags[$0] }
-            }
         } header: {
-            SectionHeader(
-                "tags.section.yours",
-                trailing: .add(identifier: "tags.newButton", hint: Text("tags.new")) { editor = .add },
-                placement: .inline
-            )
+            SectionHeader("tags.section.yours", placement: .inline)
         }
     }
 }

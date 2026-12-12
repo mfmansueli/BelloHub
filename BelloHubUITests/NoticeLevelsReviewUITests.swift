@@ -60,7 +60,7 @@ final class NoticeLevelsReviewUITests: XCTestCase {
                 waitForScreen(app, leaving: "more.availabilityRow")
                 save(app, "availability-\(mode)-\(locale)")
                 app.goBack()
-                app.tapButton("more.accountRow")
+                app.tapButton("more.profileCard")
                 app.bringIntoView(app.buttons["account.deleteButton"])
                 app.tapButton("account.deleteButton")
                 _ = app.element("deleteAccount.upcomingNotice").waitToExist(timeout: 10)

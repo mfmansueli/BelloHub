@@ -5,30 +5,39 @@
 
 import XCTest
 
-/// Account, Profession (D115): the setup's profession cards, saved from the toolbar.
+/// Account, Profession (D330): the setup's checked list, saved on each tap.
 @MainActor
 final class ProfessionEditUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    /// D115: Account, Profession opens the setup's cards; a second profession is saved and shown on the row.
-    func testProfessionIsEditedWithTheSetupCards() {
+    /// MR-A2 (D330): Account, Profession is the setup's checked list; a second profession saves on the tap and shows
+    /// on the row.
+    func testProfessionIsEditedWithTheCheckedList() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.accountRow")
+        app.openSettingsRow("more.profileCard")
         let row = app.element("account.professionRow")
         XCTAssertTrue(row.waitToExist(timeout: 5))
         let before = row.label
         row.tap()
-        let save = app.buttons["profession.saveButton"]
-        XCTAssertTrue(save.waitToExist(timeout: 5))
-        XCTAssertFalse(save.isEnabled, "nothing changed yet")
+        XCTAssertFalse(app.buttons["profession.saveButton"].exists, "each tap saves")
         let nail = app.buttons["profession.choice.nail"]
-        let card = nail.exists ? nail : app.buttons["profession.choice.lash"]
-        card.tap()
-        XCTAssertTrue(save.isEnabled)
-        save.tap()
+        XCTAssertTrue(nail.waitToExist(timeout: 5) || app.buttons["profession.choice.lash"].exists)
+        (nail.exists ? nail : app.buttons["profession.choice.lash"]).tap()
+        app.goBack()
         XCTAssertTrue(row.waitToExist(timeout: 5))
-        XCTAssertNotEqual(row.label, before, "the row still shows the old professions")
+        XCTAssertTrue(waitUntil { row.label != before }, "the row still shows the old professions")
+    }
+
+    // MARK: - Helpers
+
+    private func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return condition()
     }
 }

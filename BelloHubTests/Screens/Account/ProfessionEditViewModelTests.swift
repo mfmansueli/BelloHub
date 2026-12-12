@@ -19,23 +19,29 @@ struct ProfessionEditViewModelTests {
         return profile
     }
 
-    @Test("Starts with her professions; Save needs a change and at least one")
-    func canSave() async throws {
-        let model = ProfessionEditViewModel(profile: try await makeProfile())
-        #expect(model.isSelected(.esthetician) && !model.canSave)
-        model.toggle(.esthetician)
-        #expect(!model.canSave, "at least one profession")
-        model.toggle(.lash)
-        #expect(model.canSave)
-    }
-
-    @Test("Save stores the new professions on her profile")
-    func saves() async throws {
+    @Test("Each tap saves the professions on her profile")
+    func savesOnTap() async throws {
         let profile = try await makeProfile()
         let model = ProfessionEditViewModel(profile: profile)
-        model.toggle(.lash)
-        #expect(await model.saveAsync())
+        #expect(model.isSelected(.esthetician))
+
+        await model.toggleAsync(.lash)
         #expect(profile.profile?.professions == [.esthetician, .lash])
-        #expect(!model.canSave)
+
+        await model.toggleAsync(.esthetician)
+        #expect(profile.profile?.professions == [.lash])
+        #expect(!model.needsOne)
+    }
+
+    @Test("The last profession cannot be unchecked, and the list says so")
+    func keepsOne() async throws {
+        let profile = try await makeProfile()
+        let model = ProfessionEditViewModel(profile: profile)
+
+        await model.toggleAsync(.esthetician)
+
+        #expect(model.needsOne)
+        #expect(model.isSelected(.esthetician))
+        #expect(profile.profile?.professions == [.esthetician])
     }
 }

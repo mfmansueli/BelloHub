@@ -84,7 +84,7 @@ final class MainNavigation {
         return path
     }
 
-    /// Opens a setting on the More tab (`path`, as `QuickAccessItem.path` gives it): the one screen of that setting.
+    /// Opens a setting on the More tab (`path`, as `SettingsItem.path` gives it): the one screen of that setting.
     func openMore(_ path: [MoreRoute]) {
         morePath = path
         selection = .more

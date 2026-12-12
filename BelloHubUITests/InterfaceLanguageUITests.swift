@@ -92,8 +92,7 @@ final class InterfaceLanguageUITests: XCTestCase {
 
     private func openLanguageRegion(_ app: XCUIApplication) {
         app.tab(4).tap()
-        app.tapButton("more.accountRow")
-        app.bringIntoView(app.buttons["account.languageRegionRow"])
-        app.tapButton("account.languageRegionRow")
+        app.bringIntoView(app.buttons["more.languageRegionRow"])
+        app.tapButton("more.languageRegionRow")
     }
 }

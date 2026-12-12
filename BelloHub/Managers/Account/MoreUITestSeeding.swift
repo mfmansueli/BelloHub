@@ -4,12 +4,35 @@
 //
 
 #if DEBUG
-/// UI-test states of track E (master build plan): More, its settings and Quick access. A stub from the shared
-/// foundation (W2), called by `UITestSeeding.seedIfRequested`, so the track fills only this file and never the shared
-/// one. DEBUG only.
+import Foundation
+
+/// UI-test states of track E (master build plan): More, its settings and Quick access. `-uiMore <state>` sets the
+/// switches the More canvas boards show, so every board is reachable from a launch (the capture pass and the
+/// connected UI classes): `quiet` turns Hold overnight on (22:00 to 08:00) and hides names in the calendar;
+/// `remindersOff` turns the client reminders off and shows names. Called by `UITestSeeding.seedIfRequested`, so
+/// the track fills only this file. DEBUG only.
 enum MoreUITestSeeding {
-    /// Nothing yet: track E reads its launch arguments from `options` and seeds through `dependencies`.
+    static let argument = "-uiMore"
+
     @MainActor
-    static func seedIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {}
+    static func seedIfRequested(
+        _ dependencies: AppDependencies, options: LaunchOptions,
+        arguments: [String] = ProcessInfo.processInfo.arguments
+    ) async {
+        guard let index = arguments.firstIndex(of: argument), arguments.indices.contains(index + 1) else { return }
+        let settings = dependencies.notificationSettings
+        var prefs = settings.prefs
+        switch arguments[index + 1] {
+        case "quiet":
+            prefs.quietHours = QuietHoursWindow(fromMinutes: 22 * 60, untilMinutes: 8 * 60)
+            settings.setHideNamesOnLockScreen(true)
+        case "remindersOff":
+            prefs.clientRemindersEnabled = false
+            settings.setHideNamesOnLockScreen(false)
+        default:
+            return
+        }
+        try? settings.save(prefs)
+    }
 }
 #endif

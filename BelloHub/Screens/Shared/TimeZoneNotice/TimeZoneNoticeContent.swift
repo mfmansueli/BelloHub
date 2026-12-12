@@ -109,7 +109,7 @@ struct TimeZoneNoticeContent: View {
     private func openLanguageRegion(showingTimeZone: Bool = false) {
         navigation?.languageRegionShowsTimeZone = showingTimeZone
         navigation?.selection = .more
-        // The same path as Quick access (HOME-09): Back leads to Account, the screen that lists it.
-        navigation?.morePath = QuickAccessItem.languageRegion.path
+        // The same path as More and Quick access (MR-A3): Back leads to More, where Preferences lists it.
+        navigation?.morePath = SettingsItem.languageRegion.path ?? []
     }
 }

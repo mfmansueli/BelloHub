@@ -29,7 +29,7 @@ struct SecondaryTextFitTests {
         "clientMerge.conflicts.intro",
         "clientMessage.subtitle.noNumber", "credentials.subtitle", "export.delivery.subtitle", "exportRecord.intro",
         "formTemplates.askHelp", "forms.archived.intro", "import.mapping.subtitle",
-        "import.sources.subtitle", "incident.intro", "formImport.source.intro",
+        "import.intro", "incident.intro", "formImport.source.intro",
         "languageRegion.section.currency.subtitle", "languageRegion.section.messages.subtitle",
         "languageRegion.section.timeZone.subtitle", "languageRegion.section.words.subtitle", "locked.subtitle",
         "messageClient.subtitle.noNumber",

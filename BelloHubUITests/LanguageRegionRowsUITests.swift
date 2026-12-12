@@ -41,13 +41,11 @@ final class LanguageRegionRowsUITests: XCTestCase {
     private func openLanguageAndRegion(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
-        let row = app.buttons["account.languageRegionRow"]
+        let row = app.buttons["more.languageRegionRow"]
         XCTAssertTrue(app.scrollUntilExists(row), "no Language and region row")
         app.bringIntoView(row)
-        app.tapButton("account.languageRegionRow")
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].waitToExist(timeout: 8), "Language and region")
+        app.tapButton("more.languageRegionRow")
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 8), "Language and region")
     }
 
     /// Opens a choice row's list and picks the option whose label starts with `option`.
@@ -62,7 +60,7 @@ final class LanguageRegionRowsUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(choice), "no \(option) in \(row)")
         app.bringIntoView(choice)
         choice.tap()
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].waitToExist(timeout: 5), "back from \(row)")
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5), "back from \(row)")
     }
 
     private func check(

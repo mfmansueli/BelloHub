@@ -28,7 +28,7 @@ final class AvatarFramingUITests: XCTestCase {
         XCTAssertTrue(photo.waitToVanish(timeout: 5), "Choose did not close the step")
 
         // Saved with the whole photo beside it: it reopens where she left it, and zooms out past the saved square.
-        let reopened = reopenOnceSaved(app, circle: "more.profileCard.photo", expecting: chosen) {
+        let reopened = reopenOnceSaved(app, circle: "account.photo", expecting: chosen) {
             openFraming(app)
         }
         XCTAssertEqual(reopened.value as? String, chosen, "the saved framing did not come back")
@@ -83,8 +83,8 @@ final class AvatarFramingUITests: XCTestCase {
                 locale: locale, arguments: ["-uiSeed", "onboarded", "-uiAvatarPhoto"]
             )
             openMenu(app)
-            let adjust = app.buttons["more.profileCard.photo.adjust"]
-            let view = app.buttons["more.profileCard.photo.view"]
+            let adjust = app.buttons["account.photo.adjust"]
+            let view = app.buttons["account.photo.view"]
             XCTAssertTrue(view.exists, "no View photo in \(locale)")
             XCTAssertLessThanOrEqual(
                 adjust.frame.height, view.frame.height + 1, "the reframe item wraps in \(locale): \(adjust.label)"
@@ -103,8 +103,9 @@ final class AvatarFramingUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         app.tab(4).tap()
-        app.tapButton("more.profileCard.photo")
-        app.tapButton("more.profileCard.photo.library")
+        app.tapButton("more.profileCard")
+        app.tapButton("account.photo")
+        app.tapButton("account.photo.library")
         // The system picker runs out of process: wait for its grid (a photo is an image larger than an icon), else skip
         // on a simulator with an empty library.
         guard let first = waitForPickerPhoto(app) else {
@@ -128,8 +129,9 @@ final class AvatarFramingUITests: XCTestCase {
     private func openMenu(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "no Home")
         app.tab(4).tap()
-        app.tapButton("more.profileCard.photo")
-        let adjust = app.buttons["more.profileCard.photo.adjust"]
+        app.tapButton("more.profileCard")
+        app.tapButton("account.photo")
+        let adjust = app.buttons["account.photo.adjust"]
         XCTAssertTrue(adjust.waitToExist(timeout: 5), "no Adjust framing")
         // The menu grows in from the circle; a screenshot taken before it settles is a blur.
         var frame = CGRect.null
@@ -175,10 +177,10 @@ final class AvatarFramingUITests: XCTestCase {
     }
 
     private func openFraming(_ app: XCUIApplication) -> XCUIElement {
-        if !app.buttons["more.profileCard.photo"].exists { openMenu(app) } else {
-            app.tapButton("more.profileCard.photo")
+        if !app.buttons["account.photo"].exists { openMenu(app) } else {
+            app.tapButton("account.photo")
         }
-        app.tapButton("more.profileCard.photo.adjust")
+        app.tapButton("account.photo.adjust")
         let photo = app.element("avatarFraming.photo")
         XCTAssertTrue(photo.waitToExist(timeout: 8), "Adjust framing did not open Move and scale")
         return photo

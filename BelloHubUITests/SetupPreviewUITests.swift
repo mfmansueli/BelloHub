@@ -25,7 +25,7 @@ final class SetupPreviewUITests: XCTestCase {
         XCTAssertTrue(pageRow.waitToExist(timeout: 5))
         let pageBefore = pageRow.label
 
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         let name = app.textFields["account.nameField"]
         XCTAssertTrue(name.waitToExist(timeout: 5))
         let preview = app.buttons["account.previewSetupButton"]

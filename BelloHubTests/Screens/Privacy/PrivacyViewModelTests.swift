@@ -61,15 +61,12 @@ struct PrivacyViewModelTests {
         #expect(viewModel.graceOptions == LockPolicy.graceOptions)
     }
 
-    @Test("Hiding names on the lock screen is on by default and stored when switched")
-    func hideNames() {
+    @Test("Names in the calendar read as hidden by default (the switch lives in iPhone Calendar)")
+    func hidesNames() {
         let world = makeWorld()
         defer { world.defaults.removePersistentDomain(forName: world.suite) }
 
-        #expect(world.viewModel.hideNames)
-        world.viewModel.setHideNames(false)
-        #expect(!world.viewModel.hideNames)
-        #expect(world.defaults.object(forKey: DefaultsKey.hideNamesOnLockScreen) as? Bool == false)
+        #expect(world.viewModel.hidesNames)
     }
 
     @Test("Legal texts open in her language, fall back to English, and a missing one explains")

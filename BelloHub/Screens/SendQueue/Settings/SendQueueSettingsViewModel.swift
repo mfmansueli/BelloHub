@@ -17,7 +17,7 @@ final class SendQueueSettingsViewModel {
     let calendar: Calendar
 
     /// The order of the kinds on the screen: the visit's own messages first, then dates.
-    static let order: [SendQueueKind] = [
+    nonisolated static let order: [SendQueueKind] = [
         .reminder, .aftercare, .howDidItGo, .noShow, .cancelled, .returnDue, .notBack, .reactionFollowUp, .birthday
     ]
     /// "1 hour after" to "4 hours after", for the kinds timed from the visit.
