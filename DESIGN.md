@@ -3356,6 +3356,10 @@ Components.
   `PrototypeShotsUITests.testTrackC1Boards`.
 - **Snapshots**: `DocumentDetailSheet` (paper, file, patch test with a reaction) and `KeepOnRecordPlaceRow` in
   `ClientDocumentsSnapshotTests`.
+- **Capture pass** (W4 finish): Documents' part titles showed their raw keys (the counted key had no number); they now
+  read "Waiting on the client · n" / "On file · n". The answer page's error said "Couldn't load this profile"; it now
+  says "Couldn't open the answers". **Differs from the canvas:** a kept file whose copy cannot be drawn shows its name
+  and Open under an empty preview; Documents' "didn't open" keeps the health wording the vault already had.
 <!-- track C1: end -->
 
 ### Track C2: Appointment, before the visit, Home, Alerts (W4)
