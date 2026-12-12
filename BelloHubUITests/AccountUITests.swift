@@ -30,7 +30,8 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["toast.action"].waitToExist(timeout: 5), "no Undo after a region change")
 
         // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
-        // Portuguese left with the region.
+        // Portuguese left with the region. The time-zone toast sits over the row's lower edge until it goes.
+        XCTAssertTrue(app.buttons["toast.action"].waitToVanish(timeout: 12), "the Undo toast stayed")
         app.tapButton("languageRegion.pageLanguagesRow")
         XCTAssertFalse(app.choiceRow("languageRegion.pageLanguage.pt-BR").isSelected)
         let german = app.choiceRow("languageRegion.pageLanguage.de")
