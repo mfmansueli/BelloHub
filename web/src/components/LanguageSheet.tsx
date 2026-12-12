@@ -17,8 +17,11 @@ export function LanguageChooser({ offered }: { offered: readonly LocaleId[] }): 
   return (
     <>
       <div class="lang-row">
-        <button type="button" class="lang-button" onClick={() => { setOpen(true); }} aria-label={t('lang.title')} aria-haspopup="dialog" data-testid="lang-open">
+        {/* The name is "Language" and the code it shows ("Language EN"): an aria-label without the shown code broke
+            label-in-name (WCAG 2.5.3; Lighthouse label-content-name-mismatch), so Voice Control could not say "EN". */}
+        <button type="button" class="lang-button" onClick={() => { setOpen(true); }} aria-haspopup="dialog" data-testid="lang-open">
           <Icon name="globe" />
+          <span class="sr-only">{t('lang.title')} </span>
           <span class="ltr">{shortLabel(locale)}</span>
         </button>
       </div>
