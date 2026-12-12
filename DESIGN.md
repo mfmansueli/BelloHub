@@ -3423,7 +3423,7 @@ Track E built the More canvas's settings (D322–D332):
 - **More**: one `SettingsItem` list in four groups (business, clients, messages, preferences) with one icon each; every row carries its status line (`SettingsSubtitles.status(of:)`, words in `SettingsStatusText`). The profile card (photo, name, "View account") opens Account; Lock now is alone in the last card; on the mist.
 - **Quick access** shows a subset of the same list with the same status lines.
 - **iPhone Calendar** (new, replaces Integrations): Show appointments switch (or a row to Settings), Hide names switch, live line with what an event reads.
-- **Privacy**: lock, Devices and key (K15: devices row → Devices K16 → one device K17; recovery key row → offer K11), "Where your data is" as text facts (iPhone, servers, sealed mailbox, photos), names in the calendar as a door, client data, advanced, legal.
+- **Privacy**: lock, Devices and key (K15: devices row → Devices K16 → one device K17; spare key row → offer K11), "Where your data is" as text facts (iPhone, servers, sealed mailbox, photos), names in the calendar as a door, client data, advanced, legal.
 - **Notifications**: icon tiles, daily summary time, Hold overnight, doors to Messages to send and iPhone Calendar, lock-screen footer.
 - **Messages to send settings**: each kind with icon and timing, live example while the reminder is on; the queue ends with a "When to suggest" door.
 - **Quick replies, Tags**: Add in the corner; editors save in the corner (`editorToolbar`); a tag nobody has says "No one yet".
