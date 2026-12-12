@@ -169,6 +169,11 @@ struct HomeCardsSnapshotTests {
             .state("not confirmed, at home, under way") { context in
                 Self.nextVisitCard(minutesFromNow: -10, context, status: .booked, isHomeVisit: true)
             }
+            .state("with the note for the visit (CV-NT12)") { context in
+                Self.nextVisitCard(minutesFromNow: 40, context, summary: BeforeVisitSummary(
+                    important: ImportantToKnow(allergies: ["Fragrance"], sensitivities: [], note: nil)
+                ), note: "Ask how the skin took the peel last time and whether the redness came back")
+            }
             .state("ten minutes before, with what to read") { context in
                 Self.nextVisitCard(minutesFromNow: 10, context, summary: BeforeVisitSummary(
                     important: ImportantToKnow(
@@ -185,7 +190,7 @@ struct HomeCardsSnapshotTests {
     /// A visit of Ana Costa, so many minutes from now.
     static func nextVisitCard(
         minutesFromNow: Int, _ context: SnapshotContext, status: AppointmentStatus = .confirmed,
-        isHomeVisit: Bool = false, summary: BeforeVisitSummary? = nil
+        isHomeVisit: Bool = false, summary: BeforeVisitSummary? = nil, note: String? = nil
     ) -> some View {
         let client = makeClient(name: "Ana Costa")
         let start = TestClock.now.addingTimeInterval(TimeInterval(minutesFromNow * 60))
@@ -194,6 +199,7 @@ struct HomeCardsSnapshotTests {
             status: status, createdAt: TestClock.now
         )
         if isHomeVisit { visit.atClientHome = true }
+        visit.privateNote = note
         let digest = AgendaDigest.make(
             AgendaDigest.Input(
                 appointments: [visit], clients: [client], services: [], blocks: [], availability: makeAvailability(),

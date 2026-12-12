@@ -52,8 +52,8 @@ struct AppointmentBeforeYouStart: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            SectionHeader("beforeVisit.care.title", placement: .inline)
+        // Its own container around the card's, so both identifiers stay.
+        VStack(alignment: .leading, spacing: 0) {
             BeforeVisitCareCard(
                 care: care, client: visit.client, formatters: formatters, identifierPrefix: "appointment",
                 showsHealth: isAhead && checklist != nil, onSigned: actions.onSigned,
@@ -65,7 +65,7 @@ struct AppointmentBeforeYouStart: View {
                 checks: isAhead ? checklist.map(BeforeVisitChecks.make) ?? [] : [],
                 serviceName: visit.appointment.serviceName, onRecordCheck: actions.onRecordCheck,
                 showsUpToDate: isAhead && checklist != nil,
-                hasExtra: showsReminder || showsPhotoReminder || isConsentWaiting
+                hasExtra: showsReminder || showsPhotoReminder || isConsentWaiting, title: "beforeVisit.care.title"
             ) {
                 if showsReminder { reminderRow }
                 if showsPhotoReminder { photoRow }

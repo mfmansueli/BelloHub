@@ -177,6 +177,18 @@ struct AppointmentSnapshotTests {
             .sweep()
     }
 
+    @Test("The health form notice (A30, D313) fits in every language, theme, text size and width")
+    func healthFormNotice() async {
+        await ComponentSnapshot("HealthFormNotice")
+            .state("a new client's record") { context in
+                HealthFormNotice(
+                    clientID: makeID(900), firstName: "Maria Aparecida", identifierPrefix: "clientProfile", onDone: {}
+                )
+                .environment(\.locale, context.locale)
+            }
+            .sweep()
+    }
+
     private static func makeConsentForm() -> CustomForm {
         CustomForm(
             formID: makeID(801), version: 2, title: "Consentimento de limpeza de pele profunda",

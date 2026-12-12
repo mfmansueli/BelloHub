@@ -33,6 +33,9 @@ struct BeforeVisitCareCard<Extra: View>: View {
     var showsUpToDate = false
     /// The screen's own rows in `extra` have something to say, so the card shows for them alone.
     var hasExtra = false
+    /// The section's heading over the card ("Before you start"); it shows and hides with the card, so a visit with
+    /// nothing to say has no heading with nothing under it.
+    var title: LocalizedStringKey?
     @ViewBuilder var extra: Extra
 
     @State private var signHere: ClientModeRequest?
@@ -76,24 +79,9 @@ struct BeforeVisitCareCard<Extra: View>: View {
 
     var body: some View {
         if showsCard {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
-                    if let about {
-                        BeforeVisitAboutParts(about: about, formatters: formatters, identifierPrefix: identifierPrefix)
-                    }
-                    if let healthSteps { healthRow(healthSteps) }
-                    ForEach(consents) { consent in consentRow(consent) }
-                    ForEach(checks) { check in
-                        BeforeVisitCheckRow(
-                            check: check, serviceName: serviceName, formatters: formatters, now: about?.now ?? Date(),
-                            identifierPrefix: identifierPrefix, onRecord: onRecordCheck
-                        )
-                    }
-                    if isUpToDate { upToDateRow }
-                    extra
-                }
-                FooterNote(text: "beforeVisit.footer", icon: .info)
-                    .padding(.horizontal, Spacing.xs)
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                if let title { SectionHeader(title, placement: .inline) }
+                card
             }
             .clientMode($signHere) { saved in if saved { onSigned() } }
             .belloSheet(item: $sending) { send in sheet(send) }
@@ -101,6 +89,28 @@ struct BeforeVisitCareCard<Extra: View>: View {
             // A container, so the buttons inside keep their own identifiers.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("\(identifierPrefix).care")
+        }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+                if let about {
+                    BeforeVisitAboutParts(about: about, formatters: formatters, identifierPrefix: identifierPrefix)
+                }
+                if let healthSteps { healthRow(healthSteps) }
+                ForEach(consents) { consent in consentRow(consent) }
+                ForEach(checks) { check in
+                    BeforeVisitCheckRow(
+                        check: check, serviceName: serviceName, formatters: formatters, now: about?.now ?? Date(),
+                        identifierPrefix: identifierPrefix, onRecord: onRecordCheck
+                    )
+                }
+                if isUpToDate { upToDateRow }
+                extra
+            }
+            FooterNote(text: "beforeVisit.footer", icon: .info)
+                .padding(.horizontal, Spacing.xs)
         }
     }
 
