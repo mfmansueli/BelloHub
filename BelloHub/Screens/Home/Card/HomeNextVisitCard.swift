@@ -54,7 +54,8 @@ struct HomeNextVisitCard: View {
             .rotorStop(HomeRotorEntries.stopID(appointment.id))
             if let summary {
                 HomeNextVisitSummary(
-                    appointmentID: appointment.id, summary: summary, showsLastTime: moment.showsLastTime,
+                    appointmentID: appointment.id, summary: summary, note: appointment.privateNote,
+                    showsLastTime: moment.showsLastTime,
                     isOnHero: isOnHero, formatters: formatters
                 )
             }

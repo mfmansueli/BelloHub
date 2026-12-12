@@ -45,10 +45,10 @@ final class ClientKitReviewUITests: XCTestCase {
                 save(app, "visit-header-\(mode)-\(locale)")
 
                 app.buttons["visitForm.navClient"].tap()
-                _ = app.element("aboutClient.sheet").waitToExist(timeout: 10)
+                _ = app.element("clientRecordSheet.close").waitToExist(timeout: 10)
                 save(app, "visit-record-\(mode)-\(locale)")
-                if app.buttons["aboutClient.close"].waitToExist(timeout: 3) {
-                    app.buttons["aboutClient.close"].tap()
+                if app.buttons["clientRecordSheet.close"].waitToExist(timeout: 3) {
+                    app.buttons["clientRecordSheet.close"].tap()
                 }
 
                 let add = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch

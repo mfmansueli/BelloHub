@@ -29,11 +29,32 @@ final class BeforeVisitUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(first), "no first visit on Home")
         app.bringIntoView(first)
         first.tap()
-        XCTAssertTrue(app.element("appointment.beforeVisit.firstTime").waitToExist(timeout: 10), "no first-time card")
+        // F13: one card, Before you start; a first visit has nothing to read yet, so it leads with what to ask.
+        XCTAssertTrue(app.element("appointment.beforeYouStart").waitToExist(timeout: 10), "no Before you start")
+        XCTAssertFalse(app.element("appointment.beforeVisit.important").exists, "an empty Important to know")
         // She has not confirmed yet, so the pill says that; a confirmed first visit has no pill (AppointmentChips).
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].exists, "the visit does not say how it stands")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["appointment.healthLink"]), "no way into Health and consents")
-        XCTAssertFalse(app.element("preVisit.line.healthForm").exists, "the health form is offered twice")
+        XCTAssertFalse(app.element("appointment.healthFormNext").exists, "the health form is offered twice")
+    }
+
+    /// F13, CV-AN1, CV-NT12 (D310, D315): the note for the visit is in Before you start, with "Written by the client"
+    /// when she wrote it on the booking page, and Home's summary of the next visit carries the professional's own note.
+    func testTheNoteForTheVisitIsReadBeforeIt() {
+        let app = XCUIApplication.launchedForUITests(
+            locale: "pt-BR", arguments: XCUIApplication.boardArguments("plain", ["-uiBeforeYouStart"])
+        )
+        let note = app.element("home.next.note")
+        XCTAssertTrue(note.waitToExist(timeout: 15), "no note on Home's summary")
+        XCTAssertTrue(note.label.contains("peeling"), note.label)
+        let first = app.buttons["home.visit.\(XCUIApplication.BoardSeed.renataVisit)"]
+        XCTAssertTrue(app.scrollUntilExists(first), "no first visit on Home")
+        app.bringIntoView(first)
+        first.tap()
+        let visitNote = app.element("appointment.beforeVisit.note")
+        XCTAssertTrue(visitNote.waitToExist(timeout: 10) || app.scrollUntilExists(visitNote), "no note in the card")
+        XCTAssertTrue(visitNote.label.contains("primeira vez"), visitNote.label)
+        XCTAssertTrue(app.element("appointment.care.health").exists, "a first visit does not ask for the health form")
     }
 
     /// P8 (F13, D247): the appointment shows the consent her service suggests under Before you start, with Sign here

@@ -7,9 +7,10 @@ import SwiftUI
 
 /// A check-in a client sent after her visit: who and which visit, how she feels, her note and her photo. Bello Hub
 /// only shows what she wrote and never judges it. When the phone knows whose it is, the row leads to the next step:
-/// for a reaction or some irritation, the reaction note in her record and a check visit first; always a message and
-/// her record. Without a client, she chooses her. "Mark as handled" asks first (FT-10): with a client, keep the note
-/// and the photo in the record or delete them; without one, delete them. Nothing a client sent goes without a word.
+/// for some irritation, the reaction note in her record and a check visit first; for "I want to talk to you" her chat,
+/// as the one step (D281, D312); always a message and her record. Without a client, she chooses her. "Mark as
+/// handled" asks first (FT-10): with a client, keep the note and the photo in the record or delete them; without one,
+/// delete them. Nothing a client sent goes without a word.
 struct MailboxCheckinRow: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
@@ -43,7 +44,12 @@ struct MailboxCheckinRow: View {
         id: String, feeling: MailboxAlerts.Feeling, who: MailboxAlerts.Who?, likely: MailboxAlerts.Who?
     ) -> some View {
         if let who {
-            if feeling.needsAttention {
+            if feeling.asksToTalk {
+                // D281, D312: she asked to talk, so her chat is the one next step, said first and in full.
+                Button { onAction(.message(clientID: who.clientID)) } label: { Text(messageTitle(who)) }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("alerts.mailbox.\(id).talk")
+            } else if feeling.needsAttention {
                 Button {
                     onAction(.logReaction(clientID: who.clientID, appointmentID: who.appointmentID, checkinID: id))
                 } label: { Text("alerts.mailbox.checkin.logReaction") }
@@ -55,16 +61,16 @@ struct MailboxCheckinRow: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("alerts.mailbox.\(id).bookCheck")
             }
-            MailboxButtonPair {
-                Button { onAction(.message(clientID: who.clientID)) } label: { Text(messageTitle(who)) }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("alerts.mailbox.\(id).message")
-            } trailing: {
-                NavigationLink(value: AgendaRoute.clientRecord(clientID: who.clientID)) {
-                    Text("alerts.mailbox.openRecord")
+            if feeling.asksToTalk {
+                openRecordLink(id: id, who: who)
+            } else {
+                MailboxButtonPair {
+                    Button { onAction(.message(clientID: who.clientID)) } label: { Text(messageTitle(who)) }
+                        .buttonStyle(.belloTertiary)
+                        .accessibilityIdentifier("alerts.mailbox.\(id).message")
+                } trailing: {
+                    openRecordLink(id: id, who: who)
                 }
-                .buttonStyle(.belloTertiary)
-                .accessibilityIdentifier("alerts.mailbox.\(id).openRecord")
             }
         } else if let likely {
             MailboxLikelyClient(itemID: id, likely: likely, isForm: false, onAction: onAction)
@@ -76,6 +82,14 @@ struct MailboxCheckinRow: View {
             .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
         }
         handledButton(id: id, who: who)
+    }
+
+    private func openRecordLink(id: String, who: MailboxAlerts.Who) -> some View {
+        NavigationLink(value: AgendaRoute.clientRecord(clientID: who.clientID)) {
+            Text("alerts.mailbox.openRecord")
+        }
+        .buttonStyle(.belloTertiary)
+        .accessibilityIdentifier("alerts.mailbox.\(id).openRecord")
     }
 
     /// "Mark as handled" asks first: keep it in the record, or delete it (FT-10).
@@ -148,7 +162,7 @@ struct MailboxCheckinRow: View {
 
     /// The option the client tapped, in the check-in page's own words (JOURNEY-12).
     private func feelingText(_ feeling: MailboxAlerts.Feeling) -> String {
-        feeling.title.resolved(in: locale)
+        feeling.cardTitle.resolved(in: locale)
     }
 
     /// Her note as she wrote it, in quotes.

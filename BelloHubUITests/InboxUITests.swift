@@ -43,7 +43,7 @@ final class InboxUITests: XCTestCase {
     }
 
     /// A30 (D237): once a new client's request is accepted and her visit is on the iPhone, the next step is
-    /// "Send health form": Send opens her message with the form, and Later puts the suggestion away.
+    /// "Send health form": Send opens the one Send sheet with the form ticked (D313), and the step is done.
     func testAcceptingANewClientOffersTheHealthForm() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.request.req-ana")
@@ -54,15 +54,12 @@ final class InboxUITests: XCTestCase {
         let send = app.buttons["bookingRequest.healthFormNext.send"]
         XCTAssertTrue(send.waitToExist(timeout: 10), "no Send health form for a new client")
         app.bringIntoView(send)
+        XCTAssertTrue(app.buttons["bookingRequest.healthFormNext.later"].exists, "no Later")
         send.tap()
-        XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "Send did not open her message")
-        app.tapButton("clientMessage.closeButton")
-
-        let later = app.buttons["bookingRequest.healthFormNext.later"]
-        XCTAssertTrue(later.waitToExist(timeout: 5), "the suggestion left after Send was closed")
-        app.bringIntoView(later)
-        later.tap()
-        XCTAssertTrue(app.waitUntilGone(send), "Later did not put the suggestion away")
+        // D313: the one Send sheet with the health form ticked (CV-TP2); once it closes the step is done.
+        XCTAssertTrue(app.buttons["formSend.closeButton"].waitToExist(timeout: 10), "Send did not open the Send sheet")
+        app.tapButton("formSend.closeButton")
+        XCTAssertTrue(app.waitUntilGone(send), "the suggestion stayed after Send")
     }
 
     /// verify-fallback: a request made with "Confirm on WhatsApp" carries the "Not verified" badge with its reference,

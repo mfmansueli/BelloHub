@@ -5,15 +5,15 @@
 
 import SwiftUI
 
-/// The rest of what the visit holds: the add-ons, the guests, her private note and, for a cancelled visit, her private
-/// reason (both encrypted at rest). Nothing shows when the visit has none of them.
+/// The rest of what the visit holds: the add-ons, the guests and, for a cancelled visit, her private reason (encrypted
+/// at rest). The note for the visit is read in "Before you start" (D310), never twice. Nothing shows when the visit has
+/// none of them.
 struct AppointmentExtrasCard: View {
     let appointment: Appointment
     let formatters: Formatters
 
     private var hasContent: Bool {
-        !appointment.addOns.isEmpty || appointment.numberOfGuests > 0 || !(appointment.privateNote ?? "").isEmpty
-            || reason != nil
+        !appointment.addOns.isEmpty || appointment.numberOfGuests > 0 || reason != nil
     }
 
     private var reason: String? {
@@ -31,18 +31,6 @@ struct AppointmentExtrasCard: View {
                 }
                 if appointment.numberOfGuests > 0 {
                     guestLine
-                }
-                if let note = appointment.privateNote, !note.isEmpty {
-                    VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Label { Text("appointment.note.title") } icon: { Image(icon: .lock) }
-                            .font(Typography.metaStrong)
-                            .foregroundStyle(Palette.ink2)
-                        Text(verbatim: note)
-                            .font(Typography.body)
-                            .foregroundStyle(Palette.ink)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("appointment.privateNote")
                 }
                 if let reason {
                     VStack(alignment: .leading, spacing: Spacing.xs) {

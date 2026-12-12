@@ -17,12 +17,12 @@ struct ClientMessageContentView: View {
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil,
+        setup: BookingSetupService, messages: MessageService,
         onlineBooking: (any OnlineBookingSwitching)? = nil
     ) {
         _viewModel = State(initialValue: ClientMessageViewModel(
             request: request, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages, links: links, onlineBooking: onlineBooking
+            messages: messages, onlineBooking: onlineBooking
         ))
     }
 
@@ -100,21 +100,17 @@ struct ClientMessageContentView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("clientMessage.summary")
-                if viewModel.hasNoFormLink {
-                    noFormLink
-                } else {
-                    if !viewModel.hasNumber {
-                        ScreenIntro("clientMessage.subtitle.noNumber")
-                            .accessibilityIdentifier("clientMessage.subtitle")
-                    }
-                    if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
-                    if !viewModel.replies.isEmpty { replies }
-                    BelloNoteField(
-                        title: Text("clientMessage.draft.label"), text: $viewModel.draft,
-                        identifier: "clientMessage.draft"
-                    )
-                    outcome
+                if !viewModel.hasNumber {
+                    ScreenIntro("clientMessage.subtitle.noNumber")
+                        .accessibilityIdentifier("clientMessage.subtitle")
                 }
+                if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
+                if !viewModel.replies.isEmpty { replies }
+                BelloNoteField(
+                    title: Text("clientMessage.draft.label"), text: $viewModel.draft,
+                    identifier: "clientMessage.draft"
+                )
+                outcome
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -122,7 +118,7 @@ struct ClientMessageContentView: View {
         .accessibilityIdentifier("clientMessage.form")
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            if !viewModel.hasNoFormLink { openButton.motionBar() }
+            openButton.motionBar()
         }
     }
 
@@ -168,17 +164,6 @@ struct ClientMessageContentView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientMessage.paused")
-    }
-
-    /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
-    /// paper form at the visit, kept on the record's Documents (D60, D173).
-    private var noFormLink: some View {
-        // D125: it explains a missing option, so a status line, not a card.
-        StatusLine(
-            title: Text("clientMessage.healthForm.noLink.title"), text: Text("clientMessage.healthForm.noLink.message"),
-            icon: .info
-        )
-        .accessibilityIdentifier("clientMessage.healthForm.noLink")
     }
 
     @ViewBuilder

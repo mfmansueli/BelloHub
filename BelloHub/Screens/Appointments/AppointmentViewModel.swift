@@ -24,7 +24,8 @@ final class AppointmentViewModel {
     private(set) var isMissing = false
     private(set) var errorMessage: String?
     /// A change could not be saved; the screen says so and the visit is as it was.
-    private(set) var actionErrorMessage: String?
+    /// CV-AN4: the action that did not save, said in one notice with Try again (never a system alert).
+    private(set) var failedAction: AppointmentFailedAction?
     private(set) var isWorking = false
     /// This appointment's record, if one was made (matched by `appointmentID` only).
     private(set) var record: TreatmentRecord?
@@ -137,7 +138,7 @@ final class AppointmentViewModel {
         isLoading = true
         isMissing = false
         errorMessage = nil
-        actionErrorMessage = nil
+        failedAction = nil
     }
 
     // MARK: - Actions
@@ -164,13 +165,13 @@ final class AppointmentViewModel {
         do {
             let changed = try await appointments.complete(id: appointmentID, now: now())
             self.visit = VisitContext(appointment: changed, client: visit.client)
-            actionErrorMessage = nil
+            failedAction = nil
             // Closing the booking never requires a record; she is only offered to write it now. With one, the chip
             // and the undo link show it in place: VoiceOver hears it (W13).
             offersToRegister = record == nil
             if record != nil { toasts.announce(AgendaToast.markedCompleted, haptic: true) }
         } catch {
-            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+            failedAction = .complete
         }
     }
 
@@ -195,12 +196,12 @@ final class AppointmentViewModel {
             let changed = try await appointments.reopen(id: appointmentID, now: now())
             self.visit = VisitContext(appointment: changed, client: visit.client)
             offersToRegister = false
-            actionErrorMessage = nil
+            failedAction = nil
             announceReopened(from: visit.appointment)
         } catch AppointmentTransitions.Refusal.closed {
             toasts.show(AgendaToast.undoTooLate, kind: .problem)
         } catch {
-            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+            failedAction = .reopen
         }
     }
 
@@ -220,10 +221,10 @@ final class AppointmentViewModel {
             do {
                 let changed = try await appointments.markReminderSentByHer(id: appointmentID, now: now())
                 if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
-                actionErrorMessage = nil
+                failedAction = nil
                 toasts.announce(AgendaToast.markedSent, haptic: true)
             } catch {
-                actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+                failedAction = .reminderSent
             }
         }
     }
@@ -238,10 +239,10 @@ final class AppointmentViewModel {
         do {
             let changed = try await appointments.markClientConfirmed(id: appointmentID, now: now())
             if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
-            actionErrorMessage = nil
+            failedAction = nil
             toasts.announce(AgendaToast.markedConfirmed, haptic: true)
         } catch {
-            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+            failedAction = .confirmed
         }
     }
 
@@ -258,16 +259,12 @@ final class AppointmentViewModel {
                 kept.moveRefusal = nil
                 self.visit = VisitContext(appointment: kept, client: visit.client)
             }
-            actionErrorMessage = nil
+            failedAction = nil
             // The notice leaves the screen: the pill says what stayed (W18).
             toasts.show(AgendaToast.keptTime)
         } catch {
-            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+            failedAction = .keepTime
         }
-    }
-
-    func dismissActionError() {
-        actionErrorMessage = nil
     }
 
     // MARK: - Private
@@ -330,9 +327,21 @@ final class AppointmentViewModel {
     }
 }
 
-// MARK: - Calling
+// MARK: - Try again and calling
 
 extension AppointmentViewModel {
+    /// "Try again" on the notice: the same action once more.
+    func retryFailedAction() {
+        guard let failedAction else { return }
+        switch failedAction {
+        case .complete: complete()
+        case .reopen: reopen()
+        case .reminderSent: markReminderSent()
+        case .confirmed: markClientConfirmed()
+        case .keepTime: keepCurrentTime()
+        }
+    }
+
     /// D176: the reminder was not sent in time; Call is the quickest way left before the visit.
     func callClient() {
         guard let number = visit?.client.phoneE164 else { return }

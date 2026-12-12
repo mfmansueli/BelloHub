@@ -49,7 +49,7 @@ struct AppointmentViewModelTests {
 
         await model.completeAsync()
 
-        #expect(model.actionErrorMessage == nil)
+        #expect(model.failedAction == nil)
         #expect(model.visit?.appointment.status == .completed)
         #expect(try await store.visit(visit.id)?.status == .completed)
         #expect(model.layout?.primary == .registerVisit)
@@ -67,7 +67,7 @@ struct AppointmentViewModelTests {
 
         await model.reopenAsync()
 
-        #expect(model.actionErrorMessage == nil)
+        #expect(model.failedAction == nil)
         // W15: the chip shows it; VoiceOver hears it, no pill.
         #expect(toasts.current == nil)
         #expect(toasts.lastLine == AgendaToast.reopened)
@@ -93,7 +93,7 @@ struct AppointmentViewModelTests {
         await model.reopenAsync()
 
         // W15: a problem toast takes the alert's place.
-        #expect(model.actionErrorMessage == nil)
+        #expect(model.failedAction == nil)
         #expect(toasts.current?.kind == .problem)
         #expect(toasts.current?.message == AgendaToast.undoTooLate)
         #expect(try await store.visit(visit.id)?.status == .completed)

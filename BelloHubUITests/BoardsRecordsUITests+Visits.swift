@@ -12,8 +12,8 @@ extension BoardsRecordsUITests {
         walkForm { screen in
             board("10B", screen, "visitForm.navClient")
             screen.tap("visitForm.navClient")
-            board("10H", screen, "aboutClient.sheet")
-            screen.tap("aboutClient.close")
+            board("10H", screen, "clientRecordSheet.close")
+            screen.tap("clientRecordSheet.close")
             screen.app.typeNotes("Pele mais calma")
             // D172: the save shows for a moment as a pill under the bar (held here by -uiToastHold).
             let saved = screen.app.staticTexts.matching(NSPredicate(

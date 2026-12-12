@@ -462,7 +462,7 @@ version of them.
 |---|---|---|
 | `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which `BeforeVisitSummary` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in the export of a record; the visit form shows the client in its bar since D172 (`ClientBarHeader`) |
 | `ClientBarHeader` | `Screens/Shared/Client` | The client in a system bar (D172, D175): her 24 pt face and name (`ClientBarName`), and under them her allergies and sensitivities in `coralText` with the alert mark, one line cut at the end (`ImportantToKnow.alert`); no allergy, only the name. One button: VoiceOver reads the whole alert and a hint, the Large Content Viewer shows it, text stops growing at xxxLarge so the bar keeps its height. The register screen shows it from the start (`visitForm.navClient`), the client record once the top has folded (`clientRecord.navClient`); a touch opens About |
-| `BeforeVisitCard`, `BeforeVisitPart` | `Screens/Shared/Client/BeforeVisit` | What to read before a visit (W8), from one rule (`Models/Record/BeforeVisitSummary`): Important (allergies and sensitivities, always whole, attention tone), Remember (two lines, the newest dated first, then "See N more in About"), Last time (three lines at most). The appointment and `AboutClientSheet` draw it; Home says it in the next visit's summary (`HomeNextVisitSummary`, D162) and the record in its notices (`ClientCoverNotices`, D161). Nothing shows while the app is locked. In the visit form the client in the bar (`ClientBarHeader`, D172) opens `AboutClientSheet`, read only, over the form, so the draft stays |
+| `BeforeVisitCareCard`, `BeforeVisitPart`, `BeforeVisitCheckRow`, `HealthFormNotice` | `Screens/Shared/BeforeVisit` | "Before you start" (F13, D310): one card. What to read first, from one rule (`Models/Record/BeforeVisitSummary`): Important (allergies and sensitivities, always whole, the allergy in the attention tone, "See all" opens her record), Remember, the note for this visit ("Written by the client" when she wrote it), Last time ("Note that day" when nothing was written); then only what may be missing, each with its steps side by side (`FittingRow(fillsWidth: false)`, #16): the health form (Send / Fill in here, or Ask by link / Update here once due), the consents that need her (Sign here / Send), the checks that ask for her (`BeforeVisitChecks`: a contraindication match, a patch test missing, watched, not noted or with a reaction; amber words); the screen's own rows (`extra`: the reminder, the photo reminder, a consent waiting); "Up to date" when nothing asks (CV-AN3); the footer line. Rules in `BeforeVisitCardRules` (pure). Home says it short in the next visit's summary (`HomeNextVisitSummary`: the allergy, what to remember, the note, D315). `HealthFormNotice` is the health form step on the record's cover (one notice at a time, `CoverNoticeOrder`, D313) and on an accepted booking request. In the visit form the client in the bar (`ClientBarHeader`, D172) opens her record on Info over the form (`ClientRecordSheet`), so the draft stays |
 | `LeftToRightText` | `DesignSystem/Components` | A phone or an address she can select and copy: left to right in Arabic too, with no hidden marks in the text. Used in the client's About |
 | `NewRecordFieldSheet` (`.newRecordField`) | `Screens/Shared/RecordFields` | The one new-field sheet. The door (More, the record, the visit form, a form question) fixes the place, about the client or each visit, which `FieldPlaceNotice` says before anything is typed; it stays open, with what she typed, until the save is confirmed (busy, error, ask before leaving), then hands the field back |
 | `RememberAlwaysCard`, `RememberAlwaysSheet`, `KeepOnRecordSheet` (D307: one "Keep on record" sheet from a health form, her forms and a visit) | `Screens/Shared/RememberAlways` | "Always remember about <client>?", optional, after a visit (D163): one line with the first suggestion and Remember; "Other answers" opens the others and her own words (`RememberCandidates`; never what About already says). One tap keeps a line dated on the visit day, with Undo. A failed save says that the visit is saved and the line is not. A visit that could not be read says so, with Try again (`rememberAlways.unreadable`). Same content in the visit details menu, in a sheet |
@@ -824,9 +824,9 @@ Models moved for the rules fixture: `OpenTimes` (Models/Agenda) and `SlotPreview
 (Models/Booking). `Appointment.noteByClient` (D278, sealed with `privateNote`) is the decision-8 flag; track D sets it
 on the accept path.
 
-**Frozen until the closing renames (W2):** the public entry types `HealthFormAnswerView` (renamed `ClientAnswerView` in W4 C1), `AboutClientSheet`,
-`NoShowPolicyView` and `BeforeVisitCareCard`'s API keep their names and initializers while the tracks work; C1, C2
-and A rename or remove them in their own closing.
+**Frozen until the closing renames (W2):** `HealthFormAnswerView` is renamed `ClientAnswerView` (W4 C1) and `AboutClientSheet` is gone (C2, D310).
+`NoShowPolicyView` and `BeforeVisitCareCard`'s paperwork-only initializer (Register's `VisitSignHereCard`) keep their names and
+initializers until the W5 closing renames (D333).
 
 **`.alert(` sites (rule 25):** naming alerts stay native (new category, rename category, new tag). Failure alerts
 become `FailureNotice`: Alerts (attach, keep check-in) and the unproven-bookings card, the appointment and Edit
@@ -2151,11 +2151,12 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   lines in the region's order, her directions in `ink2`, one combined element (`appointment.visitAddress`), and a
   native `Menu` "Open in Maps" (`belloSecondary`, `appointment.visitAddress.openMaps`) with Apple Maps and, when
   installed, Google Maps and Waze (`appointment.visitAddress.map.<app>`).
-- **Health form next step (A30, D237).** `HealthFormNextStepCard` (`Screens/Shared/FormLink`): "Next step" in
-  `metaStrong`/`ink2`, "Send the health form so {name} can answer before the visit.", then "Send health form"
-  (`belloSecondary`, `document` icon) and "Later" (`belloTertiary`) in a `FittingRow`. On 2.10 right under the
-  client and its notices, Send as `belloPrimary` (the answer bar is gone), once a new client's request is accepted (`bookingRequest.healthFormNext.*`), and on a just-saved client's record
-  under the cover actions (`clientProfile.healthFormNext.*`). Send opens the message sheet's health form.
+- **Health form next step (A30, D237, D313).** `HealthFormNotice` (`Screens/Shared/BeforeVisit`): the forms tile,
+  "Health form", "Send the health form so {name} can answer before the visit.", then "Send" (`belloLink`) and "Later"
+  (`belloQuietLink`) side by side in a `FittingRow`. Send opens the one Send sheet with the health form ticked
+  (`FormSendSheet`, CV-TP2). On a just-saved client's record it is the one notice under the allergy (`CoverNoticeOrder`:
+  the form, then what is new, then a new photo; `clientProfile.healthFormNext.*`), and once a new client's request is
+  accepted (`bookingRequest.healthFormNext.*`).
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.
@@ -2391,10 +2392,11 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   Message, Late (Completed once the visit has started), Reschedule (Book). Long words go on two or three lines under their circle (`RoundAction.words`); where a
   whole word is wider than its place (German) they stand one per line. Once the top is off the screen the bar
   holds her face and name (`ClientBarName`, as C8). Then the booking's notices one at a time
-  (`AppointmentNotice` + `NoticeStack`), what to read (`BeforeVisitCard`), and "Before you start" as a line of dots while
-  the visit holds its time (`AppointmentReadyLine`): the reminder with its links (teal), the photo reminder and the
-  signed consent (violet), each check with its step (`PreVisitLines`; amber words, sign and dot ask for her, gray only says; no line for a
-  service that asks for no patch test). Then the extras and one card (`AppointmentMoreSection`): no-show history, Health
+  (`AppointmentNotice` + `NoticeStack`), and "Before you start" (`AppointmentBeforeYouStart` over `BeforeVisitCareCard`,
+  D310): what to read, the note for this visit, then only what is missing with its steps, the checks, the reminder
+  with its links and the photo reminder while the visit holds its time; "Up to date" when nothing asks. A failed Done,
+  Reopen, Reminder sent, She confirmed or Keep the time shows a level-3 notice on top with Try again (`ErrorNotice`,
+  `AppointmentFailedAction`, D311). Then the extras and one card (`AppointmentMoreSection`): no-show history, Health
   and consents, the safe actions that are not round; No-show and Cancel last as red words. At the accessibility sizes
   the top is one plain line and the round actions come after what to read (13J). "Mark as completed" never finalizes a
   record; with nothing written it asks "Register now" or "Later" next to what she tapped.

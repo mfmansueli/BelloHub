@@ -8,9 +8,9 @@ import SwiftUI
 import Testing
 
 /// The appointment screen's parts (D127, D166) in every snapshot cell (`ComponentSnapshot`): the header with its chips
-/// and plan chip, the round actions, the pinned step, the line of getting ready (the reminder, the photo reminder, the
-/// checks with their steps, a signed consent), the last visit with what she wrote, the rows at the end, and the share
-/// fallback row, with long names and words.
+/// and plan chip, the round actions, the pinned step, the one "Before you start" card (what to read, the note for this
+/// visit, the health form, the consent, the checks and the reminder), the rows at the end, and the share fallback row,
+/// with long names and words.
 @MainActor
 @Suite("Appointment snapshots")
 struct AppointmentSnapshotTests {
@@ -31,18 +31,6 @@ struct AppointmentSnapshotTests {
             planID: UUID(), name: "Skin barrier repair", intervalWeeks: 2,
             progress: SessionPlanProgress(totalSessions: 6, completedSessions: 2, bookedSessions: 1, steps: []),
             isThisVisitsPlan: true, thisVisitsSession: 3
-        )
-    }
-
-    private static func makeChecklist(_ visit: Appointment, consents: [ConsentRecord] = []) -> PreVisitChecklist {
-        let service = Service(
-            name: visit.serviceName, durationMinutes: 90, remindBeforeAfterPhotos: true, requiresPatchTest: true
-        )
-        return PreVisitChecklist.make(
-            PreVisitChecklist.Input(
-                client: makeClient(), appointment: visit, service: service, consents: consents
-            ),
-            now: TestClock.now, calendar: TestClock.calendar()
         )
     }
 
@@ -140,64 +128,92 @@ struct AppointmentSnapshotTests {
         .environment(\.locale, context.locale)
     }
 
-    @Test("The line of getting ready fits in every language, theme, text size and width")
-    func readyLine() async {
+    @Test("Before you start (F13, CV-AN1-AN3) fits in every language, theme, text size and width")
+    func beforeYouStart() async {
         let visit = Self.makeVisit()
-        await ComponentSnapshot("AppointmentReadyLine")
-            .state("reminder waiting, photo reminder, checks with steps") { context in
-                Self.ready(
-                    visit, reminder: .waiting(.conversationOpened(at: TestClock.days(-2))),
-                    checklist: Self.makeChecklist(visit), sendsForm: true, context
-                )
-            }
-            .state("a first visit: the form is offered above") { context in
-                Self.ready(
-                    visit, reminder: .confirmed(at: TestClock.days(-1)),
-                    checklist: Self.makeChecklist(visit, consents: [makeConsent()]), sendsForm: false, context
-                )
-            }
-            .sweep()
-    }
-
-    private static func ready(
-        _ visit: Appointment, reminder: AppointmentReminder, checklist: PreVisitChecklist, sendsForm: Bool,
-        _ context: SnapshotContext
-    ) -> some View {
-        AppointmentReadyLine(
-            reminder: reminder, checklist: checklist, serviceName: visit.serviceName, showsPhotoReminder: sendsForm,
-            formatters: context.formatters, now: TestClock.now,
-            actions: AppointmentReadyLine.Actions(onSendHealthForm: sendsForm ? {} : nil), showsHealthForm: sendsForm
-        )
-        .environment(\.locale, context.locale)
-    }
-
-    @Test("What to read before a visit fits in every language, theme, text size and width")
-    func beforeVisit() async {
-        let visit = Self.makeLastVisit()
-        let full = BeforeVisitSummary(
+        let last = Self.makeLastVisit()
+        let returning = BeforeVisitSummary(
             important: ImportantToKnow(
                 allergies: ["Fragrance", "Latex"], sensitivities: ["Acids over 20%"], note: "Start with warm water."
             ),
             remember: ["Extraction on the T zone only", "Prefers late afternoon", "Quiet room"],
-            last: visit.map { [.written($0)] } ?? []
+            last: last.map { [.written($0)] } ?? []
         )
         let unwritten = BeforeVisitSummary(
-            important: .nothing, last: [.unwritten(Self.makeVisit())] + (visit.map { [.written($0)] } ?? [])
+            important: .nothing, last: [.unwritten(Self.makeVisit())] + (last.map { [.written($0)] } ?? [])
         )
-        await ComponentSnapshot("BeforeVisitCard")
-            .state("everything, with more in About") { context in Self.beforeVisitSection(full, context) }
-            .state("first time, nothing noted") { context in
-                Self.beforeVisitSection(BeforeVisitSummary(important: .nothing), context)
+        let consent = Self.makeConsentForm()
+        await ComponentSnapshot("BeforeVisitCareCard")
+            .state("AN1 first visit: the client's note, form and consent missing") { context in
+                Self.card(
+                    BeforeVisitCare(health: .missing, consents: [
+                        BeforeVisitCare.Consent(form: consent, state: .unsigned, isSuggested: true)
+                    ]),
+                    about: BeforeVisitAbout(
+                        summary: BeforeVisitSummary(important: .nothing),
+                        note: "Tenho pele sensível e é minha primeira vez", noteByClient: true, now: TestClock.now
+                    ), context
+                )
             }
-            .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
+            .state("AN2 returning: time to update, the text changed, a patch test to record") { context in
+                Self.card(
+                    BeforeVisitCare(health: .update(answeredAt: TestClock.days(-200)), consents: [
+                        BeforeVisitCare.Consent(
+                            form: consent, state: .newVersion(signedVersion: 1, signedAt: TestClock.days(-90)),
+                            isSuggested: true
+                        )
+                    ]),
+                    about: BeforeVisitAbout(summary: returning, now: TestClock.now, onOpenAbout: {}),
+                    checks: [BeforeVisitCheck(kind: .patchMissing)], serviceName: visit.serviceName, context
+                )
+            }
+            .state("AN3 up to date, nothing written last time, with the reminder") { context in
+                Self.card(
+                    BeforeVisitCare(health: .current(answeredAt: TestClock.days(-20)), consents: []),
+                    about: BeforeVisitAbout(summary: unwritten, now: TestClock.now, onOpenLast: { _ in }),
+                    reminder: .waiting(.conversationOpened(at: TestClock.days(-2))), context
+                )
+            }
             .sweep()
     }
 
-    private static func beforeVisitSection(_ summary: BeforeVisitSummary, _ context: SnapshotContext) -> some View {
-        AppointmentBeforeVisitSection(
-            summary: summary, firstName: "Marina", formatters: context.formatters, now: TestClock.now,
-            onOpenAbout: {}, onOpenVisit: { _ in }, onNoteVisit: { _ in }, onSendHealthForm: {}
+    @Test("The health form notice (A30, D313) fits in every language, theme, text size and width")
+    func healthFormNotice() async {
+        await ComponentSnapshot("HealthFormNotice")
+            .state("a new client's record") { context in
+                HealthFormNotice(
+                    clientID: makeID(900), firstName: "Maria Aparecida", identifierPrefix: "clientProfile", onDone: {}
+                )
+                .environment(\.locale, context.locale)
+            }
+            .sweep()
+    }
+
+    private static func makeConsentForm() -> CustomForm {
+        CustomForm(
+            formID: makeID(801), version: 2, title: "Consentimento de limpeza de pele profunda",
+            createdAt: TestClock.now, usedAt: TestClock.now, kind: .consent,
+            consent: FormConsentText(text: "Words", asksSelfie: false)
         )
+    }
+
+    private static func card(
+        _ care: BeforeVisitCare, about: BeforeVisitAbout, checks: [BeforeVisitCheck] = [], serviceName: String = "",
+        reminder: AppointmentReminder = .notSent, _ context: SnapshotContext
+    ) -> some View {
+        BeforeVisitCareCard(
+            care: care, client: makeClient(name: "Maria Aparecida dos Santos"), formatters: context.formatters,
+            identifierPrefix: "appointment", about: about, checks: checks, serviceName: serviceName,
+            showsUpToDate: true, hasExtra: reminder != .notSent
+        ) {
+            if reminder != .notSent {
+                AppointmentReminderRow(
+                    reminder: reminder, formatters: context.formatters, onConfirmed: {}, onMarkSent: {}, onRemind: {}
+                )
+                .padding(Spacing.md)
+            }
+        }
+        .environment(\.locale, context.locale)
     }
 
     @Test("Edit appointment's add-a-guest row and change-time link fit in every language, theme, text size and width")

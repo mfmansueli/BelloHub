@@ -19,13 +19,6 @@ extension TreatmentFlowViewModel {
         }
     }
 
-    /// The client's own fields with an answer, for About over the form.
-    var answeredClientFields: [ClientFieldRows.Row] {
-        guard let client else { return [] }
-        return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
-            .filter { $0.entry != nil }
-    }
-
     /// Back from the client's record, opened over the form: what she changed there shows, and the draft is untouched.
     func refreshClient() {
         Task { await refreshClientAsync() }
