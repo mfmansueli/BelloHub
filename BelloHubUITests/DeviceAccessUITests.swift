@@ -22,6 +22,7 @@ final class DeviceAccessUITests: XCTestCase {
         let number = app.staticTexts["approval.number"]
         XCTAssertTrue(number.waitToExist(timeout: 20), "no number on K4")
         XCTAssertEqual(number.label, expectedNumber)
+        keep(app, "K4 number")
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 30), "the key did not open the app")
     }
 
@@ -29,6 +30,7 @@ final class DeviceAccessUITests: XCTestCase {
     func testARefusedRequestSignsOutAndSaysSoOnce() {
         let app = launched("newDeviceRefused")
         XCTAssertTrue(app.staticTexts["removedHere.title"].waitToExist(timeout: 30), "no notice after It's not me")
+        keep(app, "K21 refused")
         app.buttons["removedHere.signInButton"].tap()
         XCTAssertTrue(app.staticTexts["removedHere.title"].waitToVanish(timeout: 5))
     }
@@ -38,6 +40,10 @@ final class DeviceAccessUITests: XCTestCase {
         let app = launched("newDeviceExpired")
         XCTAssertTrue(app.buttons["deviceAccess.newNumberButton"].waitToExist(timeout: 30), "no K20")
         XCTAssertTrue(app.buttons["deviceAccess.recoveryKeyButton"].exists)
+        keep(app, "K20 expired")
+        app.buttons["deviceAccess.noOtherDeviceButton"].tap()
+        XCTAssertTrue(app.staticTexts["noKey.title"].waitToExist(timeout: 5), "no K22")
+        keep(app, "K22 no other device")
     }
 
     // MARK: - Helpers
@@ -47,5 +53,12 @@ final class DeviceAccessUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDevices", scenario])
         XCTAssertTrue(app.staticTexts["deviceAccess.title"].waitToExist(timeout: 20), "no K4 without a key")
         return app
+    }
+
+    private func keep(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
     }
 }

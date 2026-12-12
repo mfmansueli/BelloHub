@@ -3,9 +3,9 @@
 //  BelloHubTests
 //
 
+@testable import BelloHub
 import Foundation
 import Testing
-@testable import BelloHub
 
 /// Both devices of a key request against one fake server (D348, security checklist 3-7): the numbers match, a swapped
 /// key is refused for her, a cancelled Face ID seals nothing, and a key that opens none of her records is not kept.
@@ -116,7 +116,9 @@ struct DeviceApprovalServiceTests {
         await her.service.approve()
         #expect(authenticator.asks == 1)
         #expect(server.answers == 0)
-        if case .comparing = her.service.step {} else { Issue.record("expected the number to stay, got \(her.service.step)") }
+        if case .comparing = her.service.step {} else {
+            Issue.record("expected the number to stay, got \(her.service.step)")
+        }
     }
 
     @Test func anIPhoneWithoutPasscodeCannotApprove() async {

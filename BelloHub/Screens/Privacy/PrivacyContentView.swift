@@ -7,8 +7,8 @@ import SwiftUI
 
 /// Privacy and security on the mist (MR-F3, D325): the lock and its timing first; then "Devices and key" (K15,
 /// her devices and the recovery key, multi-device W6); where her data is, as plain facts (this iPhone and her
-/// iCloud, how the app is locked, what Bello Hub's servers keep); the names in her calendar as a link row to their home, iPhone Calendar
-/// (R11); her clients' data (export all, one client's data); Advanced (`PrivacyAdvancedSection`) and the legal texts,
+/// iCloud, how the app is locked, what Bello Hub's servers keep); the names in her calendar as a link row to their
+/// home, iPhone Calendar (R11); her clients' data (export all, one client's data); Advanced (`PrivacyAdvancedSection`) and the legal texts,
 /// whose home this is.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel

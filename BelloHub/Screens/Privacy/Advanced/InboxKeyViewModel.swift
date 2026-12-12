@@ -38,7 +38,7 @@ final class InboxKeyViewModel {
         defer { isReplacing = false }
         do {
             replacedKeyID = try await publishing.replaceInboxKey().keyId
-        } catch where DeviceApprovalError.from(error) == .recentSignInRequired {
+        } catch let error where DeviceApprovalError.from(error) == .recentSignInRequired {
             // SEC-07 (D347): a key change needs a sign-in of the last 5 minutes; she signs in again and retries.
             errorMessage = String(interface: LocalizedStringResource("deviceAccess.recentSignIn"))
         } catch {

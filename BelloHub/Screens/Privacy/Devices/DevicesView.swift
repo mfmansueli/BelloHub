@@ -66,10 +66,9 @@ struct DevicesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await devices.loadDevices() }
         .refreshable { await devices.loadDevices() }
-        .confirmationDialog(
+        .anchoredConfirmation(
             Text(verbatim: confirmTitle),
-            isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
-            titleVisibility: .visible
+            isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } })
         ) {
             Button(role: .destructive) { Task { await remove() } } label: { Text("devices.remove.confirm.action") }
                 .accessibilityIdentifier("devices.confirmRemoveButton")

@@ -16,7 +16,7 @@ struct LocalApprovalAuthenticator: ApprovalAuthenticating {
             ? .deviceOwnerAuthenticationWithBiometrics : .deviceOwnerAuthentication
         error = nil
         guard context.canEvaluatePolicy(policy, error: &error) else {
-            return (error as? LAError)?.code == .passcodeNotSet ? .unavailable : .failed
+            return LocalAuthenticationBiometrics.result(forPolicyError: error)
         }
         do {
             return try await context.evaluatePolicy(policy, localizedReason: reason) ? .success : .failed

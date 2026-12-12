@@ -36,14 +36,16 @@ struct DevicesWiring: ViewModifier {
                     recoveryKey.stopListening()
                 }
             }
+            // Keyed on both, so it runs once the session's user and the open app are both known, whichever came first.
+            .task(id: AppOpen(userID: userID, isApp: model.stage == .app)) {
+                guard let userID, model.stage == .app else { return }
+                devices.startListening(userId: userID)
+                await devices.registerSeedFingerprint()
+                await devices.refreshIncoming()
+                await devices.loadDevices()
+            }
             .onChange(of: model.stage) { old, stage in
-                guard stage == .app else { return }
-                Task {
-                    await devices.registerSeedFingerprint()
-                    await devices.refreshIncoming()
-                    await devices.loadDevices()
-                }
-                if old == .setup, recoveryKey.shouldOffer { offersKey = true }
+                if stage == .app, old == .setup, recoveryKey.shouldOffer { offersKey = true }
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active, model.stage == .app { Task { await devices.refreshIncoming() } }
@@ -63,6 +65,11 @@ struct DevicesWiring: ViewModifier {
             get: { model.stage == .app ? devices.incoming : nil },
             set: { if $0 == nil { devices.closeIncoming() } }
         )
+    }
+
+    private struct AppOpen: Equatable {
+        let userID: String?
+        let isApp: Bool
     }
 
     private func forgetNotice() {

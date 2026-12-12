@@ -3,8 +3,8 @@
 //  BelloHubTests
 //
 
-import os
 @testable import BelloHub
+import os
 
 /// Face ID as a test scripts it, counting the times it was asked.
 final class FakeApprovalAuthenticator: ApprovalAuthenticating, Sendable {

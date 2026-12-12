@@ -22,8 +22,10 @@ final class DeviceApprovalUITests: XCTestCase {
         let number = app.staticTexts["approval.number"]
         XCTAssertTrue(number.waitToExist(timeout: 15), "no number after Show the number")
         XCTAssertEqual(number.label, expectedNumber)
+        keep(app, "K7 number")
         app.buttons["deviceApproval.approveButton"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["deviceApproval.approved"].waitToExist(timeout: 10))
+        keep(app, "K9 approved")
     }
 
     @MainActor
@@ -32,6 +34,7 @@ final class DeviceApprovalUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["approval.number"].waitToExist(timeout: 15))
         app.buttons["deviceApproval.notMeButton"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["deviceApproval.refused"].waitToExist(timeout: 10))
+        keep(app, "K10 refused")
     }
 
     @MainActor
@@ -48,11 +51,30 @@ final class DeviceApprovalUITests: XCTestCase {
         app.tapButton("privacy.devicesRow")
         let row = app.descendants(matching: .any)["devices.row.00000000-0000-4000-8000-0000000000b3"].firstMatch
         XCTAssertTrue(row.waitToExist(timeout: 10), "no old device on the list")
-        row.swipeLeft()
-        app.buttons["devices.removeAction"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["devices.confirmRemoveButton"].waitToExist(timeout: 5))
-        app.buttons["devices.confirmRemoveButton"].tap()
+        keep(app, "K16 devices")
+        row.tap()
+        XCTAssertTrue(app.buttons["deviceDetail.removeButton"].waitToExist(timeout: 5), "no K17")
+        keep(app, "K17 device")
+        app.buttons["deviceDetail.removeButton"].tap()
+        XCTAssertTrue(app.buttons["deviceDetail.confirmRemoveButton"].waitToExist(timeout: 5), "no K18")
+        keep(app, "K18 confirm")
+        app.buttons["deviceDetail.confirmRemoveButton"].tap()
         XCTAssertTrue(row.waitToVanish(timeout: 10), "the removed device stayed on the list")
+        keep(app, "K19 removed")
+    }
+
+    @MainActor
+    func testPrivacyShowsDevicesAndTheRecoveryKeyOffer() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDevices", "devices"])
+        app.openSettingsRow("more.privacyRow")
+        XCTAssertTrue(app.buttons["privacy.devicesRow"].waitToExist(timeout: 10), "no K15")
+        keep(app, "K15 privacy")
+        app.tapButton("privacy.recoveryKeyRow")
+        XCTAssertTrue(app.buttons["recoveryKey.saveButton"].waitToExist(timeout: 5), "no K11")
+        keep(app, "K11 offer")
+        app.buttons["recoveryKey.saveButton"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["recoveryKey.saved.title"].waitToExist(timeout: 5), "no K13")
+        keep(app, "K13 saved")
     }
 
     // MARK: - Helpers
@@ -64,5 +86,12 @@ final class DeviceApprovalUITests: XCTestCase {
         XCTAssertTrue(show.waitToExist(timeout: 20), "no request sheet")
         show.tap()
         return app
+    }
+
+    private func keep(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
     }
 }

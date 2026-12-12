@@ -3,10 +3,10 @@
 //  BelloHubTests
 //
 
+@testable import BelloHub
 import CryptoKit
 import Foundation
 import Testing
-@testable import BelloHub
 
 @Suite("KeyRequestCrypto")
 struct KeyRequestCryptoTests {

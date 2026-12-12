@@ -44,7 +44,7 @@ final class RecoveryKeyManager {
     func startListening(userId: String) {
         userID = userId
         savedAt = defaults.object(forKey: key(DefaultsKey.recoveryKeySavedAt)) as? Date
-        savedAccount = defaults.string(forKey: key(DefaultsKey.recoveryKeyAccount)) ?? savedAccount
+        savedAccount = defaults.string(forKey: key(DefaultsKey.recoveryKeyAccount))
     }
 
     func stopListening() {

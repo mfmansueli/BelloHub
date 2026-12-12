@@ -3,9 +3,9 @@
 //  BelloHubTests
 //
 
+@testable import BelloHub
 import Foundation
 import os
-@testable import BelloHub
 
 /// The server between a test's two devices (API.md 6.9): it keeps what each side sent and relays it as the functions
 /// do (join before reveal, one joiner, a refusal removes the asker), so two `DeviceApprovalService`s run their whole
@@ -74,7 +74,8 @@ final class FakeKeyRequestServer: DeviceApprovalRepository, Sendable {
 
     func keyRequests(deviceId: String) async throws -> [KeyRequest] {
         state.withLock { current in
-            current.requests.filter { $0.value.deviceId != deviceId && $0.value.status == .pending }.map { id, request in
+            let open = current.requests.filter { $0.value.deviceId != deviceId && $0.value.status == .pending }
+            return open.map { id, request in
                 KeyRequest(
                     requestId: id, deviceId: request.deviceId, model: request.model, signedInWith: .apple,
                     commitment: request.commitment, joinedBy: request.joinedBy,
