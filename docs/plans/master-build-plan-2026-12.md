@@ -387,12 +387,12 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
 - [x] HealthFormAnswerView, merged [C1] (HealthAnswerPage)
 - [ ] FormRememberSheet / RememberAlways, one sheet [C1]
 - [x] HealthFormNextStepCard + `ClientMessageRequest.healthForm` [C2]
-- [ ] Shared/AddChoices [Phase 0, after callers move]
-- [ ] SheetConfirmButton [Phase 0 → W7]
+- [ ] Shared/AddChoices [Phase 0, after callers move] (W7c: still About's "+ Add" via ClientAboutPresenter; only the flat init went)
+- [ ] SheetConfirmButton [Phase 0 → W7] (W7c: kept; its 4 sheets save to the vault with "Saving…" and "Try again", which editorToolbar has no state for, and 9 UI test files read their ids: move them with the busy state after W8)
 - [x] ChoiceCard [Phase 0 → W7] (W7b, D353)
 - [x] AddLinkButton outside Forms [W7] (every caller is in Forms)
-- [ ] SectionHeader `.add` [W7]
-- [ ] ToolbarConfirmButton check-only mode [W7]
+- [ ] SectionHeader `.add` [W7] (W7c: kept; About, a visit's photos and Availability's days off and breaks add inside their section)
+- [x] ToolbarConfirmButton check-only mode [W7] (W7c: the two editors say "Save"; the check stays only where it closes or chooses)
 - [x] MoreRoute products, credentials, personalization, savedAnswerList, integrations, and shareLink once it has no door [E]
 - [ ] Stale docs [W7]
 

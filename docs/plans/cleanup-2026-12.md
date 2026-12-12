@@ -9,6 +9,24 @@ A7 in part (waitlist matcher, the app's cancellation decision, price totals, Fit
 copy), A9 (22 types split). Not done here: A7's remaining list, A8 (test helpers), A10 (efficiency), and anything under
 W6's files until W6 merges.
 
+**Status 2026-12-12 (W7c, feat/w7c):** Periphery 3.8 re-run on the W7b index (with and without tests), every item
+checked with `rg`. Done: A7 rest (about 90 members: motion helpers, service and repository halves, model rules,
+FormImportRules' line rule and FormImportWords, the knowledge list leftovers, AddChoicesSheet's flat init, the health
+form's `/m/<token>/form` link chain), A8 (21 helpers), A10 (gates side by side in test.sh, 140 s to 76 s; one date
+formatter per export), the CustomFormRules limits enforced (`cappingWords`), the three signer-line keys pruned.
+Kept on purpose (C): test seams (`init(repository:)`, `stopListening`, `settle`, `setFails…`, the async halves
+of button actions, `changesSettled`), contrast and WCAG oracles (`HeroPalette.worstGlow`,
+`WelcomeLoopPalette.lightestSkin`, `MistPalette.coverage`, `UnreadPulse.totalDuration` with
+`Motion.ambientInformationBudget`, `WelcomeLoopTrack.isSeamless`, `VaultFileProtection.isProtected`,
+`PhoneCallingCodes.metadataVersion`), B4 AI code, `KeyRotationPlan` (step-6 devices and keys canvas),
+`SyncStatusService.setOffline` (nothing reports the network yet: wiring it is a feature, not cleanup),
+`BookingReadiness.canGoOnline` (its test proves it agrees with the publish blocker), `ComponentSnapshot.knownIssue`.
+Left for the owning lanes (each needs a screen or a model change): the rest of the appendix list (view-model
+conveniences such as `toggleAddOn`, `dismissShare`, `ShareLinkViewModel.checkAddress`, `RecordTemplateViewModel`
+field helpers, `SavedWordsViewModel` lookups), `ProfessionalProfile.vocabulary` (`VocabularyTerm`, never filled),
+`ConsentCopyViewModel.printer` (`DocumentPrinting` is never called), A10's catalog cache and per-call formatters
+(Swift 6 isolation needs a build to verify), and the server cold-start check.
+
 ## How the review was done
 
 - **Swift dead code:** Periphery 3.8 read the index store of today's flow/forms build (same tree as this branch).
