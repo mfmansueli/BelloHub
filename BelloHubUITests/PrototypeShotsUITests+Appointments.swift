@@ -153,7 +153,7 @@ extension PrototypeShotsUITests {
             screen.tap(screen.app.firstCalendarVisitOnScreen, named: "calendar visit")
             screen.tap("appointment.rescheduleButton")
             screen.waits("appointmentEdit.form")
-            guard let time = screen.app.chips(prefix: "reschedule.slot.").last else {
+            guard let time = screen.app.otherTimeChips.last else {
                 return screen.miss("AD-20: no free time")
             }
             screen.tap(time, named: "a free time")
@@ -197,7 +197,7 @@ extension PrototypeShotsUITests {
             screen.tap("home.next.open")
             screen.tap("appointment.rescheduleButton")
             screen.waits("appointmentEdit.form")
-            guard let time = screen.app.chips(prefix: "reschedule.slot.").last else {
+            guard let time = screen.app.otherTimeChips.last else {
                 return screen.miss("AD-27: no free time")
             }
             screen.tap(time, named: "a free time")

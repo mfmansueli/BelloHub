@@ -3340,7 +3340,22 @@ Components.
 ### Track C1: Client record, documents, answers (W4)
 
 <!-- track C1: begin. Only track C1 writes between these two lines. -->
-_Nothing yet._
+- **Built** (D304–D309; the rows live in the screen inventory above): Documents in two parts, Waiting and On file, with
+  Add as the native menu ("From paper" on top) and Export as a quiet link (CV-DO1–DO3, DO8, A23a, F7); a kept
+  paper, file or patch test opens read-only in `DocumentDetailSheet` with Edit in the corner, a consent signed by the
+  client opens its signed copy (CV-DO5–DO7); one answer page `ClientAnswerView` for a health form and her own forms,
+  allergies first with Keep on record (CV-RE1, RE2); one "Keep on record" sheet (`KeepOnRecordSheet`,
+  `KeepOnRecordPlaceRow`, CV-RE3); About's lists open one at a time in `AboutListSheet` (CV-SO3); "To update" on the
+  health form's Usage (A19). Records/History 4.7, `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
+  and VM are gone.
+- **Seeding** (`ClientRecordUITestSeeding`, W4 finish): the boards' data comes from `-uiDocuments`, `-uiHealthForms`,
+  `-uiConsentByLink` and `-uiFormAnswers` on `-uiSeed clientWithHealth`; `-uiClientRecord papersSlow` /
+  `papersFail` make the client's papers slow or fail to read (`ClientPapersReadTestHook`, the in-memory vault only:
+  Documents' skeleton and "didn't open", CV-DO4; the answer page's, CV-RE4); `-uiVaultWrites failClient` is armed here
+  too, so About's list sheet meets a failed save (CV-SO4). The capture walk is
+  `PrototypeShotsUITests.testTrackC1Boards`.
+- **Snapshots**: `DocumentDetailSheet` (paper, file, patch test with a reaction) and `KeepOnRecordPlaceRow` in
+  `ClientDocumentsSnapshotTests`.
 <!-- track C1: end -->
 
 ### Track C2: Appointment, before the visit, Home, Alerts (W4)

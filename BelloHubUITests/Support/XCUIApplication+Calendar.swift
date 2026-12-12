@@ -198,4 +198,9 @@ extension XCUIApplication {
         descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
             .allElementsBoundByIndex
     }
+
+    /// The free times Edit appointment offers other than the visit's own, which it opens on, chosen (D338).
+    var otherTimeChips: [XCUIElement] {
+        chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+    }
 }

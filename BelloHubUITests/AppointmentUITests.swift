@@ -83,7 +83,10 @@ final class AppointmentUITests: XCTestCase {
         app.bringIntoView(note)
         // In the form's row the field reads as one element with the title above it: its text view takes the tap.
         let input = note.textViews.firstMatch.exists ? note.textViews.firstMatch : note
+        // Date and time above it makes the form long (D338): a tap while the scroll still settles can land on a time.
+        _ = input.waitToBeHittable(timeout: 5)
         input.tap()
+        if !app.keyboards.firstMatch.waitToExist(timeout: 3) { input.tap() }
         XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "the note did not take the keyboard")
         app.typeText("Bring the serum")
         app.tapButton("appointmentEdit.saveButton")
