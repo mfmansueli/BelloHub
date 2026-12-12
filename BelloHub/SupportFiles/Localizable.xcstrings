@@ -273050,7 +273050,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blocca l'orario"
+            "value" : "Blocca l’orario"
           }
         },
         "pt-BR" : {
@@ -367154,7 +367154,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ertelendi."
+            "value" : "Taşındı."
           }
         }
       }
@@ -367298,7 +367298,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de déplacer ce rendez-vous. Rien n'a été modifié. Réessayez."
+            "value" : "Impossible de déplacer ce rendez-vous. Rien n’a été modifié. Réessayez."
           }
         },
         "hi" : {
@@ -367334,7 +367334,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu ertelenemedi. Hiçbir şey değişmedi. Tekrar deneyin."
+            "value" : "Bu randevu taşınamadı. Hiçbir şey değişmedi. Tekrar deneyin."
           }
         }
       }
@@ -367424,7 +367424,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ertele"
+            "value" : "Randevuyu taşı"
           }
         }
       }

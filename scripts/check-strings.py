@@ -373,7 +373,12 @@ LANG65_KEYS = r"^(" + "|".join(re.escape(key) for key in (
     "bookingSettings.fullPreview.failed", "privacy.where.sealedFact", "forms.detail.usage.toUpdate",
     "checkin.reaction.past", "newAppointment.hint.pickClient", "newAppointment.message.notNow", "profession.needOne",
     "privacy.where.photosFact", "bookingSettings.thumbnail.training", "bookingSettings.linked.inAvailability",
+    "reschedule.title", "reschedule.done.title", "reschedule.error.save", "newAppointment.blockInstead",
 )) + r")$"
+
+# LANG-65: every "Shows in" line (docs/07 §4.32).
+SHOWS_IN_KEYS = (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.showsIn$|(keepOnRecord|healthAnswer\.note|"
+                 r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$)")
 
 # LANG-65: every key that names her tags (glossary tag).
 TAG_KEYS = r"^((onb\.)?tags\.|clientForm\.tags|more\.row\.tags|toast\.(tags|clients\.tagFailed)|clientPicker\.search$|export\.(csv\.tags|include\.clients\.subtitle)$)"
@@ -549,9 +554,10 @@ KEY_RULES = [
     (TAG_KEYS, ("de",), r"\bTags?\b|Etikett", False, "LANG-65 de: a tag is a Markierung (Tag is a day; glossary tag)"),
     (TAG_KEYS, ("ar",), r"وسم|وسوم", False, "LANG-65 ar: a tag is تصنيف (glossary tag)"),
     (TAG_KEYS, ("id",), r"(?i)\btag\b", False, "LANG-65 id: a tag is label (glossary tag)"),
-    (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.showsIn$|(keepOnRecord|healthAnswer\.note|"
-     r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$)", ("hi",), r"^इनमें दिखता है", True,
-     "LANG-65 hi: every Shows in line opens with इनमें दिखता है"),
+    (SHOWS_IN_KEYS, ("hi",), r"^इनमें दिखता है", True, "LANG-65 hi: every Shows in line opens with इनमें दिखता है"),
+    (SHOWS_IN_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-65 fr: a no-break space (U+00A0) before : and inside « » (LANG-38)"),
+    (r"^reschedule\.(title|done\.title|error\.save)$", ("tr",), r"(?i)ertel", False,
+     "LANG-65 tr: a visit moved is taşındı (it can move earlier); ertelemek is to postpone"),
     (r"^clientRecord\.documents\.remind$", ("it",), r"^Sollecita$", True,
      "LANG-65 it: Remind is Sollecita; Ricorda is Remember (rememberAlways.remember)"),
     (r"^more\.row\.quickReplies\.count$", ("de",), r"Schnellantwort", True,

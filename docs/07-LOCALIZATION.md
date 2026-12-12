@@ -1760,10 +1760,15 @@ The new and changed keys of W3 (late), W4 and W5 (`docs/plans/w3-a`, `w3-b2`, `w
   masculine plural verb (*रहते हैं*), the standard form for things of different genders; pt, es, it and fr take the
   masculine plural (*selados, sellados, sigillati, scellés*); ar a feminine singular verb for the non-human plural
   (*تنتظر*). tr *onamlar* and id *persetujuan* are the glossary's consent words.
-- **Typography**: fr writes the typographic apostrophe in `bookingSettings.fullPreview.failed` (*d’ouvrir*, LANG-16).
+- **Typography**: fr writes the typographic apostrophe in `bookingSettings.fullPreview.failed` (*d’ouvrir*, LANG-16) and `reschedule.error.save` (*n’a été*), it in
+  `newAppointment.blockInstead` (*Blocca l’orario*, LANG-21).
+- **tr a moved visit is *taşındı*** (the Edit appointment confirmation, its title and its failure: *Randevuyu taşı*,
+  *Taşındı.*, *Bu randevu taşınamadı.*), as `toast.inbox.moved` and `rescheduleRequest.accepted`; *ertelemek* is to
+  postpone, and a visit can move earlier.
 
 `LANG65_KEYS` rules in scripts/check-strings.py check the fr and it apostrophes and spaces of these keys, the tag word in
-de, ar and id, the hi *इनमें दिखता है* opening, it *Sollecita* and de *Schnellantwort*. Open for the copywriter:
+de, ar and id, the hi *इनमें दिखता है* opening and the fr spaces of every "Shows in" line, it *Sollecita*, de
+*Schnellantwort* and tr *taşı* on the moved visit. Open for the copywriter:
 `toast.integrations.calendarOn` and `.calendarFailed` still say "Apple Calendar" in the English master, on the screen
 now called iPhone Calendar (D324). No native person has read these texts; every one stays `needs_review`.
 

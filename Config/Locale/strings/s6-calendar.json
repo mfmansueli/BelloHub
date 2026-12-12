@@ -1480,7 +1480,7 @@
    "Bloquear o horário",
    "Bloquear el horario",
    "Bloquear el horario",
-   "Blocca l'orario",
+   "Blocca l’orario",
    "Bloquer le créneau",
    "Stattdessen Zeit sperren",
    "Bunun yerine zamanı kapat",
@@ -1563,7 +1563,7 @@
    "Sposta",
    "Déplacer",
    "Verschieben",
-   "Ertele",
+   "Randevuyu taşı",
    "Jadwalkan ulang",
    "समय बदलें",
    "إعادة جدولة"
@@ -1579,7 +1579,7 @@
    "Spostato.",
    "Déplacé.",
    "Verschoben.",
-   "Ertelendi.",
+   "Taşındı.",
    "Sudah dijadwalkan ulang.",
    "समय बदल गया।",
    "تمت إعادة الجدولة."
@@ -1625,9 +1625,9 @@
    "No pudimos reprogramar esta cita. No se cambió nada. Inténtalo de nuevo.",
    "No pudimos cambiar esta cita. No se cambió nada. Inténtalo de nuevo.",
    "Non siamo riusciti a spostare questo appuntamento. Non è cambiato nulla. Riprova.",
-   "Impossible de déplacer ce rendez-vous. Rien n'a été modifié. Réessayez.",
+   "Impossible de déplacer ce rendez-vous. Rien n’a été modifié. Réessayez.",
    "Der Termin konnte nicht verschoben werden. Es wurde nichts geändert. Versuche es erneut.",
-   "Bu randevu ertelenemedi. Hiçbir şey değişmedi. Tekrar deneyin.",
+   "Bu randevu taşınamadı. Hiçbir şey değişmedi. Tekrar deneyin.",
    "Janji temu ini tidak dapat dijadwalkan ulang. Tidak ada yang berubah. Coba lagi.",
    "यह अपॉइंटमेंट आगे नहीं बदला जा सका। कुछ भी नहीं बदला। फिर कोशिश करें।",
    "تعذّرت إعادة جدولة هذا الموعد. لم يتغيّر شيء. يُرجى المحاولة مجددًا."
