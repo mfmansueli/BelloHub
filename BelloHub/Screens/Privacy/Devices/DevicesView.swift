@@ -45,10 +45,12 @@ struct DevicesView: View {
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             if !isThis(device) {
-                                Button(role: .destructive) { removing = device } label: { Text("devices.remove") }
-                                    .accessibilityIdentifier("devices.removeAction")
+                                SwipeDeleteButton(title: Text("devices.remove"), identifier: "devices.removeAction") {
+                                    removing = device
+                                }
                             }
                         }
+                        .confirmationRow(device.id)
                 }
             } header: {
                 Text("devices.list.header")
@@ -75,14 +77,14 @@ struct DevicesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await devices.loadDevices() }
         .refreshable { await devices.loadDevices() }
-        .anchoredConfirmation(
-            Text(verbatim: confirmTitle),
-            isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } })
-        ) {
-            Button(role: .destructive) { Task { await remove() } } label: { Text("devices.remove.confirm.action") }
-                .accessibilityIdentifier("devices.confirmRemoveButton")
-            Button(role: .cancel) { removing = nil } label: { Text("common.cancel") }
-        } message: {
+        // The question opens from the row she swiped.
+        .anchoredConfirmation(Text(verbatim: confirmTitle), item: $removing, anchor: .row) { device in
+            Button(role: .destructive) { Task { await remove(device) } } label: {
+                Text("devices.remove.confirm.action")
+            }
+            .accessibilityIdentifier("devices.confirmRemoveButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: { _ in
             Text("devices.remove.confirm.message")
         }
         .belloSheet(isPresented: $offersKey) {
@@ -100,9 +102,7 @@ struct DevicesView: View {
             .resolved(in: locale)
     }
 
-    private func remove() async {
-        guard let device = removing else { return }
-        removing = nil
+    private func remove(_ device: AccountDevice) async {
         if await devices.remove(device) {
             toasts.show(LocalizedStringResource("devices.removed", defaultValue: "\(device.name) removed")
                 .resolved(in: locale))

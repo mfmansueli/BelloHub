@@ -33,8 +33,7 @@ struct RecoveryKeyOfferSheet: View {
 
     private var offer: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            Image(icon: .key).iconFont(28).foregroundStyle(Palette.peachText).iconFrame(60)
-                .background(Palette.peachWash, in: Circle())
+            IconTile(icon: .key, area: .rest, side: 60)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("recoveryKey.offer.title").font(Typography.title).foregroundStyle(Palette.ink)
