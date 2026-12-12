@@ -18,6 +18,7 @@ struct RootViewModelTests {
         let store: InMemoryKeyStore
         let lock: AppLockService
         let repository: InMemoryClientRecordRepository
+        let vault: VaultService
         let defaults: UserDefaults
         let suite: String
 
@@ -49,7 +50,7 @@ struct RootViewModelTests {
         )
         return Rig(
             model: model, session: session, provider: provider, keys: keys, store: store, lock: lock,
-            repository: repository, defaults: defaults, suite: suite
+            repository: repository, vault: vault, defaults: defaults, suite: suite
         )
     }
 

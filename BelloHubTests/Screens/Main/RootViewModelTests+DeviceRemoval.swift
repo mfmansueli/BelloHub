@@ -27,6 +27,8 @@ extension RootViewModelTests {
         #expect(rig.keys.status != .unlocked)
         #expect(rig.session.user == nil)
         #expect(rig.defaults.string(forKey: DefaultsKey.removedHereNotice) == RemovedHereNotice.refused.rawValue)
+        // Welcome shows its notice (K21), not the "could not open your records" screen of a store that failed.
+        #expect(rig.vault.isDropped)
     }
 
     @Test("SEC-28: only an iPhone with no passcode cannot be asked; any other refusal is a failed check")
