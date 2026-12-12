@@ -824,10 +824,6 @@ Models moved for the rules fixture: `OpenTimes` (Models/Agenda) and `SlotPreview
 (Models/Booking). `Appointment.noteByClient` (D278, sealed with `privateNote`) is the decision-8 flag; track D sets it
 on the accept path.
 
-**Frozen until the closing renames (W2):** `HealthFormAnswerView` is renamed `ClientAnswerView` (W4 C1) and `AboutClientSheet` is gone (C2, D310).
-`NoShowPolicyView` and `BeforeVisitCareCard`'s paperwork-only initializer (Register's `VisitSignHereCard`) keep their names and
-initializers until the W5 closing renames (D333).
-
 **`.alert(` sites (rule 25):** naming alerts stay native (new category, rename category, new tag). Failure alerts
 become `FailureNotice`: Alerts (attach, keep check-in) and the unproven-bookings card, the appointment and Edit
 appointment (C2/D); clients list and profile calls, delete data, edit, merge, new client, knowledge (C1); saved
@@ -3403,8 +3399,35 @@ Track E built the More canvas's settings (D322–D332):
 - **Profession**: `ProfessionChoiceList` (checked list with icons) in the setup and Account; Account saves per tap; the setup step has a live line of what her records ask for.
 - **Language and region**: saves on change, Undo for region, time zone and currency; no "what this sets" list.
 - **Form templates**: corner Save instead of the floating bar.
-- Differences from the canvas: the More card has no photo menu (Account's is the one place); Language and region keeps its page-languages list as before (the canvas's one-line "Page languages" row is the same list); the closing renames wait for C1/C2 (D333).
+- Differences from the canvas: the More card has no photo menu (Account's is the one place); Language and region keeps its page-languages list as before (the canvas's one-line "Page languages" row is the same list); the closing renames were done at the W5 closing (D333f).
 <!-- track E: end -->
+
+### W5 closing (D333a to D333f)
+
+<!-- w5 closing: begin. Only the W5 closing writes between these two lines. -->
+- **Register's Before you start** (CV-NT4, D333a): `VisitSignHereCard` is the one `BeforeVisitCareCard` with its about
+  parts (Important to know with "See all" to her record's About, the note for this visit, the last time), then the
+  paperwork; the card alone decides when it has nothing to say, a locked record shows none of it. The paperwork-only
+  initializer is gone; the card keeps its name (one card, one API).
+- **Alerts** (CV-EN1, #18, D333b): "To finish" (visits to close, records owed) leads the screen, then "To send", then
+  "Updates" with "Answers to review" right under it (kept: the canvas draws the answers right after To finish, and
+  "Updates" heads what happened), then From your clients and the rest as before. A draft's "Continue" is the small
+  glass (`belloCompactSecondary`) under the words, as "Send" on the To send rows; the whole row opens it too.
+- **The appointment's failed action** (CV-AN4, D333c): `FailureNotice` with Try again on top (Done, Reopen, I sent it,
+  She confirmed, Keep the time). `-uiVaultWrites failAppointmentOnce` makes the next change fail once.
+- **Account's live line** (MR-A1, D333d): with only her name, "On your page: Maria Silva, with your photo." A business
+  name that repeats her name shows once, as on the page (`AccountRules.pageLine`, the web's `pageIdentity`).
+- **Messages to send rows** (MR-G3, D333e): a reminder ready earlier today ends "· ready at 18:00"; aftercare after
+  today's visit ends "· ended at 11:00" (`SendQueueWording`), in Alerts and in See all.
+- **iPhone Calendar toasts** say iPhone Calendar (`toast.iPhoneCalendar.on`, `.failed`); the Apple Calendar keys are
+  gone. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
+- **Renames** (D333f): `NoShowPolicyView` is gone; "Change my rule" opens `BookingPolicyView(startsAt: .noShows)`.
+- **Differs from the canvas**: the words in a quick reply stay plain text in the message field ("{Name}"), with the
+  "+ Client name" capsules under it (MR-G4 draws them as capsules inside the text): a native text field cannot hold an
+  inline capsule, and a rich editor restyled on each keystroke moves the cursor. "Continue" sits under the words, not
+  at the row's end (ROW-1, D110). The send queue keeps one list with each row's kind in its line, not G3's headers
+  per kind (D176 as approved).
+<!-- w5 closing: end -->
 
 ### Track F: Web check-in and my data (W3)
 

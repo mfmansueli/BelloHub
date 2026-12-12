@@ -1,0 +1,85 @@
+{
+ "_note": {
+  "track": "W5 closing: strings beyond the drafts, drafted in all localizations by the build; listed in docs/plans/w5-close-new-strings.md for the coordinator's copy pass (W7)."
+ },
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "toast.iPhoneCalendar.on",
+   "MR-F2, D333e. VoiceOver announcement (no pill) after she switched on Show appointments in iPhone Calendar and her visits were written to it. Name the calendar as iPhoneCalendar.title does. At most 40 characters in English.",
+   "Your visits are in iPhone Calendar",
+   "Seus atendimentos estão no Calendário do iPhone",
+   "As suas marcações estão no Calendário do iPhone",
+   "Tus citas están en el Calendario del iPhone",
+   "Tus citas están en el Calendario del iPhone",
+   "I tuoi appuntamenti sono nel Calendario dell’iPhone",
+   "Vos rendez-vous sont dans le Calendrier de l’iPhone",
+   "Deine Termine sind im iPhone-Kalender",
+   "Randevularınız iPhone Takvimi’nde",
+   "Janji temu kamu ada di Kalender iPhone",
+   "आपके अपॉइंटमेंट iPhone कैलेंडर में हैं",
+   "مواعيدك الآن في تقويم iPhone"
+  ],
+  [
+   "toast.iPhoneCalendar.failed",
+   "MR-F2, D333e. Toast (problem, with Try again) when the iPhone's calendar refused to take her visits or to remove its Bello Hub calendar; the switch moved but the calendar did not follow. Name the calendar as iPhoneCalendar.title does. At most 40 characters in English.",
+   "Couldn't update iPhone Calendar",
+   "Não foi possível atualizar o Calendário do iPhone",
+   "Não foi possível atualizar o Calendário do iPhone",
+   "No se pudo actualizar el Calendario del iPhone",
+   "No se ha podido actualizar el Calendario del iPhone",
+   "Impossibile aggiornare il Calendario dell’iPhone",
+   "Impossible de mettre à jour le Calendrier de l’iPhone",
+   "iPhone-Kalender konnte nicht aktualisiert werden",
+   "iPhone Takvimi güncellenemedi",
+   "Kalender iPhone tidak bisa diperbarui",
+   "iPhone कैलेंडर अपडेट नहीं हो सका",
+   "تعذّر تحديث تقويم iPhone"
+  ],
+  [
+   "account.live.nameOnly",
+   "MR-A1, D333d. Account: live line with a photo when she has no business name (or it only repeats hers): the page shows her name alone (web pageIdentity, D119). %@ = her name. Same wording as account.live without the business.",
+   "On your page: %@, with your photo.",
+   "Na sua página: %@, com sua foto.",
+   "Na sua página: %@, com a sua fotografia.",
+   "En tu página: %@, con tu foto.",
+   "En tu página: %@, con tu foto.",
+   "Sulla tua pagina: %@, con la tua foto.",
+   "Sur votre page : %@, avec votre photo.",
+   "Auf deiner Seite: %@, mit deinem Foto.",
+   "Sayfanızda: %@, fotoğrafınızla.",
+   "Di halamanmu: %@, dengan fotomu.",
+   "आपके पेज पर: %@, आपकी फ़ोटो के साथ।",
+   "في صفحتك: %@، مع صورتك."
+  ],
+  [
+   "account.live.nameOnly.initials",
+   "MR-A1, D333d. Account: live line without a photo when she has no business name (or it only repeats hers). %@ = her name. Same wording as account.live.initials without the business.",
+   "On your page: %@, with your initials.",
+   "Na sua página: %@, com suas iniciais.",
+   "Na sua página: %@, com as suas iniciais.",
+   "En tu página: %@, con tus iniciales.",
+   "En tu página: %@, con tus iniciales.",
+   "Sulla tua pagina: %@, con le tue iniziali.",
+   "Sur votre page : %@, avec vos initiales.",
+   "Auf deiner Seite: %@, mit deinen Initialen.",
+   "Sayfanızda: %@, baş harflerinizle.",
+   "Di halamanmu: %@, dengan inisialmu.",
+   "आपके पेज पर: %@, आपके नाम के पहले अक्षरों के साथ।",
+   "في صفحتك: %@، مع الأحرف الأولى من اسمك."
+  ]
+ ]
+}

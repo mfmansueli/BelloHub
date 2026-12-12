@@ -112,19 +112,13 @@ struct AccountContentView: View {
     }
 
     /// "On your page: Maria Silva · Studio Bella, with your photo." Her page's name follows what she types.
+    /// With only her name, her name alone (`AccountRules.pageLine`).
     @ViewBuilder
     private var pageLine: some View {
-        let name = viewModel.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let business = viewModel.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !name.isEmpty, !business.isEmpty {
-            let hasPhoto = viewModel.stored.map { photos?.hasPhoto($0.id) == true } ?? false
-            let line = hasPhoto
-                ? LocalizedStringResource(
-                    "account.live", defaultValue: "On your page: \(name) · \(business), with your photo."
-                )
-                : LocalizedStringResource(
-                    "account.live.initials", defaultValue: "On your page: \(name) · \(business), with your initials."
-                )
+        let hasPhoto = viewModel.stored.map { photos?.hasPhoto($0.id) == true } ?? false
+        if let line = AccountRules.pageLine(
+            name: viewModel.displayName, business: viewModel.businessName, hasPhoto: hasPhoto
+        ) {
             LiveResultLine(text: Text(line), identifier: "account.live")
         }
     }

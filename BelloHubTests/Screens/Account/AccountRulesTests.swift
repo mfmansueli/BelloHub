@@ -72,4 +72,18 @@ struct AccountRulesTests {
         #expect(AccountRules.devicesToErase(0) == nil, "no push token yet")
         #expect(AccountRules.devicesToErase(nil) == nil, "the server could not say")
     }
+
+    @Test("The page line names her and the business, her alone without one, and nothing without her name (MR-A1)")
+    func pageLine() {
+        let english = Locale(identifier: "en")
+        let both = AccountRules.pageLine(name: " Maria Silva ", business: "Studio Bella", hasPhoto: true)
+        #expect(both?.key == "account.live")
+        #expect(both?.resolved(in: english).contains("Maria Silva · Studio Bella") == true)
+        #expect(AccountRules.pageLine(name: "Maria Silva", business: "", hasPhoto: false)?.key
+            == "account.live.nameOnly.initials")
+        let repeated = AccountRules.pageLine(name: "Maria Silva", business: "maria silva", hasPhoto: true)
+        #expect(repeated?.key == "account.live.nameOnly", "a business name that repeats hers shows once, like the page")
+        #expect(repeated?.resolved(in: english).contains("·") == false)
+        #expect(AccountRules.pageLine(name: "  ", business: "Studio Bella", hasPhoto: true) == nil)
+    }
 }

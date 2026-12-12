@@ -9,7 +9,8 @@ import Foundation
 /// UI-test states of track E (master build plan): More, its settings and Quick access. `-uiMore <state>` sets the
 /// switches the More canvas boards show, so every board is reachable from a launch (the capture pass and the
 /// connected UI classes): `quiet` turns Hold overnight on (22:00 to 08:00) and hides names in the calendar;
-/// `remindersOff` turns the client reminders off and shows names. Called by `UITestSeeding.seedIfRequested`, so
+/// `remindersOff` turns the client reminders off and shows names; `paused` pauses her booking page until a day 24 days
+/// ahead, as the Pause sheet saves it (MR-B5, MR-BB14). Called by `UITestSeeding.seedIfRequested`, so
 /// the track fills only this file. DEBUG only.
 enum MoreUITestSeeding {
     static let argument = "-uiMore"
@@ -20,6 +21,10 @@ enum MoreUITestSeeding {
         arguments: [String] = ProcessInfo.processInfo.arguments
     ) async {
         guard let index = arguments.firstIndex(of: argument), arguments.indices.contains(index + 1) else { return }
+        if arguments[index + 1] == "paused" {
+            await pauseBookingPage(dependencies)
+            return
+        }
         let settings = dependencies.notificationSettings
         var prefs = settings.prefs
         switch arguments[index + 1] {
@@ -33,6 +38,19 @@ enum MoreUITestSeeding {
             return
         }
         try? settings.save(prefs)
+    }
+
+    /// Her page paused with a return date, through the same rule as the Pause sheet (`BookingPause.pausing`).
+    @MainActor
+    private static func pauseBookingPage(_ dependencies: AppDependencies) async {
+        guard let repository = dependencies.vault.repository, var setup = try? await repository.bookingSetup(),
+              let profile = try? await repository.profile() else { return }
+        let zone = TimeZone(identifier: profile.timeZoneID) ?? .current
+        let now = Date()
+        setup.page = BookingPause.pausing(
+            setup.page, until: now.addingTimeInterval(24 * 24 * 3_600), now: now, timeZone: zone
+        )
+        try? await repository.save(setup)
     }
 }
 #endif

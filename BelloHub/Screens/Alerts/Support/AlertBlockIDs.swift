@@ -14,8 +14,10 @@ enum AlertBlockIDs {
         activity: BookingActivity = .empty,
         attempts: [BookingAttemptAlert] = [], identities: [String] = [], answers: [String] = []
     ) -> [String] {
-        // D176: the send queue sits on top; its rows enter and leave as she sends.
-        var ids: [String] = sendQueue.now.prefix(SendQueueAlertsSection.rowLimit).map { "sendQueue.\($0.id)" }
+        // CV-EN1 (D333b): "To finish" leads, then the send queue (D176); their rows enter and leave as she acts.
+        var ids: [String] = toClose.map { "toClose.\($0.id.uuidString)" }
+        ids += records.items.map { "records.\($0.id)" }
+        ids += sendQueue.now.prefix(SendQueueAlertsSection.rowLimit).map { "sendQueue.\($0.id)" }
         // P6 (F12): the answers to review lead the notices; each leaves as she opens it.
         ids += answers.map { "answer.\($0)" }
         ids += attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
@@ -29,8 +31,6 @@ enum AlertBlockIDs {
         ids += attempts.map { "attempt.\($0.id)" }
         ids += mailbox.items.map { "mailbox.\($0.id)" }
         ids += mailbox.photos.map { "photo.\($0.id)" }
-        ids += toClose.map { "toClose.\($0.id.uuidString)" }
-        ids += records.items.map { "records.\($0.id)" }
         if let visit = list.upcomingVisit { ids.append("upcoming.\(visit.id.uuidString)") }
         return ids
     }

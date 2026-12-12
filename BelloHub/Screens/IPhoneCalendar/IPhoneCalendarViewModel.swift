@@ -96,13 +96,13 @@ final class IPhoneCalendarViewModel {
 
     static var visitsInCalendarText: String {
         String(interface: LocalizedStringResource(
-            "toast.integrations.calendarOn", defaultValue: "Your visits are in Apple Calendar"
+            "toast.iPhoneCalendar.on", defaultValue: "Your visits are in iPhone Calendar"
         ))
     }
 
     static var calendarProblemText: String {
         String(interface: LocalizedStringResource(
-            "toast.integrations.calendarFailed", defaultValue: "Couldn't update Apple Calendar"
+            "toast.iPhoneCalendar.failed", defaultValue: "Couldn't update iPhone Calendar"
         ))
     }
 }

@@ -225,6 +225,24 @@ final class AppointmentUITests: XCTestCase {
                       "the visit was not open again after the undo")
     }
 
+    /// CV-AN4 (D333c): a Done that did not save says so on top with Try again, the visit unchanged; Try again saves it.
+    func testAFailedDoneSaysSoAndTryAgainSavesIt() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "appointments", "-uiRoute", "appointments", "-uiVaultWrites", "failAppointmentOnce"
+        ])
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        app.scrollToAndTap("appointment.completeButton")
+
+        let notice = app.element("appointment.actionFailed")
+        XCTAssertTrue(notice.waitToExist(timeout: 8), "no notice for the Done that did not save")
+        XCTAssertTrue(app.buttons["appointment.completeButton"].exists, "the visit changed although nothing saved")
+        notice.buttons.firstMatch.tap()
+
+        XCTAssertTrue(notice.waitToVanish(timeout: 8), "the notice stayed after Try again saved")
+        XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8), "Try again did not save")
+    }
+
     /// WORK-06: "Mark completed" tapped by mistake is undone from the visit.
     func testAMistakenCompleteIsUndone() {
         let app = XCUIApplication.launchedOnAppointments()

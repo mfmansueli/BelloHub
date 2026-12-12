@@ -247,6 +247,10 @@ final class AppointmentService {
             throw AppointmentTransitions.Refusal.closed
         }
         let changed = transition(current)
+        #if DEBUG
+        // A UI test sees a change that did not save (CV-AN4); never armed outside `-uiVaultWrites`.
+        try VaultWriteTestHook.beforeSavingAppointment()
+        #endif
         try await repository.save(changed)
         // Only after the vault took it: a failed save changes nothing anywhere.
         if let change = LinkVisitChange.change(from: current, to: changed) { linkChanges?.linkVisitChanged(change) }

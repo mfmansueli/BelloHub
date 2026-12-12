@@ -118,11 +118,8 @@ struct AppointmentContentView: View {
             StaggeredStack(spacing: Spacing.lg) {
                 // CV-AN4: an action that did not save says so on top, with Try again; nothing changed.
                 if let failed = viewModel.failedAction {
-                    ErrorNotice(
-                        message: failed.message.resolved(in: locale),
-                        actionTitle: "toast.action.tryAgain", action: viewModel.retryFailedAction
-                    )
-                    .accessibilityIdentifier("appointment.actionFailed")
+                    FailureNotice(message: failed.message.resolved(in: locale), retry: viewModel.retryFailedAction)
+                        .accessibilityIdentifier("appointment.actionFailed")
                 }
                 AppointmentHeader(
                     client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,

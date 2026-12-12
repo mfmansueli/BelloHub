@@ -147,9 +147,10 @@ struct NoShowMarkContentView: View {
 
     @ViewBuilder
     private var changeRule: some View {
-        NoShowPolicyView(
+        // "Change my rule": Cancellations and no-shows, opened at the no-shows (MR-P2, D285).
+        BookingPolicyView(
             editor: BookingSetupEditor(service: setup), localization: viewModel.business.localization,
-            professionalName: viewModel.business.professionalFirstName
+            professionalName: viewModel.business.professionalFirstName, startsAt: .noShows
         )
     }
 

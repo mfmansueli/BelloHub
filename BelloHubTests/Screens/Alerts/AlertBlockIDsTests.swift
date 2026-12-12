@@ -48,6 +48,29 @@ struct AlertBlockIDsTests {
         #expect(ids == ["overlap.o1", "request.b1", "activity.bk-9"])
     }
 
+    @Test("To finish leads: the visits to close and the records owed come before the answers and the requests")
+    func toFinishFirst() {
+        let client = UUID()
+        let visit = Appointment(
+            clientID: client, serviceName: "Glow", startsAt: TestClock.now,
+            endsAt: TestClock.now.addingTimeInterval(60), createdAt: TestClock.now
+        )
+        let record = RecordPending.Item(
+            kind: .draft, clientID: client, appointmentID: visit.id, recordID: nil, serviceID: nil,
+            serviceName: "Glow", date: TestClock.now
+        )
+        let inbox = InboxAlerts(
+            bookingRequests: [makeIncomingBooking(id: "b1")], reschedules: [], waitingCount: 0, hasOpenTime: false
+        )
+
+        let ids = AlertBlockIDs.make(
+            list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: .empty,
+            records: RecordPending(items: [record]), toClose: [visit], answers: ["a1"]
+        )
+
+        #expect(ids == ["toClose.\(visit.id.uuidString)", "records.\(record.id)", "answer.a1", "request.b1"])
+    }
+
     @Test("Answering a request removes only its card")
     func answered() {
         let both = InboxAlerts(

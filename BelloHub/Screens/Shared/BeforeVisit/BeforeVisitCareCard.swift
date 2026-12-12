@@ -266,16 +266,3 @@ struct BeforeVisitCareCard<Extra: View>: View {
         }
     }
 }
-
-extension BeforeVisitCareCard where Extra == EmptyView {
-    /// Register visit's card (`VisitSignHereCard`): the paperwork only, with no rows of its own.
-    init(
-        care: BeforeVisitCare, client: Client, formatters: Formatters, identifierPrefix: String,
-        showsHealth: Bool = true, onSigned: @escaping () -> Void = {}
-    ) {
-        self.init(
-            care: care, client: client, formatters: formatters, identifierPrefix: identifierPrefix,
-            showsHealth: showsHealth, onSigned: onSigned
-        ) { EmptyView() }
-    }
-}

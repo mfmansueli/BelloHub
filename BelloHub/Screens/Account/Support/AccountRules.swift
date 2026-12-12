@@ -32,6 +32,31 @@ enum AccountRules {
         return name.count > maxNameLength ? .tooLong : nil
     }
 
+    /// The live line of how her booking page names her (MR-A1), the same rule as the page's header (web
+    /// `pageIdentity`, D119): her name and the business, or her name alone when there is no business name or it only
+    /// repeats hers. Nil until she has a name.
+    static func pageLine(name: String, business: String, hasPhoto: Bool) -> LocalizedStringResource? {
+        let name = cleaned(name)
+        let business = cleaned(business)
+        guard !name.isEmpty else { return nil }
+        guard !business.isEmpty, business.lowercased() != name.lowercased() else {
+            return hasPhoto
+                ? LocalizedStringResource(
+                    "account.live.nameOnly", defaultValue: "On your page: \(name), with your photo."
+                )
+                : LocalizedStringResource(
+                    "account.live.nameOnly.initials", defaultValue: "On your page: \(name), with your initials."
+                )
+        }
+        return hasPhoto
+            ? LocalizedStringResource(
+                "account.live", defaultValue: "On your page: \(name) · \(business), with your photo."
+            )
+            : LocalizedStringResource(
+                "account.live.initials", defaultValue: "On your page: \(name) · \(business), with your initials."
+            )
+    }
+
     /// Whether Account shows the "Sign-in phone" fact. Sign in with Apple gives no phone, so for her the row would only
     /// ever say "—" and read like something missing; the number clients reach is "WhatsApp for clients" (D62-1).
     static func showsSignInPhone(method: SignInMethod?, phoneE164: String?) -> Bool {

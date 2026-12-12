@@ -700,7 +700,7 @@
   ],
   [
    "sendQueue.row.readyAt",
-   "MR-G3. Alerts › To send: row subtitle. %1$@ = when the appointment is; %2$@ = when the message became ready.",
+   "MR-G3, D333e. Alerts › To send and Messages to send: a reminder row's line once it became ready earlier today. %1$@ = the row's line ('Reminder · tomorrow, 10:00'); %2$@ = the time it became ready.",
    "%1$@ · ready at %2$@",
    "%1$@ · pronto às %2$@",
    "%1$@ · pronto às %2$@",
@@ -716,7 +716,7 @@
   ],
   [
    "sendQueue.row.endedAt",
-   "MR-G3. Alerts › To send: row subtitle of an after-visit message. %1$@ = the service; %2$@ = when the visit ended.",
+   "MR-G3, D333e. Alerts › To send and Messages to send: an aftercare row's line after today's visit ended. %1$@ = the row's line ('Aftercare · Facial'); %2$@ = when the visit ended.",
    "%1$@ · ended at %2$@",
    "%1$@ · terminou às %2$@",
    "%1$@ · terminou às %2$@",

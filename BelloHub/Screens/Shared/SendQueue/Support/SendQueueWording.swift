@@ -15,13 +15,14 @@ struct SendQueueWording {
     private var locale: Locale { formatters.locale }
     private var calendar: Calendar { formatters.calendar }
 
-    /// "Reminder · Fri, 14:00"; a merged item adds the other kinds ("… + Birthday"); no number says so first.
+    /// "Reminder · Fri, 14:00"; a merged item adds the other kinds ("… + Birthday"); no number says so first. Today's
+    /// moment that made it due follows (MR-G3): "… · ready at 18:00", "… · ended at 11:00".
     func line(_ item: SendQueueItem) -> String {
         guard item.hasPhone else {
             return LocalizedStringResource("sendQueue.line.noPhone", defaultValue: "No phone on file")
                 .resolved(in: locale)
         }
-        let own = reason(item)
+        let own = moment(of: item, after: reason(item))
         guard !item.mergedKinds.isEmpty else { return own }
         let others = formatters.list(item.mergedKinds.map { $0.label.resolved(in: locale) })
         return LocalizedStringResource("sendQueue.line.merged", defaultValue: "\(own) + \(others)").resolved(in: locale)
@@ -58,6 +59,25 @@ struct SendQueueWording {
                 : LocalizedStringResource("sendQueue.line.birthday", defaultValue: "Happy birthday")
         }
         return resource.resolved(in: locale)
+    }
+
+    /// MR-G3: a reminder that became ready earlier today says when ("why is this here now?"); aftercare says when the
+    /// visit ended today. Another day, or a time still ahead, adds nothing: the status line says late or waiting.
+    private func moment(of item: SendQueueItem, after reason: String) -> String {
+        switch item.kind {
+        case .reminder:
+            guard item.due <= now, calendar.isDate(item.due, inSameDayAs: now) else { return reason }
+            let time = formatters.time(item.due)
+            return LocalizedStringResource("sendQueue.row.readyAt", defaultValue: "\(reason) · ready at \(time)")
+                .resolved(in: locale)
+        case .aftercare:
+            guard let end = item.visitEnd, end <= now, calendar.isDate(end, inSameDayAs: now) else { return reason }
+            let time = formatters.time(end)
+            return LocalizedStringResource("sendQueue.row.endedAt", defaultValue: "\(reason) · ended at \(time)")
+                .resolved(in: locale)
+        default:
+            return reason
+        }
     }
 
     /// A visit that did not happen: offer another day or time.

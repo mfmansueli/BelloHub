@@ -40,6 +40,28 @@ struct SendQueueWordingTests {
         #expect(wording.line(row).hasPrefix("Reminder · today, "))
     }
 
+    @Test("A reminder ready earlier today says when; one ready yesterday or still ahead does not (MR-G3)")
+    func readyAt() {
+        var row = item(.reminder, due: "2026-10-01 10:00")
+        row.visitStart = TestClock.date("2026-10-02 14:00")
+        #expect(wording.line(row).contains(" · ready at 10:00"))
+
+        row.due = TestClock.date("2026-09-30 18:00")
+        #expect(!wording.line(row).contains("ready at"))
+        row.due = TestClock.date("2026-10-01 18:00")
+        #expect(!wording.line(row).contains("ready at"))
+    }
+
+    @Test("Aftercare says when today's visit ended; a visit from yesterday does not (MR-G3)")
+    func endedAt() {
+        var row = item(.aftercare, due: "2026-10-01 13:00")
+        row.visitEnd = TestClock.date("2026-10-01 11:00")
+        #expect(wording.line(row).contains("Glow Facial") && wording.line(row).contains(" · ended at 11:00"))
+
+        row.visitEnd = TestClock.date("2026-09-30 11:00")
+        #expect(!wording.line(row).contains("ended at"))
+    }
+
     @Test("No phone on file replaces the reason")
     func noPhone() {
         let nina = makeQueueClient(name: "Nina Prado", phone: nil)

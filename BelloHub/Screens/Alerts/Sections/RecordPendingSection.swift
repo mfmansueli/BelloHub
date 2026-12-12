@@ -6,9 +6,9 @@
 import SwiftUI
 
 /// "To finish" in Alerts (CV-EN1): every record still owed (`RecordPending`), one row each with the client's face and
-/// name, three before "See all". A draft says its service and the day it was started; a completed booking with nothing
-/// written says its service and day. Each row opens Register where it ends (CV-R4, I19). The same visit is never
-/// listed twice, here or between Home and Alerts.
+/// name, three before "See all". A draft says its service and the day it was started, with "Continue"; a completed
+/// booking with nothing written says its service and day. Each row opens Register where it ends (CV-R4, I19). The same
+/// visit is never listed twice, here or between Home and Alerts.
 struct RecordPendingSection: View {
     let pending: RecordPending
     let clientNames: [UUID: String]
@@ -30,13 +30,17 @@ struct RecordPendingSection: View {
             ?? LocalizedStringResource("calendar.visit.unknownClient").resolved(in: locale)
         let isDraft = item.kind == .draft
         return Button { onOpen(item) } label: {
-            PersonRow(name: name, person: .client(item.clientID), accessories: [.chevron]) {
+            PersonRow(name: name, person: .client(item.clientID), accessories: isDraft ? [] : [.chevron]) {
                 Text(spoken: details(item), locale: locale)
+                if !isDraft { Text("alerts.records.unwritten.title") }
+            } badges: {
+                // CV-EN1: a draft's "Continue" is the board's pill, under the words (ROW-1: no word at a row's end) and
+                // in the one small glass of the app, like "Send" on the To send rows. It does what the whole row does;
+                // VoiceOver hears one element with the row's action.
                 if isDraft {
-                    // CV-EN1: a draft says where the tap goes; on its own line so a long name never squeezes it.
-                    Text("home.records.continue").font(Typography.metaStrong).foregroundStyle(Palette.coralText)
-                } else {
-                    Text("alerts.records.unwritten.title")
+                    Button { onOpen(item) } label: { Text("home.records.continue") }
+                        .buttonStyle(.belloCompactSecondary)
+                        .accessibilityIdentifier("alerts.records.continue.\(item.id)")
                 }
             }
             .padding(.horizontal, Spacing.md)

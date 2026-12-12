@@ -71,13 +71,13 @@ book, visits to close and records - ✅
 | Requests: waitlist row | 2.9 | yes | ✅ | |
 | Booking activity: booked, cancelled, moved, confirmed, running late | the row opens the visit, plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions; "I want to talk to you" offers Message (her chat) as the one step (D312) | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
-| Visits to close / To finish (CV-EN1, D314) | sheets / Register where the draft ends | yes | ✅ W4 C2 | Scroll target of "Records to finish" taps; a draft row says "Service · draft from 3 Dec" and "Continue" |
+| Visits to close / To finish (CV-EN1, D314) | sheets / Register where the draft ends | yes | ✅ W5 closing (D333b) | First on Alerts, above To send. Scroll target of "Records to finish" taps; a draft row says "Service · draft from 3 Dec" with the small "Continue" glass |
 | Coming up: the row | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
 | To send (D176): Send one by one | the one-by-one sheet, the messages due now with a phone | yes | 🔧 flow/send-queue | At the top; "To reach out" went |
 | To send: a row's Send / SMS | the one-by-one sheet, starting on that message | yes | 🔧 flow/send-queue | At most 3 rows |
 | To send: a row's Add (no phone) | the client's edit sheet | yes | 🔧 flow/send-queue | Skipped by one by one |
 | To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. Next: 17:30." |
-| Updates header | (header only) | n/a | ✅ W4 C2 (#18, D314) | Only when To send shows and a section below draws a row: never a heading with nothing under it |
+| Updates header | (header only) | n/a | ✅ W4 C2 (#18, D314), W5 closing | Only when To send shows and a section below it draws a row (To finish sits above, so it does not count): never a heading with nothing under it |
 | Answers to review (P6, D231) | the answer's review (F16), which reviews it; a health form's answers (D173), which marks it seen; a consent signed by link opens its signed copy, which marks it seen (D231, 2026-12-10) | yes | 🔧 flow/forms-copy | First under Updates; the row leaves once opened; no filter; health forms moved here from From your clients; MailboxAlertsUITests covers the consent row |
 | To send: Reminder to answer (P6, A28) | the one-by-one sheet with the reminder text | yes | 🔧 flow/forms-copy | A link sent 2 days ago and not answered |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |

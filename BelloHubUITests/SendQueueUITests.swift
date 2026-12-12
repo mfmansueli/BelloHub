@@ -29,6 +29,10 @@ final class SendQueueUITests: XCTestCase {
         app.bringIntoView(updates)
         XCTAssertTrue(updates.exists, "no Updates header over the other alerts")
         XCTAssertLessThan(header.frame.minY, updates.frame.minY, "To send is not above Updates")
+        // CV-EN1: the visit still to close ("To finish") leads the screen, above To send.
+        let toFinish = app.element(withPrefix: "toClose.visit.")
+        app.bringIntoView(toFinish)
+        XCTAssertLessThan(toFinish.frame.minY, header.frame.minY, "To finish is not above To send")
         XCTAssertFalse(app.element("alerts.reachOut").exists, "the old To reach out row is still there")
     }
 

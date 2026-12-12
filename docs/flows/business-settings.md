@@ -249,7 +249,7 @@ Friction: none found. Optional to go online (🔧 8577195).
 Copy issues: none found.
 
 ### 6.16 Cancellations and changes  (BookingSettings/CancelPolicy/CancelPolicyView.swift)
-Reached from: Booking rules; No-show policy "late" link (NoShowPolicy/NoShowPolicyView.swift:114).
+Reached from: Booking rules; No-show policy "late" link (Policy/BookingPolicyView.swift, opened at the no-shows by "Change my rule" (D333f)).
 Purpose: how and until when clients cancel or move by themselves.
 Next step shown: none; autosave - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -265,7 +265,7 @@ Next step shown: none; autosave - ✅
 States: error: save error (40) ✅ · others n/a. Footer `policy.fromBooking.note` ✅.
 Copy issues: `cancelPolicy.cancel.message.subtitle` and `cancelPolicy.move.message.subtitle` "The page opens WhatsApp with a ready message": not true while no number is published.
 
-### 6.15 No-show protection  (BookingSettings/NoShowPolicy/NoShowPolicyView.swift)
+### 6.15 No-show protection  (BookingSettings/Policy/BookingPolicyView.swift at the no-shows; NoShowPolicyView gone, D333f)
 Reached from: Booking rules; Cancel policy.
 Purpose: a limit of missed visits and what happens when a client reaches it.
 Next step shown: master switch (71) - ✅
