@@ -55,12 +55,15 @@ struct DevicesView: View {
                         showsChevron: true
                     )
                 }
+                .listRowInsets(EdgeInsets())
                 .accessibilityIdentifier("devices.recoveryKeyRow")
             } footer: {
                 Text("recoveryKey.saveAgain")
             }
         }
         .scrollContentBackground(.hidden)
+        .listSectionSpacing(Spacing.sm)
+        .contentMargins(.top, 0, for: .scrollContent)
         .screenMist()
         .navigationTitle(Text("devices.title"))
         .navigationBarTitleDisplayMode(.inline)

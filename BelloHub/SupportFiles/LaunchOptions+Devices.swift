@@ -11,7 +11,8 @@ extension LaunchOptions {
         /// `newDeviceRefused`, `newDeviceExpired`, `approver` (a new device asks this one), `approverMismatch`
         /// (the new device reveals a key it did not commit to), `devices` (three devices on the list).
         var scenario: String?
-        /// `-uiRecoveryKey decline`: the system's Passwords save fails.
+        /// `-uiRecoveryKey decline`: the system's Passwords save fails. Any value also lets K11 offer itself after the
+        /// setup, which other UI tests that walk the setup never see.
         var recoveryKey: String?
 
         init() {}
