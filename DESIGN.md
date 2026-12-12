@@ -3452,9 +3452,9 @@ Track E built the More canvas's settings (D322–D332):
 - **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
   which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link
   and the capture takes the page live on the fake server, so MR-BB14 shows View my page, Copy and Share with the
-  paused notice; the card's status names the return day, "Paused until Jan 5" (W7b: `PublishStatusText.linkStatus`
-  through `BookingSetupSummary.pausedUntil`, the one owner of that line for the More row, the Accepting bookings row
-  and the card; a pause with no date keeps "Online, not taking bookings right now").
+  paused notice; the card's status says "Paused until Jan 5. Clients can still message you from this link."
+  (W7b, `publish.status.pausedUntil`; with no return day "Paused. Clients can still message you from this link."), and
+  More and the Accepting bookings row say "Paused until Jan 5" through `BookingSetupSummary.pausedUntil`.
 - **Differs from the canvas**: the words in a quick reply stay plain text in the message field ("{Name}"), with the
   "+ Client name" capsules under it (MR-G4 draws them as capsules inside the text): a native text field cannot hold an
   inline capsule, and a rich editor restyled on each keystroke moves the cursor. "Continue" sits under the words, not

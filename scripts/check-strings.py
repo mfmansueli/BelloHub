@@ -578,6 +578,40 @@ SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message
               ("services.price.onRequest", "services.priceCard.onRequest", "setPrices.footnote")),
              ("valueMissing.chip", ("setPrices.intro",))]
 
+# LANG-64 (docs/07 §4.32, W7 copy pass): the spare key never takes the word iOS uses for Apple's own Recovery Key (the
+# Passwords app labels such entries, and the Apple Account Recovery Key is also a 28-character code).
+APPLE_RECOVERY_KEY = {"en": "recovery key", "en-GB": "recovery key", "pt-BR": "chave reserva",
+                      "pt-PT": "chave de recuperação", "es-MX": "clave de recuperación",
+                      "es-419": "clave de recuperación", "es": "clave de recuperación", "it": "chiave di recupero",
+                      "fr": "clé de secours", "de": "wiederherstellungsschlüssel", "tr": "kurtarma anahtar",
+                      "id": "kunci pemulihan", "hi": "रिकवरी[- ]की", "ar": "مفتاح الاسترداد"}
+SPARE_KEY_KEYS = re.compile(r"^(recoveryKey\.|deviceAccess\.approve\.useRecoveryKey$|account\.delete\.done\..*Key)")
+# K7 quotes K20's button letter for letter (W7 copy pass): the quote in deviceApproval.expired is the button's words.
+QUOTED_BUTTONS = [("deviceAccess.expired.newNumber", "deviceApproval.expired")]
+
+
+def check_spare_key(catalog, errors):
+    for key, entry in sorted(catalog.get("strings", {}).items()):
+        if not SPARE_KEY_KEYS.match(key):
+            continue
+        for code, word in APPLE_RECOVERY_KEY.items():
+            for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                if re.search(word, text.casefold()):
+                    errors.append(f"style: {key} [{code}] uses Apple's Recovery Key word; say the spare key (LANG-64)")
+
+
+def check_quoted_buttons(catalog, errors):
+    def text(key, code):
+        entry = catalog.get("strings", {}).get(key, {}).get("localizations", {}).get(code)
+        return next(iter(lib.entry_values(entry).values()), "")
+
+    for button, sentence in QUOTED_BUTTONS:
+        for code in lib.LOCALIZATIONS:
+            label, quoting = text(button, code), text(sentence, code)
+            quoted = [part.strip() for part in re.findall(r"[“„«]([^”“»]+)[”“»]", quoting)]
+            if label and quoting and label not in quoted:
+                errors.append(f"style: {sentence} [{code}] must quote {button} letter for letter (LANG-64)")
+
 
 def swift_files(*roots):
     for root in roots:
@@ -1091,6 +1125,8 @@ def main():
     check_style(catalog, errors)
     check_button_case(catalog, errors)
     check_quoted_labels(catalog, errors)
+    check_spare_key(catalog, errors)
+    check_quoted_buttons(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)

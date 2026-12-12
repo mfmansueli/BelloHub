@@ -55,8 +55,9 @@ enum PublishStatusText {
     }
 
     /// The status line on the link card and under the QR code: what clients will find at the link. Before her page is
-    /// online, with `missing` required items, it counts them ("Not online yet · 1 item missing", D261). A pause with a
-    /// return day names it ("Paused until Jan 5", MR-BB14) when `formatters` are given to write the day.
+    /// online, with `missing` required items, it counts them ("Not online yet · 1 item missing", D261). A pause says
+    /// clients can still write, and names its return day ("Paused until Jan 5. …", MR-BB14) when `formatters`
+    /// are given.
     static func linkStatus(_ state: PublishState, missing: Int = 0, formatters: Formatters? = nil)
         -> LocalizedStringResource {
         if !state.isLive, state != .stopped, missing > 0 {
@@ -64,17 +65,22 @@ enum PublishStatusText {
                 "bookingSettings.link.notOnlineMissing", defaultValue: "Not online yet · \(missing) items missing"
             )
         }
+        if case .paused(let until?) = state, let formatters {
+            let day = formatters.dayMonth(until)
+            return LocalizedStringResource(
+                "publish.status.pausedUntil",
+                defaultValue: "Paused until \(day). Clients can still message you from this link."
+            )
+        }
         return switch state {
         case .online:
             LocalizedStringResource(
                 "publish.status.online", defaultValue: "Online. Clients can book you with this link."
             )
-        case .paused(let until):
-            if let until, let formatters {
-                BookingSetupSummary.pausedUntil(until, formatters: formatters)
-            } else {
-                LocalizedStringResource("publish.status.paused", defaultValue: "Online, not taking bookings right now.")
-            }
+        case .paused:
+            LocalizedStringResource(
+                "publish.status.paused", defaultValue: "Paused. Clients can still message you from this link."
+            )
         case .publishing:
             LocalizedStringResource("publish.status.publishing", defaultValue: "Updating your page…")
         case .stopped:

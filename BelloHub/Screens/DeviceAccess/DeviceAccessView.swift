@@ -199,7 +199,7 @@ struct DeviceAccessView: View {
         let wait = Duration.seconds(max(60, seconds ?? 3600))
             .formatted(.units(allowed: [.hours, .minutes], width: .wide).locale(locale))
         return LocalizedStringResource(
-            "deviceAccess.rateLimited", defaultValue: "Too many new numbers for now. Try again in \(wait)."
+            "deviceAccess.rateLimited", defaultValue: "Too many requests for now. Try again in \(wait)."
         ).resolved(in: locale)
     }
 }

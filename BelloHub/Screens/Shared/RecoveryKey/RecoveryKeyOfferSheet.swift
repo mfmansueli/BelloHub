@@ -89,7 +89,7 @@ struct RecoveryKeyOfferSheet: View {
 
     private func save() async {
         let account = LocalizedStringResource(
-            "recoveryKey.credentialUser", defaultValue: "\(businessName) · recovery key"
+            "recoveryKey.credentialUser", defaultValue: "\(businessName) · Bello Hub spare key"
         ).resolved(in: locale)
         saved = await recoveryKey.save(accountName: account)
         failed = !saved

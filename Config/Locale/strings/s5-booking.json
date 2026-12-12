@@ -579,7 +579,7 @@
   ],
   [
    "more.row.bookingPage.pausedUntil",
-   "The booking page is paused until a date: the More row subtitle, the value of the Accepting bookings row and the status line of the booking link card (MR-BB5, MR-BB14). %@ is a short date (Jan 5).",
+   "The booking page is paused until a date: the More row subtitle and the value of the Accepting bookings row (MR-BB5). %@ is a short date (Jan 5).",
    "Paused until %@",
    "Em pausa até %@",
    "Em pausa até %@",

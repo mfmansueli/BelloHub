@@ -80857,366 +80857,6 @@
         }
       }
     },
-    "clientKnowledge.new.allergies" : {
-      "comment" : "Client knowledge, pushed list of her saved allergies: the first row, which opens the sheet to type a new allergy (it is added to this client and saved for next time).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "حساسية جديدة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neue Allergie"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New allergy"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "New allergy"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva alergia"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva alergia"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva alergia"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nouvelle allergie"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नई एलर्जी"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alergi baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nuova allergia"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova alergia"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova alergia"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni alerji"
-          }
-        }
-      }
-    },
-    "clientKnowledge.new.preferences" : {
-      "comment" : "Client knowledge, pushed list of her saved client preferences (e.g. fragrance-free, quiet room): the first row, which opens the sheet to type a new one.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تفضيل جديد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neue Vorliebe"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New preference"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "New preference"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva preferencia"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva preferencia"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva preferencia"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nouvelle préférence"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नई पसंद"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preferensi baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nuova preferenza"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova preferência"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova preferência"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni tercih"
-          }
-        }
-      }
-    },
-    "clientKnowledge.new.recurringRequests" : {
-      "comment" : "Client knowledge, pushed list of her saved recurring requests (what a client asks for every time): the first row, which opens the sheet to type a new one.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "طلب جديد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neuer Wunsch"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New request"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "New request"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva petición"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva petición"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva petición"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nouvelle demande"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नई माँग"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Permintaan baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nuova richiesta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Novo pedido"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Novo pedido"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni istek"
-          }
-        }
-      }
-    },
-    "clientKnowledge.new.sensitivities" : {
-      "comment" : "Client knowledge, pushed list of her saved sensitivities (skin or body areas that react easily): the first row, which opens the sheet to type a new one.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تحسس جديد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neue Empfindlichkeit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New sensitivity"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "New sensitivity"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva sensibilidad"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva sensibilidad"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nueva sensibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nouvelle sensibilité"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नई संवेदनशीलता"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kepekaan baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nuova sensibilità"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova sensibilidade"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nova sensibilidade"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni hassasiyet"
-          }
-        }
-      }
-    },
     "clientKnowledge.section.allergies" : {
       "comment" : "Knowledge list heading: allergies the client has (latex, a medicine).",
       "extractionState" : "manual",
@@ -139868,85 +139508,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طُلبت أرقام جديدة كثيرة حاليًا. يُرجى المحاولة مجددًا بعد %@."
+            "value" : "طلبات كثيرة جدًا حاليًا. يُرجى المحاولة مجددًا بعد %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gerade zu viele neue Nummern. Versuche es in %@ erneut."
+            "value" : "Gerade zu viele Anfragen. Versuche es in %@ erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Too many new numbers for now. Try again in %@."
+            "value" : "Too many requests for now. Try again in %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Too many new numbers for now. Try again in %@."
+            "value" : "Too many requests for now. Try again in %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demasiados números nuevos por ahora. Vuelve a intentarlo dentro de %@."
+            "value" : "Demasiadas solicitudes por ahora. Vuelve a intentarlo dentro de %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demasiados números nuevos por ahora. Vuelve a intentarlo en %@."
+            "value" : "Demasiadas solicitudes por ahora. Vuelve a intentarlo en %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demasiados números nuevos por ahora. Vuelve a intentarlo en %@."
+            "value" : "Demasiadas solicitudes por ahora. Vuelve a intentarlo en %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trop de nouveaux numéros pour le moment. Réessayez dans %@."
+            "value" : "Trop de demandes pour le moment. Réessayez dans %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी बहुत ज़्यादा नए नंबर माँगे गए हैं। %@ बाद फिर से कोशिश करें।"
+            "value" : "अभी बहुत ज़्यादा अनुरोध भेजे गए हैं। %@ बाद फिर से कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terlalu banyak nomor baru untuk saat ini. Coba lagi dalam %@."
+            "value" : "Terlalu banyak permintaan untuk saat ini. Coba lagi dalam %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Troppi nuovi numeri per ora. Riprova tra %@."
+            "value" : "Troppe richieste per ora. Riprova tra %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muitos números novos por enquanto. Tente de novo em %@."
+            "value" : "Muitos pedidos por enquanto. Tente de novo em %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demasiados números novos por agora. Tente novamente daqui a %@."
+            "value" : "Demasiados pedidos por agora. Tente novamente daqui a %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şimdilik çok fazla yeni numara istendi. %@ sonra yeniden deneyin."
+            "value" : "Şimdilik çok fazla istek gönderildi. %@ sonra yeniden deneyin."
           }
         }
       }
@@ -227689,96 +227329,6 @@
         }
       }
     },
-    "forms.section.templates" : {
-      "comment" : "Section header: ready-made forms for her profession (glossary: template = modelo)",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "قوالب لمهنتك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vorlagen für deinen Beruf"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Templates for your profession"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Templates for your profession"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Plantillas para tu profesión"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Plantillas para tu profesión"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Plantillas para tu profesión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modèles pour votre métier"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके काम के लिए टेम्पलेट"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Templat untuk profesimu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modelli per la tua professione"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modelos da sua profissão"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modelos para a sua profissão"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mesleğinize uygun şablonlar"
-          }
-        }
-      }
-    },
     "forms.template.seeAndUse" : {
       "comment" : "Forms screen: tag at the end of a template card; opens the whole template.",
       "extractionState" : "manual",
@@ -270224,7 +269774,7 @@
       }
     },
     "more.row.bookingPage.pausedUntil" : {
-      "comment" : "The booking page is paused until a date: the More row subtitle, the value of the Accepting bookings row and the status line of the booking link card (MR-BB5, MR-BB14). %@ is a short date (Jan 5).",
+      "comment" : "The booking page is paused until a date: the More row subtitle and the value of the Accepting bookings row (MR-BB5). %@ is a short date (Jan 5).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -328879,96 +328429,6 @@
         }
       }
     },
-    "privacy.inboxKey.title" : {
-      "comment" : "Privacy screen row: the key her clients' health forms are sealed to.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مفتاح نموذج الحجز"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Schlüssel des Buchungsformulars"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Booking form key"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Booking form key"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clave del formulario de reserva"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Llave del formulario de reserva"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Llave del formulario de reserva"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clé du formulaire de réservation"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "बुकिंग फ़ॉर्म कुंजी"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kunci formulir pemesanan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chiave del modulo di prenotazione"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chave do formulário de agendamento"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chave do formulário de marcação"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Randevu formu anahtarı"
-          }
-        }
-      }
-    },
     "privacy.legal.error" : {
       "comment" : "Privacy: a legal text could not be read from the bundle.",
       "extractionState" : "manual",
@@ -336530,91 +335990,181 @@
       }
     },
     "publish.status.paused" : {
-      "comment" : "Status line on the link card when the page is published but paused.",
+      "comment" : "Status line on the link card when the page is published but paused with no return day (MR-BB14).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متصلة، لكنها لا تستقبل حجوزات الآن."
+            "value" : "متوقفة مؤقتًا. يظل بإمكان العملاء مراسلتك من هذا الرابط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, nimmt aber gerade keine Buchungen an."
+            "value" : "Pausiert. Deine Kundschaft kann dir über diesen Link weiterhin schreiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online, not taking bookings right now."
+            "value" : "Paused. Clients can still message you from this link."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, not taking bookings right now."
+            "value" : "Paused. Clients can still message you from this link."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, sin aceptar reservas por ahora."
+            "value" : "En pausa. Tus clientes aún pueden escribirte desde este enlace."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, sin aceptar reservas por ahora."
+            "value" : "En pausa. Tus clientes aún pueden escribirte desde este enlace."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En línea, sin aceptar reservas por ahora."
+            "value" : "En pausa. Tus clientes aún pueden escribirte desde este enlace."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En ligne, mais sans réservations pour le moment."
+            "value" : "En pause. Vos clients peuvent toujours vous écrire depuis ce lien."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन है, अभी बुकिंग नहीं ले रहे।"
+            "value" : "रुका हुआ है। क्लाइंट अब भी इस लिंक से आपको मैसेज कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, tetapi sedang tidak menerima pemesanan."
+            "value" : "Dijeda. Klien masih bisa mengirim pesan kepadamu dari link ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, ma al momento non accetta prenotazioni."
+            "value" : "In pausa. I clienti possono ancora scriverti da questo link."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No ar, sem aceitar agendamentos no momento."
+            "value" : "Em pausa. Os clientes ainda podem escrever para você por este link."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online, sem aceitar marcações de momento."
+            "value" : "Em pausa. Os clientes continuam a poder escrever-lhe a partir deste link."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çevrimiçi, şu anda randevu kabul etmiyor."
+            "value" : "Duraklatıldı. Müşteriler bu bağlantıdan size yine de yazabilir."
+          }
+        }
+      }
+    },
+    "publish.status.pausedUntil" : {
+      "comment" : "Status line on the link card when the page is published but paused until a day (MR-BB14). %@ is a short date (Jan 5).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متوقفة مؤقتًا حتى %@. يظل بإمكان العملاء مراسلتك من هذا الرابط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pausiert bis %@. Deine Kundschaft kann dir über diesen Link weiterhin schreiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused until %@. Clients can still message you from this link."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paused until %@. Clients can still message you from this link."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En pausa hasta el %@. Tus clientes aún pueden escribirte desde este enlace."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En pausa hasta el %@. Tus clientes aún pueden escribirte desde este enlace."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En pausa hasta el %@. Tus clientes aún pueden escribirte desde este enlace."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En pause jusqu'au %@. Vos clients peuvent toujours vous écrire depuis ce lien."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ तक रुका हुआ है। क्लाइंट अब भी इस लिंक से आपको मैसेज कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dijeda hingga %@. Klien masih bisa mengirim pesan kepadamu dari link ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In pausa fino al %@. I clienti possono ancora scriverti da questo link."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em pausa até %@. Os clientes ainda podem escrever para você por este link."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em pausa até %@. Os clientes continuam a poder escrever-lhe a partir deste link."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tarihine kadar duraklatıldı. Müşteriler bu bağlantıdan size yine de yazabilir."
           }
         }
       }
@@ -349897,186 +349447,6 @@
         }
       }
     },
-    "recordField.tab.client.line" : {
-      "comment" : "Record fields, the line under the two tabs while \"About the client\" is open: when it is filled in and where it shows.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُعبّأ مرة واحدة. يظهر في «المعلومات» ضمن السجل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du füllst es einmal aus. Steht unter Infos in der Akte."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You fill it in once. Shows in About, on the record."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You fill it in once. Shows in About, on the record."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo rellenas una vez. Aparece en Sobre, en la ficha."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo llenas una vez. Aparece en Sobre, en la ficha."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo llenas una vez. Aparece en Sobre, en la ficha."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "À remplir une fois. S’affiche dans Infos, dans le dossier."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एक बार भरा जाता है। रिकॉर्ड की “जानकारी” में दिखता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diisi sekali. Tampil di Tentang, pada berkas."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo compili una volta. Compare in Info, nella scheda."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você preenche uma vez. Aparece em Sobre, na ficha."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preenche-se uma vez. Aparece em Sobre, na ficha."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir kez doldurursunuz. Dosyada Hakkında bölümünde görünür."
-          }
-        }
-      }
-    },
-    "recordField.tab.visit.line" : {
-      "comment" : "Record fields, the line under the two tabs while \"Each visit\" is open.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُعبّأ في كل مرة. يظهر في «السجل»."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du füllst es jedes Mal aus. Erscheint im Verlauf."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You fill it in each time. Shows in History."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You fill it in each time. Shows in History."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo rellenas cada vez. Aparece en el Historial."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo llenas cada vez. Aparece en el Historial."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo llenas cada vez. Aparece en el Historial."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "À remplir à chaque fois. S’affiche dans l’Historique."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "हर बार भरा जाता है। इतिहास में दिखता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diisi setiap kali. Tampil di Riwayat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo compili ogni volta. Compare nello Storico."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você preenche em cada dia. Aparece no Histórico."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preenche-se em cada dia. Aparece no Histórico."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Her seferinde doldurursunuz. Geçmiş’te görünür."
-          }
-        }
-      }
-    },
     "recordHistory.addCorrection" : {
       "comment" : "4.7 button on a locked record",
       "extractionState" : "manual",
@@ -358460,91 +357830,91 @@
       }
     },
     "recoveryKey.credentialUser" : {
-      "comment" : "K12, the user name iOS shows for the saved password; %@ is her business name. Copy pass W7, waiting for a Swift change: the master becomes \"%@ · Bello Hub spare key\" once RecoveryKeyOfferSheet.swift's defaultValue says so (CP-01); the localizations follow then.",
+      "comment" : "K12, the user name iOS shows for the saved password; %@ is her business name. Each localization says its spare-key word (docs/07 §4.32), never Apple's Recovery Key word (check-strings).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · مفتاح الاسترداد"
+            "value" : "%@ · المفتاح الاحتياطي لـ Bello Hub"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · Wiederherstellungsschlüssel"
+            "value" : "%@ · Ersatzschlüssel für Bello Hub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · recovery key"
+            "value" : "%@ · Bello Hub spare key"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · recovery key"
+            "value" : "%@ · Bello Hub spare key"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · clave de recuperación"
+            "value" : "%@ · clave de reserva de Bello Hub"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · llave de recuperación"
+            "value" : "%@ · llave de repuesto de Bello Hub"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · llave de recuperación"
+            "value" : "%@ · llave de repuesto de Bello Hub"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · clé de secours"
+            "value" : "%@ · clé de réserve Bello Hub"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · रिकवरी कुंजी"
+            "value" : "%@ · Bello Hub की अतिरिक्त कुंजी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · kunci pemulihan"
+            "value" : "%@ · kunci cadangan Bello Hub"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · chiave di recupero"
+            "value" : "%@ · chiave di riserva di Bello Hub"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · chave de recuperação"
+            "value" : "%@ · chave de recuperação do Bello Hub"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · chave de recuperação"
+            "value" : "%@ · chave de reserva do Bello Hub"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ · kurtarma anahtarı"
+            "value" : "%@ · Bello Hub yedek anahtarı"
           }
         }
       }
@@ -413373,96 +412743,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Saat dilimi değiştirilemedi. Tekrar deneyin."
-          }
-        }
-      }
-    },
-    "timeZoneNotice.headline" : {
-      "comment" : "Time-zone notice (Home card title, Calendar dialog title, VoiceOver). %1$@ is the iPhone's zone as a city (Rome), %2$@ the business zone as a city (São Paulo).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "جهاز iPhone لديك على توقيت %1$@، لكن نشاطك التجاري يستخدم توقيت %2$@."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein iPhone zeigt die Uhrzeit von %1$@, aber dein Geschäft nutzt die Uhrzeit von %2$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your iPhone is on %1$@ time, but your business uses %2$@ time."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your iPhone is on %1$@ time, but your business uses %2$@ time."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu iPhone está en la hora de %1$@, pero tu negocio usa la hora de %2$@."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu iPhone está en la hora de %1$@, pero tu negocio usa la hora de %2$@."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu iPhone está en la hora de %1$@, pero tu negocio usa la hora de %2$@."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre iPhone est à l'heure de %1$@, mais votre activité utilise l'heure de %2$@."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपका iPhone %1$@ के समय पर है, लेकिन आपका व्यवसाय %2$@ का समय इस्तेमाल करता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "iPhone-mu memakai waktu %1$@, tetapi bisnismu memakai waktu %2$@."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il tuo iPhone segue l'ora di %1$@, ma la tua attività usa l'ora di %2$@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seu iPhone está no horário de %1$@, mas o seu negócio usa o horário de %2$@."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O iPhone está na hora de %1$@, mas o seu negócio usa a hora de %2$@."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "iPhone'unuz %1$@ saatinde, ancak işletmeniz %2$@ saatini kullanıyor."
           }
         }
       }
