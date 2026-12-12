@@ -4,8 +4,8 @@
 //
 
 /// Whether Apple Intelligence can build the questions on this iPhone now (D189), one case per reason the system gives,
-/// so each branch is tested with the fake. Every case but `available` falls back to the plain rule
-/// (`FormImportRules`): reading the text works on every iPhone either way.
+/// so each branch is tested with the fake. Every case but `available` falls back to the layout reading
+/// (`FormLayoutParser`): reading the text works on every iPhone either way.
 enum FormDraftModelAvailability: Equatable, Sendable {
     case available
     /// Not an iPhone 15 Pro or newer.

@@ -42,16 +42,22 @@ struct FormImportHealthRulesTests {
 
     @Test("The canvas form: three switched on, three of hers, name, date and signature left out")
     func canvasForm() throws {
-        let draft = FormImportRules.draft(from: [
-            "Nome: __________   Data: __/__/__",
-            "Tem alguma alergia? ( ) Sim ( ) Não",
-            "Toma algum remédio? ( ) Sim ( ) Não",
-            "Usa ácidos na pele? ( ) Sim ( ) Não",
-            "Está grávida ou amamentando? ( ) Sim ( ) Não",
-            "Já teve queloide? ( ) Sim ( ) Não",
-            "Qual o seu tipo de pele? ( ) seca ( ) oleosa ( ) mista",
-            "Tem alergia a algum cosmético?",
-            "Assinatura: ____________"
+        func asked(
+            _ line: Int, _ text: String, _ kind: FormQuestionKind = .yesNo, _ options: [String] = []
+        ) -> FormImportQuestion {
+            let answers = kind == .yesNo ? [FormOption.yes, .no] : options.map { FormOption(text: $0) }
+            let question = CustomFormQuestion(text: text, kind: kind, options: answers)
+            return FormImportQuestion(question: question, line: line, source: text)
+        }
+        // The canvas paper as the layout reading gives it.
+        let draft = FormImportDraft(title: nil, questions: [
+            asked(2, "Tem alguma alergia?"), asked(3, "Toma algum remédio?"), asked(4, "Usa ácidos na pele?"),
+            asked(5, "Está grávida ou amamentando?"), asked(6, "Já teve queloide?"),
+            asked(7, "Qual o seu tipo de pele?", .singleChoice, ["seca", "oleosa", "mista"]),
+            asked(8, "Tem alergia a algum cosmético?", .text)
+        ], leftOut: [
+            FormImportLeftOut(line: 1, text: "Nome: Data:", reason: .personalDetails),
+            FormImportLeftOut(line: 9, text: "Assinatura:", reason: .personalDetails)
         ])
         let split = FormImportHealthRules.split(draft, catalog: try catalog(.ptBR))
         #expect(split.matches.map(\.key) == ["allergies", "medication", "pregnancy"])
