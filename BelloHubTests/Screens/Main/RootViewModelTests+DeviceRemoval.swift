@@ -23,7 +23,7 @@ extension RootViewModelTests {
         // Never deleteSeed: the seed is in her iCloud Keychain, and every device of hers reads the same one.
         #expect(try rig.store.loadSeed() == Self.seed)
         // Never wipeEverything or an item deletion: the records are still where her other devices read them.
-        #expect(rig.repository.allClients().count == 1)
+        #expect(await rig.repository.allClients().count == 1)
         #expect(rig.keys.status != .unlocked)
         #expect(rig.session.user == nil)
         #expect(rig.defaults.string(forKey: DefaultsKey.removedHereNotice) == RemovedHereNotice.refused.rawValue)

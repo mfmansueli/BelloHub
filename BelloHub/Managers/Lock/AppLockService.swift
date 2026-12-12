@@ -139,10 +139,8 @@ final class AppLockService {
         ))
         switch await biometrics.authenticate(reason: reason) {
         case .success, .unavailable: break
-        case .cancelled: return nil
-        case .failed:
-            failure = .notRecognized
-            return nil
+        // A face that did not match says so in the system sheet; K22 stays, so she can try again.
+        case .cancelled, .failed: return nil
         }
         do {
             try keyManager.prepare(createIfMissing: true)
