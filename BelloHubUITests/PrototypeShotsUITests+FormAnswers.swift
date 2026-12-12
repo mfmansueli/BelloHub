@@ -104,7 +104,8 @@ extension PrototypeShotsUITests {
             if discard.waitToExist(timeout: 2) { screen.tap(discard, named: "discard") }
             screen.waits("formRemember.confirm")
             screen.tap("formRemember.confirm")
-            let about = screen.app.buttons["formReview.seeAbout"]
+            // Each kept line has its own "See in About" on the one answer page (C1): the first is enough.
+            let about = screen.app.buttons["formReview.seeAbout"].firstMatch
             guard screen.app.scrollUntilExists(about, limit: 12) else { return screen.miss("FO-73: not kept") }
             screen.app.bringIntoView(about, clearOf: screen.app.buttons["formReview.finish"])
             screen.shot("FO-73", "formReview.seeAbout")

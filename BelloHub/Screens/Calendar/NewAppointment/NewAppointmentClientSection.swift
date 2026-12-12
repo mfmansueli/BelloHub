@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// Who the visit is for (D108, CV-NA1, CV-NA2): one Client row (with her avatar once chosen) that pushes the checked
-/// list of every client, her recent clients as its first rows and "Add" in the corner (MR-R5). Under the row, read in
-/// place, what is important to know about her (D126), so she never has to repeat it in the note. A Book tap with no
-/// client says so under the row (CV-NA3).
+/// list of every client, her recent clients under "Recent" and the rest under "Everyone", and "Add" in the corner
+/// (MR-R5). Under the row, read in place, what is important to know about her (D126), the record fields she marks as
+/// important included (D339), so she never has to repeat it in the note. A Book tap with no client says so under the
+/// row (CV-NA3).
 struct NewAppointmentClientSection: View {
     @Bindable var viewModel: NewAppointmentViewModel
     /// Her tags: the client search also finds a client by tag, as the Clients tab does.
@@ -16,6 +17,7 @@ struct NewAppointmentClientSection: View {
     let onNewClient: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -52,9 +54,13 @@ struct NewAppointmentClientSection: View {
 
     /// "Important to know: latex · prefers mornings", the one line of `ImportantToKnow`; nil when there is nothing.
     private var important: LocalizedStringResource? {
-        guard let client = viewModel.selectedClient, let line = ImportantToKnow(client).line(in: locale) else {
-            return nil
-        }
+        guard let client = viewModel.selectedClient else { return nil }
+        let formatters = CalendarSettings(profile: profile.profile).formatters(locale: locale)
+        let important = ImportantToKnow(
+            client, template: profile.template, professions: profile.profile?.professions ?? [],
+            formatters: formatters, locale: locale
+        )
+        guard let line = important.line(in: locale) else { return nil }
         return LocalizedStringResource("newAppointment.client.important", defaultValue: "Important to know: \(line)")
     }
 
@@ -80,6 +86,7 @@ struct NewAppointmentClientSection: View {
             isLoading: !viewModel.hasLoaded,
             errorMessage: viewModel.errorMessage,
             retry: viewModel.load,
+            groups: viewModel.pickerGroups,
             matches: { option, query in
                 byID[option.id].map { ClientSearch.matches($0, query: query, tags: tags) } ?? false
             }

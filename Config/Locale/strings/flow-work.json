@@ -271,22 +271,6 @@
    "بهذه الخدمة يتداخل الموعد مع موعد آخر. يُرجى تغيير الوقت أولًا أو الإبقاء على الخدمة الحالية."
   ],
   [
-   "appointmentEdit.changeTime",
-   "Edit appointment sheet: button that opens Reschedule for this visit.",
-   "Change time",
-   "Mudar horário",
-   "Mudar hora",
-   "Cambiar hora",
-   "Cambiar hora",
-   "Cambia orario",
-   "Changer l'heure",
-   "Uhrzeit ändern",
-   "Saati değiştir",
-   "Ubah waktu",
-   "समय बदलें",
-   "تغيير الوقت"
-  ],
-  [
    "appointmentEdit.closed",
    "Edit appointment sheet: the visit was completed, cancelled or marked a no-show meanwhile.",
    "This visit is closed, so it can no longer be edited.",
