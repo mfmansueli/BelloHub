@@ -378,7 +378,7 @@ Owner rule: never break what works. Each step is its own commit; `fast` after ea
 - [ ] Records/History 4.7, after moving RecordCorrectionSheet [C1]
 - [ ] IntakeItem, IntakeSetting, `RecordTemplate.intake`, onb.record.intake [B]
 - [ ] Personalization screens [B]
-- [ ] Integrations folder [E]
+- [x] Integrations folder [E]
 - [ ] ClientWhatsApp view + VM [C1]
 - [ ] CredentialsPreviewSheet [A]
 - [ ] CancelPolicy + NoShowPolicy, merged [A]

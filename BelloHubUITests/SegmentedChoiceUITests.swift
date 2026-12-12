@@ -82,7 +82,7 @@ final class SegmentedChoiceUITests: XCTestCase {
             }
             XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5), "\(locale): back")
 
-            // Her region, Italy (not saved: the test never taps Save): Rome in her language.
+            // Her region, Italy (saved on change, MR-A3): Rome in her language.
             chooseRegion("IT", named: zoneCase.italy, in: app)
             XCTAssertTrue(app.scrollUntilExists(zone), "\(locale): no time zone row for Italy")
             app.bringIntoView(zone)
