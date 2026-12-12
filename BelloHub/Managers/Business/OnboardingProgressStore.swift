@@ -26,7 +26,7 @@ final class OnboardingProgressStore {
     }
 
     /// A failed encode keeps the previous save, so a relaunch resumes from an older step; it shows nothing on the
-    /// screen (the setup still works in memory) but leaves a line in the device log for a problem report (TS43-E05).
+    /// screen (the setup still works in memory) but leaves a line in the device log (TS43-E05).
     func save(_ progress: OnboardingProgress) {
         do {
             defaults.set(try JSONEncoder().encode(progress), forKey: key)
