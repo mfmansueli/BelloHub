@@ -182,7 +182,7 @@ struct BeforeVisitCareCard<Extra: View>: View {
     }
 
     private var upToDateRow: some View {
-        iconLineLayout {
+        BeforeVisitLineLayout.line(typeSize) {
             Image(icon: .check)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
@@ -197,14 +197,6 @@ struct BeforeVisitCareCard<Extra: View>: View {
         .padding(Spacing.md)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("\(identifierPrefix).care.upToDate")
-    }
-
-    /// At the accessibility sizes the icon goes over the words, as on Home's summary: beside them it takes the width a
-    /// long word needs ("Anamnesebogen").
-    private var iconLineLayout: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
     }
 
     /// One row: the tile, the title and what is missing, read as one element, with its steps under it: side by side
@@ -223,7 +215,7 @@ struct BeforeVisitCareCard<Extra: View>: View {
             // Under the text beside the tile; at the accessibility sizes the tile sits above, so the steps take the
             // whole width and a long label ("Hier unterschreiben") never breaks inside a word.
             FittingRow { buttons() }
-                .padding(.leading, typeSize.isAccessibilitySize ? 0 : IconTile.side + Spacing.row)
+                .padding(.leading, BeforeVisitLineLayout.stepsInset(typeSize))
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

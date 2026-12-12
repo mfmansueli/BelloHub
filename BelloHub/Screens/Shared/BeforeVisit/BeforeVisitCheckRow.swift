@@ -16,10 +16,11 @@ struct BeforeVisitCheckRow: View {
     let identifierPrefix: String
     let onRecord: (ClientHealthStart) -> Void
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+            BeforeVisitLineLayout.line(typeSize) {
                 Image(icon: .alert)
                     .iconFont(15, weight: .semibold)
                     .iconFrame(width: IconTile.side)
@@ -36,7 +37,7 @@ struct BeforeVisitCheckRow: View {
             if let start = check.recordsStart {
                 Button { onRecord(start) } label: { Text("health.patch.record") }
                     .buttonStyle(.belloCompactSecondary)
-                    .padding(.leading, IconTile.side + Spacing.row)
+                    .padding(.leading, BeforeVisitLineLayout.stepsInset(typeSize))
                     .accessibilityIdentifier("\(identifierPrefix).beforeVisit.check.\(check.id).record")
             }
         }

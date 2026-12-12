@@ -10,6 +10,13 @@ localizations (es-419 and en-GB derived).
 Changes to draft rows: `beforeVisit.markFailed` de ("Der Termin konnte nicht ...", LANG-20) and ar ("تعذّر تمييز
 الموعد كمكتمل", LANG-17), flagged by `check-strings.sh --final`.
 
+Removed as unused (their only callers went with the one card): healthFormNext.title, beforeVisit.care.note,
+beforeVisit.health.missing, beforeVisit.health.update, beforeVisit.consent.suggested, beforeVisit.consent.newVersion,
+beforeVisit.answersAppear, beforeVisit.more, beforeVisit.remember, home.records.register,
+alerts.records.draft.message, alerts.records.unwritten.message, appointment.error.actionTitle, preVisit.contra.noForm,
+preVisit.contra.clear, preVisit.form.none, preVisit.form.due, preVisit.patch.clear, clientMessage.healthForm.
+`appointment.note.title` stays (Edit appointment, track D).
+
 Reused existing keys (no new row): `shareLink.title` (Home's clear-day "Share your link", HOME-01),
 `home.records.continue` and `home.records.*.hint` (To finish rows), `beforeVisit.send`, `clientMode.fillHere`,
 `healthFormNext.text`, `healthFormNext.later`, `clientRecord.documents.healthForm` (the health form notice),

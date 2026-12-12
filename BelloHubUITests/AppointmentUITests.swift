@@ -92,7 +92,8 @@ final class AppointmentUITests: XCTestCase {
         // TS-02 W21: the sheet closed on save, so the toast lands on the visit beneath.
         XCTAssertTrue(app.element("toast.message.done").waitToExist(timeout: 8), "no Saved toast")
 
-        let shown = app.element("appointment.privateNote")
+        // D310: the note is read in Before you start.
+        let shown = app.element("appointment.beforeVisit.note")
         for _ in 0 ..< 6 where !shown.exists { app.swipeUp() }
         XCTAssertTrue(shown.waitToExist(timeout: 8), "the note is not on the visit")
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
