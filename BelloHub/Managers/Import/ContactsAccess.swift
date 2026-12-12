@@ -3,8 +3,6 @@
 //  BelloHub
 //
 
-
-
 /// Whether the system lets the app show its contact picker on this iPhone.
 enum ContactsAccess: Equatable, Sendable {
     case available
