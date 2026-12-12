@@ -23,8 +23,8 @@ struct ServerConfigTests {
         #expect(config.firebaseOptionsFile == "GoogleService-Info-Demo")
     }
 
-    @Test("A missing, empty or malformed value falls back one by one", arguments: [
-        nil, "", "   ", "not a url", "ftp://example.com", "https://", "/relative/path"
+    @Test("A missing, empty, malformed or plain-http value falls back one by one", arguments: [
+        nil, "", "   ", "not a url", "ftp://example.com", "http://example.com", "https://", "/relative/path"
     ] as [String?])
     func fallsBack(value: String?) {
         var info: [String: Any] = [ServerConfig.functionsKey: "https://europe-west1-demo.cloudfunctions.net"]

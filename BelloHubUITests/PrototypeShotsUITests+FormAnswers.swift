@@ -9,7 +9,12 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkFormNews() {
         walkForms { screen in
-            screen.tap("home.today.seeAll")
+            // "To sort out" sits below the first screen of Home (the page card, the next visit, the day): asking
+            // whether its link can be tapped there fails the test instead of answering no, so it is scrolled up first.
+            let seeAll = screen.app.buttons["home.today.seeAll"].firstMatch
+            guard seeAll.waitToExist(timeout: 10) else { return screen.miss("IN-33: no See all") }
+            screen.app.bringIntoView(seeAll)
+            screen.tap(seeAll, named: "home.today.seeAll")
             screen.shot("IN-33", "home.todayList")
         }
         walkForms { screen in
@@ -47,7 +52,7 @@ extension PrototypeShotsUITests {
             screen.app.bringIntoView(remember, clearOf: screen.app.buttons["formReview.finish"])
             screen.strayed()
             screen.shot("FO-21", remember, named: "formReview.remember")
-            screen.tap("formReview.finish")
+            // Opening the answer already reviewed it (D231): there is no Finish to tap, FO-30 is the page as it stays.
             screen.waits("formReview.header")
             screen.app.scrollToTop(limit: 3)
             screen.shot("FO-30", "formReview.header")
@@ -79,10 +84,13 @@ extension PrototypeShotsUITests {
             screen.tap("formAnswers.row.B0A2D500-0000-4000-8000-000000000202")
             screen.shot("FO-68", "formReview.compareGap")
         }
+        // Opening the answer reviews it (D231), so Finish is "Save note" and only shows once a note is written;
+        // a failed save is a notice on the page, not an alert (D275).
         walkFormPage(["-uiFormFailure", "review"]) { screen in
             guard openFormAnswer(screen) else { return }
+            screen.app.typeIntoNote("Pele mais sensível.", identifier: "formReview.note")
             screen.tap("formReview.finish")
-            screen.shot("FO-69", screen.app.alerts.firstMatch, named: "the failure")
+            screen.shot("FO-69", bringing: "formReview.saveFailed")
         }
     }
 
@@ -100,7 +108,8 @@ extension PrototypeShotsUITests {
             screen.shot("FO-72", "fieldEditor.saveButton")
             screen.strayed()
             screen.tap("fieldEditor.cancelButton")
-            let discard = screen.app.buttons["fieldEditor.discardButton"]
+            // The question hangs from Cancel in a popover, where the tree lists its button twice: one is enough.
+            let discard = screen.app.buttons["fieldEditor.discardButton"].firstMatch
             if discard.waitToExist(timeout: 2) { screen.tap(discard, named: "discard") }
             screen.waits("formRemember.confirm")
             screen.tap("formRemember.confirm")
