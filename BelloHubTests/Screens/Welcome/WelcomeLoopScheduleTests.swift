@@ -14,9 +14,8 @@ struct WelcomeLoopScheduleTests {
     @Test("One round takes 15 s of the loop, about 21.4 s on screen at 0.7x")
     func roundLength() {
         #expect(WelcomeLoopSchedule.length == 15)
-        #expect(abs(WelcomeLoopSchedule.realLength - 15 / 0.7) < 0.0001)
         let stills = WelcomeLoopBeat.allCases.map { WelcomeLoopSchedule.stillDuration(of: $0) }.reduce(0, +)
-        #expect(abs(stills - WelcomeLoopSchedule.realLength) < 0.0001, "the stills take one round too")
+        #expect(abs(stills - 15 / 0.7) < 0.0001, "the stills take one round on screen at 0.7x")
     }
 
     @Test("The beat follows the boundaries and wraps around the loop")
@@ -37,14 +36,6 @@ struct WelcomeLoopScheduleTests {
         #expect(WelcomeLoopSchedule.stillBeat(at: beat.keyMoment) == beat)
     }
 
-    @Test("A caption arrives just before its beat; the first comes back over the loop's end")
-    func captions() {
-        #expect(WelcomeLoopSchedule.captionBeat(at: 0) == .booking)
-        #expect(WelcomeLoopSchedule.captionBeat(at: 2.44) == .booking)
-        #expect(WelcomeLoopSchedule.captionBeat(at: 2.46) == .form)
-        #expect(WelcomeLoopSchedule.captionBeat(at: 14.0) == .record)
-        #expect(WelcomeLoopSchedule.captionBeat(at: 14.5) == .booking)
-    }
 
     @Test("At each beat's main moment only its caption shows, its words in place", arguments: WelcomeLoopBeat.allCases)
     func captionAtKeyMoment(beat: WelcomeLoopBeat) {

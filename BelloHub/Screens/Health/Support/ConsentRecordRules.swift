@@ -79,18 +79,6 @@ enum ConsentRecordRules {
         bytes > 0 && bytes <= maximumDocumentBytes
     }
 
-    // MARK: - Status
-
-    /// Whether the client may be shown as having a signed consent of `kind` (a `photos` one unlocks sharing a photo).
-    static func hasSigned(_ kind: ConsentKind, in records: [ConsentRecord]) -> Bool {
-        records.contains { $0.kind == kind && $0.isSigned }
-    }
-
-    /// The most recent date among the signed records; nil when nothing is signed.
-    static func latestSignedDate(in records: [ConsentRecord]) -> Date? {
-        records.filter(\.isSigned).map(\.effectiveDate).max()
-    }
-
     // MARK: - Private
 
     private static func trimmed(_ text: String) -> String {

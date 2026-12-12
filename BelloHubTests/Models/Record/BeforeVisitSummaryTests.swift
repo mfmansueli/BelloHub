@@ -92,7 +92,7 @@ struct BeforeVisitSummaryTests {
     @Test("With no visit before it, it is the first time; with one, it never says so")
     func firstTime() {
         let client = makeClient(name: "Renata Alves")
-        #expect(make(client).isFirstTime && make(client).hasNothingNoted)
+        #expect(make(client).isFirstTime && make(client).important.isEmpty && make(client).remember.isEmpty)
         let visits = BeforeVisitSummary.Visits(lastBooking: makeBooking(-30))
         #expect(!make(client, visits: visits).isFirstTime)
     }

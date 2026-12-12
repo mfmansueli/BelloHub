@@ -13,11 +13,6 @@ struct NoShowProjection: Equatable, Sendable {
     let after: NoShowStatus
     let action: NoShowAction
 
-    /// Counting this one is what makes her reach the limit.
-    var reachesLimit: Bool {
-        after.limitReached && !before.limitReached
-    }
-
     /// What the projection reads: the rule, the client, her visits, and the visit being marked.
     struct Input: Sendable {
         let policy: NoShowPolicy

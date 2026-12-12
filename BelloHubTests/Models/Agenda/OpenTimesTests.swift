@@ -100,13 +100,6 @@ struct OpenTimesTests {
         #expect(found.allSatisfy { !$0.slots.isEmpty })
     }
 
-    @Test("The number of visits that fit is counted one after another with the buffer between them")
-    func fitCount() {
-        let count = OpenTimes.fitCount(on: friday, request(minutes: 60, step: 15))
-        // Morning: 09:00, 10:15, 11:30 ends 12:30. Afternoon: 13:30, 14:45, 16:00, 17:15, (18:30 ends 19:30: no).
-        #expect(count == 7)
-    }
-
     @Test("One-hour starts on a daylight-saving change day match the real hours of the window",
           arguments: ZoneDay.all)
     func changeDay(day: ZoneDay) {

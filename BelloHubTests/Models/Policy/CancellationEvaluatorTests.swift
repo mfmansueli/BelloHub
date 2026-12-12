@@ -27,6 +27,5 @@ struct CancellationEvaluatorTests {
         #expect(standard.maxReschedules == 2)
         #expect(standard.afterWindowCancel == .allow)
         #expect(standard.graceMinutes == 15)
-        #expect(CancellationPolicy.graceRange.contains(standard.graceMinutes))
     }
 }

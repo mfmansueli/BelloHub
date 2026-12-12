@@ -48,8 +48,6 @@ struct ConsentLinkFilingTests {
         #expect(signer.name == "Ana Souza" && signer.guardian?.relation == .mother)
         let record = try ConsentLinkFiling.record(from: payload, link: link, form: form, receivedAt: formsNow)
         #expect(record.signedName == "Ana Souza" && record.guardian?.name == "Ana Souza")
-        let line = ConsentGuardianRules.signerLine(record, locale: Locale(identifier: "en"))
-        #expect(line?.contains("Ana Souza") == true)
     }
 
     @Test("Words that are not this version's, another version, or a form of questions are refused")

@@ -60,9 +60,4 @@ enum PatchTestRules {
         let places = (professions.isEmpty ? [.other] : professions).flatMap(PatchTestPlace.places(for:))
         return places.filter { seen.insert($0).inserted }.prefix(maximumSuggestions).map(\.self)
     }
-
-    /// The test opened from Waiting has been watched to the end: the sheet asks for the result.
-    static func isReadyToRead(_ patchTest: PatchTest, now: Date) -> Bool {
-        patchTest.isWaiting && patchTest.checkAt <= now
-    }
 }

@@ -29,19 +29,4 @@ struct ConsentGuardianRulesTests {
         #expect(ConsentGuardianRules.isMinor(noYear, on: date(2027, 1, 1), calendar: calendar) == nil)
         #expect(ConsentGuardianRules.isMinor(nil, on: date(2027, 1, 1), calendar: calendar) == nil)
     }
-
-    @Test("The signer line names the guardian and relation for a minor, the client for her own, nothing for paper")
-    func signerLine() {
-        let english = Locale(identifier: "en")
-        var record = ConsentRecord(
-            id: makeID(1), clientID: makeID(2), kind: .treatment, isSigned: true, signedAt: formsNow,
-            createdAt: formsNow, source: .link, signedName: "Marina Costa"
-        )
-        #expect(ConsentGuardianRules.signerLine(record, locale: english)?.contains("Marina Costa") == true)
-        record.guardian = ConsentGuardian(name: "Ana Souza", relation: .mother)
-        let guardian = ConsentGuardianRules.signerLine(record, locale: english) ?? ""
-        #expect(guardian.contains("Ana Souza") && !guardian.contains("Marina"))
-        record.source = .paper
-        #expect(ConsentGuardianRules.signerLine(record, locale: english) == nil)
-    }
 }

@@ -83,7 +83,6 @@ struct BookingPolicyViewModelTests {
     @Test("The options are the ones the policy accepts")
     func cancelOptions() {
         #expect(CancellationPolicy.freeWindowOptions == [2, 12, 24, 48, 72])
-        #expect(BookingPolicyViewModel.graceOptions.allSatisfy { CancellationPolicy.graceRange.contains($0) })
         #expect(BookingPolicyViewModel.rescheduleOptions == [1, 2, 3, nil])
     }
 

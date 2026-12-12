@@ -162,9 +162,6 @@ final class ClientHealthViewModel {
     /// The papers kept in the "Health forms" folder (D60), newest first.
     var healthForms: [ConsentRecord] { consents.filter { $0.kind == .healthForm } }
 
-    /// Every other signed paper: treatment, photos, guardian, her own.
-    var otherConsents: [ConsentRecord] { consents.filter { $0.kind != .healthForm } }
-
     /// "Next review on": counted from the last time she gave her health history, on paper or in the app before D60.
     /// Nil until there is a dated one.
     var reviewStatus: HealthReviewStatus? {
@@ -310,10 +307,6 @@ final class ClientHealthViewModel {
             clientID: clientID, kind: kind, repository: repository, visits: visits, consents: consentForms,
             photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
-    }
-
-    func startHealthForm() {
-        startConsent(kind: .healthForm)
     }
 
     /// A health form filled in for someone under 18 (D17): the consent sheet opens on the guardian's kind, so she notes

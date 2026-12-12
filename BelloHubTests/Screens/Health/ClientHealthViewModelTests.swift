@@ -208,20 +208,6 @@ struct ClientHealthViewModelTests {
         await rig.model.load()
 
         #expect(rig.model.healthForms.map(\.id) == [form.id])
-        #expect(rig.model.otherConsents.map(\.id) == [consent.id])
-    }
-
-    @Test("Adding a health form opens the record sheet on the health-form kind, signed today, once")
-    func startHealthForm() async throws {
-        let rig = try await makeRig()
-        await rig.model.load()
-
-        rig.model.startHealthForm()
-
-        let sheet = try #require(rig.model.consentSheet)
-        #expect(sheet.draft.kind == .healthForm && sheet.draft.isSigned && sheet.draft.signedAt == TestClock.now)
-        rig.model.startHealthForm()
-        #expect(rig.model.consentSheet?.id == sheet.id)
     }
 
     @Test("The review counts from the latest signed paper form, or an older answered form when that is later")

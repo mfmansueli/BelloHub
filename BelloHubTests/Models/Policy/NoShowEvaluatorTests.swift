@@ -31,18 +31,6 @@ struct NoShowEvaluatorTests {
 
         #expect(two.counted == 2 && !two.limitReached && two.remainingBeforeLimit == 1)
         #expect(three.limitReached && three.remainingBeforeLimit == 0)
-        #expect(NoShowEvaluator.actionToApply(policy: policy, status: two) == nil)
-        #expect(NoShowEvaluator.actionToApply(policy: policy, status: three) == .tell)
-    }
-
-    @Test("The action follows the policy", arguments: NoShowAction.allCases)
-    func action(action: NoShowAction) {
-        var custom = policy
-        custom.action = action
-        custom.limit = 1
-        let result = status([noShow(5)], policy: custom)
-
-        #expect(NoShowEvaluator.actionToApply(policy: custom, status: result) == action)
     }
 
     @Test("A cancellation by the professional never counts, even with late cancellations counted")
@@ -100,7 +88,6 @@ struct NoShowEvaluatorTests {
 
         #expect(result.counted == 4)
         #expect(!result.limitReached)
-        #expect(NoShowEvaluator.actionToApply(policy: off, status: result) == nil)
     }
 
     @Test("Other clients' no-shows and future visits are ignored")

@@ -10,11 +10,6 @@ import Foundation
 /// memory only, handed to the screen and never written anywhere, composited or sent. The professional already sees
 /// these photos in the client's record, so showing one to her on her own camera adds no audience.
 extension TreatmentFlowViewModel {
-    /// The reference image for a new photo of `kind`, or nil when this client has no photo yet (or the vault cannot
-    /// be read: the camera then works as before, without a reference).
-    func framingReference(for kind: PhotoKind) async -> Data? {
-        await framingReferenceShot(for: kind)?.image
-    }
 
     /// The reference and the day it was taken, for the camera's "Previous photo: Nov 2" line.
     func framingReferenceShot(for kind: PhotoKind) async -> (image: Data, takenAt: Date)? {

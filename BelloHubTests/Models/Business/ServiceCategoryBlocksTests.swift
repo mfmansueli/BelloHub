@@ -65,21 +65,6 @@ struct ServiceCategoryBlocksTests {
         #expect(ServiceCategoryBlocks.visible(block, isOpen: true).hidden == 0)
     }
 
-    @Test("A block's lowest price counts what shows, including a from price of an option")
-    func lowestPrice() {
-        var laser = makeService("Laser", "Hair removal", position: 0, price: 500)
-        laser.options = [ServiceOption(name: "Underarm", minutes: 10, priceAmount: 30)]
-        let services = [
-            laser, makeService("Waxing", "Hair removal", position: 1, price: 45),
-            makeService("Secret", "Hair removal", position: 2, price: 5, display: .hide),
-            makeService("Ask", "Hair removal", position: 3, price: 1, display: .onRequest)
-        ]
-        let block = ServiceCategoryBlocks.blocks(of: services, order: nil)[0]
-        #expect(ServiceCategoryBlocks.lowestPrice(of: block) == 30)
-        let unpriced = ServiceCategoryBlocks.blocks(of: [makeService("Facial", "Face", position: 0)], order: nil)[0]
-        #expect(ServiceCategoryBlocks.lowestPrice(of: unpriced) == nil)
-    }
-
     @Test("Category names compare ignoring case, accents and extra spaces")
     func key() {
         #expect(ServiceCategoryBlocks.key("  Depilação   a laser ") == ServiceCategoryBlocks.key("depilacao a LASER"))

@@ -25,16 +25,4 @@ enum CancelNotice: Equatable, Sendable {
         }
         return .clientLate(freeWindowHours: policy.freeWindowHours, counts: noShow.isOn && noShow.lateCancelCounts)
     }
-
-    /// The visit will be stored as a late cancellation.
-    var isLate: Bool {
-        if case .clientLate = self { return true }
-        return false
-    }
-
-    /// The visit will count toward the client's limit.
-    var countsAgainstClient: Bool {
-        if case .clientLate(_, let counts) = self { return counts }
-        return false
-    }
 }

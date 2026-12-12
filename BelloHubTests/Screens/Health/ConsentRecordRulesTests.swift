@@ -66,19 +66,6 @@ struct ConsentRecordRulesTests {
         #expect(!ConsentRecordRules.acceptsDocument(bytes: 0))
     }
 
-    @Test("Only a record she marked signed counts, and the latest signed date wins")
-    func status() {
-        let records = [
-            makeConsentRecord(kind: .photos, isSigned: false, daysAgo: 0),
-            makeConsentRecord(kind: .treatment, daysAgo: 20),
-            makeConsentRecord(kind: .treatment, daysAgo: 5)
-        ]
-        #expect(!ConsentRecordRules.hasSigned(.photos, in: records))
-        #expect(ConsentRecordRules.hasSigned(.treatment, in: records))
-        #expect(ConsentRecordRules.latestSignedDate(in: records) == TestClock.days(-5))
-        #expect(ConsentRecordRules.latestSignedDate(in: [records[0]]) == nil)
-    }
-
     @Test("Which consent: the paper becomes that consent signed, in her version now; its name follows the consent")
     func chooseConsent() {
         let peel = CustomForm(

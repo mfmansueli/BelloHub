@@ -80,8 +80,4 @@ enum OpenTimes {
         }
         return starts
     }
-
-    static func fitCount(on day: Date, _ request: Request) -> Int {
-        fits(on: day, request).count
-    }
 }

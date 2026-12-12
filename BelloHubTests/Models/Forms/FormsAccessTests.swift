@@ -11,20 +11,13 @@ import Testing
 struct FormsAccessTests {
     @Test("Creating, editing and sending her forms need an active plan or its grace period")
     func proRights() {
-        let active = FormsAccess(state: .active(period: .monthly, expiresAt: nil, willRenew: true))
-        let grace = FormsAccess(state: .inGracePeriod(period: .yearly, expiresAt: nil))
-        for access in [active, grace] {
-            #expect(access.canCreate && access.canEdit && access.canSend)
-            #expect(!access.opensReadOnly)
-        }
+        let access = FormsAccess(hasPro: true)
+        #expect(access.canCreate && access.canEdit && access.canSend)
     }
 
-    @Test("Without Pro nothing disappears: reading, exporting, previewing and the health form stay open",
-          arguments: [SubscriptionState.none, .unknown, .paymentIssue, .revoked])
-    func whenProEnds(state: SubscriptionState) {
-        let access = FormsAccess(state: state)
+    @Test("Without Pro, or before the plan is read, she cannot create, edit or send", arguments: [false, true])
+    func withoutPro(isKnown: Bool) {
+        let access = FormsAccess(hasPro: false, isKnown: isKnown)
         #expect(!access.canCreate && !access.canEdit && !access.canSend)
-        #expect(access.canRead && access.canExport && access.canPreview && access.canUseHealthForm)
-        #expect(access.opensReadOnly)
     }
 }

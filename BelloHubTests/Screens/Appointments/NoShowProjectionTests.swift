@@ -32,7 +32,7 @@ struct NoShowProjectionTests {
 
         #expect(result.before.counted == 1)
         #expect(result.after.counted == 2)
-        #expect(!result.reachesLimit)
+        #expect(!(result.after.limitReached && !result.before.limitReached))
     }
 
     @Test("The one that takes her to the limit says so")
@@ -40,7 +40,7 @@ struct NoShowProjectionTests {
         let result = projection(existing: [noShow(10), noShow(20)])
 
         #expect(result.after.limitReached)
-        #expect(result.reachesLimit)
+        #expect((result.after.limitReached && !result.before.limitReached))
         #expect(result.action == .tell)
     }
 
@@ -49,7 +49,7 @@ struct NoShowProjectionTests {
         let result = projection(existing: [noShow(10), noShow(20), noShow(30)])
 
         #expect(result.before.limitReached)
-        #expect(!result.reachesLimit)
+        #expect(!(result.after.limitReached && !result.before.limitReached))
     }
 
     @Test("Forgiven and old misses do not count")
@@ -75,6 +75,6 @@ struct NoShowProjectionTests {
         off.isOn = false
         let result = projection(existing: [noShow(10), noShow(20)], policy: off)
 
-        #expect(!result.after.limitReached && !result.reachesLimit)
+        #expect(!result.after.limitReached && !(result.after.limitReached && !result.before.limitReached))
     }
 }

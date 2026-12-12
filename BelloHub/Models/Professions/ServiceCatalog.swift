@@ -84,28 +84,4 @@ struct ServiceCatalog: Equatable, Sendable {
     func profession(of key: String) -> ProfessionID? {
         markets.concepts[currentKey(key)]?.profession ?? markets.retired[key]?.profession
     }
-
-    /// The minutes an earlier version suggested under `key`; nil for a key it never had.
-    func earlierMinutes(of key: String) -> Int? {
-        markets.aliases[key]?.earlierMinutes ?? markets.retired[key]?.minutes ?? markets.concepts[key]?.earlierMinutes
-    }
-
-    /// The service an earlier version suggested under `key`, with the words and minutes it had: retired, an alias, or a
-    /// concept the country does not offer. Nil for a key the catalog never had.
-    func earlierService(
-        _ key: String, region code: String?, categories: [ServiceCategorySuggestion]
-    ) -> SuggestedService? {
-        guard let minutes = earlierMinutes(of: key) else { return nil }
-        let concept = markets.concepts[currentKey(key)]
-        let category = ServiceCategorySuggestion.resolve(
-            concept?.category ?? markets.retired[key]?.category, in: categories
-        )
-        let words = names[localization]?.retired[key] ?? names[Self.lastLocalization]?.retired[key]
-        guard let name = words ?? name(of: key, region: code) else { return nil }
-        return SuggestedService(
-            key: key, name: name, categoryKey: category.key, category: category.name, minutes: minutes,
-            followUpWeeks: concept.map(\.followUpWeeks) ?? markets.retired[key]?.followUpWeeks, selected: false,
-            photos: concept?.photos ?? markets.retired[key]?.photos ?? false
-        )
-    }
 }

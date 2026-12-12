@@ -18,11 +18,6 @@ enum NoShowEvaluator {
         return NoShowStatus(counted: count, limit: policy.limit, isProtectionOn: policy.isOn)
     }
 
-    /// The action to apply when the limit is reached, or nil.
-    static func actionToApply(policy: NoShowPolicy, status: NoShowStatus) -> NoShowAction? {
-        status.limitReached ? policy.action : nil
-    }
-
     static func counts(_ appointment: Appointment, policy: NoShowPolicy) -> Bool {
         switch appointment.status {
         case .noShow:

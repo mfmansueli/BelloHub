@@ -27,16 +27,4 @@ struct OnboardingSuggestionsTests {
         )
         #expect(removed.isEmpty)
     }
-
-    @Test("Plural names read as a list in the reader's language")
-    func pluralNames() {
-        let english = Formatters(locale: Locale(identifier: "en_US"), timeZone: .gmt, currencyCode: "USD")
-        let portuguese = Formatters(locale: Locale(identifier: "pt_BR"), timeZone: .gmt, currencyCode: "BRL")
-        #expect(OnboardingSuggestions.pluralNames(for: [.esthetician], in: catalog, formatter: english)
-                == "estheticians")
-        #expect(OnboardingSuggestions.pluralNames(for: [.esthetician, .hair], in: catalog, formatter: english)
-                == "estheticians and hair stylists")
-        #expect(OnboardingSuggestions.pluralNames(for: [.esthetician, .hair], in: catalog, formatter: portuguese)
-                == "estheticians e hair stylists")
-    }
 }

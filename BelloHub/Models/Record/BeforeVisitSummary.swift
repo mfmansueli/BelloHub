@@ -64,8 +64,6 @@ struct BeforeVisitSummary: Equatable, Sendable {
     var isFirstTime: Bool { last.isEmpty }
     /// Nothing about the client and no visit: the record shows no summary.
     var isEmpty: Bool { important.isEmpty && remember.isEmpty && last.isEmpty }
-    /// Nothing is written about the client, whatever visits there were.
-    var hasNothingNoted: Bool { important.isEmpty && remember.isEmpty }
 
     init(important: ImportantToKnow, remember: [String] = [], last: [LastTime] = []) {
         self.important = important

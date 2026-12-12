@@ -61,19 +61,12 @@ struct ServiceCatalogTests {
             == ["", "", ""])
     }
 
-    @Test("Earlier keys: an alias is today's key, a retired one keeps its words, an invented one is nothing")
+    @Test("Earlier keys: an alias is today's key and a retired one keeps its profession; an invented one is nothing")
     func earlierKeys() {
         let catalog = makeServiceCatalog()
-        let facial = makeCatalog().entries[0].categories
         #expect(catalog.currentKey("est.old") == "est.glow" && catalog.currentKey("est.peel") == "est.peel")
         #expect(catalog.profession(of: "est.gone") == .esthetician && catalog.profession(of: "x") == nil)
         #expect(catalog.profession(of: "est.old") == .esthetician)
-        #expect(catalog.earlierService("est.gone", region: "BR", categories: facial)?.minutes == 50)
-        #expect(catalog.earlierService("est.consult", region: "US", categories: facial)?.minutes == 30)
-        #expect(catalog.earlierService("est.mask", region: "BR", categories: facial) == nil, "never suggested before")
-        let alias = catalog.earlierService("est.talk", region: "US", categories: facial)
-        #expect(alias?.name == "First Talk" && alias?.minutes == 20, "its own words and time, not today's")
-        #expect(catalog.earlierMinutes(of: "est.mask") == nil && catalog.earlierMinutes(of: "est.gone") == 50)
     }
 
     // MARK: - The shipped files

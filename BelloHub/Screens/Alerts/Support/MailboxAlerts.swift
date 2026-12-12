@@ -84,9 +84,6 @@ struct MailboxAlerts: Equatable, Sendable {
     let imported: [Imported]
     var photos: [Photo] = []
 
-    /// Health forms imported and not yet seen.
-    var importedCount: Int { imported.count }
-
     var isEmpty: Bool { items.isEmpty && imported.isEmpty && photos.isEmpty }
 
     /// Rows of "From your clients": the imported health forms are under "Answers to review" (P6, F12).

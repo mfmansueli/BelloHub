@@ -50,17 +50,6 @@ struct VisitLine: Equatable, Sendable {
         return order.first { !$0.isFilled && $0.id != open }
     }
 
-    /// The entry a field is on: its own, or "How it went" for the reaction.
-    func entryID(ofField key: String) -> String? {
-        entries.first { entry in
-            switch entry.kind {
-            case .field(let field): field.key == key
-            case .result(let reaction): reaction?.key == key
-            case .nextVisit: false
-            }
-        }?.id
-    }
-
     // MARK: - Making
 
     /// `missing`: the keys of needed fields to mark. `showsMore`: the fields folded for this service are on the line.
