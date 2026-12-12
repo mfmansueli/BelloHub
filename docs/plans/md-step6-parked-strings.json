@@ -369,19 +369,19 @@
   ],
   [
    "devices.detail.howKey.recoveryKey",
-   "K17, value.",
-   "Recovery key",
+   "K17, value. Copy pass W7: the glossary's spare key (was recovery key), as recoveryKey.row.",
+   "Spare key",
    "Chave de recuperação",
-   "Chave de recuperação",
-   "Llave de recuperación",
-   "Clave de recuperación",
-   "Chiave di recupero",
-   "Clé de secours",
-   "Wiederherstellungsschlüssel",
-   "Kurtarma anahtarı",
-   "Kunci pemulihan",
-   "रिकवरी कुंजी",
-   "مفتاح الاسترداد"
+   "Chave de reserva",
+   "Llave de repuesto",
+   "Clave de reserva",
+   "Chiave di riserva",
+   "Clé de réserve",
+   "Ersatzschlüssel",
+   "Yedek anahtar",
+   "Kunci cadangan",
+   "अतिरिक्त कुंजी",
+   "المفتاح الاحتياطي"
   ]
  ]
 }

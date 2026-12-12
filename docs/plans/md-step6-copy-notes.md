@@ -108,3 +108,24 @@ and the copywriter pass (the five new keys in the draft are marked "Draft by the
 - **Still as easy for someone new to apps.** Same steps as the approved canvas: open Bello Hub on the other device,
   compare the two numbers, approve with Face ID. Nothing to type, nothing new to learn; the order changes only in
   that the number shows after she opens the request, which is when she looks for it anyway.
+
+## W7 copy pass (copywriter, 2026-12-12)
+- **K20 and K7 name one button.** The request can lapse before any number appeared (D348), so K20 shows "Ask again"
+  without a number, and `deviceApproval.expired` (her device, the request opened after 10 minutes, so she never joined)
+  quoted "Get a new number", the button the new device does *not* show in that case. Both K20 buttons now read "Ask
+  again", the title says "This request has expired" (no number may exist), the message has no "number", and K7 quotes
+  "Ask again" in every language. pt-BR leaves the canvas's "Este número venceu" / "Pedir um número novo" for "Este
+  pedido venceu" / "Pedir de novo".
+- **"Spare key", not "recovery key".** Apple's own Apple Account Recovery Key is also a 28-character code, and iOS names
+  it as we did in en, pt-PT, es, es-419, it, fr, de, tr, id and ar (hi रिकवरी-की); a woman who set Apple's up could type it
+  into ours, or take ours in Passwords for Apple's. "Spare key" is the K11 canvas's own word ("Want a spare key?") and
+  plainer. Each localization uses its spare-key word; pt-BR keeps *chave de recuperação* (Apple pt-BR says *Chave
+  Reserva*, so the K11 title there becomes "Quer uma chave extra?"). Glossary row "spare key" (was "recovery key").
+- **No host in the copy.** The AutoFill host is keys.bellohub.app (D349a) and nothing shows yet how Passwords lists a
+  subdomain, so the lines say "search for “bellohub”", true under either name.
+- **Waiting for Swift (CP-01 keeps the catalog's English equal to the defaultValue):**
+  `recoveryKey.credentialUser` should become "%@ · Bello Hub spare key" (RecoveryKeyOfferSheet.swift); until then
+  the Passwords entry still says "· recovery key". `publish.status.paused` should lead with Paused and name the
+  return date (MR-BB14 "Paused until Jan 5"): "Paused until %@. Clients can still message you from this link.", and
+  without a date "Paused. Clients can still message you from this link." (PublishStatusText.linkStatus).
+  `deviceAccess.rateLimited` could say "Too many requests for now. Try again in %@." (DeviceAccessView.swift).
