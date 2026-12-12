@@ -23,9 +23,9 @@ enum FormRequestRules {
     static let maxPhotoDetailsCharacters = 240
     /// A file the client sends: a PDF or a photo, like a paper she keeps (`ConsentDocument`).
     static let maxFileBytes = ConsentDocument.maximumBytes
-    /// The page makes each photo at most this many pixels on its long side, as a JPEG with no location.
-    static let maxPhotoSide = 2048
-    /// A photo after the page shrank it. A 2048 px JPEG is well below it; anything above was not made by the page.
+    /// A photo after the page shrank it (at most 2048 px on its long side, web `REQUEST_PHOTO_SIDE`). A 2048 px JPEG is
+    /// well below it; anything above was not made by the page. The app files it through its own photo pipeline
+    /// (`ImageIOPhotoProcessing.maximumSide`), so what it keeps is never larger whatever the page sent.
     static let maxPhotoBytes = 3 * 1_024 * 1_024
     static let photoContentType = "image/jpeg"
     /// What the page accepts as a file (MIME types, as they travel in the sealed payload).

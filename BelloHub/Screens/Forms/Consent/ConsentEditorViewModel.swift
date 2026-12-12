@@ -17,7 +17,13 @@ import UniformTypeIdentifiers
 @MainActor
 @Observable
 final class ConsentEditorViewModel {
-    var title: String
+    /// Her title, at most `CustomFormRules.titleLimit` (the server's `FORM.titleChars`).
+    var title: String {
+        didSet {
+            let capped = CustomFormRules.capped(title, to: CustomFormRules.titleLimit)
+            if capped != title { title = capped }
+        }
+    }
     var text: String
     /// The switch as she set it; an injector's is locked on (`isSelfieLocked`).
     var asksSelfie: Bool

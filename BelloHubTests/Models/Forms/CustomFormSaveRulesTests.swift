@@ -58,4 +58,25 @@ struct CustomFormSaveRulesTests {
         fewer.questions.removeLast()
         #expect(CustomFormRules.differs(fewer, from: form))
     }
+
+    @Test("The title, the introduction and the indicator words are cut at their caps, at a whole character, on save")
+    func wordsAreCapped() throws {
+        var form = makeSkinForm()
+        form.title = String(repeating: "a", count: CustomFormRules.titleLimit - 1) + "👩🏽"
+        form.details = String(repeating: "b", count: CustomFormRules.detailsLimit + 5)
+        var indicator = try #require(form.indicators.first)
+        indicator.name = String(repeating: "c", count: CustomFormRules.indicatorNameLimit + 1)
+        indicator.ranges[0].name = String(repeating: "d", count: CustomFormRules.rangeNameLimit + 1)
+        indicator.ranges[0].note = String(repeating: "e", count: CustomFormRules.rangeNoteLimit + 1)
+        form.indicators[0] = indicator
+
+        let saved = CustomFormRules.cleaned(form)
+        #expect(saved.title == String(repeating: "a", count: CustomFormRules.titleLimit - 1), "the emoji does not fit")
+        #expect(saved.details.utf16.count == CustomFormRules.detailsLimit)
+        let kept = try #require(saved.indicators.first)
+        #expect(kept.name.count == CustomFormRules.indicatorNameLimit)
+        #expect(kept.ranges[0].name.count == CustomFormRules.rangeNameLimit)
+        #expect(kept.ranges[0].note.count == CustomFormRules.rangeNoteLimit)
+        #expect(CustomFormRules.cappingWords(saved) == saved, "words within their caps stay as they are")
+    }
 }

@@ -41,6 +41,9 @@ extension FormBuilderViewModel {
     /// hers.
     func changed() {
         guard !isFinished else { return }
+        // Typing stops at the cap, so nothing she sees is cut later on save.
+        let capped = CustomFormRules.cappingWords(draft)
+        if capped != draft { draft = capped }
         autosave = .saving
         autosaveTask?.cancel()
         let delay = autosaveDelay

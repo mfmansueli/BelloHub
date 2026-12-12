@@ -31,6 +31,43 @@ extension CustomFormRules {
         (try? JSONEncoder().encode(PublicForm(form)).count) ?? 0
     }
 
+    /// Her words cut at the cap, at a whole character. The cap counts UTF-16 units, as the server's `text(n)` does, so
+    /// an emoji never passes it by being one character.
+    static func capped(_ text: String, to limit: Int) -> String {
+        guard text.utf16.count > limit else { return text }
+        var kept = ""
+        var units = 0
+        for character in text {
+            units += character.utf16.count
+            guard units <= limit else { break }
+            kept.append(character)
+        }
+        return kept
+    }
+
+    /// The form's own words within their caps, as she types and as it is saved: the title and the introduction the
+    /// server checks (`FORM.titleChars`, `FORM.detailsChars`), and the indicator and range words only she sees.
+    static func cappingWords(_ form: CustomForm) -> CustomForm {
+        var updated = form
+        updated.title = capped(form.title, to: titleLimit)
+        updated.details = capped(form.details, to: detailsLimit)
+        updated.indicators = form.indicators.map(cappingWords)
+        return updated
+    }
+
+    /// An indicator's name, and each range's name and note, within their caps.
+    static func cappingWords(_ indicator: FormIndicator) -> FormIndicator {
+        var updated = indicator
+        updated.name = capped(indicator.name, to: indicatorNameLimit)
+        updated.ranges = indicator.ranges.map { range in
+            var range = range
+            range.name = capped(range.name, to: rangeNameLimit)
+            range.note = capped(range.note, to: rangeNoteLimit)
+            return range
+        }
+        return updated
+    }
+
     /// What the size of the form stops: no question, too many questions, sections or signatures, or too big once
     /// published (measured only when the counts are within the caps).
     static func sizeIssues(_ form: CustomForm) -> [FormIssue] {
