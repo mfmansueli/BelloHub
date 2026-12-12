@@ -1732,6 +1732,10 @@ answers; English master by the copywriter, why per group in `docs/plans/md-step6
 to §4.31, which live on the W3-W6 branches. es-419 and en-GB are derived when the rows reach the catalog; the es-MX
 words below were chosen to read across Latin America (*llave*, *quitar*, *Encontrar*).
 
+Updated in place by the W7 copy pass (2026-12-12, copywriter commits a3444326f and 6eb6adc0d, then this native pass):
+the recovery key became the spare key in every language but pt-BR, K20 and K7 share "Ask again", and the Passwords
+lines search for “bellohub” instead of naming a host.
+
 - **Records are the client record**, as in `locked.*`: pt *fichas*, es *fichas*, it *schede*, fr *dossiers*, de *Akten*,
   tr *müşteri dosyaları* (bare *dosyalar* only after the word was said), id *berkas klien*, hi *रिकॉर्ड*, ar *السجلات*. The
   one exception is K3's count (`deviceAccess.allHere.message`, "91 clients, 340 records"): more records than clients
@@ -1739,15 +1743,21 @@ words below were chosen to read across Latin America (*llave*, *quitar*, *Encont
   trattamento*, fr *fiches de soin*, de *Einträge*, tr *uygulama kaydı*, id *catatan perawatan*, hi *ट्रीटमेंट रिकॉर्ड*, ar
   *سجلات الجلسات*). If W6 counts client records there instead, the client-record word goes back in.
 - **The key**: pt *chave*, **es-MX *llave*** (every vault-key string already says it), es *clave*, it *chiave*, fr *clé*,
-  de *Schlüssel*, tr *anahtar*, id *kunci*, hi *कुंजी*, ar *مفتاح*. **The recovery key** (new glossary row "recovery key"; the
-  12-word "backup key" row stays only as retired, for the legal texts that still name it, D203) is that same key saved
-  as a password, so es-MX keeps *llave de recuperación*; pt *chave de recuperação*, es *clave de recuperación*, it *chiave di recupero*, fr *clé de secours*, de
-  *Wiederherstellungsschlüssel*, tr *kurtarma anahtarı*, id *kunci pemulihan*, hi *रिकवरी कुंजी*, ar *مفتاح الاسترداد*. These
-  match the names Apple gives its own Apple Account recovery key except in pt-BR (Apple: *Chave Reserva*), es-MX and
-  es-419 (Apple: *clave*) and hi (Apple: *रिकवरी-की*), where the app keeps its own key word (*chave*, *llave*, *कुंजी*) so
-  "your key" and "recovery key" read as one thing. The
-  K11 offer title, which only has to say "spare", uses each language's spare-key words (pt-BR *chave reserva*, pt-PT
-  *chave de reserva*, es-MX *llave de repuesto*, de *Ersatzschlüssel*, ar *مفتاح احتياطي*).
+  de *Schlüssel*, tr *anahtar*, id *kunci*, hi *कुंजी*, ar *مفتاح*. **The spare key** (glossary row "spare key", called
+  "recovery key" until the W7 copy pass of 2026-12-12; the 12-word "backup key" row stays only as retired, for the legal
+  texts that still name it, D203) is that same key saved as a password. It never takes Apple's name for a Recovery Key:
+  the Passwords app itself labels such entries (iOS 27.0 SafariCore "Recovery Key": pt-BR *Chave Reserva*, pt-PT *Chave
+  de recuperação*, es and es-419 *Clave de recuperación*, *Chiave di recupero*, *Clé de secours*,
+  *Wiederherstellungsschlüssel*, *Kurtarma Anahtarı*, *Kunci Pemulihan*, *रिकवरी-की*, *مفتاح الاسترداد*), and the Apple
+  Account Recovery Key is also a 28-character code. So: pt-BR *chave de recuperação* (Apple says *Chave Reserva*, so the
+  canvas word is free), pt-PT *chave de reserva*, es-MX and es-419 *llave de repuesto*, es *clave de reserva*, it
+  *chiave di riserva*, fr *clé de réserve* (kept aside for the day it is needed; *de rechange* reads as a replacement
+  part), de *Ersatzschlüssel*, tr *yedek anahtar*, id *kunci cadangan*, hi *अतिरिक्त कुंजी*, ar *المفتاح الاحتياطي*. In
+  pt-PT, es, tr, id and ar these are the retired backup key's words; that key is gone from the app, and the legal texts'
+  next version must describe the spare key. The K11 offer title asks with the same words (*Quer uma chave de reserva?*,
+  *¿Quieres una llave de repuesto?*, ar *الاحتفاظ بمفتاح احتياطي؟*); pt-BR asks *Quer uma chave extra?*, never *chave
+  reserva*, Apple's word. `recoveryKey.credentialUser` (the user name the Passwords entry shows) keeps the old words until
+  its Swift defaultValue becomes "%@ · Bello Hub spare key" (CP-01); then every localization takes its spare-key word.
 - **Apple's names, as iOS 27.0 writes them** (simulator runtime: Passwords.app, FindingUI.app, AppleAccountUI): Passwords
   is *Senhas, Palavras-passe, Contraseñas, Password, Mots de passe, Passwörter, Parolalar, Kata Sandi, पासवर्ड, كلمات السر*;
   Find My is pt-BR and es *Buscar*, pt-PT and es-MX *Encontrar*, *Dov’è, Localiser, Wo ist?, Bul, Lacak*, hi *Find My*, ar
@@ -1755,6 +1765,16 @@ words below were chosen to read across Latin America (*llave*, *quitar*, *Encont
   uygulaması*), because the bare name is also a verb. de quotes app names („Passwörter“, „Wo ist?“), hi and ar quote them
   inside a sentence (“पासवर्ड”, «كلمات السر»), as LANG-31 does for Photos. pt-PT writes *Palavras-passe* with the plain
   hyphen (iOS uses a non-breaking one). iCloud Keychain, Apple Account and Sign in with Apple keep their shipped words.
+- **Finding the key in Passwords** (W7): no host in the copy (the AutoFill host is keys.bellohub.app, D349a); every
+  line says search for “bellohub” in the language's marks (fr « bellohub » with no-break spaces, de „bellohub“, ar
+  «bellohub»). it names the app with the app word wherever she has to go there (find, open, search, the key is still, also or
+  no longer there): *Nell’app Password, cerca*, *apri l’app Password*, *è ancora nell’app Password*, *La trovi anche
+  nell’app Password*, *Non è più nell’app Password?*, because bare *Password* is also the common noun (as Find My
+  above); what the save did keeps the bare name, as the iOS save sheet does (*Salva in Password*, *Salvata in Password
+  il %@*, *Non è stata salvata in Password*, *quella salvata in Password*). de puts two quoted names side by side, each
+  in „ “ (*Suche in „Passwörter“ nach „bellohub“*); that is not nesting, and a quote inside a quote would take ‚ ‘. de
+  imperatives keep the -e as most of the app does (*Tippe*, *Suche*, *Frage erneut an*, *Wähle*); *Versuch es noch
+  einmal* is the fixed retry phrase. ar says whose key it is (*مفتاحك الاحتياطي*).
 - **Approve** a device is pt *aprovar*, es *aprobar*, it *approvare*, fr *approuver*, de ***freigeben*** (*Mit Face ID
   freigeben*, the banking-app idiom), tr *onaylamak*, id *menyetujui*, hi *मंज़ूरी देना*, ar *الموافقة*; never the booking
   request's de *Zusagen* or fr *Accepter*. id waits with *Menunggu disetujui*, not *persetujuan*, which is the consent
@@ -1781,14 +1801,24 @@ words below were chosen to read across Latin America (*llave*, *quitar*, *Encont
   هويتك*, never *صاحب الحساب*.
 - **Quoted buttons** say the button letter for letter in the language's marks (“ ” in pt, es, it, tr, id, hi; « » with
   no-break spaces in fr; „ “ in de; « » in ar): `deviceApproval.compare.hint` quotes `deviceApproval.notMe` and
-  `deviceApproval.expired` quotes `deviceAccess.expired.newNumber`. tr adds the case after the closing mark (*“Ben
-  değilim”e*, *“Yeni numara al”a*). "It's not me" is pt *Não fui eu*, es-MX *No fui yo*, es *No he sido yo*, it *Non sono
+  `deviceApproval.expired` quotes “Ask again”, the one label of both K20 buttons (`deviceAccess.expired.newNumber`
+  and `.askAgain` have the same words in every language, W7: pt-BR *Pedir de novo*, pt-PT *Pedir novamente*, es *Volver a
+  pedir*, it *Chiedi di nuovo*, fr *Refaire la demande*, de *Erneut anfragen*, tr *Yeniden iste*, id *Minta lagi*, hi
+  *फिर से अनुरोध करें*, ar *إعادة الطلب*). fr *Refaire la demande* echoes the title *Cette demande a expiré*; *Redemander*
+  left the message with a bare *Redemandez*. tr adds the case after the closing mark with no apostrophe (TDK), in
+  harmony with the last vowel (*“Ben değilim”e*, *“Yeniden iste”ye*). es (Spain) writes “ ” here as iOS es-ES does (27.0
+  SafariCore: 51 strings with “ ”, none with « »); this is the es rule from now on, and §4.33's « » keys change when
+  they are next touched. "It's not me" is pt *Não fui eu*, es-MX *No fui yo*, es *No he sido yo*, it *Non sono
   io*, fr *Ce n’est pas moi*, de *Das bin ich nicht*, tr *Ben değilim*, id *Bukan saya* (her own voice is *saya*, as in
   the shipped first-person rows), hi *यह मैं नहीं हूँ*, ar *لست أنا*.
 - **The push** (`push.device.keyRequest`) names the event only, in every language: a new device wants to open her
   records, tap to check. No model, number or name.
 - **Smaller calls.** pt-BR follows the approved canvas where the English kept its meaning (*Aprove no seu outro aparelho*,
-  *Este número venceu*, *Pedir um número novo*, *Salvar no Senhas*); pt-BR and es-MX *vencer* for the 10 minutes, pt-PT
+  *Salvar no Senhas*); the canvas's *Este número venceu* and *Pedir um número novo* became *Este pedido venceu* and
+  *Pedir de novo* in the W7 pass, because the request can lapse before any number shows (D348), and the K20 message
+  drops the calqued subject (*Não foi aprovado em 10 minutos*, not *Ele não foi…*). Where the language wants an object
+  for "approve it" the K20 message gives the request's pronoun (fr *approuvez-la*, it *approvala*, es *apruébala*); pt
+  and the K4 title (*Aprueba en tu otro dispositivo*) need none; pt-BR and es-MX *vencer* for the 10 minutes, pt-PT
   and fr *expirar*, es *caducar*. tr "later" before the More tab is *Sonradan* (§4.7). `common.ok` and
   `recoveryKey.saved.done` copy `common.done` in every language, so dropping `common.ok` at merge changes nothing.
 
@@ -1824,7 +1854,7 @@ The new and changed keys of W3 (late), W4 and W5 (`docs/plans/w3-a`, `w3-b2`, `w
   *यहाँ दिखता है* retired), and one *में* per place: *अगली विज़िट के “पिछली बार” में*. tr names the place in the locative
   and a quoted label takes its noun (LANG-56): *bu ziyarette ve bir sonrakinde “Son sefer” bölümünde*. fr *Apparaît
   dans :* with the no-break space, and inside « » (LANG-38).
-- **Quotation marks in these keys**: pt-BR, pt-PT, es-MX, it, tr, id, hi “ ”; es (Spain) « » (RAE); fr « » with
+- **Quotation marks in these keys**: pt-BR, pt-PT, es-MX, it, tr, id, hi “ ”; es (Spain) « » (RAE; superseded in the W7 pass by “ ”, as iOS es-ES writes it, §4.32, when these keys are next touched); fr « » with
   no-break spaces; de „ “; ar « ». pt-PT keeps “ ” as iOS pt-PT and most of the app write it; older keys with « » in
   pt-PT, es-MX or it change when they are touched, not in bulk (as LANG-21).
 - **Agreement in the sealed-mailbox line** (`privacy.where.sealedFact`): hi sums a mixed-gender list with *वे* and a
@@ -1839,9 +1869,13 @@ The new and changed keys of W3 (late), W4 and W5 (`docs/plans/w3-a`, `w3-b2`, `w
 
 `LANG65_KEYS` rules in scripts/check-strings.py check the fr and it apostrophes and spaces of these keys, the tag word in
 de, ar and id, the hi *इनमें दिखता है* opening and the fr spaces of every "Shows in" line, it *Sollecita*, de
-*Schnellantwort* and tr *taşı* on the moved visit. Open for the copywriter:
-`toast.integrations.calendarOn` and `.calendarFailed` still say "Apple Calendar" in the English master, on the screen
-now called iPhone Calendar (D324). No native person has read these texts; every one stays `needs_review`.
+*Schnellantwort* and tr *taşı* on the moved visit. The open copywriter item of this
+pass is closed: the W5 closing replaced `toast.integrations.calendarOn` and `.calendarFailed` with
+`toast.iPhoneCalendar.on` and `.failed` (`w5-close.json`), which name the calendar with `iPhoneCalendar.title`'s words
+(*Calendário do iPhone*, *Calendario dell’iPhone*, *iPhone-Kalender*, *iPhone Takvimi’nde*, *تقويم iPhone*); de says
+*Deine Termine stehen im iPhone-Kalender* (appointments stand in a calendar, as German says it). The other W5-closing
+rows copy their siblings: `account.live.nameOnly[.initials]` are `account.live[.initials]` with one name, and
+`quickReplies.insert.word` is the chips' "+ word" in every language. No native person has read these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 
