@@ -5,12 +5,14 @@
 
 import SwiftUI
 
-/// What to read before the visit on Home's card: allergies and sensitivities (always whole), what to remember, and,
-/// until the visit starts, the last time. It opens the visit, where the summary is whole. Draws nothing with nothing
-/// to say.
+/// What to read before the visit on Home's card (CV-NT12): allergies and sensitivities (always whole), what to
+/// remember, the note she wrote for this visit, and, until the visit starts, the last time. It opens the visit, where
+/// "Before you start" is whole. Draws nothing with nothing to say.
 struct HomeNextVisitSummary: View {
     let appointmentID: UUID
     let summary: BeforeVisitSummary
+    /// The note for this visit (D318); nil when there is none.
+    var note: String?
     let showsLastTime: Bool
     /// False at the accessibility sizes, where there is no card.
     let isOnHero: Bool
@@ -25,10 +27,12 @@ struct HomeNextVisitSummary: View {
     var body: some View {
         let lines = summary.brief(limit: Self.shown, in: locale)
         let last = lastLine
-        if !lines.isEmpty || last != nil {
+        let note = visitNote
+        if !lines.isEmpty || last != nil || note != nil {
             NavigationLink(value: AgendaRoute.appointment(id: appointmentID)) {
                 VStack(alignment: .leading, spacing: Spacing.row) {
                     if !lines.isEmpty { important(lines) }
+                    if let note { noteLine(note) }
                     if let last { lastTime(last) }
                 }
                 .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
@@ -57,6 +61,27 @@ struct HomeNextVisitSummary: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    private func noteLine(_ note: String) -> some View {
+        layout {
+            Image(icon: .register)
+                .iconFont(15, weight: .semibold)
+                .foregroundStyle(ink)
+                .accessibilityHidden(true)
+            Text(verbatim: note)
+                .font(Typography.meta)
+                .foregroundStyle(ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityIdentifier("home.next.note")
+    }
+
+    private var visitNote: String? {
+        let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? nil : trimmed
     }
 
     /// With a bar in the clients' color (D158) at its start.

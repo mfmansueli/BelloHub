@@ -14,7 +14,7 @@ Area maps: [entry-and-account.md](entry-and-account.md), [home-and-alerts.md](ho
 
 | # | Journey | Reaches its end? | Blocking items |
 |---|---|---|---|
-| J1 | First day: install to the first online booking | yes | HOME-01 rest: "Share your link" on a clear day once the page is live (wave 5 AL-02) (HOME-01 🔧 dddcdb95, ENTRY-01 🔧 450fa13, ENTRY-02 🔧 baabac9a, D62-1 🔧 9068580c) |
+| J1 | First day: install to the first online booking | yes | HOME-01 ✅ W4 C2 ("Share your link" on a clear day once live, D315) (HOME-01 🔧 dddcdb95, ENTRY-01 🔧 450fa13, ENTRY-02 🔧 baabac9a, D62-1 🔧 9068580c) |
 | J2 | A client books on the web, the visit is closed, the check-in comes back | yes | JOURNEY-04 server half: a close does not reach the server (wave 5 SV-01, FT-01) (HOME-02 🔧 1d99874 + 515b7dc6, HOME-05 🔧 0fbadc6d, WORK-04 🔧 ded76e96, JOURNEY-13 🔧 2744a2d3) |
 | J3 | A regular client comes back | yes | none open (WORK-16 🔧 c3720f4b, WORK-15 🔧 e8d5f1b7, WEB-06 🔧 9d72f9f8, WEB-10 🔧 b35d1831) |
 | J4 | A client asks for her data | yes | the server deletes her future online visits with no e-mail to the client (wave 5 SV-04) (JOURNEY-01 🔧 8f20ff80, CLI-12 🔧 700eb84f, HOME-03 🔧 0505a6e5, D71 5c38336d) |

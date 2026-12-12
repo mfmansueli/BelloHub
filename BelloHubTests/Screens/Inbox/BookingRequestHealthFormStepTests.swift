@@ -22,15 +22,14 @@ struct BookingRequestHealthFormStepTests {
         let (model, rig) = await makeModel(makeIncomingBooking(reason: .newClient))
         defer { rig.cleanUp() }
         await model.loadAsync()
-        #expect(model.healthFormStep == nil, "nothing before she answers")
+        #expect(model.healthFormClientID == nil, "nothing before she answers")
         model.approve()
         #expect(await Wait.untilMain { model.phase == .accepted && model.nextSteps.openVisitID != nil })
         await model.readAcceptedClient()
         let visitID = try #require(model.nextSteps.openVisitID)
-        let step = try #require(model.healthFormStep)
-        #expect(step.kind == .healthForm(appointmentID: visitID))
+        let clientID = try #require(model.healthFormClientID)
         let visit = try #require(try await rig.vault.repository?.appointment(id: visitID))
-        #expect(step.clientID == visit.clientID)
+        #expect(clientID == visit.clientID)
     }
 
     @Test("A30: a client she already has, or one who already sent the form from the page, gets no health form step")
@@ -43,7 +42,7 @@ struct BookingRequestHealthFormStepTests {
         known.approve()
         #expect(await Wait.untilMain { known.phase == .accepted && known.nextSteps.openVisitID != nil })
         await known.readAcceptedClient()
-        #expect(known.healthFormStep == nil)
+        #expect(known.healthFormClientID == nil)
 
         var answered = makeIncomingBooking(id: "bk-2", reason: .newClient)
         answered.intakeSubmittedAt = TestClock.now
@@ -53,6 +52,6 @@ struct BookingRequestHealthFormStepTests {
         model.approve()
         #expect(await Wait.untilMain { model.phase == .accepted && model.nextSteps.openVisitID != nil })
         await model.readAcceptedClient()
-        #expect(model.healthFormStep == nil)
+        #expect(model.healthFormClientID == nil)
     }
 }

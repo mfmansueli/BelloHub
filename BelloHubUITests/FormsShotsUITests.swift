@@ -172,12 +172,32 @@ extension FormsShotsUITests {
     @discardableResult
     func addDocument(_ choice: String?, _ screen: PrototypeWalk) -> Bool {
         guard screen.tap("clientRecord.documents.add") else { return false }
-        guard let choice else { return screen.waits("clientRecord.documents.sendForm") }
-        // At AX3 the last doors sit far below the sheet's fold, and the walk's own scroll lost the patch-test row
-        // mid-drag once (the whole test stopped); bringing it up first leaves that scroll nothing to do.
-        screen.app.scrollUntilHittable(screen.app.buttons[choice].firstMatch, limit: 8)
-        return screen.tap(choice)
+        let item = addItem(choice ?? "clientRecord.documents.sendForm", screen)
+        guard item.waitToExist(timeout: 8) else {
+            screen.miss("no \(choice ?? "Add menu")")
+            return false
+        }
+        guard let choice else { return true }
+        // Add is a native menu (D304): its last items sit below the fold at AX3.
+        for _ in 0 ..< 2 where !item.waitToBeHittable(timeout: 3) {
+            screen.app.collectionViews.firstMatch.swipeUp()
+        }
+        return screen.tap(item, named: choice)
     }
+
+    /// One item of Add's native menu, which reads by its words, not its identifier: the walk runs in pt-BR.
+    func addItem(_ choice: String, _ screen: PrototypeWalk) -> XCUIElement {
+        screen.app.menuItem(choice, englishLabel: Self.addLabels[choice] ?? choice)
+    }
+
+    static let addLabels = [
+        "clientRecord.documents.sendForm": "Enviar formulário",
+        "clientRecord.documents.askSignature": "Pedir assinatura",
+        "clientRecord.documents.fillForm": "Preencher um formulário",
+        "clientRecord.documents.signConsent": "Assinar um consentimento",
+        "clientRecord.documents.addConsent": "Papel assinado", "clientRecord.documents.addFile": "Arquivo",
+        "clientRecord.documents.recordPatchTest": "Teste de alergia"
+    ]
 
     /// Saves the screen once any of these elements is there.
     @discardableResult

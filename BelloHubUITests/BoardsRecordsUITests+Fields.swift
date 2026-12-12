@@ -85,10 +85,10 @@ extension BoardsRecordsUITests {
             board("9C", screen, "appointment.beforeVisit.important")
             screen.back()
             screen.tap("home.visit.\(XCUIApplication.BoardSeed.renataVisit)")
-            board("9E", screen, "appointment.beforeVisit.firstTime")
+            board("9E", screen, "appointment.beforeYouStart")
             screen.back()
             screen.tap("home.visit.\(XCUIApplication.BoardSeed.juliaVisit)")
-            board("9F", screen, "appointment.beforeVisit.noteButton")
+            board("9F", screen, "appointment.beforeVisit.last")
         }
         walk("reminder") { screen in
             screen.tab(2)

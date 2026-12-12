@@ -130,7 +130,7 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | "The new time was not saved": Choose another time / Message / Keep this time | Reschedule / Message / clears (`:83-93`, `Components/MoveRefusedNotice.swift`) | yes | 🔧 | a76ff39 (CA-07) |
 | Allergy notice | informs (`:209`) | yes | 🔧 | a1f7c48 (allergies can be written now) |
 | Home visit address + "Open in Maps" (D236) | Apple Maps; Google Maps or Waze when installed (`Components/AppointmentVisitAddressCard.swift`, `Managers/Maps/MapAppsManager.swift`) | yes | 🔧 P7 | Shows once the client sent it sealed from the page; until then 3.6 starts on "Ask for the address", after it that reply is gone |
-| Before you start, a line of dots | the lines (`Components/AppointmentReadyLine.swift`, `Support/PreVisitLines.swift`) | informs | 🔧 6346e625, e8d5f1b7 | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) (w4-work: No health form: Send health form; No consent / No patch test open the health step) |
+| Before you start, one card (D310) | the card (`Components/AppointmentBeforeYouStart.swift`, `Shared/BeforeVisit/BeforeVisitCareCard.swift`) | informs | ✅ W4 C2 (F13) | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) (w4-work: No health form: Send health form; No consent / No patch test open the health step) |
 | Reminder: "I sent it" / "Remind again" / "She confirmed" | marks / 3.6 Message / confirmed | yes | 🔧 a4b9005 | "She confirmed" records a yes on WhatsApp or in person and ends "No answer yet"; a link visit tells the server through the queue (CA-13, WORK-08) |
 | "No photo yet · Take photo" (D177) | the app's avatar camera and Move and scale (`Components/AppointmentPhotoLine.swift`, `avatarPhotoPicker`); the photo library where there is no camera | yes | 🆕 D177 | Only while the client has no photo, on a visit ahead or done (`AppointmentDetailRules.showsPhotoLine`); gone once she has one |
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
@@ -165,23 +165,24 @@ States: loading / missing / error - `VisitStateView` (`:66`); save error - inlin
 Friction: the service's "Remind me to take before and after photos" switch never shows here (BS-05 open, `BelloHub/Models/Business/Service.swift:19` has no reader outside Services).
 Copy issues: "Client knowledge · noted by you" lock label; "Open health and consent" vs the screen name "Health and consents". Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
-### 3.4 Reschedule  (Calendar/Reschedule/)
-Reached from: Appointment link; Calendar long-press; Move refused notice.
+### 3.4 Reschedule  (Appointments/Edit/, D338)
+Reached from: Appointment link; Calendar long-press; Running late; Cancel's "Reschedule instead"; Move refused notice;
+closing hours; Inbox (all through `AgendaSheet.reschedule`).
 Purpose: move the visit and tell the client.
-Next step shown: "Confirm new time" / "Move anyway" (`RescheduleContent.swift:195-206`) - ✅
+W4 finish (D338, CV-NA8): Reschedule is Edit appointment opened scrolled to Date and time, the visit's own day and time
+chosen; Save in the corner (dimmed until a new time or another change) moves it through `AppointmentService.reschedule`.
+Next step shown: Save in the corner, then "Moved." with "Message {name}" and Done (`EditAppointmentMovedView`) - ✅
 Taps from Home / appointment / client: 2 / 1 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Day, time, show all, another time | new start (`:94-99`) | yes | ✅ | |
-| Warnings | informs (`:166-175`) | yes | ✅ | |
-| "Message X on WhatsApp" toggle (on by default) | shows a Message button on the done screen (`:177-188`, `RescheduleViewModel.swift:34`) | yes | 🔧 c2afa701 | a switch that only reveals a later button; the done screen could always offer Message (w4-work: toggle removed; done always offers Message) |
-| Confirm | moves, published or sent to the server for link visits (`:195`) | yes | 🔧 | 51dd3d9: closed visits show "This appointment is closed" (`:68`) |
-| Occupied time | button reads "Choose another time" but is disabled (`:198, 205`) | no | 🔧 c2afa701 | CA-14 open; New appointment scrolls instead (w4-work: "Choose another time" scrolls back to the times) |
-| The visit on top (`RescheduleVisitHeader.swift`) | informs: client, service, when it is now | yes | ✅ D170 | face and name as at the top of a booking |
-| Done: Message the client / Back to calendar | 3.6 Message / dismiss (`:121, 127`) | yes | 🔧 c2afa701 | "Back to calendar" also when opened from the appointment; no "Open appointment" (CA-14) (w4-work: done offers Message first, then Done) |
-States: loading - skeletons (`:55`); not found - empty state (`:81`); error - Try again (`:78`); closed - notice (`:68`); save error - inline (`:192`); done - "Moved." + time.
-Friction: two steps to tell the client (toggle, then button, then the message sheet, then WhatsApp).
-Copy issues: toggle says "on WhatsApp" even without a number (CA-14); "Moved." title.
+| Day, time, show all, another time | new start (`EditAppointmentTimeSection` over `SchedulingTimeSection`) | yes | ✅ | |
+| Warnings | informs; an overlap offers "Pick another time" (scrolls to the times) | yes | ✅ | D317: no line blocks |
+| Save | the rest first, then the move (`EditAppointmentViewModel.saveAsync`) | yes | ✅ | D338; closed meanwhile says so |
+| The client on top | the client row (avatar and name), as in New appointment | yes | ✅ | CV-NA8 |
+| Done: Message the client / Done | 3.6 Message / dismiss | yes | ✅ | WORK-22 kept |
+States: loading - the time part's skeleton; error - Try again in the time part (the rest stays editable); closed -
+"appointmentEdit.closed"; save error - the failure notice; done - "Moved." + time.
+Friction: none known.
 
 ### 3.5 Cancel appointment  (Appointments/Cancel/)
 Reached from: Appointment link; Calendar long-press; To close card (Home/Alerts).

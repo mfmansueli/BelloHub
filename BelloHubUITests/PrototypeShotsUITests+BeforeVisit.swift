@@ -8,16 +8,17 @@ import XCTest
 /// IN, AG and AD: what matters before a visit, on Home, in the calendar and in the appointment.
 extension PrototypeShotsUITests {
     func walkBeforeVisit() {
-        walkDay { screen in
+        // C2: the notes for the visits (CV-AN1 the client's own, CV-NT12 on Home), `BeforeVisitUITestSeeding`.
+        walkDay("plain", ["-uiBeforeYouStart"]) { screen in
             screen.shot("IN-31", "home.next.summary", timeout: 20)
             screen.tap("home.next.open")
             screen.shot("AD-60", "appointment.beforeVisit.important")
             screen.back()
             screen.tap("home.visit.\(XCUIApplication.BoardSeed.renataVisit)")
-            screen.shot("AD-62", "appointment.beforeVisit.firstTime")
+            screen.shot("AD-62", "appointment.beforeYouStart")
             screen.back()
             screen.tap("home.visit.\(XCUIApplication.BoardSeed.juliaVisit)")
-            screen.shot("AD-63", "appointment.beforeVisit.noteButton")
+            screen.shot("AD-63", "appointment.beforeVisit.last")
         }
         walkDay("reminder") { screen in
             guard screen.tab(2) else { return }

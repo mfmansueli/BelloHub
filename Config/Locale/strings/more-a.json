@@ -241,22 +241,6 @@
    }
   ],
   [
-   "bookingSettings.status.seeMissing",
-   "MR-BB1. Booking page: link on the status card; opens the readiness list.",
-   "See what's missing",
-   "Ver o que falta",
-   "Ver o que falta",
-   "Ver qué falta",
-   "Ver qué falta",
-   "Vedi cosa manca",
-   "Voir ce qui manque",
-   "Ansehen, was fehlt",
-   "Eksikleri gör",
-   "Lihat yang kurang",
-   "देखें क्या बाकी है",
-   "عرض الناقص"
-  ],
-  [
    "bookingSettings.thumbnail.seeWhole",
    "MR-BB1. Booking page: button under the native page thumbnail; opens the full-page preview (BB11).",
    "See the whole page",

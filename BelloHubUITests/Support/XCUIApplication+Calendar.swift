@@ -198,4 +198,23 @@ extension XCUIApplication {
         descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
             .allElementsBoundByIndex
     }
+
+    /// The free times Edit appointment offers other than the visit's own, which it opens on, chosen (D338). Its form is
+    /// a lazy list: the times exist once Date and time is on screen.
+    func otherTimeChips(timeout: TimeInterval = 8) -> [XCUIElement] {
+        let first = descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "reschedule.slot.")).firstMatch
+        if !first.waitToExist(timeout: timeout) { _ = scrollUntilExists(first) }
+        var others = chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+        // Her own day can hold no other free time (a day off keeps only the visit's): a later offered day has some.
+        // Day chips don't all say which one is chosen, so each of the next few is tried in turn.
+        for day in chips(prefix: "reschedule.day.").dropFirst().prefix(3) where others.isEmpty {
+            day.tap()
+            let slot = buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND selected == NO",
+                                                    "reschedule.slot.")).firstMatch
+            _ = slot.waitToExist(timeout: 3)
+            others = chips(prefix: "reschedule.slot.").filter { !$0.isSelected }
+        }
+        return others
+    }
 }

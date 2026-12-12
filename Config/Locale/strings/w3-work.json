@@ -143,22 +143,6 @@
    "مراسلة %@"
   ],
   [
-   "clientMessage.healthForm",
-   "Message to the client with the link to the health form, sent from her own WhatsApp before a visit. Keep {name} and {link} ({link} on its own line). The client reads it: polite address.",
-   "Hi {name}! Before your visit, please fill in the health form here:\n{link}",
-   "Oi, {name}! Antes do seu atendimento, preencha o formulário de saúde aqui:\n{link}",
-   "Olá, {name}! Antes da sua marcação, preencha o questionário de saúde aqui:\n{link}",
-   "¡Hola, {name}! Antes de tu cita, llena el cuestionario de salud aquí:\n{link}",
-   "¡Hola, {name}! Antes de tu cita, rellena el cuestionario de salud aquí:\n{link}",
-   "Ciao {name}! Prima dell’appuntamento, compila il questionario salute qui:\n{link}",
-   "Bonjour {name} ! Avant votre rendez-vous, merci de remplir le questionnaire santé ici :\n{link}",
-   "Hallo {name}! Bitte füllen Sie vor Ihrem Termin hier den Anamnesebogen aus:\n{link}",
-   "Merhaba {name}! Randevunuzdan önce lütfen sağlık formunu buradan doldurun:\n{link}",
-   "Halo {name}! Sebelum kunjungan Anda, mohon isi formulir kesehatan di sini:\n{link}",
-   "नमस्ते {name}! अपनी विज़िट से पहले कृपया यहाँ स्वास्थ्य फ़ॉर्म भरें:\n{link}",
-   "مرحبًا {name}! قبل موعدك، يُرجى تعبئة الاستمارة الصحية هنا:\n{link}"
-  ],
-  [
    "clientMessage.healthForm.noLink.title",
    "Health form message sheet: the server could not give the client's own link (no visit booked on her booking page, or offline).",
    "No link for the form yet",

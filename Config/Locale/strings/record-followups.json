@@ -47,22 +47,6 @@
    "تسجيل زيارة"
   ],
   [
-   "home.records.register",
-   "Button: open the visit form for a completed visit with nothing written",
-   "Register",
-   "Registrar",
-   "Registar",
-   "Registrar",
-   "Registrar",
-   "Registra",
-   "Enregistrer",
-   "Erfassen",
-   "Kaydet",
-   "Catat",
-   "दर्ज करें",
-   "تسجيل"
-  ],
-  [
    "home.records.continue",
    "Button: open a draft record to continue it",
    "Continue",
@@ -143,22 +127,6 @@
    "مسودة غير مكتملة"
   ],
   [
-   "alerts.records.draft.message",
-   "Alert card: %1$@ client name, %2$@ service, %3$@ a day such as Yesterday",
-   "%1$@ · %2$@, started %3$@.",
-   "%1$@ · %2$@, começado %3$@.",
-   "%1$@ · %2$@, começado %3$@.",
-   "%1$@ · %2$@, empezado %3$@.",
-   "%1$@ · %2$@, empezado %3$@.",
-   "%1$@ · %2$@, iniziata %3$@.",
-   "%1$@ · %2$@, commencé %3$@.",
-   "%1$@ · %2$@, begonnen %3$@.",
-   "%1$@ · %2$@, başlangıç: %3$@.",
-   "%1$@ · %2$@, dimulai %3$@.",
-   "%1$@ · %2$@, शुरू: %3$@।",
-   "%1$@ · %2$@، بدأ %3$@."
-  ],
-  [
    "alerts.records.unwritten.title",
    "Alert card title: a completed visit with nothing written",
    "Visit with no record",
@@ -173,22 +141,6 @@
    "Kunjungan tanpa catatan",
    "बिना रिकॉर्ड की विज़िट",
    "زيارة دون سجل"
-  ],
-  [
-   "alerts.records.unwritten.message",
-   "Alert card: %1$@ client name, %2$@ service, %3$@ a day such as Today",
-   "%1$@ · %2$@, %3$@. Nothing written yet.",
-   "%1$@ · %2$@, %3$@. Nada registrado ainda.",
-   "%1$@ · %2$@, %3$@. Ainda nada registado.",
-   "%1$@ · %2$@, %3$@. Aún no hay nada escrito.",
-   "%1$@ · %2$@, %3$@. Aún no hay nada escrito.",
-   "%1$@ · %2$@, %3$@. Ancora niente di scritto.",
-   "%1$@ · %2$@, %3$@. Rien d'écrit pour l'instant.",
-   "%1$@ · %2$@, %3$@. Noch nichts geschrieben.",
-   "%1$@ · %2$@, %3$@. Henüz bir şey yazılmadı.",
-   "%1$@ · %2$@, %3$@. Belum ada yang ditulis.",
-   "%1$@ · %2$@, %3$@। अभी कुछ नहीं लिखा गया।",
-   "%1$@ · %2$@، %3$@. لم يُكتب شيء بعد."
   ],
   [
    "clientPicker.title",
@@ -216,11 +168,11 @@
    "Nombre, etiqueta o teléfono",
    "Nome, etichetta o telefono",
    "Nom, étiquette ou téléphone",
-   "Name, Tag oder Telefon",
+   "Name, Markierung oder Telefon",
    "Ad, etiket veya telefon",
    "Nama, label, atau telepon",
    "नाम, टैग या फ़ोन",
-   "الاسم أو الوسم أو الهاتف"
+   "الاسم أو التصنيف أو الهاتف"
   ],
   [
    "clientPicker.empty.title",

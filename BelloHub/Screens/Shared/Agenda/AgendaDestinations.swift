@@ -52,10 +52,9 @@ extension View {
         switch sheet {
         case .newAppointment(let clientID, let startsAt, let prefill):
             NewAppointmentView(clientID: clientID, startsAt: startsAt, prefill: prefill)
-        case .reschedule(let id): RescheduleView(appointmentID: id)
-        case .editAppointment(let id):
-            // "Change time" hands over to Reschedule: one sheet at a time.
-            EditAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
+        // D338: Reschedule is Edit appointment with Date and time in focus (CV-NA8).
+        case .reschedule(let id): EditAppointmentView(appointmentID: id, focusesTime: true)
+        case .editAppointment(let id): EditAppointmentView(appointmentID: id)
         case .cancel(let id):
             // "Reschedule instead" hands over to Reschedule: one sheet at a time (WORK-09).
             CancelAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }

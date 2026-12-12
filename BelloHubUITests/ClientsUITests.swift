@@ -204,8 +204,8 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientProfile.healthFormNext.later"].exists, "no Later")
         app.bringIntoView(send)
         send.tap()
-        XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "Send did not open her message")
-        app.tapButton("clientMessage.closeButton")
+        XCTAssertTrue(app.buttons["formSend.closeButton"].waitToExist(timeout: 10), "Send did not open the Send sheet")
+        app.tapButton("formSend.closeButton")
         XCTAssertTrue(app.waitUntilGone(send), "the suggestion stayed after Send")
 
         // Opened again from the list, her record does not offer it: only right after the save.
