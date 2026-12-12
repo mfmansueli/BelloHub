@@ -902,11 +902,11 @@ options (B); the form review save (C1). None was in Services.
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet` and `FormsProSheet`, D42, D178) | `Screens/Plan/` (`PlanHero`, `PlanBenefitList`, `PlanPeriodChoice`, `PlanPeriodRow`, `PlanLegalSection`, `PlanMemberSection`, `PlanMemberCard`, `PlanWelcomeView`, `PlanIncludedSheet`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanDoor`, `PlanBenefit`, `PlanStatusLine`, `PlanMembership`, `PlanPresentation`, `PlanAllowance`, `PlanLayout`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.status`, `plan.headline`, `plan.benefits`, `plan.benefit.<id>`, `plan.choice.monthly`, `plan.choice.yearly`, `plan.loading`, `plan.buyButton`, `plan.trust`, `plan.manageButton`, `plan.includedButton`, `plan.included.closeButton`, `plan.welcome.title`, `plan.welcome.continueButton`, `plan.legal.renewal` (the billing paragraph), `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.closeButton` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
-| 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
+| iPhone Calendar (replaces 7.6 Integrations; opened from Notifications) | `Screens/IPhoneCalendar/` (`IPhoneCalendarContentView`; `Support/IPhoneCalendarAccess`, `IPhoneCalendarLiveLine`) | `IPhoneCalendarViewModel` over `CalendarIntegrationService` | `iPhoneCalendar.*` (`iPhoneCalendar.showSwitch`, `iPhoneCalendar.hideNamesSwitch`, `iPhoneCalendar.live`, `iPhoneCalendar.settingsButton`, `iPhoneCalendar.denied`) |
 | 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More (on the mist, her name on the dark card on top: `ProfileHeader` in `HeroCard`, with "Open account" written) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, appearance, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
+| 2.5 More (on the mist, her name on the dark card on top: `ProfileHeader` in `HeroCard`, with "Open account" written) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, appearance, notifications, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Appearance (D174, canvas fundo-2026-12; More, Preferences, after Plan; the row's line says what is chosen, "Mist · Same as iPhone"): "Background" with two `BackgroundChoiceTile`s (Mist, Plain) and the Reduce Motion note at the end, "Light or dark" with three `OptionCheckRow`s in a `ListCard` (Same as iPhone, Light, Dark). On the mist (plain when Plain is chosen). A choice applies at once, everywhere, no Save. A setting of this iPhone (`DefaultsKey.appearanceBackground`, `appearanceLightDark`), read at the root by `appAppearance(defaults:)`: `allowsMist` and `preferredColorScheme` (nil for Same as iPhone), also on the Locked window; the privacy cover takes the app window's light or dark. The camera and photo framing stay dark | `Screens/Appearance/` (`AppearanceView`; `Support/AppearanceRule`, `View+AppAppearance`) | none (`@AppStorage`) | `more.appearanceRow`, `appearance.background.mist`, `appearance.background.plain`, `appearance.lightDark.system`, `appearance.lightDark.light`, `appearance.lightDark.dark`; DEBUG `-uiBackground`, `-uiLightDark`, `-uiMarkMist` (`mistBackdrop.clouds`) |
 | Account deleted on another device (D217: her account was deleted on another device; one screen, then Welcome) | `Screens/Main/DeletedElsewhereView` (`RootStage.deletedElsewhere`, `RootViewModel.leaveDeletedAccount`) | `RootViewModel` | `deletedElsewhere.screen`, `deletedElsewhere.doneButton`; DEBUG `-uiDeletedElsewhere` |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
@@ -946,7 +946,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                Records to finish → visit form (fullScreenCover)
     └── More      → MoreTab → MoreView: Business (Services with its category and add-on blocks, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
-                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Legal notice,
+                     Preferences (Plan, Notifications → iPhone Calendar, Privacy → Export all · Legal notice,
                      Help; S10), Account (profile card or row → Account → Language and region,
                      Delete account sheet → Export all; Sign out; S10), Lock now
 ```
@@ -1136,7 +1136,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
     not a `ViewThatFits`, whose text the Dynamic Type audit reads as text that does not scale).
   - **Motion:** every effect is a cheap `Canvas` or transform on `AmbientTimeline` (stops after 60 s); Reduce
     Motion, Low Power Mode and UI tests make it all still (confetti and rays are not drawn).
-- **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
+- **iPhone Calendar** (replaces 7.6 Integrations; a door in Notifications): Show appointments is a switch, one way, or a
+  row to Settings when access was refused; Hide names; a live line shows what an event reads. Google Calendar has no
+  row until it is built (H9, D83).
 - **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `SettingsRow` (`.share`,
   neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
@@ -1891,7 +1893,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   (`onboarding.ready.linkCard`) says going online in More, Booking page is next, plus WhatsApp for clients when
   none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
   screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
-  "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
+  "Import contacts" (`more.importRow`). Language and region has a
   "Time zone" section (the shared `TimeZoneChoiceRow`, `languageRegion.timeZoneMenu`; D215: only her business
   country's zones, never the iPhone's; the setup's "Where do you see clients?" step shows the same row under the
   country, `onboarding.workplace.timeZoneMenu`; each zone by its CLDR name in her language,
@@ -2679,8 +2681,8 @@ of a list she may have scrolled away from. Previews and tests without a toast se
 - **Credentials (6.10)**: "Credential saved" / "Credential deleted" land on the list; the registration number says
   "Saved"; the switch and the field use Try again; the editor sheet hosts its own problem toast.
 - **Export all (7.8)** announces "Your export is ready"; an unreadable health-form catalog fails the export (the notice
-  and Prepare are the retry) instead of exporting blank answers. **Help**: "Address copied". **Integrations**: Apple
-  Calendar on is announced only with full access; a refused write or removal is a problem toast with Try again.
+  and Prepare are the retry) instead of exporting blank answers. **Help**: "Address copied". **iPhone Calendar**:
+  showing appointments is announced only with full access; a refused write or removal is a problem toast with Try again.
   **Language and region**: "Saved" is announced; if her hours stay in the old zone, "Hours didn't move to the new time
   zone" with Try again. **Notifications**: the autosave pattern. **Personalization**: Archive gives "Archived" with
   **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
@@ -3019,8 +3021,8 @@ errors keep what is on screen and offer "Try again". Offline
 is a normal state: a status line informs and never blocks (`SyncNoticeLine`, D125). S10: Plan (checking, none, active renews or ends,
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
 Export (idle, preparing, ready, error), Delete account
-(offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
-connected, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
+(offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), iPhone Calendar (off,
+on, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
 that cannot be read or is above 10 MB shows an error in the sheet. Client records (2026-10-12): the record has empty
 lines per section (no visits, no photos, no documents), Visit details have loading, missing and error states, the
 visit form says when a draft is not saved and offers a retry, Organize photos and the client picker have empty
@@ -3348,7 +3350,7 @@ Components.
   client opens its signed copy (CV-DO5–DO7); one answer page `ClientAnswerView` for a health form and her own forms,
   allergies first with Keep on record (CV-RE1, RE2); one "Keep on record" sheet (`KeepOnRecordSheet`,
   `KeepOnRecordPlaceRow`, CV-RE3); About's lists open one at a time in `AboutListSheet` (CV-SO3); "To update" on the
-  health form's Usage (A19). Records/History 4.7, `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
+  health form's Usage (A19). `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
   and VM are gone.
 - **Seeding** (`ClientRecordUITestSeeding`, W4 finish): the boards' data comes from `-uiDocuments`, `-uiHealthForms`,
   `-uiConsentByLink` and `-uiFormAnswers` on `-uiSeed clientWithHealth`; `-uiClientRecord papersSlow` /
