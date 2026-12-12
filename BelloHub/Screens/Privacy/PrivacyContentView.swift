@@ -81,7 +81,7 @@ struct PrivacyContentView: View {
                 fact(Text(verbatim: deviceFact), identifier: "privacy.icloudRow")
                 fact(Text("privacy.where.serversFact"), identifier: "privacy.where.servers")
                 fact(Text("privacy.where.sealedFact"), identifier: "privacy.where.sealed")
-                fact(Text("privacy.photos.subtitle"), identifier: "privacy.where.photos")
+                fact(Text("privacy.where.photosFact"), identifier: "privacy.where.photos")
                 if let inboxKeyID {
                     fact(Text(spoken: inboxKeyLine(inboxKeyID), locale: locale), identifier: "privacy.inboxKeyRow")
                 }
@@ -102,8 +102,14 @@ struct PrivacyContentView: View {
             syncOn: status != .localOnly, lockOn: viewModel.lockEnabled, biometry: viewModel.biometryKind
         )
         let lines = keys.map { LocalizedStringResource(String.LocalizationValue($0)).resolved(in: locale) }
-        let sync = status == .localOnly ? [] : [String(localized: iCloudLine)]
+        let sync = status == .localOnly ? [] : [Self.sentence(String(localized: iCloudLine))]
         return (lines + sync).joined(separator: " ")
+    }
+
+    /// The sync line is a row subtitle elsewhere ("Up to date"); among sentences it ends like one.
+    private static func sentence(_ line: String) -> String {
+        guard let last = line.last, !".!?。।؟…".contains(last) else { return line }
+        return line + "."
     }
 
     /// "Names in the calendar · Hidden · in iPhone Calendar": the setting lives there (R11).

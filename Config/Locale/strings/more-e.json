@@ -1369,6 +1369,22 @@
    "Pilih setidaknya satu profesi.",
    "कम से कम एक पेशा चुनें।",
    "يُرجى اختيار مهنة واحدة على الأقل."
+  ],
+  [
+   "privacy.where.photosFact",
+   "MR-F3. Privacy › Where your data is: the photos fact, a full sentence among the facts. A fact, not \"never\": a post she saves goes to Photos (D143n). Added by the track E build (w5-e-new-strings.md).",
+   "Client photos are not saved to your camera roll.",
+   "As fotos de clientes não são salvas no rolo da câmera.",
+   "As fotografias de clientes não são guardadas no rolo da câmara.",
+   "Las fotos de clientes no se guardan en el carrete.",
+   "Las fotos de clientes no se guardan en el carrete.",
+   "Le foto dei clienti non vengono salvate nel rullino.",
+   "Les photos des clients ne sont pas enregistrées dans la pellicule.",
+   "Fotos deiner Kundschaft werden nicht in deinen Aufnahmen gespeichert.",
+   "Müşteri fotoğrafları film rulonuza kaydedilmez.",
+   "Foto klien tidak disimpan ke rol kamera.",
+   "क्लाइंट की फ़ोटो कैमरा रोल में नहीं सहेजी जातीं।",
+   "لا تُحفظ صور العملاء في ألبوم الكاميرا."
   ]
  ]
 }

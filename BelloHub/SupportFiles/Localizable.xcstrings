@@ -325549,96 +325549,6 @@
         }
       }
     },
-    "privacy.photos.subtitle" : {
-      "comment" : "Privacy: row subtitle. A fact, not \"never\": a post she saves goes to Photos (D143n).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا تُحفظ في ألبوم الكاميرا"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nicht in deinen Aufnahmen gespeichert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not saved to your camera roll"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Not saved to your camera roll"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se guardan en el carrete"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se guardan en el carrete"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se guardan en el carrete"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pas enregistrées dans la pellicule"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "कैमरा रोल में नहीं सहेजी जातीं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tidak disimpan ke rol kamera"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non vengono salvate nel rullino"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não são salvas no rolo da câmera"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não são guardadas no rolo da câmara"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Film rulonuza kaydedilmez"
-          }
-        }
-      }
-    },
     "privacy.retention.subtitle" : {
       "comment" : "Privacy: row subtitle.",
       "extractionState" : "manual",
@@ -326805,6 +326715,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Touch ID ile kilitli."
+          }
+        }
+      }
+    },
+    "privacy.where.photosFact" : {
+      "comment" : "MR-F3. Privacy › Where your data is: the photos fact, a full sentence among the facts. A fact, not \"never\": a post she saves goes to Photos (D143n). Added by the track E build (w5-e-new-strings.md).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تُحفظ صور العملاء في ألبوم الكاميرا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotos deiner Kundschaft werden nicht in deinen Aufnahmen gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client photos are not saved to your camera roll."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Client photos are not saved to your camera roll."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las fotos de clientes no se guardan en el carrete."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las fotos de clientes no se guardan en el carrete."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las fotos de clientes no se guardan en el carrete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les photos des clients ne sont pas enregistrées dans la pellicule."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट की फ़ोटो कैमरा रोल में नहीं सहेजी जातीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto klien tidak disimpan ke rol kamera."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le foto dei clienti non vengono salvate nel rullino."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As fotos de clientes não são salvas no rolo da câmera."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As fotografias de clientes não são guardadas no rolo da câmara."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteri fotoğrafları film rulonuza kaydedilmez."
           }
         }
       }

@@ -11,6 +11,7 @@ the build, in all 14 localizations, and wait for the copywriter's and translator
 | `more.row.quickReplies.count` | %lld ready replies (plural; tr uses "hızlı yanıt") | MR-M2 status of Quick replies. |
 | `iPhoneCalendar.denied` | (moved from `integrations.apple.denied`, same words) | MR-F2: the screen was renamed. |
 | `profession.needOne` | Choose at least one profession. | MR-A2: the last profession cannot be unchecked. |
+| `privacy.where.photosFact` | Client photos are not saved to your camera roll. | MR-F3: the old row subtitle read as a fragment among the facts; replaces `privacy.photos.subtitle`. |
 
 Changed by the build to pass LANG-36 (no article before a time in Spanish): `sendQueue.timing.*`,
 `sendQueue.settings.example`, `sendQueue.row.readyAt`, `sendQueue.row.endedAt`, `more.row.sendQueue.on`,
