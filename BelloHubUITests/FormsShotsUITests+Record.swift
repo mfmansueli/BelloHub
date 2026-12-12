@@ -74,11 +74,8 @@ extension FormsShotsUITests {
             guard screen.app.scrollUntilExists(filter) else { return screen.miss("A23b-filtro: no filter") }
             screen.app.scrollAboveBottomBar(filter)
             screen.tap(filter, named: "clientRecord.documents.filter")
-            // The filter is a native menu: its items read by their words.
-            let item = screen.app.descendants(matching: .any).matching(NSPredicate(
-                format: "elementType == %d OR identifier BEGINSWITH %@",
-                XCUIElement.ElementType.menuItem.rawValue, "clientRecord.documents.filter."
-            )).firstMatch
+            // The filter is a native menu: its items read by their words ("Tudo" is All in pt-BR).
+            let item = screen.app.menuItem("clientRecord.documents.filter.all", englishLabel: "Tudo")
             screen.shot(code("A23b-filtro"), item, named: "filter menu")
         }
     }
