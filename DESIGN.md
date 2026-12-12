@@ -3447,8 +3447,9 @@ Track E built the More canvas's settings (D322–D332):
 - **Renames** (D333f): `NoShowPolicyView` is gone; "Change my rule" opens `BookingPolicyView(startsAt: .noShows)`.
 - **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
   which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link
-  first; the page card still offers "Go live" (the "Paused until" line needs a page published by the server, which
-  the UI-test repository does not fake), while the thumbnail shows the paused notice MR-BB14 draws.
+  and the capture takes the page live on the fake server, so MR-BB14 shows View my page, Copy and Share with the
+  paused notice. Differs: the card's status reads "Online, not taking bookings right now" without the return date
+  that MR-BB14's "Paused until Jan 5" names (PublishStatusText, left for the booking-page lane).
 - **Differs from the canvas**: the words in a quick reply stay plain text in the message field ("{Name}"), with the
   "+ Client name" capsules under it (MR-G4 draws them as capsules inside the text): a native text field cannot hold an
   inline capsule, and a rich editor restyled on each keystroke moves the cursor. "Continue" sits under the words, not
