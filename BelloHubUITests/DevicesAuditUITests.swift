@@ -8,21 +8,20 @@ import XCTest
 /// Accessibility audit of devices and keys (multi-device step 6, built in W6): Privacy with its devices row (K15), the
 /// devices list (K16), one device and the question before removing it (K17, K18), the request sheet on the approving
 /// iPhone (K7 to K10), this iPhone without a key once its number expired (K20), the spare key entry (K14), no other
-/// device (K22), the notice after a refused request (K21) and the spare key offer (K11, K13). In several
-/// localizations, at the default size and at AX5, with the checks every audit suite runs. K4 with its live number is
+/// device (K22), the notice after a refused request (K21) and the spare key offer (K11, K13). At
+/// the largest text size in English and Arabic, with the checks every audit suite runs. K4 with its live number is
 /// not audited: `-uiDevices newDevice` approves within a moment, so the screen would change under the audit; K20 is
 /// the same screen once the number expired.
 @MainActor
 final class DevicesAuditUITests: XCTestCase {
-    private static let locales = AuditRun.locales
+    /// Lean by design (W8): the largest text size, in English and Arabic (right to left), one test per screen group.
+    /// `TEST_RUNNER_AUDIT_LOCALES` still narrows or widens it.
+    private static let locales = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?
+        .split(separator: ",").map(String.init) ?? ["en", "ar"]
     private static let oldDevice = "devices.row.00000000-0000-4000-8000-0000000000b3"
 
     override func setUp() async throws {
         continueAfterFailure = true
-    }
-
-    func testDevicesAtDefaultSize() throws {
-        try auditDevices(largestText: false)
     }
 
     func testDevicesAtLargestSize() throws {

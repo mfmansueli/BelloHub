@@ -116,7 +116,8 @@ struct ExportRecordContentView: View {
         switch audience {
         case .client:
             let name = BidiIsolate.wrap(viewModel.client?.firstName ?? "")
-            return Text(LocalizedStringResource("exportRecord.forClient", defaultValue: "For \(name)"))
+            let title = LocalizedStringResource("exportRecord.forClient", defaultValue: "For \(name)")
+            return Text(spoken: title, locale: locale)
         case .healthProfessional: return Text("exportRecord.forProfessional")
         }
     }

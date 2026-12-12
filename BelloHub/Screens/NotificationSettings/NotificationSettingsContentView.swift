@@ -141,8 +141,9 @@ struct NotificationSettingsContentView: View {
                 NavigationLink(value: MoreRoute.iPhoneCalendar) {
                     LinkedSettingRow(
                         icon: .calendar, area: .agenda, title: Text("notificationSettings.link.names"),
-                        value: Text(service?.hideNamesOnLockScreen ?? true
-                                    ? "notificationSettings.link.namesHidden" : "notificationSettings.link.namesShown")
+                        value: Text(spoken: service?.hideNamesOnLockScreen ?? true
+                                    ? LocalizedStringResource("notificationSettings.link.namesHidden")
+                                    : LocalizedStringResource("notificationSettings.link.namesShown"), locale: locale)
                     )
                 }
                 .buttonStyle(.belloRow)

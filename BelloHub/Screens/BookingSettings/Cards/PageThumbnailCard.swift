@@ -146,7 +146,10 @@ struct PageThumbnailCard: View {
     ) -> some View {
         Button { onOpen(part) } label: {
             // The inset keeps the attention outline off the words.
-            content().padding(Spacing.xs).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            // At least 44 pt high: a one-line part (where she works) answered in 27 pt (W8 audit).
+            content().padding(Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .litOutline(page.attention.contains(part))

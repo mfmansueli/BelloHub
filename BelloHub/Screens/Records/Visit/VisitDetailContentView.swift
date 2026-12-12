@@ -85,7 +85,7 @@ struct VisitDetailContentView: View {
         guard let date = viewModel.visitDate?.date else { return Text("visitDetail.title") }
         let day = formatters.recentDate(date, now: Date())
         let title = LocalizedStringResource("visitDetail.title.on", defaultValue: "Visit · \(day)")
-        return Text(title.localized(in: locale))
+        return Text(spoken: title, locale: locale)
     }
 
     // MARK: - States

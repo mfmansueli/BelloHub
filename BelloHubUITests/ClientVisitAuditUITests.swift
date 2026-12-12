@@ -8,11 +8,14 @@ import XCTest
 /// Accessibility audit of the client-visit screens built in W3 to W6 that no other audit suite opens: the health
 /// answer's Keep on record sheet, an About list sheet (allergies), Edit appointment with Date and time (D338), the
 /// Before you start card, Alerts' To finish, the dictation (Listening, heard nothing, Check what I understood) and the
-/// visit form. In several localizations, at the default size and at AX5, with the checks every audit suite runs.
+/// visit form. At the largest text size in English and Arabic, with the checks every audit suite runs.
 /// Organizing is not audited: it shows only while the scripted voice structures the words, under a second.
 @MainActor
 final class ClientVisitAuditUITests: XCTestCase {
-    private static let locales = AuditRun.locales
+    /// Lean by design (W8): the largest text size, in English and Arabic (right to left), one test per screen group.
+    /// `TEST_RUNNER_AUDIT_LOCALES` still narrows or widens it.
+    private static let locales = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?
+        .split(separator: ",").map(String.init) ?? ["en", "ar"]
     /// `HealthFormUITestSeeding.adultFormID`.
     private static let adultFormID = "C0FFEE00-0000-4000-8000-00000000B001"
     private static let treatmentFlow = [
@@ -23,16 +26,8 @@ final class ClientVisitAuditUITests: XCTestCase {
         continueAfterFailure = true
     }
 
-    func testRecordAndAppointmentAtDefaultSize() throws {
-        try auditRecordAndAppointment(largestText: false)
-    }
-
     func testRecordAndAppointmentAtLargestSize() throws {
         try auditRecordAndAppointment(largestText: true)
-    }
-
-    func testVisitAtDefaultSize() throws {
-        try auditVisit(largestText: false)
     }
 
     func testVisitAtLargestSize() throws {

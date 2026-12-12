@@ -116,9 +116,11 @@ struct TagEditorSheet: View {
         switch check {
         case .duplicate:
             let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            return LocalizedStringKey(LocalizedStringResource(
+            // The field's error is a key, read as written: without the isolate marks Arabic wraps the name in, which
+            // VoiceOver and braille read as noise (W8 audit). A tag name is one short run, so the line still orders.
+            return LocalizedStringKey(BidiIsolate.strip(LocalizedStringResource(
                 "tags.editor.error.duplicateName", defaultValue: "There's already a tag named \(typed)."
-            ).resolved(in: locale))
+            ).resolved(in: locale)))
         case .tooLong: return "tags.error.tooLong"
         case .empty, .accepted: return nil
         }

@@ -42,7 +42,8 @@ struct VisitAnswerRow: View {
     /// shares with her other devices (SEC-32, docs/06 §4.4); the others stay selectable to copy into a message.
     @ViewBuilder
     private var value: some View {
-        let text = Text(verbatim: row.value)
+        // Spoken without the isolate marks a right-to-left answer is wrapped in ("⁨Calming serum⁩").
+        let text = Text(spoken: row.value, locale: locale)
             .foregroundStyle(row.isAttention ? Palette.coralText : Palette.ink)
         if row.isPrivate {
             text
