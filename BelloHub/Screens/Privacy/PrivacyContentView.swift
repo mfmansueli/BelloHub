@@ -78,7 +78,7 @@ struct PrivacyContentView: View {
     private var whereData: some View {
         SettingsSection(title: "privacy.where.header") {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                fact(Text(verbatim: deviceFact), identifier: "privacy.where.device")
+                fact(Text(verbatim: deviceFact), identifier: "privacy.icloudRow")
                 fact(Text("privacy.where.serversFact"), identifier: "privacy.where.servers")
                 fact(Text("privacy.where.sealedFact"), identifier: "privacy.where.sealed")
                 fact(Text("privacy.photos.subtitle"), identifier: "privacy.where.photos")

@@ -7,7 +7,7 @@
 import Foundation
 import Testing
 
-/// SET-12: the business time zone is shown and changed in Language and region; SET-22: leaving with changes asks.
+/// SET-12: the business time zone is shown and changed in Language and region; each change saves at once (MR-A3).
 @MainActor
 @Suite("Language and region time zone")
 struct LanguageRegionTimeZoneTests {

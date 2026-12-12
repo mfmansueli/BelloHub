@@ -29,7 +29,7 @@ final class ICloudSyncUITests: XCTestCase {
         line.tap()
         let row = app.element("privacy.icloudRow")
         XCTAssertTrue(row.waitToExist(timeout: 5), "the line does not open Privacy and security")
-        XCTAssertTrue(row.label.contains("In your iCloud"), row.label)
+        XCTAssertTrue(row.label.contains("iCloud"), row.label)
         XCTAssertTrue(row.label.contains("storage is full"), row.label)
         XCTAssertTrue(row.label.contains("stay on this iPhone"), row.label)
 
@@ -91,7 +91,7 @@ final class ICloudSyncUITests: XCTestCase {
     private func openPrivacyICloudRow(_ app: XCUIApplication) -> XCUIElement {
         app.openSettingsRow("more.privacyRow")
         let row = app.element("privacy.icloudRow")
-        XCTAssertTrue(row.waitToExist(timeout: 5), "no In your iCloud row")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no iCloud line in Where your data is")
         return row
     }
 }

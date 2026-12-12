@@ -18,9 +18,9 @@ struct MoreViewModelTests {
     }
 
     @Test("Her services are read once, for the Services row's count")
-    func readsServices() async throws {
+    func readsServices() async {
         let repository = FakeAgendaRepository()
-        try await repository.inner.save([Service(name: "Peel", durationMinutes: 30, aftercareTemplate: nil)])
+        await repository.inner.save([Service(name: "Peel", durationMinutes: 30, aftercareTemplate: nil)])
         let model = MoreViewModel()
         await model.load(repository)
         #expect(model.services?.map(\.name) == ["Peel"])

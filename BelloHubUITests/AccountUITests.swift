@@ -85,7 +85,7 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.languageRegionRow")
         XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitToExist(timeout: 5)
             || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
-        XCTAssertFalse(app.buttons["languageRegion.regionRow"].exists, "saves on change")
+        XCTAssertFalse(app.buttons["languageRegion.saveButton"].exists, "saves on change")
         XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "the system Back")
     }
 
