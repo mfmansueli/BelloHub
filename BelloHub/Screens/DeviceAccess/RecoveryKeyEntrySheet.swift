@@ -28,7 +28,7 @@ struct RecoveryKeyEntrySheet: View {
                             .textInputAutocapitalization(.characters)
                             .autocorrectionDisabled()
                             .focused($isFocused)
-                            .font(Typography.body.monospaced())
+                            .font(Typography.body.monospacedDigit())
                             .padding(Spacing.md)
                             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.input))
                             .overlay(RoundedRectangle(cornerRadius: Radius.input).stroke(Palette.fieldBorder))
