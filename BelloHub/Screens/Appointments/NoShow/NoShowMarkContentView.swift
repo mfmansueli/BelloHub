@@ -79,7 +79,7 @@ struct NoShowMarkContentView: View {
                         )
                         .accessibilityIdentifier("noShowMark.saveError")
                     }
-                    kind(name: name)
+                    kind
                     if let status = viewModel.shownStatus {
                         NoShowCountCard(
                             clientName: name, status: status, policy: viewModel.policy, identifier: "noShowMark.count",
@@ -110,19 +110,17 @@ struct NoShowMarkContentView: View {
         }
     }
 
-    private func kind(name: String) -> some View {
-        VStack(spacing: Spacing.sm) {
-            ChoiceCard(
-                title: LocalizedStringResource("noShowMark.kind.counts").resolved(in: locale),
-                subtitle: LocalizedStringResource("noShowMark.kind.counts.detail").resolved(in: locale),
-                isSelected: viewModel.countsAgainstClient, identifier: "noShowMark.kind.counts"
-            ) { viewModel.countsAgainstClient = true }
-            ChoiceCard(
-                title: LocalizedStringResource("noShowMark.kind.excused").resolved(in: locale),
-                subtitle: LocalizedStringResource("noShowMark.kind.excused.detail").resolved(in: locale),
-                isSelected: !viewModel.countsAgainstClient, identifier: "noShowMark.kind.excused"
-            ) { viewModel.countsAgainstClient = false }
-        }
+    private var kind: some View {
+        // A checked list, not option cards (D274).
+        InlineChoiceList(
+            options: [KindOption(counts: true), KindOption(counts: false)],
+            isSelected: { viewModel.countsAgainstClient == $0.counts },
+            title: { $0.counts ? Text("noShowMark.kind.counts") : Text("noShowMark.kind.excused") },
+            subtitle: { $0.counts ? Text("noShowMark.kind.counts.detail") : Text("noShowMark.kind.excused.detail") },
+            identifier: { "noShowMark.kind.\($0.id)" },
+            onSelect: { viewModel.countsAgainstClient = $0.counts }
+        )
+        .environment(\.isOnMist, false)
     }
 
     private func note(name: String) -> some View {
@@ -233,5 +231,11 @@ struct NoShowMarkContentView: View {
 
     private func firstName(_ client: Client) -> String {
         client.name.split(separator: " ").first.map(String.init) ?? client.name
+    }
+
+    /// Whether the missed visit counts against her client, as a row of the checked list.
+    private struct KindOption: Identifiable {
+        let counts: Bool
+        var id: String { counts ? "counts" : "excused" }
     }
 }

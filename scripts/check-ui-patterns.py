@@ -112,12 +112,9 @@ MIST_BY_HAND_ALLOWED = (
     "Screens/SignIn/SignInView.swift",
     "Screens/Welcome/WelcomeView.swift",
 )
-# Option cards (rule 24): a checked list is InlineChoiceList / InlineChoiceRow (D274). ChoiceCard leaves in W7; these
-# callers move with their tracks (A: policy, workplace; D: cancel, no-show, block time).
-CHOICE_CARD_ALLOWED = (
-    "Screens/Appointments/Cancel/CancelAppointmentContentView.swift",
-    "Screens/Appointments/NoShow/NoShowMarkContentView.swift",
-)
+# Option cards (rule 24): a checked list is InlineChoiceList / InlineChoiceRow (D274). ChoiceCard left in W7; the rule
+# stays so an option card never comes back.
+CHOICE_CARD_ALLOWED: tuple[str, ...] = ()
 # System alerts (rule 25): a failure is a FailureNotice / failureNotice (D275). Alerts that name something stay (the
 # first three); the rest are failure alerts that their tracks turn into the notice (C1: clients; C2: Alerts and the
 # appointment; B: saved options; forms review).
