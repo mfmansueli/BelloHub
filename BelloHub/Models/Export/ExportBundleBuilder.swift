@@ -135,9 +135,11 @@ struct ExportBundleBuilder: Sendable {
         ] + aboutEntries(snapshot) + accountEntries(snapshot) + formEntries(snapshot)
         if contents.includesPhotos {
             let names = clientNames(snapshot)
+            // One formatter for every photo: building one per photo cost more than the name it formats.
+            let stamps = ISO8601DateFormatter()
             for (photo, data) in snapshot.photos {
                 let folder = Self.fileSafe(names[photo.clientID] ?? photo.clientID.uuidString)
-                let stamp = ISO8601DateFormatter().string(from: photo.takenAt).replacingOccurrences(of: ":", with: "-")
+                let stamp = stamps.string(from: photo.takenAt).replacingOccurrences(of: ":", with: "-")
                 entries.append(ExportEntry(
                     name: "photos/\(folder)/\(stamp)-\(photo.kind.rawValue).jpg", data: data.image
                 ))

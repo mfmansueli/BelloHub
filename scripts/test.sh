@@ -103,24 +103,26 @@ if [[ -n "${ONLY_TESTING:-}" ]]; then
 fi
 
 # The cheap gates (strings, privacy, legal drafts, their bundled copies, profession and health form catalogs) run
-# before the simulator does (docs/13-TESTING-QUALITY.md).
+# before the simulator does (docs/13-TESTING-QUALITY.md). They only read the repo, so they run side by side and the run
+# waits for all of them (W7c, 2026-12-12: 140 s one after another on a busy Mac, 76 s together). A failing gate prints
+# its own messages and stops the run, as before.
 if [[ "$mode" == fast || "$mode" == full ]]; then
-    "$ROOT/scripts/check-strings.sh" --self-test > /dev/null
-    "$ROOT/scripts/check-strings.sh" --final > /dev/null
-    "$ROOT/scripts/check-localization-sources.sh" --self-test > /dev/null
-    "$ROOT/scripts/check-localization-sources.sh" > /dev/null
-    "$ROOT/scripts/import-strings.sh" --self-test > /dev/null
-    "$ROOT/scripts/check-privacy.sh" > /dev/null
-    "$ROOT/scripts/check-accessibility.sh" --self-test > /dev/null
-    "$ROOT/scripts/check-accessibility.sh" > /dev/null
-    "$ROOT/scripts/check-backend-config.sh" > /dev/null
-    "$ROOT/scripts/check-legal-status.sh" > /dev/null
-    "$ROOT/scripts/check-legal-resources.sh" > /dev/null
-    "$ROOT/scripts/check-server-contract.sh" > /dev/null
-    "$ROOT/scripts/sync-phone-engine.sh" --check-copies > /dev/null
-    "$ROOT/scripts/check-professions.sh" > /dev/null
-    "$ROOT/scripts/check-health-forms.sh" > /dev/null
-    "$ROOT/scripts/check-form-templates.sh" > /dev/null
+    gates=(
+        "check-strings.sh --self-test" "check-strings.sh --final" "check-localization-sources.sh --self-test"
+        "check-localization-sources.sh" "import-strings.sh --self-test" "check-privacy.sh"
+        "check-accessibility.sh --self-test" "check-accessibility.sh" "check-backend-config.sh" "check-legal-status.sh"
+        "check-legal-resources.sh" "check-server-contract.sh" "sync-phone-engine.sh --check-copies"
+        "check-professions.sh" "check-health-forms.sh" "check-form-templates.sh"
+    )
+    gate_pids=()
+    for gate in "${gates[@]}"; do
+        read -r -a gate_words <<< "$gate"
+        "$ROOT/scripts/${gate_words[0]}" "${gate_words[@]:1}" > /dev/null &
+        gate_pids+=("$!")
+    done
+    for index in "${!gate_pids[@]}"; do
+        wait "${gate_pids[$index]}" || { echo "error: scripts/${gates[$index]} failed" >&2; exit 1; }
+    done
 fi
 
 
