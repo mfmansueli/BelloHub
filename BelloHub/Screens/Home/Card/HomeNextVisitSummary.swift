@@ -72,8 +72,8 @@ struct HomeNextVisitSummary: View {
             Text(verbatim: note)
                 .font(Typography.meta)
                 .foregroundStyle(ink)
-                .lineLimit(3)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityIdentifier("home.next.note")

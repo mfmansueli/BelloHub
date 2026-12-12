@@ -19,9 +19,17 @@ struct HealthFormNotice: View {
 
     @State private var sends = false
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var tileLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.row))
+    }
 
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
+        // At the accessibility sizes the tile goes over the words, so "Anamnesebogen" keeps the whole width.
+        tileLayout {
             IconTile(icon: .clipboard, area: .forms)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("clientRecord.documents.healthForm")
