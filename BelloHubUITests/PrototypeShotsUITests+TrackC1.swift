@@ -29,6 +29,10 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             showSection(screen, 3)
             screen.shot("CV-DO3", "clientRecord.documents")
+        }
+        // Export sits under what she keeps, so the empty record has none.
+        walkProfile(["-uiDocuments", "-uiHealthForms"]) { screen in
+            showSection(screen, 3)
             screen.tap("clientRecord.documents.export")
             screen.shot("CV-DO8", "exportRecord.form")
         }
@@ -94,12 +98,15 @@ extension PrototypeShotsUITests {
     }
 
     private func walkAboutListBoards() {
-        walkProfile { screen in
+        // The boards' Marina has allergies on About; the record seed's client has none.
+        walkDay("line") { screen in
+            guard openPerson("Marina", screen) else { return }
             showSection(screen, 2)
             screen.tap("clientProfile.knowledge.allergies")
             screen.shot("CV-SO3", "clientKnowledge.sheet.allergies")
         }
-        walkProfile(["-uiVaultWrites", "failClient"]) { screen in
+        walkDay("line", ["-uiVaultWrites", "failClient"]) { screen in
+            guard openPerson("Marina", screen) else { return }
             showSection(screen, 2)
             screen.tap("clientProfile.knowledge.allergies")
             guard screen.tap(prefix: "clientKnowledge.chip.allergies.") else { return }
