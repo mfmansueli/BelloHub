@@ -80,6 +80,19 @@ struct PublishStatusTextTests {
         #expect(link(.paused(until: day)) == "Paused. Clients can still message you from this link.")
     }
 
+    @Test("A date that ends in an abbreviation's period does not get a second one (pt-BR \"5 de jan.\")")
+    func linkStatusPausedUntilOnePeriod() throws {
+        let brazil = Locale(identifier: "pt-BR")
+        let zone = try #require(TimeZone(identifier: "America/Sao_Paulo"))
+        let formatters = Formatters(locale: brazil, timeZone: zone, currencyCode: "BRL")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let day = try #require(calendar.date(from: DateComponents(year: 2027, month: 1, day: 5)))
+        let paused = PublishStatusText.linkStatus(.paused(until: day), formatters: formatters).resolved(in: brazil)
+        #expect(paused.contains("5"))
+        #expect(!paused.contains(".."))
+    }
+
     @Test("Before going online the link card counts what is missing; once online it never does (D261)")
     func linkCountsMissing() {
         let one = PublishStatusText.linkStatus(.notOnline, missing: 1).resolved(in: english)

@@ -66,7 +66,9 @@ enum PublishStatusText {
             )
         }
         if case .paused(let until?) = state, let formatters {
-            let day = formatters.dayMonth(until)
+            // The sentence's own period ends an abbreviated date ("5 de jan." in pt, "5 janv." in fr), never two.
+            var day = formatters.dayMonth(until)
+            if day.hasSuffix(".") { day.removeLast() }
             return LocalizedStringResource(
                 "publish.status.pausedUntil",
                 defaultValue: "Paused until \(day). Clients can still message you from this link."
