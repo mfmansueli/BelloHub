@@ -124,23 +124,6 @@ final class AboutListViewModel {
         lists[section] = KnowledgeChoice.renaming(old, to: new, in: entries(in: section))
     }
 
-    /// She fixed an entry in place (CLI-17). Kept as typed while she edits; Done trims it and drops it if emptied or
-    /// now saying the same as another entry.
-    func edit(_ text: String, at index: Int, in section: KnowledgeSection) {
-        var list = entries(in: section)
-        guard list.indices.contains(index) else { return }
-        list[index] = text
-        lists[section] = list
-    }
-
-    func remove(at offsets: IndexSet, from section: KnowledgeSection) {
-        lists[section] = KnowledgeListRules.removing(offsets, from: entries(in: section))
-    }
-
-    func move(from source: IndexSet, to destination: Int, in section: KnowledgeSection) {
-        lists[section] = KnowledgeListRules.moving(source, to: destination, in: entries(in: section))
-    }
-
     // MARK: - Saving
 
     /// Fire-and-forget entry point for Done (CLAUDE.md section 2).
@@ -177,10 +160,6 @@ final class AboutListViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("clientKnowledge.error.save"))
         }
-    }
-
-    func dismissError() {
-        errorMessage = nil
     }
 
     static var savedText: String {

@@ -67,7 +67,7 @@ struct AboutListViewModelTests {
     func choose() async throws {
         let world = try await ClientsWorld.make()
         let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
-        let offered = KnowledgeChoice.options(saved: ["Quiet room"], entries: model.entries(in: .preferences))
+        let offered = ["Quiet room", "Fragrance-free"]
 
         model.choose(["Quiet room"], among: offered, in: .preferences)
 
@@ -98,43 +98,12 @@ struct AboutListViewModelTests {
         #expect(model.entries(in: .sensitivities) == ["Cheekbones", "Eyes"])
     }
 
-    @Test("Removing and reordering change only that list")
-    func removeAndMove() async throws {
-        let world = try await ClientsWorld.make()
-        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
-
-        model.remove(at: IndexSet(integer: 0), from: .sensitivities)
-        #expect(model.entries(in: .sensitivities) == ["Eyes"])
-        #expect(model.entries(in: .preferences) == ["Fragrance-free"])
-
-        model.pending[.recurringRequests] = "Warm towel"
-        model.add(to: .recurringRequests)
-        model.move(from: IndexSet(integer: 1), to: 0, in: .recurringRequests)
-        #expect(model.entries(in: .recurringRequests) == ["Warm towel", "Gentle pressure"])
-    }
-
-    @Test("An entry fixed in place is saved fixed, and one emptied is removed (CLI-17)")
-    func editInPlace() async throws {
-        let world = try await ClientsWorld.make()
-        let gate = ClientRegistrationService(vault: world.vault)
-        let (model, client) = try await loadedModel(world, registrar: gate)
-        #expect(!model.isDirty)
-
-        model.edit("Cheeks and chin ", at: 0, in: .sensitivities)
-        model.edit("", at: 1, in: .sensitivities)
-        #expect(model.isDirty)
-        await model.doneAsync()
-
-        let stored = try #require(try await world.repository.client(id: client.id))
-        #expect(stored.sensitivities == ["Cheeks and chin"])
-    }
-
     @Test("Done saves the lists through the registration gate, as an update, and leaves the note alone")
     func doneSaves() async throws {
         let world = try await ClientsWorld.make()
         let gate = ClientRegistrationService(vault: world.vault)
         let (model, client) = try await loadedModel(world, registrar: gate)
-        model.remove(at: IndexSet(integer: 1), from: .sensitivities)
+        model.savedWordDeleted("Eyes", in: .sensitivities)
         model.pending[.preferences] = "Quiet room"
 
         await model.doneAsync()
@@ -157,8 +126,8 @@ struct AboutListViewModelTests {
         model.pending[.allergies] = " Latex "
         model.add(to: .allergies)
         model.add("Lidocaine", to: .allergies)
-        #expect(KnowledgeChoice.chosen(among: ["Latex", "Nickel"], entries: model.entries(in: .allergies)) == ["Latex"])
-        #expect(KnowledgeChoice.chosen(among: ["Latex"], entries: model.entries(in: .sensitivities)).isEmpty)
+        #expect(model.entries(in: .allergies) == ["Latex", "Lidocaine"])
+        #expect(!model.entries(in: .sensitivities).contains("Latex"))
 
         await model.doneAsync()
 
@@ -220,8 +189,6 @@ struct AboutListViewModelTests {
         await model.doneAsync()
 
         #expect(!model.isFinished && model.errorMessage != nil)
-        model.dismissError()
-        #expect(model.errorMessage == nil)
     }
 
     @Test("A client who is gone is said to be gone")
