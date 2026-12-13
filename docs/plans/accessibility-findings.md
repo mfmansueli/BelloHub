@@ -62,24 +62,41 @@ closing" below.
   (iOS does not pass a menu item's identifier on), so the walk stopped at pt-BR with "Papel assinado" on screen, and
   its fallback swipe chose an item of a menu with nothing to scroll and closed it. The walk now knows each item's
   words in the five audit localizations (`documentAddLabels`, from the catalog) and swipes only while the menu is
-  open. The same stop had hidden de, ar and hi Documents at both sizes.
+  open. The same stop had hidden de, ar and hi Documents at both sizes. Passed at the default size, with both
+  FormTemplates sizes, in test-Audit-20261213-133012; its AX5 walk was stopped mid-run for time.
 - **ServicesAudit, AX5:** a stale walk. The products Add sits in the part's title, above the rows; the audit of the
   list leaves it further down, so the walk's downward search never found it. It now climbs back to Add, and to More's
-  booking page row after What to record.
-- **Clients AX5, "On your list twice" and Merge clipped:** a real layout defect in the shared `LabelValueLayout`.
-  Stacked (as `LineWithAction` always is at the accessibility sizes), it placed each text at its own measured
-  width, which can round past the line and wrap or cut it; it now places each text with the width it measured it
-  at, as `FlowLayout` and `OneLineFit` do (`LabelValueLayoutTests`, DESIGN.md "Row text layout" rule 8).
+  booking page row after What to record. With that, en passed at both sizes in test-Audit-20261213-133012, and both
+  sizes then stopped at pt-BR: the walk looked the products field up by the English word "Products". It now matches
+  the field's name in the five audit localizations (0d8938e7a). Verified on pt-BR at both sizes
+  (TEST_RUNNER_AUDIT_LOCALES=pt-BR, test-Audit-20261213-154722: default 4 min 58 s, AX5 9 min 10 s, both passed); de, ar
+  and hi were not re-run for time.
+- **Clients AX5, "On your list twice" and Merge: OPEN.** Still reported after the change below, in
+  test-Audit-20261213-133012 (AccessibilityAudit `testLargestSize`, "en AX5 clients"): the line (255.7 x 148.7 pt)
+  and Merge (114.3 x 49.7 pt), both "Text clipped: may be clipped at larger Dynamic Type sizes", the heuristic's
+  forecast. The run's screenshot of that screen shows both whole: the line on three lines ("On your list / twice:
+  Camila / Rocha") and Merge under it, inside the card. The stacked branch of `LabelValueLayout` (`LineWithAction`
+  always stacks at the accessibility sizes) now places each text with the width it measured it at, as `FlowLayout`
+  and `OneLineFit` do (`LabelValueLayoutTests`, DESIGN.md "Row text layout" rule 8): kept as a rounding guard on
+  its own merit, but it did not change the report. Next: decide whether this forecast is dismissed for a text the
+  screenshots show whole (as `TallScript` does for ar and hi) or the line changes at AX5.
 - **SheetSurface, dark: a trailing strip on the service, add-on, export record and new-service sheets:** the check
   misread the mist. Its clouds are flat across 9 pt at the edge but drift from purple to teal down it: 53-58% of rows
   were not `Palette.bg`, under 2% of them near one color. A SHEET-1 strip is one flat grey down the whole body, so
-  `stripSides` now needs that too; the four sheets keep the check.
-- **Not approved (K21), AX5:** iOS draws a sheet at the medium detent a little scaled down (the Sign in button 347.6
-  pt for 362), so the audit measured the one-line title against a smaller frame; the `fixedSize` of a056f2a33 could
-  not change that. The sheet opens at full height at the accessibility sizes, where the medium height showed only
-  the title and half a sentence.
-- **Checked in a targeted run** (Health, Services, Devices and SheetSurface audits, AccessibilityAudit AX5): queued
-  behind the lead's Full run.
+  `stripSides` now needs that too; the four sheets keep the check. Passed in test-Audit-20261213-133012.
+- **Not approved (K21), AX5: OPEN.** Still reported with the sheet at full height, in test-Audit-20261213-133012
+  (DevicesAudit `testDevicesAtLargestSize`, "en AX5 refused here"): the title "Not approved" (349 x 69.3 pt) and the
+  message (361 x 437.7 pt), both "may be clipped at larger Dynamic Type sizes". The run's screenshot shows both whole:
+  the title on one line, the message on seven, the next paragraph under it. So the medium detent's scale was not the
+  cause. The sheet keeps the full height at the accessibility sizes, where the medium height showed only the title and
+  half a sentence. Next: the same decision as Clients above.
+- **Runs:** Fast on 33fe770e7: 6073 passed, 0 failed (DeviceApprovalServiceTests passed but took 34-36 s each, so
+  6f2f3d334 injects the poll interval and the tests read every 10 ms). ClientsUITests 10/10. The audit run
+  test-Audit-20261213-133012 (Health, Services, Devices and SheetSurface audits, AccessibilityAudit AX5) was stopped
+  at 15:13 CET for time, as above. The functional run on 95658f698 (feat/w3 merged; ClientRecord, Publish, ClientPhoto, Clients,
+  DocumentsAdd, LanguageRegionRows, AccessibilitySettings, NotificationSettings, DeviceAccess, DeviceApproval and
+  DeviceCheck UI tests, DeviceApprovalServiceTests, LabelValueLayoutTests): 61 passed, 0 failed, 5 skipped
+  (DeviceCheck, device only), 1986 s; DeviceApprovalServiceTests 0.005-0.13 s each.
 
 ## F1: Home, Calendar, Alerts and the visit screens they open
 
