@@ -65,4 +65,28 @@ final class FormTemplatesUITests: XCTestCase {
         app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
         app.expectFormLinkSent()
     }
+
+    /// A19-detalhe: "See it as the client does" shows her health form's questions, and "Fill in here" asks who it is
+    /// for, then opens client mode on the health form.
+    func testTheHealthDetailPreviewsAndFillsInHere() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards", "-uiInbox", "fixtures"]
+        )
+        app.openSettingsRow("more.formsRow")
+        XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
+        let row = app.buttons["forms.healthRow"]
+        app.scrollUntilHittable(row)
+        row.tap()
+        let preview = app.buttons["healthFormDetail.seeAsClient"]
+        XCTAssertTrue(preview.waitToExist(timeout: 10), "no See it as the client does")
+        app.scrollUntilHittable(preview)
+        preview.tap()
+        XCTAssertTrue(app.element("formTest.strip").waitToExist(timeout: 10), "the preview did not open")
+        app.tapButton("formTest.close")
+        XCTAssertTrue(app.element("formTest.strip").waitToVanish(timeout: 10), "the preview did not close")
+        app.tapButton("healthFormDetail.fillHere")
+        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "Fill in here did not ask who")
+        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
+        XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
+    }
 }

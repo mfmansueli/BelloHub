@@ -72,6 +72,8 @@ final class FormsHost {
     var tested: CustomForm?
     /// "Fill in here" (F6, P4): who it is for, then client mode on this form.
     var fillingHere: CustomForm?
+    /// "Fill in here" on the health form's detail (A19-detalhe): who it is for, then client mode on her health form.
+    var fillsHealthHere = false
     var proReason: FormsProReason?
     /// What she chose on "Form saved": it opens once the builder has gone, so it is not lost.
     private var next: FormBuilderNext?
@@ -253,6 +255,11 @@ final class FormsHost {
             return
         }
         fillingHere = form
+    }
+
+    /// The health form is always free (D163): no plan check.
+    func fillHealthHere() {
+        fillsHealthHere = true
     }
 
     /// Answering her own form is always open, on any plan.

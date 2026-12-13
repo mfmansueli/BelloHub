@@ -15,6 +15,8 @@ final class HealthFormDetailViewModel {
 
     /// The template she asks today; nil until it is read, or when it could not be.
     private(set) var template: HealthFormTemplate?
+    /// The catalog's words of the questions, read with the template: "See it as the client does" needs both.
+    private(set) var catalog: HealthFormCatalog?
     private(set) var isLoading = false
     private(set) var hasLoaded = false
     /// Clients whose last health form is due for an update (#32); nil until read.
@@ -84,6 +86,7 @@ final class HealthFormDetailViewModel {
             hasLoaded = true
         }
         guard let health, let catalog = try? catalogProvider.catalog(for: localization) else { return }
+        self.catalog = catalog
         if let current = try? await health.currentHealthFormTemplate(
             catalog: catalog, professions: professions(), now: now()
         ) {
@@ -96,6 +99,23 @@ final class HealthFormDetailViewModel {
 
     func send() {
         host.sendHealth()
+    }
+
+    /// "Fill in here" (A19-detalhe, D252): who it is for, then client mode on her health form. Free, like Send.
+    func fillHere() {
+        host.fillHealthHere()
+    }
+
+    /// Whether "See it as the client does" has the questions to show.
+    var canPreview: Bool { template != nil && catalog != nil }
+
+    /// "See it as the client does" (A19-detalhe): her health form today, one question per screen, as a client with no
+    /// earlier answers meets it; nothing is kept.
+    func preview(title: String, noneLabel: String) {
+        guard let template, let catalog else { return }
+        let snapshot = HealthUpdateSnapshot(template: template, catalog: catalog, last: nil)
+        guard let health = ClientModeHealth.make(snapshot, title: title, noneLabel: noneLabel, now: now()) else { return }
+        host.test(health.form)
     }
 
     func openQuestions() {
