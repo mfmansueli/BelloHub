@@ -35,8 +35,10 @@ struct BuiltInThingSheet: View {
         _archived = State(initialValue: archived)
     }
 
-    /// As the field sheet's (`FieldEditorSheet.clearInsets`): a sliver at the sides so no first letter is cut.
-    private static let rowInsets = EdgeInsets(top: 0, leading: Spacing.xxs, bottom: 0, trailing: Spacing.xxs)
+    /// The field sheet's (`FieldEditorSheet.clearInsets`): a sliver at the sides and room above. With no room above, a
+    /// section's first line sat under the list's rounded corner, which clipped its first letter (MR-C5: "Na ficha",
+    /// "Nome").
+    private static let rowInsets = FieldEditorSheet.clearInsets
 
     private var name: String { thing.name.resolved(in: locale) }
     private var hasChanges: Bool { active != initialActive || archived != initialArchived }
