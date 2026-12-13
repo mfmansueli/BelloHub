@@ -36,7 +36,7 @@ extension DeviceApprovalService {
             if await keyArrivedThroughKeychain() { return }
             await followRequest()
             guard asking != nil, !Task.isCancelled else { return }
-            try? await Task.sleep(for: KeyRequestTiming.pollInterval)
+            try? await Task.sleep(for: pollInterval)
         }
     }
 

@@ -98,6 +98,9 @@ final class DeviceApprovalService {
     @ObservationIgnored let defaults: UserDefaults
     /// This device's Apple model identifier (D345), sent with its request.
     @ObservationIgnored let model: String
+    /// How long both sides wait between two reads of the request (`KeyRequestTiming.pollInterval` in the app). Tests
+    /// pass a few milliseconds, so an exchange runs as fast as the main actor allows instead of in 2-second steps.
+    @ObservationIgnored let pollInterval: Duration
     @ObservationIgnored var userID: String?
     @ObservationIgnored var askTask: Task<Void, Never>?
     @ObservationIgnored var revealTask: Task<Void, Never>?
@@ -127,6 +130,7 @@ final class DeviceApprovalService {
         makeKeyPair: @escaping @Sendable () -> Curve25519.KeyAgreement.PrivateKey = { .init() },
         model: String = DeviceModelIdentifier.current,
         defaults: UserDefaults = .standard,
+        pollInterval: Duration = KeyRequestTiming.pollInterval,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
@@ -138,6 +142,7 @@ final class DeviceApprovalService {
         self.makeKeyPair = makeKeyPair
         self.model = model
         self.defaults = defaults
+        self.pollInterval = pollInterval
         self.now = now
         thisDeviceID = try? secrets.deviceID()
         removalObserver = Task { [weak self] in

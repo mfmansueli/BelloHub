@@ -69,7 +69,7 @@ extension DeviceApprovalService {
             while let self, !Task.isCancelled, self.step == .joining {
                 await self.readReveal()
                 guard self.step == .joining else { return }
-                try? await Task.sleep(for: KeyRequestTiming.pollInterval)
+                try? await Task.sleep(for: self.pollInterval)
             }
         }
     }

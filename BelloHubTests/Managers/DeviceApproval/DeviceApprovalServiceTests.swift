@@ -15,9 +15,12 @@ import Testing
 struct DeviceApprovalServiceTests {
     private let seed = Data(repeating: 0x2A, count: KeyRequestCrypto.seedLength)
     private let userID = "user-1"
-    /// The two devices poll each other every two seconds on the main actor. Beside the main-actor-heavy fit suites of a
-    /// full run that took past 15 s (2026-12-12, four tests at 25 s); a wait returns as soon as its condition holds.
+    /// The two devices read the request every few milliseconds here (`pollInterval`), not every 2 seconds as in the
+    /// app: with the app's interval each test took 34-36 s beside the snapshot suites of a Fast run and five ran out of
+    /// a 60 s wait in a loaded Full run (2026-12-13). A wait returns as soon as its condition holds; the patience only
+    /// bounds a main actor kept busy by other suites.
     private static let patience: Duration = .seconds(60)
+    private static let pollInterval: Duration = .milliseconds(10)
 
     private struct Device {
         let service: DeviceApprovalService
@@ -38,7 +41,7 @@ struct DeviceApprovalServiceTests {
         let service = DeviceApprovalService(
             repository: server, secrets: InMemoryDeviceSecretStore(deviceID: id), keys: keys,
             keyCheck: FakeVaultKeyCheck(opens: opens), authenticator: authenticator, model: "iPhone18,1",
-            defaults: defaults
+            defaults: defaults, pollInterval: Self.pollInterval
         )
         service.startListening(userId: userID)
         return Device(service: service, keys: keys, store: store, defaults: defaults, suite: suite)
