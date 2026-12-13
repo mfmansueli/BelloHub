@@ -9,10 +9,10 @@ import SwiftUI
 /// first, as three tiles (Scan, Photo, File), because it is what she has in her hand; after a scan the name is read
 /// from the sheet's title, on the iPhone with no AI, and she only checks it. Then what it is, the name, signed (on,
 /// with today's date, as it starts) and the visit; the note waits under "More". Editing an existing record also offers
-/// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Save in the corner,
-/// Cancel asks before throwing changes away (D271, A21b); a failed save is one notice at the top (D275). Sealed in the
-/// vault when she saves; the paper itself stays with her. The sheet has its own stack, so the Visit row can push the
-/// client's visits (D108) with Back.
+/// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Save in the
+/// corner, Cancel asks before throwing changes away (D271, A21b); a failed save is one notice at the top (D275). Sealed
+/// in the vault when she saves; the paper itself stays with her. The sheet has its own stack, so the Visit row can push
+/// the client's visits (D108) with Back.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
     @State private var showsMore = false
@@ -229,7 +229,6 @@ struct ConsentRecordSheet: View {
             Button(role: .cancel) {} label: { Text("common.cancel") }
         }
     }
-
 
     // MARK: - Private
 

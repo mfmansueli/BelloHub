@@ -57,7 +57,7 @@ struct HealthFormDetailViewModelTests {
         await viewModel.load()
         #expect(viewModel.canPreview)
         viewModel.preview(title: "Health form", noneLabel: "None")
-        let form = try? #require(viewModel.host.tested)
+        let form = viewModel.host.tested
         #expect(form?.title == "Health form" && !(form?.questions.isEmpty ?? true))
     }
 

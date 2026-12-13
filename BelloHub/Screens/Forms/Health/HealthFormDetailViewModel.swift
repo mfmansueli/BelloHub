@@ -114,8 +114,8 @@ final class HealthFormDetailViewModel {
     func preview(title: String, noneLabel: String) {
         guard let template, let catalog else { return }
         let snapshot = HealthUpdateSnapshot(template: template, catalog: catalog, last: nil)
-        guard let health = ClientModeHealth.make(snapshot, title: title, noneLabel: noneLabel, now: now()) else { return }
-        host.test(health.form)
+        let health = ClientModeHealth.make(snapshot, title: title, noneLabel: noneLabel, now: now())
+        if let form = health?.form { host.test(form) }
     }
 
     func openQuestions() {
