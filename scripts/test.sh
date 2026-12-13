@@ -150,6 +150,11 @@ diagnostics=(-collect-test-diagnostics "${TEST_DIAGNOSTICS:-never}")
 parallel=()
 if [[ -n "$workers" && "$workers" -gt 1 ]]; then
     parallel=(-parallel-testing-enabled YES -parallel-testing-worker-count "$workers")
+    # Clones left by an earlier run (another project's, or one that was stopped) are reused by xcodebuild with their
+    # old apps and state, and one of them failed to start its runner ("Timed out waiting for AX loaded notification",
+    # W8 audit, 2026-12-13): xcodebuild drops that worker for the whole run, so the run went on one clone. With no
+    # xcodebuild running, every clone is stale: delete them so this run boots fresh ones.
+    if ! pgrep -x xcodebuild > /dev/null; then xcrun simctl --set testing delete all > /dev/null 2>&1 || true; fi
     remember_clones
 fi
 

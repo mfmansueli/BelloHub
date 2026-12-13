@@ -71,14 +71,14 @@ struct SettingsSubtitles {
         default: false
         }
         if waiting, missing > 0, !publishing.isConfirmingPage {
-            return Text(LocalizedStringResource(
+            return Text(spoken: LocalizedStringResource(
                 "bookingSettings.status.notOnline", defaultValue: "Not online yet · \(missing) items missing"
-            ).localized(in: locale))
+            ), locale: locale)
         }
         let subtitle = PublishStatusText.rowSubtitle(
             publishing.state, confirming: publishing.isConfirmingPage, pageSummary: summary
         )
-        return subtitle.map { Text($0.localized(in: locale)) }
+        return subtitle.map { Text(spoken: $0, locale: locale) }
     }
 
     /// "Tue to Sat · 09:00 – 19:00"; nothing until the settings are read.

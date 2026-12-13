@@ -45,9 +45,10 @@ struct SuggestionsSection: View {
             }
         } header: {
             SectionHeader(
-                title: Text(LocalizedStringResource(
+                // Read "Suggestions, 11", not " · " (W8 audit).
+                title: Text(spoken: LocalizedStringResource(
                     "fieldEditor.suggestions.header", defaultValue: "Suggestions · \(active.count)"
-                )),
+                ), locale: locale),
                 trailing: .action(Text("common.add"), identifier: "fieldEditor.suggestions.addButton") {
                     isAdding = true
                 },

@@ -77,8 +77,10 @@ struct VisitDetailHeader: View {
         if let correctedDaysAgo {
             let when = formatters.daysAgo(correctedDaysAgo, inSentence: true)
             StatusChip(
-                text: Text(LocalizedStringResource("visitDetail.chip.corrected", defaultValue: "Corrected \(when)")
-                    .localized(in: locale)),
+                text: Text(
+                    spoken: LocalizedStringResource("visitDetail.chip.corrected", defaultValue: "Corrected \(when)"),
+                    locale: locale
+                ),
                 style: StatusPalette.finalized
             )
         } else {

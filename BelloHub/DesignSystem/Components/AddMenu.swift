@@ -10,11 +10,22 @@ import SwiftUI
 /// lives in the rows' long-press menu. Put it in a `ToolbarItem(placement: .topBarTrailing)`.
 struct AddMenu<Items: View>: View {
     let identifier: String
+    /// True outside a toolbar (a section title): the word alone answered in 30 x 20 pt there (W8 audit), so the label
+    /// itself takes the 44 pt target. A toolbar sizes its items already.
+    var fillsTarget = false
     @ViewBuilder let items: Items
 
     var body: some View {
-        Menu { items } label: { Text("common.add") }
-            .accessibilityIdentifier(identifier)
+        Menu { items } label: {
+            if fillsTarget {
+                Text("common.add")
+                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                    .contentShape(Rectangle())
+            } else {
+                Text("common.add")
+            }
+        }
+        .accessibilityIdentifier(identifier)
     }
 }
 

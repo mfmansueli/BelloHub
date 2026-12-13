@@ -17,7 +17,8 @@ struct NewAppointmentPlanRow: View {
         MenuRow(title: "newAppointment.section.plan", selection: selection, value: chosenLabel) {
             Text("newAppointment.plan.none").tag(UUID?.none)
             ForEach(viewModel.planChoices) { choice in
-                Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
+                // Spoken without the plan name's isolates and the " · ", as on Edit appointment (W8 audit).
+                Text(spoken: label(choice), locale: locale).tag(UUID?.some(choice.id))
             }
         }
         .padding(.horizontal, Spacing.md)

@@ -141,8 +141,9 @@ struct NotificationSettingsContentView: View {
                 NavigationLink(value: MoreRoute.iPhoneCalendar) {
                     LinkedSettingRow(
                         icon: .calendar, area: .agenda, title: Text("notificationSettings.link.names"),
-                        value: Text(service?.hideNamesOnLockScreen ?? true
-                                    ? "notificationSettings.link.namesHidden" : "notificationSettings.link.namesShown")
+                        value: Text(spoken: service?.hideNamesOnLockScreen ?? true
+                                    ? LocalizedStringResource("notificationSettings.link.namesHidden")
+                                    : LocalizedStringResource("notificationSettings.link.namesShown"), locale: locale)
                     )
                 }
                 .buttonStyle(.belloRow)
@@ -189,7 +190,9 @@ struct NotificationSettingsContentView: View {
                 get: { viewModel.prefs[keyPath: keyPath] },
                 set: { value in viewModel.update { $0[keyPath: keyPath] = value } }
             ),
-            identifier: identifier, tile: tile
+            identifier: identifier,
+            // A time in the line ("at ⁨08:00⁩") keeps its isolates on screen, not in what VoiceOver reads (W8 audit).
+            spokenSubtitle: subtitle.map { SpokenLabel.join([$0.resolved(in: locale)], locale: locale) }, tile: tile
         )
     }
 

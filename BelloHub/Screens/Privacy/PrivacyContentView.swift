@@ -118,8 +118,11 @@ struct PrivacyContentView: View {
         NavigationLink(value: MoreRoute.iPhoneCalendar) {
             LinkedSettingRow(
                 icon: .calendar, area: .agenda, title: Text("notificationSettings.link.names"),
-                value: Text(viewModel.hidesNames ? "notificationSettings.link.namesHidden"
-                            : "notificationSettings.link.namesShown")
+                value: Text(
+                    spoken: viewModel.hidesNames ? LocalizedStringResource("notificationSettings.link.namesHidden")
+                        : LocalizedStringResource("notificationSettings.link.namesShown"),
+                    locale: locale
+                )
             )
         }
         .buttonStyle(.belloRow)

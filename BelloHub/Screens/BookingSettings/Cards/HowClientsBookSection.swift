@@ -28,7 +28,9 @@ struct HowClientsBookSection: View {
                         get: { viewModel.isAccepting },
                         set: { open in if open { Task { await viewModel.resume() } } else { onPause() } }
                     ),
-                    identifier: "bookingSettings.acceptingSwitch"
+                    identifier: "bookingSettings.acceptingSwitch",
+                    // The pause date keeps its isolates on screen; VoiceOver reads it without them (W8 audit).
+                    spokenSubtitle: SpokenLabel.join([acceptingValue], locale: locale)
                 )
                 if !viewModel.isAccepting { pauseDetails }
                 ToggleRow(

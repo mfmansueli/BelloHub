@@ -9,10 +9,10 @@ import SwiftUI
 /// `peach`, `sand`), never a hex value, so a palette change reaches every tag and a tag saved by a newer version with
 /// a token this one does not know still draws (`init(token:)` falls back to `sand`).
 ///
-/// Each color has the same four parts, all from `Palette`: a `dot` fill, an `outline` that keeps the dot visible on
+/// Each color has the same two parts, both from `Palette`: a `dot` fill and an `outline` that keeps the dot visible on
 /// any surface (the pastel fills alone are about 2:1 on `surface`, below the 3:1 of WCAG 1.4.11; the outline is the
-/// text tone of the family and is measured at 3:1 or more), and a `wash` with its `washText` for a chip, which is
-/// measured at 4.5:1. `TagColorContrastTests` holds every pair in all four appearances.
+/// text tone of the family and is measured at 3:1 or more). `TagColorContrastTests` holds every pair in all four
+/// appearances.
 enum TagColor: String, CaseIterable, Identifiable, Sendable {
     case rose
     case sage
@@ -49,8 +49,8 @@ enum TagColor: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The name VoiceOver and the color choice read ("Rose"). The color is never the only way to tell tags apart: a
-    /// tag always has its name next to the dot.
+    /// The name VoiceOver and the color choice read, as the color is drawn ("Orange" for the `rose` token, W8). The
+    /// color is never the only way to tell tags apart: a tag always has its name next to the dot.
     var name: LocalizedStringResource {
         switch self {
         case .rose: "tag.color.rose"

@@ -117,7 +117,7 @@ final class RowLayoutAuditUITests: XCTestCase {
         check(app, locale, "language-region-middle")
         app.scrollToBottom(limit: 4)
         check(app, locale, "language-region-end")
-        app.goBack()
+        // Language and region is a row of More itself now (D322): one step back, not two.
         app.goBack()
     }
 

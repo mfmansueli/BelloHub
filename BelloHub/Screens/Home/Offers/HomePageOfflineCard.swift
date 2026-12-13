@@ -32,7 +32,7 @@ struct HomePageOfflineCard: View {
         case .goOnline, .working: Text("home.pageOffline.message")
         case .needsLink: Text("home.pageOffline.needsLink")
         case .setPrices: Text("home.pageOffline.setPrices")
-        case .incomplete(let missing): Text(Self.missingText(missing, locale: locale))
+        case .incomplete(let missing): Text(spoken: Self.missingText(missing, locale: locale), locale: locale)
         case .failed: Text("home.pageOffline.failed")
         }
     }

@@ -112,7 +112,9 @@ struct AboutListSheet: View {
                 savedWordsList
                 if section == .allergies {
                     if !viewModel.entries(in: .allergies).isEmpty {
-                        LiveResultLine(text: Text(allergiesLive), identifier: "clientKnowledge.live")
+                        LiveResultLine(
+                            text: Text(spoken: allergiesLive, locale: locale), identifier: "clientKnowledge.live"
+                        )
                     }
                     Text("clientKnowledge.allergies.footer")
                         .font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -159,12 +161,15 @@ struct AboutListSheet: View {
 
     // MARK: - Helpers
 
-    /// "Ana's allergies", or the list's own name.
+    /// "Ana's allergies", or the list's own name. The bar title is read as written, so it carries no isolate marks
+    /// (VoiceOver and braille read them as noise, W8 audit); a first name is one short run, so the line still orders.
     private var title: String {
         guard section == .allergies else { return section.titleResource.resolved(in: locale) }
-        let firstName = BidiIsolate.wrap(viewModel.firstName)
-        return LocalizedStringResource("clientProfile.allergies.title", defaultValue: "\(firstName)'s allergies")
-            .resolved(in: locale)
+        let firstName = viewModel.firstName
+        return BidiIsolate.strip(
+            LocalizedStringResource("clientProfile.allergies.title", defaultValue: "\(firstName)'s allergies")
+                .resolved(in: locale)
+        )
     }
 
     /// "On the record and in the visit: ⚠ Allergy: Latex, Henna".

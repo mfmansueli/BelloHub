@@ -26,6 +26,9 @@ struct VisitChangeHistoryCard: View {
             Label { Text("visitDetail.history") } icon: { Image(icon: .history) }
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
+                // The disclosure row answers in its label's height: 30 pt in Arabic (W8 audit), under 44 pt.
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .tint(Palette.ink2)
         .padding(Spacing.md)

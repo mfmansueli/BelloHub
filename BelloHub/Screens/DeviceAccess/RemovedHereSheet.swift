@@ -14,17 +14,26 @@ struct RemovedHereSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        // In a scroll view so the words never clip at the accessibility sizes in the medium detent (W8 audit, AX5).
+        ScrollView {
+            content
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDetents([.medium, .large])
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             Text(notice == .refused ? "deviceAccess.refused.title" : "devices.removedHere.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("removedHere.title")
             Text(notice == .refused ? "deviceAccess.refused.message" : "devices.removedHere.message")
                 .font(Typography.body).foregroundStyle(Palette.ink2)
             if notice == .refused {
                 Text("deviceAccess.refused.mistake").font(Typography.body).foregroundStyle(Palette.ink2)
             }
-            Spacer(minLength: 0)
             Button { dismiss() } label: { Text("deviceAccess.refused.signIn") }
                 .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("removedHere.signInButton")
@@ -32,6 +41,5 @@ struct RemovedHereSheet: View {
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .presentationDetents([.medium, .large])
     }
 }

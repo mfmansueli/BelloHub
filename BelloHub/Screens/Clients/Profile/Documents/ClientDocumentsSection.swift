@@ -128,19 +128,20 @@ struct ClientDocumentsSection: View {
     private func list(_ groups: ClientDocumentGroups) -> some View {
         if !groups.waiting.isEmpty {
             SectionHeader(
-                title: Text(LocalizedStringResource(
+                // Spoken without the " · " (W8 audit), like every count line.
+                title: Text(spoken: LocalizedStringResource(
                     "clientRecord.documents.waitingCount",
                     defaultValue: "Waiting on the client · \(groups.waiting.count)"
-                ).localized(in: locale)),
+                ), locale: locale),
                 trailing: .control(AnyView(addMenu)), placement: .inline
             )
             card(groups.waiting, groups: groups)
         }
         if !groups.kept.isEmpty {
             SectionHeader(
-                title: Text(LocalizedStringResource(
+                title: Text(spoken: LocalizedStringResource(
                     "clientRecord.documents.keptCount", defaultValue: "On file · \(groups.kept.count)"
-                ).localized(in: locale)),
+                ), locale: locale),
                 trailing: keptTrailing(groups), placement: .inline
             )
             card(KeptFilterRules.filtered(groups.kept, by: keptFilter), groups: groups)
@@ -195,7 +196,8 @@ struct ClientDocumentsSection: View {
     }
 
     private var addMenu: some View {
-        AddMenu(identifier: "clientRecord.documents.add") {
+        // In a section title, not a toolbar: the label takes the 44 pt target (W8 audit).
+        AddMenu(identifier: "clientRecord.documents.add", fillsTarget: true) {
             ClientDocumentAddItems(
                 showsIntelligence: showsIntelligence, canScan: FormImportSourcePicker.canScan(),
                 onPaper: { paperStart = $0 }, actions: actions,

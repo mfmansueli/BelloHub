@@ -48,7 +48,8 @@ struct AddOnEditorSheet: View {
                     fields
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         showsWith
-                        Text(verbatim: onPage).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        // Spoken without the " · " between the parts (W8 audit).
+                        Text(spoken: onPage, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.updatesFrequently)
                             .accessibilityIdentifier("addOnEditor.onPage")

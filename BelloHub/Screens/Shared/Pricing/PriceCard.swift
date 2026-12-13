@@ -77,7 +77,7 @@ struct PriceCard: View {
     private var valueRow: some View {
         switch amount {
         case .typed(let text):
-            LabeledValueRow(label: Text(fieldLabel), style: .setting, combines: false) {
+            LabeledValueRow(label: fieldTitle, style: .setting, combines: false) {
                 HStack(spacing: Spacing.sm) {
                     if showsChip { StatusChip.valueMissing.accessibilityIdentifier("\(idPrefix).valueMissing") }
                     PriceField(
@@ -127,6 +127,12 @@ struct PriceCard: View {
     /// "Price" while the page shows it; "Price, just for you (optional)" when it never leaves her iPhone (E5, E6).
     private var fieldLabel: LocalizedStringKey {
         PriceCardRules.isJustForYou(display) ? "services.priceCard.priceJustForYou" : label
+    }
+
+    /// The row's title, spoken without the " · " of "Price · just for you (optional)" (W8 audit).
+    private var fieldTitle: Text {
+        guard PriceCardRules.isJustForYou(display) else { return Text(label) }
+        return Text(spoken: LocalizedStringResource("services.priceCard.priceJustForYou"), locale: locale)
     }
 
     private var lineWords: String {

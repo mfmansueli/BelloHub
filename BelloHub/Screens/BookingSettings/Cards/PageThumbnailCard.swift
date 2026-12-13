@@ -42,19 +42,16 @@ struct PageThumbnailCard: View {
         }
     }
 
+    /// "Your booking link", for the address's accessibility label.
+    private var linkTitle: String {
+        String(localized: LocalizedStringResource("bookingSettings.link.title").localized(in: locale))
+    }
+
     // MARK: - Miniature
 
     private func miniature(_ page: PageThumbnail) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            if let link = page.link {
-                part(.link, page) {
-                    Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, Spacing.xs)
-                        .background(Palette.sunken, in: Capsule())
-                }
-            }
+            if let link = page.link { linkPart(link, page) }
             part(.name, page) { header(page) }
             if let place = page.place {
                 part(.place, page) {
@@ -85,9 +82,9 @@ struct PageThumbnailCard: View {
                 part(.book, page) { pageButton(Text("bookingSettings.thumbnail.book"), filled: true) }
             }
             part(.whatsApp, page) {
-                pageButton(Text(LocalizedStringResource(
+                pageButton(Text(spoken: LocalizedStringResource(
                     "bookingSettings.thumbnail.whatsApp", defaultValue: "Message \(page.firstName) on WhatsApp"
-                )), filled: false)
+                ), locale: locale), filled: false)
             }
         }
         .padding(Spacing.sm)
@@ -95,6 +92,19 @@ struct PageThumbnailCard: View {
         .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("bookingSettings.thumbnail")
+    }
+
+    private func linkPart(_ link: String, _ page: PageThumbnail) -> some View {
+        part(.link, page) {
+            Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                // A bare address is not a readable label (ar audit, W8): said with the link card's title, as
+                // BookingLinkCard does.
+                .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Spacing.xs)
+                .background(Palette.sunken, in: Capsule())
+        }
     }
 
     private func header(_ page: PageThumbnail) -> some View {
@@ -126,7 +136,8 @@ struct PageThumbnailCard: View {
             Text(spoken: words, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let price = line.price {
-                Text(verbatim: price).font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                // The currency keeps its left-to-right isolate on screen, not in what VoiceOver reads (ar, W8 audit).
+                Text(spoken: price, locale: locale).font(Typography.metaStrong).foregroundStyle(Palette.ink)
             } else {
                 StatusChip.valueMissing
             }
@@ -146,7 +157,10 @@ struct PageThumbnailCard: View {
     ) -> some View {
         Button { onOpen(part) } label: {
             // The inset keeps the attention outline off the words.
-            content().padding(Spacing.xs).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            // At least 44 pt high: a one-line part (where she works) answered in 27 pt (W8 audit).
+            content().padding(Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .litOutline(page.attention.contains(part))

@@ -44,7 +44,7 @@ struct TemplateFieldRow: View {
                     .accessibilityHidden(true)
             }
         } details: {
-            if !summary.isEmpty { Text(verbatim: summary) }
+            if !summary.isEmpty { Text(spoken: summary, locale: locale) }
             if let services { Text(verbatim: services) }
         }
         .padding(.vertical, Spacing.sm)

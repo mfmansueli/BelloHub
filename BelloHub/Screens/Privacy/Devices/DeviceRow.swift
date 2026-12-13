@@ -18,7 +18,7 @@ struct DeviceRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(verbatim: device.name).font(Typography.body).foregroundStyle(Palette.ink)
-                Text(verbatim: detail).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                Text(spoken: detail, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
         .accessibilityElement(children: .combine)

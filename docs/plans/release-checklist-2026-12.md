@@ -12,9 +12,13 @@ January 2027 (owner decision, launch in January): they are listed apart at the e
 - [ ] Copywriter review and translator sweep done for every string added since the last pass (14 localizations, no
       hand-edited xcstrings).
 - [ ] `scripts/test.sh full` green (unit, then the functional UI tests on two clones).
-- [ ] `scripts/test.sh audit` once (R2-06): the `*AuditUITests`, `CommonTasksAccessibilityUITests`,
+- [x] `scripts/test.sh audit` once (R2-06): the `*AuditUITests`, `CommonTasksAccessibilityUITests`,
       `LargerTextUITests`, `LocalizationScreenshotUITests`, `IPadCompatibilityUITests`; SPD-2, HealthAudit AX5 de/hi,
-      Arabic AX5 Message button, A11Y-02 rest, A11Y-04 fixed or recorded.
+      Arabic AX5 Message button, A11Y-02 rest, A11Y-04 fixed or recorded. W8 (feat/w8-audit, 2026-12-13): one Audit
+      run on two clones (test-Audit-20261212-225732, 46 passed, 7 failed), then the failed classes re-run with the
+      fixes (test-Audit-20261213-070619: 16 passed, 11 failed of 27; the last fixes checked in one targeted run). What
+      stays open is in docs/flows/backlog.md (SPD-2, A11Y-02, A11Y-04) and docs/plans/accessibility-findings.md
+      ("W8 run").
 - [ ] `scripts/test.sh snapshots` (every card and row, 14 localizations × themes × text sizes × widths).
 - [ ] `scripts/check-warnings.sh`: zero warnings for simulator, device and Release, test targets included.
 - [ ] `scripts/check-project-settings.sh` and `check-privacy.sh` pass (SEC-31 line-level DEBUG check included).

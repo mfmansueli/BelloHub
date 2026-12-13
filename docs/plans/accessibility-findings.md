@@ -44,6 +44,18 @@ sizes; no run has reported them.
 | HealthAudit `DateFieldRow` | closed 79405ea0 | One name in both arrangements |
 | MoreAudit field sheet | closed 3489cae3, header open | The switch rows keep their words; the "Options" header is under F2-11 |
 | AUD-2 rows | closed | Their fixes are in the table below |
+| W8 run (2026-12-13) | see "W8 run" below | The closing Audit run of release R2-06 |
+
+### W8 run
+
+Audit on two clones (test-Audit-20261212-225732), the failed classes re-run with fixes (test-Audit-20261213-070619),
+the last fixes checked in a targeted run (test-Audit-20261213-100313). Fixed: about 40 " · " and isolate labels in
+ar (`Text(spoken:)`, `spokenSubtitle`, Edit appointment's plan as `MenuRow`), the page thumbnail's link read with
+its title, the 44 pt Documents Add (`AddMenu(fillsTarget:)`), the change-history and thumbnail parts at 44 pt,
+Not approved in a scroll view. Known, kept in `AccessibilityFindings.known`: F2-11 "field sheet, options" (the
+native "Options" header, 370 x 28 pt, dynamicType; header open as above). Open: Clients AX5 "On your list twice"
+and Merge clipped (AccessibilityAudit AX5, seen in two of three runs); the last two fixes of the targeted run
+(suggestions count, Not approved's title) wait for the next Audit run.
 
 ## F1: Home, Calendar, Alerts and the visit screens they open
 
@@ -149,4 +161,5 @@ list names is therefore named for VoiceOver; whether its visible title is missin
 | 2 | Clients, TreatmentFlow, Account, BookingSetup, Import, More, Services, Design catalog, S12 walk (stopped in the catalog at AX5) | five, both (S12 in en) | test-Full-20261126-173426 (staged output) |
 | 3 | Onboarding, Home, Calendar, Clients, Record, Appointment, Design catalog, LargerText, CommonTasks (`-uiDark`), with the sweep's refinements | en, de, ar, both | test-Full-20261126-193830 |
 | 4 | TreatmentFlow, More, BookingSetup, Import, Services, Account, Health, Inbox, time-zone notice, S12 walk | en, de, ar, both | test-Full-20261126-204036 |
+| W8 | The Audit plan, then its failed classes twice | five, both (new W3-W6 classes en and ar, D356) | test-Audit-20261212-225732, -20261213-070619, -20261213-100313 |
 

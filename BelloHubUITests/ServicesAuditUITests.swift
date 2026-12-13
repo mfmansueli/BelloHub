@@ -100,16 +100,22 @@ final class ServicesAuditUITests: XCTestCase {
     /// Products live in the products field of What to record (D295).
     private func walkProducts(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("more.recordFieldsRow")
+        // Products is a field of the visit, the second of What to record's two moments (D187).
+        app.chooseSegment("recordTemplate.tabs", index: 1)
         let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
         XCTAssertTrue(app.scrollUntilExists(field), "\(tag) products field")
         field.tap()
-        XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitToExist(timeout: 8),
+        // Her products sit under the field's switches, below the first screen of the sheet's list.
+        XCTAssertTrue(app.scrollUntilExists(app.button(prefix: "products.row.", containing: "Calming serum")),
                       "\(tag) products")
         try audit(app, "\(tag) products")
-        app.scrollToAndTap("fieldEditor.products.addButton")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"]), "\(tag) products add")
+        app.tapButton("fieldEditor.products.addButton")
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")
+        // The field's sheet closes before What to record goes back to More.
+        app.tapButton("fieldEditor.cancelButton")
         app.goBack()
     }
 

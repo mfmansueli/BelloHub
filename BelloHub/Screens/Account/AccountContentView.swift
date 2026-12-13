@@ -119,7 +119,7 @@ struct AccountContentView: View {
         if let line = AccountRules.pageLine(
             name: viewModel.displayName, business: viewModel.businessName, hasPhoto: hasPhoto
         ) {
-            LiveResultLine(text: Text(line), identifier: "account.live")
+            LiveResultLine(text: Text(spoken: line, locale: locale), identifier: "account.live")
         }
     }
 
@@ -139,7 +139,8 @@ struct AccountContentView: View {
     private var signInFact: some View {
         if viewModel.showsSignInPhone {
             let phone = phoneText
-            Text(LocalizedStringResource("account.signIn.phone", defaultValue: "You sign in with \(phone)."))
+            Text(spoken: LocalizedStringResource("account.signIn.phone", defaultValue: "You sign in with \(phone)."),
+                 locale: locale)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("account.phoneRow")
         } else if viewModel.signInMethod == .apple {

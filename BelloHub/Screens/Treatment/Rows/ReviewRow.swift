@@ -55,9 +55,9 @@ struct ReviewRow: View {
             Text(verbatim: proposal.field.name).font(Typography.meta).foregroundStyle(Palette.ink2)
             value
             ForEach(proposal.newWords, id: \.self) { word in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "treatmentFlow.review.newWord", defaultValue: "New: \(word) · just this time"
-                ))
+                ), locale: locale)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
@@ -86,7 +86,10 @@ struct ReviewRow: View {
             mark.foregroundColor = Palette.ink2
             line += mark
         }
-        return Text(line).font(Typography.body).accessibilityIdentifier("\(identifier).value")
+        // Read without the isolates around what she said and the " · " before "don't use" (W8 audit).
+        return Text(line).font(Typography.body)
+            .accessibilityLabel(Text(verbatim: SpokenLabel.join([String(line.characters)], locale: locale)))
+            .accessibilityIdentifier("\(identifier).value")
     }
 
     private var check: some View {

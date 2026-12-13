@@ -43,7 +43,10 @@ struct DeviceApprovalSheet: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("deviceApproval.title")
             ListCard {
-                SettingsRow(icon: .iPhone, area: .rest, title: Text(verbatim: model), subtitle: Text(verbatim: asked))
+                SettingsRow(
+                    icon: .iPhone, area: .rest, title: Text(verbatim: model),
+                    subtitle: Text(spoken: asked, locale: locale)
+                )
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("deviceApproval.device")
@@ -123,8 +126,8 @@ struct DeviceApprovalSheet: View {
     private var approved: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             SuccessSeal()
-            Text(verbatim: LocalizedStringResource("deviceApproval.approved.title", defaultValue: "\(model) approved")
-                .resolved(in: locale))
+            Text(spoken: LocalizedStringResource("deviceApproval.approved.title", defaultValue: "\(model) approved"),
+                 locale: locale)
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("deviceApproval.approved")
@@ -144,12 +147,12 @@ struct DeviceApprovalSheet: View {
                 Text("deviceApproval.checkFailed").font(Typography.body).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("deviceApproval.checkFailed")
             } else {
-                Text(verbatim: LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "deviceApproval.refused.message",
                     defaultValue: """
                     The \(model) didn't get your key and was removed from your account. No records were opened on it.
                     """
-                ).resolved(in: locale))
+                ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 Text("deviceApproval.refused.note").font(Typography.body).foregroundStyle(Palette.ink2)
             }
