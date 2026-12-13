@@ -9,7 +9,8 @@ import SwiftUI
 /// place is; D115: the same choices as the setup). Her place, home visits or both, as cards; for her place the address
 /// (searched, or typed in four plain fields) with an optional "how to find us" note, who may see it (only clients with
 /// a confirmed booking, the default, or also the booking page) and a live preview with the two map links; for home
-/// visits the area she covers. Saved with Save, the address removed with Remove; both publish with her page.
+/// visits the area she covers. A pushed form on the mist with Save in the corner, dimmed until a change, Back turning
+/// into Cancel (MR-B9, D271); the address removed with Remove at the end; both publish with her page.
 struct WorkplaceView: View {
     @State private var viewModel: WorkplaceViewModel
     @State private var confirmsRemove = false
@@ -44,8 +45,8 @@ struct WorkplaceView: View {
                 if viewModel.mode.visitsHomes {
                     ServiceAreaField(text: $viewModel.serviceArea, identifier: "workplace.areaField")
                 }
-                actions
                 if viewModel.mode.hasPlace { FooterNote(text: "workplace.footer", icon: .lock) }
+                if viewModel.stored != nil && viewModel.mode.hasPlace { removeButton }
             }
             .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.mode)
             .padding(.horizontal, Spacing.gutter)
@@ -53,9 +54,13 @@ struct WorkplaceView: View {
             .padding(.bottom, Spacing.xl)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("workplace.where.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .editorToolbar(
+            hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, isSaving: viewModel.isSaving,
+            presentation: .pushed, idPrefix: "workplace", onSave: viewModel.save
+        )
         .onAppear { viewModel.appear() }
         .belloSheet(isPresented: $showsAddressSearch) {
             AddressSearchSheet(regionCode: viewModel.countryCode) { viewModel.fill($0) }
@@ -183,29 +188,18 @@ struct WorkplaceView: View {
         }
     }
 
-    private var actions: some View {
-        VStack(spacing: Spacing.row) {
-            Button { viewModel.save() } label: {
-                Text(viewModel.isSaved ? "workplace.saved" : "workplace.save")
+    /// "Remove address" stays at the end, with today's confirmation (MR-B9).
+    private var removeButton: some View {
+        Button(role: .destructive) { confirmsRemove = true } label: { Text("workplace.remove") }
+            .buttonStyle(.belloDestructive)
+            .accessibilityIdentifier("workplace.removeButton")
+            .anchoredConfirmation(Text("workplace.remove.confirmTitle"), isPresented: $confirmsRemove) {
+                Button("workplace.remove.confirm", role: .destructive) { viewModel.remove() }
+                    .accessibilityIdentifier("workplace.removeConfirmButton")
+                Button("common.cancel", role: .cancel) {}
+            } message: {
+                Text("workplace.remove.confirmMessage")
             }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // canSave is false while saving too; the loading button keeps its color instead of greying out.
-            .disabled(!viewModel.canSave && !viewModel.isSaving)
-            .accessibilityIdentifier("workplace.saveButton")
-            if viewModel.stored != nil && viewModel.mode.hasPlace {
-                Button(role: .destructive) { confirmsRemove = true } label: { Text("workplace.remove") }
-                    .buttonStyle(.belloDestructive)
-                    .accessibilityIdentifier("workplace.removeButton")
-                    .anchoredConfirmation(Text("workplace.remove.confirmTitle"), isPresented: $confirmsRemove) {
-                        Button("workplace.remove.confirm", role: .destructive) { viewModel.remove() }
-                            .accessibilityIdentifier("workplace.removeConfirmButton")
-                        Button("common.cancel", role: .cancel) {}
-                    } message: {
-                        Text("workplace.remove.confirmMessage")
-                    }
-            }
-        }
     }
 }
 

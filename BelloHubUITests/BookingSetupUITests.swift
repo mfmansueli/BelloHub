@@ -105,7 +105,7 @@ final class BookingSetupUITests: XCTestCase {
         let save = app.buttons["workplace.saveButton"]
         XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
-        XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
+        XCTAssertTrue(app.buttons["workplace.saveButton"].waitToBeDisabled(timeout: 10), "Save did not dim once saved")
         XCTAssertTrue(app.buttons["workplace.removeButton"].exists)
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -250,7 +250,7 @@ final class BookingSetupUITests: XCTestCase {
         app.dismissKeyboard()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
         app.tapButton("workplace.saveButton")
-        XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
+        XCTAssertTrue(app.buttons["workplace.saveButton"].waitToBeDisabled(timeout: 10), "Save did not dim once saved")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(waitForLabel(row, containing: "Zona Sul"), row.label)
