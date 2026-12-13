@@ -190,7 +190,9 @@ struct NotificationSettingsContentView: View {
                 get: { viewModel.prefs[keyPath: keyPath] },
                 set: { value in viewModel.update { $0[keyPath: keyPath] = value } }
             ),
-            identifier: identifier, tile: tile
+            identifier: identifier,
+            // A time in the line ("at ⁨08:00⁩") keeps its isolates on screen, not in what VoiceOver reads (W8 audit).
+            spokenSubtitle: subtitle.map { SpokenLabel.join([$0.resolved(in: locale)], locale: locale) }, tile: tile
         )
     }
 

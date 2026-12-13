@@ -25,7 +25,7 @@ struct DeviceDetailView: View {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(verbatim: device.name).font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text(verbatim: DeviceRowText.lastUsed(device.lastSeenAt, locale: locale))
+                    Text(spoken: DeviceRowText.lastUsed(device.lastSeenAt, locale: locale), locale: locale)
                         .font(Typography.callout).foregroundStyle(Palette.ink2)
                 }
                 if let joined = device.firstSeenAt {

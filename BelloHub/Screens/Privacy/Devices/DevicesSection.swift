@@ -20,7 +20,7 @@ struct DevicesSection: View {
                 NavigationLink(value: MoreRoute.devices) {
                     SettingsRow(
                         icon: .iPhone, area: .rest, title: Text("devices.row"),
-                        subtitle: devices.devices.isEmpty ? nil : Text(verbatim: names),
+                        subtitle: devices.devices.isEmpty ? nil : Text(spoken: names, locale: locale),
                         badge: devices.devices.isEmpty ? nil : Text(verbatim: "\(devices.devices.count)"),
                         showsChevron: true
                     )

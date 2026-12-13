@@ -119,7 +119,7 @@ struct AccountContentView: View {
         if let line = AccountRules.pageLine(
             name: viewModel.displayName, business: viewModel.businessName, hasPhoto: hasPhoto
         ) {
-            LiveResultLine(text: Text(line), identifier: "account.live")
+            LiveResultLine(text: Text(spoken: line, locale: locale), identifier: "account.live")
         }
     }
 
