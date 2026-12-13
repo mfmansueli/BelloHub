@@ -80,13 +80,6 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.requirements.placeRow")
-            screen.waits("workplace.mode.studio")
-            screen.tap("workplace.countryPicker")
-            screen.shot("MA-90", screen.app.collectionViews.firstMatch, named: "countries")
-        }
-        walk(Self.more) { screen in
-            screen.settings("more.bookingPageRow")
             screen.tap("bookingSettings.policyRow")
             screen.waits("bookingPolicy.ruleText")
             screen.peek("MA-91", "bookingPolicy.windowMenu")

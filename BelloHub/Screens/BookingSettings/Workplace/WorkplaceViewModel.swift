@@ -60,6 +60,12 @@ final class WorkplaceViewModel {
 
     var stored: BusinessLocation? { editor.setup.location }
 
+    /// "01304-001 · São Paulo" under the street on the address row; nil while the search has filled neither.
+    var addressDetail: String? {
+        let parts = [draft.postalCode, draft.city].filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     var isComplete: Bool { BusinessLocationFormat.isComplete(draft) }
 
     var isTooLong: Bool { BusinessLocationFormat.tooLong(draft) }

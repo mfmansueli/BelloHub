@@ -884,7 +884,7 @@ options (B); the form review save (C1). None was in Services.
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
 | 6.5 Availability (+ hours, break, days-off sheets) | `Screens/Availability/AvailabilityView` | `AvailabilityViewModel` | `availability.*` |
-| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`, `ClientWhatsApp/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
+| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`, `ClientWhatsApp/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.addressSearchButton`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*` (`tags.duplicates`, D211), `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
@@ -2173,14 +2173,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   title, the start of the text in grey, Copy at the end, "Copied" for a moment). No Save inside the page.
 - **Where you work** (Booking settings, design addition). A "Where you work" `SettingsSection` with one `SettingsRow`
   (`mapPin` icon) whose subtitle is the saved address on one line and who sees it, or "Not added yet".
-  The pushed screen (inline title) stacks: the subtitle, the four `BelloTextField`s (street and number, postal code,
-  city) and a country row with the native menu `Picker` (her business region first), the `BelloNoteField` "How to find
-  us (optional)"; "Who sees it" as a checked list (`InlineChoiceList`, D274) (only clients with a confirmed booking, the default; also on my
-  booking page, with the warning that anyone sees it); "What clients see", a `surface` card with the lines
-  (`bodyStrong` / `ink`), the note (`meta` / `ink2`) and two `Link`s "Apple Maps" and "Google Maps" (`metaStrong` /
-  `roseText`, 44 pt, side by side or stacked by `ViewThatFits`); Save (`belloPrimary`, "Saved" when nothing changed) and
-  Remove address (`belloSecondary`, destructive, confirmation dialog); a lock `FooterNote`. Every pair is already
-  measured (`BookingSetupContrastTests`). Audited in en and pt-BR at the default size and AX5.
+  The pushed screen (MR-B9, on the mist, Save in the corner dimmed until a change, Back turning into Cancel; D271)
+  stacks: where she sees clients as a checked list (`WorkplaceModeCards`); for her place an "Address" card with one
+  `SettingsRow` (search tile, the street in bold, "postal code · city" under it, chevron;
+  `workplace.addressSearchButton`) that opens `AddressSearchSheet` (the system search, D115), and "How to get there"
+  typed in place (`InlineTextField` plain, the words above it at the accessibility sizes); "Who sees it" as a checked
+  list (`InlineChoiceList`, D274) (only clients with a confirmed booking, the default; also on my booking page, with
+  the warning that anyone sees it); "What clients see", a `surface` card with the lines (`bodyStrong` / `ink`), the
+  note (`meta` / `ink2`) and two `Link`s "Apple Maps" and "Google Maps" (`metaStrong` / `roseText`, 44 pt, side by
+  side or stacked by `ViewThatFits`); a lock `FooterNote`; Remove address (`belloDestructive`, anchored
+  confirmation). No typed street, postal code, city or country: the search fills them. Every pair is already measured
+  (`BookingSetupContrastTests`). Audited in en and pt-BR at the default size and AX5.
 - **Web.** The management page says "Change or cancel" right under the booking card (heading, then Reschedule and
   Cancel and the policy note); "Add to calendar" moved to its own card below. A `PlaceCard` ("Where", the lines in
   `<bdi>`, the note, "Open in Apple Maps" / "Open in Google Maps" as 44 px links) on the confirmation and the

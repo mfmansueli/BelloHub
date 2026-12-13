@@ -35,6 +35,22 @@ extension XCUIApplication {
         XCTAssertTrue(waitUntilGone(save, timeout: 5), "the link sheet stayed open", file: file, line: line)
     }
 
+    /// The address row's system search (MR-B9, D115): a few letters, then one of the two fixed addresses of a UI-test
+    /// launch (`UITestAddressSearch`: 0 is "Rua Augusta, 1200", 1 is "Avenida Paulista, 900", both in São Paulo).
+    @MainActor
+    func searchAddress(
+        result: Int = 0, from button: String = "workplace.addressSearchButton",
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        tapButton(button, file: file, line: line)
+        let search = searchFields.firstMatch
+        XCTAssertTrue(search.waitToExist(timeout: 5), "no address search", file: file, line: line)
+        search.tap()
+        search.typeText("Rua")
+        tapButton("addressSearch.result.\(result)", file: file, line: line)
+        XCTAssertTrue(search.waitToVanish(timeout: 5), "the address search stayed open", file: file, line: line)
+    }
+
     /// Opens the More tab and pushes the screen behind `rowIdentifier`.
     @MainActor
     func openSettingsRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {

@@ -38,6 +38,16 @@ struct WorkplaceViewModelTests {
         #expect(!rig.model.canSave && rig.model.previewLines == nil && rig.model.appleMapsURL == nil)
     }
 
+    @Test("The address row says the postal code and the city under the street, only what the search filled (MR-B9)")
+    func addressDetail() async throws {
+        let rig = try await make()
+        #expect(rig.model.addressDetail == nil)
+        rig.model.fill(BusinessLocation(street: "Rua Augusta, 1200", city: "São Paulo", countryCode: "BR"))
+        #expect(rig.model.addressDetail == "São Paulo")
+        rig.model.postalCode = "01304-001"
+        #expect(rig.model.addressDetail == "01304-001 · São Paulo")
+    }
+
     @Test("The preview follows the fields; Save stores the cleaned address and then reads as saved")
     func saves() async throws {
         let rig = try await make()

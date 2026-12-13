@@ -86,13 +86,12 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.element("workplace.preview.empty").waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["workplace.saveButton"].isEnabled, "an empty address cannot be saved")
         XCTAssertTrue(app.buttons["workplace.visibility.confirmedClients"].exists)
-        app.type("Rua Oscar Freire 900", intoField: "workplace.streetField")
-        app.type("01426-001", intoField: "workplace.postalCodeField")
-        app.type("São Paulo", intoField: "workplace.cityField")
+        app.searchAddress(result: 1)
+        XCTAssertTrue(waitForLabel(app.buttons["workplace.addressSearchButton"], containing: "Avenida Paulista, 900"))
 
         XCTAssertTrue(app.scrollUntilExists(app.element("workplace.preview.address")))
-        XCTAssertTrue(app.element("workplace.preview.address").label.contains("Rua Oscar Freire 900"))
-        XCTAssertTrue(app.element("workplace.preview.address").label.contains("01426-001"))
+        XCTAssertTrue(app.element("workplace.preview.address").label.contains("Avenida Paulista, 900"))
+        XCTAssertTrue(app.element("workplace.preview.address").label.contains("São Paulo"))
         XCTAssertTrue(app.links["workplace.map.apple"].exists || app.buttons["workplace.map.apple"].exists)
         XCTAssertTrue(app.links["workplace.map.google"].exists || app.buttons["workplace.map.google"].exists)
 
@@ -105,7 +104,7 @@ final class BookingSetupUITests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(waitForLabel(row, containing: "Rua Oscar Freire 900"), row.label)
+        XCTAssertTrue(waitForLabel(row, containing: "Avenida Paulista, 900"), row.label)
     }
 
     /// SET-18: No-show protection opens Cancellations once; there, the link back to No-show protection goes back
@@ -176,7 +175,7 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(place))
         app.scrollUntilHittable(place)
         place.tap()
-        XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 5), "the place opens Where you work")
+        XCTAssertTrue(app.buttons["workplace.addressSearchButton"].waitToExist(timeout: 5), "the place opens Where you work")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         let whole = app.buttons["bookingSettings.thumbnail.seeWhole"]
@@ -239,7 +238,7 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("bookingSettings.requirements.placeRow")
 
         app.tapButton("workplace.mode.clientHomes")
-        XCTAssertTrue(app.waitUntilGone(app.textFields["workplace.streetField"]), "home visits ask no address")
+        XCTAssertTrue(app.waitUntilGone(app.buttons["workplace.addressSearchButton"]), "home visits ask no address")
         app.type("Zona Sul", intoField: "workplace.areaField")
         app.dismissKeyboard()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
@@ -251,14 +250,9 @@ final class BookingSetupUITests: XCTestCase {
 
         app.tapButton("bookingSettings.requirements.placeRow")
         app.tapButton("workplace.mode.both")
-        app.tapButton("workplace.addressSearchButton")
-        let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitToExist(timeout: 5))
-        search.tap()
-        search.typeText("Rua")
-        app.tapButton("addressSearch.result.1")
-        let street = app.textFields["workplace.streetField"]
-        XCTAssertTrue(street.waitToExist(timeout: 5))
-        XCTAssertEqual(street.value as? String, "Avenida Paulista, 900")
+        app.searchAddress(result: 1)
+        let address = app.buttons["workplace.addressSearchButton"]
+        XCTAssertTrue(waitForLabel(address, containing: "Avenida Paulista, 900"), address.label)
+        XCTAssertTrue(address.label.contains("São Paulo"), address.label)
     }
 }

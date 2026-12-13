@@ -239,6 +239,6 @@ final class OnboardingUITests: XCTestCase {
         let area = app.textFields["workplace.areaField"]
         XCTAssertTrue(area.waitToExist(timeout: 5))
         XCTAssertEqual(area.value as? String, "Zona Sul")
-        XCTAssertFalse(app.textFields["workplace.streetField"].exists, "home visits show no address fields")
+        XCTAssertFalse(app.buttons["workplace.addressSearchButton"].exists, "home visits show no address")
     }
 }

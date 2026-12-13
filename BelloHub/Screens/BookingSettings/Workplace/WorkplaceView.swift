@@ -6,11 +6,12 @@
 import SwiftUI
 
 /// "Where you see clients", pushed from Booking settings (owner, 2026-10-11: the confirmation should say where the
-/// place is; D115: the same choices as the setup). Her place, home visits or both, as cards; for her place the address
-/// (searched, or typed in four plain fields) with an optional "how to find us" note, who may see it (only clients with
-/// a confirmed booking, the default, or also the booking page) and a live preview with the two map links; for home
-/// visits the area she covers. A pushed form on the mist with Save in the corner, dimmed until a change, Back turning
-/// into Cancel (MR-B9, D271); the address removed with Remove at the end; both publish with her page.
+/// place is; D115: the same choices as the setup). Her place, home visits or both, as a checked list; for her place the
+/// address (one row that opens the system address search) with an optional "how to get there" note, who may see it
+/// (only clients with a confirmed booking, the default, or also the booking page) and a live preview with the two map
+/// links; for home visits the area she covers. A pushed form on the mist with Save in the corner, dimmed until a
+/// change, Back turning into Cancel (MR-B9, D271); the address removed with Remove at the end; both publish with her
+/// page.
 struct WorkplaceView: View {
     @State private var viewModel: WorkplaceViewModel
     @State private var confirmsRemove = false
@@ -18,15 +19,12 @@ struct WorkplaceView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(editor: BookingSetupEditor, businessRegion: String, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: WorkplaceViewModel(
             editor: editor, businessRegion: businessRegion, toasts: toasts
         ))
-    }
-
-    private var countries: [String] {
-        WorkplaceCountries.codes(businessRegion: viewModel.businessRegion, locale: locale)
     }
 
     var body: some View {
@@ -69,27 +67,23 @@ struct WorkplaceView: View {
 
     // MARK: - Sections
 
+    /// One card (MR-B9): the address row, which opens the system address search (the street, and the postal code and
+    /// city under it), and "How to get there" typed in place.
     private var addressSection: some View {
         SettingsSection(title: "workplace.section.address") {
-            WorkplaceAddressRow(location: nil, title: nil, note: nil, identifierPrefix: "workplace") {
-                showsAddressSearch = true
+            ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+                Button { showsAddressSearch = true } label: {
+                    SettingsRow(
+                        icon: .search, area: .agenda,
+                        title: viewModel.street.isEmpty ? Text("workplace.address.search") : Text(verbatim: viewModel.street),
+                        subtitle: viewModel.addressDetail.map { Text(verbatim: $0) }, showsChevron: true
+                    )
+                }
+                .buttonStyle(.belloRow)
+                .accessibilityIdentifier("workplace.addressSearchButton")
+                directionsRow
             }
-            BelloTextField(
-                title: "workplace.street", text: $viewModel.street, prompt: "workplace.street.prompt",
-                identifier: "workplace.streetField"
-            )
-            .textContentType(.fullStreetAddress)
-            BelloTextField(
-                title: "workplace.postalCode", text: $viewModel.postalCode, identifier: "workplace.postalCodeField"
-            )
-            .textContentType(.postalCode)
-            BelloTextField(title: "workplace.city", text: $viewModel.city, identifier: "workplace.cityField")
-                .textContentType(.addressCity)
-            countryRow
-            BelloNoteField(
-                title: Text("workplace.directions"), text: $viewModel.directions, prompt: "workplace.directions.prompt",
-                identifier: "workplace.directionsField"
-            )
+            .environment(\.isOnMist, false)
             if viewModel.isTooLong {
                 Text("workplace.tooLong").font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("workplace.tooLong")
@@ -97,28 +91,22 @@ struct WorkplaceView: View {
         }
     }
 
-    /// About 250 countries (D108): a row that pushes the searchable list, her business region first.
-    private var countryRow: some View {
-        ChoiceLink(
-            title: LocalizedStringResource("workplace.country"),
-            value: WorkplaceCountries.name(viewModel.countryCode, locale: locale),
-            identifier: "workplace.countryPicker"
-        ) {
-            countryList
+    /// "How to get there" beside what she types; the words go above the field at the accessibility sizes.
+    private var directionsRow: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
+        return layout {
+            Text("workplace.directions").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
+            InlineTextField(
+                text: $viewModel.directions, label: Text("workplace.directions"),
+                prompt: Text("workplace.directions.prompt"), style: .plain, identifier: "workplace.directionsField"
+            )
         }
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-    }
-
-    private var countryList: some View {
-        ChoiceListView(
-            title: LocalizedStringResource("workplace.country"),
-            options: countries.map { ChoiceOption(id: $0, title: WorkplaceCountries.name($0, locale: locale)) },
-            selection: .single(Binding(
-                get: { viewModel.countryCode },
-                set: { code in if let code { viewModel.countryCode = code } }
-            )),
-            idPrefix: "workplace.country"
-        )
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.xxs)
     }
 
     private var visibilitySection: some View {
