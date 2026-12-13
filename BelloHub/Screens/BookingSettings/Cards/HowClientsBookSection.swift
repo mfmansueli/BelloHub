@@ -24,6 +24,8 @@ struct HowClientsBookSection: View {
                 ToggleRow(
                     title: text("bookingSettings.accepting.title"),
                     subtitle: acceptingValue,
+                    // The pause date keeps its isolates on screen; VoiceOver reads it without them (W8 audit).
+                    spokenSubtitle: SpokenLabel.join([acceptingValue], locale: locale),
                     isOn: Binding(
                         get: { viewModel.isAccepting },
                         set: { open in if open { Task { await viewModel.resume() } } else { onPause() } }

@@ -85,9 +85,9 @@ struct PageThumbnailCard: View {
                 part(.book, page) { pageButton(Text("bookingSettings.thumbnail.book"), filled: true) }
             }
             part(.whatsApp, page) {
-                pageButton(Text(LocalizedStringResource(
+                pageButton(Text(spoken: LocalizedStringResource(
                     "bookingSettings.thumbnail.whatsApp", defaultValue: "Message \(page.firstName) on WhatsApp"
-                )), filled: false)
+                ), locale: locale), filled: false)
             }
         }
         .padding(Spacing.sm)
@@ -126,7 +126,8 @@ struct PageThumbnailCard: View {
             Text(spoken: words, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let price = line.price {
-                Text(verbatim: price).font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                // The currency keeps its left-to-right isolate on screen, not in what VoiceOver reads (ar, W8 audit).
+                Text(spoken: price, locale: locale).font(Typography.metaStrong).foregroundStyle(Palette.ink)
             } else {
                 StatusChip.valueMissing
             }

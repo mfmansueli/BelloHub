@@ -17,7 +17,10 @@ struct QuickReplyWordChips: View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             ForEach(QuickReplyVariable.allCases) { variable in
                 let label = variable.label(in: locale)
-                Button { onAdd(variable) } label: { Text(verbatim: insertTitle(variable) ?? addTitle(label)) }
+                // Spoken without the isolates around the word (ar, W8 audit).
+                Button { onAdd(variable) } label: {
+                    Text(spoken: insertTitle(variable) ?? addTitle(label), locale: locale)
+                }
                     .buttonStyle(.belloChip(selected: false))
                     .accessibilityHint(Text(LocalizedStringResource(
                         "quickReplies.editor.insertHint", defaultValue: "Adds \(label) to the message."
