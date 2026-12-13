@@ -27,6 +27,7 @@ struct RemovedHereSheet: View {
             Text(notice == .refused ? "deviceAccess.refused.title" : "devices.removedHere.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("removedHere.title")
             Text(notice == .refused ? "deviceAccess.refused.message" : "devices.removedHere.message")
                 .font(Typography.body).foregroundStyle(Palette.ink2)

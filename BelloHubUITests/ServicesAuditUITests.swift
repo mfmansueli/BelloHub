@@ -114,6 +114,8 @@ final class ServicesAuditUITests: XCTestCase {
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")
+        // The field's sheet closes before What to record goes back to More.
+        app.tapButton("fieldEditor.cancelButton")
         app.goBack()
     }
 
