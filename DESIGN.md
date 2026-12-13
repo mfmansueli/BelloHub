@@ -2233,7 +2233,9 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   (`PaperSourcePicker`: Scan, Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
   title on the iPhone (Vision, `PaperTitleRules`, no AI) with "Taken from the scan. Check that it's right." under it; then kind,
   "Which consent" (`consent.whichPicker`, her consents, D263: tied, it counts in "Before you start" and the Signed
-  switch goes), name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
+  switch goes), name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`). Save in the
+  corner and Cancel asking before it throws changes away (`editorToolbar`, `consent.<cancelButton, discardButton,
+  saveButton>`, A21b), like File and Patch test.
 - **File** (`ClientFileSheet`, `clientFile.*`): the same three tiles, "What it is" chips (Test results, Doctor's
   report, Prescription, her professions' `fileSuggestions`, Other; the same words show once), name, date. Kept at once; a file the client sent waits in
   To see until opened.

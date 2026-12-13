@@ -30,7 +30,7 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "devices.title", "onb.ready.linkSheet.title",
+        "devices.title", "onb.ready.linkSheet.title", "consent.title.paper", "consent.title.edit", "consent.title.editForm",
         "keepOnRecord.title", "clientRecord.documents.healthForm", "clientFile.title", "clientFile.title.edit",
         "patch.edit.title", "health.patch.record",
         "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",

@@ -9,13 +9,12 @@ import SwiftUI
 /// first, as three tiles (Scan, Photo, File), because it is what she has in her hand; after a scan the name is read
 /// from the sheet's title, on the iPhone with no AI, and she only checks it. Then what it is, the name, signed (on,
 /// with today's date, as it starts) and the visit; the note waits under "More". Editing an existing record also offers
-/// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Close asks before
-/// throwing changes away. Sealed in the vault when she saves; the paper itself stays with her. The sheet has its own
-/// stack with the bar hidden (the header is `SheetHeader`), so the Visit row can push the client's visits (D108); the
-/// pushed list shows its own bar with Back.
+/// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Save in the corner,
+/// Cancel asks before throwing changes away (D271, A21b); a failed save is one notice at the top (D275). Sealed in the
+/// vault when she saves; the paper itself stays with her. The sheet has its own stack, so the Visit row can push the
+/// client's visits (D108) with Back.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
-    @State private var confirmsDiscard = false
     @State private var showsMore = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -23,7 +22,14 @@ struct ConsentRecordSheet: View {
     var body: some View {
         NavigationStack {
             form
-                .toolbarVisibility(.hidden, for: .navigationBar)
+                .navigationTitle(Text(title))
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSubtitle(Text("consent.subtitle"))
+                .editorToolbar(
+                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, isSaving: viewModel.isSaving,
+                    idPrefix: "consent", onSave: viewModel.save
+                )
+                .failureNotice(viewModel.errorMessage, identifier: "consent.error")
         }
         // A file that could not be added is said here; Saved and Deleted wait for the sheet to close.
         .toastHost(inPresentation: true)
@@ -56,20 +62,7 @@ struct ConsentRecordSheet: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.lg)
         }
-        .pinnedHeader {
-            SheetHeader(
-                title: title,
-                subtitle: "consent.subtitle", closeLabel: "common.close",
-                closeIdentifier: "consent.closeButton",
-                closeQuestion: DiscardChangesDialog(
-                    isPresented: $confirmsDiscard, identifier: "consent.discardConfirmButton",
-                    onDiscard: { dismiss() }
-                ),
-                onClose: close
-            )
-        }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
         .onClientMist(viewModel.clientID)
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
@@ -237,24 +230,6 @@ struct ConsentRecordSheet: View {
         }
     }
 
-    private var saveBar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                // Level 3 (D125): a save that failed sits on a card next to the button that failed.
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message)
-                        .accessibilityAddTraits(.updatesFrequently)
-                        .accessibilityIdentifier("consent.error")
-                }
-                Button { viewModel.save() } label: { Text("health.save") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isSaving)
-                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-                    .disabled(!viewModel.canSave && !viewModel.isSaving)
-                    .accessibilityIdentifier("consent.saveButton")
-            }
-        }
-    }
 
     // MARK: - Private
 
@@ -262,9 +237,6 @@ struct ConsentRecordSheet: View {
         String(localized: key.localized(in: locale))
     }
 
-    private func close() {
-        if viewModel.hasChanges { confirmsDiscard = true } else { dismiss() }
-    }
 }
 
 // MARK: - Visit
