@@ -10,15 +10,18 @@ import SwiftUI
 /// lives in the rows' long-press menu. Put it in a `ToolbarItem(placement: .topBarTrailing)`.
 struct AddMenu<Items: View>: View {
     let identifier: String
-    /// True outside a toolbar (a section title): the word alone answered in 30 x 20 pt there (W8 audit), so the label
-    /// itself takes the 44 pt target. A toolbar sizes its items already.
+    /// True outside a toolbar (a section title): there it reads as every section title's Add, the accent "+ Add" link
+    /// (CV-DO1: the bare word drew in plain ink), and the label itself takes the 44 pt target (the word alone answered
+    /// in 30 x 20 pt, W8 audit). A toolbar sizes and colors its items already.
     var fillsTarget = false
     @ViewBuilder let items: Items
 
     var body: some View {
         Menu { items } label: {
             if fillsTarget {
-                Text("common.add")
+                Label { Text("common.add") } icon: { Image(icon: .plus) }
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.roseText)
                     .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                     .contentShape(Rectangle())
             } else {
