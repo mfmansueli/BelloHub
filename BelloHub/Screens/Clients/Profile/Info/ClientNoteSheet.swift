@@ -5,7 +5,9 @@
 
 import SwiftUI
 
-/// The note about a client, line by line (14E). Each dated line shows since when it is true.
+/// The note about a client, line by line (14E): "Important to know" (CV-NT6), what she keeps in mind before every
+/// visit. Each dated line shows since when it is true. The sheet ends with the line that says where she reads it again
+/// (`NotePlace.importantToKnow`, CV-NT1), under the new line's field or, with no field open, on its own.
 struct ClientNoteSheet: View {
     @State private var viewModel: ClientNoteViewModel
     let firstName: String
@@ -36,13 +38,15 @@ struct ClientNoteSheet: View {
                         }
                     }
                     newLine
-                    if viewModel.items.isEmpty {
-                        FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
-                    } else {
+                    if !viewModel.items.isEmpty {
                         Text("clientNote.hint")
                             .font(Typography.footnote)
                             .foregroundStyle(Palette.ink2)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if viewModel.newLine == nil, viewModel.isLoaded {
+                        StatusLine(text: Text(NotePlace.importantToKnow.appearsIn), icon: .lock)
+                            .accessibilityIdentifier("clientNote.appearsIn")
                     }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -52,7 +56,7 @@ struct ClientNoteSheet: View {
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
             .accessibilityIdentifier("clientNote.sheet")
-            .navigationTitle(Text("clientRecord.remember.note"))
+            .navigationTitle(Text("clientProfile.important.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
@@ -125,7 +129,8 @@ struct ClientNoteSheet: View {
             BelloNoteField(
                 title: Text("clientNote.new"),
                 text: Binding(get: { viewModel.newLine ?? "" }, set: { viewModel.newLine = $0 }),
-                prompt: "clientForm.note.prompt", isSensitive: true, identifier: "clientNote.newLine"
+                prompt: "clientForm.note.prompt", isSensitive: true, identifier: "clientNote.newLine",
+                appearsIn: Text(NotePlace.importantToKnow.appearsIn)
             )
             .focused($focused, equals: Self.newLineID)
             .disabled(viewModel.isSaving)

@@ -74,7 +74,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "iPhoneCalendar.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
-        "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.fillField.title", "clientProfile.important.title",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 
