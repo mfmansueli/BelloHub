@@ -157,6 +157,22 @@
    "Klien melihat: jam kosong tepat setelah setiap kunjungan.",
    "क्लाइंट को दिखता है: हर अपॉइंटमेंट के ठीक बाद खाली समय।",
    "يرى العملاء: أوقاتًا متاحة مباشرةً بعد كل موعد."
+  ],
+  [
+   "clientRecord.about.remember",
+   "CV-SO1. Title of the second group on a client's About, under \"Important to know\" (clientProfile.important.title): her preferences, recurring requests and her own fields. Same words as rememberAlways.write.label.",
+   "What to remember",
+   "O que lembrar",
+   "O que lembrar",
+   "Qué recordar",
+   "Qué recordar",
+   "Cosa ricordare",
+   "Ce qu’il faut retenir",
+   "Was du dir merkst",
+   "Hatırlanacak",
+   "Yang perlu diingat",
+   "क्या याद रखें",
+   "ما يجب تذكّره"
   ]
  ]
 }

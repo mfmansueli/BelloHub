@@ -36,6 +36,20 @@ struct AboutClientRowTests {
         #expect(found.last?.isHighlighted("skin") == true && found.first?.isHighlighted("skin") == false)
     }
 
+    @Test("Allergies, sensitivities and the note stand in Important to know; the rest in What to remember (CV-SO1)")
+    func groups() {
+        var client = makeListedClient(name: "Ana Costa", importantNote: "Prefers mornings")
+        client.allergies = ["Latex"]
+        client.sensitivities = ["Heat"]
+        client.preferences = ["Quiet music"]
+        let skin = RecordFieldEntry(key: "skin", name: "Skin type", kind: .choice, value: "Combination")
+        let field = ClientFieldRows.Row(key: "skin", name: "Skin type", setting: nil, entry: skin, switchedOff: nil)
+        let shown = AboutClientRow.shown(rows(client, fields: [field]), highlighted: nil)
+        let groups = AboutClientRow.grouped(shown)
+        #expect(groups.important.map(\.id) == ["allergies", "sensitivities", "note"])
+        #expect(groups.remember.map(\.id) == ["preferences", "field.skin"])
+    }
+
     @Test("Only what is filled in shows, with the field she just made; the rest waits in Add")
     func shownAndMissing() {
         var client = makeListedClient(name: "Marina Costa")

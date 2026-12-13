@@ -5,20 +5,24 @@
 
 import SwiftUI
 
-/// One thing she knows about the client, on About: the question small above, the answer under it, the width of the
-/// card. The whole row is the button.
+/// One thing she knows about the client, on About (CV-SO1): what it is in bold (an allergy's word in red), what she
+/// noted under it, and a chevron: the whole row opens it.
 struct AboutClientRowView: View {
     let row: AboutClientRow
     var isHighlighted = false
     let onOpen: () -> Void
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: onOpen) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                label
-                value
+            HStack(alignment: .center, spacing: Spacing.row) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    title
+                    value
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
+                    .accessibilityHidden(true)
             }
             .multilineTextAlignment(.leading)
             .padding(.horizontal, Spacing.md)
@@ -34,11 +38,15 @@ struct AboutClientRowView: View {
         .id(row.scrollID)
     }
 
-    private var label: some View {
+    private var isAlert: Bool {
+        if case .alert = row.value { true } else { false }
+    }
+
+    private var title: some View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
-            Text(spoken: row.source.map { "\(row.label) · \($0)" } ?? row.label, locale: locale)
-                .font(Typography.meta)
-                .foregroundStyle(isHighlighted ? Palette.ink : Palette.ink2)
+            Text(spoken: row.label, locale: locale)
+                .font(Typography.bodyStrong)
+                .foregroundStyle(isAlert ? Palette.coralText : Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if row.isOff { StatusChip(label: "clientRecord.about.fieldOff", style: StatusPalette.completed) }
         }
@@ -48,52 +56,28 @@ struct AboutClientRowView: View {
     private var value: some View {
         switch row.value {
         case .step(let words):
-            strong(words, color: isHighlighted ? Palette.roseDeepText : Palette.roseText)
+            detail(words, color: isHighlighted ? Palette.roseDeepText : Palette.roseText, strong: true)
         case .alert(let text):
-            alertLayout {
-                Image(icon: .alert)
-                    .font(Typography.calloutStrong)
-                    .foregroundStyle(Palette.coralText)
-                    .accessibilityHidden(true)
-                strong(text, color: Palette.coralText)
-            }
+            detail(text)
         case .chips(let entries):
-            FlowLayout {
-                ForEach(entries, id: \.self) { AboutEntryChip(text: $0) }
-            }
-            .padding(.top, Spacing.xxs)
+            detail(entries.joined(separator: " · "))
         case .lines(let lines):
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ForEach(lines) { line in lineView(line) }
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                ForEach(lines) { line in
+                    detail(([line.text] + line.notes).joined(separator: " · "), color: row.isOff ? Palette.ink2 : nil)
+                }
             }
         }
+        if let source = row.source { detail(source) }
     }
 
-    /// The mark goes above the words at the accessibility sizes, so an allergy keeps the row's whole width.
-    private var alertLayout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
-    }
-
-    private func strong(_ text: String, color: Color) -> some View {
+    /// Grey under the title; darker on the highlighted row's rose wash, where grey would fade.
+    private func detail(_ text: String, color: Color? = nil, strong: Bool = false) -> some View {
         Text(spoken: text, locale: locale)
-            .font(Typography.calloutStrong)
-            .foregroundStyle(color)
+            .font(strong ? Typography.metaStrong : Typography.meta)
+            .foregroundStyle(color ?? (isHighlighted ? Palette.ink : Palette.ink2))
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func lineView(_ line: AboutClientRow.Line) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            strong(line.text, color: row.isOff ? Palette.ink2 : Palette.ink)
-            ForEach(line.notes, id: \.self) { note in
-                Text(spoken: note, locale: locale)
-                    .font(Typography.footnote)
-                    .foregroundStyle(isHighlighted ? Palette.ink : Palette.ink2)
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

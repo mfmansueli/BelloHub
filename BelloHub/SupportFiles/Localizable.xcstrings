@@ -97531,96 +97531,6 @@
         }
       }
     },
-    "clientRecord.about.goodToRemember" : {
-      "comment" : "Client record, About: title over what she has noted about this client.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "للتذكّر"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gut zu wissen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Good to remember"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Good to remember"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "À retenir"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "याद रखने लायक"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perlu diingat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Da ricordare"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bom lembrar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para lembrar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aklınızda olsun"
-          }
-        }
-      }
-    },
     "clientRecord.about.readOnly" : {
       "comment" : "Under the title of About, opened over the visit form: it is only to read.",
       "extractionState" : "manual",
@@ -97711,92 +97621,92 @@
         }
       }
     },
-    "clientRecord.about.shownNote" : {
-      "comment" : "Client record, About: under the card. Only what is filled in shows; what is empty is in the Add button.",
+    "clientRecord.about.remember" : {
+      "comment" : "CV-SO1. Title of the second group on a client's About, under \"Important to know\" (clientProfile.important.title): her preferences, recurring requests and her own fields. Same words as rememberAlways.write.label.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يظهر هنا ما تم تدوينه فقط. لا يراه سواك."
+            "value" : "ما يجب تذكّره"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hier steht nur, was du notiert hast. Nur du siehst es."
+            "value" : "Was du dir merkst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only what you've noted shows here. Only you see it."
+            "value" : "What to remember"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only what you've noted shows here. Only you see it."
+            "value" : "What to remember"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo aparece lo que ya has anotado. Solo tú lo ves."
+            "value" : "Qué recordar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo aparece lo que ya anotaste. Solo tú lo ves."
+            "value" : "Qué recordar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo aparece lo que ya anotaste. Solo tú lo ves."
+            "value" : "Qué recordar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seul ce que vous avez noté s’affiche. Visible par vous uniquement."
+            "value" : "Ce qu’il faut retenir"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ सिर्फ़ वही दिखता है जो आपने नोट किया है। इसे सिर्फ़ आप देखते हैं।"
+            "value" : "क्या याद रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya yang sudah kamu catat yang tampil. Hanya kamu yang melihatnya."
+            "value" : "Yang perlu diingat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compare solo ciò che hai annotato. Lo vedi solo tu."
+            "value" : "Cosa ricordare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só aparece o que você já anotou. Só você vê."
+            "value" : "O que lembrar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só aparece o que já foi anotado. Só é visível para si."
+            "value" : "O que lembrar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada yalnızca not ettikleriniz görünür. Yalnızca siz görürsünüz."
+            "value" : "Hatırlanacak"
           }
         }
       }

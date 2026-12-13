@@ -95,38 +95,6 @@
    "لا توجد ملاحظات بعد"
   ],
   [
-   "clientRecord.about.goodToRemember",
-   "Client record, About: title over what she has noted about this client.",
-   "Good to remember",
-   "Bom lembrar",
-   "Para lembrar",
-   "Para recordar",
-   "Para recordar",
-   "Da ricordare",
-   "À retenir",
-   "Gut zu wissen",
-   "Aklınızda olsun",
-   "Perlu diingat",
-   "याद रखने लायक",
-   "للتذكّر"
-  ],
-  [
-   "clientRecord.about.shownNote",
-   "Client record, About: under the card. Only what is filled in shows; what is empty is in the Add button.",
-   "Only what you've noted shows here. Only you see it.",
-   "Só aparece o que você já anotou. Só você vê.",
-   "Só aparece o que já foi anotado. Só é visível para si.",
-   "Solo aparece lo que ya anotaste. Solo tú lo ves.",
-   "Solo aparece lo que ya has anotado. Solo tú lo ves.",
-   "Compare solo ciò che hai annotato. Lo vedi solo tu.",
-   "Seul ce que vous avez noté s’affiche. Visible par vous uniquement.",
-   "Hier steht nur, was du notiert hast. Nur du siehst es.",
-   "Burada yalnızca not ettikleriniz görünür. Yalnızca siz görürsünüz.",
-   "Hanya yang sudah kamu catat yang tampil. Hanya kamu yang melihatnya.",
-   "यहाँ सिर्फ़ वही दिखता है जो आपने नोट किया है। इसे सिर्फ़ आप देखते हैं।",
-   "يظهر هنا ما تم تدوينه فقط. لا يراه سواك."
-  ],
-  [
    "clientRecord.action.book",
    "Client record cover: word under the round button that opens New appointment for this client. One word, as short as possible.",
    "Book",

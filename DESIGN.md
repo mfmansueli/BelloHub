@@ -2218,8 +2218,11 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   line under it), Filter on the first title's line, and the grid of all its photos. A treatment in sessions (`PhotoSessionRules`) is a title with its count, four photos and
   "Create progress post". A single photo stands tall, named under it. A photo that did not open says so. A long press is
   "Type" (D143d). "Create post" opens `PhotoPostView`. The privacy note and the counts end the part.
-- **About:** "Good to remember" with only what is filled in: allergies in coral, lists as chips, the note's dated lines,
-  her fields, a field she switched off with its chip, "since … from an answer". Add lists what is empty and "New field".
+- **About:** only what is filled in, in two groups (CV-SO1, MR-O10): "Important to know" (allergies, the title in
+  coral; sensitivities; the note's dated lines; the fields she marked for it) above "What to remember" (preferences,
+  recurring requests, her other fields; `clientProfile.knowledge.remember.header`). Each row is the title in bold over
+  what she noted in grey (a list joined with " · "), with a chevron; a field she switched off keeps its chip, "since …
+  from an answer" under it. One Add on the first title lists what is empty and "New field"; "Adjust this record" ends it.
   Then plans (`SegmentedProgress`), past plans folded, Details with Edit, Habits folded.
 - **Documents:** one list: Waiting (links not answered, patch tests seen later), To see (answers, health forms, files the
   client sent, until opened), Kept. Every row leads with its kind's icon (health form `list.clipboard`, form
