@@ -13,6 +13,7 @@ struct DocumentDetailFacts: View {
     let formatters: Formatters
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private struct Row {
         let label: LocalizedStringResource
@@ -25,16 +26,24 @@ struct DocumentDetailFacts: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             ListCard(dividerInset: Spacing.md) {
                 ForEach(rows, id: \.key) { row in
-                    // A value can be one long word (de "Behandlungseinwilligung" is wider than the line at AX3):
-                    // it takes the largest size in which that word fits whole.
-                    LabeledValueRow(label: Text(row.label)) {
-                        WordFitTitle(text: row.value, fonts: [Typography.body], isHeader: false)
-                    }
+                    LabeledValueRow(label: Text(row.label)) { value(row.value) }
                 }
             }
             if case .patchTest(let test) = detail, test.result == .reaction {
                 LiveResultLine(text: Text(patchLive(test)), identifier: "documentDetail.live")
             }
+        }
+    }
+
+    /// A value can be one long word (de "Behandlungseinwilligung" is wider than the line at AX3): there, where every
+    /// row stacks, it takes the largest size in which that word fits whole. Below those sizes it is a plain text: the
+    /// fitted title's ideal width is its widest word, so beside the label it broke one word per line (CV-DO5).
+    @ViewBuilder
+    private func value(_ text: String) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            WordFitTitle(text: text, fonts: [Typography.body], isHeader: false)
+        } else {
+            Text(verbatim: text).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
         }
     }
 
