@@ -105,10 +105,12 @@ final class ServicesAuditUITests: XCTestCase {
         let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
         XCTAssertTrue(app.scrollUntilExists(field), "\(tag) products field")
         field.tap()
-        XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitToExist(timeout: 8),
+        // Her products sit under the field's switches, below the first screen of the sheet's list.
+        XCTAssertTrue(app.scrollUntilExists(app.button(prefix: "products.row.", containing: "Calming serum")),
                       "\(tag) products")
         try audit(app, "\(tag) products")
-        app.scrollToAndTap("fieldEditor.products.addButton")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"]), "\(tag) products add")
+        app.tapButton("fieldEditor.products.addButton")
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")

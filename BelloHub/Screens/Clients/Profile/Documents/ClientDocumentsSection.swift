@@ -196,7 +196,8 @@ struct ClientDocumentsSection: View {
     }
 
     private var addMenu: some View {
-        AddMenu(identifier: "clientRecord.documents.add") {
+        // In a section title, not a toolbar: the label takes the 44 pt target (W8 audit).
+        AddMenu(identifier: "clientRecord.documents.add", fillsTarget: true) {
             ClientDocumentAddItems(
                 showsIntelligence: showsIntelligence, canScan: FormImportSourcePicker.canScan(),
                 onPaper: { paperStart = $0 }, actions: actions,
@@ -204,9 +205,6 @@ struct ClientDocumentsSection: View {
                 onPatchTest: { health.startPatchTest() }
             )
         }
-        // In a section title, not a toolbar: the word alone answered in 30 x 20 pt (W8 audit), so it takes 44 pt.
-        .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-        .contentShape(Rectangle())
     }
 
     private var showsIntelligence: Bool {
