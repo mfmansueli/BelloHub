@@ -51,7 +51,8 @@ final class LargerTextUITests: XCTestCase {
             app.bringIntoView(new)
             assertTappable(new, "\(locale) New appointment")
             new.tap()
-            reachAfterScrolling(app, "newAppointment.confirmButton", "\(locale) Book")
+            // Book is the sheet's toolbar confirm button now (ToolbarConfirmButton): a bar item, drawn by the system.
+            assertTappable(app.buttons["newAppointment.confirmButton"], "\(locale) Book")
             app.tapButton("newAppointment.cancelButton")
             app.terminate()
         }
