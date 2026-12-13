@@ -77,6 +77,22 @@
    "Klien membuka: %@",
    "क्लाइंट यह खोलते हैं: %@",
    "يفتح العملاء: %@"
+  ],
+  [
+   "clientRecord.documents.loadFailed",
+   "CV-DO4. Client › Documents tab: the list could not be read (forms, consents, files, tests). Level-3 notice with Try again.",
+   "Could not load the documents. Try again.",
+   "Não foi possível carregar os documentos. Tente de novo.",
+   "Não foi possível carregar os documentos. Tente novamente.",
+   "No se pudieron cargar los documentos. Inténtalo de nuevo.",
+   "No se pudieron cargar los documentos. Inténtalo de nuevo.",
+   "Impossibile caricare i documenti. Riprova.",
+   "Impossible de charger les documents. Réessayez.",
+   "Die Dokumente konnten nicht geladen werden. Versuche es erneut.",
+   "Belgeler yüklenemedi. Tekrar deneyin.",
+   "Dokumen tidak dapat dimuat. Coba lagi.",
+   "दस्तावेज़ लोड नहीं हो सके। फिर कोशिश करें।",
+   "تعذّر تحميل المستندات. يُرجى المحاولة مرة أخرى."
   ]
  ]
 }

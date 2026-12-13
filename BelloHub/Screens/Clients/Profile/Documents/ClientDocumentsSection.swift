@@ -100,8 +100,12 @@ struct ClientDocumentsSection: View {
             if !health.hasLoaded, health.errorMessage == nil {
                 SkeletonList(rows: 3)
                     .accessibilityIdentifier("clientRecord.documents.loading")
-            } else if let message = health.errorMessage, groups.isEmpty {
-                FailureNotice(message: message, retry: health.reload)
+            } else if health.errorMessage != nil, groups.isEmpty {
+                // The documents' own words: the shared model's message names the health record (CV-DO4).
+                FailureNotice(
+                    message: String(interface: LocalizedStringResource("clientRecord.documents.loadFailed")),
+                    retry: health.reload
+                )
                     .accessibilityIdentifier("clientRecord.documents.error")
             } else if groups.isEmpty {
                 HStack {
