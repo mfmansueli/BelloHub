@@ -1,0 +1,142 @@
+# Final canvas check: the shipped app vs the approved canvases (2026-12-13)
+
+Worktree `.claude/worktrees/w76-capture`, branch `qa/final-capture`, from main at 4d7afa9c7 (W2 to W8 merged).
+Rule: the last approved canvas is the base; each screen is compared with its board, picture by picture
+(docs/plans/design-language.md). Copy wording is not compared (the copywriter owns it); words that are missing or
+name the wrong thing are.
+
+Why now: the W7 cleanup and the W8 audit changed shared components after each track had compared its own screens:
+`LabelValueLayout` stacked placement, `AddMenu` fillsTarget, `Text(spoken:)` labels, `InlineChoiceList` in place of
+`ChoiceCard`, and "Save" in the corner of Edit client and the incident editor.
+
+## Canvases
+
+| Canvas | Source | Boards | In scope (no "hoje", no pointer, no "sai") |
+|---|---|---|---|
+| More | `design/prototype/mais-2026-12` (docs/plans/more-canvas-2026-12.md) | 135 | 111 |
+| Client and visit | `design/prototype/cliente-atendimento-2026-12` (docs/plans/client-visit-canvas-2026-12.md) | 138 | 98 |
+| Services editor | `design/prototype/servicos-editor-2026-12` (docs/plans/services-editor-canvas-2026-12.md) | 55 | 48 |
+| Devices and keys (MD step 6) | `aparelhos-chaves-2026-12`, branch `design/multi-device-keys-canvas` | 23 | 23 |
+| Forms and flows | `formularios-fluxos-2026-12`, branch `design/forms-flows-canvas` (docs/plans/forms-flows-build-2026-12.md) | 105 | 104 |
+
+Out of this pass by nature: the client's web pages (W*, CV-LK*, MR-O6, MR-O7, CV-NT13, services W1 to W5), the push
+and e-mail (MR-O8, A27), the iPhone's own screens ("do iOS": K8, K12, E14 partly), the More rule boards MR-R1 to R11
+(they are checked through the screens they rule), and Arabic (MR-M6, MR-X6, CV-TP6, CV-NA11, CV-MC2): the pass is
+English and pt-BR. `Text(spoken:)` changes what VoiceOver reads, not the picture: the W8 audit classes cover it.
+
+## The runs (fewest that cover every board)
+
+The boards are drawn in pt-BR, dark (a board marked "no claro" is light). Two cases give every board both languages
+and both themes: the boards' own case, and English light.
+
+| Run | Case | Tests | Output (not committed) |
+|---|---|---|---|
+| 0 | smoke: build, pt-BR dark | PrototypeShots `testDevicesBoards`, `testCanvasLargeText` | `build/final-capture/smoke/` |
+| 1 | pt-BR, dark (the boards) | PrototypeShots: `testCanvas*` (9 groups), `testTrackBBoards`, `testTrackC1Boards`, `testTrackDGaps`, `testW5Closing`, `testDevicesBoards`; FormsShots (default size; not the AX3 re-run); ServicesShots (pt-BR and en, light and dark inside) | `build/final-capture/ptBR-dark/{app,forms}`, `build/final-capture/services/` |
+| 2 | English, light | the same PrototypeShots and FormsShots tests, `--no-build` | `build/final-capture/en-light/{app,forms}` |
+
+How: `scripts/test.sh only <ids> --parallel 2` with `TEST_RUNNER_PROTOTYPE_DIR`, `TEST_RUNNER_PROTOTYPE_LOCALE`,
+`TEST_RUNNER_PROTOTYPE_THEME`, `TEST_RUNNER_FORMS_SHOTS_DIR`, `TEST_RUNNER_FORMS_SHOTS_LOCALE`,
+`TEST_RUNNER_FORMS_SHOTS_THEME`, `TEST_RUNNER_FORMS_SHOTS_VARIANTS=default`, `TEST_RUNNER_SHOTS_DIR`,
+`TEST_RUNNER_SHOTS_LOCALES`. Not `scripts/prototype.sh`: it imports the pictures into `design/prototype/app/captures`.
+The PrototypeShots ids alternate between `PrototypeShotsUITests` and `PrototypeShotsSecondUITests` so both clones
+work. English runs miss the steps that pick a menu item by its Portuguese words; those are listed as "not captured in
+en", not as defects.
+
+## Which walk covers which board
+
+| Canvas | Boards | Walk (shot names) |
+|---|---|---|
+| More | MR-M1, M2, M2b, M3, M7 (en light) | `testCanvasMoreSettings` walkMoreTab (MA-01), `testW5Closing` (W5-A1) |
+| More | MR-X5, X4 / BB17, C15 | `testCanvasLargeText` (AX-MR-X5, AX-MR-X4, AX-MR-C15) |
+| More | MR-M5 | `testCanvasHomeAndAlerts` (IN-04) |
+| More | MR-BB1 to BB16, BB18 (en light), B5, B6, B7, B10 / BB4 | `testCanvasBookingPage` walkBookingPage, walkShareLink (MA-04 to MA-15, MA-81 to MA-87), `testW5Closing` (W5-BB14) |
+| More | MR-B9, P1 to P3 | `testCanvasBookingPage` walkWorkplaceAndPolicies (MA-16 to MA-21, MA-90 to MA-96, MA-135) |
+| More | MR-T1, T2 | `testCanvasMoreSettings` walkCredentials (MA-53 to MA-56) |
+| More | MR-H1 to H5 | `testCanvasMoreSettings` walkAvailability (MA-30 to MA-35, MA-102 to MA-105) |
+| More | MR-C2, C3, C4, C5, C8, S1, O10 | `testTrackBBoards` (MR-*) |
+| More | MR-S2, C6 | `testCanvasMoreSettings` walkTagsAndProducts (MA-49 to MA-52, MA-113) |
+| More | MR-C7, X3 | `testCanvasClients` walkImport (CL-18 to CL-24) |
+| More | MR-G2, G4, G3 | `testCanvasMoreSettings` walkMessages (MA-36 to MA-38), `testW5Closing` (W5-G3, W5-G4) |
+| More | MR-F1, F2, F3, A3 | `testW5Closing` (W5-F1, W5-F2, W5-A3), `testCanvasMoreSettings` walkPrivacy, walkLanguage (MA-62, MA-71) |
+| More | MR-A1, A2 | `testW5Closing` (W5-A1), `testCanvasEntryAndAccount` walkAccount (EN-24, EN-27) |
+| More | MR-O1 to O5, O11 | `testCanvasEntryAndAccount` walkEntry (EN-05 to EN-15, EN-41 to EN-47) |
+| More | MR-C16, O9 | `testCanvasVisit` walkVisitNewField (RA-23 to RA-27, RA-38) |
+| Client and visit | CV-CL1, CL2, CL4, TP2, NT2 | `testCanvasClients` (CL-01 to CL-17), `testTrackBBoards` (CV-CL3, CV-CL3-lines) |
+| Client and visit | CV-TP1, TP3, TP5 (en light), HI1, HI3, FO1 to FO3, DP2, DP5, NT10 | `testCanvasRecord` walkRecord, walkRecordPhotos, walkRecordMenu, walkVisitDetail, walkCorrection (FC-*) |
+| Client and visit | CV-SO1, SO2, NT6, NT7 | `testCanvasRecord` walkAbout, walkRememberedVisits (FC-73 to FC-92) |
+| Client and visit | CV-SO3, SO4, DO1 to DO8, RE1 to RE4 | `testTrackC1Boards` (CV-*) |
+| Client and visit | CV-SO6, NA10 | `testCanvasLargeText` (AX-CV-SO6, AX-CV-NA10) |
+| Client and visit | CV-NA1 to NA8, NA12 (en light), NT3, CX1 | `testCanvasAppointments` walkNewAppointment, walkBooking, walkAppointment, walkAppointmentChanges (AD-*), `testTrackDGaps` (CV-NA1, CV-NA2) |
+| Client and visit | F13, CV-AN1 to AN3, NT4, AN4 | `testCanvasAppointments` walkBeforeVisit, walkBeforeVisitStates (AD-60 to AD-64, IN-31, IN-32), `testW5Closing` (W5-NT4, W5-AN4), FormsShots `testCareMoments` (F13, F15a) |
+| Client and visit | CV-DU1 to DU4, DP3, DP4, NT5 | `testCanvasVisit` walkVisitForm, walkVisitSaved, walkVisitReaction, walkVisitStates, walkRemember (RA-*) |
+| Client and visit | CV-DT1 to DT9 | `testTrackBBoards` (CV-DT*) |
+| Client and visit | CV-PE1, PE2 | FormsShots `testAlertsAndStates` (F8a, A29b) |
+| Client and visit | CV-EN1, EN3, NT12 | `testW5Closing` (W5-EN1, W5-EN1b), `testCanvasHomeAndAlerts` (AL-02, IN-01) |
+| Client and visit | A23a, F7, F16 (corrections) | FormsShots `testRecordDocuments`, `testAlertsAndStates`; `testTrackC1Boards` |
+| Services | L1, L3, L8, L10, L12, L14, E1 to E7, E14, P1, A1, V1, V2, V4, B2, B3, H2, O1, O3 | ServicesShots (pt-BR and en, light and dark) |
+| Devices and keys | K4, K7, K9, K10, K11, K13 to K18, K20 to K23 | `testDevicesBoards` (K*) |
+| Forms | F1, F1s, F1e, F1-ia, A20a, A20b, A20c, A19, A19a, F3c, F4, F5a to F5c, F6, F6-para, A24a, A24b, A25, A23a, A23b, F7, F8a, A21b, A22a, A22b, A23c to A23f, F9b to F9f, F12, A28, A30, F13, F14, F15a, F15b, F16, F17, F18, A29a to A29c | FormsShots `testLibrary`, `testPaper`, `testRecordDocuments`, `testClientMode`, `testCareMoments`, `testAlertsAndStates` |
+
+Not reached by any walk (listed, not guessed): MR-B4 / BB15 (loading), BB16 (offline), MR-H6 (first time), MR-C10,
+C11, C12, C13, C14, MR-X1, X2, X8, MR-A4, A5, CV-TP4, TP7, SO5, SO7, HI2, NA9, EN2, K1 to K3, K5, K6, K19, services L2,
+L7, L9, L13, E8, E10, E11, E13, E16, C4, C5, P2, O4, B4 to B7, N1, V3. Where a track's own capture already compared one
+of them it is noted in "Intended / already compared".
+
+## Defects
+
+Counts: 6 high, 5 medium, 15 low.
+
+| # | Board | Screen | What differs | Severity | File | Status |
+|---|---|---|---|---|---|---|
+| FD-01 | MR-B5 | Pause bookings sheet | "Pausar" is a big button at the bottom, against D271 ("the pause sheet says Pause in the corner"); the return date is a switch "Escolher uma data de volta", against D274 (the canvas: a checked list "Volta em": Ainda não sei / Escolher uma data, then a Data row) and the live line reads "Os clientes veem" where the canvas has "A cliente lê" | high | BelloHub/Screens/BookingSettings/Sheets/PauseSheet.swift | open |
+| FD-02 | MR-B9 | Where you see clients | "Salvar endereço"/"Salvo" is a big button at the bottom; D271 puts "Salvar" in the corner, dimmed until a change, with Back turning into Cancel. The address is four inline fields under a search field (canvas: one address row that opens the native search, plus "Como chegar") | high | BelloHub/Screens/BookingSettings/Workplace/WorkplaceView.swift | open |
+| FD-03 | MR-O5, MR-B7 | Your link sheet (setup Ready and Share your link) | The sheet ends in a big "Usar este link" button under an X, with no availability check and no live line; the canvas (the same sheet as B7) has Cancel and "Salvar" in the corner, "Disponível" under the field and "A cliente abre: bellohub.app/…" | high | BelloHub/Screens/Onboarding/…/ReadyLinkSheet.swift, Shared/BookingLink/LinkAddressField | open |
+| FD-04 | MR-O3, MR-BB3 | Readiness checklist (setup Ready and Booking page) | No "Seu nome" row (canvas: "Seu nome · Maria Silva" with its check, "hoje sem linha") | high | BelloHub/Screens/Shared/Readiness/ (ReadinessChecklist) | open |
+| FD-05 | MR-O4 | Setup, About you | Under the WhatsApp field a static "Aparece na sua página para os clientes." where the canvas has the live line of B10 ("A cliente vê: um botão "Falar no WhatsApp" com (11) 98765-4321"), which the booking page's WhatsApp row already shows | high | BelloHub/Screens/Onboarding/Steps/ About step; Cards/WhatsAppPartRow.swift has the line | open |
+| FD-06 | CV-CL2 | New client | No "Salvar" in the corner: a big "Salvar" plus "Salvar e agendar" at the bottom (canvas and D271: Save in the corner, dimmed until she types; only "Salvar e agendar" stays at the bottom, and only from the Clients tab). Same sheet from New appointment (AD-35) shows the big "Salvar". Allergies are an inline "+ Nova opção" (canvas: an "Alergias · Látex" row next to Etiquetas) | high | BelloHub/Screens/Clients/NewClient/ (NewClientView) | open |
+| FD-07 | MR-B6, MR-B7 | Share your link | The link field, "Salvar link"/"Salvo" and "Entrar no ar" still sit inside the page (a third Save on a screen that saves itself); the canvas has a "Seu link" row that opens the "Seu link" sheet with Save in the corner. Compartilhar and Copiar link are stacked full width (canvas: side by side under the QR); "Onde colocar" texts end in a big Copiar button (canvas: one row each with a trailing Copiar) | medium | BelloHub/Screens/BookingSettings/ShareLink/ShareLinkView.swift, Cards/CopyTextCard.swift | open |
+| FD-08 | MR-B6, MR-B9 | Share your link, Where you see clients | Plain Palette.bg where the boards say "Na névoa" (every screen opened from More stands on the mist, D164, D270) | medium | ShareLinkView.swift, WorkplaceView.swift (`.background(Palette.bg)` instead of `.screenMist()`) | open |
+| FD-09 | MR-BB5 | Booking page, How clients book | Maximum notice shows "60 dias de antecedência" in accent on its own line under the title (stacked), where minimum notice shows "2 horas" inline; the canvas has "60 dias" inline. The native menu options split "antecedên-cia" across lines | medium | BelloHub/Screens/BookingSettings/Cards/HowClientsBookSection.swift, MenuPickerRow.swift (value text) | open |
+| FD-10 | MR-BB13 | Booking page, online | "Ver minha página" is a secondary button (canvas: the primary orange action when online); Copiar link and Compartilhar are stacked full width (canvas: side by side) | medium | BelloHub/Screens/BookingSettings/Cards/BookingReadinessSection.swift / status card | open |
+| FD-11 | K15 | Privacy and security, Devices row | The device count "3" is drawn as the amber attention chip under the subtitle (SettingsRow `badge`, StatusPalette.pending); the canvas shows a plain trailing "3". Tiles are grey (`area: .rest`) where the canvas colors them | medium | BelloHub/Screens/Privacy/Devices/DevicesSection.swift (SettingsRow badge used for a count) | open |
+| FD-12 | MR-BB5 | Booking page, guests | Guests per booking is a −/+ stepper with "Sem acompanhantes" under it; canvas: a menu "Até 1" | low | HowClientsBookSection.swift | open |
+| FD-13 | MR-BB1 | Booking page thumbnail | No pencil on each part (the canvas uses it to say the part is tappable); drawn on the dark surface instead of the page's own paper with its address bar | low | BelloHub/Screens/BookingSettings/Cards/PageThumbnailCard.swift | open |
+| FD-14 | MR-BB3 | Booking page, On your page | No "Seu nome" row (canvas: name · business · "em Conta"); the photo row has no icon tile or avatar preview | low | PagePartsCard.swift | open |
+| FD-15 | MR-BB7 | What clients see | Time chips are accent-tinted; canvas draws them neutral (they are not buttons) | low | SlotPreviewSection.swift | open |
+| FD-16 | CV-NA5 | Booked: tell the client | Title "Agendamento confirmado." (canvas "Agendado"); "Agora não" is a capsule button (canvas: a plain link); no pencil on "Editar texto" | low | BelloHub/Screens/Calendar/NewAppointment success view | open |
+| FD-17 | MR-A1 | Account | Name, business and Instagram are label-above bordered fields (canvas: inline label-value rows); the booking link row has no Copiar when a link exists (not seen: the seed has no link) | low | BelloHub/Screens/Account/AccountContentView.swift | open |
+| FD-18 | CV-CL4 | Edit client | Archive, Merge, Export data and Delete data are four separate cards with large tiles (canvas: one grouped list); birthday is three menus Dia/Mês/Ano (canvas: one "Aniversário 12 mar" row) | low | BelloHub/Screens/Clients/Edit/ | open |
+| FD-19 | CV-TP2 | Record right after adding | The health form card ends in two text links "Enviar · Depois" (canvas: "Depois" and a filled "Enviar" button) | low | HealthFormNotice (shared) | open |
+| FD-20 | CV-HI1 | Record history | A draft shows a "Rascunho" chip; the canvas row says "Continuar" (opens the form) | low | BelloHub/Screens/ClientRecord/ timeline row | open |
+| FD-21 | CV-CL1 | Clients list | The "para voltar" strip shows only after filtering "Para voltar", not on the full list (CL-01 has a client away over 2 months and no strip); search sits behind the toolbar magnifier (canvas: the search field on the page) | low | BelloHub/Screens/Clients/ClientsContentView.swift | open |
+| FD-22 | MR-P2 | Cancellations and no-shows | "Cancelar com menos de 24 h conta" breaks between "24" and "h" (canvas keeps "24 h" together) | low | Localizable (non-breaking space in the "24 h" strings) | open |
+| FD-23 | K4, K20, K8 | Approve on your other iPhone (new device and approver) | The number stands bare and left-aligned: no card around it, no two-iPhones picture, no spinner on "Esperando a aprovação" | low | BelloHub/Screens/Privacy/Devices/ (DeviceAccess / approval views) | open |
+| FD-24 | K10, K11, K17, K22 | Device approval outcomes, spare key offer, device detail, no key | Missing the canvas icons and cards around the outcome (refused, offer, detail facts); K11 has no close X | low | BelloHub/Screens/Privacy/Devices/, RecoveryKey/ | open |
+| FD-25 | CV-SO6 (AX3) | Record About at the largest text | "+ Adicionar" puts its icon above the word (BelloButtonStyle stacks icon over text at accessibility sizes) where the canvas keeps one line | low | BelloHub/DesignSystem/Styles/BelloButtonStyle.swift | open |
+| FD-26 | MR-C15 (AX3) | What to record at the largest text | The segmented control keeps one line and truncates (canvas: the options wrap) | low | BelloHub/Screens/RecordTemplate/RecordTemplateContentView.swift | open |
+
+## Intended (already decided; not defects)
+
+| Board | Why it differs |
+|---|---|
+| MR-BB3 | Group title "Na sua página" (copy-more: LANG-01 renamed BB3 "On your page"); the hours row sits in it as part of the readiness checklist (D286); WhatsApp edits in place (D286) |
+| MR-BB11 | No per-part Edit over the full web page (D289) |
+| CV-NA8 | X instead of "Cancelar" (editorToolbar, D271); the service is a pushed choice row (PICK-1, a48bb8fdf) |
+| MR-O1 | Country row and business time zone above the three choices (D115 region row; the time zone row came with D205-era account settings) |
+| MR-O3 | "Horários" row with "Conferir" in the checklist (hours are suggested until she checks them, D286 readiness); "Ir para o Início" wording is the copywriter's |
+| CV-CL1 | Search lives in the navigation bar (iOS 26 toolbar search); "Todas · 48 / Filtro" is "5 clientes / Filtrar" and the free-plan line is at the top (registration line, D42) |
+| K7 | "Mostrar o número" comes first (D349c) |
+| K2, K3, K17 | Not built: "approved by" and "how it got the key" are not shown (D349b) |
+| K21 | Shows over Welcome (15783c66a) |
+| K18, K23 | Native anchored confirmation (iOS 26 popover) in place of the drawn alert |
+| CV-NA1 | X instead of "Cancelar" (editorToolbar, D271); the service chooser is pushed (PICK-1, services N1) |
+| CV-NA5 | "Camila recebe:" is the copywriter's lead-in (copy-client-visit: "{name} recebe:") |
+
+## Not captured in this pass
+
+- Devices K1 to K3, K5, K6, K19: states the `-uiDevices` seeds do not reach (D349b leaves K2/K3 unbuilt).
+- MR-BB7 service picker: shows only when more than one service is previewable; the seed has one priced service (walk miss "no bookingSettings.preview.servicePicker").
+- CV-NA3, NA4, CX1, NA7 states (missing time, clash line, out-of-rules line, discard dialog): the walk does not reach them; the code has them (D317, `onBookAnyway`, the overlap line); "no newAppointment.planPicker" is a walk miss.
+- CV-AN4 (could not mark as done): no failure seed.
+
