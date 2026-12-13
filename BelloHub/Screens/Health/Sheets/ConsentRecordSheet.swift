@@ -25,9 +25,10 @@ struct ConsentRecordSheet: View {
                 .navigationTitle(Text(title))
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationSubtitle(Text("consent.subtitle"))
+                // A new record is ready as it opens (the kind alone names it); an edit waits for a change.
                 .editorToolbar(
-                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, isSaving: viewModel.isSaving,
-                    idPrefix: "consent", onSave: viewModel.save
+                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, needsChange: viewModel.isEditing,
+                    isSaving: viewModel.isSaving, idPrefix: "consent", onSave: viewModel.save
                 )
                 .failureNotice(viewModel.errorMessage, identifier: "consent.error")
         }

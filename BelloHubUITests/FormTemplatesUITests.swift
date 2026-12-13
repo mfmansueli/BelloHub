@@ -85,8 +85,11 @@ final class FormTemplatesUITests: XCTestCase {
         app.tapButton("formTest.close")
         XCTAssertTrue(app.element("formTest.strip").waitToVanish(timeout: 10), "the preview did not close")
         app.tapButton("healthFormDetail.fillHere")
-        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "Fill in here did not ask who")
-        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
+        XCTAssertTrue(app.element("clientMode.who.note").waitToExist(timeout: 10), "Fill in here did not ask who")
+        // The first client of the list, as FormPageUITests picks for a form: the list puts the latest first.
+        let client = app.button(withPrefix: "clientPicker.client.")
+        XCTAssertTrue(client.waitToExist(timeout: 10), "no client to pick")
+        client.tap()
         XCTAssertTrue(app.element("clientMode.header").waitToExist(timeout: 15), "client mode did not open")
     }
 }
