@@ -10,8 +10,9 @@ import SwiftUI
 /// (the approved board V2-App-Pagina) and Copy and Share. Before she chose an address the next step is to choose it.
 /// "Go online" keeps its words and style and is never disabled (D261): with something missing the screen validates in
 /// place instead of publishing. Under the status, "Not online yet · 1 item missing" and a quiet "See what's missing"
-/// let her look first. Once online, "View my page" opens it as clients see it (SET-04), and nothing is orange. The
-/// card is the prototype's hero, with the hero palette's text colors, which are measured on its gradient.
+/// let her look first. Once online, "View my page" opens it as clients see it (SET-04) and is the one orange action
+/// (MR-BB13); Copy and Share are the small hero glass side by side under it. The card is the prototype's hero, with the
+/// hero palette's text colors, which are measured on its gradient.
 struct BookingLinkCard<Destination: View>: View {
     let link: BookingLink?
     let shareMessage: String
@@ -82,15 +83,22 @@ struct BookingLinkCard<Destination: View>: View {
             }
             FittingRow(spacing: Spacing.row, fillsWidth: true) {
                 Button(action: onCopy) {
-                    Text(isCopied ? "bookingSettings.link.copied" : "bookingSettings.link.copy")
+                    Label {
+                        Text(isCopied ? "bookingSettings.link.copied" : "shareLink.copy.short")
+                    } icon: {
+                        Image(icon: isCopied ? .check : .copy)
+                    }
                 }
-                // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1).
-                .buttonStyle(.belloOnHero)
+                // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1), small so
+                // the pair shares one line (MR-BB13); FittingRow still stacks them when a word would not fit.
+                .buttonStyle(.belloCompactOnHero)
+                // The short word on the glass; VoiceOver hears what it copies.
+                .accessibilityLabel(Text(isCopied ? "bookingSettings.link.copied" : "bookingSettings.link.copy"))
                 .accessibilityIdentifier("bookingSettings.copyButton")
                 ClientLinkShareButton(message: ClientLinkMessage(sentence: shareMessage, url: link.url)) {
                     Label { Text("bookingSettings.link.share") } icon: { Image(icon: .share) }
                 }
-                .buttonStyle(.belloOnHero)
+                .buttonStyle(.belloCompactOnHero)
                 .accessibilityIdentifier("bookingSettings.shareButton")
             }
         } else {
@@ -112,7 +120,7 @@ struct BookingLinkCard<Destination: View>: View {
         Button { showsPage = true } label: {
             Label { Text("bookingSettings.link.viewPage") } icon: { Image(icon: .globe) }
         }
-        .buttonStyle(.belloOnHero)
+        .buttonStyle(.belloPrimary)
         .accessibilityIdentifier("bookingSettings.viewPageButton")
         .safariCover(isPresented: $showsPage, url: link.url)
     }
