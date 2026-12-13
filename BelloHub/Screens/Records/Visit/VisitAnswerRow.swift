@@ -48,7 +48,10 @@ struct VisitAnswerRow: View {
         if row.isPrivate {
             text
         } else {
+            // Selectable text exposes its raw string, isolates included ("⁨Calming serum⁩", ar W8 audit): the clean
+            // label goes on again after it.
             text.textSelection(.enabled)
+                .accessibilityLabel(Text(verbatim: SpokenLabel.join([row.value], locale: locale)))
         }
     }
 

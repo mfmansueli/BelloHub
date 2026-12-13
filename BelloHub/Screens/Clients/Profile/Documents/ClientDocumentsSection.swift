@@ -128,19 +128,20 @@ struct ClientDocumentsSection: View {
     private func list(_ groups: ClientDocumentGroups) -> some View {
         if !groups.waiting.isEmpty {
             SectionHeader(
-                title: Text(LocalizedStringResource(
+                // Spoken without the " · " (W8 audit), like every count line.
+                title: Text(spoken: LocalizedStringResource(
                     "clientRecord.documents.waitingCount",
                     defaultValue: "Waiting on the client · \(groups.waiting.count)"
-                ).localized(in: locale)),
+                ), locale: locale),
                 trailing: .control(AnyView(addMenu)), placement: .inline
             )
             card(groups.waiting, groups: groups)
         }
         if !groups.kept.isEmpty {
             SectionHeader(
-                title: Text(LocalizedStringResource(
+                title: Text(spoken: LocalizedStringResource(
                     "clientRecord.documents.keptCount", defaultValue: "On file · \(groups.kept.count)"
-                ).localized(in: locale)),
+                ), locale: locale),
                 trailing: keptTrailing(groups), placement: .inline
             )
             card(KeptFilterRules.filtered(groups.kept, by: keptFilter), groups: groups)
@@ -203,6 +204,9 @@ struct ClientDocumentsSection: View {
                 onPatchTest: { health.startPatchTest() }
             )
         }
+        // In a section title, not a toolbar: the word alone answered in 30 x 20 pt (W8 audit), so it takes 44 pt.
+        .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+        .contentShape(Rectangle())
     }
 
     private var showsIntelligence: Bool {
