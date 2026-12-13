@@ -2,7 +2,7 @@
 
 The W8 closing audit changed four existing values; nothing new. They are drafted in every authored localization and
 merged (Config/Locale/strings/s4-tags-record-template.json, `needs_review`; en-GB `Grey` in Config/Locale/overrides/en-GB.json);
-es-419 and en-GB are derived. For the copywriter and translator to settle in their next pass.
+es-419 and en-GB are derived. Settled in the copy pass of 2026-12-13 (docs/07-LOCALIZATION.md §4.34): every draft kept but hi Gray, now *ग्रे*.
 
 ## Tag color names (`tag.color.rose`, `.sage`, `.peach`, `.sand`)
 
@@ -76,6 +76,6 @@ one named "Peach", so the words now say the color she sees. Plain color words, a
 | de | Grau |
 | tr | Gri |
 | id | Abu-abu |
-| hi | धूसर |
+| hi | ग्रे |
 | ar | رمادي |
 
