@@ -18,6 +18,8 @@ struct ReadinessChecklist: View {
 
     /// What the rows show beside their state.
     struct Values {
+        /// Her name as her page shows it ("Maria Silva"), or nil while she has none.
+        var name: String?
         /// `bellohub.app/ana`, or nil before she has a link.
         var link: String?
         var linkCheck = BookingReadiness.LinkCheck.unknown
@@ -82,8 +84,10 @@ struct ReadinessChecklist: View {
         switch entry.item {
         case .name:
             return ChecklistRow(
-                icon: .user, area: .agenda, title: Text("readiness.name"), note: Text("readiness.name.hint"),
-                noteColor: Palette.roseText, status: status, showsChevron: opensSomething, isLit: isLit
+                icon: .user, area: .agenda, title: Text("readiness.name"),
+                value: values.name.map { Text(verbatim: $0) },
+                note: values.name == nil ? Text("readiness.name.hint") : nil, noteColor: Palette.roseText,
+                status: status, showsChevron: opensSomething, isLit: isLit
             )
         case .link:
             return ChecklistRow(
@@ -139,6 +143,11 @@ struct ReadinessChecklist: View {
 
     /// Her place, the area she covers, or both, by her mode ("Rua Augusta 1200, São Paulo · Zona Sul").
     private var placeValue: String? { values.setup.placeSummary }
+
+    /// The name the name row shows: hers, or her business's when she gave only that; nil while both are empty.
+    nonisolated static func shownName(displayName: String, businessName: String) -> String? {
+        [displayName, businessName].map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.first { !$0.isEmpty }
+    }
 
     static func placeHint(_ mode: WorkplaceMode) -> LocalizedStringKey {
         switch mode {

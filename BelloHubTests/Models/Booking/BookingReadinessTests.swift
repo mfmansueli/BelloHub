@@ -29,7 +29,7 @@ struct BookingReadinessTests {
         let readiness = BookingReadiness.evaluate(
             slug: nil, setup: setup(nil), services: services(0), hoursAreStarter: true
         )
-        #expect(readiness.entries.map(\.item) == [.link, .place, .services, .hours])
+        #expect(readiness.entries.map(\.item) == [.name, .link, .place, .services, .hours])
         #expect(readiness.state(of: .link) == .missing)
         #expect(readiness.state(of: .place) == .missing)
         #expect(readiness.state(of: .services) == .missing)
@@ -127,17 +127,24 @@ struct BookingReadinessTests {
         #expect(none.state(of: .services) == .missing, "only values are a next step; no service still blocks")
     }
 
-    @Test("Her name has a row only while it is missing, first in the list")
+    @Test("Her name is always the first row: checked once set, missing without it (MR-O3)")
     func nameRow() {
         let named = BookingReadiness.evaluate(
             slug: "ana", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: false
         )
-        #expect(named.state(of: .name) == nil)
+        #expect(named.entries.first == BookingReadiness.Entry(item: .name, state: .done))
         let unnamed = BookingReadiness.evaluate(
             slug: "ana", setup: setup(.studio, address: true), services: services(1), hoursAreStarter: false,
             hasName: false
         )
         #expect(unnamed.entries.first == BookingReadiness.Entry(item: .name, state: .missing))
         #expect(!unnamed.canGoOnline)
+    }
+
+    @Test("The name row shows her name, else her business's, and nothing while both are empty")
+    func shownName() {
+        #expect(ReadinessChecklist.shownName(displayName: " Maria Silva ", businessName: "Studio M") == "Maria Silva")
+        #expect(ReadinessChecklist.shownName(displayName: "", businessName: "Studio M") == "Studio M")
+        #expect(ReadinessChecklist.shownName(displayName: " ", businessName: "") == nil)
     }
 }

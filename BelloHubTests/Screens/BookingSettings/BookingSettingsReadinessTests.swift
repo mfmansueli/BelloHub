@@ -134,7 +134,7 @@ struct BookingSettingsReadinessTests {
     @Test("The checklist is the setup's: link, where she sees clients (by her mode), services and hours (D115)")
     func sharedChecklist() async throws {
         let (model, _) = try await makeModel(services: [pricedService()])
-        #expect(model.readiness.entries.map(\.item) == [.link, .place, .services, .hours])
+        #expect(model.readiness.entries.map(\.item) == [.name, .link, .place, .services, .hours])
         #expect(model.readiness.state(of: .link) == .missing && model.readiness.state(of: .services) == .done)
         #expect(model.readiness.state(of: .place) == .missing)
         #expect(model.missingMinimums == [.link, .place])

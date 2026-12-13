@@ -45,6 +45,9 @@ struct ReadyStepView: View {
         let whatsApp = viewModel.clientWhatsAppChoice.flatMap { $0.isEmpty ? nil : $0 }
             ?? (viewModel.draft.clientWhatsApp == nil ? viewModel.signInPhone : nil)
         return ReadinessChecklist.Values(
+            name: ReadinessChecklist.shownName(
+                displayName: viewModel.draft.displayName, businessName: viewModel.draft.businessName
+            ),
             link: slug.isEmpty ? nil : BookingLink(slug: slug).display, linkCheck: viewModel.readyLinkCheck,
             setup: viewModel.readySetup, services: viewModel.readyServices, hours: hours,
             whatsApp: whatsApp.map(PhoneFormatter.shown)
