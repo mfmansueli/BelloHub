@@ -1535,22 +1535,6 @@
    "يذكّرك غدًا بالسؤال عن العميل"
   ],
   [
-   "incident.save",
-   "4.9 button",
-   "Save to record",
-   "Salvar na ficha",
-   "Guardar na ficha",
-   "Guardar en la ficha",
-   "Guardar en la ficha",
-   "Salva nella scheda",
-   "Enregistrer au dossier",
-   "In der Akte speichern",
-   "Dosyaya kaydet",
-   "Simpan ke berkas",
-   "रिकॉर्ड में सहेजें",
-   "حفظ في السجل"
-  ],
-  [
    "incident.error.load",
    "4.9 load error",
    "We could not open this client. Try again.",

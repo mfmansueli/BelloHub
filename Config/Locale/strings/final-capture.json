@@ -29,6 +29,38 @@
    "Menyimpan…",
    "सहेजा जा रहा है…",
    "جارٍ الحفظ…"
+  ],
+  [
+   "incident.live",
+   "CV-DP3. Live line under a new reaction note, before it is saved: where the note will be read. \"History\" is the client record's History tab (clientRecord.section.history).",
+   "Shows in: History.",
+   "Aparece em: Histórico.",
+   "Aparece em: Histórico.",
+   "Aparece en: Historial.",
+   "Aparece en: Historial.",
+   "Compare in: Storico.",
+   "Apparaît dans : Historique.",
+   "Erscheint in: Verlauf.",
+   "Şurada görünür: Geçmiş.",
+   "Muncul di: Riwayat.",
+   "इनमें दिखता है: इतिहास।",
+   "يظهر في: السجل."
+  ],
+  [
+   "incident.live.visit",
+   "CV-DP3. Live line under a new reaction note when she chose the visit it belongs to. %@ is that visit's short date (\"Dec 12\"). \"History\" is the record's History tab.",
+   "Shows in: History, and on the visit of %@.",
+   "Aparece em: Histórico e no atendimento de %@.",
+   "Aparece em: Histórico e no atendimento de %@.",
+   "Aparece en: Historial y en la visita del %@.",
+   "Aparece en: Historial y en la visita del %@.",
+   "Compare in: Storico e nella visita del %@.",
+   "Apparaît dans : Historique et dans la visite du %@.",
+   "Erscheint in: Verlauf und beim Besuch vom %@.",
+   "Şurada görünür: Geçmiş ve %@ tarihli ziyaret.",
+   "Muncul di: Riwayat dan kunjungan %@.",
+   "इनमें दिखता है: इतिहास और %@ की विज़िट में।",
+   "يظهر في: السجل وزيارة %@."
   ]
  ]
 }

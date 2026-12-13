@@ -31,13 +31,6 @@ struct IncidentContentView: View {
                 .onClientMist(viewModel.clientID)
                 .navigationTitle(Text("incident.title"))
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .close) { dismiss() }
-                            .accessibilityIdentifier("incident.closeButton")
-                            .keyboardShortcut(.cancelAction)
-                    }
-                }
         }
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $agendaSheet)
@@ -51,11 +44,25 @@ struct IncidentContentView: View {
     private var content: some View {
         switch viewModel.phase {
         case .form: form
-        case .saved: saved
-        case .loading: RecordStateView(prefix: "incident", isMissing: false, errorMessage: nil, retry: viewModel.load)
-        case .missing: RecordStateView(prefix: "incident", isMissing: true, errorMessage: nil, retry: viewModel.load)
+        case .saved: saved.toolbar { closeItem }
+        case .loading:
+            RecordStateView(prefix: "incident", isMissing: false, errorMessage: nil, retry: viewModel.load)
+                .toolbar { closeItem }
+        case .missing:
+            RecordStateView(prefix: "incident", isMissing: true, errorMessage: nil, retry: viewModel.load)
+                .toolbar { closeItem }
         case .failed(let message):
             RecordStateView(prefix: "incident", isMissing: false, errorMessage: message, retry: viewModel.load)
+                .toolbar { closeItem }
+        }
+    }
+
+    /// Outside the form there is nothing to save: the sheet only closes.
+    private var closeItem: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .close) { dismiss() }
+                .accessibilityIdentifier("incident.closeButton")
+                .keyboardShortcut(.cancelAction)
         }
     }
 
@@ -74,6 +81,12 @@ struct IncidentContentView: View {
                 }
                 clientRow
                 line
+                LiveResultLine(text: liveLine, identifier: "incident.live")
+                if !IncidentRules.canSave(viewModel.draft) {
+                    Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("incident.needsChoices")
+                }
                 FooterNote(text: "incident.lockNote", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)
@@ -81,7 +94,22 @@ struct IncidentContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("incident.form")
-        .safeAreaInset(edge: .bottom) { saveBar }
+        // Save in the corner (CV-DP3, D271): it was "Save to record" at the bottom.
+        .editorToolbar(
+            hasChanges: viewModel.draft != IncidentDraft(), canSave: IncidentRules.canSave(viewModel.draft),
+            needsChange: false, isSaving: viewModel.isWorking, idPrefix: "incident", onSave: viewModel.save
+        )
+    }
+
+    /// Where the note will be read (CV-DP3): History, and the visit it belongs to when she chose one.
+    private var liveLine: Text {
+        guard let record = viewModel.visits.first(where: { $0.id == viewModel.draft.recordID }) else {
+            return Text("incident.live")
+        }
+        let day = visitDay(record)
+        return Text(spoken: LocalizedStringResource(
+            "incident.live.visit", defaultValue: "Shows in: History, and on the visit of \(day)."
+        ), locale: locale)
     }
 
     private var clientRow: some View {
@@ -216,24 +244,6 @@ struct IncidentContentView: View {
         )
         .belloCard(cornerRadius: Radius.tile)
         .environment(\.isOnMist, false)
-    }
-
-    private var saveBar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.xs) {
-                Button { viewModel.save() } label: { Text("incident.save") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isWorking)
-                    // The choices only: while it saves, the loading button ignores taps without looking greyed out.
-                    .disabled(!IncidentRules.canSave(viewModel.draft))
-                    .accessibilityIdentifier("incident.saveButton")
-                if !IncidentRules.canSave(viewModel.draft) {
-                    Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
     }
 
     // MARK: - Saved
