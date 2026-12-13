@@ -65,7 +65,7 @@ struct ShareLinkView: View {
             .padding(.bottom, Spacing.xl)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("shareLink.title"))
         .navigationBarTitleDisplayMode(.inline)
         // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).

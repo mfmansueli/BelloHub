@@ -67,7 +67,7 @@ struct AvailabilityContentView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("availability.title"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
