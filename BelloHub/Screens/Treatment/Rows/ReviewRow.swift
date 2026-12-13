@@ -55,9 +55,9 @@ struct ReviewRow: View {
             Text(verbatim: proposal.field.name).font(Typography.meta).foregroundStyle(Palette.ink2)
             value
             ForEach(proposal.newWords, id: \.self) { word in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "treatmentFlow.review.newWord", defaultValue: "New: \(word) · just this time"
-                ))
+                ), locale: locale)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
