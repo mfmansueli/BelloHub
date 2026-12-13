@@ -5,6 +5,8 @@ Written 2026-12-10 from: the services build branches (read only), qa/forms-captu
 NEXT-SESSION-2026-12-08 (w16), docs/PROGRESS.md, docs/flows/backlog.md, the cleanup plan (w33, plan/cleanup) and the
 dead-code inventories of both canvas notes. It replaces the draft "build-more-client". Nothing in it is built yet.
 
+**Status 2026-12-13:** W0 and the W1 server rows shipped with the services and security releases (D266–D269 on main). W2–W8 are built and merged on feat/w3 (D270–D357) and go out as one PR with one deploy. The unticked boxes below are history. What is really left: SEC-36 (owner tool), SheetConfirmButton until editorToolbar has a busy state, Shared/AddChoices and SectionHeader `.add` (kept on purpose, W7c), FormRememberSheet / RememberAlways, SyncStatusService.setOffline wiring, the MR-G3 capture seed, the R2-05 re-check on the release iOS, and the owner session items (docs/plans/owner-final-session-2026-12.md).
+
 **Goal:** leave nothing behind. Every approved board ships, every open row has an owner, and the old paths go.
 **Budget:** at most 2 agents at a time. No sub-agents or workflows. Lean briefs (a brief is this file's row + its files).
 **Gates:**
