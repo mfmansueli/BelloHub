@@ -42,13 +42,24 @@ struct AboutClientRowView: View {
         if case .alert = row.value { true } else { false }
     }
 
+    /// In bold a long word ("Empfindlichkeiten") would break at the largest sizes, so the title steps down to the
+    /// size where its longest word fits. A field she switched off keeps its chip beside the title in a flow: the
+    /// word-fit title answers its longest word as its ideal width, which a flow would place one word per line.
+    @ViewBuilder
     private var title: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
-            Text(spoken: row.label, locale: locale)
-                .font(Typography.bodyStrong)
-                .foregroundStyle(isAlert ? Palette.coralText : Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            if row.isOff { StatusChip(label: "clientRecord.about.fieldOff", style: StatusPalette.completed) }
+        if row.isOff {
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
+                Text(spoken: row.label, locale: locale)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                StatusChip(label: "clientRecord.about.fieldOff", style: StatusPalette.completed)
+            }
+        } else {
+            WordFitTitle(
+                text: row.label, fonts: [Typography.bodyStrong], color: isAlert ? Palette.coralText : Palette.ink,
+                isHeader: false
+            )
         }
     }
 
