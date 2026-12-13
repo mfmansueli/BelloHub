@@ -327,7 +327,7 @@ extension SheetSurfaceAuditUITests {
 
     static let otherSheets: [SheetSurfaceVisit] = nestedSheets + [
         SheetSurfaceVisit(
-            name: "ready-link", kind: .sheet, arguments: [], ready: "onboarding.linkSheet.closeButton"
+            name: "ready-link", kind: .sheet, arguments: [], ready: "onboarding.linkSheet.cancelButton"
         ) { app in
             app.createAccount()
             app.completeSetup()

@@ -5,11 +5,13 @@
 
 import SwiftUI
 
-/// Change on Ready's link row (D115): the same field as Share your link (`LinkAddressField` with its checker), her
-/// names' suggestions, and one button that uses the address. Nothing changes until she taps it.
+/// Change on Ready's link row (D115, MR-O5): the same field as Share your link (`LinkAddressField` with its checker, which
+/// checks the address as the sheet opens), her names' suggestions, the line that says what clients open, and Save in
+/// the corner (D271). Nothing changes until she saves.
 struct ReadyLinkSheet: View {
     @State private var checker: LinkAddressChecker
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     let viewModel: OnboardingViewModel
 
     init(viewModel: OnboardingViewModel) {
@@ -18,9 +20,9 @@ struct ReadyLinkSheet: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.md) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     LinkAddressField(
                         checker: checker, host: BookingLink(slug: "").host,
                         suggestions: BookingSlug.suggestions(
@@ -28,33 +30,36 @@ struct ReadyLinkSheet: View {
                         ),
                         identifierPrefix: "onboarding.linkSheet"
                     )
+                    if !checker.draft.isEmpty {
+                        LiveResultLine(text: liveLine, identifier: "onboarding.linkSheet.live")
+                    }
                 }
                 .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.md)
             }
-            .padding(.top, Spacing.sm)
-            .padding(.bottom, Spacing.lg)
-        }
-        .pinnedHeader {
-            SheetHeader(
-                title: "onb.ready.linkSheet.title", subtitle: "onb.ready.linkSheet.subtitle",
-                closeLabel: "common.cancel", closeIdentifier: "onboarding.linkSheet.closeButton"
-            ) { dismiss() }
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .background(Palette.bg)
-        .safeAreaInset(edge: .bottom) {
-            Button {
+            .scrollDismissesKeyboard(.interactively)
+            .background(Palette.bg)
+            .navigationTitle(Text("onb.ready.linkSheet.title"))
+            .navigationSubtitle(Text("onb.ready.linkSheet.subtitle"))
+            .navigationBarTitleDisplayMode(.inline)
+            .editorToolbar(
+                hasChanges: checker.draft != viewModel.readySlug, canSave: checker.isUsable,
+                idPrefix: "onboarding.linkSheet"
+            ) {
                 viewModel.chooseSlug(checker.draft)
                 dismiss()
-            } label: { Text("onb.ready.linkSheet.use") }
-            .buttonStyle(.belloPrimary)
-            .disabled(!checker.isUsable)
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .accessibilityIdentifier("onboarding.linkSheet.useButton")
+            }
         }
+        .task { if !checker.draft.isEmpty { await checker.checkShown() } }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+    }
+
+    /// "Clients open: bellohub.app/maria-silva", the link as it will be.
+    private var liveLine: Text {
+        let link = BidiIsolate.wrap(BookingLink(slug: checker.draft).display)
+        return Text(spoken: LocalizedStringResource(
+            "onb.ready.linkSheet.live", defaultValue: "Clients open: \(link)"
+        ), locale: locale)
     }
 }

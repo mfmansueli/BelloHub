@@ -61,6 +61,22 @@
    "Muncul di: Riwayat dan kunjungan %@.",
    "इनमें दिखता है: इतिहास और %@ की विज़िट में।",
    "يظهر في: السجل وزيارة %@."
+  ],
+  [
+   "onb.ready.linkSheet.live",
+   "MR-O5, MR-B7. Live line in the Your link sheet: the booking link as clients will open it. %@ is the link, e.g. bellohub.app/maria-silva (kept left-to-right).",
+   "Clients open: %@",
+   "Os clientes abrem: %@",
+   "Os clientes abrem: %@",
+   "Tus clientes abren: %@",
+   "Tus clientes abren: %@",
+   "I clienti aprono: %@",
+   "Vos clients ouvrent : %@",
+   "Deine Kundschaft öffnet: %@",
+   "Müşterileriniz şunu açar: %@",
+   "Klien membuka: %@",
+   "क्लाइंट यह खोलते हैं: %@",
+   "يفتح العملاء: %@"
   ]
  ]
 }
