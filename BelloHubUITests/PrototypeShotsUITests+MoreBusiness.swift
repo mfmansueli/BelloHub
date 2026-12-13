@@ -25,10 +25,10 @@ extension PrototypeShotsUITests {
                 return screen.miss("MA-07: no accepting switch")
             }
             screen.flip(
-                "bookingSettings.acceptingSwitch", opens: screen.app.switches["bookingSettings.pauseSheet.dateSwitch"]
+                "bookingSettings.acceptingSwitch", opens: screen.app.buttons["bookingSettings.pauseSheet.backOn.date"]
             )
-            screen.shot("MA-07", "bookingSettings.pauseSheet.dateSwitch")
-            screen.tap("bookingSettings.pauseSheet.confirmButton")
+            screen.shot("MA-07", "bookingSettings.pauseSheet.backOn.date")
+            screen.tap("bookingSettings.pauseSheet.saveButton")
             screen.shot("MA-08", "bookingSettings.resumeButton")
         }
     }

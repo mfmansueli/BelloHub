@@ -1666,22 +1666,6 @@
    "يظل بإمكان العملاء مراسلتك، وتبقى المواعيد المحجوزة كما هي."
   ],
   [
-   "bookingSettings.pauseSheet.chooseDate",
-   "Switch: pick a return date for the pause.",
-   "Choose a return date",
-   "Escolher uma data de volta",
-   "Escolher uma data de regresso",
-   "Elegir una fecha de regreso",
-   "Elegir una fecha de regreso",
-   "Scegli una data di rientro",
-   "Choisir une date de retour",
-   "Rückkehrdatum wählen",
-   "Dönüş tarihi seç",
-   "Pilih tanggal kembali",
-   "वापसी की तारीख़ चुनें",
-   "اختيار تاريخ عودة"
-  ],
-  [
    "bookingSettings.confirmNew.title",
    "Switch title: new clients wait for her approval.",
    "Confirm new clients first",

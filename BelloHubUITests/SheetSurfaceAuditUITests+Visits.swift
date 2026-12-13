@@ -199,10 +199,10 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("account.deleteButton")
             app.tapButton("deleteAccount.exportButton")
         },
-        SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.dateSwitch") { app in
+        SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.backOn.date") { app in
             app.openSettingsRow("more.bookingPageRow")
             app.flipSwitch(
-                "bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"]
+                "bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"]
             )
         },
         SheetSurfaceVisit(name: "break-editor", kind: .sheet, ready: "availability.breakSheet.nameField") { app in

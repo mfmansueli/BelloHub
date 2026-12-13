@@ -41,10 +41,10 @@ final class BookingSetupUITests: XCTestCase {
 
         // Pause the page with a return date.
         app.tapButton("more.bookingPageRow")
-        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"])
-        app.flipSwitch("bookingSettings.pauseSheet.dateSwitch")
+        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"])
+        app.tapButton("bookingSettings.pauseSheet.backOn.date")
         XCTAssertTrue(app.element("bookingSettings.pauseSheet.datePicker").waitToExist(timeout: 5))
-        app.tapButton("bookingSettings.pauseSheet.confirmButton")
+        app.tapButton("bookingSettings.pauseSheet.saveButton")
         XCTAssertTrue(app.element("bookingSettings.returnDatePicker").waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["bookingSettings.resumeButton"].exists)
 

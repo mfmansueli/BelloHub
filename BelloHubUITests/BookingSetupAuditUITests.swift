@@ -122,14 +122,11 @@ final class BookingSetupAuditUITests: XCTestCase {
         try audit(app, "\(tag) booking page")
         // The pause sheet, then the paused state with a return date.
         XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.acceptingSwitch"]), "\(tag) switch")
-        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"])
-        XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.pauseSheet.dateSwitch"]), "\(tag) pause")
-        // At the largest size in pt-BR and de the message pushes the switch under the pinned confirm button.
-        app.flipSwitch(
-            "bookingSettings.pauseSheet.dateSwitch", clearOf: app.buttons["bookingSettings.pauseSheet.confirmButton"]
-        )
+        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"])
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.pauseSheet.backOn.date"]), "\(tag) pause")
+        app.tapButton("bookingSettings.pauseSheet.backOn.date")
         try audit(app, "\(tag) pause sheet")
-        app.tapButton("bookingSettings.pauseSheet.confirmButton")
+        app.tapButton("bookingSettings.pauseSheet.saveButton")
         XCTAssertTrue(app.element("bookingSettings.returnDatePicker").waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page paused")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]), "\(tag) rules")
@@ -166,8 +163,8 @@ final class BookingSetupAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingSettings.onlineStatus").waitToExist(timeout: 5), "\(tag) card online")
         try audit(app, "\(tag) booking page, online")
         XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.acceptingSwitch"]), "\(tag) switch")
-        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"])
-        app.tapButton("bookingSettings.pauseSheet.confirmButton")
+        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"])
+        app.tapButton("bookingSettings.pauseSheet.saveButton")
         XCTAssertTrue(app.buttons["bookingSettings.resumeButton"].waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page, paused online")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]), "\(tag) stop")
