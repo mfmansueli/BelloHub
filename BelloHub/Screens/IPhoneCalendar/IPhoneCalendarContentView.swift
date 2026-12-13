@@ -38,7 +38,8 @@ struct IPhoneCalendarContentView: View {
                     .frame(minHeight: 64)
                 }
                 if viewModel.hidesNames {
-                    LiveResultLine(text: Text(liveLine), identifier: "iPhoneCalendar.live")
+                    // Spoken without the " · " of the event title it quotes (W8 audit).
+                    LiveResultLine(text: Text(spoken: liveLine, locale: locale), identifier: "iPhoneCalendar.live")
                 }
             }
             .padding(.horizontal, Spacing.gutter)

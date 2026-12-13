@@ -123,6 +123,9 @@ final class PrototypeWalk {
     func tap(_ element: XCUIElement, named name: String) -> Bool {
         guard element.waitToExist(timeout: 2) else { return lose("no \(name) to tap") }
         app.dismissKeyboard()
+        // Asking isHittable of an element laid out but not drawn yet fails the whole test instead of answering false
+        // ("Activation point invalid": home.next.open on the dark board's first launch, W8 audit): wait for its frame.
+        guard XCUIElement.poll(timeout: 5, { !element.frame.isEmpty }) else { return lose("\(name) has no frame") }
         if !element.isHittable || isCutBelow(element) { app.scrollAboveBottomBar(element) }
         _ = element.waitToBeEnabled(timeout: 5)
         if element.isHittable {

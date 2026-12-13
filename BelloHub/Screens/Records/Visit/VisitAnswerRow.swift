@@ -71,7 +71,8 @@ struct VisitAnswerRow: View {
         ).resolved(in: locale)
         return VStack(alignment: .leading, spacing: Spacing.xxs) {
             if let old = mark.oldValue {
-                Text(verbatim: shown(old)).strikethrough().accessibilityHidden(true)
+                // Spoken clean too: XCUITest still reached the hidden line with its isolates (ar, W8 audit).
+                Text(spoken: shown(old), locale: locale).strikethrough().accessibilityHidden(true)
             }
             Text(spoken: words, locale: locale)
         }
