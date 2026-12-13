@@ -109,7 +109,13 @@ final class ServicesAuditUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.button(prefix: "products.row.", containing: "Calming serum")),
                       "\(tag) products")
         try audit(app, "\(tag) products")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"]), "\(tag) products add")
+        // Add sits in the title of the products part, above the rows. At AX5 the audit leaves the list further down,
+        // in the suggestions, and the title has left the list's tree, so a search downwards never finds it (W8):
+        // climb back to it first, in short drags that stop before the sheet itself moves.
+        let add = app.buttons["fieldEditor.products.addButton"]
+        if !(add.exists && add.isHittable) {
+            XCTAssertTrue(app.scrollUpUntilVisible(add) || app.scrollUntilVisible(add), "\(tag) products add")
+        }
         app.tapButton("fieldEditor.products.addButton")
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
@@ -120,7 +126,12 @@ final class ServicesAuditUITests: XCTestCase {
     }
 
     private func walkCredentials(_ app: XCUIApplication, tag: String) throws {
-        // Training is a part of the booking page (MR-BB2).
+        // Training is a part of the booking page (MR-BB2). Back from What to record at AX5, More's list sits where
+        // that row was, and the booking page's row, the first one, is above the screen.
+        let bookingPage = app.buttons["more.bookingPageRow"]
+        if !(bookingPage.waitToExist(timeout: 2) && bookingPage.isHittable) {
+            XCTAssertTrue(app.scrollUpUntilVisible(bookingPage), "\(tag) booking page row")
+        }
         app.tapButton("more.bookingPageRow")
         app.scrollToAndTap("bookingSettings.trainingRow")
         XCTAssertTrue(app.element("credentials.showToggle").waitToExist(timeout: 8), "\(tag) credentials")

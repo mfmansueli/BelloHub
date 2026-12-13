@@ -700,6 +700,10 @@ its zone). One rule for every row and card, in every language and at every text 
    rounded-square track. Its words follow Dynamic Type and stop growing at the size where all fit whole; only more
    than four options give the menu row. Until D187 the system segments showed while every word fit (`SegmentFitLayout`,
    removed); the owner chose the squarer look of the forms canvas for the whole app.
+8. **A custom layout places a text with the proposal it measured it at** (none for one line that fits): placed in
+   exactly the width it measured, a text can round past it and wrap or cut its last word. `FlowLayout`, `OneLineFit`
+   and `LabelValueLayout` follow it, side by side and stacked; the stacked branch still placed each text at its own
+   width and cut Clients' "On your list twice" and its Merge at AX5 (W8 audit, `LabelValueLayoutTests`).
 
 Components: `ListRowContent` (rows), `LabelValueLayout` (pairs, inside the shared rows only: `LabeledValueRow`,
 `FieldHeader`, `CardMetaLine`, `LineWithAction`; rule 10), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,

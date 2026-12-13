@@ -12,14 +12,22 @@ struct RemovedHereSheet: View {
     let notice: RemovedHereNotice
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Full height at the accessibility sizes: the medium detent showed only the title and half a sentence at AX5,
+    /// and iOS draws a sheet at that height a little scaled down, so the audit read the whole one-line title as
+    /// clipped (W8 audit, "Not approved").
+    private var detents: Set<PresentationDetent> {
+        dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium, .large]
+    }
 
     var body: some View {
-        // In a scroll view so the words never clip at the accessibility sizes in the medium detent (W8 audit, AX5).
+        // In a scroll view so the words scroll instead of clipping when the text is large.
         ScrollView {
             content
         }
         .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.medium, .large])
+        .presentationDetents(detents)
     }
 
     private var content: some View {
@@ -27,7 +35,6 @@ struct RemovedHereSheet: View {
             Text(notice == .refused ? "deviceAccess.refused.title" : "devices.removedHere.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("removedHere.title")
             Text(notice == .refused ? "deviceAccess.refused.message" : "devices.removedHere.message")
                 .font(Typography.body).foregroundStyle(Palette.ink2)

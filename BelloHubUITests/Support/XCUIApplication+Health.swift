@@ -18,19 +18,45 @@ extension XCUIApplication {
         )
     }
 
-    /// The English words of each item of Documents' Add menu (F7, D272): iOS does not always pass a menu item's
-    /// SwiftUI identifier on, so the item is also found by its label (`menuItem(_:englishLabel:)`).
-    static let documentAddLabels = [
-        "clientRecord.documents.sendForm": "Send form", "clientRecord.documents.askSignature": "Ask for a signature",
-        "clientRecord.documents.fillForm": "Fill in a form", "clientRecord.documents.signConsent": "Sign a consent",
-        "clientRecord.documents.addConsent": "Signed paper", "clientRecord.documents.addFile": "File",
-        "clientRecord.documents.recordPatchTest": "Patch test"
+    /// The words of each item of Documents' Add menu (F7, D272) in the localizations the audits walk
+    /// (`AuditRun.standardLocales`: en, pt-BR, de, ar, hi), copied from Localizable.xcstrings: iOS does not pass a
+    /// menu item's SwiftUI identifier on, so the item is found by its label. English only made HealthAudit stop at the
+    /// first other language (W8: "Papel assinado" on screen, the walk looking for "Signed paper").
+    static let documentAddLabels: [String: [String]] = [
+        "clientRecord.documents.sendForm": [
+            "Send form", "Enviar formulário", "Formular senden",
+            "إرسال نموذج", "फ़ॉर्म भेजें"
+        ],
+        "clientRecord.documents.askSignature": [
+            "Ask for a signature", "Pedir assinatura", "Unterschrift anfragen",
+            "طلب توقيع", "हस्ताक्षर माँगें"
+        ],
+        "clientRecord.documents.fillForm": [
+            "Fill in a form", "Preencher um formulário", "Formular ausfüllen",
+            "تعبئة نموذج", "फ़ॉर्म भरवाएँ"
+        ],
+        "clientRecord.documents.signConsent": [
+            "Sign a consent", "Assinar um consentimento", "Einwilligung unterschreiben",
+            "توقيع موافقة", "सहमति पर हस्ताक्षर कराएँ"
+        ],
+        "clientRecord.documents.addConsent": [
+            "Signed paper", "Papel assinado", "Unterschriebenes Papier",
+            "ورقة موقّعة", "हस्ताक्षर किया हुआ काग़ज़"
+        ],
+        "clientRecord.documents.addFile": [
+            "File", "Arquivo", "Datei",
+            "ملف", "फ़ाइल"
+        ],
+        "clientRecord.documents.recordPatchTest": [
+            "Patch test", "Teste de alergia", "Allergietest",
+            "اختبار الحساسية", "एलर्जी टेस्ट"
+        ]
     ]
 
-    /// One item of Documents' Add menu, by its identifier or its English words.
+    /// One item of Documents' Add menu, by its identifier or its words in any of the audited localizations.
     @MainActor
     func documentAddItem(_ choice: String) -> XCUIElement {
-        menuItem(choice, englishLabel: Self.documentAddLabels[choice] ?? choice)
+        menuItem(choice, labels: Self.documentAddLabels[choice] ?? [choice])
     }
 
     /// Taps Add on Documents and then one of its menu's items (`clientRecord.documents.addConsent`,
@@ -49,8 +75,9 @@ extension XCUIApplication {
         XCTAssertTrue(add.waitToBeHittable(timeout: 5), "Add on Documents cannot be tapped", file: file, line: line)
         add.tap()
         let item = documentAddItem(choice)
-        // The last items of a long menu sit below its fold.
-        for _ in 0 ..< 2 where !item.waitToBeHittable(timeout: 3) {
+        // The last items of a long menu sit below its fold (AX5). A swipe on a menu that has nothing to scroll ends
+        // on one of its items and chooses it, which closes the menu: stop once the menu is gone.
+        for _ in 0 ..< 2 where !item.waitToBeHittable(timeout: 3) && collectionViews.firstMatch.exists {
             collectionViews.firstMatch.swipeUp()
         }
         XCTAssertTrue(item.waitToBeHittable(timeout: 5), "no \(choice) in Add", file: file, line: line)

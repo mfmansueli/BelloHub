@@ -53,9 +53,33 @@ the last fixes checked in a targeted run (test-Audit-20261213-100313). Fixed: ab
 ar (`Text(spoken:)`, `spokenSubtitle`, Edit appointment's plan as `MenuRow`), the page thumbnail's link read with
 its title, the 44 pt Documents Add (`AddMenu(fillsTarget:)`), the change-history and thumbnail parts at 44 pt,
 Not approved in a scroll view. Known, kept in `AccessibilityFindings.known`: F2-11 "field sheet, options" (the
-native "Options" header, 370 x 28 pt, dynamicType; header open as above). Open: Clients AX5 "On your list twice"
-and Merge clipped (AccessibilityAudit AX5, seen in two of three runs); the last two fixes of the targeted run
-(suggestions count, Not approved's title) wait for the next Audit run.
+native "Options" header, 370 x 28 pt, dynamicType; header open as above). Its open items are closed in "W8
+closing" below.
+
+### W8 closing (feat/w8b, 2026-12-13)
+
+- **HealthAudit, default size:** a stale walk. Documents' Add menu items were looked up by their English words only
+  (iOS does not pass a menu item's identifier on), so the walk stopped at pt-BR with "Papel assinado" on screen, and
+  its fallback swipe chose an item of a menu with nothing to scroll and closed it. The walk now knows each item's
+  words in the five audit localizations (`documentAddLabels`, from the catalog) and swipes only while the menu is
+  open. The same stop had hidden de, ar and hi Documents at both sizes.
+- **ServicesAudit, AX5:** a stale walk. The products Add sits in the part's title, above the rows; the audit of the
+  list leaves it further down, so the walk's downward search never found it. It now climbs back to Add, and to More's
+  booking page row after What to record.
+- **Clients AX5, "On your list twice" and Merge clipped:** a real layout defect in the shared `LabelValueLayout`.
+  Stacked (as `LineWithAction` always is at the accessibility sizes), it placed each text at its own measured
+  width, which can round past the line and wrap or cut it; it now places each text with the width it measured it
+  at, as `FlowLayout` and `OneLineFit` do (`LabelValueLayoutTests`, DESIGN.md "Row text layout" rule 8).
+- **SheetSurface, dark: a trailing strip on the service, add-on, export record and new-service sheets:** the check
+  misread the mist. Its clouds are flat across 9 pt at the edge but drift from purple to teal down it: 53-58% of rows
+  were not `Palette.bg`, under 2% of them near one color. A SHEET-1 strip is one flat grey down the whole body, so
+  `stripSides` now needs that too; the four sheets keep the check.
+- **Not approved (K21), AX5:** iOS draws a sheet at the medium detent a little scaled down (the Sign in button 347.6
+  pt for 362), so the audit measured the one-line title against a smaller frame; the `fixedSize` of a056f2a33 could
+  not change that. The sheet opens at full height at the accessibility sizes, where the medium height showed only
+  the title and half a sentence.
+- **Checked in a targeted run** (Health, Services, Devices and SheetSurface audits, AccessibilityAudit AX5): queued
+  behind the lead's Full run.
 
 ## F1: Home, Calendar, Alerts and the visit screens they open
 

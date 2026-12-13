@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import SwiftUI
+import Synchronization
 import Testing
 
 /// ROW-1 (D110): a label and its value share a line only while both fit on it whole; otherwise the value goes under
@@ -90,6 +91,22 @@ struct LabelValueLayoutTests {
         #expect(abs(laid.value.maxX - laid.label.maxX) < 0.5)
     }
 
+    @Test("Stacked, each text is placed at the width it was measured at, not at its own line's width")
+    func stackedPlacementKeepsTheMeasuringWidth() throws {
+        // Laid out in exactly the width of its longest line, a text can round past it and wrap or cut its last word:
+        // Clients' "On your list twice" and its Merge at AX5 (W8 audit), the stacked `LineWithAction`.
+        let log = ProposalLog()
+        let row = LabelValueLayout(alwaysStacks: true) {
+            ProposalRecorder(name: "label", log: log) { Text(verbatim: "On your list twice").font(Typography.body) }
+            ProposalRecorder(name: "value", log: log) { Text(verbatim: "Merge").font(Typography.bodyStrong) }
+        }
+        LayoutProbe().render(row, width: width)
+        let label = try #require(log.placedWidth("label"))
+        let value = try #require(log.placedWidth("value"))
+        #expect(abs(label - width) < 0.01)
+        #expect(abs(value - width) < 0.01)
+    }
+
     @Test("A form row's label column: beside the field while the label fits it, above it when it does not")
     func labelColumn() {
         func height(_ label: String) -> CGFloat {
@@ -103,5 +120,36 @@ struct LabelValueLayoutTests {
         let line = LayoutProbe.lineSize("Name", font: Typography.body).height
         #expect(abs(height("Name") - max(line, 20)) < 0.5)
         #expect(height("Dienstleistungskategorie") > line + 20)
+    }
+
+    // MARK: - Helpers
+
+    /// The width each `ProposalRecorder` was offered when its parent placed it. A layout runs outside the main
+    /// actor's checks (`Layout` is `Sendable`), so the log is locked.
+    private final class ProposalLog: Sendable {
+        private let widths = Mutex<[String: CGFloat]>([:])
+
+        func record(_ name: String, width: CGFloat?) {
+            widths.withLock { $0[name] = width }
+        }
+
+        func placedWidth(_ name: String) -> CGFloat? {
+            widths.withLock { $0[name] }
+        }
+    }
+
+    /// Passes its one child through and logs the width its parent proposes when it places it.
+    private struct ProposalRecorder: Layout {
+        let name: String
+        let log: ProposalLog
+
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            subviews.first?.sizeThatFits(proposal) ?? .zero
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            log.record(name, width: proposal.width)
+            subviews.first?.place(at: bounds.origin, proposal: proposal)
+        }
     }
 }
