@@ -188,7 +188,7 @@ struct HowClientsBookSection: View {
     }
 
     private func windowLabel(_ days: Int) -> String {
-        LocalizedStringResource("bookingSettings.window.days", defaultValue: "\(days) days ahead")
+        LocalizedStringResource("bookingSettings.window.days", defaultValue: "\(days) days")
             .resolved(in: locale)
     }
 }

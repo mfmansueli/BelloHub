@@ -1834,57 +1834,57 @@
   ],
   [
    "bookingSettings.window.days",
-   "Menu option and value: how far ahead. %lld is a number of days.",
+   "Menu option and value under the title \"Booking window\" (MR-BB5: short, as Minimum notice's \"2 hours\"): how far ahead clients can book. %lld is a number of days.",
    {
-    "one": "%lld day ahead",
-    "other": "%lld days ahead"
+    "one": "%lld day",
+    "other": "%lld days"
    },
    {
-    "one": "%lld dia de antecedência",
-    "other": "%lld dias de antecedência"
+    "one": "%lld dia",
+    "other": "%lld dias"
    },
    {
-    "one": "%lld dia de antecedência",
-    "other": "%lld dias de antecedência"
+    "one": "%lld dia",
+    "other": "%lld dias"
    },
    {
-    "one": "%lld día de antelación",
-    "other": "%lld días de antelación"
+    "one": "%lld día",
+    "other": "%lld días"
    },
    {
-    "one": "%lld día de antelación",
-    "other": "%lld días de antelación"
+    "one": "%lld día",
+    "other": "%lld días"
    },
    {
-    "one": "%lld giorno in anticipo",
-    "other": "%lld giorni in anticipo"
+    "one": "%lld giorno",
+    "other": "%lld giorni"
    },
    {
-    "one": "%lld jour à l'avance",
-    "other": "%lld jours à l'avance"
+    "one": "%lld jour",
+    "other": "%lld jours"
    },
    {
-    "one": "%lld Tag im Voraus",
-    "other": "%lld Tage im Voraus"
+    "one": "%lld Tag",
+    "other": "%lld Tage"
    },
    {
-    "one": "%lld gün önceden",
-    "other": "%lld gün önceden"
+    "one": "%lld gün",
+    "other": "%lld gün"
    },
    {
-    "other": "%lld hari ke depan"
+    "other": "%lld hari"
    },
    {
-    "one": "%lld दिन आगे तक",
-    "other": "%lld दिन आगे तक"
+    "one": "%lld दिन",
+    "other": "%lld दिन"
    },
    {
-    "zero": "%lld يوم مقدمًا",
-    "one": "يوم واحد مقدمًا",
-    "two": "يومان مقدمًا",
-    "few": "%lld أيام مقدمًا",
-    "many": "%lld يومًا مقدمًا",
-    "other": "%lld يوم مقدمًا"
+    "zero": "%lld يوم",
+    "one": "يوم واحد",
+    "two": "يومان",
+    "few": "%lld أيام",
+    "many": "%lld يومًا",
+    "other": "%lld يوم"
    }
   ],
   [

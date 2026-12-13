@@ -57938,7 +57938,7 @@
       }
     },
     "bookingSettings.window.days" : {
-      "comment" : "Menu option and value: how far ahead. %lld is a number of days.",
+      "comment" : "Menu option and value under the title \"Booking window\" (MR-BB5: short, as Minimum notice's \"2 hours\"): how far ahead clients can book. %lld is a number of days.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -57947,37 +57947,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld أيام مقدمًا"
+                  "value" : "%lld أيام"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld يومًا مقدمًا"
+                  "value" : "%lld يومًا"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "يوم واحد مقدمًا"
+                  "value" : "يوم واحد"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld يوم مقدمًا"
+                  "value" : "%lld يوم"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "يومان مقدمًا"
+                  "value" : "يومان"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld يوم مقدمًا"
+                  "value" : "%lld يوم"
                 }
               }
             }
@@ -57989,13 +57989,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Tag im Voraus"
+                  "value" : "%lld Tag"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Tage im Voraus"
+                  "value" : "%lld Tage"
                 }
               }
             }
@@ -58007,13 +58007,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld day ahead"
+                  "value" : "%lld day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld days ahead"
+                  "value" : "%lld days"
                 }
               }
             }
@@ -58025,13 +58025,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld day ahead"
+                  "value" : "%lld day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld days ahead"
+                  "value" : "%lld days"
                 }
               }
             }
@@ -58043,13 +58043,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld día de antelación"
+                  "value" : "%lld día"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld días de antelación"
+                  "value" : "%lld días"
                 }
               }
             }
@@ -58061,13 +58061,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld día de antelación"
+                  "value" : "%lld día"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld días de antelación"
+                  "value" : "%lld días"
                 }
               }
             }
@@ -58079,13 +58079,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld día de antelación"
+                  "value" : "%lld día"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld días de antelación"
+                  "value" : "%lld días"
                 }
               }
             }
@@ -58097,13 +58097,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld jour à l'avance"
+                  "value" : "%lld jour"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld jours à l'avance"
+                  "value" : "%lld jours"
                 }
               }
             }
@@ -58115,13 +58115,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld दिन आगे तक"
+                  "value" : "%lld दिन"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld दिन आगे तक"
+                  "value" : "%lld दिन"
                 }
               }
             }
@@ -58133,7 +58133,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld hari ke depan"
+                  "value" : "%lld hari"
                 }
               }
             }
@@ -58145,13 +58145,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld giorno in anticipo"
+                  "value" : "%lld giorno"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld giorni in anticipo"
+                  "value" : "%lld giorni"
                 }
               }
             }
@@ -58163,19 +58163,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld dia de antecedência"
+                  "value" : "%lld dia"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld dias de antecedência"
+                  "value" : "%lld dias"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld dias de antecedência"
+                  "value" : "%lld dias"
                 }
               }
             }
@@ -58187,13 +58187,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld dia de antecedência"
+                  "value" : "%lld dia"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld dias de antecedência"
+                  "value" : "%lld dias"
                 }
               }
             }
@@ -58205,13 +58205,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld gün önceden"
+                  "value" : "%lld gün"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld gün önceden"
+                  "value" : "%lld gün"
                 }
               }
             }
