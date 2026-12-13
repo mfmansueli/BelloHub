@@ -218,7 +218,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
             // These say a duration in full to VoiceOver ("31 minutes") and abbreviated on screen ("31 min"); the audit
             // measures the longer spoken label, so it reports a line the screenshot shows whole.
             if Self.spokenLongerThanShown.contains(element.identifier) { return true }
-            if screen == "calendar", Self.isBarTitle(element, in: app) { return true }
+            if Self.barTitleScreens.contains(screen), Self.isBarTitle(element, in: app) { return true }
             XCTFail("[\(locale) \(screen)] \(issue.compactDescription): \(element.identifier) | \(element.label) "
                     + "\(element.frame)")
             return true
@@ -226,6 +226,11 @@ final class LocalizationScreenshotUITests: XCTestCase {
     }
 
     private static let spokenLongerThanShown: Set<String> = ["home.next.client"]
+
+    /// Screens whose inline title shares its bar with a wide button, so the system draws it beside it at the leading
+    /// edge: Calendar (This week), New appointment (Book: "Nuovo appuntamento" beside "Prenota", it, W8 audit, whole in
+    /// the screenshot). Their fit is measured by NavigationTitleFitTests.
+    private static let barTitleScreens: Set<String> = ["calendar", "new-appointment"]
 
     /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
     /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it
