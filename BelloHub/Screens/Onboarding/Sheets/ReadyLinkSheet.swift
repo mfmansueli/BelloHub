@@ -23,6 +23,8 @@ struct ReadyLinkSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
+                    // A sentence, not a bar subtitle: in the bar it was cut in most languages.
+                    ScreenIntro("onb.ready.linkSheet.subtitle")
                     LinkAddressField(
                         checker: checker, host: BookingLink(slug: "").host,
                         suggestions: BookingSlug.suggestions(
@@ -40,7 +42,6 @@ struct ReadyLinkSheet: View {
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
             .navigationTitle(Text("onb.ready.linkSheet.title"))
-            .navigationSubtitle(Text("onb.ready.linkSheet.subtitle"))
             .navigationBarTitleDisplayMode(.inline)
             .editorToolbar(
                 hasChanges: checker.draft != viewModel.readySlug, canSave: checker.isUsable,
