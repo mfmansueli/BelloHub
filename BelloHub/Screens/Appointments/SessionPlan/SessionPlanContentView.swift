@@ -7,9 +7,9 @@ import SwiftUI
 
 /// The body of 4.8, a treatment plan (D62-9), pushed on her mist (CV-SO7). A new plan is its form, with the timeline
 /// the numbers would give. A stored plan shows where the client is first (the timeline), then its details. Save is in
-/// the corner (D271, `editorToolbar`); "Book session n" is the one action at the bottom while the plan runs and the
-/// form is saved. Finishing, stopping and resuming are in the toolbar menu. No prices, no advice: only the rhythm she
-/// chose.
+/// the corner (D271, `editorToolbar`); "Book session n" is an action of the line of sessions while the plan runs and
+/// the form is saved. Finishing, stopping and resuming are in the toolbar menu. No prices, no advice: only the rhythm
+/// she chose.
 struct SessionPlanContentView: View {
     @State private var viewModel: SessionPlanViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -83,9 +83,9 @@ struct SessionPlanContentView: View {
                 }
                 if viewModel.isNew {
                     SessionPlanFormFields(viewModel: viewModel)
-                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                    timeline
                 } else {
-                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                    timeline
                     SectionHeader(title: "sessionPlan.details")
                     SessionPlanFormFields(viewModel: viewModel)
                 }
@@ -95,7 +95,6 @@ struct SessionPlanContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("sessionPlan.form")
-        .safeAreaInset(edge: .bottom) { bookBar }
         .editorToolbar(
             hasChanges: viewModel.isEdited, canSave: SessionPlanRules.canSave(viewModel.draft),
             needsChange: !viewModel.isNew, isSaving: viewModel.isSaving, presentation: .pushed,
@@ -175,24 +174,14 @@ struct SessionPlanContentView: View {
         }
     }
 
-    // MARK: - Bottom bar
+    // MARK: - Timeline
 
-    /// "Book session n" while the plan runs and the form is saved; nothing while she edits (Save is in the corner).
-    @ViewBuilder
-    private var bookBar: some View {
-        if let session = viewModel.sessionToBook, let sheet = viewModel.bookingSheet {
-            Button { agendaSheet = sheet } label: {
-                Label {
-                    Text(spoken: LocalizedStringResource(
-                        "sessionPlan.book", defaultValue: "Book session \(session)"
-                    ), locale: locale)
-                } icon: { Image(icon: .calendar) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("sessionPlan.bookButton")
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .motionBar()
-        }
+    /// "Book session n" is an action of the line (CV-SO7), there once the plan is saved and a session is due.
+    private var timeline: some View {
+        SessionPlanTimeline(
+            progress: viewModel.timeline, formatters: formatters,
+            bookable: viewModel.bookingSheet == nil ? nil : viewModel.sessionToBook,
+            onBook: { agendaSheet = viewModel.bookingSheet }
+        )
     }
 }

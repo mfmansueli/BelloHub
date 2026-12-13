@@ -2530,12 +2530,13 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   stored plan shows the timeline first, then "Details" and the form. Fields: Service (native menu picker with "No
   service", `sessionPlan.servicePicker`), Plan name (optional, prompt "Legs, spring"), steppers for Number of
   sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions already done (counted as done, "Before the
-  plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). One primary per
-  state in the bottom bar: "Save plan" / "Save changes" while editing, "Book session n" (`sessionPlan.bookButton`)
-  when the saved plan runs. Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu
+  plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). Save in the corner
+  (`editorToolbar`, D271); "Book session n" (`sessionPlan.bookButton`) is an accent action in the line, under the
+  session it books, when the saved plan runs (CV-SO7). Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu
   (`sessionPlan.menu`); an all-done plan shows an info notice with "Mark as finished", an ended one an info notice
-  with "Resume plan". Timeline rows (`sessionPlan.step.<n>`, one VoiceOver element each): done (sage check, the
-  visit's day), booked (sage calendar, day and time), next (rose clock, "Around <day>"), later (ink2). The app
+  with "Resume plan". The sessions are a line of dots (`SessionPlanTimeline` on `TimelineRow`, D163, no card;
+  `sessionPlan.step.<n>`, one VoiceOver element each, "Session n" over "<day> · <state>"): done and booked filled in
+  the agenda color, the next one open with its halo ("Around <day> · Next"), later ones hollow. The app
   suggests no number of its own: the weeks start at the service's follow-up interval when it has one.
 - **Client record**: `ClientPlansSection`, in About (D161): a tappable card per running or all-done plan
   (`clientProfile.plan.<id>`, hint "Opens the plan"), and finished or stopped plans folded in a native
