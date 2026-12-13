@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// Pausing the booking page (MR-B5, D271, D274): what a pause does, "Back on" as a checked list (Not sure yet, or Choose
-/// a date with the date right under it), and Pause in the corner, the action of this sheet in place of Save. The switch
-/// on the settings screen only flips when she confirms here, so a stray tap never closes her page. Without a date the
-/// pause lasts until she opens bookings again. The live line quotes what her page will say (D291).
+/// Pausing the booking page (MR-B5, D271, D274): what a pause does, "Back on" as a checked list (Not sure yet, or
+/// Choose a date with the date right under it), and Pause in the corner, the action of this sheet in place of Save. The
+/// switch on the settings screen only flips when she confirms here, so a stray tap never closes her page. Without a
+/// date the pause lasts until she opens bookings again. The live line quotes what her page will say (D291).
 struct PauseSheet: View {
     let viewModel: BookingSettingsViewModel
     let formatters: Formatters

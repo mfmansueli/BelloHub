@@ -11,8 +11,8 @@ import SwiftUI
 /// are changes. On a pushed form Back stays until she changes something, then becomes Cancel, so leaving never drops
 /// her words without a question.
 ///
-/// While a save runs the word says "Saving…" and Cancel and the swipe wait; after a failed one it says "Try again", with
-/// what she typed still there (boards 14I-14J): the sheet closes only once the write is confirmed. An action sheet
+/// While a save runs the word says "Saving…" and Cancel and the swipe wait; after a failed one it says "Try again",
+/// with what she typed still there (boards 14I-14J): the sheet closes only once the write is confirmed. An action sheet
 /// (Pause) or a new item that is valid as it opens sets `needsChange` off: the word is lit while `canSave`.
 ///
 /// Put it on the editor's root inside its `NavigationStack`. Identifiers (`idPrefix` first): `.cancelButton`,

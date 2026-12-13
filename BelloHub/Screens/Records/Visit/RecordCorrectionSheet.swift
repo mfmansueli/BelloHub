@@ -98,8 +98,8 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         if viewModel.hasTypedValue { pendingField = field } else { viewModel.selectField(field) }
     }
 
-    /// What is missing, at the end of the sheet while Save waits for it: it used to wait for a tap on a Save that was off
-    /// (FC-24).
+    /// What is missing, at the end of the sheet while Save waits for it: it used to wait for a tap on a Save that was
+    /// off (FC-24).
     private var note: SheetPrimaryBar.Note? {
         let text: Text? = switch viewModel.draftProblem {
         case .unchanged: Text("recordHistory.correction.unchanged")

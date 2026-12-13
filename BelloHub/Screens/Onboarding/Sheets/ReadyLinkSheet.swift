@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// Change on Ready's link row (D115, MR-O5): the same field as Share your link (`LinkAddressField` with its checker, which
-/// checks the address as the sheet opens), her names' suggestions, the line that says what clients open, and Save in
-/// the corner (D271). Nothing changes until she saves.
+/// Change on Ready's link row (D115, MR-O5): the same field as Share your link (`LinkAddressField` with its checker,
+/// which checks the address as the sheet opens), her names' suggestions, the line that says what clients open, and Save
+/// in the corner (D271). Nothing changes until she saves.
 struct ReadyLinkSheet: View {
     @State private var checker: LinkAddressChecker
     @Environment(\.dismiss) private var dismiss

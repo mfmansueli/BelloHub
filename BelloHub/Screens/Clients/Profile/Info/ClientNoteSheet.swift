@@ -63,8 +63,8 @@ struct ClientNoteSheet: View {
             ).localized(in: locale)))
             .editorToolbar(
                 Text("clientRecord.fillField.save"), hasChanges: viewModel.isChanged, canSave: viewModel.isLoaded,
-                needsChange: false, isSaving: viewModel.isSaving, hasFailed: viewModel.hasFailed, idPrefix: "clientNote",
-                onSave: save
+                needsChange: false, isSaving: viewModel.isSaving, hasFailed: viewModel.hasFailed,
+                idPrefix: "clientNote", onSave: save
             )
             .task { await start() }
         }

@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// The body of 4.8, a treatment plan (D62-9), pushed on her mist (CV-SO7). A new plan is its form, with the timeline the
-/// numbers would give. A stored plan shows where the client is first (the timeline), then its details. Save is in the
-/// corner (D271, `editorToolbar`); "Book session n" is the one action at the bottom while the plan runs and the form
-/// is saved. Finishing, stopping and resuming are in the toolbar menu. No prices, no advice: only the rhythm she chose.
+/// The body of 4.8, a treatment plan (D62-9), pushed on her mist (CV-SO7). A new plan is its form, with the timeline
+/// the numbers would give. A stored plan shows where the client is first (the timeline), then its details. Save is in
+/// the corner (D271, `editorToolbar`); "Book session n" is the one action at the bottom while the plan runs and the
+/// form is saved. Finishing, stopping and resuming are in the toolbar menu. No prices, no advice: only the rhythm she
+/// chose.
 struct SessionPlanContentView: View {
     @State private var viewModel: SessionPlanViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -176,7 +177,6 @@ struct SessionPlanContentView: View {
 
     // MARK: - Bottom bar
 
-    @ViewBuilder
     /// "Book session n" while the plan runs and the form is saved; nothing while she edits (Save is in the corner).
     @ViewBuilder
     private var bookBar: some View {

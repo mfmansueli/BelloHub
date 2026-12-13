@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// Days she is closed: a kind (day off, vacation, blocked) and the first and last day. Visits already booked on those
-/// days are not moved (the note says so); the calendar's "block days" with its cancel-or-invite choice is S6. Save in the
-/// corner (MR-H4, D271).
+/// days are not moved (the note says so); the calendar's "block days" with its cancel-or-invite choice is S6. Save in
+/// the corner (MR-H4, D271).
 struct DayOffSheet: View {
     let dayOff: DayOff?
     let viewModel: AvailabilityViewModel
