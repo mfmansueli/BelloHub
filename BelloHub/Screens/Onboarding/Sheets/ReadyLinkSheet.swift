@@ -24,7 +24,7 @@ struct ReadyLinkSheet: View {
                 displayName: viewModel.draft.displayName, businessName: viewModel.draft.businessName
             ),
             savedSlug: viewModel.readySlug, identifierPrefix: "onboarding.linkSheet",
-            intro: "onb.ready.linkSheet.subtitle"
+            intro: ScreenIntro("onb.ready.linkSheet.subtitle")
         ) { slug in
             viewModel.chooseSlug(slug)
             return true

@@ -18,7 +18,7 @@ struct LinkAddressSheet: View {
     /// `<prefix>.addressField`, `.suggestion.<slug>`, `.live` and the toolbar's `.cancelButton`, `.saveButton`.
     let identifierPrefix: String
     /// A sentence under the title, where the sheet needs one (setup).
-    var intro: LocalizedStringKey?
+    var intro: ScreenIntro?
     /// Whether this address change asks first (a published page).
     var asksBeforeSaving: (String) -> Bool = { _ in false }
     /// Why the last save failed, read as the sheet draws.
@@ -35,7 +35,7 @@ struct LinkAddressSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    if let intro { ScreenIntro(intro) }
+                    if let intro { intro }
                     LinkAddressField(
                         checker: checker, host: host, suggestions: suggestions, identifierPrefix: identifierPrefix
                     )
