@@ -50,7 +50,8 @@ final class DevicesAuditUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(devicesRow), "\(tag) devices row")
         app.tapButton("privacy.devicesRow")
         let row = app.descendants(matching: .any)[Self.oldDevice].firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "\(tag) devices list")
+        // At AX5 the old device sits below the fold of a lazy list, which builds no row there until it scrolls.
+        XCTAssertTrue(row.waitToExist(timeout: 10) || app.scrollUntilExists(row), "\(tag) devices list")
         try audit(app, "\(tag) devices")
         app.bringIntoView(row)
         row.tap()
