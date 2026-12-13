@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// One recurring break: a name, the days it applies to (every day or one weekday) and its hours. New or edited; an
-/// existing break can also be deleted here.
+/// existing break can also be deleted here. Save in the corner (MR-H3, D271).
 struct BreakSheet: View {
     /// The break's place in her list, or nil for a new one.
     let index: Int?
@@ -20,6 +20,7 @@ struct BreakSheet: View {
     @State private var endMinutes: Int
     @State private var issue: AvailabilityIssue?
     @State private var isSaving = false
+    private let initial: BreakRule
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -32,6 +33,16 @@ struct BreakSheet: View {
         _weekday = State(initialValue: rule?.weekday)
         _startMinutes = State(initialValue: rule?.startMinutes ?? 12 * 60 + 30)
         _endMinutes = State(initialValue: rule?.endMinutes ?? 13 * 60 + 30)
+        initial = BreakRule(
+            weekday: rule?.weekday, startMinutes: rule?.startMinutes ?? 12 * 60 + 30,
+            endMinutes: rule?.endMinutes ?? 13 * 60 + 30, label: rule?.label ?? ""
+        )
+    }
+
+    /// A new break is valid as it opens, so Save is lit; Cancel asks only once she changed something.
+    private var hasChanges: Bool {
+        label != initial.label || weekday != initial.weekday || startMinutes != initial.startMinutes
+            || endMinutes != initial.endMinutes
     }
 
     var body: some View {
@@ -74,14 +85,10 @@ struct BreakSheet: View {
                 index == nil ? "availability.breakSheet.addTitle" : "availability.breakSheet.editTitle"
             ))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                        .accessibilityIdentifier("availability.breakSheet.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .editorToolbar(
+                hasChanges: hasChanges, needsChange: index != nil, isSaving: isSaving,
+                idPrefix: "availability.breakSheet", onSave: save
+            )
             .onDisappear { viewModel.dismissSaveError() }
         }
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
@@ -115,18 +122,6 @@ struct BreakSheet: View {
         } label: { Text("availability.breakSheet.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("availability.breakSheet.deleteButton")
-    }
-
-    private var saveButton: some View {
-        Button(action: save) {
-            Text("availability.breakSheet.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("availability.breakSheet.saveButton")
     }
 
     // MARK: - Actions

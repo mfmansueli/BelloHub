@@ -1010,22 +1010,6 @@
    "لا توجد ساعات عمل بعد"
   ],
   [
-   "availability.hoursSheet.save",
-   "Button that saves the hours of a weekday.",
-   "Save hours",
-   "Salvar horários",
-   "Guardar horário",
-   "Guardar horario",
-   "Guardar horario",
-   "Salva gli orari",
-   "Enregistrer les horaires",
-   "Zeiten speichern",
-   "Saatleri kaydet",
-   "Simpan jam",
-   "घंटे सहेजें",
-   "حفظ الساعات"
-  ],
-  [
    "availability.stretch.from",
    "Label of the start time of a working stretch.",
    "From",
@@ -1234,22 +1218,6 @@
    "كل يوم"
   ],
   [
-   "availability.breakSheet.save",
-   "Button that saves a break.",
-   "Save break",
-   "Salvar pausa",
-   "Guardar pausa",
-   "Guardar descanso",
-   "Guardar descanso",
-   "Salva pausa",
-   "Enregistrer la pause",
-   "Pause speichern",
-   "Molayı kaydet",
-   "Simpan istirahat",
-   "ब्रेक सहेजें",
-   "حفظ فترة الراحة"
-  ],
-  [
    "availability.breakSheet.delete",
    "Button that deletes a break.",
    "Delete break",
@@ -1376,22 +1344,6 @@
    "Janji temu yang sudah dipesan tetap ada. Klien tidak bisa memesan yang baru.",
    "पहले से बुक की गई अपॉइंटमेंट बनी रहती हैं। क्लाइंट नई बुकिंग नहीं कर सकते।",
    "تبقى المواعيد المحجوزة كما هي، ولا يمكن حجز مواعيد جديدة."
-  ],
-  [
-   "availability.dayOffSheet.save",
-   "Button that saves days off.",
-   "Save",
-   "Salvar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Salva",
-   "Enregistrer",
-   "Speichern",
-   "Kaydet",
-   "Simpan",
-   "सहेजें",
-   "حفظ"
   ],
   [
    "availability.dayOffSheet.delete",
