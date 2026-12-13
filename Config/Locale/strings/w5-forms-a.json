@@ -157,22 +157,6 @@
    "إنشاء نموذج"
   ],
   [
-   "forms.section.templates",
-   "Section header: ready-made forms for her profession (glossary: template = modelo)",
-   "Templates for your profession",
-   "Modelos da sua profissão",
-   "Modelos para a sua profissão",
-   "Plantillas para tu profesión",
-   "Plantillas para tu profesión",
-   "Modelli per la tua professione",
-   "Modèles pour votre métier",
-   "Vorlagen für deinen Beruf",
-   "Mesleğinize uygun şablonlar",
-   "Templat untuk profesimu",
-   "आपके काम के लिए टेम्पलेट",
-   "قوالب لمهنتك"
-  ],
-  [
    "forms.template.use",
    "Trailing action on a template row: makes her own copy; a verb, keep it one short word",
    "Use",
@@ -395,22 +379,6 @@
    "Yang dibaca klien sebelum pertanyaan",
    "सवालों से पहले क्लाइंट क्या पढ़ते हैं",
    "ما يقرؤه العميل قبل الأسئلة"
-  ],
-  [
-   "formBuilder.section.questions",
-   "Section header: the questions",
-   "Questions",
-   "Perguntas",
-   "Perguntas",
-   "Preguntas",
-   "Preguntas",
-   "Domande",
-   "Questions",
-   "Fragen",
-   "Sorular",
-   "Pertanyaan",
-   "सवाल",
-   "الأسئلة"
   ],
   [
    "formBuilder.question.required",

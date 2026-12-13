@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "formReview.header.reviewed",
-   "An answer's page, under the client's name, once she has reviewed it. %1$@ is the form's name, %2$@ the day in the middle of a sentence ('today', 'Dec 3').",
-   "%1$@ · reviewed %2$@",
-   "%1$@ · revisada %2$@",
-   "%1$@ · revista: %2$@",
-   "%1$@ · revisada: %2$@",
-   "%1$@ · revisada: %2$@",
-   "%1$@ · controllata: %2$@",
-   "%1$@ · relue : %2$@",
-   "%1$@ · geprüft: %2$@",
-   "%1$@ · incelendi: %2$@",
-   "%1$@ · ditinjau %2$@",
-   "%1$@ · जाँच हो गई: %2$@",
-   "%1$@ · تمت المراجعة: %2$@"
-  ],
-  [
    "formReview.ring.most",
    "Inside the score ring of an answer, under the big number: the most the form can add ('6' over 'of 10'). Very short.",
    "of %lld",
@@ -371,38 +355,6 @@
    "Lihat semua",
    "सभी देखें",
    "عرض الكل"
-  ],
-  [
-   "forms.empty.title",
-   "Forms, with none of hers yet: title of the empty state.",
-   "No forms yet",
-   "Nenhum formulário ainda",
-   "Ainda não há formulários",
-   "Aún no hay formularios",
-   "Aún no hay formularios",
-   "Ancora nessun modulo",
-   "Pas encore de formulaire",
-   "Noch kein Formular",
-   "Henüz form yok",
-   "Belum ada formulir",
-   "अभी कोई फ़ॉर्म नहीं",
-   "لا توجد نماذج بعد"
-  ],
-  [
-   "forms.empty.message",
-   "Forms, with none of hers yet: what a form does, under the title.",
-   "Build it once. Clients answer from the link.",
-   "Você monta uma vez. O cliente responde pelo link.",
-   "Crie uma vez. O cliente responde pelo link.",
-   "Lo creas una vez. El cliente responde desde el enlace.",
-   "Lo creas una vez. El cliente responde desde el enlace.",
-   "Lo crei una volta. Il cliente risponde dal link.",
-   "Vous le créez une fois. Le client répond via le lien.",
-   "Du erstellst es einmal. Die Antworten kommen über den Link.",
-   "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar.",
-   "Buat sekali. Klien menjawab lewat tautan.",
-   "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।",
-   "يُنشأ النموذج مرة واحدة، وتتم الإجابة عبر الرابط."
   ],
   [
    "forms.row.readOnly",

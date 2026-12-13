@@ -116,7 +116,7 @@ export function useT(): Translate {
 }
 
 /** The parts of the catalog loaded on demand (src/i18n/parts/<part>/<locale>.json). */
-export type CatalogPart = 'home' | 'forms';
+export type CatalogPart = 'home' | 'forms' | 'preview';
 
 const partLoaders = import.meta.glob<{ default: Catalog }>('./parts/*/*.json');
 const parts = new Map<string, Catalog>();

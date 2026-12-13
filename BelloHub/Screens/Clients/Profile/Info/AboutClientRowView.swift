@@ -101,12 +101,15 @@ struct AboutClientRowView: View {
 #Preview {
     ListCard(dividerInset: Spacing.md) {
         AboutClientRowView(
-            row: AboutClientRow(id: "allergies", label: "Alergias", value: .alert("Látex"), target: .lists), onOpen: {}
+            row: AboutClientRow(
+                id: "allergies", label: "Alergias", value: .alert("Látex"), target: .list(.allergies)
+            ),
+            onOpen: {}
         )
         AboutClientRowView(
             row: AboutClientRow(
                 id: "preferences", label: "Preferências", value: .chips(["Curvatura C", "Música baixa"]),
-                target: .lists
+                target: .list(.allergies)
             ),
             isHighlighted: true, onOpen: {}
         )

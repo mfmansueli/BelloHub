@@ -216,7 +216,8 @@ enum CustomFormRules {
         return issues
     }
 
-    /// The form as it is saved: title, description, questions, indicator and range words trimmed, ranges sorted.
+    /// The form as it is saved: title, description, questions, indicator and range words trimmed and within their caps
+    /// (`cappingWords`), ranges sorted.
     static func cleaned(_ form: CustomForm) -> CustomForm {
         var updated = form
         updated.title = trimmed(form.title)
@@ -239,7 +240,7 @@ enum CustomFormRules {
             }
             return indicator
         }
-        return updated
+        return cappingWords(updated)
     }
 
     // MARK: - Deleting

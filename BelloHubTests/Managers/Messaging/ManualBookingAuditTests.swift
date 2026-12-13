@@ -47,8 +47,8 @@ struct ManualBookingAuditTests {
         #expect(payload.guestCount == 1)
     }
 
-    @Test("F01: a server conflict removes the provisional local visit and does not show success")
-    func serverConflictRollsBackLocalVisit() async throws {
+    @Test("Decision 9: a server conflict keeps her visit, marked taken online; the page line says it is not there")
+    func serverConflictKeepsLocalVisit() async throws {
         let world = try await CalendarWorld.make()
         let inbox = FakeInboxRepository()
         await inbox.setWriteFailure(.conflict)
@@ -59,9 +59,10 @@ struct ManualBookingAuditTests {
             clientLinks: ClientLinkService(repository: inbox), now: { TestClock.now }
         )
         await model.loadAsync()
-        #expect(await model.bookAsync() == false)
-        #expect(!model.didBook && model.saveErrorMessage != nil)
-        #expect(try await world.appointments.appointments(for: world.ana.id).isEmpty)
+        #expect(await model.bookAsync())
+        #expect(model.didBook && model.saveErrorMessage == nil && model.pageRegistration == .failed)
+        let kept = try await world.appointments.appointments(for: world.ana.id)
+        #expect(kept.count == 1 && kept.first?.manualBookingSyncIssue == .conflict)
     }
 
     @Test("A permanent registration failure leaves the local visit visibly unlinked")

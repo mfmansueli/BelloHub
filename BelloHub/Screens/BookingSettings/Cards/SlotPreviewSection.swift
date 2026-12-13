@@ -16,12 +16,19 @@ struct SlotPreviewSection: View {
     @Environment(\.locale) private var locale
 
     private var formatters: Formatters {
-        Formatters(locale: locale, timeZone: viewModel.timeZone, currencyCode: "EUR")
+        Formatters(locale: locale, timeZone: viewModel.timeZone, currencyCode: viewModel.currencyCode)
     }
 
     var body: some View {
         SettingsSection(title: "bookingSettings.preview.title", subtitle: "bookingSettings.preview.subtitle") {
             VStack(alignment: .leading, spacing: Spacing.row) {
+                if let update = viewModel.previewUpdate {
+                    // Level 1 (D125): a short line, read by VoiceOver as it appears (BB8, BB9).
+                    Text(update.words.localized(in: locale))
+                        .font(Typography.metaStrong).foregroundStyle(Palette.sageText)
+                        .accessibilityAddTraits(.updatesFrequently)
+                        .accessibilityIdentifier("bookingSettings.preview.updated")
+                }
                 if viewModel.previewableServices.count > 1 { servicePicker }
                 if let preview = viewModel.slotPreview {
                     caption(preview)
@@ -34,12 +41,21 @@ struct SlotPreviewSection: View {
                 } else {
                     Text("bookingSettings.preview.noHours").font(Typography.meta).foregroundStyle(Palette.ink2)
                         .accessibilityIdentifier("bookingSettings.preview.noHours")
+                    // BB10: the way to add them, right under the words that ask for them.
+                    NavigationLink(value: MoreRoute.availability) { Text("bookingSettings.preview.openAvailability") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("bookingSettings.preview.openAvailability")
                 }
                 Text("bookingSettings.preview.footnote").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .belloCard()
+        }
+        // VoiceOver hears the Updated line as it appears (D291): a new Text is not read by itself.
+        .onChange(of: viewModel.previewUpdate) { _, update in
+            guard let update else { return }
+            AccessibilityNotification.Announcement(String(localized: update.words.localized(in: locale))).post()
         }
     }
 
@@ -102,8 +118,8 @@ struct SlotPreviewSection: View {
             .accessibilityIdentifier("bookingSettings.preview.shownFirstTimes")
             if !preview.alsoBookable.isEmpty {
                 Text(spoken: LocalizedStringResource(
-                    "bookingSettings.preview.alsoBookable",
-                    defaultValue: "Also bookable, one tap away: \(alsoText(preview))"
+                    "bookingSettings.preview.moreTimes",
+                    defaultValue: "Also open, one more tap away: \(alsoText(preview))"
                 ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("bookingSettings.preview.alsoBookable")

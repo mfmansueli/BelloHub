@@ -21,6 +21,15 @@ final class ClientPhotoUITests: XCTestCase {
         XCTAssertTrue(helena.waitToExist(timeout: 30), "Helena's booking did not reach the client list")
         helena.tap()
 
+        // One notice at a time beside the allergies (decision 10, `CoverNoticeOrder`): her health form, which this
+        // inbox serves too, comes before the photo, so the photo waits until she has opened the form. Whether the form
+        // had arrived when the record opened was a race (the Full run of 2026-12-13 lost it).
+        let news = app.element("clientRecord.news")
+        XCTAssertTrue(news.waitToExist(timeout: 30), "her health form is not new on her record")
+        news.tap()
+        XCTAssertTrue(app.element("healthAnswer.header").waitToExist(timeout: 10), "her health form did not open")
+        app.navigationBars.buttons.firstMatch.tap()
+
         let offer = app.element("clientRecord.photoOffer")
         XCTAssertTrue(offer.waitToExist(timeout: 30), "the second photo is not offered on her record")
         XCTAssertTrue(app.buttons["clientRecord.photoOffer.use"].exists, "the offer has no Use")

@@ -20,9 +20,9 @@ import XCTest
 final class DeviceCheckUITests: XCTestCase {
     /// The rows of More that open a screen; Lock now and Sign out are left alone on purpose.
     private let moreRows = [
-        "more.accountRow", "more.planRow", "more.servicesRow", "more.availabilityRow", "more.bookingPageRow",
+        "more.profileCard", "more.planRow", "more.servicesRow", "more.availabilityRow", "more.bookingPageRow",
         "more.quickRepliesRow", "more.notificationsRow", "more.privacyRow", "more.tagsRow", "more.recordFieldsRow",
-        "more.formsRow", "more.productsRow", "more.credentialsRow", "more.personalizationRow", "more.integrationsRow",
+        "more.formsRow", "more.sendQueueRow", "more.languageRegionRow", "more.iPhoneCalendarRow", "more.appearanceRow",
         "more.helpRow"
     ]
 
@@ -49,7 +49,7 @@ final class DeviceCheckUITests: XCTestCase {
             TabCheck(name: "Clients", anchors: ["clients.addButton", "clients.empty", "clients.list"]),
             TabCheck(name: "Calendar", anchors: ["calendar.toolbar.new", "calendar.newButton", "calendar.modePicker"]),
             TabCheck(name: "Alerts", anchors: ["alerts.empty", "alerts.screen"]),
-            TabCheck(name: "More", anchors: ["more.accountRow", "more.profileCard"])
+            TabCheck(name: "More", anchors: ["more.profileCard", "more.profileCard"])
         ]
         for (position, check) in tabs.enumerated() {
             app.tab(position).tap()
@@ -62,7 +62,7 @@ final class DeviceCheckUITests: XCTestCase {
     func testEveryScreenOfMoreOpensAndComesBack() throws {
         let app = try launchSignedIn()
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 10), "no More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 10), "no More")
         keep(app, "03.00 More")
         for (index, row) in moreRows.enumerated() {
             app.tab(4).tap()

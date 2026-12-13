@@ -20,12 +20,6 @@ enum OnboardingSuggestions {
         return selected.intersection(available).union(defaults)
     }
 
-    /// "estheticians and hair stylists", for "Suggested for ...".
-    static func pluralNames(for professions: [ProfessionID], in catalog: ProfessionCatalog,
-                            formatter: Formatters) -> String {
-        formatter.list(professions.compactMap { catalog.entry(for: $0)?.plural })
-    }
-
     private static func uniqued<Element: Identifiable>(_ items: [Element]) -> [Element] where Element.ID == String {
         var seen: Set<String> = []
         return items.filter { seen.insert($0.id).inserted }

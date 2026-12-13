@@ -102,6 +102,8 @@ final class TreatmentFlowViewModel {
     var visitsBefore = BeforeVisitSummary.Visits()
     /// The field she just made from the form, marked on screen (`TreatmentFlowViewModel+NewField`).
     var newFieldKey: String?
+    /// Words added for this visit only, and the one offered as a suggestion (MR-C16, D297). Never saved on its own.
+    var newWords = VisitNewWords()
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,
@@ -321,7 +323,7 @@ final class TreatmentFlowViewModel {
         let professions = profile.profile?.professions ?? []
         fields = TreatmentFormFields.withVisitFields(
             template, aftercareName: names.aftercare, reactionName: names.reaction, reminderName: names.reminder,
-            tags: TreatmentFormFields.visitTags(professions: professions, catalog: catalog)
+            tags: TreatmentFormFields.visitTags(professions: professions, catalog: catalog), asking: profile.template
         )
         reviewFields = TreatmentFormFields.withRecommendation(fields, name: names.recommendation)
         prefillAftercare()

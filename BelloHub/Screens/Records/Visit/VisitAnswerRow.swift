@@ -42,12 +42,16 @@ struct VisitAnswerRow: View {
     /// shares with her other devices (SEC-32, docs/06 §4.4); the others stay selectable to copy into a message.
     @ViewBuilder
     private var value: some View {
-        let text = Text(verbatim: row.value)
+        // Spoken without the isolate marks a right-to-left answer is wrapped in ("⁨Calming serum⁩").
+        let text = Text(spoken: row.value, locale: locale)
             .foregroundStyle(row.isAttention ? Palette.coralText : Palette.ink)
         if row.isPrivate {
             text
         } else {
+            // Selectable text exposes its raw string, isolates included ("⁨Calming serum⁩", ar W8 audit): the clean
+            // label goes on again after it.
             text.textSelection(.enabled)
+                .accessibilityLabel(Text(verbatim: SpokenLabel.join([row.value], locale: locale)))
         }
     }
 
@@ -70,7 +74,8 @@ struct VisitAnswerRow: View {
         ).resolved(in: locale)
         return VStack(alignment: .leading, spacing: Spacing.xxs) {
             if let old = mark.oldValue {
-                Text(verbatim: shown(old)).strikethrough().accessibilityHidden(true)
+                // Spoken clean too: XCUITest still reached the hidden line with its isolates (ar, W8 audit).
+                Text(spoken: shown(old), locale: locale).strikethrough().accessibilityHidden(true)
             }
             Text(spoken: words, locale: locale)
         }

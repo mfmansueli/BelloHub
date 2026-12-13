@@ -65,10 +65,11 @@ struct AlertsRotorEntriesTests {
         let entries = AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
             activity: activity, toClose: [visit], records: RecordPending(items: [record]), clientNames: [client: "Bia"]
         ), locale: english)
-        #expect(entries.map(\.id) == (0..<5).map { "alerts.activity.a\($0)" }
-            + ["toClose.visit.\(visit.id.uuidString)", "alerts.records.\(record.id)"])
-        #expect(entries[0].label == "Ana rescheduled")
-        #expect(entries[5].label.hasSuffix("Bia") && entries[6].label.hasSuffix("Bia"))
+        // "To finish" leads the screen (CV-EN1), so it leads the rotor.
+        #expect(entries.map(\.id) == ["toClose.visit.\(visit.id.uuidString)", "alerts.records.\(record.id)"]
+            + (0..<5).map { "alerts.activity.a\($0)" })
+        #expect(entries[2].label == "Ana rescheduled")
+        #expect(entries[0].label.hasSuffix("Bia") && entries[1].label.hasSuffix("Bia"))
     }
 
     @Test("A stop never reads the isolate marks around a name")

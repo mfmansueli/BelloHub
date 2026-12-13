@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// The body of 6.14: the health questions as switches and how often she asks again. No consent texts (D55).
-/// One primary action, Save changes, sits at the bottom.
+/// Saving makes a new version of the health form, so it cannot save on every tap: an editor with Save in the corner,
+/// dimmed until something changed, and Back becomes Cancel with a change (MR-K2 A19a, R2, D332).
 struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
     /// The question open in "Your question": a new one has a key the list does not have yet.
@@ -32,9 +33,10 @@ struct FormTemplatesContentView: View {
         }
         .navigationTitle(Text("formTemplates.askTitle"))
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if viewModel.hasLoaded { saveBar }
-        }
+        .editorToolbar(
+            hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, presentation: .pushed,
+            idPrefix: "formTemplates", onSave: viewModel.save
+        )
         .onClientMist(nil)
         .task { await viewModel.load() }
         .belloSheet(item: $editingOwn) { question in
@@ -54,6 +56,9 @@ struct FormTemplatesContentView: View {
         if !viewModel.hasLoaded {
             if viewModel.errorMessage != nil { errorState } else { loadingState }
         } else {
+            if let message = viewModel.errorMessage {
+                FailureNotice(message: message).accessibilityIdentifier("formTemplates.error")
+            }
             questionsSection
             HealthOwnQuestionsSection(
                 questions: viewModel.ownQuestions,
@@ -150,32 +155,5 @@ struct FormTemplatesContentView: View {
             }
         }
         .padding(.top, Spacing.sm)
-    }
-
-    // MARK: - Save
-
-    /// "Save changes", which reads "Saved" from a successful save until she changes something again.
-    private var saveTitle: LocalizedStringKey {
-        viewModel.didSave ? "formTemplates.saved" : "formTemplates.save"
-    }
-
-    private var saveBar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                if let message = viewModel.errorMessage {
-                    Text(verbatim: message)
-                        .font(Typography.footnote)
-                        .foregroundStyle(Palette.coralText)
-                        .accessibilityAddTraits(.updatesFrequently)
-                        .accessibilityIdentifier("formTemplates.error")
-                }
-                Button { viewModel.save() } label: { Text(saveTitle) }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isSaving)
-                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-                    .disabled(!viewModel.canSave && !viewModel.isSaving)
-                    .accessibilityIdentifier("formTemplates.saveButton")
-            }
-        }
     }
 }

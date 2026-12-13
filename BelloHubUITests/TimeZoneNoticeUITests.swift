@@ -34,7 +34,7 @@ final class TimeZoneNoticeUITests: XCTestCase {
         let row = app.element("languageRegion.timeZoneMenu")
         XCTAssertTrue(row.waitToExist(timeout: 10), "Language and region did not open")
         XCTAssertTrue(row.isHittable, "the time zone row is not on screen")
-        XCTAssertTrue(app.buttons["languageRegion.saveButton"].exists, "not Language and region")
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].exists, "not Language and region")
     }
 
     func testHomeUsesTheIPhoneZoneInHerCountry() {
@@ -82,7 +82,7 @@ final class TimeZoneNoticeUITests: XCTestCase {
         link.tap()
 
         XCTAssertTrue(
-            app.buttons["languageRegion.saveButton"].waitToExist(timeout: 10), "Language and region did not open"
+            app.buttons["languageRegion.regionRow"].waitToExist(timeout: 10), "Language and region did not open"
         )
     }
 

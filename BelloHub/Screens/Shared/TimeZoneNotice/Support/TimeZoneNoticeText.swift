@@ -15,14 +15,6 @@ struct TimeZoneNoticeText {
     var phoneZone: String { name(mismatch.pair.phoneZoneID) }
     var businessZone: String { name(mismatch.pair.businessZoneID) }
 
-    /// "Your iPhone is on Rome time, but your business uses São Paulo time."
-    var headline: LocalizedStringResource {
-        LocalizedStringResource(
-            "timeZoneNotice.headline",
-            defaultValue: "Your iPhone is on \(phoneZone) time, but your business uses \(businessZone) time."
-        )
-    }
-
     /// "Your iPhone is 5 h ahead of your business."
     var difference: LocalizedStringResource {
         let amount = formatters.duration(minutes: mismatch.differenceMinutes)

@@ -13,6 +13,8 @@ struct FormUsage: Equatable {
     let done: Int
     let waiting: Int
     let expired: Int
+    /// The health form only (#32, D309): clients whose last form is due for an update; nil leaves the row out.
+    var toUpdate: Int?
 
     /// `answers` is nil when the answers were not read: the links' count is used instead, never a guess of zero.
     static func make(kind: CustomFormKind?, answers: Int?, linkStates: [FormLinkState]) -> FormUsage {

@@ -97,11 +97,17 @@ final class AccountViewModel {
     var nameIssue: AccountRules.NameIssue? { AccountRules.nameIssue(displayName) }
     var businessNameIssue: AccountRules.NameIssue? { AccountRules.businessNameIssue(businessName) }
 
-    var canSave: Bool {
-        nameIssue == nil && businessNameIssue == nil && SocialHandle.issue(socialHandle) == nil && !isSaving
-            && AccountRules.hasChanges(
-                displayName: displayName, businessName: businessName, socialHandle: socialHandle, profile: stored
-            )
+    var canSave: Bool { isValid && !isSaving && hasChanges }
+
+    /// What she typed differs from what is saved: Save lights up and Back becomes Cancel (R2).
+    var hasChanges: Bool {
+        AccountRules.hasChanges(
+            displayName: displayName, businessName: businessName, socialHandle: socialHandle, profile: stored
+        )
+    }
+
+    var isValid: Bool {
+        nameIssue == nil && businessNameIssue == nil && SocialHandle.issue(socialHandle) == nil
     }
 
     /// Hidden for an Apple account with no phone (`AccountRules.showsSignInPhone`).

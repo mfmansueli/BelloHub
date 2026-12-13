@@ -95,22 +95,6 @@
    "من نموذجك الخاص"
   ],
   [
-   "forms.row.send",
-   "Forms screen: VoiceOver label of the send icon on each form's row.",
-   "Send",
-   "Enviar",
-   "Enviar",
-   "Enviar",
-   "Enviar",
-   "Invia",
-   "Envoyer",
-   "Senden",
-   "Gönder",
-   "Kirim",
-   "भेजें",
-   "إرسال"
-  ],
-  [
    "forms.template.seeAndUse",
    "Forms screen: tag at the end of a template card; opens the whole template.",
    "Preview",

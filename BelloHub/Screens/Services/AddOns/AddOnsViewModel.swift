@@ -44,9 +44,6 @@ final class AddOnsViewModel {
     /// Whether the list is empty and nothing is wrong: the screen shows its empty state with the next action.
     var showsEmptyState: Bool { hasLoaded && errorMessage == nil && addOns.isEmpty }
 
-    /// Whether to draw placeholder rows: the first read is running and there is nothing to show yet.
-    var showsSkeleton: Bool { isLoading && !hasLoaded && addOns.isEmpty }
-
     /// More add-ons switched on than a page offers: the block says only the first ones show (SET-15).
     var leavesAddOnsOut: Bool { PublishPayloads.leavesAddOnsOut(addOns) }
 

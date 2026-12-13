@@ -74,7 +74,7 @@ struct SmartSuggestionsTests {
                 interval: DateInterval(start: at(start), duration: 45 * 60), settings: makeAvailability(),
                 appointments: [colourVisit], blocks: [], service: brows, clientID: nil, now: TestClock.now,
                 services: services
-            )).contains { $0.isScheduleConflict }
+            )).contains { if case .overlap = $0 { true } else { false } }
         }
         #expect(!overlaps(at: "10:30", services: [colour, brows]))
         #expect(overlaps(at: "10:45", services: [colour, brows]))
@@ -97,7 +97,7 @@ struct SmartSuggestionsTests {
                 "its clean-up runs to 10:20")
         #expect(warnings(start: "10:30", service: brows).contains(.buffer(minutes: 15, neighbour: before.id)))
         #expect(!warnings(start: "10:30", service: brows).contains(.overlap(with: before.id)))
-        #expect(!warnings(start: "10:35", service: brows).contains { $0.isScheduleConflict })
+        #expect(warnings(start: "10:35", service: brows).isEmpty)
         #expect(warnings(start: "10:40", service: glow).contains(.buffer(minutes: 15, neighbour: before.id)),
                 "its own prep starts at 10:30")
     }

@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "more.row.forms.subtitle",
-   "More row (M1, D218) under 'Forms and consents': what the screen holds. One short line.",
-   "What your clients answer and sign",
-   "Perguntas e termos para o cliente",
-   "O que os clientes respondem e assinam",
-   "Lo que tus clientes responden y firman",
-   "Lo que tus clientes responden y firman",
-   "Cosa compilano e firmano i clienti",
-   "Ce que vos clients remplissent et signent",
-   "Was deine Kundschaft ausfüllt und unterschreibt",
-   "Müşterilerinizin doldurup imzaladıkları",
-   "Yang dijawab dan ditandatangani klien",
-   "क्लाइंट जो भरते हैं और जिन पर हस्ताक्षर करते हैं",
-   "ما يجيب عنه العملاء ويوقّعونه"
-  ],
-  [
    "forms.create.form",
    "Forms and consents (F1), half-width button and empty-state row; also the gallery's title (A20a). Opens the gallery of forms.",
    "New form",

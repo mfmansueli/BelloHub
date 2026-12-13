@@ -60,10 +60,6 @@ struct RecordTemplateViewModelToastTests {
         return Rig(model: model, repository: repository, probe: probe)
     }
 
-    private func storedOn(_ rig: Rig, _ profession: ProfessionID = .esthetician) async -> [String]? {
-        await rig.repository.storedRecordTemplate()?.enabledKeys(for: profession)
-    }
-
     // MARK: - Autosave (S50)
 
     @Test("A switch the vault refuses goes back and says Couldn't save that change, with Try again")

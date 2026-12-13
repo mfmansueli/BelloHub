@@ -78,11 +78,10 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
 
         app.showRecordSection(3)
-        let add = app.buttons["clientRecord.documents.add"]
-        XCTAssertTrue(app.scrollUntilExists(add))
-        app.scrollUntilHittable(add)
-        add.tap()
-        app.tapButton("clientRecord.documents.recordPatchTest")
+        // Add is a native menu (F7, D272): iOS does not pass its items' identifiers on, so the item is found by its
+        // identifier or its words, as every Documents walk does (the Full run of 2026-12-13 stopped on the
+        // identifier alone with Patch test on screen).
+        app.addDocument("clientRecord.documents.recordPatchTest")
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.dismissKeyboard()

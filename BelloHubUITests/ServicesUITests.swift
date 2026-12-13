@@ -16,6 +16,27 @@ final class ServicesUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// One way to save (D271): Save waits for a change, and once there is one a swipe down from a page pushed inside
+    /// the editor (the category list) leaves the editor open, so her change is never dropped without the question.
+    func testAChangedServiceStaysOpenOnASwipeDownFromAPushedPage() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openBusinessScreen(row: "more.servicesRow")
+        let glow = app.button(prefix: "services.row.", containing: "Glow Facial")
+        XCTAssertTrue(glow.waitToExist(timeout: 5))
+        glow.tap()
+        let save = app.buttons["serviceEditor.saveButton"]
+        XCTAssertTrue(save.waitToExist(timeout: 5))
+        XCTAssertFalse(save.isEnabled, "Save waits for a change")
+        app.type(" Plus", intoField: "serviceEditor.nameField")
+        XCTAssertTrue(save.isEnabled, "a change lights Save")
+
+        app.scrollUntilVisible(app.buttons["serviceEditor.categoryRow"])
+        app.tapButton("serviceEditor.categoryRow")
+        app.navigationBars.firstMatch.swipeDown(velocity: .fast)
+        app.goBack()
+        XCTAssertTrue(save.waitToExist(timeout: 5), "the swipe dropped her change")
+    }
+
     func testAddingAServiceWithSettingsAndAnAddOn() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         app.openBusinessScreen(row: "more.servicesRow")

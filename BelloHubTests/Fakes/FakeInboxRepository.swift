@@ -61,15 +61,6 @@ actor FakeInboxRepository: InboxRepository {
         writeFailure = error
     }
 
-    func setAttempts(_ attempts: [BookingAttempt]) {
-        self.attempts = attempts
-    }
-
-    /// What approving a booking request answers (`.needsSubscription` for D42).
-    func setApprovalOutcome(_ outcome: BookingRequestOutcome) {
-        approvalOutcome = outcome
-    }
-
     /// What accepting a reschedule answers; nil = accepted or declined as asked.
     func setRescheduleOutcome(_ outcome: RescheduleOutcome?) {
         rescheduleOutcome = outcome

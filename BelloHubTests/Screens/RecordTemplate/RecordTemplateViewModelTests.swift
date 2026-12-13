@@ -81,8 +81,6 @@ struct RecordTemplateViewModelTests {
         #expect(standard.map(\.isOn) == [true, false])
         #expect(model.counts(for: .esthetician) == (on: 1, total: 2))
         #expect(model.customFields(for: .esthetician).isEmpty && model.canAddField(for: .esthetician))
-        #expect(model.isIntakeOn(.healthHistory, for: .esthetician))
-        #expect(!model.isIntakeOn(.patchTestLog, for: .esthetician))
         #expect(model.clientTerm == .client)
     }
 
@@ -104,7 +102,7 @@ struct RecordTemplateViewModelTests {
         let setup = Fixtures.result(professions: [.esthetician, .hair])
         // As if the hair profession was added after the setup: the profile has it, the template does not.
         let partial = RecordTemplate(
-            fields: setup.template.fields.filter { $0.profession == .esthetician }, intake: [],
+            fields: setup.template.fields.filter { $0.profession == .esthetician },
             updatedAt: TestClock.now
         )
         await repository.seed(OnboardingResult(profile: setup.profile, services: [], tags: [], template: partial))
@@ -114,7 +112,6 @@ struct RecordTemplateViewModelTests {
         let model = RecordTemplateViewModel(profile: profile, catalog: makeCatalog())
 
         #expect(model.standardFields(for: .hair).map(\.key) == ["hair.formula"])
-        #expect(model.isIntakeOn(.patchTestLog, for: .hair))
         #expect(await repository.writeCount == 0)
     }
 
@@ -138,13 +135,11 @@ struct RecordTemplateViewModelTests {
 
         rig.model.setField("est.technique", on: true)
         rig.model.setField("est.skin", on: false)
-        rig.model.setIntake(.patchTestLog, on: true)
         rig.model.setField("est.skin", on: true)
 
         #expect(await Wait.until {
             let stored = await rig.repository.storedRecordTemplate()
             return stored?.enabledKeys(for: .esthetician) == ["est.skin", "est.technique"]
-                && stored?.isIntakeOn(.patchTestLog, for: .esthetician) == true
         })
         #expect(rig.model.errorMessage == nil)
     }
@@ -156,7 +151,6 @@ struct RecordTemplateViewModelTests {
 
         rig.model.setField("est.skin", on: true)
         rig.model.setField("nope", on: true)
-        rig.model.setIntake(.healthHistory, on: true)
         await Wait.untilMain { !rig.model.isSaving }
 
         #expect(await rig.repository.writeCount == before)
@@ -168,12 +162,10 @@ struct RecordTemplateViewModelTests {
         rig.model.select(.hair)
 
         rig.model.setField("hair.formula", on: false)
-        rig.model.setIntake(.healthHistory, on: true)
 
         #expect(await Wait.until {
             let stored = await rig.repository.storedRecordTemplate()
             return stored?.enabledKeys(for: .hair) == [] && stored?.enabledKeys(for: .esthetician) == ["est.skin"]
-                && stored?.isIntakeOn(.healthHistory, for: .hair) == true
         })
     }
 

@@ -11,16 +11,24 @@ import SwiftUI
 struct RecordTemplateView: View {
     let profile: ProfileService
     let services: (any AgendaRepository)?
+    /// The moment it opens on: About the client, or After the visit (Products' old doors open there).
+    let tab: RecordTemplateTab
 
     @Environment(ToastService.self) private var toasts
+    @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
+    @Environment(VaultService.self) private var vault: VaultService?
 
-    init(profile: ProfileService, services: (any AgendaRepository)? = nil) {
+    init(profile: ProfileService, services: (any AgendaRepository)? = nil, tab: RecordTemplateTab = .client) {
         self.profile = profile
         self.services = services
+        self.tab = tab
     }
 
     var body: some View {
-        RecordTemplateContentView(profile: profile, services: services, toasts: toasts)
+        RecordTemplateContentView(
+            profile: profile, services: services, toasts: toasts, options: options, repository: vault?.repository,
+            tab: tab
+        )
     }
 }
 

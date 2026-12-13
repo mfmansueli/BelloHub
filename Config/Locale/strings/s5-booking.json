@@ -517,10 +517,10 @@
    "bookingSetup.retry",
    "Button that tries again after an error.",
    "Try again",
-   "Tentar novamente",
    "Tentar de novo",
-   "Reintentar",
-   "Reintentar",
+   "Tentar novamente",
+   "Intentar de nuevo",
+   "Intentar de nuevo",
    "Riprova",
    "Réessayer",
    "Erneut versuchen",
@@ -544,22 +544,6 @@
    "Tutup",
    "बंद करें",
    "إغلاق"
-  ],
-  [
-   "bookingSetup.footer.autosave",
-   "Footnote: changes are saved as soon as they are made.",
-   "Changes save automatically.",
-   "As alterações são salvas automaticamente.",
-   "As alterações são guardadas automaticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Le modifiche vengono salvate automaticamente.",
-   "Les modifications sont enregistrées automatiquement.",
-   "Änderungen werden automatisch gespeichert.",
-   "Değişiklikler otomatik olarak kaydedilir.",
-   "Perubahan tersimpan otomatis.",
-   "बदलाव अपने आप सहेज लिए जाते हैं।",
-   "تُحفَظ التغييرات تلقائيًا."
   ],
   [
    "more.row.bookingPage.taking",
@@ -595,7 +579,7 @@
   ],
   [
    "more.row.bookingPage.pausedUntil",
-   "More row subtitle: the booking page is paused until a date. %@ is a short date.",
+   "The booking page is paused until a date: the More row subtitle and the value of the Accepting bookings row (MR-BB5). %@ is a short date (Jan 5).",
    "Paused until %@",
    "Em pausa até %@",
    "Em pausa até %@",
@@ -1554,38 +1538,6 @@
    "مشاركة"
   ],
   [
-   "bookingSettings.link.more",
-   "Row that opens the Share your link screen.",
-   "QR code and where to put it",
-   "QR code e onde colocar",
-   "Código QR e onde colocar",
-   "Código QR y dónde ponerlo",
-   "Código QR y dónde ponerlo",
-   "Codice QR e dove metterlo",
-   "QR code et où le placer",
-   "QR-Code und wo du ihn platzierst",
-   "QR kod ve nereye koyacağınız",
-   "Kode QR dan tempat menaruhnya",
-   "QR कोड और उसे कहाँ लगाएँ",
-   "رمز QR وأين يُوضع"
-  ],
-  [
-   "bookingSettings.section.taking",
-   "Section header: whether the page takes bookings.",
-   "Taking bookings",
-   "Receber agendamentos",
-   "Receber marcações",
-   "Recibir reservas",
-   "Recibir reservas",
-   "Ricevere prenotazioni",
-   "Réception des réservations",
-   "Buchungen entgegennehmen",
-   "Randevu kabulü",
-   "Penerimaan pemesanan",
-   "बुकिंग स्वीकार करना",
-   "استقبال الحجوزات"
-  ],
-  [
    "bookingSettings.accepting.title",
    "Switch title: the page accepts bookings.",
    "Accepting bookings",
@@ -1602,36 +1554,20 @@
    "قبول الحجوزات"
   ],
   [
-   "bookingSettings.accepting.pausedSubtitle",
-   "Switch subtitle while bookings are paused.",
-   "Paused. Clients see a message and can write to you.",
-   "Em pausa. Os clientes veem um aviso e podem escrever para você.",
-   "Em pausa. Os clientes veem um aviso e podem escrever-lhe.",
-   "En pausa. Los clientes ven un aviso y pueden escribirte.",
-   "En pausa. Los clientes ven un aviso y pueden escribirte.",
-   "In pausa. I clienti vedono un avviso e possono scriverti.",
-   "En pause. Vos clients voient un message et peuvent vous écrire.",
-   "Pausiert. Deine Kundschaft sieht einen Hinweis und kann dir schreiben.",
-   "Duraklatıldı. Müşteriler bir mesaj görür ve size yazabilir.",
-   "Dijeda. Klien melihat pesan dan dapat menulis kepada kamu.",
-   "रोका गया है। क्लाइंट एक संदेश देखते हैं और आपको लिख सकते हैं।",
-   "متوقف مؤقتًا. يرى العملاء رسالة ويمكنهم مراسلتك."
-  ],
-  [
    "bookingSettings.backOn",
    "Label of the date she is back on after a pause.",
    "Back on",
-   "Data de volta",
-   "Data de regresso",
-   "Fecha de regreso",
-   "Fecha de regreso",
-   "Data di rientro",
-   "Date de retour",
-   "Rückkehrdatum",
-   "Dönüş tarihi",
-   "Tanggal kembali",
-   "वापसी की तारीख़",
-   "تاريخ العودة"
+   "Volta em",
+   "Regresso em",
+   "Vuelvo el",
+   "Vuelvo el",
+   "Di nuovo da",
+   "De retour le",
+   "Zurück am",
+   "Dönüş",
+   "Kembali pada",
+   "वापसी",
+   "العودة في"
   ],
   [
    "bookingSettings.backOn.none",
@@ -1746,22 +1682,6 @@
    "اختيار تاريخ عودة"
   ],
   [
-   "bookingSettings.pauseSheet.confirm",
-   "Button that pauses the booking page.",
-   "Pause bookings",
-   "Pausar agendamentos",
-   "Pausar marcações",
-   "Pausar reservas",
-   "Pausar reservas",
-   "Metti in pausa",
-   "Mettre en pause",
-   "Buchungen pausieren",
-   "Randevuları duraklat",
-   "Jeda pemesanan",
-   "बुकिंग रोकें",
-   "إيقاف الحجوزات مؤقتًا"
-  ],
-  [
    "bookingSettings.confirmNew.title",
    "Switch title: new clients wait for her approval.",
    "Confirm new clients first",
@@ -1780,18 +1700,18 @@
   [
    "bookingSettings.confirmNew.subtitle",
    "Switch subtitle under Confirm new clients first.",
-   "Returning clients still book directly.",
-   "Quem já é cliente continua agendando direto.",
-   "Os clientes habituais continuam a marcar diretamente.",
-   "Los clientes que ya vienen siguen reservando directo.",
-   "Los clientes que ya vienen siguen reservando directamente.",
-   "Chi è già cliente continua a prenotare direttamente.",
-   "Les clients habituels réservent toujours directement.",
-   "Bestehende Kundschaft bucht weiter direkt.",
-   "Daha önce gelenler doğrudan randevu almaya devam eder.",
-   "Klien lama tetap bisa langsung memesan.",
-   "पहले आ चुके क्लाइंट सीधे बुक करते रहेंगे।",
-   "العملاء السابقون يحجزون مباشرة كالمعتاد."
+   "Returning clients book right away",
+   "Quem já é cliente agenda direto",
+   "Os clientes habituais marcam logo",
+   "Los clientes que ya vienen reservan directo",
+   "Los clientes habituales reservan directamente",
+   "Chi è già cliente prenota subito",
+   "Les clients habituels réservent tout de suite",
+   "Bestehende Kundschaft bucht sofort",
+   "Daha önce gelenler hemen randevu alır",
+   "Klien lama langsung memesan",
+   "पहले आ चुके क्लाइंट सीधे बुक करते हैं",
+   "العملاء السابقون يحجزون فورًا"
   ],
   [
    "bookingSettings.guests.title",
@@ -1840,77 +1760,6 @@
    "Tanpa pendamping",
    "कोई साथ नहीं",
    "بدون مرافقين"
-  ],
-  [
-   "bookingSettings.guests.count",
-   "Stepper value: number of guests allowed. %lld is 1 or 2.",
-   {
-    "one": "%lld guest",
-    "other": "%lld guests"
-   },
-   {
-    "one": "%lld acompanhante",
-    "other": "%lld acompanhantes"
-   },
-   {
-    "one": "%lld acompanhante",
-    "other": "%lld acompanhantes"
-   },
-   {
-    "one": "%lld acompañante",
-    "other": "%lld acompañantes"
-   },
-   {
-    "one": "%lld acompañante",
-    "other": "%lld acompañantes"
-   },
-   {
-    "one": "%lld accompagnatore",
-    "other": "%lld accompagnatori"
-   },
-   {
-    "one": "%lld accompagnant",
-    "other": "%lld accompagnants"
-   },
-   {
-    "one": "%lld Begleitung",
-    "other": "%lld Begleitungen"
-   },
-   {
-    "one": "%lld refakatçi",
-    "other": "%lld refakatçi"
-   },
-   {
-    "other": "%lld pendamping"
-   },
-   {
-    "one": "%lld साथ आने वाला",
-    "other": "%lld साथ आने वाले"
-   },
-   {
-    "zero": "بلا مرافقين",
-    "one": "مرافق واحد",
-    "two": "مرافقان",
-    "few": "%lld مرافقين",
-    "many": "%lld مرافقًا",
-    "other": "%lld مرافق"
-   }
-  ],
-  [
-   "bookingSettings.section.rules",
-   "Section header: booking rules.",
-   "Booking rules",
-   "Regras de agendamento",
-   "Regras de marcação",
-   "Reglas de reserva",
-   "Reglas de reserva",
-   "Regole di prenotazione",
-   "Règles de réservation",
-   "Buchungsregeln",
-   "Randevu kuralları",
-   "Aturan pemesanan",
-   "बुकिंग के नियम",
-   "قواعد الحجز"
   ],
   [
    "bookingSettings.rules.availability",
@@ -2101,86 +1950,6 @@
     "many": "%lld يومًا مقدمًا",
     "other": "%lld يوم مقدمًا"
    }
-  ],
-  [
-   "bookingSettings.rules.cancel",
-   "Row that opens the cancellation rules.",
-   "Cancellations and changes",
-   "Cancelamentos e alterações",
-   "Desmarcações e alterações",
-   "Cancelaciones y cambios",
-   "Cancelaciones y cambios",
-   "Annullamenti e modifiche",
-   "Annulations et modifications",
-   "Absagen und Änderungen",
-   "İptaller ve değişiklikler",
-   "Pembatalan dan perubahan",
-   "रद्द करना और बदलाव",
-   "الإلغاء والتغييرات"
-  ],
-  [
-   "bookingSettings.cancel.summary",
-   "Row subtitle: free changes window. %@ is a short duration such as 24 h.",
-   "Free up to %@",
-   "Sem custo até %@ antes",
-   "Sem encargos até %@ antes",
-   "Sin costo hasta %@ antes",
-   "Sin coste hasta %@ antes",
-   "Gratis fino a %@ prima",
-   "Gratuit jusqu'à %@ avant",
-   "Kostenlos bis %@ vorher",
-   "%@ öncesine kadar ücretsiz",
-   "Gratis hingga %@ sebelumnya",
-   "%@ पहले तक मुफ़्त",
-   "مجاني حتى %@ قبل الموعد"
-  ],
-  [
-   "bookingSettings.rules.noShow",
-   "Row that opens the no-show protection.",
-   "No-show protection",
-   "Proteção contra faltas sem aviso",
-   "Proteção contra faltas sem aviso",
-   "Protección contra inasistencias",
-   "Protección contra citas no atendidas",
-   "Protezione dalle mancate presentazioni",
-   "Protection contre les rendez-vous manqués",
-   "Schutz vor Nichterscheinen",
-   "Randevuya gelmeme koruması",
-   "Perlindungan tidak datang",
-   "न आने से सुरक्षा",
-   "الحماية من عدم الحضور"
-  ],
-  [
-   "bookingSettings.noShow.on",
-   "Row subtitle: no-show protection on. %lld is the limit (1 to 5).",
-   "On · limit %lld",
-   "Ativa · limite %lld",
-   "Ativa · limite %lld",
-   "Activada · límite %lld",
-   "Activada · límite %lld",
-   "Attiva · limite %lld",
-   "Activée · limite %lld",
-   "An · Limit %lld",
-   "Açık · sınır %lld",
-   "Aktif · batas %lld",
-   "चालू · सीमा %lld",
-   "مفعّلة · الحد %lld"
-  ],
-  [
-   "bookingSettings.noShow.off",
-   "Row subtitle: no-show protection off.",
-   "Off",
-   "Desativada",
-   "Desativada",
-   "Desactivada",
-   "Desactivada",
-   "Disattivata",
-   "Désactivée",
-   "Aus",
-   "Kapalı",
-   "Nonaktif",
-   "बंद",
-   "غير مفعّلة"
   ],
   [
    "shareLink.title",
@@ -2775,22 +2544,6 @@
    "يمكنك الحجز لدى %@ عبر الإنترنت، واختيار الخدمة والوقت في المتصفح دون تثبيت أي شيء:"
   ],
   [
-   "cancelPolicy.title",
-   "Screen title: cancellation and rescheduling rules.",
-   "Cancellations and changes",
-   "Cancelamentos e alterações",
-   "Desmarcações e alterações",
-   "Cancelaciones y cambios",
-   "Cancelaciones y cambios",
-   "Annullamenti e modifiche",
-   "Annulations et modifications",
-   "Absagen und Änderungen",
-   "İptaller ve değişiklikler",
-   "Pembatalan dan perubahan",
-   "रद्द करना और बदलाव",
-   "الإلغاء والتغييرات"
-  ],
-  [
    "cancelPolicy.free.title",
    "Section header: the free window.",
    "Free changes",
@@ -2805,38 +2558,6 @@
    "Perubahan gratis",
    "मुफ़्त बदलाव",
    "تغييرات مجانية"
-  ],
-  [
-   "cancelPolicy.free.subtitle",
-   "Explains the free window.",
-   "How long before a visit clients can change it themselves.",
-   "Prazo para o cliente cancelar ou remarcar sozinho.",
-   "Prazo para o cliente desmarcar ou remarcar por conta própria.",
-   "Hasta cuándo el cliente puede cancelar o reprogramar por su cuenta.",
-   "Hasta cuándo el cliente puede cancelar o cambiar su cita por su cuenta.",
-   "Fino a quando il cliente può annullare o spostare da solo.",
-   "Jusqu’à quand vos clients peuvent annuler ou déplacer eux-mêmes.",
-   "Bis wann die Kundschaft selbst absagen oder verschieben kann.",
-   "Müşterilerin kendileri iptal edip erteleyebileceği son süre.",
-   "Batas waktu klien bisa membatalkan atau menjadwalkan ulang sendiri.",
-   "अपॉइंटमेंट से कितने समय पहले तक क्लाइंट खुद बदलाव कर सकते हैं।",
-   "المدة التي يمكن للعملاء خلالها الإلغاء أو إعادة الجدولة بأنفسهم."
-  ],
-  [
-   "cancelPolicy.reschedule.title",
-   "Section header: rescheduling.",
-   "Rescheduling",
-   "Remarcação",
-   "Remarcação",
-   "Reprogramación",
-   "Cambio de cita",
-   "Spostamenti",
-   "Déplacement",
-   "Verschieben",
-   "Erteleme",
-   "Jadwal ulang",
-   "समय बदलना",
-   "إعادة الجدولة"
   ],
   [
    "cancelPolicy.reschedule.toggle",
@@ -2856,19 +2577,19 @@
   ],
   [
    "cancelPolicy.reschedule.toggleSubtitle",
-   "Switch subtitle.",
-   "Off: they message you to move a visit.",
-   "Desativado: eles mandam mensagem para mudar o horário.",
-   "Desativado: enviam-lhe mensagem para mudar a marcação.",
-   "Desactivado: te escriben para mover la cita.",
-   "Desactivado: te escriben para mover la cita.",
-   "Disattivato: ti scrivono per spostare l'appuntamento.",
-   "Désactivé : ils vous écrivent pour déplacer le rendez-vous.",
-   "Aus: Wer verschieben möchte, schreibt dir.",
-   "Kapalı: randevuyu taşımak için size mesaj yazarlar.",
-   "Mati: mereka mengirim pesan kepada kamu untuk memindahkan janji temu.",
-   "बंद: वे समय बदलने के लिए आपको संदेश भेजते हैं।",
-   "معطّل: يراسلونك لتغيير الموعد."
+   "Subtitle of the switch \"Clients reschedule themselves\". Shown in both states, so it says what happens when the switch is off.",
+   "When off, they message you to move a visit.",
+   "Quando desativado, pedem para remarcar por mensagem.",
+   "Quando desativado, enviam-lhe mensagem para mudar a marcação.",
+   "Si está desactivado, te escriben para reprogramar la cita.",
+   "Si está desactivado, te escriben para cambiar la cita.",
+   "Se disattivato, ti scrivono per spostare l'appuntamento.",
+   "Si désactivé, on vous écrit pour déplacer le rendez-vous.",
+   "Wenn deaktiviert, schreibt dir, wer verschieben möchte.",
+   "Kapalıyken randevuyu taşımak için size mesaj yazarlar.",
+   "Jika nonaktif, mereka mengirim pesan untuk menjadwalkan ulang.",
+   "बंद होने पर वे समय बदलने के लिए आपको संदेश भेजते हैं।",
+   "عند التعطيل، يراسلونك لإعادة جدولة الموعد."
   ],
   [
    "cancelPolicy.reschedule.times",
@@ -2887,61 +2608,6 @@
    "كم مرة لكل موعد"
   ],
   [
-   "cancelPolicy.times",
-   "Chip: how many times a visit can be moved. %lld is 1, 2 or 3.",
-   {
-    "one": "%lld time",
-    "other": "%lld times"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld vezes"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld vezes"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld veces"
-   },
-   {
-    "one": "%lld vez",
-    "other": "%lld veces"
-   },
-   {
-    "one": "%lld volta",
-    "other": "%lld volte"
-   },
-   {
-    "one": "%lld fois",
-    "other": "%lld fois"
-   },
-   {
-    "one": "%lld Mal",
-    "other": "%lld Mal"
-   },
-   {
-    "one": "%lld kez",
-    "other": "%lld kez"
-   },
-   {
-    "other": "%lld kali"
-   },
-   {
-    "one": "%lld बार",
-    "other": "%lld बार"
-   },
-   {
-    "zero": "%lld مرة",
-    "one": "مرة واحدة",
-    "two": "مرتان",
-    "few": "%lld مرات",
-    "many": "%lld مرة",
-    "other": "%lld مرة"
-   }
-  ],
-  [
    "cancelPolicy.times.unlimited",
    "Chip: no limit on moving a visit.",
    "No limit",
@@ -2956,54 +2622,6 @@
    "Tanpa batas",
    "कोई सीमा नहीं",
    "بلا حد"
-  ],
-  [
-   "cancelPolicy.after.title",
-   "Section header: what clients can do after the free window.",
-   "After the free period",
-   "Depois do período sem custo",
-   "Depois do período sem encargos",
-   "Después del periodo sin costo",
-   "Después del periodo sin coste",
-   "Dopo il periodo gratuito",
-   "Après la période gratuite",
-   "Nach der kostenlosen Frist",
-   "Ücretsiz dönemden sonra",
-   "Setelah periode gratis",
-   "मुफ़्त अवधि के बाद",
-   "بعد الفترة المجانية"
-  ],
-  [
-   "cancelPolicy.cancelling",
-   "Label above the cancelling choices.",
-   "Canceling",
-   "Cancelamento",
-   "Desmarcação",
-   "Cancelación",
-   "Cancelación",
-   "Annullamento",
-   "Annulation",
-   "Absagen",
-   "İptal etme",
-   "Pembatalan",
-   "रद्द करना",
-   "الإلغاء"
-  ],
-  [
-   "cancelPolicy.cancel.allow.title",
-   "Choice: clients may cancel after the free window.",
-   "Let them cancel",
-   "Permitir cancelar",
-   "Deixar desmarcar",
-   "Dejar que cancelen",
-   "Dejar que cancelen",
-   "Lascia che annullino",
-   "Les laisser annuler",
-   "Absagen erlauben",
-   "İptal etmelerine izin ver",
-   "Izinkan membatalkan",
-   "रद्द करने दें",
-   "السماح لهم بالإلغاء"
   ],
   [
    "cancelPolicy.cancel.allow.subtitle",
@@ -3022,22 +2640,6 @@
    "يصلك تنبيه وينتقل الموعد إلى قائمة الانتظار."
   ],
   [
-   "cancelPolicy.cancel.message.title",
-   "Choice: clients must message after the free window.",
-   "Ask them to message me",
-   "Pedir que me mandem mensagem",
-   "Pedir que me enviem mensagem",
-   "Pedir que me escriban",
-   "Pedir que me escriban",
-   "Chiedi di scrivermi",
-   "Leur demander de m'écrire",
-   "Um eine Nachricht an mich bitten",
-   "Bana yazmalarını iste",
-   "Minta mereka mengirim pesan",
-   "मुझे संदेश भेजने को कहें",
-   "طلب مراسلتي"
-  ],
-  [
    "cancelPolicy.cancel.message.subtitle",
    "Subtitle of the cancelling Ask them to message me choice.",
    "The page opens WhatsApp with a ready message.",
@@ -3052,118 +2654,6 @@
    "Halaman membuka WhatsApp dengan pesan siap kirim.",
    "पेज एक तैयार संदेश के साथ WhatsApp खोलता है।",
    "تفتح الصفحة WhatsApp برسالة جاهزة."
-  ],
-  [
-   "cancelPolicy.cancel.note.counts",
-   "Note under the cancelling choices: late cancellations count as no-shows.",
-   "These count toward your no-show limit.",
-   "Esses cancelamentos contam no seu limite de faltas sem aviso.",
-   "Estas desmarcações contam para o seu limite de faltas sem aviso.",
-   "Estas cancelaciones cuentan para tu límite de inasistencias.",
-   "Estas cancelaciones cuentan para tu límite de citas no atendidas.",
-   "Questi annullamenti contano per il tuo limite di mancate presentazioni.",
-   "Ces annulations comptent dans votre limite de rendez-vous manqués.",
-   "Diese Absagen zählen zu deinem Limit für nicht wahrgenommene Termine.",
-   "Bu iptaller, randevuya gelmeme sınırınıza sayılır.",
-   "Pembatalan ini dihitung dalam batas tidak datang kamu.",
-   "ऐसे रद्दीकरण आपकी ‘नहीं आए’ की सीमा में गिने जाते हैं।",
-   "تُحتسب هذه الإلغاءات ضمن حد عدم الحضور لديك."
-  ],
-  [
-   "cancelPolicy.cancel.note.notCount",
-   "Note under the cancelling choices: late cancellations do not count.",
-   "These do not count toward your no-show limit.",
-   "Esses cancelamentos não contam no seu limite de faltas sem aviso.",
-   "Estas desmarcações não contam para o seu limite de faltas sem aviso.",
-   "Estas cancelaciones no cuentan para tu límite de inasistencias.",
-   "Estas cancelaciones no cuentan para tu límite de citas no atendidas.",
-   "Questi annullamenti non contano per il tuo limite di mancate presentazioni.",
-   "Ces annulations ne comptent pas dans votre limite de rendez-vous manqués.",
-   "Diese Absagen zählen nicht zu deinem Limit für nicht wahrgenommene Termine.",
-   "Bu iptaller, randevuya gelmeme sınırınıza sayılmaz.",
-   "Pembatalan ini tidak dihitung dalam batas tidak datang kamu.",
-   "ऐसे रद्दीकरण आपकी ‘नहीं आए’ की सीमा में नहीं गिने जाते।",
-   "لا تُحتسب هذه الإلغاءات ضمن حد عدم الحضور لديك."
-  ],
-  [
-   "cancelPolicy.cancel.note.blocked",
-   "Note under the cancelling choices when clients must message.",
-   "Clients cannot cancel by themselves in the last hours.",
-   "Nas últimas horas, os clientes não podem cancelar sozinhos.",
-   "Nas últimas horas, os clientes não podem desmarcar por conta própria.",
-   "En las últimas horas, los clientes no pueden cancelar por su cuenta.",
-   "En las últimas horas, los clientes no pueden cancelar por su cuenta.",
-   "Nelle ultime ore i clienti non possono annullare da soli.",
-   "Dans les dernières heures, les clients ne peuvent pas annuler eux-mêmes.",
-   "In den letzten Stunden kann deine Kundschaft nicht selbst absagen.",
-   "Son saatlerde müşteriler kendi başlarına iptal edemez.",
-   "Pada jam-jam terakhir, klien tidak dapat membatalkan sendiri.",
-   "आख़िरी घंटों में क्लाइंट खुद रद्द नहीं कर सकते।",
-   "في الساعات الأخيرة لا يستطيع العملاء الإلغاء بأنفسهم."
-  ],
-  [
-   "cancelPolicy.moving",
-   "Label above the choices for moving a visit.",
-   "Moving the visit",
-   "Mudança de horário",
-   "Alteração da marcação",
-   "Mover la cita",
-   "Mover la cita",
-   "Spostamento",
-   "Déplacement du rendez-vous",
-   "Termin verschieben",
-   "Randevuyu taşıma",
-   "Memindahkan janji temu",
-   "अपॉइंटमेंट का समय बदलना",
-   "نقل الموعد"
-  ],
-  [
-   "cancelPolicy.move.request.title",
-   "Choice: clients send a reschedule request after the free window.",
-   "They send me a request",
-   "Eles me enviam um pedido",
-   "Enviam-me um pedido",
-   "Me envían una solicitud",
-   "Me envían una solicitud",
-   "Mi inviano una richiesta",
-   "Ils m'envoient une demande",
-   "Sie senden mir eine Anfrage",
-   "Bana bir istek gönderirler",
-   "Mereka mengirim permintaan kepada saya",
-   "वे मुझे अनुरोध भेजते हैं",
-   "يرسلون لي طلبًا"
-  ],
-  [
-   "cancelPolicy.move.request.subtitle",
-   "Subtitle of the request choice.",
-   "Their current time stays booked until you say yes.",
-   "O horário atual deles continua reservado até você aceitar.",
-   "O horário atual mantém-se reservado até aceitar.",
-   "Su horario actual sigue reservado hasta que aceptes.",
-   "Su hora actual sigue reservada hasta que aceptes.",
-   "L'orario attuale resta prenotato finché non accetti.",
-   "Leur horaire actuel reste réservé tant que vous n'avez pas accepté.",
-   "Der bisherige Termin bleibt gebucht, bis du zusagst.",
-   "Siz onaylayana kadar mevcut saatleri ayrılmış kalır.",
-   "Waktu mereka saat ini tetap terpesan sampai kamu menyetujui.",
-   "आपके हाँ कहने तक उनका मौजूदा समय बुक रहता है।",
-   "يبقى موعدهم الحالي محجوزًا إلى حين موافقتك."
-  ],
-  [
-   "cancelPolicy.move.message.title",
-   "Choice: clients must message to move a visit.",
-   "Ask them to message me",
-   "Pedir que me mandem mensagem",
-   "Pedir que me enviem mensagem",
-   "Pedir que me escriban",
-   "Pedir que me escriban",
-   "Chiedi di scrivermi",
-   "Leur demander de m'écrire",
-   "Um eine Nachricht an mich bitten",
-   "Bana yazmalarını iste",
-   "Minta mereka mengirim pesan",
-   "मुझे संदेश भेजने को कहें",
-   "طلب مراسلتي"
   ],
   [
    "cancelPolicy.move.message.subtitle",
@@ -3182,22 +2672,6 @@
    "تفتح الصفحة WhatsApp برسالة جاهزة."
   ],
   [
-   "cancelPolicy.reminder.title",
-   "Section header: the reminder.",
-   "Reminder",
-   "Lembrete",
-   "Lembrete",
-   "Recordatorio",
-   "Recordatorio",
-   "Promemoria",
-   "Rappel",
-   "Erinnerung",
-   "Hatırlatma",
-   "Pengingat",
-   "रिमाइंडर",
-   "التذكير"
-  ],
-  [
    "cancelPolicy.reminder.toggle",
    "Switch title: the reminder asks the client to confirm.",
    "Ask clients to confirm",
@@ -3212,38 +2686,6 @@
    "Minta klien mengonfirmasi",
    "क्लाइंट से पुष्टि माँगें",
    "طلب التأكيد من العملاء"
-  ],
-  [
-   "cancelPolicy.reminder.on",
-   "Switch subtitle while the reminder asks for confirmation.",
-   "The reminder asks the client to confirm they are coming.",
-   "O lembrete pede que os clientes confirmem que vão comparecer.",
-   "O lembrete pede aos clientes que confirmem a presença.",
-   "El recordatorio pide a tus clientes confirmar que van a asistir.",
-   "El recordatorio pide a los clientes que confirmen que van a venir.",
-   "Il promemoria chiede ai clienti di confermare che verranno.",
-   "Le rappel demande aux clients de confirmer leur venue.",
-   "Die Erinnerung bittet deine Kundschaft, ihr Kommen zu bestätigen.",
-   "Hatırlatma, müşterilerden geleceklerini onaylamalarını ister.",
-   "Pengingat meminta klien mengonfirmasi bahwa mereka akan datang.",
-   "रिमाइंडर क्लाइंट से पुष्टि करने को कहता है कि वे आ रहे हैं।",
-   "يطلب التذكير من العملاء تأكيد حضورهم."
-  ],
-  [
-   "cancelPolicy.reminder.off",
-   "Switch subtitle while the reminder does not ask for confirmation.",
-   "Off. Clients only get the confirmation.",
-   "Desativado. Os clientes recebem só a confirmação.",
-   "Desativado. Os clientes recebem apenas a confirmação.",
-   "Desactivado. Los clientes solo reciben la confirmación.",
-   "Desactivado. Los clientes solo reciben la confirmación.",
-   "Disattivato. I clienti ricevono solo la conferma.",
-   "Désactivé. Les clients reçoivent seulement la confirmation.",
-   "Aus. Deine Kundschaft erhält nur die Bestätigung.",
-   "Kapalı. Müşteriler yalnızca onayı alır.",
-   "Mati. Klien hanya menerima konfirmasi.",
-   "बंद। क्लाइंट को सिर्फ़ पुष्टि मिलती है।",
-   "معطّل. يتلقى العملاء التأكيد فقط."
   ],
   [
    "cancelPolicy.grace.title",
@@ -3262,22 +2704,6 @@
    "التأخير"
   ],
   [
-   "cancelPolicy.grace.subtitle",
-   "Explains the grace period.",
-   "How long you hold the time for a late client.",
-   "Quanto tempo você segura o horário em caso de atraso.",
-   "Quanto tempo mantém o horário em caso de atraso.",
-   "Cuánto tiempo guardas el horario si alguien llega tarde.",
-   "Cuánto tiempo mantienes la hora si alguien llega tarde.",
-   "Per quanto tieni l’orario se qualcuno è in ritardo.",
-   "Combien de temps vous gardez le créneau en cas de retard.",
-   "Wie lange du den Termin bei Verspätung freihältst.",
-   "Geç kalan müşteri için randevuyu ne kadar tuttuğunuz.",
-   "Berapa lama kamu menahan waktu saat klien terlambat.",
-   "देर होने पर आप समय कितनी देर रोके रखते हैं।",
-   "مدة الاحتفاظ بالموعد عند تأخر العميل."
-  ],
-  [
    "cancelPolicy.read.title",
    "Section header: the text clients read.",
    "What clients read",
@@ -3294,70 +2720,6 @@
    "ما يقرؤه العملاء"
   ],
   [
-   "cancelPolicy.read.footer",
-   "Footnote under the rule text.",
-   "Shown before they book and on their personal page.",
-   "Aparece antes de agendarem e na página pessoal deles.",
-   "Aparece antes de marcarem e na página pessoal de cada um.",
-   "Se muestra antes de reservar y en su página personal.",
-   "Se muestra antes de reservar y en su página personal.",
-   "Compare prima della prenotazione e nella loro pagina personale.",
-   "Affiché avant la réservation et sur leur page personnelle.",
-   "Wird vor dem Buchen und auf der persönlichen Seite angezeigt.",
-   "Randevu almadan önce ve kişisel sayfalarında gösterilir.",
-   "Ditampilkan sebelum memesan dan di halaman pribadi mereka.",
-   "बुकिंग से पहले और उनके निजी पेज पर दिखता है।",
-   "يظهر قبل الحجز وفي صفحتهم الشخصية."
-  ],
-  [
-   "cancelPolicy.related",
-   "Section header: related settings.",
-   "Related",
-   "Relacionado",
-   "Relacionado",
-   "Relacionado",
-   "Relacionado",
-   "Correlati",
-   "À voir aussi",
-   "Verwandt",
-   "İlgili",
-   "Terkait",
-   "संबंधित",
-   "ذات صلة"
-  ],
-  [
-   "cancelPolicy.footer",
-   "Footnote: changes save by themselves; existing bookings keep their rules.",
-   "Changes save automatically.",
-   "As alterações são salvas automaticamente.",
-   "As alterações são guardadas automaticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Los cambios se guardan automáticamente.",
-   "Le modifiche vengono salvate automaticamente.",
-   "Les modifications sont enregistrées automatiquement.",
-   "Änderungen werden automatisch gespeichert.",
-   "Değişiklikler otomatik olarak kaydedilir.",
-   "Perubahan tersimpan otomatis.",
-   "बदलाव अपने आप सहेज लिए जाते हैं।",
-   "تُحفَظ التغييرات تلقائيًا."
-  ],
-  [
-   "noShowPolicy.title",
-   "Screen title: no-show protection.",
-   "No-show protection",
-   "Proteção contra faltas",
-   "Proteção contra faltas",
-   "Protección contra inasistencias",
-   "Ausencias sin aviso",
-   "Mancati appuntamenti",
-   "Rendez-vous manqués",
-   "Schutz vor Nichterscheinen",
-   "Randevuya gelmeme koruması",
-   "Perlindungan dari tidak datang",
-   "नहीं आने से सुरक्षा",
-   "الحماية من عدم الحضور"
-  ],
-  [
    "noShowPolicy.master.title",
    "Switch title: turn no-show protection on.",
    "Protect my calendar",
@@ -3372,22 +2734,6 @@
    "Lindungi kalender saya",
    "मेरे कैलेंडर को सुरक्षित रखें",
    "حماية تقويمي"
-  ],
-  [
-   "noShowPolicy.master.subtitle",
-   "Switch subtitle.",
-   "Counts no-shows and acts at the limit you set.",
-   "Conta as faltas e age no limite que você definir.",
-   "Conta as faltas e atua no limite que definir.",
-   "Se cuentan las inasistencias y se actúa al llegar a tu límite.",
-   "Se cuentan las citas no atendidas y se actúa al llegar a tu límite.",
-   "Tiene il conto dei mancati appuntamenti e interviene al limite che scegli.",
-   "Compte les absences et agit à la limite que vous fixez.",
-   "Zählt Nichterscheinen und greift ab deinem Limit ein.",
-   "Gelmemeleri sayar ve belirlediğiniz sınırda devreye girer.",
-   "Menghitung ketidakhadiran dan bertindak di batas yang kamu tentukan.",
-   "न आने की गिनती रखता है और आपकी तय सीमा पर कदम उठाता है।",
-   "يحتسب حالات عدم الحضور ويتصرف عند بلوغ الحد المحدَّد."
   ],
   [
    "noShowPolicy.limit.section",
@@ -3420,102 +2766,6 @@
    "Batas",
    "सीमा",
    "الحد"
-  ],
-  [
-   "noShowPolicy.counts.section",
-   "Section header: what counts as a no-show.",
-   "What counts",
-   "O que conta",
-   "O que conta",
-   "Qué cuenta",
-   "Qué cuenta",
-   "Cosa conta",
-   "Ce qui compte",
-   "Was zählt",
-   "Nelerin sayıldığı",
-   "Yang dihitung",
-   "क्या गिना जाता है",
-   "ما الذي يُحتسب"
-  ],
-  [
-   "noShowPolicy.counts.missed.title",
-   "Row title: a client who did not come.",
-   "Didn't show up",
-   "Não compareceu",
-   "Não compareceu",
-   "No se presentó",
-   "No se presentó",
-   "Mancata presentazione",
-   "Absence",
-   "Nicht erschienen",
-   "Gelmedi",
-   "Tidak datang",
-   "नहीं आए",
-   "عدم الحضور"
-  ],
-  [
-   "noShowPolicy.counts.missed.subtitle",
-   "Row subtitle.",
-   "No message, no notice.",
-   "Sem mensagem, sem aviso.",
-   "Sem mensagem, sem aviso.",
-   "Sin mensaje, sin aviso.",
-   "Sin mensaje, sin aviso.",
-   "Nessun messaggio, nessun avviso.",
-   "Sans message, sans prévenir.",
-   "Keine Nachricht, keine Vorwarnung.",
-   "Mesaj yok, haber yok.",
-   "Tanpa pesan, tanpa pemberitahuan.",
-   "न कोई संदेश, न कोई सूचना।",
-   "بلا رسالة ولا إشعار."
-  ],
-  [
-   "noShowPolicy.counts.missed.badge",
-   "Badge: this always counts.",
-   "Always counts",
-   "Sempre conta",
-   "Sempre conta",
-   "Siempre cuenta",
-   "Siempre cuenta",
-   "Conta sempre",
-   "Compte toujours",
-   "Zählt immer",
-   "Her zaman sayılır",
-   "Selalu dihitung",
-   "हमेशा गिना जाता है",
-   "يُحتسب دائمًا"
-  ],
-  [
-   "noShowPolicy.counts.late.title",
-   "Switch title: a late cancellation counts. %@ is the free window as a short duration such as 24 h.",
-   "Canceled inside %@",
-   "Cancelamento em menos de %@",
-   "Desmarcação com menos de %@",
-   "Cancelación con menos de %@",
-   "Cancelación con menos de %@",
-   "Annullamento con meno di %@",
-   "Annulation à moins de %@",
-   "Absage kurzfristiger als %@",
-   "%@ kala iptal",
-   "Pembatalan kurang dari %@",
-   "%@ से कम समय पहले रद्द",
-   "إلغاء قبل أقل من %@"
-  ],
-  [
-   "noShowPolicy.counts.late.link",
-   "Row that opens the free window setting.",
-   "Change the free period",
-   "Alterar o período sem custo",
-   "Alterar o período sem encargos",
-   "Cambiar el periodo sin costo",
-   "Cambiar el periodo sin coste",
-   "Modifica il periodo gratuito",
-   "Modifier la période gratuite",
-   "Kostenlose Frist ändern",
-   "Ücretsiz dönemi değiştir",
-   "Ubah periode gratis",
-   "मुफ़्त अवधि बदलें",
-   "تغيير الفترة المجانية"
   ],
   [
    "noShowPolicy.period.section",
@@ -3749,38 +2999,6 @@
    "تعديل الرسائل المرسلة"
   ],
   [
-   "noShowPolicy.read.title",
-   "Section header: the text clients read.",
-   "What clients read",
-   "O que os clientes leem",
-   "O que os clientes leem",
-   "Lo que leen los clientes",
-   "Lo que leen los clientes",
-   "Cosa leggono i clienti",
-   "Ce que lisent les clients",
-   "Was deine Kundschaft liest",
-   "Müşterilerin okudukları",
-   "Yang dibaca klien",
-   "क्लाइंट क्या पढ़ते हैं",
-   "ما يقرؤه العملاء"
-  ],
-  [
-   "noShowPolicy.read.footer",
-   "Footnote under the no-show text.",
-   "Shown on your page under the cancellation policy.",
-   "Aparece na sua página, sob a política de cancelamento.",
-   "Aparece na sua página, abaixo da política de desmarcação.",
-   "Se muestra en tu página, debajo de la política de cancelación.",
-   "Se muestra en tu página, debajo de la política de cancelación.",
-   "Compare sulla tua pagina, sotto la politica di annullamento.",
-   "Affiché sur votre page, sous la politique d’annulation.",
-   "Steht auf deiner Seite unter den Regeln für Absagen.",
-   "Sayfanızda iptal politikasının altında gösterilir.",
-   "Ditampilkan di halamanmu, di bawah kebijakan pembatalan.",
-   "आपके पेज पर रद्द करने की नीति के नीचे दिखता है।",
-   "يظهر في صفحتك أسفل سياسة الإلغاء."
-  ],
-  [
    "noShowPolicy.off.note",
    "Note while protection is off.",
    "Anyone can book online. No-shows are still noted on each client's profile.",
@@ -3795,22 +3013,6 @@
    "Siapa pun bisa memesan online. Ketidakhadiran tetap dicatat di profil setiap klien.",
    "कोई भी ऑनलाइन बुक कर सकता है। न आने की बात फिर भी हर क्लाइंट की प्रोफ़ाइल में दर्ज होती है।",
    "يمكن لأي شخص الحجز عبر الإنترنت، وتبقى حالات عدم الحضور مسجّلة في ملف كل عميل."
-  ],
-  [
-   "noShowPolicy.footer",
-   "Footnote about privacy of the counts.",
-   "Changes save automatically. The count stays on this iPhone and your page; other professionals never see it.",
-   "Tudo é salvo automaticamente. A contagem fica neste iPhone e na sua página; nenhum outro profissional a vê.",
-   "As alterações são guardadas automaticamente. A contagem fica neste iPhone e na sua página, sem ser partilhada com outros profissionais.",
-   "Los cambios se guardan automáticamente. El conteo queda en este iPhone y en tu página, sin compartirse con otros profesionales.",
-   "Los cambios se guardan automáticamente. El conteo queda en este iPhone y en tu página, sin compartirse con otros profesionales.",
-   "Le modifiche vengono salvate automaticamente. Il conteggio resta su questo iPhone e sulla tua pagina, mai condiviso con altri professionisti.",
-   "Les modifications s’enregistrent automatiquement. Le comptage reste sur cet iPhone et sur votre page, jamais partagé avec d’autres professionnels.",
-   "Änderungen werden automatisch gespeichert. Der Zähler bleibt auf diesem iPhone und deiner Seite und wird nie mit anderen Fachkräften geteilt.",
-   "Değişiklikler otomatik kaydedilir. Sayım bu iPhone’da ve sayfanızda kalır, başka uzmanlarla asla paylaşılmaz.",
-   "Perubahan tersimpan otomatis. Hitungan tetap di iPhone ini dan halamanmu, tidak pernah dibagikan ke profesional lain.",
-   "बदलाव अपने आप सहेज लिए जाते हैं। गिनती इसी iPhone और आपके पेज पर रहती है, दूसरे प्रोफ़ेशनलों के साथ कभी साझा नहीं होती।",
-   "تُحفظ التغييرات تلقائيًا. يبقى العدد على هذا iPhone وفي صفحتك، ولا يُشارك أبدًا مع مختصين آخرين."
   ],
   [
    "quickReplies.title",
@@ -4083,38 +3285,6 @@
    "Tidak terisi: %@. Kata-kata ini dikirim apa adanya.",
    "भरे नहीं जाएँगे: %@। इन्हें जैसा लिखा है वैसा ही भेजा जाता है।",
    "لن تُملأ: %@. تُرسل كما هي مكتوبة."
-  ],
-  [
-   "quickReplies.editor.save",
-   "Button that saves the message.",
-   "Save message",
-   "Salvar mensagem",
-   "Guardar mensagem",
-   "Guardar mensaje",
-   "Guardar mensaje",
-   "Salva messaggio",
-   "Enregistrer le message",
-   "Nachricht speichern",
-   "Mesajı kaydet",
-   "Simpan pesan",
-   "संदेश सहेजें",
-   "حفظ الرسالة"
-  ],
-  [
-   "quickReplies.editor.saved",
-   "Button state after the message was saved.",
-   "Saved",
-   "Salvo",
-   "Guardado",
-   "Guardado",
-   "Guardado",
-   "Salvato",
-   "Enregistré",
-   "Gespeichert",
-   "Kaydedildi",
-   "Tersimpan",
-   "सहेज लिया गया",
-   "تم الحفظ"
   ],
   [
    "quickReplies.editor.reset",

@@ -5,23 +5,38 @@
 
 import SwiftUI
 
-/// "Before you start" (forms plan P8, canvas F13, F15a, F15b; D246, D247): what may be missing before a visit, each
-/// with its step, on the appointment and in Register visit. The health form when the client has none or it is due
-/// for an update ("Ask by link"); her consent the service suggests first, then her other consents not signed or
-/// signed in a version that asks again ("Sign here" hands the iPhone to the client, "Send" opens the client's chat
-/// with the link). What is up to date does not show. A suggestion only: nothing here stops the visit (D16), and it
-/// says nothing about the client's health, only what her records hold. No chips (F13).
-struct BeforeVisitCareCard: View {
+/// "Before you start" (F13, CV-AN1-AN4, CV-NT4; forms plan P8, D246, D247): one card on the appointment and in
+/// Register visit. On top, what to read about the client (`BeforeVisitAbout`: important to know, the note for this
+/// visit, the last time); then only what may be missing, each with its steps side by side (#16): the health form
+/// (`BeforeVisitCardRules.HealthSteps`), her consent the service suggests first, then her other consents not signed or
+/// signed in a version that asks again ("Sign here" hands the iPhone to the client, "Send" opens the one Send sheet
+/// with the link, I12), and the checks (`BeforeVisitChecks`). What is done leaves; with nothing missing a calm line
+/// says so (CV-AN3). The screen's own rows (the reminder) follow in `extra`. A suggestion only: nothing here stops
+/// the visit (D16), and it says nothing about the client's health, only what her records hold. No chips (F13).
+struct BeforeVisitCareCard<Extra: View>: View {
     let care: BeforeVisitCare
     let client: Client
     /// In the business time zone, for the dates in the rows.
     let formatters: Formatters
     /// "visitForm" or "appointment": the identifiers' prefix.
     let identifierPrefix: String
-    /// False on the appointment, whose "Before you start" already says the health form with its own step.
     var showsHealth = true
     /// Called once client mode handed back with something kept, so the screen reads the consents again.
     var onSigned: () -> Void = {}
+    /// What to read about the client first; nil where the screen shows it elsewhere.
+    var about: BeforeVisitAbout?
+    var checks: [BeforeVisitCheck] = []
+    /// The service's name, for the checks' words.
+    var serviceName = ""
+    var onRecordCheck: (ClientHealthStart) -> Void = { _ in }
+    /// The calm line when nothing is missing (CV-AN3); off where the card hides with nothing to do.
+    var showsUpToDate = false
+    /// The screen's own rows in `extra` have something to say, so the card shows for them alone.
+    var hasExtra = false
+    /// The section's heading over the card ("Before you start"); it shows and hides with the card, so a visit with
+    /// nothing to say has no heading with nothing under it.
+    var title: LocalizedStringKey?
+    @ViewBuilder var extra: Extra
 
     @State private var signHere: ClientModeRequest?
     @State private var sending: BeforeVisitSend?
@@ -31,6 +46,7 @@ struct BeforeVisitCareCard: View {
     @Environment(FormLinkService.self) private var links: FormLinkService?
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// What "Send" opens: the consent's link, or the health form's.
     private enum BeforeVisitSend: Identifiable {
@@ -45,19 +61,27 @@ struct BeforeVisitCareCard: View {
         }
     }
 
-    private var showsHealthRow: Bool { showsHealth && care.health.needsAction }
+    private var healthSteps: BeforeVisitCardRules.HealthSteps? {
+        BeforeVisitCardRules.healthSteps(care.health, showsHealth: showsHealth)
+    }
 
     private var consents: [BeforeVisitCare.Consent] { care.actionable }
 
+    private var isUpToDate: Bool {
+        showsUpToDate && BeforeVisitCardRules.isUpToDate(care: care, checks: checks, showsHealth: showsHealth)
+    }
+
+    private var showsCard: Bool {
+        !(about?.isEmpty ?? true) || isUpToDate
+            || BeforeVisitCardRules.asksSomething(care: care, checks: checks, showsHealth: showsHealth)
+            || hasExtra
+    }
+
     var body: some View {
-        if showsHealthRow || !consents.isEmpty {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
-                    if showsHealthRow { healthRow }
-                    ForEach(consents) { consent in consentRow(consent) }
-                }
-                FooterNote(text: "beforeVisit.care.note", icon: .info)
-                    .padding(.horizontal, Spacing.xs)
+        if showsCard {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                if let title { SectionHeader(title, placement: .inline) }
+                card
             }
             .clientMode($signHere) { saved in if saved { onSigned() } }
             .belloSheet(item: $sending) { send in sheet(send) }
@@ -68,38 +92,62 @@ struct BeforeVisitCareCard: View {
         }
     }
 
+    private var card: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+                if let about {
+                    BeforeVisitAboutParts(about: about, formatters: formatters, identifierPrefix: identifierPrefix)
+                }
+                if let healthSteps { healthRow(healthSteps) }
+                ForEach(consents) { consent in consentRow(consent) }
+                ForEach(checks) { check in
+                    BeforeVisitCheckRow(
+                        check: check, serviceName: serviceName, formatters: formatters, now: about?.now ?? Date(),
+                        identifierPrefix: identifierPrefix, onRecord: onRecordCheck
+                    )
+                }
+                if isUpToDate { upToDateRow }
+                extra
+            }
+            FooterNote(text: "beforeVisit.footer", icon: .info)
+                .padding(.horizontal, Spacing.xs)
+        }
+    }
+
     // MARK: - Rows
 
-    private var healthRow: some View {
+    private func healthRow(_ steps: BeforeVisitCardRules.HealthSteps) -> some View {
         row(
             title: Text("clientRecord.documents.healthForm"), detail: healthDetail, icon: .shield,
             identifier: "\(identifierPrefix).care.health"
         ) {
-            if case .update = care.health {
-                // F15a, D252: the client confirms or changes her last answers on this iPhone.
-                // Each of the pair says where it happens (#19): here on her iPhone, or sent by link.
-                Button { updateHere() } label: {
-                    Label { Text("beforeVisit.health.updateHere") } icon: { Image(icon: .iPhone) }
-                }
-                .buttonStyle(.belloCompactSecondary)
-                .accessibilityHint(Text("visitForm.signHere.hint"))
-                .accessibilityIdentifier("\(identifierPrefix).care.health.updateHere")
-            }
+            // CV-AN1, CV-AN2: by link first, then here on her iPhone; each says where it happens (#19).
             Button { sending = .health } label: {
-                Label { Text("beforeVisit.health.ask") } icon: { Image(icon: .send) }
+                Label {
+                    Text(steps == .sendOrFillHere ? "beforeVisit.send" : "beforeVisit.health.ask")
+                } icon: { Image(icon: .send) }
             }
             .buttonStyle(.belloCompactSecondary)
             .accessibilityIdentifier("\(identifierPrefix).care.health.send")
+            // F15a, D252: the client fills it in, or confirms or changes her last answers, on this iPhone.
+            Button { fillHere() } label: {
+                Label {
+                    Text(steps == .sendOrFillHere ? "clientMode.fillHere" : "beforeVisit.health.updateHere")
+                } icon: { Image(icon: .iPhone) }
+            }
+            .buttonStyle(.belloCompactSecondary)
+            .accessibilityHint(Text("visitForm.signHere.hint"))
+            .accessibilityIdentifier("\(identifierPrefix).care.health.updateHere")
         }
     }
 
     private var healthDetail: Text {
         switch care.health {
-        case .missing: Text("beforeVisit.health.missing")
+        case .missing: Text("beforeVisit.health.notAnswered")
         case .update(let answeredAt), .current(let answeredAt):
             Text(spoken: LocalizedStringResource(
-                "beforeVisit.health.update",
-                defaultValue: "Answered on \(formatters.shortDate(answeredAt)). Time to ask for an update."
+                "beforeVisit.health.timeToUpdate",
+                defaultValue: "Answered on \(formatters.shortDate(answeredAt)). Time to update it."
             ), locale: locale)
         }
     }
@@ -133,17 +181,38 @@ struct BeforeVisitCareCard: View {
 
     private func detail(of consent: BeforeVisitCare.Consent) -> Text {
         switch consent.state {
-        case .newVersion(let version, let signedAt):
+        case .newVersion(let version, _):
             Text(spoken: LocalizedStringResource(
-                "beforeVisit.consent.newVersion",
-                defaultValue: "Signed version \(version) on \(formatters.shortDate(signedAt)). The text changed."
+                "beforeVisit.consent.textChanged",
+                defaultValue: "Signed version \(version). The text has changed since."
             ), locale: locale)
         case .unsigned, .signed:
-            Text(consent.isSuggested ? "beforeVisit.consent.suggested" : "beforeVisit.consent.unsigned")
+            Text(consent.isSuggested ? "beforeVisit.consent.suggestedUnsigned" : "beforeVisit.consent.unsigned")
         }
     }
 
-    /// One row: the tile, the title and what is missing, read as one element, with its buttons under it.
+    private var lineLayout: AnyLayout { BeforeVisitLineLayout.line(typeSize) }
+
+    private var upToDateRow: some View {
+        lineLayout {
+            Image(icon: .check)
+                .iconFont(15, weight: .semibold)
+                .foregroundStyle(Palette.ink2)
+                .iconFrame(width: IconTile.side)
+                .accessibilityHidden(true)
+            Text("beforeVisit.upToDate")
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(Spacing.md)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("\(identifierPrefix).care.upToDate")
+    }
+
+    /// One row: the tile, the title and what is missing, read as one element, with its steps under it: side by side
+    /// while they fit (#16), one under the other only when a label would not (`FittingRow`).
     private func row(
         title: Text, detail: Text, icon: Icon, identifier: String, @ViewBuilder buttons: () -> some View
     ) -> some View {
@@ -155,8 +224,10 @@ struct BeforeVisitCareCard: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
-            FittingRow(fillsWidth: true) { buttons() }
-                .padding(.leading, IconTile.side + Spacing.row)
+            // Under the text beside the tile; at the accessibility sizes the tile sits above, so the steps take the
+            // whole width and a long label ("Hier unterschreiben") never breaks inside a word.
+            FittingRow { buttons() }
+                .padding(.leading, BeforeVisitLineLayout.stepsInset(typeSize))
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -173,8 +244,9 @@ struct BeforeVisitCareCard: View {
         signHere = ClientModeRequest(clientID: client.id, clientName: client.name, form: form)
     }
 
-    /// D252: the health form in client mode, with the client's last answers in place. Free, like the health form.
-    private func updateHere() {
+    /// D252: the health form in client mode, with the client's last answers in place when she has some. Free, like
+    /// the health form.
+    private func fillHere() {
         guard let vault, let links else { return }
         Task {
             signHere = await ClientModeHealthStart.request(

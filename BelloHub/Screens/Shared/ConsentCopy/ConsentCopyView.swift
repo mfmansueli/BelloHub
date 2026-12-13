@@ -6,9 +6,12 @@
 import SwiftUI
 
 /// The signed copy of a consent by link (D188 12.4; canvas formularios-refino 12.4 and 13), as the PDF it is: what she
-/// opens from the link's status and from Documents, and shares or prints from the system share sheet.
+/// opens from the link's status and from Documents, and shares or prints from the system share sheet. In the client's
+/// mist like every sheet of Documents (CV-DO7, D270); its title is the consent and the line under it says how and when
+/// it was signed and on which version (#6), before the page itself. While it opens it shows the page's shape (CV-R5).
 struct ConsentCopyView: View {
     @State private var viewModel: ConsentCopyViewModel
+    @Environment(\.locale) private var locale
 
     init(viewModel: @autoclosure () -> ConsentCopyViewModel) {
         _viewModel = State(initialValue: viewModel())
@@ -16,7 +19,9 @@ struct ConsentCopyView: View {
 
     var body: some View {
         content
-            .navigationTitle(Text("consentCopy.navTitle"))
+            .onClientMist(viewModel.clientID)
+            .navigationTitle(title)
+            .navigationSubtitle(subtitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
@@ -27,8 +32,9 @@ struct ConsentCopyView: View {
     private var content: some View {
         switch viewModel.phase {
         case .loading:
-            ProgressView()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Skeleton(height: 480, cornerRadius: Radius.card)
+                .padding(Spacing.gutter)
+                .frame(maxHeight: .infinity, alignment: .top)
                 .accessibilityIdentifier("consentCopy.loading")
         case .ready:
             if let pdf = viewModel.pdf {
@@ -50,6 +56,16 @@ struct ConsentCopyView: View {
             .accessibilityIdentifier("consentCopy.failed")
             .centeredOnScreen()
         }
+    }
+
+    private var title: Text {
+        if let copy = viewModel.copy { Text(verbatim: copy.title) } else { Text("consentCopy.navTitle") }
+    }
+
+    /// "Signed by link · Version 2 · text by Maria Beauty".
+    private var subtitle: Text {
+        guard let copy = viewModel.copy else { return Text(verbatim: "") }
+        return Text(spoken: "\(copy.source) · \(copy.subtitle)", locale: locale)
     }
 
     @ToolbarContentBuilder

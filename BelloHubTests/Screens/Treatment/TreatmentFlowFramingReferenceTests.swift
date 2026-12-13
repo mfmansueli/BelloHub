@@ -51,7 +51,7 @@ struct TreatmentFlowFramingReferenceTests {
     @Test("A first visit with no photo has no reference: the camera works as before")
     func noPhotoNoReference() async throws {
         let (model, _) = try await makeModel()
-        #expect(await model.framingReference(for: .before) == nil)
+        #expect(await model.framingReferenceShot(for: .before)?.image == nil)
     }
 
     @Test("The last visit's 'before' is the reference for today's 'before', in full size")
@@ -60,7 +60,7 @@ struct TreatmentFlowFramingReferenceTests {
             EarlierPhoto(.before, 1, daysAgo: 60), EarlierPhoto(.before, 2, daysAgo: 30),
             EarlierPhoto(.after, 3, daysAgo: 29)
         ])
-        #expect(await model.framingReference(for: .before) == Data([2]))
+        #expect(await model.framingReferenceShot(for: .before)?.image == Data([2]))
     }
 
     @Test("Once today's 'before' is taken, it is the reference for today's 'after'")
@@ -68,6 +68,6 @@ struct TreatmentFlowFramingReferenceTests {
         let (model, _) = try await makeModel(earlierPhotos: [EarlierPhoto(.after, 3, daysAgo: 30)])
         await model.addPhoto(Data([9]), kind: .before)
 
-        #expect(await model.framingReference(for: .after) == Data([9]))
+        #expect(await model.framingReferenceShot(for: .after)?.image == Data([9]))
     }
 }

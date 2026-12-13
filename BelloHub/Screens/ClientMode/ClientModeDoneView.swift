@@ -9,7 +9,6 @@ import SwiftUI
 /// asks for her Face ID or passcode; then her app comes back with "Kept in Ana's record".
 struct ClientModeDoneView: View {
     let viewModel: ClientModeViewModel
-    @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {

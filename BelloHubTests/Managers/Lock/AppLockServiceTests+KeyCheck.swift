@@ -86,8 +86,8 @@ extension AppLockServiceTests {
         #expect(check.checks == 1)
     }
 
-    @Test("Continue without them: after Face ID the app opens with this key, and the key is remembered as hers")
-    func continueWithThisKey() async {
+    @Test("A new key (K23): after Face ID the account's key is replaced, then the app opens with it")
+    func startWithNewKey() async {
         let check = FakeVaultKeyCheck(opens: false)
         let rig = makeRig([.success, .success], keyCheck: check)
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
@@ -95,27 +95,48 @@ extension AppLockServiceTests {
         await rig.lock.unlock()
         #expect(rig.lock.failure == .keyMismatch)
 
-        await rig.lock.openKeepingSealedRecords()
+        let refusal = await rig.lock.startWithNewKey { nil }
 
+        #expect(refusal == nil)
         #expect(!rig.lock.isLocked)
-        #expect(rig.lock.failure == nil)
         #expect(check.accepted == 1)
-        #expect(rig.biometrics.calls == 2, "the face is asked again: the Locked screen may have waited")
+        #expect(rig.biometrics.calls == 2, "the face is asked again right before the key changes")
     }
 
-    @Test("Continue without them never opens without her face, and is not offered for other failures")
-    func continueNeedsHerFace() async {
+    @Test("A new key the server refuses (SEC-07) keeps the app locked and the keys out of memory")
+    func newKeyRefusedStaysLocked() async {
+        let check = FakeVaultKeyCheck(opens: false)
+        let rig = makeRig([.success, .success], keyCheck: check)
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        await rig.lock.prepareForLaunch()
+        await rig.lock.unlock()
+
+        let refusal = await rig.lock.startWithNewKey { .recentSignInRequired }
+
+        #expect(refusal == .recentSignInRequired)
+        #expect(rig.lock.isLocked)
+        #expect(check.accepted == 0)
+        #expect(rig.keys.status != .unlocked)
+    }
+
+    @Test("A new key is never made without her face, and not before a key problem")
+    func newKeyNeedsHerFace() async {
         let check = FakeVaultKeyCheck(opens: false)
         let rig = makeRig([.success, .failed], keyCheck: check)
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
         await rig.lock.prepareForLaunch()
-        await rig.lock.openKeepingSealedRecords()
-        #expect(rig.biometrics.calls == 0, "nothing to continue from before a key mismatch")
+        _ = await rig.lock.startWithNewKey { nil }
+        #expect(rig.biometrics.calls == 0, "nothing to replace before a key problem")
 
         await rig.lock.unlock()
-        await rig.lock.openKeepingSealedRecords()
+        var replaced = false
+        _ = await rig.lock.startWithNewKey {
+            replaced = true
+            return nil
+        }
 
+        #expect(!replaced)
         #expect(rig.lock.isLocked)
         #expect(check.accepted == 0)
-        #expect(rig.keys.status == .locked)
-    }}
+    }
+}

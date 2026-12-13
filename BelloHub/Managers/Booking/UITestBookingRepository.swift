@@ -72,6 +72,13 @@ actor UITestBookingRepository: BookingRepository {
         servedKey ?? publishedProfile?.profile.inboxKey
     }
 
+    /// No web server in a UI test: the preview sheet gets a blank page, enough to see the sheet and its banner.
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview {
+        guard slug != nil else { throw BookingRepositoryError.rejected }
+        guard let blank = URL(string: "about:blank") else { throw BookingRepositoryError.rejected }
+        return PagePreview(url: blank, expiresAt: publishedAt.addingTimeInterval(30 * 60))
+    }
+
     func servedPage(slug: String) async throws -> ServedPage? {
         guard let current = self.slug else { return nil }
         if let otherDevicePage { return otherDevicePage }

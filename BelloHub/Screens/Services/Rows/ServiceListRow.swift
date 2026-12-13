@@ -27,9 +27,7 @@ struct ServiceListRow: View {
             Actions(service: service, place: .swipe, onDelete: onDelete, onSetActive: onSetActive)
         }
         // The swipe's two for VoiceOver, wherever the row is (list or search results).
-        .accessibilityAction(named: Text(service.isActive ? "services.switchOff" : "services.switchOn")) {
-            onSetActive(!service.isActive)
-        }
+        .itemStateAction(isOn: service.isActive, onSetOn: onSetActive)
         .accessibilityAction(named: Text("services.delete.action"), onDelete)
         .accessibilityIdentifier("services.row.\(service.id.uuidString)")
         .confirmationRow(service.id)
@@ -46,11 +44,10 @@ struct ServiceListRow: View {
         // Delete leads a swipe (the full swipe) and ends a menu, where the destructive item goes last.
         var body: some View {
             if place == .swipe { delete }
-            Button { onSetActive(!service.isActive) } label: {
-                Text(service.isActive ? "services.switchOff" : "services.switchOn")
-            }
-            .tint(SwipePalette.positive)
-            .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
+            ItemStateSwipeButton(
+                isOn: service.isActive, identifier: "services.activeAction.\(service.id.uuidString)",
+                onSetOn: onSetActive
+            )
             if place == .menu { delete }
         }
 

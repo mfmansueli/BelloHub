@@ -17,7 +17,6 @@ struct AlertsContentView: View {
     @State private var oneByOne: SendQueueRun?
     /// A "Follow-up photos" row: its form's send sheet (P8).
     @State private var formLinkItem: SendQueueItem?
-    @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -81,6 +80,8 @@ struct AlertsContentView: View {
         // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
+            // CV-EN1 (D333b): what she left half done comes first, then what she sends, then "Updates".
+            toFinish(records: records, toClose: toClose, now: now)
             if !queue.isEmpty { sendQueueSection(queue, now: now) }
             if !queue.isEmpty, hasNotices(list, inbox: inbox, now: now) { noticesHeader }
             if !answers.isEmpty { AnswersToReviewSection(answers: answers, formatters: formatters, now: now) }
@@ -89,23 +90,6 @@ struct AlertsContentView: View {
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
             if mailbox.hasRows {
                 MailboxAlertsSection(alerts: mailbox, formatters: formatters, onAction: handle)
-            }
-            if !toClose.isEmpty || !records.isEmpty {
-                // Where the "records to complete" notification lands (`AlertsFocus.recordsOwed`).
-                Color.clear.frame(height: 0).id(AlertsFocus.recordsOwed.anchor).accessibilityHidden(true)
-            }
-            if !toClose.isEmpty {
-                VisitsToCloseSection(
-                    visits: toClose, clientNames: viewModel.clientNames, formatters: formatters, now: now,
-                    onNoShow: { agendaSheet = .noShowMark(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }
-                )
-            }
-            if !records.isEmpty {
-                RecordPendingSection(
-                    pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
-                    onOpen: { visitFlow = $0.flowRequest }
-                )
             }
             if let visit = list.upcomingVisit {
                 SectionHeader(title: "alerts.section.comingUp").motionRow()
@@ -253,10 +237,11 @@ struct AlertsContentView: View {
         .motionRow()
     }
 
-    /// Something other than the send queue is on the screen.
+    /// Something other than the send queue and "To finish" is under it: exactly what the sections below draw, so
+    /// "Updates" is never a heading with nothing under it (#18). An imported health form counts once, under "Answers
+    /// to review", not again as a mailbox item that draws no row (`MailboxAlerts.hasRows`).
     private func hasNotices(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> Bool {
-        !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
-            || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
+        !list.isEmpty || !inbox.isEmpty || viewModel.mailboxAlerts.hasRows || !viewModel.attentionAlerts.isEmpty
             || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
             || !viewModel.identityQuestions(now: now).isEmpty || !viewModel.answersToReview.isEmpty
     }
@@ -279,6 +264,32 @@ struct AlertsContentView: View {
                 }
             }
         )
+    }
+}
+
+// MARK: - To finish
+
+private extension AlertsContentView {
+    /// "To finish" (CV-EN1): the visits still to close, then the records still owed; each opens where it ends.
+    @ViewBuilder
+    func toFinish(records: RecordPending, toClose: [Appointment], now: Date) -> some View {
+        if !toClose.isEmpty || !records.isEmpty {
+            // Where the "records to complete" notification lands (`AlertsFocus.recordsOwed`).
+            Color.clear.frame(height: 0).id(AlertsFocus.recordsOwed.anchor).accessibilityHidden(true)
+        }
+        if !toClose.isEmpty {
+            VisitsToCloseSection(
+                visits: toClose, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+                onNoShow: { agendaSheet = .noShowMark(appointmentID: $0) },
+                onCancel: { agendaSheet = .cancel(appointmentID: $0) }
+            )
+        }
+        if !records.isEmpty {
+            RecordPendingSection(
+                pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+                onOpen: { visitFlow = $0.flowRequest }
+            )
+        }
     }
 }
 

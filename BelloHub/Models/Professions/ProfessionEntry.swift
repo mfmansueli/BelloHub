@@ -14,8 +14,6 @@ struct ProfessionEntry: Identifiable, Hashable, Codable, Sendable {
     let categories: [ServiceCategorySuggestion]
     let tags: [SuggestedTag]
     let fields: [SuggestedField]
-    /// Intake items that start switched on for this profession.
-    let intake: [IntakeItem]
     /// Quick answers for how the client reacted, the ones this profession sees ("Watery eyes" for lashes, "Razor
     /// bumps" for barbers).
     var reactionTags: [String] = []

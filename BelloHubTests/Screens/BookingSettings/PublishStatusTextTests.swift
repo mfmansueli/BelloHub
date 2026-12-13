@@ -62,10 +62,35 @@ struct PublishStatusTextTests {
         #expect(link(.notOnline) == "Preview only. The link works once you go online.")
         #expect(link(.error(.needsAddress, wasOnline: false)) == "Preview only. The link works once you go online.")
         #expect(link(.online) == "Online. Clients can book you with this link.")
-        #expect(link(.paused(until: nil)) == "Online, not taking bookings right now.")
+        #expect(link(.paused(until: nil)) == "Paused. Clients can still message you from this link.")
         #expect(link(.publishing(wasOnline: true)) == "Updating your page…")
         #expect(link(.error(.offline, wasOnline: true)) == "Online, but your latest changes are not on the page yet.")
         #expect(!link(.notOnline).hasPrefix("Online"))
+    }
+
+    @Test("A pause with a return day names it on the link card (MR-BB14), in the business time zone")
+    func linkStatusPausedUntil() throws {
+        let zone = try #require(TimeZone(identifier: "America/Sao_Paulo"))
+        let formatters = Formatters(locale: english, timeZone: zone, currencyCode: "BRL")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let day = try #require(calendar.date(from: DateComponents(year: 2027, month: 1, day: 5)))
+        let paused = PublishStatusText.linkStatus(.paused(until: day), formatters: formatters).resolved(in: english)
+        #expect(paused == "Paused until Jan 5. Clients can still message you from this link.")
+        #expect(link(.paused(until: day)) == "Paused. Clients can still message you from this link.")
+    }
+
+    @Test("A date that ends in an abbreviation's period does not get a second one (pt-BR \"5 de jan.\")")
+    func linkStatusPausedUntilOnePeriod() throws {
+        let brazil = Locale(identifier: "pt-BR")
+        let zone = try #require(TimeZone(identifier: "America/Sao_Paulo"))
+        let formatters = Formatters(locale: brazil, timeZone: zone, currencyCode: "BRL")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let day = try #require(calendar.date(from: DateComponents(year: 2027, month: 1, day: 5)))
+        let paused = PublishStatusText.linkStatus(.paused(until: day), formatters: formatters).resolved(in: brazil)
+        #expect(paused.contains("5"))
+        #expect(!paused.contains(".."))
     }
 
     @Test("Before going online the link card counts what is missing; once online it never does (D261)")

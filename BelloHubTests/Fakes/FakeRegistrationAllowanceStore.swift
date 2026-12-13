@@ -23,7 +23,6 @@ final class FakeRegistrationAllowanceStore: RegistrationAllowanceStoring, Sendab
     }
 
     var count: Int? { state.withLock { $0.count } }
-    var saves: Int { state.withLock { $0.saves } }
 
     var isBroken: Bool {
         get { state.withLock { $0.isBroken } }

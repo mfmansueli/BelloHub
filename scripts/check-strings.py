@@ -58,7 +58,8 @@ LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
 LANG_EXAMPLES: set[str] = set()
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
-MIXED_ADDRESS: set[str] = set()
+# The pause sheet's live line quotes the page's pause notice word for word (MR-B5, D286).
+MIXED_ADDRESS: set[str] = {"bookingSettings.pause.live", "bookingSettings.pause.liveNoDate"}
 # The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
 # by check_web_style and scripts/check-client-texts.py.
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
@@ -365,6 +366,23 @@ LANG60_KEYS = r"^(" + "|".join(re.escape(key) for key in (
     "services.invitation.message", "services.invitation.setPrices", "onb.services.laterNote", "onb.service.laterNote",
 )) + r")$"
 
+# LANG-65 (docs/07 §4.33): the keys of the W3 to W5 native pass.
+LANG65_KEYS = r"^(" + "|".join(re.escape(key) for key in (
+    "beforeVisit.markFailed", "note.appearsIn.visit", "note.appearsIn.importantToKnow", "note.appearsIn.appointmentDay",
+    "newAppointment.note.live", "clientRecord.documents.remind", "more.row.quickReplies.count", "more.row.tags.count",
+    "bookingSettings.fullPreview.failed", "privacy.where.sealedFact", "forms.detail.usage.toUpdate",
+    "checkin.reaction.past", "newAppointment.hint.pickClient", "newAppointment.message.notNow", "profession.needOne",
+    "privacy.where.photosFact", "bookingSettings.thumbnail.training", "bookingSettings.linked.inAvailability",
+    "reschedule.title", "reschedule.done.title", "reschedule.error.save", "newAppointment.blockInstead",
+)) + r")$"
+
+# LANG-65: every "Shows in" line (docs/07 §4.33).
+SHOWS_IN_KEYS = (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.showsIn$|(keepOnRecord|healthAnswer\.note|"
+                 r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$)")
+
+# LANG-65: every key that names her tags (glossary tag).
+TAG_KEYS = r"^((onb\.)?tags\.|clientForm\.tags|more\.row\.tags|toast\.(tags|clients\.tagFailed)|clientPicker\.search$|export\.(csv\.tags|include\.clients\.subtitle)$)"
+
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
     # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
@@ -530,10 +548,24 @@ KEY_RULES = [
     (r"^formSend\.batch\.messageNote$", ("de",), r"Bearbeiten", True, "LANG-61 de: Nachrichten bearbeiten, as Quick replies"),
     (r"^formSend\.batch\.messageNote$", ("tr",), r"düzenle", True, "LANG-61 tr: mesaj düzenlenir, as Quick replies"),
     (r"^consent\.which\.note$", ("id",), r"^Dianggap", True, "LANG-61 id: counts as is dianggap, never dihitung"),
+    # LANG-65 (docs/07 §4.33): the native pass over the W3 to W5 keys.
+    (LANG65_KEYS, ("fr", "it"), r"'", False, "LANG-65: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG65_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-65 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (TAG_KEYS, ("de",), r"\bTags?\b|Etikett", False, "LANG-65 de: a tag is a Markierung (Tag is a day; glossary tag)"),
+    (TAG_KEYS, ("ar",), r"وسم|وسوم", False, "LANG-65 ar: a tag is تصنيف (glossary tag)"),
+    (TAG_KEYS, ("id",), r"(?i)\btag\b", False, "LANG-65 id: a tag is label (glossary tag)"),
+    (SHOWS_IN_KEYS, ("hi",), r"^इनमें दिखता है", True, "LANG-65 hi: every Shows in line opens with इनमें दिखता है"),
+    (SHOWS_IN_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-65 fr: a no-break space (U+00A0) before : and inside « » (LANG-38)"),
+    (r"^reschedule\.(title|done\.title|error\.save)$", ("tr",), r"(?i)ertel", False,
+     "LANG-65 tr: a visit moved is taşındı (it can move earlier); ertelemek is to postpone"),
+    (r"^clientRecord\.documents\.remind$", ("it",), r"^Sollecita$", True,
+     "LANG-65 it: Remind is Sollecita; Ricorda is Remember (rememberAlways.remember)"),
+    (r"^more\.row\.quickReplies\.count$", ("de",), r"Schnellantwort", True,
+     "LANG-65 de: the count says the row title's noun (Schnellantwort), never fertige Antwort"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
-SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
+SAME_WORDS = [("visitForm.row.needed", "fieldEditor.required"),
               ("clientRecord.about.readOnly", "forms.row.readOnly"),
               ("alerts.mailbox.imported.done", "deletedElsewhere.done")]
 
@@ -545,6 +577,40 @@ SAME_VERB = [("duplicates.merge", ("clientMerge.title", "clients.doubled.message
              ("services.priceCard.mode.onRequest",
               ("services.price.onRequest", "services.priceCard.onRequest", "setPrices.footnote")),
              ("valueMissing.chip", ("setPrices.intro",))]
+
+# LANG-64 (docs/07 §4.32, W7 copy pass): the spare key never takes the word iOS uses for Apple's own Recovery Key (the
+# Passwords app labels such entries, and the Apple Account Recovery Key is also a 28-character code).
+APPLE_RECOVERY_KEY = {"en": "recovery key", "en-GB": "recovery key", "pt-BR": "chave reserva",
+                      "pt-PT": "chave de recuperação", "es-MX": "clave de recuperación",
+                      "es-419": "clave de recuperación", "es": "clave de recuperación", "it": "chiave di recupero",
+                      "fr": "clé de secours", "de": "wiederherstellungsschlüssel", "tr": "kurtarma anahtar",
+                      "id": "kunci pemulihan", "hi": "रिकवरी[- ]की", "ar": "مفتاح الاسترداد"}
+SPARE_KEY_KEYS = re.compile(r"^(recoveryKey\.|deviceAccess\.approve\.useRecoveryKey$|account\.delete\.done\..*Key)")
+# K7 quotes K20's button letter for letter (W7 copy pass): the quote in deviceApproval.expired is the button's words.
+QUOTED_BUTTONS = [("deviceAccess.expired.newNumber", "deviceApproval.expired")]
+
+
+def check_spare_key(catalog, errors):
+    for key, entry in sorted(catalog.get("strings", {}).items()):
+        if not SPARE_KEY_KEYS.match(key):
+            continue
+        for code, word in APPLE_RECOVERY_KEY.items():
+            for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                if re.search(word, text.casefold()):
+                    errors.append(f"style: {key} [{code}] uses Apple's Recovery Key word; say the spare key (LANG-64)")
+
+
+def check_quoted_buttons(catalog, errors):
+    def text(key, code):
+        entry = catalog.get("strings", {}).get(key, {}).get("localizations", {}).get(code)
+        return next(iter(lib.entry_values(entry).values()), "")
+
+    for button, sentence in QUOTED_BUTTONS:
+        for code in lib.LOCALIZATIONS:
+            label, quoting = text(button, code), text(sentence, code)
+            quoted = [part.strip() for part in re.findall(r"[“„«]([^”“»]+)[”“»]", quoting)]
+            if label and quoting and label not in quoted:
+                errors.append(f"style: {sentence} [{code}] must quote {button} letter for letter (LANG-64)")
 
 
 def swift_files(*roots):
@@ -1059,6 +1125,8 @@ def main():
     check_style(catalog, errors)
     check_button_case(catalog, errors)
     check_quoted_labels(catalog, errors)
+    check_spare_key(catalog, errors)
+    check_quoted_buttons(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)

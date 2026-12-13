@@ -51,11 +51,14 @@ struct AppointmentReminderRow: View {
         .accessibilityIdentifier("appointment.reminderWaiting")
     }
 
-    /// "Reminder not sent" and Call: a quiet line (level 1), the time to send has passed.
+    /// "Reminder not sent" with Call beside it (fila-envio, "Quando passa a hora"): a quiet line (level 1), the time to
+    /// send has passed. One `LineWithAction`, so Call sits beside the words while both fit whole and no stacked link
+    /// leaves its 44 pt under the line (the tall gap under "Ligar").
     private var missed: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+        LineWithAction(action: .button(
+            Text("sendQueue.oneByOne.call"), identifier: "appointment.reminderMissedCall", perform: onCall
+        )) {
             words(Text(LocalizedStringResource("appointment.reminder.missed", defaultValue: "Reminder not sent")))
-            link("sendQueue.oneByOne.call", identifier: "appointment.reminderMissedCall", action: onCall)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("appointment.reminderMissed")

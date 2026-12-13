@@ -59,14 +59,30 @@ struct ClientDocumentsSnapshotTests {
             .state("every kind") { context in
                 ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
                     ForEach(documents) { document in
-                        ClientDocumentRow(
-                            document: document, formatters: context.formatters,
-                            isNew: document == .healthForm(form), onOpen: {}
-                        )
+                        Self.row(document, isNew: document == .healthForm(form), context)
                     }
                 }
             }
             .sweep()
+    }
+
+    /// The row as Documents builds it: its title, its line, and Remind or Send again on a link.
+    private static func row(_ document: ClientDocument, isNew: Bool, _ context: SnapshotContext) -> ClientDocumentRow {
+        ClientDocumentRow(
+            document: document,
+            title: ClientDocumentWording.title(of: document, locale: context.locale),
+            line: ClientDocumentWording.line(
+                of: document, formatters: context.formatters, locale: context.locale,
+                review: .current(dueAt: TestClock.days(150)), now: TestClock.now
+            ),
+            isNew: isNew, end: end(of: document), onOpen: {}
+        )
+    }
+
+    /// A waiting link ends in Remind, an expired one in Send again (CV-DO1).
+    private static func end(of document: ClientDocument) -> ClientDocumentRow.End? {
+        guard case .link(let link) = document, link.isShared else { return nil }
+        return link.link.sharedAt.map { $0 < TestClock.days(-30) } == true ? .sendAgain {} : .remind {}
     }
 
     @Test("What Add opens fits")
@@ -75,25 +91,25 @@ struct ClientDocumentsSnapshotTests {
             .state("documents") { context in
                 AddChoicesSheet(
                     title: "clientRecord.documents.add.title", identifier: "snapshot",
-                    choices: [
+                    groups: [AddChoiceGroup(id: "all", choices: [
                         AddChoice(
                             id: "form", title: Text(verbatim: context.string("clientRecord.documents.sendForm")),
                             detail: Text(verbatim: context.string("clientRecord.documents.add.form.detail")),
                             picture: .init(icon: .send, area: .forms), perform: {}
                         )
-                    ],
+                    ])],
                     onChoose: { _ in }
                 )
             }
             .state("about") { context in
                 AddChoicesSheet(
                     title: "clientRecord.about.add.title", identifier: "snapshot",
-                    choices: KnowledgeSection.allCases.map { section in
+                    groups: [AddChoiceGroup(id: "all", choices: KnowledgeSection.allCases.map { section in
                         AddChoice(
                             id: section.id, title: Text(verbatim: section.titleResource.resolved(in: context.locale)),
                             perform: {}
                         )
-                    },
+                    })],
                     note: "clientRecord.about.add.note", onChoose: { _ in }
                 )
             }
@@ -169,6 +185,42 @@ struct ClientDocumentsSnapshotTests {
         await ComponentSnapshot("HabitsCard")
             .state("folded") { _ in HabitsCard(habits: habits, source: .manual, clientID: clientID) }
             .state("open") { _ in HabitsCard(habits: habits, source: .manual, clientID: clientID, isOpen: true) }
+            .sweep()
+    }
+    @Test("A kept paper, file and patch test open read-only and fit (D305, CV-DO5–DO7)")
+    func paperDetail() async {
+        var paper = makeConsentRecord(clientID: clientID, kind: .treatment)
+        paper.label = "Termo de consentimento do peeling químico"
+        paper.document = pdf
+        let file = ClientFile(
+            clientID: clientID, createdAt: TestClock.days(-5), label: "Exame de sangue", document: pdf
+        )
+        let reaction = PatchTest(
+            id: UUID(), clientID: clientID, testedAt: TestClock.days(-2), observedHours: 48,
+            product: "Tintura de sobrancelha", area: "Atrás da orelha", result: .reaction, notes: "Vermelhidão leve"
+        )
+        await ComponentSnapshot("DocumentDetailFacts")
+            .state("paper") { context in self.detail(.paper(paper), context) }
+            .state("file") { context in self.detail(.file(file), context) }
+            .state("patch test with a reaction") { context in self.detail(.patchTest(reaction), context) }
+            .sweep()
+    }
+
+    /// The sheet's facts, not the sheet: its NavigationStack and PDF view cannot be flattened by the renderer.
+    private func detail(_ detail: DocumentDetail, _ context: SnapshotContext) -> DocumentDetailFacts {
+        DocumentDetailFacts(detail: detail, formatters: context.formatters)
+    }
+
+    @Test("Keep on record's place row fits (CV-RE3)")
+    func keepOnRecordPlace() async {
+        await ComponentSnapshot("KeepOnRecordPlaceRow")
+            .state("allergies") { context in
+                let title = KnowledgeSection.allergies.titleResource.resolved(in: context.locale)
+                return KeepOnRecordPlaceRow(title: Text(verbatim: title))
+            }
+            .state("a long field") { _ in
+                KeepOnRecordPlaceRow(title: Text(verbatim: "Cuidados em casa recomendados depois do procedimento"))
+            }
             .sweep()
     }
 }

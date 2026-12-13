@@ -37,11 +37,6 @@ enum ClientTerm: String, PersistedEnum, Identifiable {
         }
     }
 
-    /// The noun for one person, in `locale`, with its first letter capitalized: a title or a button.
-    func titleSingular(in locale: Locale) -> String {
-        String(localized: singular.localized(in: locale)).capitalizedFirstLetter(in: locale)
-    }
-
     /// The noun for several people, in `locale`, with its first letter capitalized: a tab or a screen title.
     func titlePlural(in locale: Locale) -> String {
         String(localized: plural.localized(in: locale)).capitalizedFirstLetter(in: locale)

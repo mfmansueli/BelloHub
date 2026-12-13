@@ -22,7 +22,7 @@ enum RecordFieldPlace: String, PersistedEnum, Identifiable {
     var title: LocalizedStringResource {
         switch self {
         case .client: LocalizedStringResource("recordField.place.client", defaultValue: "About the client")
-        case .visit: LocalizedStringResource("recordField.place.visit", defaultValue: "Each visit")
+        case .visit: LocalizedStringResource("recordField.place.visit", defaultValue: "After the visit")
         }
     }
 

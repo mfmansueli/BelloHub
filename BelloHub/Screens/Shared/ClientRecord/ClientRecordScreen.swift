@@ -52,12 +52,8 @@ struct ClientRecordScreen: View {
                 onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }
             )
-        case .knowledge(let id):
-            ClientKnowledgeView(
-                clientID: id, vault: vault, registrar: registration, toasts: toasts, onFinish: { clientRoute = nil }
-            )
         case .healthAnswer(let id, let formID):
-            HealthFormAnswerView(clientID: id, formID: formID)
+            ClientAnswerView(clientID: id, answer: .healthForm(formID))
         case .sessionPlan(let id, let planID):
             SessionPlanView(clientID: id, planID: planID)
         }

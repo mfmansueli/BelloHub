@@ -13,7 +13,8 @@ extension TreatmentFlowViewModel {
     func line(showsMore: Bool) -> VisitLine {
         VisitLine.make(
             sections, draft: draft, missing: marksMissing ? missingKeys : [], showsMore: showsMore,
-            saidNoReturn: extras.saidNoReturn
+            saidNoReturn: extras.saidNoReturn,
+            asksReturn: profile.template?.asksThing(BuiltInThing.nextSession.rawValue) ?? true
         )
     }
 

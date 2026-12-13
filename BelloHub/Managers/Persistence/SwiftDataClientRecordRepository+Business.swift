@@ -33,11 +33,6 @@ extension SwiftDataClientRecordRepository {
         try commit()
     }
 
-    func deleteTag(id: UUID) throws {
-        try deleteEveryCopy(kind: .tag, id: id)
-        try commit()
-    }
-
     func deleteTagRemovingFromClients(id: UUID) throws -> Int {
         // Clients are re-sealed through `upsert`, not `save(_ client:)`, so the registration ledger is not touched.
         // A client that cannot be read is skipped (see `values`): it keeps a dangling id, which readers ignore.

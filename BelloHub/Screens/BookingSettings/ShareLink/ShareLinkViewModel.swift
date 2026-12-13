@@ -118,10 +118,6 @@ final class ShareLinkViewModel {
         checker.update(raw)
     }
 
-    func useSuggestion(_ slug: String) {
-        updateDraft(slug)
-    }
-
     /// Asks the server whether `slug` is free. Used by the typing pause and by tests.
     func checkAddress(_ slug: String) async {
         await checker.checkNow(slug)

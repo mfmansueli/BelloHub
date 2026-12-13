@@ -127,38 +127,6 @@
    "لا تتم المزامنة. سجلاتك على هذا الـ iPhone وفي نسخته الاحتياطية"
   ],
   [
-   "privacy.where.icloud",
-   "Privacy and security, \"Where your data lives\" row title (D102): her records also live in her private iCloud. Was \"No Bello Hub copy in iCloud\".",
-   "In your iCloud",
-   "No seu iCloud",
-   "No seu iCloud",
-   "En tu iCloud",
-   "En tu iCloud",
-   "Nel tuo iCloud",
-   "Dans votre iCloud",
-   "In deiner iCloud",
-   "iCloud’unuzda",
-   "Di iCloud kamu",
-   "आपके iCloud में",
-   "في iCloud الخاص بك"
-  ],
-  [
-   "privacy.where.icloud.note",
-   "Privacy and security, footnote under \"Where your data lives\" (D102, docs/06 section 4): how the iCloud copy is protected. Replaces privacy.where.icloud.subtitle. Never claim Apple can never access anything (docs/06 section 12): say sealed/encrypted.",
-   "Records and photos sync to your private iCloud, encrypted. The keys that open them stay in your iCloud Keychain.",
-   "Fichas e fotos são sincronizadas com o seu iCloud privado, criptografadas. O que as abre fica nas suas Chaves do iCloud.",
-   "As fichas e as fotografias são sincronizadas com o seu iCloud privado, cifradas. As chaves que as abrem ficam no Porta-chaves em iCloud.",
-   "Tus fichas y fotos se sincronizan con tu iCloud privado, cifradas. Las llaves que las abren se quedan en el Llavero de iCloud.",
-   "Tus fichas y fotos se sincronizan con tu iCloud privado, cifradas. Las claves que las abren se quedan en el Llavero de iCloud.",
-   "Schede e foto si sincronizzano con il tuo iCloud privato, cifrate. Le chiavi che le aprono restano nel Portachiavi iCloud.",
-   "Dossiers et photos se synchronisent avec votre iCloud privé, chiffrés. Les clés qui les ouvrent restent dans votre trousseau iCloud.",
-   "Akten und Fotos werden verschlüsselt mit deiner privaten iCloud synchronisiert. Die Schlüssel dazu bleiben in deinem iCloud-Schlüsselbund.",
-   "Müşteri dosyaları ve fotoğraflar şifreli olarak özel iCloud’unuzla eşzamanlanır. Onları açan anahtarlar iCloud Anahtar Zinciri’nde kalır.",
-   "Berkas klien dan foto disinkronkan ke iCloud pribadimu dalam keadaan terenkripsi. Kunci untuk membukanya tetap di Rantai Kunci iCloud kamu.",
-   "रिकॉर्ड और फ़ोटो एन्क्रिप्ट होकर आपके निजी iCloud में सिंक होते हैं। उन्हें खोलने वाली कुंजियाँ आपके iCloud कीचेन में रहती हैं।",
-   "تُزامَن السجلات والصور مع iCloud الخاص بك مشفّرةً. وتبقى المفاتيح التي تفتحها في سلسلة مفاتيح iCloud."
-  ],
-  [
    "syncNotice.iCloudFull",
    "Her iCloud storage is full, so new changes are not reaching iCloud (docs/13 flow 19, D102). Shown as the accessibility value of her avatar on Home and as a tappable amber line in her profile card (Quick access sheet, More tab) that opens Privacy and security (HOME-2). Keep it short: one line at the default text size.",
    "iCloud is full: new changes stay on this iPhone",

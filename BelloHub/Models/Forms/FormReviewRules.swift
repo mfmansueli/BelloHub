@@ -12,16 +12,6 @@ enum FormReviewRules {
     /// The longest note kept; a longer one is cut (a note is a reminder, not a document).
     static let maxNoteLength = 2_000
 
-    /// The answer to compare with: the newest earlier answer of the **same client** to the **same form** (any version)
-    /// whose version is on this iPhone and shares at least one question with this one (`FormScoring.compare`).
-    /// Nil when there is none: the review then shows no comparison.
-    static func previousCompatible(
-        of response: FormResponse, form: CustomForm, among responses: [FormResponse],
-        version: (_ formID: UUID, _ version: Int) -> CustomForm?
-    ) -> (response: FormResponse, form: CustomForm)? {
-        comparable(with: response, form: form, among: responses, version: version).first
-    }
-
     /// Every earlier answer she may compare this one with, the newest first ("Compare with").
     static func comparable(
         with response: FormResponse, form: CustomForm, among responses: [FormResponse],

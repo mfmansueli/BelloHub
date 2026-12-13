@@ -10,7 +10,6 @@ import SwiftUI
 /// changes later. No ready-made questions: whoever picked Blank already knows what to ask.
 struct FormBuilderAddTiles: View {
     let viewModel: FormBuilderViewModel
-    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {

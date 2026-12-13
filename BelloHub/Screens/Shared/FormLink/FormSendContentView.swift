@@ -18,18 +18,22 @@ struct FormSendContentView<NewForm: View>: View {
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
 
     private let offersNewForm: Bool
+    /// Opens her chat with the link once it is ready ("Remind" in Documents, CV-DO1), one time.
+    private let remindsAtOnce: Bool
+    @State private var reminded = false
     private let newForm: (
         _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
     ) -> NewForm
 
     init(
-        viewModel: FormSendViewModel, offersNewForm: Bool,
+        viewModel: FormSendViewModel, offersNewForm: Bool, remindsAtOnce: Bool = false,
         newForm: @escaping (
             _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
         ) -> NewForm
     ) {
         _viewModel = State(initialValue: viewModel)
         self.offersNewForm = offersNewForm
+        self.remindsAtOnce = remindsAtOnce
         self.newForm = newForm
     }
 
@@ -44,11 +48,9 @@ struct FormSendContentView<NewForm: View>: View {
                     if answer.isConsent {
                         ConsentCopyScreen(clientID: answer.clientID, consentID: answer.answerID)
                     } else if answer.isHealth {
-                        HealthFormAnswerView(clientID: answer.clientID, formID: answer.answerID)
+                        ClientAnswerView(clientID: answer.clientID, answer: .healthForm(answer.answerID))
                     } else {
-                        FormResponseReviewView(
-                            clientID: answer.clientID, responseID: answer.answerID, offersAbout: false
-                        )
+                        ClientAnswerView(clientID: answer.clientID, answer: .form(answer.answerID), offersAbout: false)
                     }
                 }
                 .navigationDestination(item: $fix) { fix in
@@ -59,6 +61,7 @@ struct FormSendContentView<NewForm: View>: View {
                 }
         }
         .task { await viewModel.loadAsync() }
+        .task(id: viewModel.message?.text) { await remindOnce() }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
@@ -269,6 +272,15 @@ struct FormSendContentView<NewForm: View>: View {
 
     private func words(_ resource: LocalizedStringResource) -> String {
         String(localized: resource.localized(in: locale))
+    }
+
+    /// "Remind" (CV-DO1): the same send as the link's main button, once its message is ready and only while it opens.
+    private func remindOnce() async {
+        guard remindsAtOnce, !reminded, viewModel.linkState?.isOpen == true, let text = viewModel.message?.text else {
+            return
+        }
+        reminded = true
+        await viewModel.sender.sendAsync(text, to: viewModel.recipient)
     }
 
 }

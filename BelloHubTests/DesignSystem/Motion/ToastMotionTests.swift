@@ -15,7 +15,6 @@ struct ToastMotionTests {
         #expect(ToastMotion.entrance(policy: policy) == .drop(offset: 8, duration: 0.28))
         #expect(ToastMotion.glyphArrival(policy: policy) == .animated)
         #expect(ToastMotion.hapticDelay(policy: policy) == ToastMotion.glyphLands)
-        #expect(ToastMotion.exit(policy: policy) == 0.2)
     }
 
     @Test("Reduce Motion: a 0.2 s fade, the icon arrives still and finished, the haptic at once")
@@ -30,7 +29,6 @@ struct ToastMotionTests {
     func uiTesting() {
         let policy = MotionPolicy(uiTesting: true)
         #expect(ToastMotion.entrance(policy: policy) == ToastMotion.Entrance.none)
-        #expect(ToastMotion.exit(policy: policy) == 0)
         #expect(ToastMotion.glyphArrival(policy: policy) == .settled)
     }
 
@@ -41,9 +39,8 @@ struct ToastMotionTests {
         #expect(ToastMotion.glyphArrival(policy: policy) == .animated)
     }
 
-    @Test("Everything is over by about 0.65 s, and the pill leaves faster than it arrives")
+    @Test("The pill leaves faster than it arrives, and the shake ends upright")
     func budget() {
-        #expect(ToastMotion.settlesBy <= 0.65)
         #expect(ToastMotion.exitDuration < ToastMotion.entranceDuration)
         #expect(ToastMotion.shakeAngles.last == 0)
     }

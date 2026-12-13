@@ -27,16 +27,6 @@ struct AddChoicesSheet: View {
         self.onChoose = onChoose
     }
 
-    init(
-        title: LocalizedStringKey, identifier: String, choices: [AddChoice], note: LocalizedStringKey? = nil,
-        onChoose: @escaping (AddChoice) -> Void
-    ) {
-        self.init(
-            title: title, identifier: identifier, groups: [AddChoiceGroup(id: "all", choices: choices)], note: note,
-            onChoose: onChoose
-        )
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.md) {
@@ -95,13 +85,13 @@ struct AddChoicesSheet: View {
 #Preview {
     AddChoicesSheet(
         title: "clientRecord.documents.add.title", identifier: "preview",
-        choices: [
+        groups: [AddChoiceGroup(id: "all", choices: [
             AddChoice(
                 id: "form", title: Text("clientRecord.documents.sendForm"),
                 detail: Text("clientRecord.documents.add.form.detail"),
                 picture: .init(icon: .send, area: .forms), perform: {}
             )
-        ],
+        ])],
         onChoose: { _ in }
     )
 }

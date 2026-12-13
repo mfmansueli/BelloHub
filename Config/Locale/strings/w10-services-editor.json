@@ -464,7 +464,7 @@
   ],
   [
    "addOns.row.off",
-   "Add-on row: it is switched off.",
+   "Add-on row: it is switched off. Same words as itemState.off on the service rows above it (LANG-63).",
    "Switched off",
    "Desativado",
    "Desativado",
@@ -476,7 +476,7 @@
    "Kapalı",
    "Nonaktif",
    "बंद",
-   "غير مفعّلة"
+   "تم إلغاء التفعيل"
   ],
   [
    "services.row.off",

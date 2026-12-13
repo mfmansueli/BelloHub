@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// One service of the setup's list: a tap chooses it or not, and a chosen one shows a pencil that edits its name, time
-/// and category. The pencil is its own button over the card's end (VoiceOver reads "Edit, Haircut"), so the row and the
-/// pencil never take each other's touch.
+/// One service of the setup's list, a row of its checked list (D274; W2 decided it here: the option cards go from the
+/// setup too): a tap chooses it or not, and a chosen one shows a pencil that edits its name, time and category. The
+/// pencil is its own button over the row's end (VoiceOver reads "Edit, Haircut"), so the row and the pencil never take
+/// each other's touch; the row keeps the pencil's place. Its category's rows sit in one card (`ServicesStepView`).
 struct ServiceChoiceRow: View {
     let row: OnboardingServiceRow
     let formatters: Formatters
@@ -18,9 +19,9 @@ struct ServiceChoiceRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        ChoiceCard(
-            title: Text(verbatim: row.service.name), subtitle: subtitle, layout: .checklist, reservesTrailing: true,
-            words: WordFitLayout.words(of: row.service.name), isSelected: row.isChosen,
+        InlineChoiceRow(
+            title: Text(verbatim: row.service.name), subtitle: subtitle, isSelected: row.isChosen,
+            reservesTrailing: true, words: WordFitLayout.words(of: row.service.name),
             identifier: "onboarding.services.choice.\(row.id)", action: onToggle
         )
         .overlay(alignment: dynamicTypeSize.isAccessibilitySize ? .topTrailing : .trailing) {

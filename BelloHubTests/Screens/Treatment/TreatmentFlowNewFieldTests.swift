@@ -25,7 +25,7 @@ struct TreatmentFlowNewFieldTests {
         world.model.set("Light pressure", for: written.key)
         let field = makeField("Scalp")
         try await world.model.profile.saveTemplate(
-            RecordTemplate(fields: (world.model.profile.template?.fields ?? []) + [field], intake: [],
+            RecordTemplate(fields: (world.model.profile.template?.fields ?? []) + [field],
                            updatedAt: TestClock.now)
         )
 

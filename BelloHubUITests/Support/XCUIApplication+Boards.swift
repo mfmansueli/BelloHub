@@ -8,9 +8,6 @@ import XCTest
 extension XCUIApplication {
     /// The people, visits and records of `RecordBoardsUITestSeeding` (the approved boards' example day).
     enum BoardSeed {
-        static let marina = id("0001")
-        static let renata = id("0003")
-        static let marinaVisit = id("0101")
         static let juliaVisit = id("0102")
         static let renataVisit = id("0103")
         static let oldRecord = id("0201")

@@ -31,12 +31,4 @@ struct TreatmentOptionEditing {
     var keepsProducts: Bool { field.input == .products }
     /// Whether the list needs her saved words' model: a written field, for the same reason.
     var keepsSavedWords: Bool { field.input == .text }
-    var hasTemplateOptions: Bool {
-        owners.values.contains { owner in
-            switch owner {
-            case .answer, .choice: true
-            case .product, .saved: false
-            }
-        }
-    }
 }

@@ -22,8 +22,4 @@ final class FakeDiagnosticsSource: DiagnosticsSource {
         self.receive = receive
         if !past.isEmpty { receive(past) }
     }
-
-    func deliver(_ payloads: [Data]) {
-        receive?(payloads)
-    }
 }

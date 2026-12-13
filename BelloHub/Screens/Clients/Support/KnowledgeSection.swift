@@ -6,7 +6,7 @@
 import Foundation
 
 /// The lists of what she remembers about a client (4.4). Each is a list of short entries in her own words,
-/// encrypted at rest with the rest of the client's private notes (`ClientSensitiveFields`). Allergies come first:
+/// encrypted at rest with the rest of the client's private notes (the vault seals the fields). Allergies come first:
 /// they feed the safety notices on the profile, the appointment, Before you start and the export.
 enum KnowledgeSection: String, CaseIterable, Identifiable, Sendable {
     case allergies

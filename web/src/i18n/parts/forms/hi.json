@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} को यह {date} को {time} बजे मिला।",
+  "flink.cancelled": "{name} ने यह अनुरोध रद्द कर दिया।",
   "flink.copy.save": "मेरी कॉपी सहेजें (PDF)",
   "flink.copy.hint": "अगली स्क्रीन पर PDF में सहेजें।",
   "flink.copy.initials": "हर पेज पर इनिशियल",

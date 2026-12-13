@@ -5,31 +5,6 @@
 
 import Foundation
 
-/// What the engine looks at for one visit that is about to be booked or moved.
-struct SchedulingWarningInput: Sendable {
-    /// The visit's real interval (start and end).
-    var interval: DateInterval
-    var settings: AvailabilitySettings
-    /// Every visit that may be near it. Cancelled visits and no-shows do not hold time and are ignored; the visit
-    /// being moved is named in `ignoring`.
-    var appointments: [Appointment]
-    var blocks: [TimeBlock]
-    var service: Service?
-    var clientID: UUID?
-    /// All of the client's visits, for her habits.
-    var clientAppointments: [Appointment] = []
-    /// Her latest health form (nil when she has none) and the catalog its answers are read against.
-    var form: HealthForm?
-    var catalog: HealthFormCatalog?
-    var patchTests: [PatchTest] = []
-    var ignoring: UUID?
-    var now: Date
-    /// Her services, for the extra and processing time of the visits around (D56). Empty means plain visits.
-    var services: [Service] = []
-    /// The visit's own extra and processing time when `service` is not given (a move); else the service's.
-    var timing: VisitTiming?
-}
-
 /// The warnings of a new visit (overlap, break, end of day, buffer, missing patch test, contraindication, a client who
 /// cancels often). Pure: the time zone is the business one and `now` is an input, so every case is a table test,
 /// also on a daylight-saving change day.
@@ -54,7 +29,9 @@ enum SchedulingWarningEngine {
         for other in holding where clash(mine, segments(of: other, timings: timings), buffer: 0) {
             found.append(.overlap(with: other.id))
         }
-        if input.blocks.contains(where: { overlaps(interval, $0.interval) }) { found.append(.blocked) }
+        if let block = input.blocks.first(where: { overlaps(interval, $0.interval) }) {
+            found.append(.blocked(label: block.reason, interval: block.interval))
+        }
         found += hoursWarnings(input)
         found += bufferWarnings(input, holding: holding, mine: mine, timings: timings)
         return found
@@ -72,9 +49,9 @@ enum SchedulingWarningEngine {
         var found: [SchedulingWarning] = []
         if !windows.contains(where: { $0.start <= input.interval.start && input.interval.end <= $0.end }) {
             if input.interval.start < first.start {
-                found.append(.outsideHours(.beforeOpening))
+                found.append(.outsideHours(.beforeOpening(start: input.interval.start, opensAt: first.start)))
             } else if input.interval.end > last.end {
-                found.append(.outsideHours(.afterClosing))
+                found.append(.outsideHours(.afterClosing(start: input.interval.start, closesAt: last.end)))
             } else {
                 found.append(.outsideHours(.betweenStretches))
             }

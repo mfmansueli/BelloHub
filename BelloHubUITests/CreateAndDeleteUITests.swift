@@ -138,8 +138,9 @@ final class CreateAndDeleteUITests: XCTestCase {
         )).firstMatch.exists)
     }
 
-    /// The visit form shows products as a list with a check (D163, R3): "New option" saves the product to her list and
-    /// chooses it. By touch, a long press renames it and the visit keeps it chosen; Delete asks and takes it out.
+    /// The visit form shows products as a list with a check (D163, R3): "New option" chooses the product, and "Save to
+    /// suggestions" under it saves it to her list (D297). By touch, a long press renames it and the visit keeps it
+    /// chosen; Delete asks and takes it out.
     func testAProductIsCreatedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -154,6 +155,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[field + ".Peptide Serum UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not on the form")
         XCTAssertTrue(chip.isSelected, "the new product is not chosen")
+        app.scrollToAndTap("visitForm.saveToSuggestions.esthetician.products")
 
         app.scrollAboveBottomBar(chip)
         chip.press(forDuration: 1.0)
@@ -176,25 +178,33 @@ final class CreateAndDeleteUITests: XCTestCase {
     /// in a closed flow, not Home, so this half starts from Home.
     func testCancelKeepsAProductAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedOnHome()
-        app.openBusinessScreen(row: "more.productsRow")
-        app.tapAdd(in: "products")
+        // Products live in the products field of What to record (MR-S1, D292).
+        app.openBusinessScreen(row: "more.recordFieldsRow")
+        // Products is a field of the visit, the second of What to record's two moments (D187).
+        app.chooseSegment("recordTemplate.tabs", index: 1)
+        let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
+        XCTAssertTrue(app.scrollUntilExists(field), "no products field in What to record")
+        field.tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"]))
+        app.tapButton("fieldEditor.products.addButton")
         app.type("Peptide Serum UI", intoField: "productEditor.nameField")
         app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
-        // Products has no search: a list builds only the rows near the screen.
-        app.scrollUntilVisible(row)
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
-        swipeDeleteProduct(row, in: app, screenshot: "product-swipe")
-        app.cancelDeletion(confirm: "products.deleteConfirmButton")
-        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product on the list")
-        swipeDeleteProduct(row, in: app, screenshot: "product-swipe-again")
-        app.tapButton("products.deleteConfirmButton")
+        XCTAssertTrue(app.scrollUntilExists(row), "the product made on the form is not in the field's sheet")
+        row.tap()
+        app.scrollToAndTap("productEditor.deleteButton")
+        app.cancelDeletion(confirm: "productEditor.deleteConfirmButton")
+        app.tapButton("productEditor.cancelButton")
+        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product")
+        row.tap()
+        app.scrollToAndTap("productEditor.deleteButton")
+        app.tapButton("productEditor.deleteConfirmButton")
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
     }
 
-    /// Skin condition's quick answers are a list on the visit form: "New option" saves the answer to reuse
-    /// (the sheet's default) and chooses it; a long press offers Delete from list (D137), which asks the question of
-    /// the place that keeps it and takes it off the form.
+    /// Skin condition's quick answers are a list on the visit form: "New option" chooses the answer for this visit,
+    /// "Save to suggestions" under it keeps it (D297); a long press offers Delete from list (D137), which asks the
+    /// question of the place that keeps it and takes it off the form.
     func testASavedFieldAnswerIsCreatedAndDeletedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -209,6 +219,11 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[prefix + "Glass Skin UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not on the form")
         XCTAssertTrue(chip.isSelected, "the new answer is not chosen")
+        app.scrollToAndTap("visitForm.saveToSuggestions.esthetician.skinCondition")
+        XCTAssertTrue(
+            app.buttons["visitForm.saveToSuggestions.esthetician.skinCondition"].waitToVanish(timeout: 5),
+            "Save to suggestions is offered once"
+        )
 
         chip.press(forDuration: 1.0)
         app.tapButton("optionChips.deleteButton")
@@ -240,9 +255,8 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(message.waitToExist(timeout: 5))
         message.tap()
         message.typeText("See you soon!")
+        // Save in the corner closes the editor (R2).
         app.tapButton("quickReplyEditor.saveButton")
-        let close = app.buttons["quickReplyEditor.closeButton"]
-        if close.waitToExist(timeout: 2) { close.tap() }
         if replyRow.waitToExist(timeout: 3) { replyRow.tap() }
         let row = app.button(prefix: "messageClient.reply.", containing: "Thanks UI")
         XCTAssertTrue(row.waitToExist(timeout: 5), "the new reply is on the list")
@@ -301,18 +315,6 @@ extension CreateAndDeleteUITests {
         let delete = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND identifier ENDSWITH '.deleteAction'", prefix
         )).firstMatch
-        XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
-        save(app, screenshot)
-        delete.tap()
-    }
-
-    /// Opens a Products row's trailing swipe and taps its Delete (`products.deleteAction.<id>`).
-    private func swipeDeleteProduct(_ row: XCUIElement, in app: XCUIApplication, screenshot: String) {
-        XCTAssertTrue(row.waitToExist(timeout: 5), "no row to delete")
-        app.scrollUntilVisible(row)
-        row.swipeLeft()
-        let delete = app.buttons
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'products.deleteAction.'")).firstMatch
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()

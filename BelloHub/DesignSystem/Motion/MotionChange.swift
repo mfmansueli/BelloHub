@@ -53,13 +53,6 @@ enum MotionChange {
         return policy.allowsTravel ? .rolling : .crossfade
     }
 
-    /// Whether a value change plays at all: the first value a view ever shows is its arrival's business, and a value
-    /// that did not change stays still.
-    static func animatesValue<Value: Equatable>(from old: Value?, to new: Value, policy: MotionPolicy) -> Bool {
-        guard let old, old != new else { return false }
-        return policy.allowsFade
-    }
-
     // MARK: - Rows
 
     /// How many identities came and went between two lists.
@@ -68,8 +61,6 @@ enum MotionChange {
         let removed: Int
         /// The same identities in another order.
         let isReorder: Bool
-
-        var isNone: Bool { inserted == 0 && removed == 0 && !isReorder }
     }
 
     /// A person adds, removes or moves a few rows at a time. A load, a sync or an import changes dozens at once,

@@ -3,6 +3,7 @@
 //  BelloHubUITests
 //
 
+import CoreGraphics
 import Foundation
 
 /// The findings the audits know about and that wait for a screen slice (wave 5 R4: F1 Home, Calendar, Alerts; F2
@@ -23,6 +24,13 @@ enum AccessibilityFindings {
         KnownFinding(
             id: "F2-11", screen: "services|record fields|availability|quick replies|stop confirmation|recovery key",
             rule: "dynamicType", detail: "partially unsupported"
+        ),
+        // F2-11, the field sheet's "Options" header (accessibility-findings.md, MoreAudit field sheet: "header open"):
+        // a native list's section header at the foot of the screen, read "unsupported" at the default size once the
+        // audit's larger text pushes it out of the list (W8 run: 370 x 28 pt). Its size only, so a row still fails.
+        KnownFinding(
+            id: "F2-11", screen: "field sheet, options", rule: "dynamicType",
+            sizes: [CGSize(width: 370, height: 28)]
         )
     ]
 

@@ -6,11 +6,11 @@
 import SwiftUI
 
 /// Her name with her face: on the dark card of More (the approved one, D158) and, with no card, on top of Quick access.
-/// The circle is her photo and opens its menu; the rest (`door`) opens her account, and VoiceOver hears so. While
-/// iCloud is full, the line under her name opens Privacy and security (HOME-2).
+/// One tap, one action (MR-M3, D322): the whole card, photo included, opens her account, where the photo menu lives.
+/// While iCloud is full, the line under her name opens Privacy and security (HOME-2).
 struct ProfileHeader<Door: View>: View {
     let subtitles: SettingsSubtitles
-    /// Of the photo (`.photo`) and of the iCloud line (`.iCloudFull`).
+    /// Of the iCloud line (`.iCloudFull`).
     let identifierPrefix: String
     let doorIdentifier: String
     /// Stands on the dark card, as on More.
@@ -21,18 +21,15 @@ struct ProfileHeader<Door: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            HStack(spacing: Spacing.md) {
-                EditablePhotoAvatar(
-                    name: subtitles.name, ownerID: subtitles.profile.profile?.id, size: 64,
-                    identifier: "\(identifierPrefix).photo", prefersFrontCamera: true
-                )
-                door(ProfileHeaderLabel(name: subtitles.name, headline: subtitles.headline, isOnHero: isOnHero))
-                    .buttonStyle(.belloRow)
-                    .accessibilityElement(children: .combine)
-                    // On the card the words are written, and read with the rest.
-                    .accessibilityHint(isOnHero ? Text(verbatim: "") : Text("more.profileCard.open"))
-                    .accessibilityIdentifier(doorIdentifier)
-            }
+            door(ProfileHeaderLabel(
+                name: subtitles.name, headline: subtitles.headline, ownerID: subtitles.profile.profile?.id,
+                isOnHero: isOnHero
+            ))
+            .buttonStyle(.belloRow)
+            .accessibilityElement(children: .combine)
+            // On the card the words are written, and read with the rest.
+            .accessibilityHint(isOnHero ? Text(verbatim: "") : Text("more.profileCard.open"))
+            .accessibilityIdentifier(doorIdentifier)
             ICloudFullLine(identifier: "\(identifierPrefix).iCloudFull", onOpen: onOpenPrivacy)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

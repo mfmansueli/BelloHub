@@ -31,7 +31,7 @@ final class AppointmentUITests: XCTestCase {
     }
 
     /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the round actions
-    /// (`BeforeVisitCard`), and the row into the client's Documents (D173), which says a consent is missing.
+    /// (`BeforeVisitCareCard`), and the row into the client's Documents (D173), which says a consent is missing.
     func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
@@ -51,7 +51,8 @@ final class AppointmentUITests: XCTestCase {
         for _ in 0 ..< 4 where !health.exists { app.swipeUp() }
         XCTAssertTrue(health.waitToExist(timeout: 8), "no way into her Documents")
         XCTAssertTrue(health.label.contains("consent on record"), "a missing consent is not said: \(health.label)")
-        XCTAssertFalse(app.element("preVisit.line.patchTest").exists, "a patch-test line with nothing to do")
+        let patch = app.element("appointment.beforeVisit.check.patchTest")
+        XCTAssertFalse(patch.exists, "a patch-test line with nothing to do")
         app.scrollToAndTap("appointment.healthLink")
         XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "her record did not open")
         XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
@@ -78,15 +79,25 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("appointment.editButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
         let note = app.element("appointmentEdit.noteField")
-        XCTAssertTrue(note.waitToExist(timeout: 5))
-        note.tap()
-        note.typeText("Bring the serum")
+        // A lazy form: the note's row exists once it is scrolled to, under Date and time (D338).
+        XCTAssertTrue(note.waitToExist(timeout: 5) || app.scrollUntilExists(note))
+        // The note now sits low on the form, under its Shows in line (D318): bring it up before the tap.
+        app.bringIntoView(note)
+        // In the form's row the field reads as one element with the title above it: its text view takes the tap.
+        let input = note.textViews.firstMatch.exists ? note.textViews.firstMatch : note
+        // Date and time above it makes the form long (D338): a tap while the scroll still settles can land on a time.
+        _ = input.waitToBeHittable(timeout: 5)
+        input.tap()
+        if !app.keyboards.firstMatch.waitToExist(timeout: 3) { input.tap() }
+        XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "the note did not take the keyboard")
+        app.typeText("Bring the serum")
         app.tapButton("appointmentEdit.saveButton")
 
         // TS-02 W21: the sheet closed on save, so the toast lands on the visit beneath.
         XCTAssertTrue(app.element("toast.message.done").waitToExist(timeout: 8), "no Saved toast")
 
-        let shown = app.element("appointment.privateNote")
+        // D310: the note is read in Before you start.
+        let shown = app.element("appointment.beforeVisit.note")
         for _ in 0 ..< 6 where !shown.exists { app.swipeUp() }
         XCTAssertTrue(shown.waitToExist(timeout: 8), "the note is not on the visit")
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
@@ -133,8 +144,8 @@ final class AppointmentUITests: XCTestCase {
         let reschedule = app.button(withPrefix: "runningLate.reschedule.")
         XCTAssertTrue(reschedule.waitToExist(timeout: 5))
         reschedule.tap()
-        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 10), "Reschedule did not open")
-        app.tapButton("reschedule.closeButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 10), "Reschedule did not open")
+        app.tapButton("appointmentEdit.cancelButton")
         XCTAssertTrue(app.element("runningLate.form").waitToExist(timeout: 5), "back on the running-late sheet")
     }
 
@@ -216,6 +227,24 @@ final class AppointmentUITests: XCTestCase {
         // Completing it again asks to register the visit: it was open again after the undo.
         XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8),
                       "the visit was not open again after the undo")
+    }
+
+    /// CV-AN4 (D333c): a Done that did not save says so on top with Try again, the visit unchanged; Try again saves it.
+    func testAFailedDoneSaysSoAndTryAgainSavesIt() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "appointments", "-uiRoute", "appointments", "-uiVaultWrites", "failAppointmentOnce"
+        ])
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        app.scrollToAndTap("appointment.completeButton")
+
+        let notice = app.element("appointment.actionFailed")
+        XCTAssertTrue(notice.waitToExist(timeout: 8), "no notice for the Done that did not save")
+        XCTAssertTrue(app.buttons["appointment.completeButton"].exists, "the visit changed although nothing saved")
+        notice.buttons.firstMatch.tap()
+
+        XCTAssertTrue(notice.waitToVanish(timeout: 8), "the notice stayed after Try again saved")
+        XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8), "Try again did not save")
     }
 
     /// WORK-06: "Mark completed" tapped by mistake is undone from the visit.

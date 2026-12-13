@@ -19,23 +19,4 @@ enum ConsentGuardianRules {
         guard let born, let age = calendar.dateComponents([.year], from: born, to: date).year else { return nil }
         return age < adultAge
     }
-
-    /// The line of a signed consent by link: "Signed by the guardian: Ana Souza (Mother)" for a minor's, "Signed by
-    /// link: Marina Costa" for the client's own; nil for paper.
-    static func signerLine(_ record: ConsentRecord, locale: Locale) -> String? {
-        guard record.source.isSignedByClient else { return nil }
-        if let guardian = record.guardian {
-            let relation = guardian.relation.title.resolved(in: locale)
-            return LocalizedStringResource(
-                "consent.signedBy.guardian", defaultValue: "Signed by the guardian: \(guardian.name) (\(relation))"
-            ).resolved(in: locale)
-        }
-        guard let name = record.signedName, !name.isEmpty else { return nil }
-        guard record.source == .link else {
-            return LocalizedStringResource("consent.signedBy.inPerson", defaultValue: "Signed here: \(name)")
-                .resolved(in: locale)
-        }
-        return LocalizedStringResource("consent.signedBy.link", defaultValue: "Signed by link: \(name)")
-            .resolved(in: locale)
-    }
 }

@@ -61,7 +61,6 @@ final class SendOneByOneViewModel {
     // MARK: - Reading
 
     var current: SendQueueItem? { items.indices.contains(index) ? items[index] : nil }
-    var isFinished: Bool { current == nil }
     var position: Int { index + 1 }
 
     /// The app the main button opens: the one she used with this client last, else her region's.

@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 import { describe, expect, it } from 'vitest';
 
 import { planSlots } from '../../src/lib/freeSlots.js';
@@ -37,6 +40,38 @@ describe('freeSlots mirrors the iOS FreeSlotsCalculator', () => {
       const iso = (values: number[]): string[] => values.map((ms) => new Date(ms).toISOString());
       expect(iso(plan.all)).toEqual(expected);
       expect(iso(plan.recommended)).toEqual(recommended);
+    });
+  });
+
+  // D290: the app's tests read their bundle's copy (the simulator cannot open the checkout); it must be this file.
+  it('the app tests read the same fixture', () => {
+    const here = (relative: string): string => readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8');
+    expect(here('../../../../BelloHubTests/Resources/RulesFixture/rules.fixture.json')).toBe(here('../fixtures/rules.fixture.json'));
+  });
+
+  // MR-BB6 to BB10: the times the app's preview shows are the times her page offers for the same day.
+  it('has the preview cases of Booking page, the canvas example included', () => {
+    expect(fixture.slotPreview.length).toBeGreaterThanOrEqual(3);
+  });
+
+  describe.each(fixture.slotPreview)('$name', ({ input, preview }) => {
+    it('the page offers the preview\'s times: shown first, then the rest', () => {
+      const plan = planSlots({
+        day: input.day,
+        durationMinutes: input.durationMinutes,
+        now: Date.parse(input.now),
+        settings: input.settings,
+        appointments: input.appointments.map(([start, end, timing]) => ({ start: Date.parse(start), end: Date.parse(end), timing })),
+        blocks: [],
+        stepMinutes: input.stepMinutes,
+        timing: input.timing,
+        compact: input.compact,
+        shortestOfferMinutes: input.shortestOfferMinutes
+      });
+      const iso = (values: number[]): string[] => values.map((ms) => new Date(ms).toISOString());
+      const shown = new Set(plan.recommended);
+      expect(iso(plan.recommended)).toEqual(preview.shownFirst);
+      expect(iso(plan.all.filter((start) => !shown.has(start)))).toEqual(preview.alsoBookable);
     });
   });
 });

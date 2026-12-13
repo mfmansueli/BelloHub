@@ -6,11 +6,12 @@
 import Foundation
 
 /// The stops of the "Waiting for you" rotor on Alerts (accessibility-excellence.md section 3, item 1), in the order the
-/// screen shows them: a move the booking page refused, an online booking over a visit she added, booking and reschedule
-/// requests, "Is this {client}?", what clients did through the link and who tried to book, the copy, deletion and
-/// unmatched items from the mailbox, the visits to close and the records to write. The four lists that show three rows
-/// before "See all" are whole with VoiceOver on (`AlertListCard`), so every stop has its row. Each stop is the row's
-/// own identifier (`AlertRow`), and says what it is and who: "Booking request, Ana Costa". Pure.
+/// screen shows them: the visits to close and the records to write ("To finish", CV-EN1), a move the booking page
+/// refused, an online booking over a visit she added, booking and reschedule requests, "Is this {client}?", what
+/// clients did through the link and who tried to book, and the copy, deletion and unmatched items from the mailbox.
+/// The four lists that show three rows before "See all" are whole with VoiceOver on (`AlertListCard`), so every stop
+/// has its row. Each stop is the row's own identifier (`AlertRow`), and says what it is and who: "Booking request,
+/// Ana Costa". Pure.
 enum AlertsRotorEntries {
     struct Input {
         var attention: BookingAttentionAlerts = .empty
@@ -28,7 +29,8 @@ enum AlertsRotorEntries {
         func entry(_ id: String, _ title: LocalizedStringResource, _ who: String?) -> RotorEntry {
             RotorEntry(id: id, label: SpokenLabel.join([title.resolved(in: locale), who], locale: locale))
         }
-        var entries = input.attention.refusedMoves.map {
+        var entries = owed(input, entry: entry)
+        entries += input.attention.refusedMoves.map {
             let title = LocalizedStringResource("alerts.moveRefused.title")
             return entry("alerts.moveRefused.\($0.id.uuidString)", title, $0.clientName)
         }
@@ -51,7 +53,6 @@ enum AlertsRotorEntries {
         entries += input.activity.items.map { entry("alerts.activity.\($0.id)", $0.title, nil) }
         entries += input.attempts.map { entry("alerts.attempt.\($0.id)", $0.title, nil) }
         entries += input.mailbox.items.compactMap { mailboxEntry($0, locale: locale) }
-        entries += owed(input, entry: entry)
         return entries
     }
 

@@ -37,6 +37,9 @@ struct AppDependencies {
     let avatarPhotos: AvatarPhotoService
     let inbox: InboxServices
     let language: InterfaceLanguageService
+    /// Her devices and her vault key on a new one (multi-device step 6, W6).
+    let devices: DeviceApprovalService
+    let recoveryKey: RecoveryKeyManager
     let defaults: UserDefaults
 
     /// The app's one set, built on first use. `RootView.init` can run more than once (SwiftUI re-creates the view
@@ -82,7 +85,13 @@ struct AppDependencies {
         // D216: the mailbox's alerts follow the choices her vault holds, the copy the settings write.
         inbox.mailbox.prefs = notificationSettings.prefsStore
         // D201: a key that opens none of her records never reaches her booking page.
-        publishing.keyOpensNone = { [weak appLock] in appLock?.keyOpensNone ?? false }
+        publishing.keyOpensNone = { [weak appLock, weak devices] in
+            (appLock?.keyOpensNone ?? false) || (devices?.seedMismatch ?? false)
+        }
+        // K6: a key-request push is a hint; the device service reads the requests itself.
+        inbox.push.onKeyRequest = { [weak devices] tapped in Task { await devices?.refreshIncoming(tapped: tapped) } }
+        // K5, K14: a key that arrived and opens her records opens the app.
+        devices.onKeyArrived = { [weak appLock] in await appLock?.openWithArrivedKey() }
         // D205: the address the server holds is the one her booking setup shows, on every device.
         publishing.adoptAddress = { [weak bookingSetup] slug, timeZoneID in
             try await bookingSetup?.adoptAddress(slug, timeZoneID: timeZoneID)
@@ -104,6 +113,7 @@ struct AppDependencies {
         let timeBlocks = TimeBlockService(vault: vault)
         let subscription = makeLiveSubscription(defaults: defaults)
         let stores = AppStores(defaults: defaults)
+        let devices = makeLiveDevices(client, tokens, keys: keyManager, vault: vault, defaults: defaults)
         return AppDependencies(
             session: session,
             keyManager: keyManager,
@@ -137,7 +147,7 @@ struct AppDependencies {
             export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: makeLiveInbox(client: client, tokens: tokens, keys: keyManager, vault: vault,
                                  appointments: appointments),
-            language: .live(defaults: defaults),
+            language: .live(defaults: defaults), devices: devices.0, recoveryKey: devices.1,
             defaults: defaults
         )
     }
@@ -230,6 +240,7 @@ struct AppDependencies {
 
     private static func makeForUITests(options: LaunchOptions) -> AppDependencies {
         let defaults = uiTestDefaults(options: options)
+        // `-uiDevices newDevice…`: a new iPhone whose key has not arrived (K4).
         let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
         let vault = uiTestVault(options: options)
@@ -247,6 +258,7 @@ struct AppDependencies {
         // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card put
         // away in one run hidden in every later run on that simulator.
         let nudges = DefaultsRegistrationNudgeStore(defaults: defaults)
+        let devices = makeUITestDevices(options: options, keys: keyManager, vault: vault, defaults: defaults)
         return AppDependencies(
             session: session,
             keyManager: keyManager,
@@ -279,7 +291,7 @@ struct AppDependencies {
             inbox: inbox,
             // The UI-test defaults suite; the simulator's own language list is never written by a test launch.
             language: InterfaceLanguageService(defaults: defaults, systemDefaults: nil),
-            defaults: defaults
+            devices: devices.0, recoveryKey: devices.1, defaults: defaults
         )
     }
     #endif

@@ -109,7 +109,7 @@ struct VaultTwoCopiesTests {
         defer { remove(first, second) }
         let mine = RecordTemplate(
             fields: [RecordFieldSetting(profession: .esthetician, key: "custom-1", customName: "Mood", isOn: true)],
-            intake: [], updatedAt: clock.now
+            updatedAt: clock.now
         )
         try await first.repository.save(mine)
 
@@ -181,7 +181,7 @@ struct VaultTwoCopiesTests {
         try first.arrive(from: second)
         #expect(try await first.repository.tags().map(\.name) == ["Regular client"])
 
-        try await first.repository.deleteTag(id: tag.id)
+        _ = try await first.repository.deleteTagRemovingFromClients(id: tag.id)
 
         #expect(try await first.repository.tags().isEmpty)
         #expect(try first.copies(.tag) == 0)

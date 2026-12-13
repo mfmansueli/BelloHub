@@ -5,26 +5,6 @@
 
 import Foundation
 
-/// The field separators spreadsheets use: Excel in English locales writes commas, in most others semicolons (the
-/// comma is their decimal mark), and Numbers and Google Sheets can write tabs.
-enum CSVDelimiter: UInt8, CaseIterable, Sendable {
-    case comma = 0x2C
-    case semicolon = 0x3B
-    case tab = 0x09
-}
-
-/// One record of a file. `number` counts every record of the file, blank ones included, so it matches the row number
-/// Excel and Numbers show and "row 12" in a message points at the row she sees.
-struct CSVRecord: Equatable, Sendable {
-    let number: Int
-    let fields: [String]
-}
-
-struct CSVDocument: Equatable, Sendable {
-    let delimiter: CSVDelimiter
-    let records: [CSVRecord]
-}
-
 /// A tolerant RFC 4180 reader. Quoted fields may hold the delimiter, line breaks and `""` for a quote; line breaks
 /// may be CRLF, LF or CR; a byte-order mark at the start is skipped; the delimiter is detected when not given.
 /// A line with nothing on it is not a record (it only advances `number`), which also drops trailing empty lines.

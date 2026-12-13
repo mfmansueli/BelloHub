@@ -278,10 +278,6 @@ final class BlockTimeViewModel {
         return true
     }
 
-    func dismissSaveError() {
-        saveErrorMessage = nil
-    }
-
     /// "Remove block" in edit mode: the time can be booked again.
     @discardableResult
     func removeEditedBlock() async -> Bool {

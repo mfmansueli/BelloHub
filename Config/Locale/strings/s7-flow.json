@@ -255,22 +255,6 @@
    "تعذّر فتح هذا السجل. يُرجى المحاولة مرة أخرى."
   ],
   [
-   "treatmentFlow.error.organize",
-   "Treatment flow: the words could not be organized",
-   "Your words could not be organized. They are kept as notes you can edit.",
-   "Não foi possível organizar suas palavras. Elas ficam como observações que você pode editar.",
-   "Não foi possível organizar as suas palavras. Ficam como observações que pode editar.",
-   "No pudimos organizar tus palabras. Se quedan como notas que puedes editar.",
-   "No hemos podido organizar tus palabras. Se quedan como notas que puedes editar.",
-   "Non è stato possibile organizzare ciò che hai detto. Resta come note che puoi modificare.",
-   "Vos paroles n’ont pas pu être organisées. Elles sont conservées comme notes modifiables.",
-   "Deine Worte konnten nicht geordnet werden. Sie bleiben als Notizen, die du bearbeiten kannst.",
-   "Söyledikleriniz düzenlenemedi. Düzenleyebileceğiniz notlar olarak saklandı.",
-   "Ucapanmu tidak bisa disusun. Tetap disimpan sebagai catatan yang bisa kamu ubah.",
-   "आपकी बात व्यवस्थित नहीं हो सकी। वह नोट्स के रूप में रखी गई है, जिन्हें आप बदल सकते हैं।",
-   "تعذّر تنظيم كلامك. بقي كملاحظات يمكنك تعديلها."
-  ],
-  [
    "treatmentFlow.error.photo",
    "Treatment flow: a photo could not be used",
    "Couldn't use that photo. Take it again or choose another.",
@@ -429,22 +413,6 @@
    "Mulailah bicara. Ucapanmu muncul di sini.",
    "बोलना शुरू करें। आपके शब्द यहाँ दिखेंगे।",
    "يمكن بدء الكلام. ستظهر الكلمات هنا."
-  ],
-  [
-   "treatmentFlow.listening.wrapUp",
-   "Listening: after a long recording, offers to wrap up",
-   "That is a lot of detail. Tap “Done talking” when you are ready.",
-   "Já tem bastante detalhe. Toque em “Terminei de falar” quando quiser.",
-   "Já tem bastante detalhe. Toque em “Terminei de falar” quando quiser.",
-   "Ya hay bastante detalle. Toca “Terminé de hablar” cuando quieras.",
-   "Ya hay bastante detalle. Toca «He terminado de hablar» cuando quieras.",
-   "Hai già detto molto. Tocca “Ho finito di parlare” quando vuoi.",
-   "Il y a déjà beaucoup de détails. Touchez « J’ai terminé » quand vous voulez.",
-   "Das sind schon viele Details. Tippe auf „Fertig gesprochen“, wenn du so weit bist.",
-   "Epey ayrıntı oldu. Hazır olduğunuzda “Konuşmayı bitirdim”e dokunun.",
-   "Sudah cukup banyak detail. Ketuk “Selesai bicara” saat kamu siap.",
-   "काफ़ी जानकारी हो गई है। तैयार होने पर “बोलना पूरा हुआ” पर टैप करें।",
-   "هذا قدر كبير من التفاصيل. عند الانتهاء، يكفي الضغط على «انتهيت من الكلام»."
   ],
   [
    "treatmentFlow.loading",
@@ -879,22 +847,6 @@
    "لم أسمع شيئًا"
   ],
   [
-   "treatmentFlow.register.manual",
-   "Register: write it myself",
-   "Write it myself",
-   "Prefiro escrever",
-   "Prefiro escrever",
-   "Escribirlo yo",
-   "Escribirlo yo",
-   "Scrivo io",
-   "Écrire moi-même",
-   "Selbst schreiben",
-   "Kendim yazayım",
-   "Tulis sendiri",
-   "खुद लिखें",
-   "سأكتب بنفسي"
-  ],
-  [
    "treatmentFlow.result.good",
    "How it went: chip",
    "Good",
@@ -981,7 +933,7 @@
    "Tentar de novo",
    "Tentar novamente",
    "Intentar de nuevo",
-   "Intentarlo de nuevo",
+   "Intentar de nuevo",
    "Riprova",
    "Réessayer",
    "Erneut versuchen",
@@ -989,38 +941,6 @@
    "Coba lagi",
    "फिर कोशिश करें",
    "إعادة المحاولة"
-  ],
-  [
-   "treatmentFlow.review.notMentioned",
-   "Review: fields that were not mentioned. %@ is the list of names",
-   "Not mentioned, so they stay empty instead of guessed: %@.",
-   "Não mencionados, então ficam vazios em vez de adivinhados: %@.",
-   "Não mencionados, por isso ficam vazios em vez de adivinhados: %@.",
-   "No mencionados, así que quedan vacíos en lugar de adivinados: %@.",
-   "No mencionados, así que quedan vacíos en lugar de adivinados: %@.",
-   "Non citati, quindi restano vuoti invece di essere indovinati: %@.",
-   "Non mentionnés, donc laissés vides plutôt que devinés : %@.",
-   "Nicht erwähnt, daher bleiben sie leer, statt geraten zu werden: %@.",
-   "Anılmadı, bu yüzden tahmin edilmek yerine boş kalıyor: %@.",
-   "Tidak disebut, jadi dibiarkan kosong, bukan ditebak: %@.",
-   "जिक्र नहीं हुआ, इसलिए अंदाज़े के बजाय खाली रहेंगे: %@।",
-   "لم تُذكر، لذا تبقى فارغة بدل تخمينها: %@."
-  ],
-  [
-   "treatmentFlow.review.nothingKept",
-   "Review: every proposal was dropped",
-   "You dropped everything. You can fill in the record yourself or go back.",
-   "Você descartou tudo. Pode preencher o registro à mão ou voltar.",
-   "Descartou tudo. Pode preencher o registo por si ou voltar atrás.",
-   "Descartaste todo. Puedes llenar el registro tú o volver.",
-   "Has descartado todo. Puedes rellenar el registro tú o volver.",
-   "Hai scartato tutto. Puoi compilare tu la scheda trattamento o tornare indietro.",
-   "Vous avez tout écarté. Vous pouvez remplir la fiche vous-même ou revenir en arrière.",
-   "Du hast alles verworfen. Du kannst den Eintrag selbst ausfüllen oder zurückgehen.",
-   "Her şeyi çıkardınız. Kaydı kendiniz doldurabilir ya da geri dönebilirsiniz.",
-   "Kamu membuang semuanya. Kamu bisa mengisi catatan sendiri atau kembali.",
-   "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकते हैं या वापस जा सकते हैं।",
-   "استُبعد كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
   ],
   [
    "treatmentFlow.review.rejected",

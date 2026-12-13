@@ -21,7 +21,7 @@ final class FormTemplatesViewModel {
     /// The questions the list offers: what applies to her professions plus anything already on.
     private(set) var offered: [HealthQuestion] = []
     private(set) var isSaving = false
-    /// True from a successful save until she changes something again, for the "Saved" button.
+    /// True from a successful save until she changes something again.
     private(set) var didSave = false
     var enabledKeys: Set<String> = [] {
         didSet { if enabledKeys != oldValue { didSave = false } }
@@ -162,7 +162,7 @@ final class FormTemplatesViewModel {
             reviewMonths = edited.reviewEveryMonths
             ownQuestions = edited.ownQuestions
             didSave = true
-            // The button turns into "Saved" in place; VoiceOver hears it too (C41).
+            // Save dims in the corner; VoiceOver hears it too (C41).
             toasts?.announce(HealthToast.questionsSaved.text, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("health.error.save"))

@@ -28,6 +28,8 @@ const NUMBER_FIELDS = [
   'movedSlugs',
   'lapsedLinks',
   'formLinks',
+  'previews',
+  'devices',
   'attempts',
   'waitlist',
   'requests',

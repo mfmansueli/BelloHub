@@ -14,7 +14,6 @@ struct FormResultCard: View {
     var eyebrow: LocalizedStringKey = "formReview.result.title"
     /// Her own text for the range: on an answer, not in a test (1P).
     var showsNote = true
-    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {

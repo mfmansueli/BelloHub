@@ -95,22 +95,6 @@
    "Waze"
   ],
   [
-   "healthFormNext.title",
-   "Card after she accepted a new client's request or saved a new client (A30): small title",
-   "Next step",
-   "Próximo passo",
-   "Próximo passo",
-   "Siguiente paso",
-   "Siguiente paso",
-   "Prossimo passo",
-   "Prochaine étape",
-   "Nächster Schritt",
-   "Sonraki adım",
-   "Langkah berikutnya",
-   "अगला कदम",
-   "الخطوة التالية"
-  ],
-  [
    "healthFormNext.text",
    "Card after she accepted a new client's request or saved a new client (A30). %@ is the client's first name.",
    "Send the health form so %@ can answer before the visit.",

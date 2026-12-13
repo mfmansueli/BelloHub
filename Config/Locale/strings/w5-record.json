@@ -15,38 +15,6 @@
  ],
  "strings": [
   [
-   "clientRecord.link.shared",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). State of a form link she created and shared from the iPhone share sheet. Shows after the form title in the hero chip (\"Health form · Link shared\", caption, short) and first in a History or Documents row (\"Link shared · no answer yet\"). Starts with a capital. Says only that she shared it, never that it was delivered or read.",
-   "Link shared",
-   "Link compartilhado",
-   "Link partilhado",
-   "Enlace compartido",
-   "Enlace compartido",
-   "Link condiviso",
-   "Lien partagé",
-   "Link geteilt",
-   "Bağlantı paylaşıldı",
-   "Tautan dibagikan",
-   "लिंक शेयर किया गया",
-   "تمت مشاركة الرابط"
-  ],
-  [
-   "clientRecord.link.created",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Same places as clientRecord.link.shared: the link exists but she has not shared it yet. Starts with a capital; short (hero chip).",
-   "Link created",
-   "Link criado",
-   "Link criado",
-   "Enlace creado",
-   "Enlace creado",
-   "Link creato",
-   "Lien créé",
-   "Link erstellt",
-   "Bağlantı oluşturuldu",
-   "Tautan dibuat",
-   "लिंक बनाया गया",
-   "تم إنشاء الرابط"
-  ],
-  [
    "clientRecord.timeline.link.noAnswer",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second part of a form-link row in History and Documents, after clientRecord.link.shared/created and \" · \": the client has not answered yet. Lower case (mid-line, except de nouns). Row 335 pt wide on iPhone SE.",
    "no answer yet",

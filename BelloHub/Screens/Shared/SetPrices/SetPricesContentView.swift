@@ -34,7 +34,11 @@ struct SetPricesContentView: View {
                 .background(Palette.bg)
                 .navigationTitle(Text("setPrices.title"))
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar { toolbar }
+                .editorToolbar(
+                    Text("setPrices.save"), hasChanges: viewModel.hasChanges, canSave: viewModel.canSave,
+                    idPrefix: "setPrices", onSave: viewModel.save
+                )
+                .toolbar { keyboardBar }
         }
         .task { await viewModel.loadAsync() }
         .onChange(of: viewModel.didSave) { _, saved in
@@ -116,11 +120,9 @@ struct SetPricesContentView: View {
                 .accessibilityHint(isInvalid ? Text("services.editor.priceInvalid") : Text(verbatim: ""))
                 .accessibilityIdentifier("setPrices.priceField.\(index)")
             }
-            if isInvalid {
-                Text("services.editor.priceInvalid").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityHidden(true)
-                    .accessibilityIdentifier("setPrices.priceError.\(index)")
-            }
+            .fieldError(
+                isInvalid ? "services.editor.priceInvalid" : nil, identifier: "setPrices.priceError.\(index)", inset: 0
+            )
         }
         // The card centers narrower rows; every row starts at its leading margin.
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -132,17 +134,9 @@ struct SetPricesContentView: View {
 
     // MARK: - Toolbar
 
+    /// Save and Cancel are the editor's (`editorToolbar`); the keyboard's Next walks the fields.
     @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { dismiss() }
-                .accessibilityIdentifier("setPrices.cancelButton")
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton(title: Text("setPrices.save"), action: viewModel.save)
-                .disabled(!viewModel.canSave)
-                .accessibilityIdentifier("setPrices.saveButton")
-        }
+    private var keyboardBar: some ToolbarContent {
         ToolbarItemGroup(placement: .keyboard) {
             Spacer()
             Button(action: next) {

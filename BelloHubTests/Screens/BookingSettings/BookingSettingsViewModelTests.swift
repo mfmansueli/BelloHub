@@ -240,11 +240,11 @@ struct BookingSettingsViewModelTests {
         let until = BookingPause.pausing(.standard, until: TestClock.date("2026-10-20 00:00"), now: TestClock.now,
             timeZone: zone)
         #expect(text(until) == "Paused until Oct 20")
-        #expect(String(localized: BookingSetupSummary.noShow(.standard)) == "On · limit 3")
+        let english = Locale(identifier: "en")
+        #expect(BookingSetupSummary.policy(.standard, noShow: .standard, locale: english)
+            == "Free up to 24 h before · limit of 3 no-shows")
         var off = NoShowPolicy.standard
         off.isOn = false
-        #expect(String(localized: BookingSetupSummary.noShow(off)) == "Off")
-        #expect(String(localized: BookingSetupSummary.cancellation(.standard, formatters: formatters))
-            == "Free up to 24 hr")
+        #expect(BookingSetupSummary.policy(.standard, noShow: off, locale: english) == "Free up to 24 h before")
     }
 }

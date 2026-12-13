@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// "Always remember" later, from a visit's details (14Q). Each tap is kept at once; the sheet only closes.
+/// "Keep on record" from a visit's details and the Saved screen (14Q, CV-RE3, D307): the same title, subtitle and
+/// mist as the sheet from an answer (`KeepOnRecordSheet`). Each tap is kept at once, so its corner only closes.
 struct RememberAlwaysSheet: View {
     @State private var viewModel: RememberAlwaysViewModel
     let firstName: String
@@ -37,8 +38,8 @@ struct RememberAlwaysSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            .background(Palette.bg)
-            .navigationTitle(Text("rememberAlways.sheet.title"))
+            .onClientMist(viewModel.client?.id)
+            .navigationTitle(Text("keepOnRecord.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"

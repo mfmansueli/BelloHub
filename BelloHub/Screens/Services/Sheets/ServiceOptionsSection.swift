@@ -84,7 +84,7 @@ struct ServiceOptionsSection: View {
         LabeledValueRow(label: Text(verbatim: option.name).foregroundStyle(Palette.ink)) {
             VStack(alignment: .trailing, spacing: Spacing.xs) {
                 Text(verbatim: details(of: option)).foregroundStyle(Palette.ink2)
-                if ServiceValue.isMissing(option, display: draft.priceDisplay) { ValueMissingChip() }
+                if ServiceValue.isMissing(option, display: draft.priceDisplay) { StatusChip.valueMissing }
             }
         }
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)

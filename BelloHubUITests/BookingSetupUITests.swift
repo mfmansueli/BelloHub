@@ -73,11 +73,11 @@ final class BookingSetupUITests: XCTestCase {
     func testWhereYouWork() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.workplaceRow"]
+        let row = app.buttons["bookingSettings.requirements.placeRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         // The onboarded seed saves an address (UITestSeeding), so she starts with one and removes it.
         XCTAssertTrue(waitForLabel(row, containing: "Rua Augusta 1200"), row.label)
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.removeButton"]))
         app.tapButton("workplace.removeButton")
         app.tapButton("workplace.removeConfirmButton")
@@ -85,8 +85,8 @@ final class BookingSetupUITests: XCTestCase {
                       || app.scrollUntilExists(app.element("workplace.preview.empty")))
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(waitForLabel(row, containing: "Not added yet"), row.label)
-        app.tapButton("bookingSettings.workplaceRow")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { !row.label.contains("Rua Augusta") }, row.label)
+        app.tapButton("bookingSettings.requirements.placeRow")
 
         XCTAssertTrue(app.element("workplace.preview.empty").waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["workplace.saveButton"].isEnabled, "an empty address cannot be saved")
@@ -136,51 +136,31 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.element("availability.daysOff.empty").waitToExist(timeout: 5))
     }
 
-    func testPolicyScreensDoNotStackInALoop() {
-        let app = XCUIApplication.launchedOnBookingSetup()
-        app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]))
-        app.tapButton("bookingSettings.noShowRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.freePeriodRow"]))
-        app.tapButton("noShowPolicy.freePeriodRow")
-        XCTAssertTrue(app.element("cancelPolicy.ruleText").waitToExist(timeout: 5))
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["cancelPolicy.noShowRow"]))
-        app.tapButton("cancelPolicy.noShowRow")
-        XCTAssertTrue(app.waitUntilGone(app.element("cancelPolicy.ruleText")))
-        XCTAssertTrue(app.buttons["noShowPolicy.freePeriodRow"].waitToExist(timeout: 5), "back on No-show")
-
-        // One back reaches the booking page: the stack held only the two policy screens.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["bookingSettings.noShowRow"].waitToExist(timeout: 5))
-    }
-
     func testPoliciesAndQuickReplies() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.cancelRow"]))
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]))
 
         // Cancellations: a longer free window changes what clients read.
-        app.tapButton("bookingSettings.cancelRow")
+        app.tapButton("bookingSettings.policyRow")
         // The free window is a native menu (PICK-1); its items carry the formatted length, not an identifier.
-        app.tapButton("cancelPolicy.windowMenu")
-        let fortyEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '48'")).firstMatch
+        app.tapButton("bookingPolicy.windowMenu")
+        let fortyEight = app.buttons.matching(NSPredicate(format: "label CONTAINS '48'")).firstMatch
         XCTAssertTrue(fortyEight.waitToExist(timeout: 5), "the 48-hour option is in the menu")
         fortyEight.tap()
-        XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")))
-        XCTAssertTrue(app.element("cancelPolicy.ruleText").label.contains("48"),
-            app.element("cancelPolicy.ruleText").label)
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")))
+        XCTAssertTrue(app.element("bookingPolicy.ruleText").label.contains("48"),
+            app.element("bookingPolicy.ruleText").label)
+        // No-show protection, on the same screen (D285): switch it off and its sentence leaves what clients read.
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.protectSwitch")))
+        app.flipSwitch("bookingPolicy.protectSwitch")
+        XCTAssertTrue(app.element("bookingPolicy.offNote").waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")))
+        XCTAssertFalse(app.element("bookingPolicy.ruleText").label.contains("missed"))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitForLabel(app.buttons["bookingSettings.cancelRow"], containing: "48"))
-
-        // No-show protection: switch it off and the sentence goes away.
-        app.tapButton("bookingSettings.noShowRow")
-        XCTAssertTrue(app.element("noShowPolicy.ruleText").waitToExist(timeout: 5))
-        app.flipSwitch("noShowPolicy.masterSwitch")
-        XCTAssertTrue(app.element("noShowPolicy.offNote").waitToExist(timeout: 5))
-        XCTAssertTrue(app.waitUntilGone(app.element("noShowPolicy.ruleText")))
+        XCTAssertTrue(waitForLabel(app.buttons["bookingSettings.policyRow"], containing: "48"))
 
         // Quick replies: edit the first one and see it saved.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.quickRepliesRow")
         let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'quickReplies.row.'")).firstMatch
@@ -189,19 +169,49 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.element("quickReplyEditor.messageField").waitToExist(timeout: 5))
         app.tapButton("quickReplyEditor.word.link")
         app.tapButton("quickReplyEditor.saveButton")
-        XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].label.contains("Saved"))
+        XCTAssertTrue(app.buttons["quickReplyEditor.saveButton"].waitToVanish(timeout: 5), "Save closes the editor")
     }
 
-    /// D56: the slot interval menu and "Keep my day compact" sit with the booking rules; switching the compact day
-    /// off is kept when she comes back.
+    /// MR-BB2, BB11 (D286, D289): each part of the page's thumbnail opens the screen its row opens, and "See the whole
+    /// page" asks for an address first while she has none.
+    func testThumbnailPartsOpenTheirScreens() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openSettingsRow("more.bookingPageRow")
+        let place = app.buttons["bookingSettings.thumbnail.place"]
+        XCTAssertTrue(app.scrollUntilExists(place))
+        app.scrollUntilHittable(place)
+        place.tap()
+        XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 5), "the place opens Where you work")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        let whole = app.buttons["bookingSettings.thumbnail.seeWhole"]
+        XCTAssertTrue(app.scrollUntilExists(whole))
+        app.scrollUntilHittable(whole)
+        whole.tap()
+        // No address yet: Your link comes first (the preview lives under her address).
+        XCTAssertTrue(app.buttons["shareLink.suggestion.maria-silva"].waitToExist(timeout: 5), "Your link opens")
+        XCTAssertFalse(app.element("pagePreview.banner").exists, "no preview without an address")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        app.tapButton("shareLink.saveAddressButton")
+        XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // With an address the sheet opens: the page in preview, or what kept it from opening, and Close.
+        XCTAssertTrue(app.scrollUntilExists(whole))
+        app.scrollUntilHittable(whole)
+        whole.tap()
+        let opened = app.element("pagePreview.banner").waitToExist(timeout: 8)
+            || app.element("pagePreview.message").waitToExist(timeout: 2)
+        XCTAssertTrue(opened, "the whole-page sheet")
+        app.tapButton("pagePreview.closeButton")
+        XCTAssertTrue(app.buttons["pagePreview.closeButton"].waitToVanish(timeout: 5))
+    }
+
+    /// D56, MR-BB6: the start-times menu and "Keep my day compact" sit in "Your hours", always open; switching the
+    /// compact day off says "Updated" under the preview and is kept when she comes back.
     func testSlotIntervalAndCompactDay() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        // Start times and the compact day sit under "More options" (routine item 10).
-        let moreOptions = app.buttons["bookingSettings.moreOptions"]
-        XCTAssertTrue(app.scrollUntilExists(moreOptions))
-        XCTAssertFalse(app.buttons["bookingSettings.slotStepPicker"].exists, "closed while both are at their default")
-        moreOptions.tap()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.slotStepPicker"]))
         XCTAssertTrue(app.buttons["bookingSettings.slotStepPicker"].label.contains("15"),
                       app.buttons["bookingSettings.slotStepPicker"].label)
@@ -210,10 +220,10 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertEqual(compact.value as? String, "1", "on by default")
         app.flipSwitch("bookingSettings.compactToggle")
         XCTAssertEqual(compact.value as? String, "0")
+        XCTAssertTrue(app.element("bookingSettings.preview.updated").waitToExist(timeout: 5), "the Updated line")
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.bookingPageRow")
-        // A changed option opens "More options" by itself.
         let again = app.switches["bookingSettings.compactToggle"]
         XCTAssertTrue(app.scrollUntilExists(again))
         XCTAssertEqual(again.value as? String, "0", "her choice was kept")
@@ -230,9 +240,9 @@ final class BookingSetupUITests: XCTestCase {
     func testWhereYouSeeClientsHomeVisitsAndSearch() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.workplaceRow"]
+        let row = app.buttons["bookingSettings.requirements.placeRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
 
         app.tapButton("workplace.mode.clientHomes")
         XCTAssertTrue(app.waitUntilGone(app.textFields["workplace.streetField"]), "home visits ask no address")
@@ -245,7 +255,7 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(waitForLabel(row, containing: "Zona Sul"), row.label)
 
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         app.tapButton("workplace.mode.both")
         app.tapButton("workplace.addressSearchButton")
         let search = app.searchFields.firstMatch

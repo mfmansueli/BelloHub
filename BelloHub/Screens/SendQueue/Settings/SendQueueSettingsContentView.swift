@@ -5,11 +5,14 @@
 
 import SwiftUI
 
-/// The body of "Messages to send": the notice switch, then one card row per kind (its switch, then its time while it
-/// is on), and the rule she cannot change: never at night, never on a day off.
+/// The body of "Messages to send" on the mist (MR-G2, D327), the one home of the client reminder (R11): the notice
+/// switch, then "What to suggest", one row per kind with its icon, its switch and when it comes in words (its time
+/// under it while it is on), the live example of the next reminder, and the rule she cannot change: never at night,
+/// never on a day off.
 struct SendQueueSettingsContentView: View {
     @State private var viewModel: SendQueueSettingsViewModel
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     init(viewModel: SendQueueSettingsViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -22,21 +25,24 @@ struct SendQueueSettingsContentView: View {
                     ListCard(dividerInset: Spacing.md) {
                         ToggleRow(
                             title: LocalizedStringResource(
-                                "sendQueue.settings.notify", defaultValue: "Tell me when messages are waiting"
+                                "sendQueue.settings.notify", defaultValue: "Tell me when there are messages"
                             ).resolved(in: locale),
                             subtitle: LocalizedStringResource(
                                 "sendQueue.settings.notify.subtitle",
-                                defaultValue: "At most 2 a day, never on your days off, with no client names."
+                                defaultValue: "At most 2 a day, never with a client's name"
                             ).resolved(in: locale),
                             isOn: Binding(get: { viewModel.notifies }, set: { viewModel.setNotifies($0) }),
                             identifier: "sendQueueSettings.notifySwitch"
                         )
                     }
                 }
-                SettingsSection(title: "sendQueue.settings.section.kinds") {
-                    ListCard(dividerInset: Spacing.md) {
+                SettingsSection(title: "sendQueue.settings.whatToSuggest") {
+                    ListCard(dividerInset: 72) {
                         ForEach(SendQueueSettingsViewModel.order) { kind in kindRows(kind) }
                     }
+                }
+                if viewModel.isOn(.reminder) {
+                    LiveResultLine(text: Text(verbatim: example), identifier: "sendQueueSettings.example")
                 }
                 Text(LocalizedStringResource(
                     "sendQueue.settings.footer",
@@ -49,7 +55,7 @@ struct SendQueueSettingsContentView: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text(LocalizedStringResource("more.row.sendQueue")))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -57,9 +63,10 @@ struct SendQueueSettingsContentView: View {
     @ViewBuilder
     private func kindRows(_ kind: SendQueueKind) -> some View {
         ToggleRow(
-            title: kind.label.resolved(in: locale),
+            title: kind.label.resolved(in: locale), subtitle: timing(kind),
             isOn: Binding(get: { viewModel.isOn(kind) }, set: { viewModel.setOn(kind, $0) }),
-            identifier: "sendQueueSettings.switch.\(kind.rawValue)"
+            identifier: "sendQueueSettings.switch.\(kind.rawValue)",
+            tile: IconTile(icon: SendQueueKindIcon.icon(kind), area: .messages)
         )
         if viewModel.isOn(kind) {
             switch kind.timing {
@@ -99,6 +106,33 @@ struct SendQueueSettingsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .accessibilityIdentifier("sendQueueSettings.hours.\(kind.rawValue)")
+    }
+
+    /// "The day before, at 18:00".
+    private func timing(_ kind: SendQueueKind) -> String {
+        let minutes = NotificationSettingsRules.minutes(of: viewModel.time(kind), calendar: viewModel.calendar)
+        return SendQueueTimingText.text(
+            for: kind, time: clock(minutes), hours: viewModel.hours(kind), locale: locale
+        )
+    }
+
+    /// The next reminder as she would meet it, with a sample client tomorrow at 10:00.
+    private var example: String {
+        let minutes = NotificationSettingsRules.minutes(of: viewModel.time(.reminder), calendar: viewModel.calendar)
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.dateStyle = .medium
+        formatter.doesRelativeDateFormatting = true
+        let tomorrow = formatter.string(from: Date().addingTimeInterval(86_400))
+        return SendQueueTimingText.example(
+            reminderTime: clock(minutes), when: "\(tomorrow), \(clock(10 * 60))",
+            service: LocalizedStringResource("languageRegion.sample.service").resolved(in: locale), locale: locale
+        )
+    }
+
+    private func clock(_ minutes: Int) -> String {
+        Formatters(locale: locale, timeZone: .current, currencyCode: "EUR")
+            .time(minutes: minutes, use24Hour: profile?.profile?.weekConfig.use24Hour)
     }
 
     private func hoursText(_ kind: SendQueueKind, _ hours: Int) -> LocalizedStringResource {

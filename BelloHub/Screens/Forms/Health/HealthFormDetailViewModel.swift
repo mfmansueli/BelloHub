@@ -17,6 +17,8 @@ final class HealthFormDetailViewModel {
     private(set) var template: HealthFormTemplate?
     private(set) var isLoading = false
     private(set) var hasLoaded = false
+    /// Clients whose last health form is due for an update (#32); nil until read.
+    private(set) var toUpdate: Int?
     let host: FormsHost
 
     private let health: (any HealthRepository)?
@@ -46,11 +48,27 @@ final class HealthFormDetailViewModel {
 
     var version: Int? { template?.version }
 
-    /// Answered, waiting and expired health-form links (A19-detalhe); nil until the links were read.
+    /// Answered, waiting and expired health-form links (A19-detalhe), and the clients whose form is due for an update
+    /// (#32, D309); nil until the links were read.
     var usage: FormUsage? {
         guard let links, links.hasLoaded else { return nil }
         let states = links.links.filter(\.target.isHealth).map(links.state(of:))
-        return FormUsage.make(kind: nil, answers: nil, linkStates: states)
+        var usage = FormUsage.make(kind: nil, answers: nil, linkStates: states)
+        usage.toUpdate = toUpdate
+        return usage
+    }
+
+    /// Reads every client's health forms and papers once per load; nil when the vault could not be read.
+    private func countToUpdate(_ health: any HealthRepository) async -> Int? {
+        guard let clients = try? await health.allClients() else { return nil }
+        var read: [HealthFormsToUpdate.Client] = []
+        for client in clients {
+            let forms = (try? await health.healthForms(for: client.id)) ?? []
+            let papers = (try? await health.consents(for: client.id)) ?? []
+            read.append(HealthFormsToUpdate.Client(forms: forms, papers: papers))
+        }
+        let months = template?.reviewEveryMonths ?? HealthFormTemplateRules.defaultReviewMonths
+        return HealthFormsToUpdate.count(read, months: months, now: now(), calendar: .current)
     }
 
     // MARK: - Load
@@ -71,6 +89,7 @@ final class HealthFormDetailViewModel {
         ) {
             template = current
         }
+        toUpdate = await countToUpdate(health)
     }
 
     // MARK: - Actions

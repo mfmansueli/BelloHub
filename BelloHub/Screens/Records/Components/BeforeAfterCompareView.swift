@@ -31,7 +31,6 @@ struct BeforeAfterCompareView: View {
     var trailingTitle = Text("treatmentFlow.photos.after")
 
     @State private var fraction = 0.5
-    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.motionPolicy) private var policy
 
     var body: some View {

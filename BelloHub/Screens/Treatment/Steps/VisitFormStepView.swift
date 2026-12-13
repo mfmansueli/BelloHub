@@ -18,6 +18,7 @@ struct VisitFormStepView: View {
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
     @State private var sheet: VisitFormSheet?
+    @State private var settings = SystemSettingsOpener()
     @State private var openID: String?
     /// The last field she was in, open or not, so Next goes on from there.
     @State private var lastID: String?
@@ -125,7 +126,7 @@ struct VisitFormStepView: View {
             )
         }
         VisitPhotosSection(viewModel: viewModel)
-        VisitSignHereCard(viewModel: viewModel)
+        VisitSignHereCard(viewModel: viewModel) { sheet = .about }
         if viewModel.marksMissing { missingNotice }
         VisitFieldsLine(
             viewModel: viewModel, line: line, openID: openID, showsMore: $showsMore, onTap: { tap($0, in: line) },
@@ -213,8 +214,48 @@ struct VisitFormStepView: View {
                 .keyboardShortcut(.cancelAction)
                 .modifier(closeQuestions)
         }
+        if viewModel.loadState == .ready, !viewModel.isLocked, offersDictation {
+            ToolbarItem(placement: .primaryAction) { dictate }
+        }
         if viewModel.loadState == .ready, hasMenu {
             ToolbarItem(placement: .primaryAction) { menu }
+        }
+    }
+
+    /// Decision 5 (D298): Dictate always sits in the bar's corner. Without the microphone the door stays and says
+    /// what is missing, with Settings one tap away; where dictation cannot work at all (no on-device support, a
+    /// language it does not know) there is no door.
+    private var offersDictation: Bool {
+        switch viewModel.registerOffer {
+        case .voiceAndManual, .manualOnly(.permissionDenied): true
+        case .manualOnly: false
+        }
+    }
+
+    @ViewBuilder
+    private var dictate: some View {
+        if viewModel.registerOffer == .voiceAndManual {
+            Button { viewModel.startListening() } label: {
+                Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
+            }
+            .accessibilityIdentifier("treatmentFlow.register.voiceButton")
+        } else {
+            Menu {
+                Text("treatmentFlow.mic.off")
+                Button { openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
+                    .accessibilityIdentifier("treatmentFlow.register.micSettingsButton")
+            } label: {
+                Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
+            }
+            .accessibilityIdentifier("treatmentFlow.register.voiceButton")
+        }
+    }
+
+    /// The visit is saved first: iOS may restart Bello Hub when she changes a permission.
+    private func openSettings() {
+        Task {
+            guard await viewModel.saveBeforeLeaving() else { return }
+            settings.openSettings()
         }
     }
 

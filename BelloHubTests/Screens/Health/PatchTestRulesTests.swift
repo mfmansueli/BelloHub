@@ -44,8 +44,6 @@ struct PatchTestRulesTests {
         #expect(PatchTestRules.reminder(for: draft()) == nil)
         let entry = PatchTestRules.patchTest(from: later, clientID: UUID(), id: UUID())
         #expect(entry.result == nil && entry.isWaiting)
-        #expect(!PatchTestRules.isReadyToRead(entry, now: TestClock.now))
-        #expect(PatchTestRules.isReadyToRead(entry, now: TestClock.now.addingTimeInterval(49 * 3_600)))
         let dye = Service(name: "Brow tint", durationMinutes: 30, requiresPatchTest: true)
         let late = TestClock.now.addingTimeInterval(49 * 3_600)
         let status = PatchTestStatus.make(service: dye, patchTests: [entry], now: late)

@@ -1,19 +1,17 @@
 # App Store metadata: Bahasa Indonesia (`id`)
 
 App Store Connect localization: **Indonesian**. Markets: Indonesia (wave 3, D65).
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
-the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
-docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
+Rewritten for 1.0 on 2026-12-11 by bellohub-marketing-writer (branch copy/track-masters) for the build that closes the master build plan (docs/plans/master-build-plan-2026-12.md, W8). Adapted from the English master (`en.md`): same idea, claims and order, in this market's words.
+State: `needs_review` (D41). **Paste it only when the W8 release candidate is the build under review:** several claims rest on tracks not built yet (claim table in `en.md`). Terms follow `docs/strings/glossary.csv` and docs/07 §4; screen names are the app's own (`Localizable.xcstrings`). Counts are Unicode characters, computed by script; recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: Janji Temu & Klien | 29 / 30 |
-| Subtitle | Tautan pemesanan dan berkas | 27 / 30 |
+| Subtitle | Kalender, berkas, persetujuan | 29 / 30 |
 | Keywords | kecantikan,salon,kuku,nail art,bulu mata,eyelash,alis,barber,sulam alis,makeup,pijat,spa,facial | 95 / 100 |
-| Promotional text | “Kak, besok ada slot?” Sekarang cukup kirim tautanmu. Klien memesan dari browser apa pun; setiap janji temu, foto, dan catatan tersimpan di berkas pribadi di iPhone-mu. | 168 / 170 |
+| Promotional text | “Kak, besok ada slot?” Sekarang cukup kirim tautanmu. Klien memesan dari browser apa pun dan mengisi formulir kesehatan; setiap berkas tetap pribadi di iPhone-mu. | 162 / 170 |
 
-## Description (3374 / 4000)
+## Description (3771 / 4000)
 
 ```text
 Bello Hub, menemanimu di setiap langkah.
@@ -25,25 +23,29 @@ Untuk pekerja kecantikan dan estetika mandiri: perawatan wajah, rambut, kuku, bu
 HARIMU DALAM SEKALI LIHAT
 • Janji temu hari ini, permintaan yang perlu dijawab, dan pengingat yang siap dikirim, di Beranda
 • Tampilan harian dan mingguan dengan slot kosongmu; jam kerja, istirahat, dan hari libur diatur sekali
-• Pengingat siap sejak malam sebelumnya: masing-masing membuka WhatsApp dengan teks yang sudah ditulis, kamu tinggal ketuk kirim
+• Perlu dikirim: pengingat, perawatan lanjutan, “Gimana hasilnya?” keesokan harinya, dan ulang tahun, masing-masing tepat waktu. Sekali ketuk, obrolan klien itu terbuka dengan teks siap kirim, lalu kamu yang mengirim
 • Janji temumu juga ada di Kalender Apple, nama bisa disembunyikan
-• Tidak sengaja menandai janji temu selesai? Ketuk Urungkan
 
 TAUTAN YANG MENERIMA PESANAN SAAT KAMU BEKERJA
 • Klienmu memesan dari tautanmu di browser apa pun: tanpa aplikasi, tanpa kata sandi
+• Layananmu per kategori, dengan pilihan dan paket perawatan; untuk layanan ke rumah, alamat ikut bersama pesanan
 • Pemesanan langsung atau dengan persetujuanmu, dengan aturan pembatalanmu sendiri
 • Konfirmasi lewat email dan pengingat sehari sebelumnya
 • Daftar tunggu untuk slot yang kosong, dan perlindungan tidak datang dengan batas yang kamu tentukan
-• Bagikan tautan atau kode QR-nya di mana pun klien menemukanmu
+• Lihat seluruh halamanmu sebelum online, lalu bagikan tautan atau kode QR-nya
 
 BERKAS YANG MENGINGAT SETIAP KLIEN
 • Sebelum mulai: apa yang kamu catat, misalnya alergi, dan janji temu terakhir, dalam satu layar
 • Riwayat janji temu, catatan, kebiasaan, dan rencana perawatan
 • Foto sebelum dan sesudah tersimpan bersama janji temu, bukan di rol kamera
-• Formulir kesehatan diisi sebelum janji temu, lalu tiba tersegel di iPhone-mu
-• Catatan perawatan bisa diubah selama 24 jam; setelah itu, perubahan ditambahkan sebagai koreksi bertanggal
+• Ubah foto sebelum dan sesudah jadi postingan (berdampingan, carousel, perkembangan, atau story) dengan nama dan akunmu, lalu simpan atau bagikan
 • Tindak lanjut sesuai interval tiap layanan, dan klien yang belum kembali
 • Impor dari kontak atau spreadsheet; ekspor satu berkas sebagai PDF, atau semua datamu
+
+FORMULIR DAN PERSETUJUAN
+• Formulir kesehatan diisi sebelum janji temu, lalu tiba tersegel di iPhone-mu
+• Dengan Bello Hub Pro, formulir dan persetujuan buatanmu sendiri: dari nol, dari templat, atau dari formulir kertasmu yang dibaca iPhone lalu kamu periksa
+• Dengan Pro, klien menandatangani persetujuanmu lewat tautan atau langsung di iPhone-mu, dan kamu menyimpan PDF bertanda tangan untuk dibagikan atau dicetak
 
 PRIVASI SEJAK AWAL
 • Berkas klienmu tetap di iPhone-mu dan iCloud-mu, dienkripsi oleh aplikasi, dan terbuka di iPhone baru dengan Akun Apple yang sama
@@ -52,13 +54,8 @@ PRIVASI SEJAK AWAL
 • Tanpa iklan, tanpa pelacakan, tanpa analitik
 • Bello Hub merapikan apa yang kamu catat. Tidak pernah memberi saran medis
 
-UNTUK SETIAP CARA MEMAKAI IPHONE
-VoiceOver dengan rotor, Kontrol Suara, ukuran teks terbesar, Teks Tebal, Tambah Kontras, Tampilkan Tepi, Kurangi Gerakan, dan Mode Gelap.
-
-TANPA URUSAN UANG
-Bello Hub tidak menerima pembayaran dan tidak membuat faktur. Menampilkan harga layanan itu pilihanmu.
-
 BELLO HUB PRO
+Pro memberimu klien tanpa batas, pemesanan online dari klien baru siang dan malam, serta formulir dan persetujuan buatanmu sendiri. Formulir kesehatan selalu gratis.
 10 pendaftaran klien pertamamu gratis; klien yang dihapus tetap dihitung. Setelah itu, Bello Hub Pro, bulanan atau tahunan, menghapus batas, dan yang sudah kamu miliki tidak pernah dikunci. Pembayaran dibebankan ke Akun Apple-mu saat kamu mengonfirmasi pembelian. Langganan diperpanjang otomatis kecuali dimatikan paling lambat 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan di pengaturan akun App Store-mu.
 
 Bantuan: https://bellohub.app/help
@@ -67,15 +64,17 @@ Ketentuan Penggunaan: https://bellohub.app/terms
 Kebijakan Privasi: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (304 / 4000)
+## What's new in 1.0 (352 / 4000)
 
 App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Selamat datang di Bello Hub. Versi pertama ini menghadirkan agendamu, tautan pemesanan yang dibuka klien di browser apa pun, berkas pribadi untuk setiap klien dengan foto sebelum dan sesudah, formulir kesehatan yang diisi sebelum janji temu, dan Bello Hub Pro saat 10 pendaftaran gratismu sudah terpakai.
+Selamat datang di Bello Hub. Versi pertama ini membawa kalendermu, tautan pemesanan yang bisa dibuka klien di browser apa pun, pengingat yang siap dikirim, berkas pribadi untuk setiap klien dengan foto sebelum dan sesudah, formulir dan persetujuan yang diisi dan ditandatangani klien, serta Bello Hub Pro setelah 10 pendaftaran klien gratismu terpakai.
 ```
 
 ## TestFlight: what to test (1785 / 4000)
+
+> Kept from ST-01 (2026-11-27), not part of the listing. Step 6 still says More › Integrations, which track E removes (W5): refresh this block on the release candidate with the release checklist (W8, R2-07).
 
 ```text
 Terima kasih sudah menguji Bello Hub. Coba langkah-langkah ini secara berurutan, lalu ceritakan di mana kamu ragu atau apa yang kamu harapkan:
@@ -110,17 +109,21 @@ No free trial and no introductory offer (D33, D42): the first 10 client registra
 | Yearly: display name | Tahunan | 7 / 30 |
 | Description (both plans) | Pendaftaran klien tanpa batas | 29 / 45 |
 
-## Screenshot captions
+> Live in App Store Connect since 2026-11-25. Pro now also opens her own forms and consents (D121, D178); a new description waits for the owner (README, "1.0 listing").
 
-One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
-(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+## Screenshot captions (1.0)
+
+One line over each screenshot, in this order. What each screen shows, and the captures still to add, are in `README.md` "Screenshots for 1.0".
 
 | # | Screen | Caption | Length |
 |---|---|---|---|
 | 1 | booking-page | “Kak, besok ada slot?” Kirim tautanmu. | 38 |
 | 2 | booking-request | Pesanan masuk kapan saja. Kamu yang putuskan. | 45 |
 | 3 | home | Harimu dalam sekali lihat | 25 |
-| 4 | calendar (week) | Setiap janji temu, setiap slot kosong | 37 |
-| 5 | client | Ingat setiap klien | 18 |
-| 6 | privacy | Berkas klienmu tetap di iPhone-mu | 33 |
-| 7 | before you start (new capture) | Yang kamu catat, sebelum mulai | 30 |
+| 4 | before-you-start | Yang kamu catat, sebelum mulai | 30 |
+| 5 | client-profile | Ingat setiap klien | 18 |
+| 6 | send-queue | Pengingat sudah tertulis. Tinggal kirim. | 40 |
+| 7 | consent-sign | Persetujuan lewat tautan atau di sini | 37 |
+| 8 | post-editor | Sebelum dan sesudah, siap diposting | 35 |
+| 9 | calendar | Setiap janji temu, setiap slot kosong | 37 |
+| 10 | privacy | Berkas klienmu tetap di iPhone-mu | 33 |

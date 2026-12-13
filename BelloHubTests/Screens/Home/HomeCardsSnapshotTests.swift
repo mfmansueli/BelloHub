@@ -169,6 +169,11 @@ struct HomeCardsSnapshotTests {
             .state("not confirmed, at home, under way") { context in
                 Self.nextVisitCard(minutesFromNow: -10, context, status: .booked, isHomeVisit: true)
             }
+            .state("with the note for the visit (CV-NT12)") { context in
+                Self.nextVisitCard(minutesFromNow: 40, context, summary: BeforeVisitSummary(
+                    important: ImportantToKnow(allergies: ["Fragrance"], sensitivities: [], note: nil)
+                ), note: "Ask how the skin took the peel last time and whether the redness came back")
+            }
             .state("ten minutes before, with what to read") { context in
                 Self.nextVisitCard(minutesFromNow: 10, context, summary: BeforeVisitSummary(
                     important: ImportantToKnow(
@@ -183,30 +188,6 @@ struct HomeCardsSnapshotTests {
     // MARK: - Helpers
 
     /// A visit of Ana Costa, so many minutes from now.
-    static func nextVisitCard(
-        minutesFromNow: Int, _ context: SnapshotContext, status: AppointmentStatus = .confirmed,
-        isHomeVisit: Bool = false, summary: BeforeVisitSummary? = nil
-    ) -> some View {
-        let client = makeClient(name: "Ana Costa")
-        let start = TestClock.now.addingTimeInterval(TimeInterval(minutesFromNow * 60))
-        var visit = Appointment(
-            clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3_600),
-            status: status, createdAt: TestClock.now
-        )
-        if isHomeVisit { visit.atClientHome = true }
-        let digest = AgendaDigest.make(
-            AgendaDigest.Input(
-                appointments: [visit], clients: [client], services: [], blocks: [], availability: makeAvailability(),
-                prefs: .standard, now: TestClock.now
-            ),
-            days: CalendarDays(timeZone: TestClock.saoPaulo, firstWeekday: 2)
-        )
-        return HomeNextVisitCard(
-            moment: HomeMoment(digest), visit: AgendaDigest.Visit(appointment: visit, client: client),
-            formatters: context.formatters, now: TestClock.now, summary: summary
-        )
-    }
-
     /// Five visits of today, the second not confirmed and the first a first visit.
     static var restOfToday: [AgendaDigest.Visit] {
         (0..<5).map { index in
@@ -284,5 +265,34 @@ struct HomeCardsSnapshotTests {
         case .ar: Market("SAR", 250, 12_480)
         case .ptPT, .es, .it, .fr, .de: Market("EUR", 65, 3_480.5)
         }
+    }
+}
+
+// MARK: - The next visit card
+
+extension HomeCardsSnapshotTests {
+    static func nextVisitCard(
+        minutesFromNow: Int, _ context: SnapshotContext, status: AppointmentStatus = .confirmed,
+        isHomeVisit: Bool = false, summary: BeforeVisitSummary? = nil, note: String? = nil
+    ) -> some View {
+        let client = makeClient(name: "Ana Costa")
+        let start = TestClock.now.addingTimeInterval(TimeInterval(minutesFromNow * 60))
+        var visit = Appointment(
+            clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3_600),
+            status: status, createdAt: TestClock.now
+        )
+        if isHomeVisit { visit.atClientHome = true }
+        visit.privateNote = note
+        let digest = AgendaDigest.make(
+            AgendaDigest.Input(
+                appointments: [visit], clients: [client], services: [], blocks: [], availability: makeAvailability(),
+                prefs: .standard, now: TestClock.now
+            ),
+            days: CalendarDays(timeZone: TestClock.saoPaulo, firstWeekday: 2)
+        )
+        return HomeNextVisitCard(
+            moment: HomeMoment(digest), visit: AgendaDigest.Visit(appointment: visit, client: client),
+            formatters: context.formatters, now: TestClock.now, summary: summary
+        )
     }
 }

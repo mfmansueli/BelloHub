@@ -21,13 +21,13 @@ PAIRS=(
     "$ROOT/firebase/functions/contracts/limits.json:$DEST/limits.json"
     "$ROOT/Config/BelloHub.storekit:$ROOT/BelloHubTests/Resources/StoreKit/BelloHub.storekit"
 )
-# The four feelings of the check-in page (cl5.*) in each web catalog, as one small JSON: the simulator cannot read the
+# The four answers of the check-in page (cl5.*) in each web catalog, as one small JSON: the simulator cannot read the
 # source tree, so the test reads this copy.
 checkin_words() {
     python3 - "$ROOT/web/src/i18n" <<'EOF'
 import json, os, sys
 root = sys.argv[1]
-keys = ["cl5.good", "cl5.okay", "cl5.irritated", "cl5.reaction"]
+keys = ["cl5.good", "cl5.okay", "cl5.irritated", "cl5.talk"]
 out = {}
 for name in sorted(os.listdir(root)):
     if name.endswith(".json"):

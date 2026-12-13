@@ -45,11 +45,6 @@ enum Typography {
     static let footnote = sans(13, relativeTo: .footnote)
     static let footnoteStrong = sans(13, relativeTo: .footnote, weight: .semibold)
     static let caption = sans(12, relativeTo: .caption, weight: .semibold)
-    /// The system tab bar draws its own label; this is for custom uses of the same size.
-    static let tabLabel = sans(11, relativeTo: .caption2, weight: .semibold)
-
-    /// Tracking for Fraunces at display sizes, as a fraction of the font size (-0.015 em).
-    static let displayTracking: CGFloat = -0.015
 
     // MARK: Segmented choice
 

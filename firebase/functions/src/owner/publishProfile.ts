@@ -8,9 +8,10 @@ import { writeAudit } from '../lib/audit.js';
 import { inboxKeyId } from '../lib/crypto.js';
 import type { AccountDoc, BusinessLocationDoc, IntakeFormDoc, PublicLocation, PublicProfileDoc, SlugDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
-import { applyInboxKey } from '../lib/keyring.js';
+import { applyInboxKey, currentKey } from '../lib/keyring.js';
 import { keyringUpdate } from '../lib/keyringUpdate.js';
 import { consumeRate } from '../lib/rateLimit.js';
+import { requireRecentSignIn } from '../lib/recentSignIn.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -45,6 +46,30 @@ export function validateProfile(profile: PublicProfileInput): void {
   }
 }
 
+/**
+ * The page document a profile becomes, exactly as `publishProfile` stores it: the health form and the address's
+ * `visibility` left out, the address kept only when she shows it to everybody, the area she covers only where she visits
+ * homes. The page preview (D280) stores the same document, so what she previews is what clients would read.
+ */
+export function pageDocOf(profile: PublicProfileInput, slugName: string, now: number): PublicProfileDoc {
+  const { intake: _intake, location, serviceArea, ...page } = profile;
+  // D116: the area she covers means something only where she visits homes.
+  const covers = page.visitMode === 'clientHomes' || page.visitMode === 'both';
+  const { booking } = page;
+  const { pausedUntil, ...bookingRest } = booking;
+  const { visibility, ...shown } = location ?? { visibility: 'confirmed' as const };
+  const publicLocation = location && visibility === 'public' ? (shown as PublicLocation) : undefined;
+  return {
+    ...page,
+    schemaVersion: 1,
+    slug: slugName,
+    booking: { ...bookingRest, ...(pausedUntil ? { pausedUntil: ts(instantMs(pausedUntil)) } : {}) },
+    ...(covers && serviceArea !== undefined ? { serviceArea } : {}),
+    ...(publicLocation ? { location: publicLocation } : {}),
+    updatedAt: ts(now)
+  };
+}
+
 /** Publishes the page clients see. A profile with no health form removes any previously published one. */
 export const publishProfile = defineUseCase({
   name: 'publishProfile',
@@ -67,23 +92,9 @@ export const publishProfile = defineUseCase({
       const claim = dataOf<SlugDoc>(await reader.doc(r.slug(slugName)));
       if (claim?.ownerUid !== uid) throw new AppError('FORBIDDEN');
 
-      const { intake, location, serviceArea, ...page } = profile;
-      // D116: the area she covers means something only where she visits homes.
-      const covers = page.visitMode === 'clientHomes' || page.visitMode === 'both';
-      const { booking } = page;
-      const { pausedUntil, ...bookingRest } = booking;
+      const { intake, location } = profile;
       const { visibility, ...shown } = location ?? { visibility: 'confirmed' as const };
-      const publicLocation = location && visibility === 'public' ? (shown as PublicLocation) : undefined;
-      const doc: PublicProfileDoc = {
-        ...page,
-        schemaVersion: 1,
-        slug: slugName,
-        booking: { ...bookingRest, ...(pausedUntil ? { pausedUntil: ts(instantMs(pausedUntil)) } : {}) },
-        ...(covers && serviceArea !== undefined ? { serviceArea } : {}),
-        ...(publicLocation ? { location: publicLocation } : {}),
-        updatedAt: ts(now)
-      };
-      tx.set(r.profile(slugName), doc);
+      tx.set(r.profile(slugName), pageDocOf(profile, slugName, now));
 
       // The address lives in a function-only document whatever she chose; the public copy above only with `public`.
       if (location) {
@@ -113,6 +124,9 @@ export const publishProfile = defineUseCase({
       // A key retired as compromised cannot come back through the profile either (D51).
       if ('failure' in applied) throw new AppError('INVALID_ARGUMENT', { fields: ['profile.inboxKey'] });
       if (applied.changed) {
+        // SEC-07 (D347): another key made current through the profile is a key change like updateInboxKey; only the
+        // first key of an account comes without a fresh sign-in.
+        if (currentKey(account.inboxKeyring)) requireRecentSignIn(ctx, now);
         tx.update(r.account(uid), keyringUpdate(applied.keyring, now));
         writeAudit(tx, deps, { kind: 'inboxKeyChanged', uid, keyId: profile.inboxKey.keyId });
       }

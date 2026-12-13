@@ -106,18 +106,18 @@ struct FormReviewSnapshotTests {
                 Self.results(Self.severalScores, gap: nil, context)
             }
             .state("questions and answers, with what changed and the points") { _ in
-                FormAnswersLine(lines: FormAnswerLine.make(content), rememberTitle: "formRemember.title")
+                FormAnswersLine(lines: FormAnswerLine.make(content), rememberTitle: "keepOnRecord.title")
             }
             .state("only what changed, with Filter and what stayed the same") { _ in
                 FormAnswersLine(
                     lines: FormAnswerLine.make(content), shows: .changed, filter: AnyView(Self.filter),
-                    rememberTitle: "formRemember.another"
+                    rememberTitle: "keepOnRecord.title"
                 )
             }
             .state("an answer kept in the record") { _ in
                 FormAnswersLine(
                     lines: FormAnswerLine.make(content), keptQuestionIDs: [content.answers[0].id],
-                    rememberTitle: "formRemember.another"
+                    rememberTitle: "keepOnRecord.title"
                 )
             }
             .state("a reviewed answer's note") { _ in

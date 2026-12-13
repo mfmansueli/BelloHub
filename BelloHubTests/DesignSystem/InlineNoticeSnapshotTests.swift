@@ -23,7 +23,7 @@ struct InlineNoticeSnapshotTests {
             }
             .state("safety") { context in
                 InlineNotice(
-                    style: .safety, title: Text(verbatim: context.string("health.minor.title")),
+                    style: .safety, title: Text(verbatim: context.string("bookingRequest.unverified.title")),
                     message: Text(verbatim: context.string("visitDetail.missing.message"))
                 )
             }

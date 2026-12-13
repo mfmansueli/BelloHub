@@ -8,6 +8,18 @@ import Foundation
 /// The "Before going online" checklist of Booking page (D115): the same `BookingReadiness` as the setup's Ready step,
 /// and what a Go online with something missing lights in it (`GoOnlineMinimums`, D261).
 extension BookingSettingsViewModel {
+    var hasConfiguredLink: Bool {
+        !(setup.slug ?? "").isEmpty
+    }
+
+    /// Every required item is there (`GoOnlineMinimums`, D215).
+    var isReadyToGoOnline: Bool {
+        hasReadServices && missingMinimums.isEmpty
+    }
+
+    /// More active services than a page lists: Booking page says only the first ones show (SET-15).
+    var leavesServicesOut: Bool { PublishPayloads.leavesServicesOut(services) }
+
     /// Her services as the list counts them, with the reason when none can be booked.
     var servicesReadiness: ServicesReadiness { ServicesReadiness(services: services) }
 

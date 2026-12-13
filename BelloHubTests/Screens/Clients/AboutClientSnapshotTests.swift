@@ -12,7 +12,7 @@ import Testing
 @MainActor
 @Suite("About a client snapshots")
 struct AboutClientSnapshotTests {
-    private static let actions = AboutClientActions(editLists: {}, editNote: {}, open: { _ in }, add: {})
+    private static let actions = AboutClientActions(editList: { _ in }, editNote: {}, open: { _ in }, add: {})
 
     @Test("About a client fits in every language, theme, text size and width")
     func card() async {

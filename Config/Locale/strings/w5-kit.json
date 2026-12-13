@@ -299,22 +299,6 @@
    "%1$@: %2$@",
    "%1$@: %2$@",
    "%1$@: %2$@"
-  ],
-  [
-   "optionAdd.keep",
-   "Title of a switch in the small New option sheet: when on, the new word she typed is kept and offered again in this field next time. A label, not a Save button (so pt-BR guardar = keep, not salvar). One line at the default size in about 300 pt; at most about 30 characters.",
-   "Keep for next time",
-   "Guardar para as próximas vezes",
-   "Guardar para as próximas vezes",
-   "Guardar para la próxima vez",
-   "Guardar para la próxima vez",
-   "Conserva per le prossime volte",
-   "Garder pour la prochaine fois",
-   "Für nächstes Mal behalten",
-   "Sonraki seferler için sakla",
-   "Simpan untuk lain kali",
-   "अगली बार के लिए रखें",
-   "الاحتفاظ به للمرات القادمة"
   ]
  ]
 }

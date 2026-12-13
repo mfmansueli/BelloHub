@@ -140,12 +140,14 @@ final class FormAnswerReviewUITests: XCTestCase {
 
     func testAFailedReviewKeepsHerNote() {
         let app = launchedOnBoardAnswer(arguments: ["-uiFormFailure", "review"])
+        // Her note comes after the answers (#34), at the end of the page.
+        let note = app.noteField("formReview.note")
+        app.scrollUntilHittable(note)
         app.typeIntoNote("Ask about sun", identifier: "formReview.note")
         app.tapButton("formReview.finish")
-        let alert = app.alerts.firstMatch
-        XCTAssertTrue(alert.waitToExist(timeout: 10), "the failure is not said")
-        alert.buttons.firstMatch.tap()
-        let note = app.noteField("formReview.note")
+        // D275: one notice where she is, no alert.
+        XCTAssertTrue(app.element("formReview.saveFailed").waitToExist(timeout: 10), "the failure is not said")
+        XCTAssertFalse(app.alerts.firstMatch.exists)
         app.scrollUntilHittable(note)
         XCTAssertEqual(note.value as? String, "Ask about sun")
     }

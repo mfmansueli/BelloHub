@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Pausing the booking page: what a pause does, an optional return date and the button that pauses. The switch on the
 /// settings screen only flips when she confirms here, so a stray tap never closes her page. Without a date the pause
-/// lasts until she opens bookings again.
+/// lasts until she opens bookings again. The live line quotes what her page will say (MR-B5, D291).
 struct PauseSheet: View {
     let viewModel: BookingSettingsViewModel
     let formatters: Formatters
@@ -55,6 +55,7 @@ struct PauseSheet: View {
                     }
                     .padding(.horizontal, Spacing.md)
                     .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                    LiveResultLine(text: liveLine, identifier: "bookingSettings.pauseSheet.live")
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -75,6 +76,17 @@ struct PauseSheet: View {
         .presentationDetents([.large])
     }
 
+    /// The page's paused notice, word for word, with the return date she picked: the same `PolicyRuleText` the page's
+    /// text comes from, in her page's language.
+    private var liveLine: Text {
+        let notice = PolicyRuleText(localization: viewModel.localization, professionalName: viewModel.professionalName)
+            .pausedNotice(until: choosesDate ? returnDate : nil, timeZone: formatters.timeZone)
+            .joined(separator: " ")
+        return Text(spoken: LocalizedStringResource(
+            "bookingSettings.live.quote", defaultValue: "Clients see: “\(notice)”"
+        ), locale: locale)
+    }
+
     private var confirmButton: some View {
         Button {
             guard !isSaving else { return }
@@ -85,7 +97,7 @@ struct PauseSheet: View {
                 if paused { dismiss() }
             }
         } label: {
-            Text("bookingSettings.pauseSheet.confirm")
+            Text("bookingSettings.pause.button")
         }
         .buttonStyle(.belloPrimary)
         .buttonLoading(isSaving)

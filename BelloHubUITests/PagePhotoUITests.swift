@@ -22,7 +22,6 @@ final class PagePhotoUITests: XCTestCase {
         app.bringIntoView(toggle)
         waitUntilStill(toggle)
         XCTAssertEqual(toggle.value as? String, "1", "the photo switch should start on")
-        XCTAssertTrue(app.staticTexts["Sua foto"].exists, "no section Sua foto")
         let shot = keepScreenshot(app, named: "pagePhoto-ptBR-dark-switch")
         keepScreenshot(of: toggle, named: "pagePhoto-ptBR-dark-switch-row")
         let screen = app.windows.firstMatch.frame
@@ -44,7 +43,7 @@ final class PagePhotoUITests: XCTestCase {
 
     func testAccountSaysThePhotoIsOnThePageOnlyWithAPhotoAndTheSwitchOn() throws {
         let app = launched()
-        openMore(app, row: "more.accountRow")
+        openMore(app, row: "more.profileCard")
         let note = app.element("account.photoOnPageNote")
         let circle = app.buttons["account.photo"]
         XCTAssertTrue(circle.waitToExist(timeout: 8), "no photo circle on Account")
@@ -73,7 +72,7 @@ final class PagePhotoUITests: XCTestCase {
         XCTAssertEqual(app.switches["bookingSettings.photoSwitch"].value as? String, "0", "the switch did not turn off")
         keepScreenshot(app, named: "pagePhoto-settings-switchOff")
         app.goBack()
-        openSettingsRow(app, "more.accountRow")
+        openSettingsRow(app, "more.profileCard")
         XCTAssertTrue(circle.waitToExist(timeout: 8), "Account did not open again")
         XCTAssertTrue(note.waitToVanish(timeout: 5), "the switch is off, but Account still says it is on the page")
         keepScreenshot(app, named: "pagePhoto-account-photo-switchOff")

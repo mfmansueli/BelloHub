@@ -38,7 +38,6 @@ LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it",
 PROFESSIONS = ["esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "waxing", "braids",
                "injectables", "footcare", "other"]
 COLORS = {"rose", "sage", "peach", "sand"}
-INTAKE = {"healthHistory", "consentForm", "patchTestLog"}
 # D191: the selfie of a consent by link, one rule per profession (every other profession is "off").
 CONSENT_SELFIE = {"injectables": "required", "tattoo": "suggested"}
 # Forms plan 12.5: the word the setup suggests for the people she sees (ClientTerm raw values).
@@ -116,7 +115,6 @@ def shape(data):
             [c["key"] for c in p.get("categories", [])],
             [(t["key"], t["color"], t["selected"]) for t in p["tags"]],
             [(f["key"], f["on"], len(f.get("tags", []))) for f in p["fields"]],
-            p["intake"],
             len(p.get("reactionTags", [])),
             len(p.get("aftercareTags", [])),
             p.get("consentSelfie"),
@@ -188,8 +186,6 @@ def check_professions(errors):
                     errors.append(f"{code}/{name}: a quick answer is empty or longer than 32 characters")
                 if len(set(folded)) != len(folded):
                     errors.append(f"{code}/{name}: a quick answer repeats")
-            if not set(p["intake"]) <= INTAKE:
-                errors.append(f"{code}/{p['id']}: unknown intake item")
             check_forms_content(code, p, errors)
             check_catalog_words(code, p, errors)
 

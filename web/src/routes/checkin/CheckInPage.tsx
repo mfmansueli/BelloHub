@@ -29,11 +29,13 @@ import { LinkEnded } from '../form/LinkEnded';
 import { sendOutcome, type LinkEnd } from '../form/sendOutcome';
 import { useStepFocus } from '../form/useStepFocus';
 
+// CV-LK1 (D281): the fourth answer is "I want to talk to {name}". It travels as `reaction`, the code her app already
+// reads as the answer that needs her (a reaction note and a check visit), so no answer can arrive as "All normal".
 const FEELINGS: readonly { value: Feeling; key: string; tone: 'good' | 'okay' | 'irritated' | 'reaction' }[] = [
   { value: 'good', key: 'cl5.good', tone: 'good' },
   { value: 'okay', key: 'cl5.okay', tone: 'okay' },
   { value: 'irritated', key: 'cl5.irritated', tone: 'irritated' },
-  { value: 'reaction', key: 'cl5.reaction', tone: 'reaction' },
+  { value: 'reaction', key: 'cl5.talk', tone: 'reaction' },
 ];
 
 /** The check-in is one step: the browser's Back leaves it. */
@@ -48,11 +50,11 @@ export function CheckInPage({ token }: { token: string }): JSX.Element {
 }
 
 /** What she wrote, as words, for the end of a link that closed meanwhile. */
-function checkInLines(t: Translate, feeling: Feeling | null, note: string): AnswerLine[] {
+function checkInLines(t: Translate, name: string, feeling: Feeling | null, note: string): AnswerLine[] {
   const chosen = FEELINGS.find((option) => option.value === feeling);
   const written = note.trim();
   return [
-    ...(chosen === undefined ? [] : [{ key: 'feeling', question: t('cl5.title'), answer: t(chosen.key) }]),
+    ...(chosen === undefined ? [] : [{ key: 'feeling', question: t('cl5.title'), answer: t(chosen.key, { name }) }]),
     ...(written === '' ? [] : [{ key: 'note', question: t('cl5.anything'), answer: written }]),
   ];
 }
@@ -91,7 +93,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   if (ended !== null) {
     return (
       <>
-        <LinkEnded professional={pro} link="booking" end={ended} answers={checkInLines(t, feeling, note)} />
+        <LinkEnded professional={pro} link="booking" end={ended} answers={checkInLines(t, pro.firstName, feeling, note)} />
         <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
       </>
     );
@@ -208,7 +210,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
                 value={option.value}
                 checked={feeling === option.value}
                 onChange={() => { setFeeling(option.value); setMissing(false); envelope.current = null; }}
-                title={t(option.key)}
+                title={t(option.key, { name: pro.firstName })}
                 testId={`feeling-${option.value}`}
               />
             ))}

@@ -21,11 +21,7 @@ struct ServiceBasicsSection: View {
                     }
                     .accessibilityIdentifier("serviceEditor.nameField")
                 }
-            }
-            if let nameError {
-                Text(nameError).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("serviceEditor.nameError")
+                .fieldError(nameError, identifier: "serviceEditor.nameError")
             }
         }
     }

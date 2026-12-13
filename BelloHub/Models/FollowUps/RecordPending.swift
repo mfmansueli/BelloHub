@@ -41,7 +41,6 @@ struct RecordPending: Equatable, Sendable {
 
     var isEmpty: Bool { items.isEmpty }
     var draftCount: Int { items.filter { $0.kind == .draft }.count }
-    var unwrittenCount: Int { items.filter { $0.kind == .unwritten }.count }
 
     static func make(
         appointments: [Appointment], marks: [RecordMark], clients: [Client], now: Date, calendar: Calendar

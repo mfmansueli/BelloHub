@@ -85,7 +85,7 @@ struct RepositoryClientMergeContractTests {
         let seed = try await seeded(flavor)
         let (repository, kept, merged) = (seed.repository, seed.kept, seed.merged)
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         #expect(try await repository.client(id: merged.id) == nil)
         #expect(try await repository.appointments(for: kept.id).count == 2)
@@ -113,7 +113,7 @@ struct RepositoryClientMergeContractTests {
         try await repository.save(bystander)
         try await populate(repository, for: bystander)
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         #expect(try await repository.client(id: bystander.id) != nil)
         #expect(try await repository.appointments(for: bystander.id).count == 1)
@@ -137,7 +137,7 @@ struct RepositoryClientMergeContractTests {
         try await repository.addCorrection(correction)
         let photo = try #require(try await repository.photos(for: merged.id).first)
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         let moved = try #require(try await repository.record(id: record.id))
         #expect(moved.clientID == kept.id)
@@ -157,7 +157,7 @@ struct RepositoryClientMergeContractTests {
         let seed = try await seeded(flavor)
         let (repository, kept, merged) = (seed.repository, seed.kept, seed.merged)
 
-        let result = try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        let result = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         let stored = try #require(try await repository.client(id: kept.id))
         #expect(stored == result)
@@ -189,7 +189,7 @@ struct RepositoryClientMergeContractTests {
         let (repository, kept, merged) = (seed.repository, seed.kept, seed.merged)
         let before = try await repository.registrationLedger()
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         let after = try await repository.registrationLedger()
         #expect(after == before)
@@ -207,13 +207,13 @@ struct RepositoryClientMergeContractTests {
         let (repository, kept, merged) = (seed.repository, seed.kept, seed.merged)
 
         await #expect(throws: VaultRepositoryError.notFound) {
-            try await repository.mergeClient(keeping: kept.id, merging: kept.id)
+            _ = try await repository.mergeClient(keeping: kept.id, merging: kept.id, takingFromMerged: [])
         }
         await #expect(throws: VaultRepositoryError.notFound) {
-            try await repository.mergeClient(keeping: kept.id, merging: UUID())
+            _ = try await repository.mergeClient(keeping: kept.id, merging: UUID(), takingFromMerged: [])
         }
         await #expect(throws: VaultRepositoryError.notFound) {
-            try await repository.mergeClient(keeping: UUID(), merging: merged.id)
+            _ = try await repository.mergeClient(keeping: UUID(), merging: merged.id, takingFromMerged: [])
         }
 
         #expect(try await repository.allClients().count == 2)
@@ -234,7 +234,7 @@ struct RepositoryClientMergeContractTests {
         defer { task.cancel() }
         #expect(await Wait.until { await seen.last == 2 })
 
-        try await repository.mergeClient(keeping: kept.id, merging: merged.id)
+        _ = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [])
 
         #expect(await Wait.until { await seen.last == 1 })
     }

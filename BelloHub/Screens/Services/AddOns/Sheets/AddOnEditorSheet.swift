@@ -23,7 +23,6 @@ struct AddOnEditorSheet: View {
     @State private var draft: AddOnDraft
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: AddOnDraft
-    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: AddOn?
     @Environment(\.dismiss) private var dismiss
@@ -44,12 +43,13 @@ struct AddOnEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     if let message = viewModel.saveErrorMessage {
-                        ErrorNotice(message: message).accessibilityIdentifier("addOnEditor.saveError")
+                        FailureNotice(message: message, retry: save).accessibilityIdentifier("addOnEditor.saveError")
                     }
                     fields
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         showsWith
-                        Text(verbatim: onPage).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        // Spoken without the " · " between the parts (W8 audit).
+                        Text(spoken: onPage, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.updatesFrequently)
                             .accessibilityIdentifier("addOnEditor.onPage")
@@ -60,19 +60,20 @@ struct AddOnEditorSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
-            .environment(\.isOnMist, true)
-            .background { MistBackdrop() }
+            .screenMist()
             .navigationTitle(Text(mode.addOn == nil ? "addOns.editor.addTitle" : "addOns.editor.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
-            .onSubmit { if canSave { save() } }
+            .editorToolbar(
+                hasChanges: draft != initialDraft, canSave: canSave && !isSaving, idPrefix: "addOnEditor",
+                onSave: save
+            )
+            .onSubmit { if draft != initialDraft, canSave { save() } }
             .onAppear { isFocused = mode.addOn == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
         // Its host makes "Add-on saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -106,6 +107,7 @@ struct AddOnEditorSheet: View {
                     .focused($isFocused)
                     .accessibilityIdentifier("addOnEditor.nameField")
                 }
+                .fieldError(nameError, identifier: "addOnEditor.nameError")
                 LabeledFieldRow(label: "addOns.editor.price") {
                     PriceField(
                         text: $draft.priceText, label: "addOns.editor.price",
@@ -113,6 +115,9 @@ struct AddOnEditorSheet: View {
                     )
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
+                .fieldError(
+                    isPriceInvalid ? "services.editor.priceInvalid" : nil, identifier: "addOnEditor.priceError"
+                )
                 LabeledFieldRow(label: "addOns.editor.extraTime") {
                     MenuRow(
                         title: "addOns.editor.extraTime", selection: $draft.minutes, value: extra(draft.minutes),
@@ -125,16 +130,6 @@ struct AddOnEditorSheet: View {
                     .accessibilityIdentifier("addOnEditor.minutesMenu")
                 }
             }
-            if let nameError {
-                Text(nameError).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("addOnEditor.nameError")
-            }
-            if isPriceInvalid {
-                Text("services.editor.priceInvalid").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("addOnEditor.priceError")
-            }
         }
     }
 
@@ -143,23 +138,6 @@ struct AddOnEditorSheet: View {
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("addOnEditor.deleteButton")
             .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel, action: cancel)
-                .accessibilityIdentifier("addOnEditor.cancelButton")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "addOnEditor.discardButton", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
-                .disabled(!canSave || isSaving)
-                .accessibilityIdentifier("addOnEditor.saveButton")
-        }
     }
 
     // MARK: - Rules
@@ -196,10 +174,6 @@ struct AddOnEditorSheet: View {
     }
 
     // MARK: - Actions
-
-    private func cancel() {
-        if draft != initialDraft { asksDiscard = true } else { dismiss() }
-    }
 
     private func save() {
         guard canSave, !isSaving else { return }

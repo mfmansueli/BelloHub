@@ -33,6 +33,9 @@ export function refs(db: Firestore) {
     contacts: () => db.collection(C.contacts),
     devices: (uid: string) => db.collection(C.devices).doc(uid).collection(C.tokens),
     device: (uid: string, id: string) => db.collection(C.devices).doc(uid).collection(C.tokens).doc(id),
+    removedDevice: (uid: string, id: string) => db.collection(C.devices).doc(uid).collection(C.removed).doc(id),
+    keyRequests: () => db.collection(C.keyRequests),
+    keyRequest: (id: string) => db.collection(C.keyRequests).doc(id),
     calendarLock: (uid: string) => db.collection(C.calendarLocks).doc(uid),
     emailCode: (emailHash: string) => db.collection(C.emailCodes).doc(emailHash),
     emailProof: (proofHash: string) => db.collection(C.emailProofs).doc(proofHash),
@@ -44,6 +47,8 @@ export function refs(db: Firestore) {
     lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash),
     formLinks: () => db.collection(C.formLinks),
     formLink: (linkId: string) => db.collection(C.formLinks).doc(linkId),
+    pagePreviews: () => db.collection(C.pagePreviews),
+    pagePreview: (uid: string) => db.collection(C.pagePreviews).doc(uid),
     bookingAttempts: () => db.collection(C.bookingAttempts),
     bookingAttempt: (id: string) => db.collection(C.bookingAttempts).doc(id)
   };

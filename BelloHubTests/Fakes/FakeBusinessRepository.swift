@@ -68,11 +68,6 @@ actor FakeBusinessRepository: BusinessRepository {
         tags.forEach { tagsByID[$0.id] = $0 }
     }
 
-    func deleteTag(id: UUID) throws {
-        try beginWrite()
-        tagsByID[id] = nil
-    }
-
     func deleteTagRemovingFromClients(id: UUID) throws -> Int {
         try beginWrite()
         tagsByID[id] = nil

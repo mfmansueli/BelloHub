@@ -86,15 +86,6 @@ struct VisitLineTests {
         #expect(makeLine().missing.isEmpty)
     }
 
-    @Test("The reaction is written inside how it went, and only after Reaction")
-    func reaction() {
-        #expect(makeLine().entryID(ofField: "reaction") == nil)
-        var draft = TreatmentDraft()
-        draft.result = .reaction
-        #expect(makeLine(draft).entryID(ofField: "reaction") == VisitLine.resultID)
-        #expect(makeLine(draft).total == makeLine().total)
-    }
-
     @Test("Folded fields join the line only once she opens them")
     func folded() {
         let fields = ["a", "b", "c"].map { makeField($0) }
@@ -120,5 +111,12 @@ struct VisitLineTests {
         )
         #expect(pages.current?.name == "Come back in")
         #expect(pages.next == nil)
+    }
+
+    @Test("Come back in leaves the line when she switched it off (D336)")
+    func returnSwitchedOff() {
+        let draft = TreatmentDraft()
+        let line = VisitLine.make(VisitFormSections.split(makeFields(), draft: draft), draft: draft, asksReturn: false)
+        #expect(!line.entries.map(\.id).contains(VisitLine.nextVisitID))
     }
 }

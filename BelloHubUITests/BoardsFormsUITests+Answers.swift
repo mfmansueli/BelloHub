@@ -77,7 +77,8 @@ extension BoardsFormsUITests {
         openAnswer(app)
         app.typeIntoNote("Pele mais sensível. Reforçar o protetor.", identifier: "formReview.note")
         app.tapButton("formReview.finish")
-        XCTAssertTrue(app.alerts.firstMatch.waitToExist(timeout: 10), "the failure is not said")
+        // A failed save is one notice on the page, never a system alert (D275).
+        XCTAssertTrue(app.element("formReview.saveFailed").waitToExist(timeout: 10), "the failure is not said")
         keepScreenshot(app, named: "board-6H")
     }
 

@@ -76,8 +76,8 @@ struct EditAppointmentViewModelTests {
         #expect(LinkVisitChange.change(from: visit, to: stored) == nil, "the booking site hears nothing of the note")
     }
 
-    @Test("A longer service that runs into the next visit is said and cannot be saved")
-    func overlapBlocksSave() async throws {
+    @Test("Decision 9: a longer service that runs into the next visit is said, and her own visit can still be saved")
+    func overlapIsSaidNotBlocking() async throws {
         let store = await AppointmentTestStore()
         let service = Service(name: "Deep Cleansing", durationMinutes: 120)
         await store.repository.save(service)
@@ -88,7 +88,7 @@ struct EditAppointmentViewModelTests {
 
         model.serviceID = service.id
 
-        #expect(model.overlaps.count == 1 && !model.canSave)
+        #expect(model.overlaps.count == 1 && model.canSave)
     }
 
     @Test("A completed visit opens as closed")

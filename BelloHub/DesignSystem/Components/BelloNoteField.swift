@@ -10,7 +10,8 @@ import SwiftUI
 /// and phone numbers; this one exists because a note that scrolls sideways cannot be read back.
 /// `title` is also the field's accessibility label; `showsTitle: false` hides it when the screen already shows the
 /// question above. `isSensitive` turns off autocorrection and autocapitalization, so the keyboard never learns
-/// clinical text.
+/// clinical text. `appearsIn` is the live line under the field (D278, CV-R8) that says where the note is read again
+/// ("Shows in: Before you start, only on 12 Dec"), worded by the caller from its `NotePlace`.
 ///
 /// The prompt is drawn by the field itself, not by `TextField`: a vertical text field cuts its prompt to the lines it
 /// has, so at the accessibility sizes "Allergies, what to check before…" lost its end (RECORD-3). Drawn behind the
@@ -25,6 +26,8 @@ struct BelloNoteField: View {
     var lines = 3...8
     /// Goes on the text field itself: an identifier on the surrounding stack would overwrite its children's.
     var identifier: String?
+    /// Where the note is read again, under the field; nil draws no line.
+    var appearsIn: Text?
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -52,6 +55,14 @@ struct BelloNoteField: View {
                 // the name above) the field had no name for VoiceOver.
                 .accessibilityLabel(title)
                 .accessibilityIdentifier(identifier ?? "")
+            if let appearsIn {
+                appearsIn
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier(identifier.map { "\($0).appearsIn" } ?? "")
+            }
         }
     }
 

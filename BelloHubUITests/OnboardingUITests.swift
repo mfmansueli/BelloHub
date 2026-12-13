@@ -174,7 +174,7 @@ final class OnboardingUITests: XCTestCase {
         app.tapButton("onboarding.ready.continueButton")
 
         app.openSettingsRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.workplaceRow"]
+        let row = app.buttons["bookingSettings.requirements.placeRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(row.label.contains("Rua Augusta"), row.label)
     }
@@ -206,12 +206,10 @@ final class OnboardingUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
-        app.tapButton("more.accountRow")
-        let languageRegion = app.buttons["account.languageRegionRow"]
+        let languageRegion = app.buttons["more.languageRegionRow"]
         XCTAssertTrue(app.scrollUntilExists(languageRegion), "no Language and region row")
         app.bringIntoView(languageRegion)
-        app.tapButton("account.languageRegionRow")
+        app.tapButton("more.languageRegionRow")
         let stored = app.buttons["languageRegion.timeZoneMenu"]
         XCTAssertTrue(app.scrollUntilExists(stored), "no time zone in Language and region")
         XCTAssertTrue(stored.label.contains("Central"), stored.label)
@@ -237,7 +235,7 @@ final class OnboardingUITests: XCTestCase {
         app.tapButton("onboarding.ready.continueButton")
 
         app.openSettingsRow("more.bookingPageRow")
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         let area = app.textFields["workplace.areaField"]
         XCTAssertTrue(area.waitToExist(timeout: 5))
         XCTAssertEqual(area.value as? String, "Zona Sul")

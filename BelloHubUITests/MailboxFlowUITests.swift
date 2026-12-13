@@ -22,20 +22,23 @@ final class MailboxFlowUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testAReactionCheckinNamesHerAndLeadsToTheReactionNote() {
+    /// D281, D312: "I want to talk to you" (the `reaction` code) names her and offers her chat as the one step, with
+    /// no reaction note and no check visit: the client asked to talk, she did not report a skin problem.
+    func testATalkCheckinNamesHerAndOffersHerChat() {
         let app = launch()
         app.openAlertsTab()
         let card = app.element("alerts.mailbox.\(Self.checkinID)")
         XCTAssertTrue(card.waitToExist(timeout: 30), "the check-in did not arrive")
-        let logReaction = app.buttons["alerts.mailbox.\(Self.checkinID).logReaction"]
-        XCTAssertTrue(logReaction.waitToExist(timeout: 15), "the check-in was not matched to Helena's visit")
+        let talk = app.buttons["alerts.mailbox.\(Self.checkinID).talk"]
+        XCTAssertTrue(talk.waitToExist(timeout: 15), "the check-in was not matched to Helena's visit")
         XCTAssertTrue(card.label.contains("Helena"), "the card does not say whose it is")
-        XCTAssertTrue(app.buttons["alerts.mailbox.\(Self.checkinID).bookCheck"].exists)
+        XCTAssertFalse(app.buttons["alerts.mailbox.\(Self.checkinID).logReaction"].exists, "a reaction note to log")
+        XCTAssertFalse(app.buttons["alerts.mailbox.\(Self.checkinID).bookCheck"].exists, "a check visit to book")
 
-        app.bringIntoView(logReaction)
-        logReaction.tap()
+        app.bringIntoView(talk)
+        talk.tap()
 
-        XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
+        XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "her chat did not open")
     }
 
     func testTheCheckinAlertOpensItsCard() {

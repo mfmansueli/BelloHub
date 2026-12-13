@@ -6,15 +6,36 @@
 import SwiftUI
 
 /// "File" (D188 H2.5): an exam, a report or a prescription the client brought or sent on WhatsApp. The paper or file
-/// first (Scan, Photo, File), then "What is it" as chips that change with her profession, the name and the day. It
-/// goes to Documents → Kept → Files, sealed in the vault; the app never reads it. A saved file opens here to be renamed
-/// or deleted. Close asks before throwing changes away.
+/// first (Scan, Photo, File), then "What is it" as a checked list that changes with her profession (CV-DO5, D274),
+/// the name and the day. It goes to Documents → On file, sealed in the vault; the app never reads it. A saved file
+/// opens here, from its detail's Edit, to be renamed or deleted. Save in the corner, Cancel asks before throwing
+/// changes away (D271); a failed save is one notice at the top (D275).
 struct ClientFileSheet: View {
     @Bindable var viewModel: ClientFileViewModel
-    @State private var confirmsDiscard = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        NavigationStack {
+            form
+                .navigationTitle(Text(viewModel.isEditing ? "clientFile.title.edit" : "clientFile.title"))
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSubtitle(Text("clientFile.subtitle"))
+                .editorToolbar(
+                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, idPrefix: "clientFile",
+                    onSave: viewModel.save
+                )
+                .failureNotice(viewModel.errorMessage, identifier: "clientFile.error")
+                .onClientMist(viewModel.clientID)
+        }
+        .toastHost(inPresentation: true)
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .onChange(of: viewModel.didSave) { _, didSave in
+            if didSave { dismiss() }
+        }
+    }
+
+    private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 documentSection
@@ -34,26 +55,7 @@ struct ClientFileSheet: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.lg)
         }
-        .pinnedHeader {
-            SheetHeader(
-                title: viewModel.isEditing ? "clientFile.title.edit" : "clientFile.title",
-                subtitle: "clientFile.subtitle", closeLabel: "common.close", closeIdentifier: "clientFile.closeButton",
-                closeQuestion: DiscardChangesDialog(
-                    isPresented: $confirmsDiscard, identifier: "clientFile.discardButton", onDiscard: { dismiss() }
-                ),
-                onClose: close
-            )
-        }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
-        .onClientMist(viewModel.clientID)
-        .toastHost(inPresentation: true)
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(viewModel.hasChanges)
-        .onChange(of: viewModel.didSave) { _, didSave in
-            if didSave { dismiss() }
-        }
     }
 
     // MARK: - Parts
@@ -89,19 +91,15 @@ struct ClientFileSheet: View {
         }
     }
 
-    /// "What is it": a chip per kind, one at a time; the name field takes anything else.
+    /// "What is it": a checked list, one at a time (D274); the name field takes anything else.
     private var kindChips: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             FieldHeader("clientFile.kind")
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(viewModel.kinds) { kind in
-                    let isOn = viewModel.draft.kindID == kind.id
-                    Button { viewModel.choose(kind) } label: { Text(verbatim: kind.title) }
-                        .buttonStyle(.belloChip(selected: isOn))
-                        .accessibilityAddTraits(isOn ? .isSelected : [])
-                        .accessibilityIdentifier("clientFile.kind.\(kind.id)")
-                }
-            }
+            InlineChoiceList(
+                options: viewModel.kinds, isSelected: { viewModel.draft.kindID == $0.id },
+                title: { Text(verbatim: $0.title) }, identifier: { "clientFile.kind.\($0.id)" },
+                onSelect: { viewModel.choose($0) }
+            )
         }
     }
 
@@ -116,26 +114,5 @@ struct ClientFileSheet: View {
                 .accessibilityIdentifier("clientFile.deleteConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         }
-    }
-
-    private var saveBar: some View {
-        FloatingDock {
-            VStack(spacing: Spacing.sm) {
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message)
-                        .accessibilityAddTraits(.updatesFrequently)
-                        .accessibilityIdentifier("clientFile.error")
-                }
-                Button { viewModel.save() } label: { Text("health.save") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isSaving)
-                    .disabled(!viewModel.canSave && !viewModel.isSaving)
-                    .accessibilityIdentifier("clientFile.saveButton")
-            }
-        }
-    }
-
-    private func close() {
-        if viewModel.hasChanges { confirmsDiscard = true } else { dismiss() }
     }
 }

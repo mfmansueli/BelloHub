@@ -53,11 +53,10 @@ extension PrototypeShotsUITests {
 
     func walkLanguage() {
         walk(Self.more) { screen in
-            screen.settings("more.accountRow")
-            screen.tap("account.languageRegionRow")
+            screen.settings("more.languageRegionRow")
             screen.shot("MA-71", "languageRegion.languageMenu")
             screen.tap("languageRegion.pageLanguagesRow")
-            _ = screen.app.buttons["languageRegion.saveButton"].waitToVanish(timeout: 5)
+            _ = screen.app.buttons["languageRegion.regionRow"].waitToVanish(timeout: 5)
             screen.shot("MA-73", "BackButton")
         }
     }
@@ -69,8 +68,7 @@ extension PrototypeShotsUITests {
             ("languageRegion.currencyMenu", "MA-120"), ("languageRegion.clientTermRow", "MA-124")
         ] {
             walk(Self.more) { screen in
-                screen.settings("more.accountRow")
-                screen.tap("account.languageRegionRow")
+                screen.settings("more.languageRegionRow")
                 screen.waits("languageRegion.languageMenu")
                 screen.tap(row)
                 screen.shot(code, screen.app.collectionViews.firstMatch, named: "the list")

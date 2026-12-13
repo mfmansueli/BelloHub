@@ -102,7 +102,7 @@ What is set and how to read it again (read-only commands; the owner-only steps a
    the same 7 days); if the owner wants one: `firebase firestore:backups:schedules:create --project bello-hub
    --recurrence DAILY --retention 7d` (never a retention above 7 days, or the legal window breaks).
 3. TTL policies come with the indexes file (`ttl: true` on `expiresAt` of `audit`, `bookingAttempts`, `emailCodes`,
-   `emailProofs`, `holds`, `idempotency`, `items`, `lapsedLinks`, `portal`, `rate`, `trustedDevices`, `waitlist`);
+   `emailProofs`, `holds`, `idempotency`, `items`, `lapsedLinks`, `pagePreviews` (D280), `portal`, `rate`, `trustedDevices`, `waitlist`);
    `firebase firestore:indexes --project bello-hub` lists them. Bookings and reschedule requests have no TTL: `cleanupJob`
    (every 10 minutes) deletes them at `purgeAt` (the visit's end plus 7 days, D30), and it also deletes everything the TTL
    policies cover, so a missing policy never breaks a promise.

@@ -14,10 +14,6 @@ struct PriceField: View {
     let prompt: Text
     var isInvalid = false
 
-    init(text: Binding<String>, label: LocalizedStringKey, prompt: LocalizedStringKey, isInvalid: Bool = false) {
-        self.init(text: text, label: Text(label), prompt: .prompt(prompt), isInvalid: isInvalid)
-    }
-
     /// A key for the label and a prompt that is not in the catalog: an amount in her currency ("R$ 0", the price card).
     init(text: Binding<String>, label: LocalizedStringKey, prompt: Text, isInvalid: Bool = false) {
         self.init(text: text, label: Text(label), prompt: prompt, isInvalid: isInvalid)

@@ -95,61 +95,6 @@
    "تصنيف جديد"
   ],
   [
-   "tags.row.count",
-   "Under a tag name: how many people carry it. %lld is the number. Deliberately says people, not the word she uses for clients, so number and gender agreement never depend on her choice of term.",
-   {
-    "one": "%lld person",
-    "other": "%lld people"
-   },
-   {
-    "one": "%lld pessoa",
-    "other": "%lld pessoas"
-   },
-   {
-    "one": "%lld pessoa",
-    "other": "%lld pessoas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld personas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld personas"
-   },
-   {
-    "one": "%lld persona",
-    "other": "%lld persone"
-   },
-   {
-    "one": "%lld personne",
-    "other": "%lld personnes"
-   },
-   {
-    "one": "%lld Person",
-    "other": "%lld Personen"
-   },
-   {
-    "one": "%lld kişi",
-    "other": "%lld kişi"
-   },
-   {
-    "other": "%lld orang"
-   },
-   {
-    "one": "%lld व्यक्ति",
-    "other": "%lld लोग"
-   },
-   {
-    "zero": "لا أحد",
-    "one": "شخص واحد",
-    "two": "شخصان",
-    "few": "%lld أشخاص",
-    "many": "%lld شخصًا",
-    "other": "%lld شخص"
-   }
-  ],
-  [
    "tags.row.hint",
    "VoiceOver hint on a tag row.",
    "Opens the tag to rename, recolor or delete it.",
@@ -201,10 +146,10 @@
    "tags.retry",
    "Button on the tags error notice that reads the list again.",
    "Try again",
-   "Tentar novamente",
    "Tentar de novo",
-   "Reintentar",
-   "Reintentar",
+   "Tentar novamente",
+   "Intentar de nuevo",
+   "Intentar de nuevo",
    "Riprova",
    "Réessayer",
    "Erneut versuchen",
@@ -260,22 +205,6 @@
    "Perubahan tidak bisa disimpan. Periksa penyimpanan iPhone kamu, lalu coba lagi.",
    "बदलाव सहेजा नहीं जा सका। iPhone का स्टोरेज देखें और फिर कोशिश करें।",
    "تعذّر حفظ التغيير. يُرجى التحقق من سعة التخزين في iPhone والمحاولة مرة أخرى."
-  ],
-  [
-   "tags.error.duplicate",
-   "Tag sheet: another tag already has this name.",
-   "You already have a tag with this name.",
-   "Você já tem uma etiqueta com esse nome.",
-   "Já tem uma etiqueta com este nome.",
-   "Ya tienes una etiqueta con este nombre.",
-   "Ya tienes una etiqueta con este nombre.",
-   "Hai già un'etichetta con questo nome.",
-   "Vous avez déjà une étiquette portant ce nom.",
-   "Du hast bereits eine Markierung mit diesem Namen.",
-   "Bu adla bir etiketiniz zaten var.",
-   "Kamu sudah punya label dengan nama ini.",
-   "इस नाम का टैग आपके पास पहले से है।",
-   "لديك تصنيف بهذا الاسم بالفعل."
   ],
   [
    "tags.error.tooLong",
@@ -340,22 +269,6 @@
    "Warna",
    "रंग",
    "اللون"
-  ],
-  [
-   "tags.editor.save",
-   "Primary button of the edit tag sheet.",
-   "Save",
-   "Salvar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Salva",
-   "Enregistrer",
-   "Speichern",
-   "Kaydet",
-   "Simpan",
-   "सहेजें",
-   "حفظ"
   ],
   [
    "tags.editor.delete",
@@ -494,83 +407,67 @@
   ],
   [
    "tag.color.rose",
-   "Name of the rose tag color (choice and VoiceOver).",
-   "Rose",
-   "Rosa",
-   "Rosa",
-   "Rosa",
-   "Rosa",
-   "Rosa",
-   "Rose",
-   "Rosé",
-   "Gül",
-   "Mawar",
-   "गुलाबी",
-   "وردي"
+   "Name of the orange tag color (choice and VoiceOver). The token is still 'rose' (DESIGN.md: the family names kept their tokens; rose is now the orange family), so the name says the color she sees.",
+   "Orange",
+   "Laranja",
+   "Laranja",
+   "Naranja",
+   "Naranja",
+   "Arancione",
+   "Orange",
+   "Orange",
+   "Turuncu",
+   "Oranye",
+   "नारंगी",
+   "برتقالي"
   ],
   [
    "tag.color.sage",
-   "Name of the sage (soft green) tag color.",
-   "Sage",
-   "Verde-sálvia",
-   "Verde-sálvia",
-   "Salvia",
-   "Salvia",
-   "Salvia",
-   "Sauge",
-   "Salbei",
-   "Adaçayı",
-   "Hijau sage",
-   "सेज हरा",
-   "أخضر مريمي"
+   "Name of the green tag color (token 'sage').",
+   "Green",
+   "Verde",
+   "Verde",
+   "Verde",
+   "Verde",
+   "Verde",
+   "Vert",
+   "Grün",
+   "Yeşil",
+   "Hijau",
+   "हरा",
+   "أخضر"
   ],
   [
    "tag.color.peach",
-   "Name of the peach tag color.",
-   "Peach",
-   "Pêssego",
-   "Pêssego",
-   "Durazno",
-   "Melocotón",
-   "Pesca",
-   "Pêche",
-   "Pfirsich",
-   "Şeftali",
-   "Persik",
-   "आड़ू",
-   "خوخي"
+   "Name of the blue-grey tag color (token 'peach', the slate family).",
+   "Blue",
+   "Azul",
+   "Azul",
+   "Azul",
+   "Azul",
+   "Blu",
+   "Bleu",
+   "Blau",
+   "Mavi",
+   "Biru",
+   "नीला",
+   "أزرق"
   ],
   [
    "tag.color.sand",
-   "Name of the sand (warm neutral) tag color.",
-   "Sand",
-   "Areia",
-   "Areia",
-   "Arena",
-   "Arena",
-   "Sabbia",
-   "Sable",
-   "Sand",
-   "Kum",
-   "Pasir",
-   "रेत",
-   "رملي"
-  ],
-  [
-   "recordTemplate.section.yours",
-   "Record fields: section of the fields she added herself.",
-   "Yours",
-   "Seus campos",
-   "Os seus campos",
-   "Tus campos",
-   "Tus campos",
-   "I tuoi campi",
-   "Vos champs",
-   "Deine Felder",
-   "Kendi alanlarınız",
-   "Kolom kamu",
-   "आपके फ़ील्ड",
-   "حقولك"
+   "Name of the light grey tag color (token 'sand', the neutral one).",
+   "Gray",
+   "Cinza",
+   "Cinzento",
+   "Gris",
+   "Gris",
+   "Grigio",
+   "Gris",
+   "Grau",
+   "Gri",
+   "Abu-abu",
+   "ग्रे",
+   "رمادي"
   ],
   [
    "recordTemplate.limit",
@@ -671,18 +568,18 @@
   [
    "recordTemplate.kind.text",
    "How a field is filled: free text.",
-   "Free text",
-   "Texto livre",
-   "Texto livre",
-   "Texto libre",
-   "Texto libre",
-   "Testo libero",
-   "Texte libre",
-   "Freitext",
-   "Serbest metin",
-   "Teks bebas",
-   "खुला पाठ",
-   "نص حر"
+   "Write",
+   "Escrever",
+   "Escrever",
+   "Escribir",
+   "Escribir",
+   "Scrivi",
+   "Écrire",
+   "Schreiben",
+   "Yaz",
+   "Tulis",
+   "लिखें",
+   "كتابة"
   ],
   [
    "recordTemplate.kind.number",

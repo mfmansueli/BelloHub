@@ -35,17 +35,15 @@ struct MoreTab: View {
         case .messages: messagesDestination(for: route)
         case .preferences: preferencesDestination(for: route)
         case .account: accountDestination(for: route)
+        case .devices: devicesDestination(for: route)
         }
     }
 
     @ViewBuilder
     private func businessDestination(for route: MoreRoute) -> some View {
         switch route {
-        case .products: ProductsView()
         case .bookingPage: BookingSettingsView()
-        case .shareLink: ShareLinkScreen()
         case .availability: AvailabilityView()
-        case .credentials: CredentialsView()
         case .team: TeamView()
         default: ServicesView()
         }
@@ -64,8 +62,6 @@ struct MoreTab: View {
         switch route {
         case .recordTemplate: RecordTemplateView(profile: profile, services: vault?.repository)
         case .formTemplates: FormsLibraryView()
-        case .personalization: PersonalizationView()
-        case .savedAnswerList(let list): PersonalizationView(list: list)
         default: TagsView(profile: profile, clients: vault?.repository, merger: vault?.repository)
         }
     }
@@ -77,17 +73,23 @@ struct MoreTab: View {
         case .appearance: AppearanceView()
         case .notifications: NotificationSettingsView()
         case .aiSettings: AISettingsView()
-        case .integrations: IntegrationsView()
+        case .iPhoneCalendar: IPhoneCalendarView()
+        case .languageRegion: LanguageRegionView()
         case .exportAll: ExportAllView()
         case .help: HelpView()
         default: PrivacyView()
         }
     }
 
+    /// K16, K17 (multi-device step 6), under Privacy and security.
+    @ViewBuilder
+    private func devicesDestination(for route: MoreRoute) -> some View {
+        if case .device(let device) = route { DeviceDetailView(device: device) } else { DevicesView() }
+    }
+
     @ViewBuilder
     private func accountDestination(for route: MoreRoute) -> some View {
         switch route {
-        case .languageRegion: LanguageRegionView()
         case .profession: ProfessionEditView(profile: profile, toasts: toasts)
         default: AccountView(onSignOut: onSignOut)
         }

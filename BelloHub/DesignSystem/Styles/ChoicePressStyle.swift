@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The press feedback every choice card shares (`ChoiceCard`, Plan's period tiles): a slight shrink while held (none
-/// with Reduce Motion).
+/// The press feedback the tappable tiles share (Plan's period tiles, the background tiles, the glass icon buttons): a
+/// slight shrink while held (none with Reduce Motion).
 struct ChoicePressStyle: ButtonStyle {
     @Environment(\.motionPolicy) private var policy
 

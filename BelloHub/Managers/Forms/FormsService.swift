@@ -159,10 +159,6 @@ final class FormsService {
         library(for: localization)?.templates ?? []
     }
 
-    func template(_ key: String, localization: AppLocalization) -> FormTemplate? {
-        library(for: localization)?.template(key)
-    }
-
     /// A draft of her own copy of a template (not stored until she saves it in the builder).
     func draft(from template: FormTemplate) -> CustomForm {
         CustomFormRules.copy(of: template.form, templateKey: template.key, now: now())

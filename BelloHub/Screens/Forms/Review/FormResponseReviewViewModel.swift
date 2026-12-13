@@ -306,10 +306,6 @@ final class FormResponseReviewViewModel {
         fieldFailure = nil
     }
 
-    func dismissSaveFailure() {
-        saveFailed = false
-    }
-
     // MARK: - Private
 
     /// A version her other iPhone made may have arrived after the forms were read: without this, Try again could never

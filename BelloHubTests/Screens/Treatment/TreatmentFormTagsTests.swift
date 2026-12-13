@@ -21,16 +21,16 @@ struct TreatmentFormTagsTests {
               "tags": ["No changes", "Isotretinoin"]},
              {"key": "esthetician.skinCondition", "name": "Skin condition", "on": true, "tags": ["Oily", "Dry"]},
              {"key": "esthetician.products", "name": "Products and actives", "on": true, "tags": ["Retinol"]}],
-           "intake": [], "reactionTags": ["None", "Mild redness"], "aftercareTags": ["SPF 50 daily"]},
+           "reactionTags": ["None", "Mild redness"], "aftercareTags": ["SPF 50 daily"]},
           {"id": "lash", "name": "Lash artist", "plural": "lash artists", "tags": [],
            "fields": [{"key": "lash.curl", "name": "Curl", "on": true, "tags": ["C", "D"]}],
-           "intake": [], "reactionTags": ["None", "Watery eyes"], "aftercareTags": ["Keep dry 24 h"]}]}
+           "reactionTags": ["None", "Watery eyes"], "aftercareTags": ["Keep dry 24 h"]}]}
         """
         return try ProfessionCatalog.decode(Data(json.utf8))
     }
 
     private func template(_ fields: [RecordFieldSetting]) -> RecordTemplate {
-        RecordTemplate(fields: fields, intake: [], updatedAt: TestClock.now)
+        RecordTemplate(fields: fields, updatedAt: TestClock.now)
     }
 
     @Test("A written field offers her profession's answers until she saves her own")
@@ -107,5 +107,16 @@ struct TreatmentFormTagsTests {
     func unique() {
         let names = ["None", "none ", "Mild  redness", "Mild redness", ""]
         #expect(OptionNameRules.unique(names) == ["None", "Mild  redness"])
+    }
+
+    @Test("The app's own things she switched off leave the visit form (D336)")
+    func switchedOffThingsLeave() {
+        let template = RecordTemplate(fields: [], switchedOffThings: ["reaction", "aftercare"], updatedAt: Date())
+        let notes = TreatmentFormField(key: TreatmentFormField.notesKey, name: "Notes", input: .text, role: .notes)
+        let fields = TreatmentFormFields.withVisitFields(
+            [notes], aftercareName: "Aftercare", reactionName: "Reaction", reminderName: "Next time",
+            asking: template
+        )
+        #expect(fields.map(\.role) == [.notes, .nextVisitReminder])
     }
 }

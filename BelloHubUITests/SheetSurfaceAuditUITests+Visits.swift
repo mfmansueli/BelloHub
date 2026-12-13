@@ -10,8 +10,6 @@ import XCTest
 /// held to the same rule by `scripts/check-ui-patterns.sh` (rule 9: every presentation through `belloSheet` /
 /// `belloFullScreenCover`).
 extension SheetSurfaceAuditUITests {
-    static let ana = "C0FFEE00-0000-4000-8000-00000000A001"
-
     static let sheets: [SheetSurfaceVisit] =
         importSheets + homeSheets + moreSheets + recordSheets + agendaSheets + otherSheets
 
@@ -143,8 +141,15 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("services.add.addOn")
         },
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
-            app.openSettingsRow("more.productsRow")
-            app.tapAdd(in: "products")
+            // Products live in the products field of What to record (MR-S1, D292).
+            app.openSettingsRow("more.recordFieldsRow")
+            // Products is a field of the visit, the second of What to record's two moments (D187).
+            app.chooseSegment("recordTemplate.tabs", index: 1)
+            let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
+            _ = app.scrollUntilExists(field)
+            field.tap()
+            _ = app.scrollUntilExists(app.buttons["fieldEditor.products.addButton"])
+            app.tapButton("fieldEditor.products.addButton")
         },
         SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
             app.openSettingsRow("more.tagsRow")
@@ -155,29 +160,22 @@ extension SheetSurfaceAuditUITests {
             app.element(withPrefix: "quickReplies.row.").tap()
         },
         SheetSurfaceVisit(name: "credential-editor", kind: .sheet, ready: "credentialEditor.titleField") { app in
-            app.openSettingsRow("more.credentialsRow")
+            // Training is a part of the booking page (MR-BB2).
+            app.openSettingsRow("more.bookingPageRow")
+            _ = app.scrollUntilExists(app.buttons["bookingSettings.trainingRow"])
+            app.tapButton("bookingSettings.trainingRow")
             _ = app.scrollUntilExists(app.buttons["credentials.addButton"])
             app.tapButton("credentials.addButton")
         },
-        SheetSurfaceVisit(name: "credentials-preview", kind: .sheet, ready: "credentialsPreview.doneButton") { app in
-            app.openSettingsRow("more.credentialsRow")
-            _ = app.scrollUntilExists(app.buttons["credentials.previewButton"])
-            app.tapButton("credentials.previewButton")
-        },
         SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
             app.openSettingsRow("more.recordFieldsRow")
-            app.tapButton("recordTemplate.addClientFieldButton")
+            app.tapButton("recordTemplate.addButton")
         },
-        SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
-            app.openSettingsRow("more.personalizationRow")
-            _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
-            app.tapButton("savedAnswers.list.saved.technique")
-            // An empty list offers "New option" in its empty state; a list with answers, "Add" in its header.
-            let add = app.buttons.matching(NSPredicate(
-                format: "identifier IN %@", ["personalization.addButton", "savedAnswers.empty.addButton"]
-            )).firstMatch
-            XCTAssertTrue(add.waitToExist(timeout: 10), "no New option button")
-            add.tap()
+        // D292: a thing's sheet in What to record (its suggestions inside) replaced Saved answers.
+        SheetSurfaceVisit(name: "thing-sheet", kind: .sheet, ready: "fieldEditor.catalogName") { app in
+            app.openSettingsRow("more.recordFieldsRow")
+            _ = app.scrollUntilExists(app.buttons["recordTemplate.field.allergy"])
+            app.tapButton("recordTemplate.field.allergy")
         },
         SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
             app.openSettingsRow("more.privacyRow")
@@ -191,12 +189,12 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("privacy.perClientRow")
         },
         SheetSurfaceVisit(name: "delete-account", kind: .sheet, ready: "deleteAccount.continueButton") { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
         },
         SheetSurfaceVisit(name: "export-all", kind: .sheet, ready: "export.prepareButton") { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
             app.tapButton("deleteAccount.exportButton")
@@ -259,10 +257,10 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "record-correction", kind: .sheet,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"],
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"],
             ready: "recordHistory.correction.form"
         ) { app in
-            app.tapRow("recordHistory.change.\(ana)", expecting: "recordHistory.correction.form")
+            app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         },
         SheetSurfaceVisit(
             name: "client-merge", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
@@ -348,7 +346,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "setup-preview", kind: .cover, reachesEdges: true, ready: "onboarding.about.nameField"
         ) { app in
-            app.openSettingsRow("more.accountRow")
+            app.openSettingsRow("more.profileCard")
             _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
             app.tapButton("account.previewSetupButton")
         },
@@ -358,8 +356,9 @@ extension SheetSurfaceAuditUITests {
             ready: "avatarPhoto.viewer"
         ) { app in
             app.tab(4).tap()
-            app.tapButton("more.profileCard.photo")
-            app.tapButton("more.profileCard.photo.view")
+            app.tapButton("more.profileCard")
+            app.tapButton("account.photo")
+            app.tapButton("account.photo.view")
         }
     ]
 }

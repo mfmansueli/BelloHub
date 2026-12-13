@@ -92,12 +92,6 @@ final class ClientProfileViewModel {
         TreatmentFlowRequest(clientID: clientID, appointmentID: appointment.id, serviceID: appointment.serviceID)
     }
 
-    /// Continues a draft where she left it.
-    func continueRequest(for visit: VisitSummary) -> TreatmentFlowRequest {
-        TreatmentFlowRequest(clientID: clientID, appointmentID: visit.record.appointmentID,
-                             serviceID: visit.record.serviceID, recordID: visit.record.id)
-    }
-
     /// A photo's full image, for a comparison. Only the last few stay in memory.
     func fullPhoto(for photo: Photo) async -> PhotoData? {
         if let cached = fullImages.photo(photo.id) { return cached }

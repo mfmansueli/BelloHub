@@ -71,6 +71,10 @@ struct RemoteBookingRepository: BookingRepository {
         }
     }
 
+    func createPagePreview(_ request: PagePreviewRequest) async throws -> PagePreview {
+        try await perform("createPagePreview", request)
+    }
+
     // MARK: - Mapping
 
     private func perform<Request: Encodable, Response: Decodable>(
@@ -118,10 +122,6 @@ struct RemoteBookingRepository: BookingRepository {
 
     private struct Published: Decodable {
         let updatedAt: Date
-    }
-
-    private struct Acknowledged: Decodable {
-        let ok: Bool
     }
 
     private struct KeyringEntry: Decodable {

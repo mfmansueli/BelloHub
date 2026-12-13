@@ -12,6 +12,7 @@ import { FullState, Seal, SkeletonScreen } from '../../components/Feedback';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessagePro } from '../../components/MessagePro';
 import { useI18n, usePart } from '../../i18n';
+import type { LinkErrorCode } from '../../app/TokenLayout';
 import { deviceTimeZone } from '../../lib/datetime';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { BackToChat } from './BackToChat';
@@ -83,38 +84,49 @@ function AnsweredWhen({ name, answeredAt }: { readonly name: string; readonly an
 }
 
 /**
- * A link she cancelled (or one that never existed) and one past its 30 days. A cancelled link names nobody. An expired
- * one names her public address (P6, W8a), so the page shows who sent it and the way to ask her for a new link on
+ * A link that never existed, one she cancelled and one past its 30 days. An unknown link names nobody. An expired or
+ * cancelled one names her public address (P6, W8a; W8c), so the page shows who sent it and the way to ask her on
  * WhatsApp; without it (an older server, her page taken down) it names nobody either.
  */
-export function LinkGone({ code, slug = null }: { code: 'notFound' | 'expired'; slug?: string | null }): JSX.Element {
+export function LinkGone({ code, slug = null }: { code: LinkErrorCode; slug?: string | null }): JSX.Element {
+  if (code !== 'notFound' && slug !== null) return <EndedWithProfessional end={code} slug={slug} />;
+  return <EndedUnnamed end={code} />;
+}
+
+type NamedEnd = Exclude<LinkErrorCode, 'notFound'>;
+
+/** The end with nobody named: the general words (a cancelled link reads as one that no longer works). */
+function EndedUnnamed({ end }: { readonly end: LinkErrorCode }): JSX.Element {
   const { t } = useI18n();
-  if (code === 'expired' && slug !== null) return <ExpiredWithProfessional slug={slug} />;
-  return code === 'expired' ? (
+  return end === 'expired' ? (
     <FullState title={t('state.expired.title')} text={t('cl10.expired.text')} testId="form-link-expired" />
   ) : (
-    <FullState title={t('cl10.gone.title')} text={t('cl10.gone.text')} testId="form-link-gone" />
+    <FullState title={t('cl10.gone.title')} text={t('cl10.gone.text')} testId={end === 'cancelled' ? 'form-link-cancelled' : 'form-link-gone'} />
   );
 }
 
-/** W8a: the expired link under her name and photo, with "Message {name} on WhatsApp" (or the calm line without a number). */
-function ExpiredWithProfessional({ slug }: { readonly slug: string }): JSX.Element {
-  const { t } = useI18n();
+/** W8a, W8c: the ended link under her name and photo, with "Message {name} on WhatsApp" (or the calm line without a number). */
+function EndedWithProfessional({ end, slug }: { readonly end: NamedEnd; readonly slug: string }): JSX.Element {
   const { state } = useAsync(() => api.getPublicPage(slug), [slug]);
   if (state.status === 'loading') return <SkeletonScreen />;
-  if (state.status !== 'ready') return <FullState title={t('state.expired.title')} text={t('cl10.expired.text')} testId="form-link-expired" />;
-  return <ExpiredNamed professional={state.data} />;
+  if (state.status !== 'ready') return <EndedUnnamed end={end} />;
+  return <EndedNamed end={end} professional={state.data} />;
 }
 
-function ExpiredNamed({ professional }: { readonly professional: ProfessionalLite }): JSX.Element {
+function EndedNamed({ end, professional }: { readonly end: NamedEnd; readonly professional: ProfessionalLite }): JSX.Element {
   const { t } = useI18n();
-  useDocumentTitle(t('state.expired.title'));
+  // W8c: "{name} canceled this request" lives in the lazy `forms` words (the language files are at their budget);
+  // until they arrive, the general "no longer works" line.
+  const forms = usePart('forms');
+  const title = end === 'expired' ? t('state.expired.title') : t('cl10.gone.title');
+  const text = end === 'expired' ? t('cl10.expired.text') : forms !== null ? forms('flink.cancelled', { name: professional.firstName }) : t('cl10.gone.text');
+  useDocumentTitle(title);
   return (
     <Screen top={<Top professional={professional} />} footer>
-      <div class="state" data-testid="form-link-expired">
-        <Title>{t('state.expired.title')}</Title>
-        <p class="lead">{t('cl10.expired.text')}</p>
-        <MessagePro url={whatsAppUrl(professional.whatsappE164, '')} name={professional.firstName} testId="form-link-expired-ask" />
+      <div class="state" data-testid={`form-link-${end}`}>
+        <Title>{title}</Title>
+        <p class="lead">{text}</p>
+        <MessagePro url={whatsAppUrl(professional.whatsappE164, '')} name={professional.firstName} testId={`form-link-${end}-ask`} />
       </div>
     </Screen>
   );

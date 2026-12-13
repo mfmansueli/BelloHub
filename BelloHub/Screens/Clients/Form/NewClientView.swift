@@ -26,6 +26,7 @@ struct NewClientView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
+    @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
 
     init(
         vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
@@ -58,6 +59,8 @@ struct NewClientView: View {
                         onToggle: viewModel.toggleTag, onCreate: createTag,
                         onDeleted: viewModel.tagDeleted
                     )
+                    allergiesList
+                    fieldLines
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         BelloNoteField(
                             title: Text("clientForm.note"), text: $model.draft.importantNote,
@@ -87,6 +90,8 @@ struct NewClientView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
+            // CV-CL3: a failed save stays on the form with what she typed, one notice with Try again.
+            .failureNotice(viewModel.errorMessage, identifier: "newClient.failure") { viewModel.save() }
         }
         // A tag that could not be added, or a plan still missing after the paywall, is said here while it stays open.
         .toastHost(inPresentation: true)
@@ -102,11 +107,6 @@ struct NewClientView: View {
                 showsImport = false
                 onViewClients()
             })
-        }
-        .alert(Text("clientForm.error.title"), isPresented: errorShown) {
-            Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
         }
         .onChange(of: viewModel.finish) { _, finish in
             guard let finish else { return }
@@ -127,8 +127,41 @@ struct NewClientView: View {
         return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").barTitle(in: locale)
     }
 
-    private var errorShown: Binding<Bool> {
-        Binding(get: { viewModel.errorMessage != nil }, set: { if !$0 { viewModel.dismissError() } })
+    /// AL-02 (D301): what she is allergic to, from the first visit on: her allergies list, and a new one typed here
+    /// is used for this client only (What to record keeps the list).
+    private var allergiesList: some View {
+        let saved = options?.names(in: .allergy) ?? []
+        let chosen = viewModel.draft.allergies
+        return OptionCheckList(
+            title: Text(KnowledgeSection.allergies.title), options: OptionNameRules.unique(saved + chosen),
+            isSelected: { OptionNameRules.match($0, in: chosen) != nil },
+            identifier: { "newClient.allergy.\($0)" }, onTap: viewModel.toggleAllergy,
+            newOption: OptionCheckList.NewOption(
+                sheetTitle: Text(KnowledgeSection.allergies.title), existing: saved,
+                identifier: "newClient.allergies.addOption"
+            ) { name, _ in viewModel.toggleAllergy(name) }
+        )
+        .task { await options?.loadIfNeeded() }
+    }
+
+    /// Decision 4 (D336): her What to record lines about the client, each answered the way About answers it.
+    @ViewBuilder
+    private var fieldLines: some View {
+        let rows = viewModel.fieldLines(template: profile.template, professions: profile.profile?.professions ?? [])
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                SectionHeader(title: Text(RecordFieldPlace.client.title))
+                ForEach(rows) { row in
+                    TreatmentFieldInput(
+                        field: ClientFieldRows.formField(for: row),
+                        value: Binding(get: { viewModel.answer(for: row) }, set: { viewModel.setAnswer($0, for: row) }),
+                        idPrefix: "newClient"
+                    )
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("newClient.fieldLines")
+        }
     }
 
     private var saveBar: some View {

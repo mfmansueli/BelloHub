@@ -5,12 +5,6 @@
 
 import Foundation
 
-/// Why a manual visit saved on the phone still needs attention before it appears on the booking site.
-enum ManualBookingSyncIssue: String, Codable, Hashable, Sendable {
-    case conflict
-    case failed
-}
-
 /// A visit in the calendar. The time, status and names are in the clear (lists, notifications and conflict
 /// detection need them); `privateNote` is encrypted at rest.
 struct Appointment: Identifiable, Hashable, Codable, Sendable {
@@ -66,6 +60,10 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
 
     // Encrypted at rest.
     var privateNote: String?
+    /// D278 (client-and-visit decision 8): `privateNote` came from the client's own note on the booking page, kept
+    /// when she accepted the request, and reads "written by the client". Nil or false: she wrote it. Encrypted at rest
+    /// with the note. Track D sets it on the accept path in Alerts.
+    var noteByClient: Bool?
     /// Why she cancelled, in her words (WORK-09). Hers only, never sent; encrypted at rest. Nil in older visits.
     var cancellationReason: String?
     /// D116: a home visit booked through her link (she goes to the client), mirrored from the booking. Encrypted at
@@ -77,6 +75,9 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
 
     /// D116: she goes to the client for this visit.
     var isHomeVisit: Bool { atClientHome == true }
+
+    /// D278: the note reads "written by the client".
+    var isNoteByClient: Bool { noteByClient == true && privateNote != nil }
 
     init(
         id: UUID = UUID(),
@@ -112,6 +113,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         createdAt: Date,
         updatedAt: Date? = nil,
         privateNote: String? = nil,
+        noteByClient: Bool? = nil,
         atClientHome: Bool? = nil,
         visitAddress: VisitAddress? = nil
     ) {
@@ -148,6 +150,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
         self.privateNote = privateNote
+        self.noteByClient = noteByClient
         self.atClientHome = atClientHome
         self.visitAddress = visitAddress
     }

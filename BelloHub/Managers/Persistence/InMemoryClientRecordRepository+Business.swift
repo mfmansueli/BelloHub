@@ -34,11 +34,6 @@ extension InMemoryClientRecordRepository {
         changes.notify()
     }
 
-    func deleteTag(id: UUID) {
-        tagsByID[id] = nil
-        changes.notify()
-    }
-
     func deleteTagRemovingFromClients(id: UUID) -> Int {
         var removed = 0
         for var client in clientsByID.values where client.tagIDs.contains(id) {

@@ -12,11 +12,6 @@ extension PublishingService {
     /// Writes the address the server holds into her booking setup (D205): the address, then the business time zone.
     typealias AddressAdopter = @MainActor (_ slug: String, _ timeZoneID: String) async throws -> Void
 
-    /// Publishes her page now and keeps it published. Fire-and-forget for buttons.
-    func goOnline() {
-        Task { await goOnlineAsync() }
-    }
-
     func goOnlineAsync() async {
         guard let userID else { return }
         wantsOnline = true

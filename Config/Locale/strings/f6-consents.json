@@ -15,38 +15,6 @@
  ],
  "strings": [
   [
-   "consent.signedBy.guardian",
-   "Line on a consent signed by link for someone under 18. %1$@ the guardian's full name, %2$@ how they are related (Mother, Father, Other guardian).",
-   "Signed by the guardian: %1$@ (%2$@)",
-   "Assinado pelo responsável: %1$@ (%2$@)",
-   "Assinado pelo encarregado de educação: %1$@ (%2$@)",
-   "Firmado por el tutor: %1$@ (%2$@)",
-   "Firmado por el tutor: %1$@ (%2$@)",
-   "Firmato dal tutore: %1$@ (%2$@)",
-   "Signé par le tuteur : %1$@ (%2$@)",
-   "Unterschrieben von der sorgeberechtigten Person: %1$@ (%2$@)",
-   "Veli imzaladı: %1$@ (%2$@)",
-   "Ditandatangani wali: %1$@ (%2$@)",
-   "अभिभावक ने हस्ताक्षर किए: %1$@ (%2$@)",
-   "وقّعها ولي الأمر: %1$@ (%2$@)"
-  ],
-  [
-   "consent.signedBy.link",
-   "Line on a consent the client signed by link herself. %@ her full name as she typed it.",
-   "Signed by link: %@",
-   "Assinado por link: %@",
-   "Assinado por link: %@",
-   "Firmado por enlace: %@",
-   "Firmado por enlace: %@",
-   "Firmato tramite link: %@",
-   "Signé par lien : %@",
-   "Per Link unterschrieben: %@",
-   "Bağlantıyla imzalayan: %@",
-   "Ditandatangani lewat tautan: %@",
-   "लिंक से हस्ताक्षर: %@",
-   "وُقّعت عبر رابط: %@"
-  ],
-  [
    "consentCopy.agreed",
    "Line on the signed copy: the client ticked the agreement box.",
    "Ticked “I have read and agree”",

@@ -65,13 +65,14 @@ struct LabelValueLayout: Layout {
             placeSideBySide(in: bounds, naturals: naturals, subviews: subviews)
             return
         }
+        // Each child is placed with the width it was measured at, not its own measured width: laid out in exactly
+        // the width of its longest line, a text can round past it and wrap or cut its last word (see `FlowLayout`).
+        // A text still takes only the width it needs, so the stack starts at the same edge either way.
+        let proposal = ProposedViewSize(width: bounds.width, height: nil)
         var top = bounds.minY
         for subview in subviews {
-            let proposal = ProposedViewSize(width: bounds.width, height: nil)
             let size = subview.sizeThatFits(proposal)
-            subview.place(
-                at: CGPoint(x: bounds.minX, y: top), proposal: ProposedViewSize(width: size.width, height: nil)
-            )
+            subview.place(at: CGPoint(x: bounds.minX, y: top), proposal: proposal)
             top += size.height + lineSpacing
         }
     }

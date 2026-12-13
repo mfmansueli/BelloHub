@@ -19,9 +19,4 @@ enum UnreadPulse {
     static func totalDuration(policy: MotionPolicy) -> Double {
         Double(pulses(policy: policy)) * Motion.Duration.dotPulse
     }
-
-    /// Whether the ring is still beating `elapsed` seconds after the dot appeared.
-    static func isPulsing(elapsed: TimeInterval, policy: MotionPolicy) -> Bool {
-        elapsed >= 0 && elapsed < totalDuration(policy: policy)
-    }
 }

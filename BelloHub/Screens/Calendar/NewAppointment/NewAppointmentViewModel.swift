@@ -5,7 +5,8 @@ import Foundation
 import Observation
 
 /// New appointment state: choices, schedule warnings and booking through `AppointmentService`.
-/// Occupied times cannot be booked; other warnings remain her decision.
+/// No warning blocks the booking (decision 9, D317): an overlap, a block or a time outside her hours is a line she
+/// reads, and Book books.
 @MainActor
 @Observable
 final class NewAppointmentViewModel {
@@ -25,6 +26,11 @@ final class NewAppointmentViewModel {
     var sessionPlanID: UUID?
     /// The client's running plans; empty hides "Part of a plan".
     var planChoices: [SessionPlanChoice] = []
+    /// The note for this visit (decision 6, D318): hers only, encrypted with the visit, read in Before you start on the
+    /// day. Empty stores nothing.
+    var note = ""
+    /// She tapped Book with something missing: the missing parts say so in place (CV-NA3). The button never dims.
+    private(set) var showsMissing = false
 
     // MARK: - What the screen shows
     private(set) var clients: [Client] = []
@@ -136,16 +142,6 @@ final class NewAppointmentViewModel {
         ))
     }
 
-    /// A warning about the time itself: the primary action changes to "Book anyway" or "Choose another time".
-    var hasScheduleConflict: Bool { warnings.contains { $0.isScheduleConflict } }
-
-    var hasOccupiedTime: Bool { warnings.contains { $0.preventsBooking } }
-
-    var canBook: Bool {
-        clientID != nil && selectedService != nil && !needsOptions && start != nil && !exceedsMaximumDuration
-            && !hasOccupiedTime && !isSaving
-    }
-
     // MARK: - Loading
     /// Entry point for appearing and retrying; `loadAsync()` is what tests await.
     func load() {
@@ -186,6 +182,18 @@ final class NewAppointmentViewModel {
     }
 
     // MARK: - Booking
+    /// The corner Book (decision 2): books, or, with something missing, says what in place and returns it so the screen
+    /// scrolls there.
+    @discardableResult
+    func book() -> NewAppointmentMissing? {
+        if let missing {
+            showsMissing = true
+            return missing
+        }
+        Task { await bookAsync() }
+        return nil
+    }
+
     /// Books the visit. Returns true when it is stored.
     @discardableResult
     func bookAsync() async -> Bool {
@@ -194,16 +202,12 @@ final class NewAppointmentViewModel {
         saveErrorMessage = nil
         defer { isSaving = false }
         await refreshContext()
-        guard !hasOccupiedTime else {
-            saveErrorMessage = String(interface: LocalizedStringResource("newAppointment.chooseAnother"))
-            return false
-        }
         let linked = AppointmentBuilder.visitToCheck(among: context.clientAppointments, before: start)
         let appointment = AppointmentBuilder.appointment(
             from: AppointmentBuilder.Choice(
                 clientID: clientID, service: service, visitType: visitType, addOns: chosenAddOns,
                 guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id,
-                sessionPlanID: chosenPlanID, options: chosenOptions
+                sessionPlanID: chosenPlanID, options: chosenOptions, note: note
             ),
             now: now()
         )
@@ -231,14 +235,10 @@ final class NewAppointmentViewModel {
             let bookingID = appointment.id.uuidString.lowercased()
             try? await appointmentService.linkManualBooking(id: appointment.id, bookingID: bookingID)
         } catch BookingRepositoryError.conflict {
-            do {
-                try await appointmentService.discardUnlinkedManualBooking(id: appointment.id)
-            } catch {
-                saveErrorMessage = String(interface: LocalizedStringResource("newAppointment.error.save"))
-                return false
-            }
-            saveErrorMessage = String(interface: LocalizedStringResource("newAppointment.chooseAnother"))
-            return false
+            // Decision 9 (D317): her page holds that time for another booking or a block, but the visit is hers to
+            // keep. It stays on her calendar; the appointment says the time is taken online and offers to move it.
+            try? await appointmentService.markManualBookingIssue(id: appointment.id, issue: .conflict)
+            pageRegistration = .failed
         } catch BookingRepositoryError.unreachable, BookingRepositoryError.busy {
             clientLinks.retryManualBooking(id: appointment.id, timeZoneID: timeZoneID, locale: appLocale.rawValue)
             pageRegistration = .waiting

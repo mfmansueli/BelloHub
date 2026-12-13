@@ -78,7 +78,7 @@ struct PaletteContrastTests {
         text("fieldBorder on bg", Palette.fieldBorder, on: Palette.bg, minimum: 3),
         text("fieldBorder on surface", Palette.fieldBorder, on: Palette.surface, minimum: 3),
         text("fieldBorder on sunken (input fill)", Palette.fieldBorder, on: Palette.sunken, minimum: 3),
-        // The "No price" chip's edge (`ValueMissingChip`), on every surface a row sits on.
+        // The "No price" chip's edge (`StatusChip.valueMissing`), on every surface a row sits on.
         text("amberEdge (chip edge) on bg", Palette.amberEdge, on: Palette.bg, minimum: 3),
         text("amberEdge on surface", Palette.amberEdge, on: Palette.surface, minimum: 3),
         text("amberEdge on sunken", Palette.amberEdge, on: Palette.sunken, minimum: 3),

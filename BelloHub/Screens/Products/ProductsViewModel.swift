@@ -38,9 +38,6 @@ final class ProductsViewModel {
     /// Whether the list is empty and nothing is wrong: the screen shows its empty state with the next action.
     var showsEmptyState: Bool { hasLoaded && errorMessage == nil && products.isEmpty }
 
-    /// Whether to draw placeholder rows: the first read is running and there is nothing to show yet.
-    var showsSkeleton: Bool { isLoading && !hasLoaded && products.isEmpty }
-
     func draft(for product: Product?) -> ProductDraft {
         product.map(ProductDraft.init) ?? ProductDraft()
     }
@@ -50,11 +47,6 @@ final class ProductsViewModel {
     }
 
     // MARK: - Loading
-
-    /// Entry point for appearing and retrying; `loadAsync()` is what `.refreshable` awaits.
-    func load() {
-        Task { await loadAsync() }
-    }
 
     func loadAsync() async {
         guard !isLoading else { return }

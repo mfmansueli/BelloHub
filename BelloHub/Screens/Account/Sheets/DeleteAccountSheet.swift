@@ -11,7 +11,6 @@ import SwiftUI
 struct DeleteAccountSheet: View {
     @Bindable var viewModel: AccountViewModel
 
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     /// Optional so previews without a store still build; the app always provides one.
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?

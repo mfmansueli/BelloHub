@@ -31,16 +31,6 @@ struct FormReviewRulesTests {
 
     // MARK: - Previous compatible answer
 
-    @Test func comparesWithTheNewestEarlierAnswerOfTheSameClientAndForm() {
-        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
-        let older = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-86_400 * 60))
-        let newer = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-86_400 * 10))
-        let found = FormReviewRules.previousCompatible(
-            of: current, form: form, among: [older, current, newer], version: versions([form])
-        )
-        #expect(found?.response.id == newer.id)
-    }
-
     @Test("Compare with offers every earlier answer that can be compared, the newest first")
     func comparableAnswers() {
         let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
@@ -59,33 +49,6 @@ struct FormReviewRulesTests {
         let first = makeAnswer(reviewedAnswers), second = makeAnswer(earlierAnswers, clientID: makeID(501))
         #expect(FormReviewRules.next(after: first.id, among: [first, second])?.id == second.id)
         #expect(FormReviewRules.next(after: first.id, among: [first]) == nil)
-    }
-
-    @Test func neverComparesWithAnotherClientAnotherFormOrALaterAnswer() {
-        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
-        let otherClient = makeAnswer(
-            earlierAnswers, clientID: makeID(501), submittedAt: formsNow.addingTimeInterval(-60)
-        )
-        let otherForm = makeAnswer(earlierAnswers, formID: makeID(2), submittedAt: formsNow.addingTimeInterval(-60))
-        let later = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(60))
-        let found = FormReviewRules.previousCompatible(
-            of: current, form: form, among: [otherClient, otherForm, later], version: versions([form])
-        )
-        #expect(found == nil)
-    }
-
-    @Test func skipsAnEarlierAnswerWhoseVersionIsNotOnThisIPhone() {
-        let current = makeAnswer(reviewedAnswers, version: 2, submittedAt: formsNow)
-        let missing = makeAnswer(earlierAnswers, version: 3, submittedAt: formsNow.addingTimeInterval(-60))
-        let kept = makeAnswer(earlierAnswers, version: 1, submittedAt: formsNow.addingTimeInterval(-120))
-        let found = FormReviewRules.previousCompatible(
-            of: current, form: makeSkinFormV2(), among: [missing, kept], version: versions([form, makeSkinFormV2()])
-        )
-        #expect(found?.response.id == kept.id)
-        #expect(FormReviewRules.skipsMissingVersion(
-            of: current, compared: kept, among: [missing, kept], version: versions([form, makeSkinFormV2()])
-        ))
-        #expect(found?.form.version == 1)
     }
 
     // MARK: - Finishing

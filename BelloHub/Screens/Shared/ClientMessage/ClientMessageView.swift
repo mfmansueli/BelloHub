@@ -14,7 +14,6 @@ struct ClientMessageView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var setup
     @Environment(MessageService.self) private var messages
-    @Environment(ClientLinkService.self) private var links: ClientLinkService?
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
 
     init(request: ClientMessageRequest) {
@@ -24,7 +23,7 @@ struct ClientMessageView: View {
     var body: some View {
         ClientMessageContentView(
             request: request, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages, links: links, onlineBooking: inbox
+            messages: messages, onlineBooking: inbox
         )
     }
 }

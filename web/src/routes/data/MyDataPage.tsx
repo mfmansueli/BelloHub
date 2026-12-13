@@ -114,6 +114,11 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
     { icon: 'image', title: t('cl7.photos'), sub: t('cl7.photosSub', { name: pro.firstName }) },
   ];
 
+  const requests: readonly { kind: Request; icon: IconName; title: string; sent: string }[] = [
+    { kind: 'copy', icon: 'doc', title: t('cl7.copy', { name: pro.firstName }), sent: t('cl7.sentCopy', { name: pro.firstName }) },
+    { kind: 'delete', icon: 'trash', title: t('cl7.delete', { name: pro.firstName }), sent: t('cl7.sentDelete', { name: pro.firstName }) },
+  ];
+
   const close = (): void => {
     setOpen(null);
     setWritten(false);
@@ -148,15 +153,29 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
         </div>
       </section>
 
-      <div class="stack-sm">
-        <Button variant="secondary" disabled={sent.has('copy')} onClick={() => { setOpen('copy'); }} testId="ask-copy">
-          <Icon name="download" />
-          {sent.has('copy') ? t('cl7.sentCopy', { name: pro.firstName }) : t('cl7.copy', { name: pro.firstName })}
-        </Button>
-        <Button variant="destructive" disabled={sent.has('delete')} onClick={() => { setOpen('delete'); }} testId="ask-delete">
-          {sent.has('delete') ? t('cl7.sentDelete', { name: pro.firstName }) : t('cl7.delete', { name: pro.firstName })}
-        </Button>
-      </div>
+      {/* CV-LK2 (D282): two requests, each saying who receives it. A copy is asked for, never downloaded here: what she
+          keeps lives on her iPhone, so the page can only pass the request on. */}
+      <ul class="card card-flush list">
+        {requests.map((row) => (
+          <li key={row.kind}>
+            <button
+              type="button"
+              class={`list-row${row.kind === 'delete' ? ' row-danger' : ''}`}
+              disabled={sent.has(row.kind)}
+              aria-haspopup="dialog"
+              onClick={() => { setOpen(row.kind); }}
+              data-testid={row.kind === 'copy' ? 'ask-copy' : 'ask-delete'}
+            >
+              <Icon name={row.icon} />
+              <span class="grow">
+                <b>{sent.has(row.kind) ? row.sent : row.title}</b>
+                {sent.has(row.kind) ? null : <span class="sub">{t('cl7.requestSub', { name: pro.firstName })}</span>}
+              </span>
+              {sent.has(row.kind) ? <Icon name="check" /> : <Icon name="chevron" class="icon-quiet" />}
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <details class="well">
         <summary class="strong">{t('cl7.how')}</summary>
@@ -168,7 +187,7 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
       <p class="well well-icon">
         <Icon name="lock" />
         <span>
-          {t('cl7.sealed', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr(context.inboxKey.keyId) })}</span>
+          {t('cl7.healthSealed', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr(context.inboxKey.keyId) })}</span>
         </span>
       </p>
       <LinkButton to={manageRoute(token)} variant="tertiary">{t('cl4.back')}</LinkButton>
@@ -282,6 +301,10 @@ function RequestSheet({ kind, token, context, onWritten, onClose, onSent }: Shee
         }}
       >
         <p class="lead">{kind === 'delete' ? t('cl7.form.text.delete', { name: pro.firstName }) : t('cl7.form.text.copy', { name: pro.firstName })}</p>
+        <p class="meta well-icon" data-testid="request-sealed">
+          <Icon name="lock" />
+          <span>{t('cl7.sealed', { name: pro.firstName })}</span>
+        </p>
         <TextField label={t('cl7.form.name')} value={name} onInput={setName} sensitive error={errors.name} testId="request-name" />
         <PhoneField label={t('cl7.form.phone')} value={phone} onChange={setPhone} suggested={pro.regionCode} error={errors.phone} testId="request-phone" />
         <TextArea label={t('cl7.form.note')} optional value={note} onInput={setNote} sensitive maxLength={500} rows={3} testId="request-note" />

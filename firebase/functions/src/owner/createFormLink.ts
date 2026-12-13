@@ -45,7 +45,8 @@ export const createFormLink = defineUseCase({
       const reader = txReader(tx);
       const existing = dataOf<FormLinkDoc>(await reader.doc(ref));
       if (existing) {
-        if (!isSameFormLink(existing, uid, input.form, input.consent)) throw new AppError('CONFLICT');
+        // A cancelled link never comes back under its id (the app never reuses one; a late retry gets no dead URL).
+        if (existing.cancelledAt !== undefined || !isSameFormLink(existing, uid, input.form, input.consent)) throw new AppError('CONFLICT');
         return { expiresAt: ms(existing.expiresAt), reused: true };
       }
       const account = dataOf<AccountDoc>(await reader.doc(r.account(uid)));

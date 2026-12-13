@@ -118,8 +118,6 @@ final class FormBuilderViewModel {
     var createsVersion: Bool {
         stored.map { CustomFormRules.editCreatesVersion($0, to: draft, basedOn: baseVersion ?? 0) } ?? false
     }
-    /// A saved form already sent: the note on top says what saving does to what is out there.
-    var isUsed: Bool { stored?.isUsed ?? false }
     var nextVersion: Int { (stored?.version ?? 0) + 1 }
     /// Nil when the answers could not be counted.
     var responseCount: Int? { responses?.count(for: draft.formID) }

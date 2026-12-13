@@ -26,7 +26,6 @@ struct CancelNoticeTests {
         let result = notice(by: .professional, hoursBefore: hours)
 
         #expect(result == .byProfessional)
-        #expect(!result.isLate && !result.countsAgainstClient)
     }
 
     @Test("A client who cancels at the edge of the free window is in time; one minute later she is late")
@@ -42,10 +41,10 @@ struct CancelNoticeTests {
         var off = counting
         off.isOn = false
 
-        #expect(notice(by: .client, hoursBefore: 2, noShow: counting).countsAgainstClient)
-        #expect(!notice(by: .client, hoursBefore: 2, noShow: .standard).countsAgainstClient)
-        #expect(!notice(by: .client, hoursBefore: 2, noShow: off).countsAgainstClient)
-        #expect(notice(by: .client, hoursBefore: 2, noShow: off).isLate)
+        #expect(notice(by: .client, hoursBefore: 2, noShow: counting) == .clientLate(freeWindowHours: 24, counts: true))
+        let standard = notice(by: .client, hoursBefore: 2, noShow: .standard)
+        #expect(standard == .clientLate(freeWindowHours: 24, counts: false))
+        #expect(notice(by: .client, hoursBefore: 2, noShow: off) == .clientLate(freeWindowHours: 24, counts: false))
     }
 
     @Test("The window follows the policy of the visit, not a fixed 24 hours")

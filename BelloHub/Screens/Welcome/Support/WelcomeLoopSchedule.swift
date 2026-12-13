@@ -11,7 +11,7 @@ import Foundation
 enum WelcomeLoopSchedule {
     /// Seconds of one loop at its own speed.
     static let length = 15.0
-    /// The owner's speed (canvas default 0.7x): the loop's 15 s take `realLength` seconds on screen.
+    /// The owner's speed (canvas default 0.7x): the loop's 15 s take `length / speed` seconds on screen.
     static let speed = 0.7
     /// Where the beats start, and the loop's end.
     static let boundaries: [Double] = [0, 2.5, 5, 7.5, 10.5, 13, 15]
@@ -22,9 +22,6 @@ enum WelcomeLoopSchedule {
     /// How often the stills check whether the next one is due.
     static let stillCheck = 0.25
 
-    /// Real seconds of one round at `speed`.
-    static var realLength: Double { length / speed }
-
     /// The loop's time after `elapsed` real seconds of playing at `speed`, from `start`.
     static func loopTime(elapsed: Double, from start: Double = 0, speed: Double = speed) -> Double {
         WelcomeLoopTrack.wrapped(start + elapsed * speed, length: length)
@@ -34,15 +31,6 @@ enum WelcomeLoopSchedule {
     static func beat(at time: Double) -> WelcomeLoopBeat {
         let moment = WelcomeLoopTrack.wrapped(time, length: length)
         return WelcomeLoopBeat.allCases.last { $0.start <= moment } ?? .booking
-    }
-
-    /// The beat whose caption is on screen at `time`: each caption comes in a moment before its beat (so its words
-    /// rise with the action) and the first comes back over the last half second, where the record folds into the
-    /// agenda.
-    static func captionBeat(at time: Double) -> WelcomeLoopBeat {
-        let moment = WelcomeLoopTrack.wrapped(time, length: length)
-        if moment >= WelcomeLoopCaptionMotion.firstReturn { return .booking }
-        return WelcomeLoopBeat.allCases.last { WelcomeLoopCaptionMotion.arrival(of: $0) <= moment } ?? .booking
     }
 
     /// The still shown at `time` with Reduce Motion: each beat's still holds for its whole beat.

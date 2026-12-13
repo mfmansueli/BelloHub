@@ -39,7 +39,7 @@ struct VaultUpgradeTests {
         {"fields":[{"archivedOptions":["Very dry"],"customName":"Skin type","isOn":true,"isRequired":false,\
         "key":"custom-skin","kind":"choice","options":["Dry","Mixed"],"place":"client","profession":"esthetician",\
         "replacesCatalogAnswers":false,"serviceIDs":[],"showsInImportant":true}],\
-        "id":"\(RecordTemplate.singletonID.uuidString)","intake":[],"updatedAt":800000000}
+        "id":"\(RecordTemplate.singletonID.uuidString)","updatedAt":800000000}
         """
     }
 

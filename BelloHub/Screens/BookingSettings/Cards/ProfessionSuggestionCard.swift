@@ -42,7 +42,7 @@ struct ProfessionSuggestionCard: View {
     private var title: Text {
         guard let professionName else { return Text("bookingSettings.suggestion.titleGeneric") }
         return Text(spoken: LocalizedStringResource(
-            "bookingSettings.suggestion.title", defaultValue: "Suggested for: \(professionName)"
+            "bookingSettings.suggested.header", defaultValue: "Suggested for \(professionName)"
         ), locale: locale)
     }
 

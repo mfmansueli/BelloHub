@@ -56,17 +56,20 @@ struct VisitResultPanel: View {
             title: Text("visitForm.reaction.what"), value: lines.isEmpty ? nil : viewModel.formatters.list(lines),
             isExpanded: isOpen(.what), identifier: "visitForm.reaction.whatRow"
         ) {
-            TreatmentFieldInput(
-                field: field,
-                value: Binding(
-                    get: { viewModel.draft.value(for: field.key) }, set: { viewModel.set($0, for: field.key) }
-                ),
-                textSuggestions: viewModel.quickTags(for: field),
-                onAddOption: { viewModel.addTag($0, save: $1, field: field) },
-                onRemoveOption: { viewModel.removeTag($0, field: field) },
-                editing: TreatmentOptionEditing(form: viewModel, field: field), showsTitle: false,
-                onWrite: { onWrite(field) }
-            )
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                TreatmentFieldInput(
+                    field: field,
+                    value: Binding(
+                        get: { viewModel.draft.value(for: field.key) }, set: { viewModel.set($0, for: field.key) }
+                    ),
+                    textSuggestions: viewModel.quickTags(for: field),
+                    onAddOption: { viewModel.addTag($0, save: $1, field: field) },
+                    onRemoveOption: { viewModel.removeTag($0, field: field) },
+                    editing: TreatmentOptionEditing(form: viewModel, field: field), showsTitle: false,
+                    onWrite: { onWrite(field) }
+                )
+                SaveToSuggestionsLink(viewModel: viewModel, field: field)
+            }
         }
     }
 

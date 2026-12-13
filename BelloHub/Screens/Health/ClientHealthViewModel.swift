@@ -11,7 +11,7 @@ import Observation
 /// The app keeps a record of each paper (label, date, a photo or file of it); it asks no questions itself. It loads
 /// from the vault, derives what the screens show with the pure rules, and owns the two sheets (a patch test, a form or
 /// consent record) so their lifetime is the screen's. The record's Documents uses it for the papers, the sheets and
-/// the review rule; the health form answer page (`HealthFormAnswerView`, D173) uses it for one form's answers; the
+/// the review rule; the health form answer page (`HealthAnswerPage`, D173) uses it for one form's answers; the
 /// pre-visit line uses it to open a sheet (`HealthStartSheets`). It used to back the "Health and consents" folder,
 /// which D173 removed.
 @MainActor
@@ -162,9 +162,6 @@ final class ClientHealthViewModel {
     /// The papers kept in the "Health forms" folder (D60), newest first.
     var healthForms: [ConsentRecord] { consents.filter { $0.kind == .healthForm } }
 
-    /// Every other signed paper: treatment, photos, guardian, her own.
-    var otherConsents: [ConsentRecord] { consents.filter { $0.kind != .healthForm } }
-
     /// "Next review on": counted from the last time she gave her health history, on paper or in the app before D60.
     /// Nil until there is a dated one.
     var reviewStatus: HealthReviewStatus? {
@@ -189,7 +186,12 @@ final class ClientHealthViewModel {
 
     /// The rows of the shown form, read against the questions of the version it was signed on.
     var answerRows: [HealthAnswerSummary.Row] {
-        guard let form = shownForm, let catalog else { return [] }
+        shownForm.map(rows(of:)) ?? []
+    }
+
+    /// The rows of one form, read against the questions of the version it was signed on.
+    func rows(of form: HealthForm) -> [HealthAnswerSummary.Row] {
+        guard let catalog else { return [] }
         let template = HealthFormTemplateRules.template(forVersion: form.formVersion, in: templates)
         let labels = HealthAnswerSummary.Labels(
             yes: text("health.answer.yes"), no: text("health.answer.no"), none: text("health.answer.none"),
@@ -203,6 +205,22 @@ final class ClientHealthViewModel {
 
     private func text(_ key: LocalizedStringResource) -> String {
         String(localized: key.localized(in: locale))
+    }
+
+    /// "Keep on record" from the answer (CV-RE3): the form's allergies join the record's, written once the vault takes
+    /// them. False when it did not; what she saw stays as it was.
+    func keepAllergies() async -> Bool {
+        guard let repository, var client else { return false }
+        let added = allergiesToKeep
+        guard !added.isEmpty else { return true }
+        client.allergies += added
+        do {
+            _ = try await repository.save(client)
+        } catch {
+            return false
+        }
+        self.client = client
+        return true
     }
 
     // MARK: - Sheets
@@ -241,18 +259,25 @@ final class ClientHealthViewModel {
 
     /// Opens a file. One the client sent is marked seen first, so it leaves To see for Kept.
     func open(_ file: ClientFile) {
-        guard let fileStore, fileSheet == nil else { return }
-        var opened = file
-        if file.isNew {
-            opened.seenAt = now()
-            clientFiles = clientFiles.map { $0.id == file.id ? opened : $0 }
-            let seen = opened
-            Task { try? await fileStore.save(seen) }
-        }
+        guard fileSheet == nil else { return }
+        let opened = markSeen(file)
+        guard let fileStore else { return }
         fileSheet = ClientFileViewModel(
             clientID: clientID, existing: opened, repository: fileStore, kinds: fileKinds, visits: visits,
             photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
+    }
+
+    /// A file the client sent is seen once she opens it (F4), its detail or its editor; it loses the dot.
+    @discardableResult
+    func markSeen(_ file: ClientFile) -> ClientFile {
+        guard file.isNew, let fileStore else { return file }
+        var opened = file
+        opened.seenAt = now()
+        clientFiles = clientFiles.map { $0.id == file.id ? opened : $0 }
+        let seen = opened
+        Task { try? await fileStore.save(seen) }
+        return opened
     }
 
     private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
@@ -282,10 +307,6 @@ final class ClientHealthViewModel {
             clientID: clientID, kind: kind, repository: repository, visits: visits, consents: consentForms,
             photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
         )
-    }
-
-    func startHealthForm() {
-        startConsent(kind: .healthForm)
     }
 
     /// A health form filled in for someone under 18 (D17): the consent sheet opens on the guardian's kind, so she notes

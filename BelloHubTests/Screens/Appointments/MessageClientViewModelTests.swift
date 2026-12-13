@@ -288,7 +288,8 @@ struct MessageClientViewModelTests {
             id: UUID(), builtInKey: nil, title: "Thanks", text: "Thank you, {name}!", position: 99,
             updatedAt: store.now
         )
-        try await store.setup.saveQuickReplies([first, second])
+        try await store.setup.saveQuickReply(first)
+        try await store.setup.saveQuickReply(second)
         let open = Set(store.setup.quickReplies.map(\.id))
 
         try await store.setup.deleteQuickReply(id: first.id)

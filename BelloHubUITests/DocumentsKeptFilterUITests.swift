@@ -42,5 +42,4 @@ enum DocumentsSeed {
     static let waitingTestID = "C0FFEE00-0000-4000-8000-0000000D0001"
     static let keptFileID = "C0FFEE00-0000-4000-8000-0000000D0003"
     static let sentFileID = "C0FFEE00-0000-4000-8000-0000000D0004"
-    static let sentPhotoID = "C0FFEE00-0000-4000-8000-0000000D0005"
 }

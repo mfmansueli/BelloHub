@@ -9,7 +9,7 @@ import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
-import { navigate, slugRoute } from '../../app/router';
+import { navigate, previewToken, slugRoute } from '../../app/router';
 import { allowedStep, FLOW_STEPS } from '../../app/booking/machine';
 import { groupByDay } from '../../app/booking/slotDays';
 import { initialView, slotsCache, slotsKey, slotsQuery, slotsRange } from '../../app/booking/slotsPrefetch';
@@ -150,6 +150,11 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
       setMissing(true);
       return;
     }
+    // D280: her page preview holds nothing; the client's next step is where the preview ends.
+    if (previewToken() !== null) {
+      navigate(slugRoute(profile.slug, 'you'));
+      return;
+    }
     setHolding(true);
     setHoldError(null);
     try {
@@ -281,14 +286,19 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         <ErrorNotice error={holdError} />
       )}
 
-      <button type="button" class="card list-row" onClick={() => { setWaitlistOpen(true); }} aria-haspopup="dialog" data-testid="waitlist-open">
-        <span class="grow">
-          <b class="strong">{t('bk4.waitTitle')}</b>
-          <span class="sub">{t('bk4.waitSub', { name: profile.firstName })}</span>
-        </span>
-      </button>
+      {/* D280: nobody can join a waiting list from her page preview, so it does not offer one. */}
+      {previewToken() === null ? (
+        <>
+          <button type="button" class="card list-row" onClick={() => { setWaitlistOpen(true); }} aria-haspopup="dialog" data-testid="waitlist-open">
+            <span class="grow">
+              <b class="strong">{t('bk4.waitTitle')}</b>
+              <span class="sub">{t('bk4.waitSub', { name: profile.firstName })}</span>
+            </span>
+          </button>
 
-      <WaitlistSheet open={waitlistOpen} onClose={() => { setWaitlistOpen(false); }} profile={profile} serviceId={draft.serviceId} />
+          <WaitlistSheet open={waitlistOpen} onClose={() => { setWaitlistOpen(false); }} profile={profile} serviceId={draft.serviceId} />
+        </>
+      ) : null}
     </Screen>
   );
 }

@@ -82,8 +82,9 @@ describe('the form link route', () => {
     expect(parseRoute('/f')).toEqual({ kind: 'notFound' });
   });
 
-  it('maps the link codes of the server: expired, one answer per link, a kind that does not match', () => {
+  it('maps the link codes of the server: expired, cancelled, one answer per link, a kind that does not match', () => {
     expect(codeForServer('LINK_EXPIRED')).toBe('expired');
+    expect(codeForServer('LINK_CANCELLED')).toBe('cancelled');
     expect(codeForServer('ALREADY_ANSWERED')).toBe('alreadyAnswered');
     expect(codeForServer('KIND_MISMATCH')).toBe('invalidInput');
   });

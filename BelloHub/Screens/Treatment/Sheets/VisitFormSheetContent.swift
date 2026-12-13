@@ -20,6 +20,7 @@ struct VisitFormSheetContent: View {
         case .plan: VisitPlanSheet(viewModel: viewModel)
         case .reuse: reuse
         case .about: about
+        case .whatToRecord: whatToRecord
         }
     }
 
@@ -40,13 +41,18 @@ struct VisitFormSheetContent: View {
         }
     }
 
+    /// The form follows at once: the visit reads the same template.
+    private var whatToRecord: some View {
+        WhatToRecordSheet(
+            profile: viewModel.profile, tab: .visit, closeIdentifier: "visitForm.whatToRecord.closeButton"
+        )
+    }
+
+    /// "See all" about the client (I22): the record's About, the one place for it; the draft stays where it is.
     @ViewBuilder
     private var about: some View {
-        if let client = viewModel.client, let summary = viewModel.summary {
-            AboutClientSheet(
-                client: client, summary: summary, fields: viewModel.answeredClientFields,
-                formatters: viewModel.formatters, now: viewModel.now()
-            )
+        if let client = viewModel.client {
+            ClientRecordSheet(clientID: client.id, section: .info)
         }
     }
 }

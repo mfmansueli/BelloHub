@@ -18,6 +18,8 @@ struct FormSendSheet<NewForm: View>: View {
     var purpose = FormSendPurpose.forms
     /// Opens with the health form chosen (its detail's Send, A19-detalhe).
     var healthChosen = false
+    /// "Remind" on a waiting row of Documents (CV-DO1): opens on the link and opens her chat with it at once.
+    var remindsAtOnce = false
     let newForm: (
         _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
     ) -> NewForm
@@ -33,7 +35,7 @@ struct FormSendSheet<NewForm: View>: View {
     /// opens on that link.
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms,
-        healthChosen: Bool = false,
+        healthChosen: Bool = false, remindsAtOnce: Bool = false,
         @ViewBuilder newForm: @escaping (
             _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
         ) -> NewForm
@@ -43,6 +45,7 @@ struct FormSendSheet<NewForm: View>: View {
         self.formID = formID
         self.purpose = purpose
         self.healthChosen = healthChosen
+        self.remindsAtOnce = remindsAtOnce
         self.newForm = newForm
     }
 
@@ -53,7 +56,8 @@ struct FormSendSheet<NewForm: View>: View {
                 profile: profile?.profile, locale: locale, sender: sender, purpose: purpose,
                 healthChosen: healthChosen
             ),
-            offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
+            offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self),
+            remindsAtOnce: remindsAtOnce, newForm: newForm
         )
     }
 }
@@ -71,7 +75,12 @@ extension FormSendSheet {
 
 extension FormSendSheet where NewForm == EmptyView {
     /// Without a builder: "Create new form" is not offered.
-    init(clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms) {
-        self.init(clientID: clientID, linkID: linkID, formID: formID, purpose: purpose) { _, _, _ in EmptyView() }
+    init(
+        clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, purpose: FormSendPurpose = .forms,
+        remindsAtOnce: Bool = false
+    ) {
+        self.init(
+            clientID: clientID, linkID: linkID, formID: formID, purpose: purpose, remindsAtOnce: remindsAtOnce
+        ) { _, _, _ in EmptyView() }
     }
 }

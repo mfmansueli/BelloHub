@@ -47,22 +47,6 @@
       "باقة جديدة"
     ],
     [
-      "services.add.menu",
-      "VoiceOver name of the '+' button on Services, which opens a menu: new service, new package or new category.",
-      "Add",
-      "Adicionar",
-      "Adicionar",
-      "Agregar",
-      "Añadir",
-      "Aggiungi",
-      "Ajouter",
-      "Hinzufügen",
-      "Ekle",
-      "Tambah",
-      "जोड़ें",
-      "إضافة"
-    ],
-    [
       "services.row.options",
       "Services list: line under a service that has options (areas, lengths). %lld is how many options.",
       {

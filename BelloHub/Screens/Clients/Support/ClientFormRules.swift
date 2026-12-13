@@ -105,7 +105,8 @@ struct ClientFormRules: Sendable {
         return Client(
             id: id, name: draft.name, phoneE164: phone, email: draft.email.isEmpty ? nil : draft.email,
             tagIDs: draft.tagIDs, source: source, birthday: birthday, createdAt: now,
-            importantNote: draft.importantNote.isEmpty ? nil : draft.importantNote
+            importantNote: draft.importantNote.isEmpty ? nil : draft.importantNote, allergies: draft.allergies,
+            fieldEntries: draft.fieldEntries.isEmpty ? nil : draft.fieldEntries
         )
     }
 

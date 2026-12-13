@@ -17,12 +17,16 @@ export interface TemporaryCounts {
   attempts: number;
   /** FORMS-B: form links, seven days after they stopped taking answers (`purgeAt`). */
   formLinks: number;
+  /** D280: page previews, 30 minutes after they were made. */
+  previews: number;
+  /** D345, D346: notes of removed devices after a year, and key requests after their 10 minutes. */
+  devices: number;
 }
 
 /**
  * Everything with a short life: soft holds (5 minutes), email codes (30 minutes) and proofs, trusted devices (90 days), rate counters, idempotency keys, audit
  * events past 400 days, waitlist entries 7 days after their last day, portals revoked or idle for 180 days, a paused
- * client's try 30 days after the last one, a form link 7 days after it expired (until then the page says "expired").
+ * client's try 30 days after the last one, a form link 7 days after it expired (until then the page says "expired"), a page preview after its 30 minutes (D280).
  * Each has a Firestore TTL policy too; this is the guarantee that does not depend on it.
  */
 export async function expireTemporary(deps: Deps, now: number): Promise<TemporaryCounts> {
@@ -44,6 +48,9 @@ export async function expireTemporary(deps: Deps, now: number): Promise<Temporar
     movedSlugs: await sweep(deps, expired(C.slugs)),
     lapsedLinks: await sweep(deps, expired(C.lapsedLinks)),
     attempts: await sweep(deps, expired(C.bookingAttempts)),
-    formLinks: await sweep(deps, expired(C.formLinks, 'purgeAt'))
+    formLinks: await sweep(deps, expired(C.formLinks, 'purgeAt')),
+    previews: await sweep(deps, expired(C.pagePreviews)),
+    devices:
+      (await sweep(deps, deps.db.collectionGroup(C.removed).where('expiresAt', '<=', cutoff))) + (await sweep(deps, expired(C.keyRequests)))
   };
 }

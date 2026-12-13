@@ -34,7 +34,7 @@ extension PrototypeShotsUITests {
             showSection(screen, 3)
             screen.shot("FC-14", "clientRecord.documents")
             screen.tap("clientRecord.documents.add")
-            screen.shot("FC-95", "clientRecord.documents.addConsent")
+            screen.shot("FC-95", paperItem("clientRecord.documents.addConsent", screen), named: "Papel assinado")
         }
     }
 
@@ -112,7 +112,7 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.export")
             screen.shot("FC-29", "exportRecord.form")
-            screen.segment("exportRecord.audience", 1)
+            screen.tap("exportRecord.audience.healthProfessional")
             screen.shot("FC-30", "exportRecord.notesToggle")
             screen.tap("exportRecord.exportButton")
             screen.shot("FC-31", "exportRecord.ready", timeout: 20)
@@ -154,10 +154,10 @@ extension PrototypeShotsUITests {
     }
 
     func walkCorrection() {
-        let route = ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
+        let route = ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"]
         walk(route) { screen in
-            screen.shot("FC-23", "recordHistory.overview", timeout: 30)
-            screen.tap("recordHistory.change.\(XCUIApplication.lockedRecordID)")
+            screen.shot("FC-23", "visitDetail.overview", timeout: 30)
+            screen.tap("visitDetail.completeButton")
             screen.shot("FC-24", "recordHistory.correction.form")
             screen.type(" Sem ardência.", "recordHistory.correction.newValueField")
             screen.app.dismissKeyboard()
@@ -172,17 +172,17 @@ extension PrototypeShotsUITests {
         walk(route) { screen in
             screen.shot("FC-34", "clientRecord.documents", timeout: 20)
             screen.tap("clientRecord.documents.add")
-            screen.tap("clientRecord.documents.recordPatchTest")
+            screen.tap(paperItem("clientRecord.documents.recordPatchTest", screen), named: "Teste de alergia")
             screen.shot("FC-35", "patch.saveButton")
         }
         walk(route) { screen in
             screen.tap("clientRecord.documents.add", timeout: 20)
-            screen.tap("clientRecord.documents.addConsent")
+            screen.tap(paperItem("clientRecord.documents.addConsent", screen), named: "Papel assinado")
             screen.shot("FC-56", screen.app.buttons.firstMatch, named: "the paper's form")
         }
         walk(route + ["-uiCamera", "scripted"]) { screen in
             screen.tap("clientRecord.documents.add", timeout: 20)
-            screen.tap("clientRecord.documents.addConsent")
+            screen.tap(paperItem("clientRecord.documents.addConsent", screen), named: "Papel assinado")
             screen.shot("FC-36", "consent.saveButton")
             screen.peek("FC-57", "consent.kindPicker")
             screen.strayed()
@@ -193,7 +193,7 @@ extension PrototypeShotsUITests {
         }
         walk(route + ["-uiCamera", "scripted"]) { screen in
             screen.tap("clientRecord.documents.add", timeout: 20)
-            screen.tap("clientRecord.documents.addConsent")
+            screen.tap(paperItem("clientRecord.documents.addConsent", screen), named: "Papel assinado")
             screen.tap("consent.scanButton")
             screen.waits("consent.documentPreview", timeout: 20)
             screen.tap("consent.saveButton")
@@ -225,5 +225,14 @@ extension PrototypeShotsUITests {
     private func openVisit(_ screen: PrototypeWalk, _ id: String) {
         screen.tap("clientRecord.visit.\(id)")
         screen.waits("visitDetail.overview")
+    }
+
+    /// One item of Documents' Add, a native menu that reads by its words (pt-BR here), waited for (D304).
+    private func paperItem(_ identifier: String, _ screen: PrototypeWalk) -> XCUIElement {
+        let words = ["clientRecord.documents.addConsent": "Papel assinado",
+                     "clientRecord.documents.recordPatchTest": "Teste de alergia"]
+        let item = screen.app.menuItem(identifier, englishLabel: words[identifier] ?? identifier)
+        _ = item.waitToExist(timeout: 6)
+        return item
     }
 }

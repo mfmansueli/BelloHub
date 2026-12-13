@@ -1,0 +1,37 @@
+{
+ "_note": {
+  "track": "C2 (W4): strings beyond client-c2.json, drafted by the build track in all localizations; listed in docs/plans/w4-c2-new-strings.md for the coordinator's copy pass."
+ },
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "checkin.reaction.past",
+   "D281, D312. The client's check-in answer \"I want to talk to {name}\" as the record and the reaction note keep it: a past fact, from the professional's side, never a skin problem. The Alerts card says it in the present (alerts.mailbox.checkin.reaction).",
+   "Wanted to talk to you",
+   "Quis falar com você",
+   "Quis falar consigo",
+   "Quería hablar contigo",
+   "Quería hablar contigo",
+   "Voleva parlare con te",
+   "Voulait vous parler",
+   "Wollte mit dir sprechen",
+   "Sizinle konuşmak istedi",
+   "Sempat ingin bicara denganmu",
+   "आपसे बात करना चाहते थे",
+   "أراد التحدث معك"
+  ]
+ ]
+}

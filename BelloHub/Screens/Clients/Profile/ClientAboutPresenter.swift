@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// The sheets of About over the client's record: what is still empty (Add), fill a field in, make one, open one she
-/// switched off, the note's lines. Each comes back to the same place, with the row it changed marked.
+/// switched off, the note's lines, and each list in its own sheet (CV-SO3). Each comes back to the same place, with
+/// the row it changed marked.
 struct ClientAboutPresenter: ViewModifier {
     @Binding var sheets: ClientAboutSheets
     let viewModel: ClientProfileViewModel
@@ -14,6 +15,7 @@ struct ClientAboutPresenter: ViewModifier {
     let toasts: ToastService?
     let formatters: Formatters
     let actions: AboutClientActions
+    @Environment(ClientRegistrationService.self) private var registration
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
@@ -28,6 +30,12 @@ struct ClientAboutPresenter: ViewModifier {
                     if saved { viewModel.highlightedField = entry.key }
                     return saved
                 }
+            }
+            .belloSheet(item: $sheets.editingList) { section in
+                AboutListSheet(
+                    section: section, clientID: viewModel.clientID, vault: vault, registrar: registration,
+                    toasts: toasts, onSaved: viewModel.refresh
+                )
             }
             .newRecordField($sheets.newField) { field in viewModel.highlightedField = field.key }
             .recordFieldEditor($sheets.editingField)

@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "beforeVisit.answersAppear",
-   "Under Send health form, on a first visit. %@ is the first name.",
-   "%@'s answers show here.",
-   "As respostas de %@ aparecem aqui.",
-   "As respostas de %@ aparecem aqui.",
-   "Las respuestas de %@ aparecen aquí.",
-   "Las respuestas de %@ aparecen aquí.",
-   "Le risposte di %@ compaiono qui.",
-   "Quand %@ répond, les réponses s’affichent ici.",
-   "Antworten von %@ erscheinen hier.",
-   "%@ yanıt verince burada görünür.",
-   "Jawaban %@ muncul di sini.",
-   "%@ के जवाब यहाँ दिखेंगे।",
-   "تظهر إجابات %@ هنا."
-  ],
-  [
    "beforeVisit.firstTime",
    "The client has no visit before this one.",
    "First time with you",
@@ -79,22 +63,6 @@
    "آخر مرة · %@"
   ],
   [
-   "beforeVisit.more",
-   "Under the first lines of the summary: the rest is in the About tab. %1$lld is how many, %2$@ the first name.",
-   "See %1$lld more in About %2$@",
-   "Ver mais %1$lld em Sobre %2$@",
-   "Ver mais %1$lld em Sobre %2$@",
-   "Ver %1$lld más en Sobre %2$@",
-   "Ver %1$lld más en Sobre %2$@",
-   "Altre %1$lld in Info su %2$@",
-   "Voir %1$lld de plus dans Infos sur %2$@",
-   "%1$lld weitere in Infos zu %2$@",
-   "“%2$@ hakkında” bölümünde %1$lld satır daha",
-   "Lihat %1$lld lagi di Tentang %2$@",
-   "%2$@ की जानकारी में %1$lld और देखें",
-   "عرض المزيد (%1$lld) ضمن معلومات %2$@"
-  ],
-  [
    "beforeVisit.noteThatDay",
    "Button: register the last visit, which has no record. Opens the visit form (LANG-42)",
    "Register that visit",
@@ -111,22 +79,6 @@
    "تسجيل تلك الزيارة"
   ],
   [
-   "beforeVisit.nothingAbout",
-   "Nothing is written about the client. %@ is the first name.",
-   "Nothing noted about %@ yet.",
-   "Ainda não há nada anotado sobre %@.",
-   "Ainda não há nada anotado sobre %@.",
-   "Todavía no hay nada anotado sobre %@.",
-   "Todavía no hay nada anotado sobre %@.",
-   "Ancora nessuna nota su %@.",
-   "Aucune note sur %@ pour l’instant.",
-   "Noch nichts über %@ notiert.",
-   "%@ hakkında henüz not yok.",
-   "Belum ada catatan tentang %@.",
-   "%@ के बारे में अभी कुछ नहीं लिखा गया।",
-   "لا ملاحظات بعد عن %@."
-  ],
-  [
    "beforeVisit.nothingNoted",
    "The last visit has nothing written.",
    "Nothing noted that day.",
@@ -141,22 +93,6 @@
    "Tidak ada catatan hari itu.",
    "उस दिन कुछ नहीं लिखा गया।",
    "لا ملاحظات في ذلك اليوم."
-  ],
-  [
-   "beforeVisit.remember",
-   "Title of what to remember about the client, in the summary read before a visit.",
-   "Remember",
-   "Lembrar",
-   "Lembrar",
-   "Recordar",
-   "Recordar",
-   "Da ricordare",
-   "À retenir",
-   "Merken",
-   "Hatırlanacaklar",
-   "Perlu diingat",
-   "याद रखें",
-   "للتذكّر"
   ],
   [
    "clientNote.hint",
@@ -591,22 +527,6 @@
    "حذف الخيار %lld"
   ],
   [
-   "recordField.options.hint",
-   "Field sheet, under the options: where they live afterwards (\"Saved options\" is the screen in More).",
-   "Kept in Saved options.",
-   "Ficam em Opções salvas.",
-   "Ficam em Opções guardadas.",
-   "Quedan en Opciones guardadas.",
-   "Quedan en Opciones guardadas.",
-   "Restano in Opzioni salvate.",
-   "Conservées dans Options enregistrées.",
-   "Stehen unter Gespeicherte Optionen.",
-   "Kayıtlı seçenekler’de durur.",
-   "Tersimpan di Opsi tersimpan.",
-   "“सहेजे गए विकल्प” में रहते हैं।",
-   "تبقى في «الخيارات المحفوظة»."
-  ],
-  [
    "recordField.options.prompt",
    "Field sheet: placeholder and VoiceOver name of option %lld, in the order she lists them.",
    "Option %lld",
@@ -673,18 +593,18 @@
   [
    "recordField.place.visit",
    "Record fields. The second tab, and the title of the card at the top of the new field sheet: fields she fills in on every visit. Draft, for the copywriter.",
-   "Each visit",
-   "Em cada atendimento",
-   "Em cada atendimento",
-   "En cada visita",
-   "En cada visita",
-   "A ogni visita",
-   "À chaque visite",
-   "Bei jedem Besuch",
-   "Her ziyarette",
-   "Setiap kunjungan",
-   "हर विज़िट में",
-   "في كل زيارة"
+   "After the visit",
+   "Depois do atendimento",
+   "Depois do atendimento",
+   "Después de la visita",
+   "Después de la visita",
+   "Dopo la visita",
+   "Après la visite",
+   "Nach dem Besuch",
+   "Ziyaretten sonra",
+   "Setelah kunjungan",
+   "विज़िट के बाद",
+   "بعد الزيارة"
   ],
   [
    "recordField.place.visit.line",
@@ -765,54 +685,6 @@
    "Biarkan minimal satu layanan aktif. Untuk berhenti bertanya, nonaktifkan kolomnya.",
    "कम से कम एक सेवा चालू रखें। पूछना बंद करने के लिए फ़ील्ड बंद करें।",
    "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إيقاف الحقل."
-  ],
-  [
-   "recordField.tab.client.line",
-   "Record fields, the line under the two tabs while \"About the client\" is open: when it is filled in and where it shows.",
-   "You fill it in once. Shows in About, on the record.",
-   "Você preenche uma vez. Aparece em Sobre, na ficha.",
-   "Preenche-se uma vez. Aparece em Sobre, na ficha.",
-   "Lo llenas una vez. Aparece en Sobre, en la ficha.",
-   "Lo rellenas una vez. Aparece en Sobre, en la ficha.",
-   "Lo compili una volta. Compare in Info, nella scheda.",
-   "À remplir une fois. S’affiche dans Infos, dans le dossier.",
-   "Du füllst es einmal aus. Steht unter Infos in der Akte.",
-   "Bir kez doldurursunuz. Dosyada Hakkında bölümünde görünür.",
-   "Diisi sekali. Tampil di Tentang, pada berkas.",
-   "एक बार भरा जाता है। रिकॉर्ड की “जानकारी” में दिखता है।",
-   "يُعبّأ مرة واحدة. يظهر في «المعلومات» ضمن السجل."
-  ],
-  [
-   "recordField.tab.visit.line",
-   "Record fields, the line under the two tabs while \"Each visit\" is open.",
-   "You fill it in each time. Shows in History.",
-   "Você preenche em cada dia. Aparece no Histórico.",
-   "Preenche-se em cada dia. Aparece no Histórico.",
-   "Lo llenas cada vez. Aparece en el Historial.",
-   "Lo rellenas cada vez. Aparece en el Historial.",
-   "Lo compili ogni volta. Compare nello Storico.",
-   "À remplir à chaque fois. S’affiche dans l’Historique.",
-   "Du füllst es jedes Mal aus. Erscheint im Verlauf.",
-   "Her seferinde doldurursunuz. Geçmiş’te görünür.",
-   "Diisi setiap kali. Tampil di Riwayat.",
-   "हर बार भरा जाता है। इतिहास में दिखता है।",
-   "يُعبّأ في كل مرة. يظهر في «السجل»."
-  ],
-  [
-   "recordField.yours.builtIn",
-   "Record fields, \"About the client\" tab, under her own fields: what every record has without creating anything.",
-   "Allergies, sensitivities, preferences, requests and the note are already there.",
-   "Alergias, sensibilidades, preferências, pedidos e observação já vêm prontos.",
-   "Alergias, sensibilidades, preferências, pedidos e observação já vêm incluídos.",
-   "Alergias, sensibilidades, preferencias, pedidos y nota ya vienen incluidos.",
-   "Alergias, sensibilidades, preferencias, peticiones y nota ya vienen incluidas.",
-   "Allergie, sensibilità, preferenze, richieste e nota ci sono già.",
-   "Allergies, sensibilités, préférences, demandes et note y sont déjà.",
-   "Allergien, Empfindlichkeiten, Vorlieben, Wünsche und Notiz sind schon dabei.",
-   "Alerjiler, hassasiyetler, tercihler, istekler ve not zaten var.",
-   "Alergi, sensitivitas, preferensi, permintaan, dan catatan sudah tersedia.",
-   "एलर्जी, संवेदनशीलता, पसंद, अनुरोध और नोट पहले से मौजूद हैं।",
-   "الحساسية والتحسس والتفضيلات والطلبات والملاحظة موجودة مسبقًا."
   ],
   [
    "rememberAlways.done",
@@ -989,22 +861,6 @@
    "Kunjungan %@ hanya mengisi kolom yang kosong.",
    "%@ की विज़िट से सिर्फ़ खाली फ़ील्ड भरे जाते हैं।",
    "من زيارة يوم %@ تُملأ الحقول الفارغة فقط."
-  ],
-  [
-   "savedOptions.intro",
-   "Under the title \"Saved options\": what they are.",
-   "Ready words that show up when you write.",
-   "As palavras prontas que aparecem quando você anota.",
-   "As palavras prontas que aparecem quando anota.",
-   "Las palabras listas que aparecen cuando anotas.",
-   "Las palabras listas que aparecen cuando anotas.",
-   "Le parole pronte che compaiono quando annoti.",
-   "Les mots tout prêts qui s’affichent quand vous notez.",
-   "Die fertigen Wörter, die beim Notieren erscheinen.",
-   "Not alırken çıkan hazır sözcükler.",
-   "Kata siap pakai yang muncul saat kamu mencatat.",
-   "तैयार शब्द जो लिखते समय दिखते हैं।",
-   "الكلمات الجاهزة التي تظهر عند التدوين."
   ],
   [
    "savedOptions.title",

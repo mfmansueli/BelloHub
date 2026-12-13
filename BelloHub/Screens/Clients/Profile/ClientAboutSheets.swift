@@ -12,4 +12,6 @@ struct ClientAboutSheets {
     var editingField: RecordFieldSetting?
     var showsNote = false
     var showsAdd = false
+    /// The list whose sheet is open (CV-SO3).
+    var editingList: KnowledgeSection?
 }

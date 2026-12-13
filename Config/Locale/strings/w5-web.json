@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "bookingSettings.photo.section",
-   "Section title on the booking page settings (6.7), above the switch that shows her own avatar photo on her booking page (WEB-1, D109).",
-   "Your photo",
-   "Sua foto",
-   "A sua fotografia",
-   "Tu foto",
-   "Tu foto",
-   "La tua foto",
-   "Votre photo",
-   "Dein Foto",
-   "Fotoğrafınız",
-   "Fotomu",
-   "आपकी फ़ोटो",
-   "صورتك"
-  ],
-  [
    "bookingSettings.photo.title",
    "Switch on the booking page settings, on by default: her own avatar photo (the one she sets from her avatar) shows next to her name on her public booking page. Off: clients see her initials.",
    "Show my photo on my booking page",

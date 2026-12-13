@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "timeZoneNotice.headline",
-   "Time-zone notice (Home card title, Calendar dialog title, VoiceOver). %1$@ is the iPhone's zone as a city (Rome), %2$@ the business zone as a city (São Paulo).",
-   "Your iPhone is on %1$@ time, but your business uses %2$@ time.",
-   "Seu iPhone está no horário de %1$@, mas o seu negócio usa o horário de %2$@.",
-   "O iPhone está na hora de %1$@, mas o seu negócio usa a hora de %2$@.",
-   "Tu iPhone está en la hora de %1$@, pero tu negocio usa la hora de %2$@.",
-   "Tu iPhone está en la hora de %1$@, pero tu negocio usa la hora de %2$@.",
-   "Il tuo iPhone segue l'ora di %1$@, ma la tua attività usa l'ora di %2$@.",
-   "Votre iPhone est à l'heure de %1$@, mais votre activité utilise l'heure de %2$@.",
-   "Dein iPhone zeigt die Uhrzeit von %1$@, aber dein Geschäft nutzt die Uhrzeit von %2$@.",
-   "iPhone'unuz %1$@ saatinde, ancak işletmeniz %2$@ saatini kullanıyor.",
-   "iPhone-mu memakai waktu %1$@, tetapi bisnismu memakai waktu %2$@.",
-   "आपका iPhone %1$@ के समय पर है, लेकिन आपका व्यवसाय %2$@ का समय इस्तेमाल करता है।",
-   "جهاز iPhone لديك على توقيت %1$@، لكن نشاطك التجاري يستخدم توقيت %2$@."
-  ],
-  [
    "timeZoneNotice.ahead",
    "Time-zone notice: how far the iPhone's clock is ahead of the business clock. %@ is a duration (5 h 30 min).",
    "Your iPhone is %@ ahead of your business.",

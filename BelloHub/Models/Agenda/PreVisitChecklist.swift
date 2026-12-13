@@ -48,8 +48,6 @@ struct PreVisitChecklist: Equatable, Sendable {
     let healthFormReviewDue: Bool
     /// Signed, waiting for a signature or none (D188). Health forms count under `healthFormSignedAt`, not here.
     let consentStatus: ConsentStatus
-    /// When the latest consent record she marked signed is dated; nil when none is signed (D55).
-    var consentSignedAt: Date? { consentStatus.signedAt }
     /// The plan this visit belongs to, or the client's plan in progress.
     let plan: Plan?
     /// Her latest completed visit before this one.

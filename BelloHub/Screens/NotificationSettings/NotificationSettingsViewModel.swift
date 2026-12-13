@@ -42,10 +42,6 @@ final class NotificationSettingsViewModel {
     var quietUntil: Date {
         NotificationSettingsRules.date(forMinutes: prefs.quietHours?.untilMinutes ?? 0, calendar: calendar)
     }
-    var reminderTime: Date {
-        NotificationSettingsRules.date(forMinutes: prefs.reminderTimeMinutes, calendar: calendar)
-    }
-
     // MARK: - Permission
 
     func refresh() async {
@@ -106,10 +102,5 @@ final class NotificationSettingsViewModel {
     func setQuietUntil(_ date: Date) {
         let minutes = NotificationSettingsRules.minutes(of: date, calendar: calendar)
         update { $0.quietHours = QuietHoursWindow(fromMinutes: $0.quietHours?.fromMinutes ?? 0, untilMinutes: minutes) }
-    }
-
-    func setReminderTime(_ date: Date) {
-        let minutes = NotificationSettingsRules.minutes(of: date, calendar: calendar)
-        update { $0.reminderTimeMinutes = minutes }
     }
 }

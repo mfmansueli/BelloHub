@@ -73,9 +73,11 @@ struct ServerConfig: Equatable, Sendable {
         return text
     }
 
+    /// https only (SEC-30): App Transport Security refuses plain http, so an http value would break every call instead
+    /// of falling back to the address we own.
     private static func url(_ value: Any?) -> URL? {
         guard let text = text(value), let url = URL(string: text),
-              url.scheme == "https" || url.scheme == "http", url.host() != nil
+              url.scheme == "https", url.host() != nil
         else { return nil }
         return url
     }

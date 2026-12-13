@@ -6,19 +6,15 @@
 /// Where the More tab can go, as a typed route on its `NavigationStack` (docs/04-ARCHITECTURE.md section 5). The tab
 /// owns the stack and the `navigationDestination`; each case is one screen, and any screen inside the stack can push
 /// another with `NavigationLink(value:)`. The `section` groups the cases so the tab's destination switch stays small.
+/// Every case has a door (More canvas M1–M2b, D322): Products, Training, Saved options and Integrations left with their
+/// rows, and Share your link opens from the Booking page's "More ways to share" only.
 enum MoreRoute: Hashable, Sendable {
     /// 6.1 Services (6.2 ServiceEdit and 6.3 AddOns open from it).
     case services
-    /// 6.4 Products.
-    case products
-    /// 6.7 BookingSettings (6.8 ShareLink, 6.15 NoShowPolicy and 6.16 CancelPolicy open from it).
+    /// 6.7 BookingSettings (Share your link, Training and Cancellations and no-shows open from it).
     case bookingPage
-    /// 6.8 Share your link on its own, for doors outside the booking page (Integrations' Instagram bio link, SET-19).
-    case shareLink
     /// 6.5 Availability.
     case availability
-    /// 6.10 Credentials.
-    case credentials
     /// 6.11 Team (a static "later" screen, D5).
     case team
     /// 6.9 QuickReplies.
@@ -27,17 +23,13 @@ enum MoreRoute: Hashable, Sendable {
     case sendQueueSettings
     /// 6.12 Tags.
     case tags
-    /// 6.13 RecordTemplate.
+    /// 6.13 RecordTemplate: What to record.
     case recordTemplate
     /// 6.14 FormTemplates.
     case formTemplates
-    /// "Respostas salvas" (D130; it was Personalization): every list of answers she reuses, one per field.
-    case personalization
-    /// One list of "Respostas salvas", to add, rename, reorder, archive and delete its answers.
-    case savedAnswerList(SavedAnswerList)
-    /// 7.1 Account (7.2 LanguageRegion opens from it).
+    /// 7.1 Account, opened by the profile card.
     case account
-    /// 7.2 LanguageRegion.
+    /// 7.2 LanguageRegion, a row of Preferences (MR-A3).
     case languageRegion
     /// 7.1b Account, Profession (D115).
     case profession
@@ -49,12 +41,16 @@ enum MoreRoute: Hashable, Sendable {
     case notifications
     /// 7.5 AISettings.
     case aiSettings
-    /// 7.6 Integrations.
-    case integrations
+    /// iPhone Calendar (MR-F2, D324): show her appointments and hide names, where Integrations was.
+    case iPhoneCalendar
     /// 7.7 Privacy (7.8 ExportAll opens from it).
     case privacy
     /// 7.8 ExportAll.
     case exportAll
+    /// K16: her devices (multi-device step 6), from Privacy and security.
+    case devices
+    /// K17: one of her devices.
+    case device(AccountDevice)
     /// 7.10 Help.
     case help
 
@@ -64,16 +60,20 @@ enum MoreRoute: Hashable, Sendable {
         case messages
         case preferences
         case account
+        /// K16, K17: her devices, under Privacy and security.
+        case devices
     }
 
     var section: Section {
         switch self {
-        case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
-        case .tags, .recordTemplate, .formTemplates, .personalization, .savedAnswerList: .clients
+        case .services, .bookingPage, .availability, .team: .business
+        case .tags, .recordTemplate, .formTemplates: .clients
         case .quickReplies, .sendQueueSettings: .messages
-        case .plan, .appearance, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .help:
+        case .plan, .appearance, .languageRegion, .notifications, .aiSettings, .iPhoneCalendar, .privacy, .exportAll,
+             .help:
             .preferences
-        case .account, .languageRegion, .profession: .account
+        case .account, .profession: .account
+        case .devices, .device: .devices
         }
     }
 }

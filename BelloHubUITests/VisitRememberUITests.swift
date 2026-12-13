@@ -19,8 +19,9 @@ final class VisitRememberUITests: XCTestCase {
         let about = app.buttons["visitForm.navClient"]
         XCTAssertTrue(about.waitToExist(timeout: 5))
         about.tap()
-        XCTAssertTrue(app.element("aboutClient.sheet").waitToExist(timeout: 5))
-        app.tapButton("aboutClient.close")
+        // F13: the client in the bar opens her record over the form (About is gone).
+        XCTAssertTrue(app.buttons["clientRecordSheet.close"].waitToExist(timeout: 5))
+        app.tapButton("clientRecordSheet.close")
 
         app.scrollToAndTap("visitForm.newField")
         app.type("Tipo de extração", intoField: "fieldEditor.nameField")

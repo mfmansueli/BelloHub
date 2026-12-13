@@ -100,18 +100,23 @@ struct CancelAppointmentContentView: View {
             Text("cancelAppointment.who")
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            ChoiceCard(
-                title: LocalizedStringResource("cancelAppointment.who.me").resolved(in: locale),
-                subtitle: LocalizedStringResource("cancelAppointment.who.me.detail").resolved(in: locale),
-                isSelected: viewModel.cancelledBy == .professional, identifier: "cancelAppointment.who.professional"
-            ) { viewModel.cancelledBy = .professional }
-            ChoiceCard(
-                title: Text(spoken: LocalizedStringResource(
-                    "cancelAppointment.who.client", defaultValue: "\(name) is canceling"
-                ), locale: locale),
-                subtitle: Text("cancelAppointment.who.client.detail"),
-                isSelected: viewModel.cancelledBy == .client, identifier: "cancelAppointment.who.client"
-            ) { viewModel.cancelledBy = .client }
+            // A checked list, not option cards (D274).
+            InlineChoiceList(
+                options: [WhoOption(by: .professional), WhoOption(by: .client)],
+                isSelected: { viewModel.cancelledBy == $0.by },
+                title: { option in
+                    if option.by == .professional { return Text("cancelAppointment.who.me") }
+                    return Text(spoken: LocalizedStringResource(
+                        "cancelAppointment.who.client", defaultValue: "\(name) is canceling"
+                    ), locale: locale)
+                },
+                subtitle: { option in
+                    option.by == .professional
+                        ? Text("cancelAppointment.who.me.detail") : Text("cancelAppointment.who.client.detail")
+                },
+                identifier: { "cancelAppointment.who.\($0.by.rawValue)" },
+                onSelect: { viewModel.cancelledBy = $0.by }
+            )
         }
     }
 
@@ -259,5 +264,11 @@ struct CancelAppointmentContentView: View {
 
     private func firstName(_ client: Client) -> String {
         client.name.split(separator: " ").first.map(String.init) ?? client.name
+    }
+
+    /// Who canceled, as a row of the checked list.
+    private struct WhoOption: Identifiable {
+        let by: CancelledBy
+        var id: String { by.rawValue }
     }
 }

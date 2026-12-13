@@ -78,6 +78,8 @@ struct LaunchOptions: Equatable {
     var uiClientModeIdle: TimeInterval?
     /// The hooks of her own form's import (`-uiNoAI`, `-uiFormModel`, `-uiFormImport`).
     var formImport = FormImportHooks()
+    /// Devices and keys (multi-device step 6, W6).
+    var devices = DeviceHooks()
     /// What the scripted camera pretends, comma-separated (`ScriptedCameraState`): `tilted`, `lowLight`, `shaky`,
     /// `zoom`, `tip`.
     var uiCameraState: String?
@@ -224,8 +226,7 @@ struct LaunchOptions: Equatable {
         expiresSession = arguments.contains("-uiSessionExpired")
         deletedElsewhere = arguments.contains("-uiDeletedElsewhere")
         (slowsAuth, uiToastHold) = (arguments.contains("-uiSlowAuth"), arguments.contains("-uiToastHold"))
-        uiBoldText = arguments.contains("-uiBoldText")
-        uiButtonShapes = arguments.contains("-uiButtonShapes")
+        (uiBoldText, uiButtonShapes) = (arguments.contains("-uiBoldText"), arguments.contains("-uiButtonShapes"))
         uiCrossFade = arguments.contains("-uiCrossFade")
         uiDimFlashing = arguments.contains("-uiDimFlashing")
         uiReduceTransparency = arguments.contains("-uiReduceTransparency")
@@ -242,6 +243,7 @@ struct LaunchOptions: Equatable {
         measuresPhoneEngine = arguments.contains("-uiPhoneEngineMeasure")
         enablesProTesting = arguments.contains("-devProTesting")
         (appearance, formImport) = (AppearanceHooks(arguments: arguments), FormImportHooks(arguments: arguments))
+        devices = DeviceHooks(arguments: arguments)
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

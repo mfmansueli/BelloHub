@@ -21,7 +21,6 @@ struct PackageEditorSheet: View {
 
     @State private var draft: PackageDraft
     private let initialDraft: PackageDraft
-    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: Service?
     @Environment(\.dismiss) private var dismiss
@@ -46,13 +45,13 @@ struct PackageEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if let message = viewModel.saveErrorMessage {
-                        ErrorNotice(message: message).accessibilityIdentifier("packageEditor.saveError")
+                        FailureNotice(message: message, retry: save).accessibilityIdentifier("packageEditor.saveError")
                     }
                     fields
-                    if issues.contains(.duplicate) {
-                        Text("services.package.duplicate").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                            .accessibilityIdentifier("packageEditor.duplicateError")
-                    }
+                        .fieldError(
+                            issues.contains(.duplicate) ? "services.package.duplicate" : nil,
+                            identifier: "packageEditor.duplicateError"
+                        )
                     PriceCard(
                         amount: .typed($draft.priceText), display: $draft.priceDisplay,
                         offered: PackageRules.priceDisplayOptions, isNew: mode.package == nil, formatters: formatters,
@@ -73,15 +72,16 @@ struct PackageEditorSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.immediately)
-            .environment(\.isOnMist, true)
-            .background { MistBackdrop() }
+            .screenMist()
             .navigationTitle(Text(mode.package == nil ? "services.package.addTitle" : "services.package.editTitle"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .editorToolbar(
+                hasChanges: draft != initialDraft, canSave: issues.isEmpty && !isSaving, idPrefix: "packageEditor",
+                onSave: save
+            )
         }
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -118,24 +118,6 @@ struct PackageEditorSheet: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("packageEditor.intervalMenu")
-        }
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) {
-                if draft != initialDraft { asksDiscard = true } else { dismiss() }
-            }
-            .accessibilityIdentifier("packageEditor.cancelButton")
-            .discardChangesDialog(
-                isPresented: $asksDiscard, identifier: "packageEditor.discardButton", onDiscard: { dismiss() }
-            )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton(title: Text("services.editor.saveAction"), action: save)
-                .disabled(!issues.isEmpty || isSaving)
-                .accessibilityIdentifier("packageEditor.saveButton")
         }
     }
 

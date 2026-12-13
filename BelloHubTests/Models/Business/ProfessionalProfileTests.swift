@@ -69,7 +69,6 @@ struct ProfessionalProfileTests {
     func titles() {
         let portuguese = Locale(identifier: "pt-BR")
         #expect(ClientTerm.client.titlePlural(in: portuguese) == "Clientes")
-        #expect(ClientTerm.patient.titleSingular(in: portuguese) == "Paciente")
         #expect(ClientTerm.client.titlePlural(in: Locale(identifier: "en")) == "Clients")
         #expect(ClientTerm.client.titlePlural(in: Locale(identifier: "de")) == "Kundschaft")
     }

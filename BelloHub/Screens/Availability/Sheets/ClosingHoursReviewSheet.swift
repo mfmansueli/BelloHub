@@ -16,7 +16,6 @@ struct ClosingHoursReviewSheet: View {
     @State private var agendaSheet: AgendaSheet?
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
 
     private var visits: [Appointment] { viewModel.pendingChange?.visits ?? [] }
 

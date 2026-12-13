@@ -66,7 +66,7 @@ struct RepositoryTagContractTests {
         try await repository.save(ana)
         let before = try await repository.registrationLedger()
 
-        try await repository.deleteTagRemovingFromClients(id: vip.id)
+        _ = try await repository.deleteTagRemovingFromClients(id: vip.id)
 
         #expect(try await repository.registrationLedger() == before)
         #expect(before.map(\.clientID) == [ana.id])
@@ -98,21 +98,6 @@ struct RepositoryTagContractTests {
 
         #expect(try await repository.deleteTagRemovingFromClients(id: vip.id) == 1)
         #expect(try await repository.deleteTagRemovingFromClients(id: vip.id) == 0)
-    }
-
-    @Test("The plain delete removes only the tag and leaves the clients as they were",
-          arguments: RepositoryFlavor.allCases)
-    func plainDeleteLeavesClients(flavor: RepositoryFlavor) async throws {
-        let repository = try flavor.make(clock: fixture.clock)
-        let vip = makeTag("VIP", position: 0)
-        try await repository.save(vip)
-        let ana = client("Ana", tags: [vip])
-        try await repository.save(ana)
-
-        try await repository.deleteTag(id: vip.id)
-
-        #expect(try await repository.tags().isEmpty)
-        #expect(try await repository.client(id: ana.id)?.tagIDs == [vip.id])
     }
 
     // MARK: - Saving several tags
@@ -162,7 +147,6 @@ struct RepositoryTagContractTests {
                     profession: .esthetician, key: "custom-c", customName: "Patch test", isOn: true, kind: .yesNo
                 )
             ],
-            intake: [IntakeSetting(profession: .esthetician, item: .patchTestLog, isOn: true)],
             updatedAt: fixture.clock.now
         )
 
@@ -172,6 +156,5 @@ struct RepositoryTagContractTests {
         #expect(stored.fields == template.fields)
         #expect(stored.fields.map(\.kind) == [.text, .choice, .number, .yesNo])
         #expect(stored.fields[1].options == ["Matte", "Dewy"] && stored.fields[2].unit == "mm")
-        #expect(stored.intake == template.intake)
     }
 }

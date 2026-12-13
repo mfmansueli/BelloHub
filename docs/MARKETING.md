@@ -397,3 +397,11 @@ alternative above. **pt-BR is the exception (owner, D105a, 2026-11-27):** its de
 docs/07 §4.3 keeps listings neutral; the rest of the pt-BR listing stays neutral (*os clientes*, LANG-01). The 170-character promotional texts now
 carry the /bello headline (the client's question, "Any openings tomorrow?"), not the phrase, because the question is
 the moment she recognises; the phrase stays the description's first line.
+
+**1.0 listing (2026-12-11, docs/store/README.md "1.0 listing").** The promotional text keeps the client's question and
+adds the health form she fills in before the visit (es and es-MX drop "on your iPhone" to stay under 170). The subtitle
+says calendar, records and consents in each market's words; where the name already says agenda or calendar, the
+subtitle keeps the other two. **Own version: pt-BR** ("Agendamento, fichas e anamnese") names the anamnese instead of the
+consents: Brazilian professionals search for and speak of the *ficha de anamnese*, and *consentimento* moves to its
+keywords. The app's own word stays *formulário de saúde* (glossary, LANG-33); the description writes "formulário de
+saúde (anamnese)". No listing names another company: the client's chat, not WhatsApp; a post, not Instagram.

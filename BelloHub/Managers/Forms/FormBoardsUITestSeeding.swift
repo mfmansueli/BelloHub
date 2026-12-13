@@ -100,7 +100,7 @@ enum FormBoardsUITestSeeding {
 
     private static func saveFields(in repository: any ClientRecordRepository, now: Date) async throws {
         var template = try await repository.recordTemplate()
-            ?? RecordTemplate(fields: [], intake: [], updatedAt: now)
+            ?? RecordTemplate(fields: [], updatedAt: now)
         if state == .noFields {
             template.fields.removeAll { $0.place == .client }
             try await repository.save(template)

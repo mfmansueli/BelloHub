@@ -18,18 +18,6 @@ enum VaultVectors {
     static let inboxSeed2 = "4d0ce45f475ea4bdd4c1e93258ef5ffa3265d81c6619496c727fa4cdce100c4a"
     static let inboxPublicKey2 = "5b6812caefc9149a93f5edb3212b87c26fd34a9309278f6ecd858016820e7139"
     static let keyID2 = "oUBejtbIthY"
-
-    /// The four vectors published with BIP-39 for 128-bit entropy.
-    static let bip39: [(entropy: String, words: String)] = [
-        ("00000000000000000000000000000000",
-         "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"),
-        ("7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
-         "legal winner thank year wave sausage worth useful legal winner thank yellow"),
-        ("80808080808080808080808080808080",
-         "letter advice cage absurd amount doctor acoustic avoid letter advice cage above"),
-        ("ffffffffffffffffffffffffffffffff",
-         "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo wrong")
-    ]
 }
 
 extension Data {

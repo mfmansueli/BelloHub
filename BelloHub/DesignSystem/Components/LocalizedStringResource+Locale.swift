@@ -16,7 +16,7 @@ extension LocalizedStringResource {
         return copy
     }
 
-    /// The text itself, for the components that take a `String` (`ToggleRow`, `ChoiceCard`).
+    /// The text itself, for the components that take a `String` (`ToggleRow`).
     func resolved(in locale: Locale) -> String {
         String(localized: localized(in: locale))
     }

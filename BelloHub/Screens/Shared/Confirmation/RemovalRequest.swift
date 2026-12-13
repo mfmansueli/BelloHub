@@ -19,7 +19,6 @@ struct RemovalRequest<Item: Identifiable>: Identifiable {
 
     var id: String { "\(kind)-\(item.id)" }
 
-    static func archive(_ item: Item) -> RemovalRequest { RemovalRequest(item: item, kind: .archive) }
     static func delete(_ item: Item) -> RemovalRequest { RemovalRequest(item: item, kind: .delete) }
 }
 

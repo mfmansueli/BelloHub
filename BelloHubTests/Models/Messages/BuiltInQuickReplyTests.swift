@@ -10,7 +10,6 @@ import Testing
 @Suite("BuiltInQuickReply")
 struct BuiltInQuickReplyTests {
     private let now = TestClock.now
-    private static let words = QuickReplyVariable.allCases.map(\.token)
 
     @Test("There are six, with fixed ids and positions")
     func six() {

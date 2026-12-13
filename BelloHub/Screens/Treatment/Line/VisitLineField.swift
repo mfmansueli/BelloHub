@@ -17,6 +17,8 @@ struct VisitLineField: View {
     let onWrite: () -> Void
     /// Edit and Delete of a field she made (R6); nil for one that is not hers.
     var onEdit: (() -> Void)?
+    /// O9: "Edit what to record" in the long press of every field.
+    var onEditTemplate: (() -> Void)?
 
     @Environment(\.locale) private var locale
 
@@ -37,12 +39,19 @@ struct VisitLineField: View {
                     ) { viewModel.useLastTime(field) }
                 }
                 input
+                SaveToSuggestionsLink(viewModel: viewModel, field: field)
             }
         }
         .contextMenu {
             if let onEdit, !viewModel.isLocked {
                 Button(action: onEdit) { Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) } }
                     .accessibilityIdentifier("visitForm.field.editButton")
+            }
+            if let onEditTemplate, !viewModel.isLocked {
+                Button(action: onEditTemplate) {
+                    Label { Text("visitForm.editWhatToRecord") } icon: { Image(icon: .sliders) }
+                }
+                .accessibilityIdentifier("visitForm.field.editWhatToRecord")
             }
         }
         .id(field.key)
@@ -82,7 +91,11 @@ struct VisitLineField: View {
     private var isRepeated: Bool { viewModel.extras.isRepeated(field.key, in: viewModel.draft) }
 
     /// "Repeated from 1 Dec".
+    /// "✦ from dictation" until she changes it (CV-DT9), or where a repeated answer came from.
     private var note: String? {
+        if viewModel.extras.dictatedKeys.contains(field.key) {
+            return LocalizedStringResource("visitForm.field.fromDictation").resolved(in: locale)
+        }
         guard isRepeated, let date = viewModel.extras.repeatedFrom else { return nil }
         let day = viewModel.formatters.dayMonth(date)
         return LocalizedStringResource("visitForm.row.repeated", defaultValue: "Repeated from \(day)")

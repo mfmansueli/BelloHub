@@ -21,30 +21,29 @@ final class ClientKitUITests: XCTestCase {
         XCTAssertTrue(header.waitToExist(timeout: 10), "no client in the bar")
         header.tap()
 
-        XCTAssertTrue(app.element("aboutClient.sheet").waitToExist(timeout: 10), "About did not open")
-        app.tapButton("aboutClient.openRecord")
+        // F13: About is gone; the bar opens her record itself, over the draft.
         XCTAssertTrue(app.element("clientProfile.overview").waitToExist(timeout: 10), "the record did not open")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.tapButton("aboutClient.close")
+        app.tapButton("clientRecordSheet.close")
         XCTAssertTrue(header.waitToExist(timeout: 5), "the flow is not back")
         XCTAssertTrue(app.element("treatmentFlow.form").exists, "the draft left")
     }
 
     func testRenamingASavedAnswerShowsBeforeAndAfter() {
         let app = XCUIApplication.launchedOnHome()
-        app.openSettingsRow("more.personalizationRow")
-        _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
-        app.tapButton("savedAnswers.list.saved.technique")
-        // The list starts empty, so its add button is the empty state's "New option".
-        app.tapButton("savedAnswers.empty.addButton")
+        // D292: a list lives in its thing's sheet of What to record; the rename sheet is the same.
+        app.openSettingsRow("more.recordFieldsRow")
+        let allergies = app.buttons["recordTemplate.field.allergy"]
+        XCTAssertTrue(app.scrollUntilExists(allergies), "no Allergies in What to record")
+        allergies.tap()
+        app.scrollToAndTap("fieldEditor.suggestions.addButton")
         app.type("Kit Word UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
-        let option = app.buttons["personalization.option.Kit Word UI"]
+        let option = app.buttons["fieldEditor.suggestion.Kit Word UI"]
         XCTAssertTrue(option.waitToExist(timeout: 5), "the new word is not on the list")
         option.tap()
 
         // Nothing to confirm until the name changes; then the block shows the old and the new name.
-        let save = app.buttons["personalization.renameSaveButton"]
+        let save = app.buttons["savedAnswers.edit.saveButton"]
         XCTAssertTrue(save.waitToExist(timeout: 5), "no rename sheet")
         XCTAssertFalse(save.isEnabled, "Save before any change")
         XCTAssertFalse(app.element("beforeAfter").exists)
@@ -55,7 +54,7 @@ final class ClientKitUITests: XCTestCase {
         save.tap()
 
         XCTAssertTrue(save.waitToVanish(timeout: 5), "the sheet stayed")
-        XCTAssertTrue(app.buttons["personalization.option.Kit Word Renamed UI"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.buttons["fieldEditor.suggestion.Kit Word Renamed UI"].waitToExist(timeout: 5))
         XCTAssertFalse(option.exists, "the old name is still listed")
     }
 }

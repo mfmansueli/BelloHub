@@ -28,11 +28,6 @@ enum ContraindicationStatus: Equatable, Sendable {
         return lines.isEmpty ? .clear(unchecked: report.unchecked) : .warnings(lines, unchecked: report.unchecked)
     }
 
-    var hasWarnings: Bool {
-        if case .warnings = self { return true }
-        return false
-    }
-
     private static func line(
         for match: ContraindicationReport.Match, catalog: HealthFormCatalog
     ) -> ContraindicationLine {

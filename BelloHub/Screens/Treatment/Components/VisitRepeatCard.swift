@@ -14,17 +14,19 @@ struct VisitRepeatCard: View {
 
     @Environment(\.locale) private var locale
 
-    private var detail: String {
-        let fields = LocalizedStringResource("visitForm.repeat.count", defaultValue: "\(count) fields")
-            .resolved(in: locale)
-        return "\(day) · \(fields)"
+    private var fieldsText: String {
+        LocalizedStringResource("visitForm.repeat.count", defaultValue: "\(count) fields").resolved(in: locale)
     }
+
+    private var detail: String { "\(day) · \(fieldsText)" }
 
     var body: some View {
         RowWithEnd(title: LocalizedStringResource("visitForm.repeat.title").resolved(in: locale)) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("visitForm.repeat.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink)
+                // Read "Nov 23, 2 fields", not " · " (W8 audit).
+                Text(verbatim: detail, spokenAs: [day, fieldsText], locale: locale)
+                    .font(Typography.meta).foregroundStyle(Palette.ink)
             }
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)

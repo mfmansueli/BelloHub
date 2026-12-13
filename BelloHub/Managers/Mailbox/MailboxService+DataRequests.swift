@@ -25,11 +25,6 @@ extension MailboxService {
         persist()
     }
 
-    /// D74: deleted on this iPhone, the server deletion still waiting in the outbound queue.
-    func deletionWaits(itemID: String) -> Bool {
-        dataRequests[itemID]?.deletionWaits(pending: pendingWriteIDs) ?? false
-    }
-
     /// D74: where the deletion of a request is (not deleted, waiting, refused by the server, confirmed).
     func deletion(itemID: String) -> DataRequestProgress.Deletion {
         dataRequests[itemID]?.deletion(pending: pendingWriteIDs) ?? .notDeleted

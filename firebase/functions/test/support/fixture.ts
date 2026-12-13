@@ -80,9 +80,27 @@ export interface ServiceOptionsCase {
   };
 }
 
+/**
+ * Booking page's "What clients see" (MR-BB6 to BB10): the sample day `SlotPreviewBuilder` shows on her iPhone, with the
+ * calculator input it used. `recommended` is the preview's "shown first" and `expected` minus it is "also open".
+ */
+export interface SlotPreviewCase extends FreeSlotsCase {
+  preview: {
+    now: string;
+    stepMinutes: number;
+    compact: boolean;
+    minNoticeHours: number;
+    services: { name: string; durationMinutes: number; position: number }[];
+    sampleVisit: [string, number] | null;
+    shownFirst: string[];
+    alsoBookable: string[];
+  };
+}
+
 export interface RulesFixture {
   slotStepMinutes: number;
   freeSlots: FreeSlotsCase[];
+  slotPreview: SlotPreviewCase[];
   cancellation: CancellationCase[];
   lateCancellation: LateCancellationCase[];
   registrationQuota: RegistrationQuotaCase[];

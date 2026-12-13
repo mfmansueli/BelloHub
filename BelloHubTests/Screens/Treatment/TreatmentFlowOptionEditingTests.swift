@@ -22,7 +22,7 @@ struct TreatmentFlowOptionEditingTests {
     /// Saves `settings` as her template and builds the form's fields again, as the screen does when it changes.
     private func useTemplate(_ settings: [RecordFieldSetting], in world: TreatmentFlowWorld) async throws {
         try await world.model.profile.saveTemplate(
-            RecordTemplate(fields: settings, intake: [], updatedAt: TestClock.now)
+            RecordTemplate(fields: settings, updatedAt: TestClock.now)
         )
         world.model.buildFieldsKeepingAnswers()
     }
@@ -59,11 +59,11 @@ struct TreatmentFlowOptionEditingTests {
 
     // MARK: - Saved words
 
-    @Test("A saved technique deleted from the list, as Personalization does, takes its line out of this visit")
+    @Test("A saved aftercare word deleted from its list, as What to record does, takes its line out of this visit")
     func savedWordDeleted() async throws {
         let world = try await TreatmentFlowWorld.make()
         let options = OptionCatalogService(vault: VaultService(repository: world.repository), now: { TestClock.now })
-        let drainage = try await options.add("Lymphatic drainage", to: .technique)
+        let drainage = try await options.add("Lymphatic drainage", to: .aftercare)
         let model = TreatmentFlowViewModel(
             request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
             profile: world.model.profile, options: options,
@@ -71,15 +71,44 @@ struct TreatmentFlowOptionEditingTests {
             autosaveDelay: .zero, now: { TestClock.now }
         )
         await model.load()
-        let technique = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+        let technique = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
         #expect(model.optionOwners(for: technique)[OptionNameRules.key(drainage.name)] == .saved(drainage))
         model.set("Lymphatic drainage\nSlow pressure", for: technique.key)
 
-        #expect(await PersonalizationViewModel(options: options).deleteAsync(drainage.id))
+        #expect(await SavedWordsViewModel(options: options).deleteAsync(drainage.id))
         model.optionDeleted(drainage.name, field: technique)
 
         #expect(model.draft.value(for: technique.key) == "Slow pressure")
         #expect(model.quickTags(for: technique).isEmpty)
+    }
+
+    @Test("A new word is used for this visit only; Save to suggestions, once, keeps it in the thing's list (MR-C16)")
+    func newWordOfferedOnce() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        let options = OptionCatalogService(vault: VaultService(repository: world.repository), now: { TestClock.now })
+        let model = TreatmentFlowViewModel(
+            request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
+            profile: world.model.profile, options: options,
+            names: .init(serviceFallback: "Treatment", notes: "Observations", recommendation: "Recommendation"),
+            autosaveDelay: .zero, now: { TestClock.now }
+        )
+        await model.load()
+        let aftercare = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
+        model.addTag("Ice for ten minutes", save: false, field: aftercare)
+
+        #expect(model.draft.value(for: aftercare.key) == "Ice for ten minutes")
+        #expect(model.newWords.offer == VisitNewWords.Offer(fieldKey: aftercare.key, word: "Ice for ten minutes"))
+        #expect(options.names(in: .aftercare).isEmpty)
+        #expect(model.quickTags(for: aftercare).first == "Ice for ten minutes", "this visit's word leads its list")
+
+        model.saveOfferedSuggestion()
+
+        #expect(model.newWords.offer == nil)
+        #expect(await Wait.untilMain { options.names(in: .aftercare) == ["Ice for ten minutes"] })
     }
 
     // MARK: - Her template

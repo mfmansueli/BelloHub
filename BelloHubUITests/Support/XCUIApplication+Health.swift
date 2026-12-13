@@ -18,8 +18,49 @@ extension XCUIApplication {
         )
     }
 
-    /// Taps Add on Documents and then one of its choices (`clientRecord.documents.addConsent`, `.recordPatchTest`,
-    /// `.sendForm`). Add is the empty state's button while nothing is kept, then the one in the Kept title.
+    /// The words of each item of Documents' Add menu (F7, D272) in the localizations the audits walk
+    /// (`AuditRun.standardLocales`: en, pt-BR, de, ar, hi), copied from Localizable.xcstrings: iOS does not pass a
+    /// menu item's SwiftUI identifier on, so the item is found by its label. English only made HealthAudit stop at the
+    /// first other language (W8: "Papel assinado" on screen, the walk looking for "Signed paper").
+    static let documentAddLabels: [String: [String]] = [
+        "clientRecord.documents.sendForm": [
+            "Send form", "Enviar formulário", "Formular senden",
+            "إرسال نموذج", "फ़ॉर्म भेजें"
+        ],
+        "clientRecord.documents.askSignature": [
+            "Ask for a signature", "Pedir assinatura", "Unterschrift anfragen",
+            "طلب توقيع", "हस्ताक्षर माँगें"
+        ],
+        "clientRecord.documents.fillForm": [
+            "Fill in a form", "Preencher um formulário", "Formular ausfüllen",
+            "تعبئة نموذج", "फ़ॉर्म भरवाएँ"
+        ],
+        "clientRecord.documents.signConsent": [
+            "Sign a consent", "Assinar um consentimento", "Einwilligung unterschreiben",
+            "توقيع موافقة", "सहमति पर हस्ताक्षर कराएँ"
+        ],
+        "clientRecord.documents.addConsent": [
+            "Signed paper", "Papel assinado", "Unterschriebenes Papier",
+            "ورقة موقّعة", "हस्ताक्षर किया हुआ काग़ज़"
+        ],
+        "clientRecord.documents.addFile": [
+            "File", "Arquivo", "Datei",
+            "ملف", "फ़ाइल"
+        ],
+        "clientRecord.documents.recordPatchTest": [
+            "Patch test", "Teste de alergia", "Allergietest",
+            "اختبار الحساسية", "एलर्जी टेस्ट"
+        ]
+    ]
+
+    /// One item of Documents' Add menu, by its identifier or its words in any of the audited localizations.
+    @MainActor
+    func documentAddItem(_ choice: String) -> XCUIElement {
+        menuItem(choice, labels: Self.documentAddLabels[choice] ?? [choice])
+    }
+
+    /// Taps Add on Documents and then one of its menu's items (`clientRecord.documents.addConsent`,
+    /// `.recordPatchTest`, `.sendForm`). Add is beside the empty state while nothing is kept, then in a part's title.
     @MainActor
     func addDocument(_ choice: String, file: StaticString = #filePath, line: UInt = #line) {
         let add = buttons["clientRecord.documents.add"].firstMatch
@@ -33,7 +74,14 @@ extension XCUIApplication {
         }
         XCTAssertTrue(add.waitToBeHittable(timeout: 5), "Add on Documents cannot be tapped", file: file, line: line)
         add.tap()
-        tapButton(choice, file: file, line: line)
+        let item = documentAddItem(choice)
+        // The last items of a long menu sit below its fold (AX5). A swipe on a menu that has nothing to scroll ends
+        // on one of its items and chooses it, which closes the menu: stop once the menu is gone.
+        for _ in 0 ..< 2 where !item.waitToBeHittable(timeout: 3) && collectionViews.firstMatch.exists {
+            collectionViews.firstMatch.swipeUp()
+        }
+        XCTAssertTrue(item.waitToBeHittable(timeout: 5), "no \(choice) in Add", file: file, line: line)
+        item.tap()
     }
 
     /// In the paper sheet of an existing record: opens "More" (D130, F4), where Delete sits, and brings Delete into
@@ -213,7 +261,8 @@ extension XCUIApplication {
             "visitForm.nextField", "treatmentFlow.form.saveButton",
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton",
             "photoPost.shareButton", "treatmentFlow.saved.doneButton", "visitDetail.continueButton",
-            "formReview.finish", "onboarding.profession.continueButton", "onboarding.services.continueButton"
+            "formReview.finish", "formReview.next", "onboarding.profession.continueButton",
+            "onboarding.services.continueButton"
         ].map { buttons[$0] }
             .first { $0.exists }
         // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).

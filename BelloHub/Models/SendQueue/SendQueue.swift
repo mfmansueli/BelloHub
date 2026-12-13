@@ -37,8 +37,4 @@ struct SendQueue: Equatable, Sendable {
 
     /// Every item the screens can act on, to find one by its id.
     var all: [SendQueueItem] { now + laterToday + upcoming + doneToday + leftBehind }
-
-    func item(_ id: String) -> SendQueueItem? {
-        all.first { $0.id == id }
-    }
 }

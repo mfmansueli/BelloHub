@@ -30,6 +30,9 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
+        "devices.title",
+        "keepOnRecord.title", "clientRecord.documents.healthForm", "clientFile.title", "clientFile.title.edit",
+        "patch.edit.title", "health.patch.record",
         "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",
         "formTemplates.own.title", "formTemplates.askTitle", "forms.create.form", "forms.create.consent",
         "formSend.who.title", "clientMode.choose.consent", "clientMode.choose.form",
@@ -48,14 +51,15 @@ struct NavigationTitleFitTests {
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",
         "blockTime.title", "blockTime.edit.title", "blockList.title", "bookingRequest.suggest.title",
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
-        "cancelAppointment.title", "cancelPolicy.title", "workplace.where.title",
+        "cancelAppointment.title", "bookingPolicy.title", "bookingSettings.fullPreview.title",
+        "workplace.where.title",
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
-        "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "clientMerge.conflicts.title", "clientMerge.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
         "savedOptions.title", "savedAnswers.edit.title", "formSend.title",
         "formTemplates.title", "help.title", "incident.title", "incidentDetail.title",
         "help.licenses.title",
-        "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",
+        "newAppointment.title", "noShowHistory.title", "noShowMark.title", "onb.service.title",
         "onb.terminology.addTitle", "privacy.title", "products.editor.addTitle", "products.editor.editTitle",
         "quickReplies.editor.addTitle", "quickReplies.editor.editTitle", "recordHistory.correction.title",
         "recordHistory.edit.title", "recordHistory.photo.title", "recordHistory.title",
@@ -68,7 +72,7 @@ struct NavigationTitleFitTests {
         "recordTemplate.services.title", "recordTemplate.answers.title", "availability.review.title",
         "optionAdd.chip", "waitlist.chooseTime.title", "weekGlance.title", "products.title", "waitlist.title",
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
-        "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
+        "tags.title", "iPhoneCalendar.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
         "clientRecord.fillField.title", "clientRecord.remember.note",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"

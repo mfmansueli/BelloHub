@@ -85,11 +85,6 @@ struct AccessibilityMotionTests {
 
         #expect(UnreadPulse.pulses(policy: policy) == 2)
         #expect(UnreadPulse.totalDuration(policy: policy) <= Motion.ambientInformationBudget)
-        #expect(UnreadPulse.isPulsing(elapsed: 0, policy: policy))
-        #expect(UnreadPulse.isPulsing(elapsed: 4.9, policy: policy))
-        #expect(!UnreadPulse.isPulsing(elapsed: 5, policy: policy))
-        #expect(!UnreadPulse.isPulsing(elapsed: 60, policy: policy))
-        #expect(!UnreadPulse.isPulsing(elapsed: -1, policy: policy))
     }
 
     @Test("The dot rests with Reduce Motion, Low Power Mode and in UI tests",
@@ -97,7 +92,7 @@ struct AccessibilityMotionTests {
                       MotionPolicy(uiTesting: true)])
     func pulseOffWhenRestricted(policy: MotionPolicy) {
         #expect(UnreadPulse.pulses(policy: policy) == 0)
-        #expect(!UnreadPulse.isPulsing(elapsed: 0, policy: policy))
+        #expect(UnreadPulse.totalDuration(policy: policy) == 0)
     }
 
     @Test("A toast fades in instead of dropping with Prefer Cross-Fade")

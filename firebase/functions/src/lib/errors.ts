@@ -22,10 +22,14 @@ export const ERROR_CODES = [
   'NOT_PUBLISHED',
   'PRO_REQUIRED',
   'LINK_EXPIRED',
+  'LINK_CANCELLED',
   'KIND_MISMATCH',
   'ALREADY_ANSWERED',
   'NOT_CONFIGURED',
   'TRY_AGAIN',
+  'RECENT_SIGN_IN_REQUIRED',
+  'DEVICE_REMOVED',
+  'SEED_MISMATCH',
   'INTERNAL'
 ] as const;
 
@@ -56,10 +60,14 @@ export const ERROR_STATUS: Record<ErrorCode, { status: string; http: number }> =
   NOT_PUBLISHED: { status: 'failed-precondition', http: 400 },
   PRO_REQUIRED: { status: 'failed-precondition', http: 400 },
   LINK_EXPIRED: { status: 'not-found', http: 404 },
+  LINK_CANCELLED: { status: 'not-found', http: 404 },
   KIND_MISMATCH: { status: 'invalid-argument', http: 400 },
   ALREADY_ANSWERED: { status: 'already-exists', http: 409 },
   NOT_CONFIGURED: { status: 'unavailable', http: 503 },
   TRY_AGAIN: { status: 'unavailable', http: 503 },
+  RECENT_SIGN_IN_REQUIRED: { status: 'unauthenticated', http: 401 },
+  DEVICE_REMOVED: { status: 'permission-denied', http: 403 },
+  SEED_MISMATCH: { status: 'failed-precondition', http: 400 },
   INTERNAL: { status: 'internal', http: 500 }
 };
 

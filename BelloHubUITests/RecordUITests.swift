@@ -15,18 +15,12 @@ final class RecordUITests: XCTestCase {
     }
 
     func testHistoryCorrectsALockedRecordOnlyWithAReason() {
-        let app = XCUIApplication.launchedOnRecordHistory()
-        let locked = XCUIApplication.lockedRecordID
+        let app = XCUIApplication.launchedOnLockedVisit()
 
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
-        // The overview's sections come in one after another (StaggeredStack), so each is waited for, not read at once.
-        XCTAssertTrue(app.element("recordHistory.lockNotice").waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("recordHistory.incidents").waitToExist(timeout: 5))
-        // The lazy list builds a row only once it scrolls near the screen.
-        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 30))
         // The correction sheet: the original stays; Save waits, and the line under it says what is missing (FC-24):
         // first a change, then, with a new text, the reason.
-        app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
+        app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         XCTAssertTrue(app.element("changeConfirm.reason").exists)
         let save = app.buttons["recordHistory.correction.saveButton"]
         let missing = app.element("recordHistory.correction.problem")
@@ -47,18 +41,14 @@ final class RecordUITests: XCTestCase {
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 
-        // The trail now has two corrections (the seeded one and hers).
-        let corrections = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.trail.correction.'"))
-        XCTAssertTrue(corrections.element(boundBy: 1).waitToExist(timeout: 10))
+        // The visit's own change history keeps the trail (4.7 is gone, CV-RE: one place per visit).
+        XCTAssertTrue(app.scrollUntilExists(app.element("visitDetail.history")))
     }
 
     func testACorrectionTypedAsksBeforeAnotherFieldOrCloseDropsIt() {
-        let app = XCUIApplication.launchedOnRecordHistory()
-        let locked = XCUIApplication.lockedRecordID
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
-        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
-        app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
+        let app = XCUIApplication.launchedOnLockedVisit()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 30))
+        app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
         app.typeIntoNote(" Typed and not saved.", identifier: "recordHistory.correction.newValueField")
 
         let chips = app.buttons.matching(
@@ -142,9 +132,9 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(notes.waitToExist(timeout: 5))
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
-        app.chooseSegment("exportRecord.audience", index: 1)
+        app.tapButton("exportRecord.audience.healthProfessional")
         XCTAssertTrue(notes.isEnabled)
-        app.chooseSegment("exportRecord.audience", index: 0)
+        app.tapButton("exportRecord.audience.client")
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
         app.selectSegment(1, in: "exportRecord.periodPicker") // the last 12 months

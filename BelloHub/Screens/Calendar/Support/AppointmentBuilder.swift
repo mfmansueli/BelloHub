@@ -22,6 +22,8 @@ enum AppointmentBuilder {
         var sessionPlanID: UUID?
         /// The service's options she chose (D183); empty for a service without options.
         var options: [ServiceOption] = []
+        /// Her note for this visit (D318); blank stores none.
+        var note = ""
     }
 
     static func totalMinutes(_ choice: Choice) -> Int {
@@ -44,7 +46,8 @@ enum AppointmentBuilder {
             guests: choice.guestNames.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) },
             serviceTiming: choice.service.visitTiming,
             serviceMinutes: ServiceOptionRules.minutes(choice.service, chosen: choice.options),
-            sessionPlanID: choice.sessionPlanID, createdAt: now
+            sessionPlanID: choice.sessionPlanID, createdAt: now,
+            privateNote: AppointmentEditRules.storedNote(choice.note)
         )
     }
 

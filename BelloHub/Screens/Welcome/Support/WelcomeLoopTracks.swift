@@ -12,7 +12,6 @@ import CoreGraphics
 /// places. Every track ends where it started (`WelcomeLoopTracksTests`), so the loop has no cut.
 enum WelcomeLoopTracks {
     typealias Key = WelcomeLoopKey
-    private typealias Geometry = WelcomeLoopGeometry
 
     /// Every track, built once.
     static let all: [WelcomeLoopPart: WelcomeLoopTrack] = {

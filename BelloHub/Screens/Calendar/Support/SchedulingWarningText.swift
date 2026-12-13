@@ -19,10 +19,16 @@ struct SchedulingWarningText {
         var id: SchedulingWarning { warning }
     }
 
+    /// The visit this one runs into, as the overlap line names it ("Overlaps Beatriz Moura at 14:30.").
+    struct Neighbour: Equatable {
+        let name: String
+        let startsAt: Date
+    }
+
     let clientName: String
     let serviceName: String
-    /// The client of a visit this one clashes with.
-    let neighbourName: (UUID) -> String?
+    /// The visit this one clashes with, by its id; nil when it cannot be read (the line then names no one).
+    let neighbour: (UUID) -> Neighbour?
     let catalog: HealthFormCatalog?
     let formatters: Formatters
 
@@ -46,15 +52,9 @@ struct SchedulingWarningText {
                          LocalizedStringResource("scheduling.warning.inThePast.message",
                                                  defaultValue: "You can still book it, for example a past visit."))
         case .overlap(let id):
-            return entry(warning, "overlap", overlapTitle(id),
-                         LocalizedStringResource("scheduling.warning.overlap.message",
-                                                 defaultValue: "Two appointments would be at the same time."))
-        case .blocked:
-            return entry(warning, "blocked",
-                         LocalizedStringResource("scheduling.warning.blocked.title",
-                                                 defaultValue: "This time is blocked."),
-                         LocalizedStringResource("scheduling.warning.blocked.message",
-                                                 defaultValue: "You closed it in your calendar."))
+            return entry(warning, "overlap", overlapTitle(id), nil)
+        case .blocked(let label, let interval):
+            return entry(warning, "blocked", blockedTitle(label, interval), nil)
         case .dayOff:
             return entry(warning, "dayOff",
                          LocalizedStringResource("scheduling.warning.dayOff.title",
@@ -68,9 +68,7 @@ struct SchedulingWarningText {
                          LocalizedStringResource("scheduling.warning.closedDay.message",
                                                  defaultValue: "It is outside your weekly hours."))
         case .outsideHours(let kind):
-            return entry(warning, "outsideHours", outsideTitle(kind),
-                         LocalizedStringResource("scheduling.warning.outside.message",
-                                                 defaultValue: "It is outside your working hours."))
+            return outsideEntry(warning, kind)
         case .insideBreak(let label):
             return entry(warning, "break",
                          LocalizedStringResource("scheduling.warning.break.title",
@@ -89,25 +87,55 @@ struct SchedulingWarningText {
         }
     }
 
+    /// CV-NA4: "Overlaps Beatriz Moura at 14:30." The line under the time; the screen adds its ways out.
     private func overlapTitle(_ id: UUID) -> LocalizedStringResource {
-        guard let other = neighbourName(id) else {
+        guard let other = neighbour(id) else {
             return LocalizedStringResource("scheduling.warning.overlap.titleGeneric",
                                            defaultValue: "Overlaps with another appointment.")
         }
-        return LocalizedStringResource("scheduling.warning.overlap.title",
-                                       defaultValue: "Overlaps with \(BidiIsolate.wrap(other)).")
+        return LocalizedStringResource(
+            "newAppointment.conflict.overlaps",
+            defaultValue: "Overlaps \(BidiIsolate.wrap(other.name)) at \(formatters.time(other.startsAt))."
+        )
     }
 
-    private func outsideTitle(_ kind: SchedulingWarning.OutsideHours) -> LocalizedStringResource {
+    /// CV-CX1: "Overlaps your block: Lunch, 12:00–13:00." A block she gave no name keeps the plain line.
+    private func blockedTitle(_ label: String?, _ interval: DateInterval) -> LocalizedStringResource {
+        let name = label?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !name.isEmpty else {
+            return LocalizedStringResource("scheduling.warning.blocked.title", defaultValue: "This time is blocked.")
+        }
+        let span = formatters.timeSpan(from: interval.start, to: interval.end)
+        return LocalizedStringResource(
+            "newAppointment.overlapsBlock", defaultValue: "Overlaps your block: \(BidiIsolate.wrap(name)), \(span)."
+        )
+    }
+
+    /// CV-CX1 (decision 9): the time, the edge of her hours, and that she can still book it.
+    private func outsideEntry(_ warning: SchedulingWarning, _ kind: SchedulingWarning.OutsideHours) -> Entry {
         switch kind {
-        case .beforeOpening:
-            LocalizedStringResource("scheduling.warning.outside.before",
-                                    defaultValue: "Starts before your working hours.")
-        case .afterClosing:
-            LocalizedStringResource("scheduling.warning.outside.after", defaultValue: "Ends after your working hours.")
+        case .beforeOpening(let start, let opensAt):
+            entry(warning, "outsideHours", LocalizedStringResource(
+                "newAppointment.outsideHours.before",
+                defaultValue: """
+                \(formatters.time(start)) is before your hours (from \(formatters.time(opensAt))). You can still book \
+                it; your page doesn't offer this time to clients.
+                """
+            ), nil)
+        case .afterClosing(let start, let closesAt):
+            entry(warning, "outsideHours", LocalizedStringResource(
+                "newAppointment.outsideHours.after",
+                defaultValue: """
+                \(formatters.time(start)) is after your hours (until \(formatters.time(closesAt))). You can still book \
+                it; your page doesn't offer this time to clients.
+                """
+            ), nil)
         case .betweenStretches:
-            LocalizedStringResource("scheduling.warning.outside.between",
-                                    defaultValue: "Falls between your working stretches.")
+            entry(warning, "outsideHours",
+                  LocalizedStringResource("scheduling.warning.outside.between",
+                                          defaultValue: "Falls between your working stretches."),
+                  LocalizedStringResource("scheduling.warning.outside.message",
+                                          defaultValue: "It is outside your working hours."))
         }
     }
 

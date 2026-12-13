@@ -97,36 +97,53 @@ final class ServicesAuditUITests: XCTestCase {
         app.tapButton("addOnEditor.cancelButton")
     }
 
+    /// Products live in the products field of What to record (D295).
     private func walkProducts(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("more.productsRow")
-        XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitToExist(timeout: 8),
+        app.tapButton("more.recordFieldsRow")
+        // Products is a field of the visit, the second of What to record's two moments (D187).
+        app.chooseSegment("recordTemplate.tabs", index: 1)
+        // Found by its name in each audited language: the walk looked for the English word only and stopped at the
+        // pt-BR pass (W8 closing audit).
+        let field = Self.productsField(in: app)
+        XCTAssertTrue(app.scrollUntilExists(field), "\(tag) products field")
+        field.tap()
+        // Her products sit under the field's switches, below the first screen of the sheet's list.
+        XCTAssertTrue(app.scrollUntilExists(app.button(prefix: "products.row.", containing: "Calming serum")),
                       "\(tag) products")
         try audit(app, "\(tag) products")
-        app.tapAdd(in: "products")
+        // Add sits in the title of the products part, above the rows. At AX5 the audit leaves the list further down,
+        // in the suggestions, and the title has left the list's tree, so a search downwards never finds it (W8):
+        // climb back to it first, in short drags that stop before the sheet itself moves.
+        let add = app.buttons["fieldEditor.products.addButton"]
+        if !(add.exists && add.isHittable) {
+            XCTAssertTrue(app.scrollUpUntilVisible(add) || app.scrollUntilVisible(add), "\(tag) products add")
+        }
+        app.tapButton("fieldEditor.products.addButton")
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")
+        // The field's sheet closes before What to record goes back to More.
+        app.tapButton("fieldEditor.cancelButton")
         app.goBack()
     }
 
     private func walkCredentials(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("more.credentialsRow")
+        // Training is a part of the booking page (MR-BB2). Back from What to record at AX5, More's list sits where
+        // that row was, and the booking page's row, the first one, is above the screen.
+        let bookingPage = app.buttons["more.bookingPageRow"]
+        if !(bookingPage.waitToExist(timeout: 2) && bookingPage.isHittable) {
+            XCTAssertTrue(app.scrollUpUntilVisible(bookingPage), "\(tag) booking page row")
+        }
+        app.tapButton("more.bookingPageRow")
+        app.scrollToAndTap("bookingSettings.trainingRow")
         XCTAssertTrue(app.element("credentials.showToggle").waitToExist(timeout: 8), "\(tag) credentials")
         try audit(app, "\(tag) credentials")
-        let preview = app.buttons["credentials.previewButton"]
-        let found = app.scrollUntilVisible(preview, limit: 40)
-        XCTAssertTrue(found, "\(tag) credentials, preview button")
+        // The live line replaced the preview sheet (MR-T1, D287).
+        XCTAssertTrue(
+            app.scrollUntilVisible(app.element("credentials.live"), limit: 40), "\(tag) credentials, live line"
+        )
         try audit(app, "\(tag) credentials, scrolled")
-        // The audit may leave the list elsewhere, and a list builds only the rows near the screen.
-        XCTAssertTrue(app.scrollUntilVisible(preview, limit: 40), "\(tag) credentials, preview button again")
-        // "Hittable" includes the part under the floating tab bar; at the largest size in German the tap landed there.
-        app.bringIntoView(preview)
-        preview.tap()
-        XCTAssertTrue(app.element("credentialsPreview.card").waitToExist(timeout: 5), "\(tag) preview")
-        try audit(app, "\(tag) credentials preview")
-        app.tapButton("credentialsPreview.doneButton")
-        app.scrollToTop()
-        XCTAssertTrue(app.scrollUntilVisible(app.buttons["credentials.addButton"]), "\(tag) add credential row")
+        XCTAssertTrue(app.buttons["credentials.addButton"].waitToExist(timeout: 5), "\(tag) add in the corner")
         app.tapButton("credentials.addButton")
         XCTAssertTrue(
             app.textFields["credentialEditor.titleField"].waitToExist(timeout: 5), "\(tag) credential form"
@@ -134,6 +151,19 @@ final class ServicesAuditUITests: XCTestCase {
         try audit(app, "\(tag) credential form")
         app.tapButton("credentialEditor.cancelButton")
         app.goBack()
+        app.goBack()
+    }
+
+    /// The products field's name in the audited languages (`record.field.products`, `products.title`).
+    private static let productsWords = ["Products", "Produtos", "Produkte", "المنتجات", "उत्पाद", "प्रोडक्ट"]
+
+    private static func productsField(in app: XCUIApplication) -> XCUIElement {
+        let named = productsWords.map { NSPredicate(format: "label CONTAINS %@", $0) }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "identifier BEGINSWITH %@", "recordTemplate.field."),
+            NSCompoundPredicate(orPredicateWithSubpredicates: named)
+        ])
+        return app.buttons.matching(predicate).firstMatch
     }
 
     // MARK: - Audit
@@ -153,7 +183,7 @@ final class ServicesAuditUITests: XCTestCase {
         if screen.contains("credentials") {
             options.exceptions.custom = { kind, element in
                 (kind == .clipped || kind == .dynamicType) && element.frame.width >= 360
-                    && ["credentials.showToggle", "credentials.previewButton"].contains(element.identifier)
+                    && ["credentials.showToggle"].contains(element.identifier)
             }
         }
         try app.auditAccessibility(screen, options)

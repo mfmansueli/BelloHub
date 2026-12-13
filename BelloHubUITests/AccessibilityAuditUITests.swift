@@ -109,10 +109,10 @@ final class AccessibilityAuditUITests: XCTestCase {
         try audit(app, "\(tag) alerts")
 
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) more")
         try audit(app, "\(tag) more")
         try walkSettingsRow(
-            app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account"
+            app, row: "more.profileCard", first: app.textFields["account.nameField"], tag: "\(tag) account"
         )
         try walkSettingsRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
         try walkSettingsRow(
@@ -130,9 +130,10 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func walkWorkplace(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
         app.openSettingsRow("more.bookingPageRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.workplaceRow"]), "\(tag) workplace row")
+        let placeRow = app.buttons["bookingSettings.requirements.placeRow"]
+        XCTAssertTrue(app.scrollUntilExists(placeRow), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
-        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("bookingSettings.requirements.placeRow")
         XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 8), "\(tag) workplace")
         try audit(app, "\(tag) where you work")
         app.type("Rua Augusta 1200", intoField: "workplace.streetField")
@@ -176,9 +177,9 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func walkRecordHistory(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(
             locale: locale, largestText: largestText,
-            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "lockedVisit"]
         )
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30), "\(tag) record history")
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 30), "\(tag) record history")
         try audit(app, "\(tag) record history")
         app.swipeUp()
         try audit(app, "\(tag) record history, lower half")
@@ -201,7 +202,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.swipeUp()
         try audit(app, "\(tag), lower half")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) back on More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 5), "\(tag) back on More")
     }
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`, whose filter was

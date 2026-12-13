@@ -32,6 +32,7 @@ All writes by Functions with the Admin SDK except where "owner" is stated. Docum
 - `rescheduleRequests/{id}`, `waitlist/{id}`: operational request data.
 - `contacts/{ownerUid}_{phoneHash}`: `phoneHash` (HMAC-SHA256 with a server pepper from Secret Manager), `lastIntakeAt?`, `bookingCount`, `noShowCount?`. Used for "ask the health form again after 12 months" and the optional no-show limit; **no names, no content**. The no-show count is computed from the professional's own markings pushed by the app (`NoShowMark`), scoped per owner only.
 - `devices/{uid}/tokens/{tokenId}`: FCM token, platform, `lastSeenAt`.
+- `pagePreviews/{uid}` (D280): her one page preview (token hash, her draft page and hours as they would be published, no health-form questions, `expiresAt` +30 min). Firestore **TTL policy** on `expiresAt` plus the cleanup job; replaced by her next preview, deleted with the account. No client access (API.md 5.22, 5.23, 6.2).
 - `rate/{key}`: counters for rate limiting with TTL.
 - `audit/{id}`: security events without PII (key changes, deletions, token revocations), TTL 400 days.
 

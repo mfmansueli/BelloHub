@@ -20,6 +20,16 @@ extension XCUIApplication {
         )).firstMatch
     }
 
+    /// An item found by its identifier or its words in any of several languages (a walk that runs per locale).
+    @MainActor
+    func menuItem(_ identifier: String, labels: [String]) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(
+            format: "(elementType == %d OR elementType == %d) AND (identifier == %@ OR label IN %@)",
+            XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue,
+            identifier, labels
+        )).firstMatch
+    }
+
     /// An item whose words end with a number ("To see 2"): its identifier, or what its label starts with.
     @MainActor
     func menuItem(_ identifier: String, labelPrefix: String) -> XCUIElement {

@@ -103,6 +103,11 @@ struct FormIndicatorEditorSheet: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(hasChanges)
+        // Typing stops at the caps of the name, range names and notes (`CustomFormRules.cappingWords`).
+        .onChange(of: indicator) {
+            let capped = CustomFormRules.cappingWords(indicator)
+            if capped != indicator { indicator = capped }
+        }
         .onChange(of: indicator) { _, changed in onChange(changed) }
     }
 

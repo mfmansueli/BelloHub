@@ -11,17 +11,22 @@ import SwiftUI
 struct HealthAnswersLine: View {
     let viewModel: ClientHealthViewModel
     let form: HealthForm
+    /// The answers shown before "See all" (F16); nil shows every one.
+    var limit: Int?
     @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            let rows = viewModel.answerRows
+            let all = viewModel.answerRows
+            let rows = limit.map { Array(all.prefix($0)) } ?? all
             ForEach(rows) { row in
                 HealthAnswerRow(
                     name: row.name, value: row.value, isAnswered: row.isAnswered,
-                    isLast: !form.isForMinor && row.id == rows.last?.id, identifier: "healthAnswer.answer.\(row.key)"
+                    isLast: !form.isForMinor && row.id == rows.last?.id,
+                    identifier: "healthAnswer.answer.\(row.key)"
                 )
             }
+            // Folded or not, the young person's name stays with the answers.
             if form.isForMinor {
                 let name = form.minorName ?? ""
                 HealthAnswerRow(

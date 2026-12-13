@@ -67,11 +67,13 @@ struct ServicesStepView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("onboarding.services.category.\(group.id).\(category.id)")
             }
-            ForEach(category.rows) { row in
-                ServiceChoiceRow(
-                    row: row, formatters: formatters, onToggle: { viewModel.toggleService(row) },
-                    onEdit: { sheet = .edit(row) }
-                )
+            ListCard(dividerInset: Spacing.md) {
+                ForEach(category.rows) { row in
+                    ServiceChoiceRow(
+                        row: row, formatters: formatters, onToggle: { viewModel.toggleService(row) },
+                        onEdit: { sheet = .edit(row) }
+                    )
+                }
             }
         }
     }

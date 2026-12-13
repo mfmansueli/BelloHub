@@ -9,7 +9,7 @@ import Foundation
 struct AboutClientRow: Identifiable {
     /// What a tap opens.
     enum Target {
-        case lists
+        case list(KnowledgeSection)
         case note
         case field(ClientFieldRows.Row)
     }
@@ -88,7 +88,7 @@ extension AboutClientRow {
             ? .alert(entries.formatted(.list(type: .and, width: .narrow).locale(locale))) : .chips(entries)
         return AboutClientRow(
             id: section.rawValue, label: section.titleResource.resolved(in: locale),
-            value: entries.isEmpty ? add(locale) : filled, target: .lists
+            value: entries.isEmpty ? add(locale) : filled, target: .list(section)
         )
     }
 

@@ -20,6 +20,13 @@ struct ClientEditBookingSection: View {
                 .font(Typography.metaStrong)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
+            // CV-CL4: how this client books, said before the switch that stops it.
+            if !viewModel.draft.onlineBookingStopped {
+                Text("clientEdit.booking.throughLink")
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("clientEdit.booking.throughLink")
+            }
             ListCard(dividerInset: Spacing.md) {
                 ToggleRow(
                     title: stopTitle,

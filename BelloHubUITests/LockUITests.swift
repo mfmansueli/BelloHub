@@ -31,9 +31,11 @@ final class LockUITests: XCTestCase {
         app.tapButton("locked.help.signOutButton")
         XCTAssertTrue(app.buttons["signIn.appleButton"].waitToExist(timeout: 5))
 
-        // The same phone account signs in again: her workspace is still there (a sign-in opens it without Face ID).
+        // The same phone account signs in again: her workspace is still there, behind her face (SEC-15: a sign-in is
+        // not the owner, so with the face failing it stays on Locked).
         app.createAccount(phone: "+5511987654321")
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        XCTAssertTrue(app.staticTexts["locked.title"].waitToExist(timeout: 10))
+        XCTAssertFalse(app.staticTexts["home.greeting"].exists)
     }
 
     /// ENTRY-08: when the vault does not open, the screen offers Try again and the support address; once the store
@@ -140,7 +142,7 @@ final class LockUITests: XCTestCase {
 
         // Sign out lives in Account (7.1) since S10.
         app.tab(4).tap()
-        app.tapButton("more.accountRow")
+        app.tapButton("more.profileCard")
         app.bringIntoView(app.buttons["account.signOutButton"])
         app.tapButton("account.signOutButton")
         app.tapButton("account.signOutConfirmButton")

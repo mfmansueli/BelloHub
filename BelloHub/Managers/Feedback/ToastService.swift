@@ -128,12 +128,6 @@ final class ToastService {
         present(Toast(id: work, message: message, kind: kind, feedback: feedback, action: action))
     }
 
-    /// Lets the working pill go when there is nothing to say.
-    func endWorking(_ work: Toast.ID) {
-        guard current?.id == work else { return }
-        dismiss()
-    }
-
     /// A VoiceOver-only result, for a change the screen already shows in place (a "Copied" label, a row that changes
     /// state). No pill; with `haptic` the success haptic plays too.
     func announce(_ message: String, haptic: Bool = false) {

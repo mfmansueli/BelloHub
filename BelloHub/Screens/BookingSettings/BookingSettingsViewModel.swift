@@ -31,6 +31,11 @@ final class BookingSettingsViewModel {
     private(set) var hasReadServices = false
     /// The service the preview shows; nil is her longest active service.
     var previewServiceID: UUID?
+    /// Her training and certificates, for the thumbnail and the Training row (MR-T1, MR-BB1).
+    private(set) var credentials: [Credential] = []
+    /// The short "Updated: …" line under the preview after a start-times or compact-day change (BB8, BB9).
+    private(set) var previewUpdate: SlotPreviewUpdate?
+    @ObservationIgnored private var previewUpdateTask: Task<Void, Never>?
     /// The rows of "Before going online" a Go online (or "See what's missing") lit (D261); empty when none is.
     var litItems: Set<BookingReadiness.Item> = []
     /// The warning line above the list ("1 item missing to go online"), after a Go online that found something
@@ -44,6 +49,7 @@ final class BookingSettingsViewModel {
     let businessName: String
     let timeZone: TimeZone
     let localization: AppLocalization
+    let currencyCode: String
     /// The business region: the country "Where you work" starts with.
     let regionCode: String
     let firstWeekday: Int
@@ -57,6 +63,7 @@ final class BookingSettingsViewModel {
 
     private let service: BookingSetupService
     private let servicesSource: (any AgendaRepository)?
+    private let catalog: (any CatalogRepository)?
     private let clipboard: any ClipboardWriting
     private let now: @Sendable () -> Date
     private let baseURL: URL
@@ -67,6 +74,7 @@ final class BookingSettingsViewModel {
         service: BookingSetupService,
         profile: ProfessionalProfile?,
         services: (any AgendaRepository)? = nil,
+        catalog: (any CatalogRepository)? = nil,
         clipboard: any ClipboardWriting = SystemClipboard(),
         baseURL: URL = BookingLink.defaultBaseURL,
         copiedDuration: Duration = .seconds(2),
@@ -77,6 +85,7 @@ final class BookingSettingsViewModel {
         self.service = service
         self.toasts = toasts
         servicesSource = services
+        self.catalog = catalog
         editor = BookingSetupEditor(service: service)
         availability = service.availability
         self.clipboard = clipboard
@@ -88,6 +97,7 @@ final class BookingSettingsViewModel {
         businessName = profile?.businessName ?? ""
         timeZone = profile.map { TimeZone(identifier: $0.timeZoneID) ?? .current } ?? .current
         localization = profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
+        currencyCode = profile?.currencyCode ?? "EUR"
         regionCode = profile?.regionCode ?? ""
         firstWeekday = profile?.weekConfig.firstWeekday ?? Calendar.current.firstWeekday
         professions = profile?.professions ?? []
@@ -98,11 +108,6 @@ final class BookingSettingsViewModel {
     // MARK: - Reading
 
     var setup: BookingSetup { editor.setup }
-
-    /// Her saved address on one line, for the "Where you work" row; nil until she saved one.
-    var locationSummary: String? {
-        setup.location.map(BusinessLocationFormat.oneLine).flatMap { $0.isEmpty ? nil : $0 }
-    }
 
     var professionalName: String {
         displayName.split(separator: " ").first.map(String.init) ?? displayName
@@ -131,41 +136,12 @@ final class BookingSettingsViewModel {
 
     // MARK: - Publishing Readiness
 
-    var hasConfiguredLink: Bool {
-        !(setup.slug ?? "").isEmpty
-    }
-
-    var hasCompleteWorkplace: Bool {
-        guard let location = setup.location else { return false }
-        return BusinessLocationFormat.isComplete(location)
-    }
-
     /// Her hours are still the suggested starter week: nothing she chose (BS-18).
     var hoursAreStarter: Bool { service.isStarterAvailability }
 
-    /// Every required item is there (`GoOnlineMinimums`, D215).
-    var isReadyToGoOnline: Bool {
-        hasReadServices && missingMinimums.isEmpty
-    }
-
-    /// More active services than a page lists: Booking page says only the first ones show (SET-15).
-    var leavesServicesOut: Bool { PublishPayloads.leavesServicesOut(services) }
-
-    var showsSkeleton: Bool { isLoading && !hasLoaded }
-
     var saveErrorMessage: String? { editor.saveErrorMessage ?? availabilityErrorMessage }
 
-    /// The values a menu offers, with the current one always included (a value from an older version stays selectable).
-    func options(_ standard: [Int], including current: Int) -> [Int] {
-        Set(standard + [current]).sorted()
-    }
-
     // MARK: - Preview and suggestions (routine item 10)
-
-    /// The services her page lists (`ServiceValue.isListed`, D256), in her order, for the preview's service menu.
-    var previewableServices: [Service] {
-        services.filter(ServiceValue.isListed).sorted { $0.position < $1.position }
-    }
 
     /// The sample day of "What clients see", from her current settings: recomputed on every change, on the phone.
     var slotPreview: SlotPreview? {
@@ -179,11 +155,6 @@ final class BookingSettingsViewModel {
         guard let suggestion = ProfessionAgendaDefaults.suggestion(for: professions, mode: setup.workplaceMode),
               !suggestion.defaults.matches(availability) else { return nil }
         return suggestion
-    }
-
-    /// Whether an advanced option (start times, compact day) is not at its default, so "More options" opens by itself.
-    var hasAdvancedChanges: Bool {
-        availability.effectiveSlotStep != FreeSlotsRequest.defaultStepMinutes || !availability.keepsDayCompact
     }
 
     /// "Use these": applies the suggested time between clients, start times and compact day. Hours stay hers.
@@ -216,6 +187,7 @@ final class BookingSettingsViewModel {
                 services = read
                 hasReadServices = true
             }
+            await readCredentials()
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "bookingSetup.error.load",
@@ -235,7 +207,13 @@ final class BookingSettingsViewModel {
                 services = read
                 hasReadServices = true
             }
+            await readCredentials()
         }
+    }
+
+    /// The thumbnail is a help, not the screen: credentials that cannot be read leave the training part out.
+    private func readCredentials() async {
+        if let catalog, let read = try? await catalog.credentials() { credentials = read }
     }
 
     // MARK: - The page
@@ -307,11 +285,24 @@ final class BookingSettingsViewModel {
     /// The grid of start times her page and her own suggestions offer (D56); 0 is "match the service".
     func setSlotStep(_ minutes: Int) async {
         await changeAvailability { $0.slotStepMinutes = minutes }
+        showPreviewUpdate(.step(availability.effectiveSlotStep))
     }
 
     /// "Keep my day compact" (D56).
     func setCompactDay(_ isOn: Bool) async {
         await changeAvailability { $0.compactDay = isOn }
+        showPreviewUpdate(.compact(availability.keepsDayCompact))
+    }
+
+    /// The "Updated" line stays a few seconds (level 1, BB8); VoiceOver reads it as it appears.
+    private func showPreviewUpdate(_ update: SlotPreviewUpdate) {
+        previewUpdate = update
+        previewUpdateTask?.cancel()
+        previewUpdateTask = Task { [weak self, copiedDuration] in
+            try? await Task.sleep(for: copiedDuration * 2)
+            guard !Task.isCancelled else { return }
+            self?.previewUpdate = nil
+        }
     }
 
     // MARK: - Link

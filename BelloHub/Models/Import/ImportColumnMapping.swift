@@ -5,15 +5,6 @@
 
 import Foundation
 
-/// What a column of the file holds, as far as a client needs: a name (a full name, or a first name when a last-name
-/// column is mapped too), the last name, a phone number and an e-mail.
-enum ImportColumnRole: String, CaseIterable, Hashable, Sendable {
-    case name
-    case lastName
-    case phone
-    case email
-}
-
 /// Which column of the file feeds each part of a client. Nil means "not in the file". She can change every choice in
 /// the mapping step; `ImportColumnMapper.detect` makes the first guess.
 struct ImportColumnMapping: Equatable, Sendable {

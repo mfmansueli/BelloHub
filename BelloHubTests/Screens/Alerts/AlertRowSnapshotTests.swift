@@ -13,6 +13,40 @@ import Testing
 @MainActor
 @Suite("AlertRow snapshots")
 struct AlertRowSnapshotTests {
+    @Test("To finish (CV-EN1) and the check-in that asks to talk (D312) fit in every language, theme, size and width")
+    func toFinishAndTalk() async {
+        let client = makeID(901)
+        let name = "Maria Aparecida dos Santos"
+        await ComponentSnapshot("AlertsToFinishAndTalk")
+            .state("to finish: a draft and a visit with nothing written") { context in
+                RecordPendingSection(
+                    pending: RecordPending(items: [
+                        RecordPending.Item(
+                            kind: .draft, clientID: client, appointmentID: nil, recordID: makeID(902), serviceID: nil,
+                            serviceName: "Limpeza de pele profunda com extração", date: TestClock.days(-8)
+                        ),
+                        RecordPending.Item(
+                            kind: .unwritten, clientID: makeID(903), appointmentID: makeID(904), recordID: nil,
+                            serviceID: nil, serviceName: "Glow Facial", date: TestClock.days(-1)
+                        )
+                    ]),
+                    clientNames: [client: name], formatters: context.formatters, now: TestClock.now, onOpen: { _ in }
+                )
+            }
+            .state("a check-in that asks to talk") { context in
+                ListCard(dividerInset: 72) {
+                    MailboxCheckinRow(
+                        item: .checkin(
+                            id: "c1", feeling: .reaction, note: "Queria tirar uma dúvida sobre o pós", photo: nil,
+                            who: MailboxAlerts.Who(clientID: client, name: name)
+                        ),
+                        formatters: context.formatters, onAction: { _ in }
+                    )
+                }
+            }
+            .sweep()
+    }
+
     @Test("Every row of Alerts fits in every language, theme, text size and width")
     func sweep() async {
         await ComponentSnapshot("AlertRow")

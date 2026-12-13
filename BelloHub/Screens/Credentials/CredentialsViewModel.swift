@@ -56,6 +56,9 @@ final class CredentialsViewModel {
     /// More credentials shown than a page lists: the screen says only the first ones show (SET-15).
     var leavesCredentialsOut: Bool { PublishPayloads.leavesCredentialsOut(credentials) }
 
+    /// The names the live line quotes ("Clients see: “Training · …”"); nil while the page shows none.
+    var pageLine: String? { CredentialRules.pageNames(trainings, showsOnPage: showsOnPage, locale: locale) }
+
     /// Whether her credentials show on her booking page.
     var showsOnPage: Bool { CredentialRules.showsOnPage(credentials, fallback: showOnPageWhenEmpty) }
 

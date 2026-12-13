@@ -98,7 +98,8 @@ struct PolicyRuleText: Sendable {
         ))
     }
 
-    private func freeWindow(_ hours: Int) -> String {
+    /// The free-window sentence alone: the live line under "Free changes" quotes it (MR-P1).
+    func freeWindow(_ hours: Int) -> String {
         text(LocalizedStringResource("policy.rule.free", defaultValue: "Free changes up to \(hours) hours before."))
     }
 

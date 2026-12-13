@@ -151,16 +151,6 @@ final class BookingSetupService {
         }
     }
 
-    /// Stores several replies in one write (a new order renumbers many of them).
-    func saveQuickReplies(_ replies: [QuickReply]) async throws {
-        let repository = try requireRepository()
-        try await queued {
-            try await repository.save(replies)
-            let ids = Set(replies.map(\.id))
-            self.quickReplies = Self.ordered(self.quickReplies.filter { !ids.contains($0.id) } + replies)
-        }
-    }
-
     func deleteQuickReply(id: UUID) async throws {
         let repository = try requireRepository()
         try await queued {

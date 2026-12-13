@@ -128,14 +128,6 @@ final class AppointmentService {
             .sorted { $0.startsAt < $1.startsAt }
     }
 
-    /// Remove only the unlinked manual visit just created when the server definitively rejects its time.
-    func discardUnlinkedManualBooking(id: UUID) async throws {
-        let repository = try requireRepository()
-        guard let visit = try await repository.appointment(id: id), visit.origin == .manual,
-              visit.bookingID == nil else { return }
-        try await repository.deleteAppointment(id: id)
-    }
-
     /// Throws `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
     func reschedule(id: UUID, to start: Date, now: Date = Date()) async throws -> Appointment {
@@ -189,11 +181,6 @@ final class AppointmentService {
         guard let current = try await repository.appointment(id: id) else { throw VaultRepositoryError.notFound }
         guard AppointmentTransitions.canReopen(current, now: now) else { throw AppointmentTransitions.Refusal.closed }
         return try await change(id) { AppointmentTransitions.reopened($0, now: now) }
-    }
-
-    @discardableResult
-    func reportLate(id: UUID, byMinutes minutes: Int, now: Date = Date()) async throws -> Appointment {
-        try await change(id) { AppointmentTransitions.late($0, byMinutes: minutes, now: now) }
     }
 
     /// Remembers that she opened a reminder chat for the visit (D31: "Reminders ready" then shows it as opened). The
@@ -255,6 +242,10 @@ final class AppointmentService {
             throw AppointmentTransitions.Refusal.closed
         }
         let changed = transition(current)
+        #if DEBUG
+        // A UI test sees a change that did not save (CV-AN4); never armed outside `-uiVaultWrites`.
+        try VaultWriteTestHook.beforeSavingAppointment()
+        #endif
         try await repository.save(changed)
         // Only after the vault took it: a failed save changes nothing anywhere.
         if let change = LinkVisitChange.change(from: current, to: changed) { linkChanges?.linkVisitChanged(change) }

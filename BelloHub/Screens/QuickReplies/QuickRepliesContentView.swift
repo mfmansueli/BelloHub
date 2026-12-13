@@ -86,7 +86,7 @@ struct QuickRepliesContentView: View {
                         .contextMenu { deleteAction(reply, place: .menu) }
                 }
             } header: {
-                SectionHeader("quickReplies.section.yours", trailing: addTrailing, placement: .inline)
+                SectionHeader("quickReplies.section.yours", placement: .inline)
             }
             Section {
                 // "Words like {name}": the same word she reads in her messages, in her language.
@@ -97,20 +97,23 @@ struct QuickRepliesContentView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .background(Palette.bg)
+        .screenMist()
         .navigationTitle(Text("quickReplies.title"))
         .navigationBarTitleDisplayMode(.inline)
+        // Add in the corner, one word (R4); only once the list is read, so a new reply cannot hide a failed load.
+        .toolbar {
+            if viewModel.hasLoaded, viewModel.errorMessage == nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    AddMenu.single(identifier: "quickReplies.newButton") { editor = .add }
+                }
+            }
+        }
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .belloSheet(item: $editor) { mode in
             QuickReplyEditorSheet(mode: mode, viewModel: viewModel, locale: locale)
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
-    }
-
-    private var addTrailing: SectionHeader.Trailing {
-        guard viewModel.hasLoaded, viewModel.errorMessage == nil else { return .none }
-        return .add(identifier: "quickReplies.newButton", hint: Text("quickReplies.new")) { editor = .add }
     }
 
     @ViewBuilder

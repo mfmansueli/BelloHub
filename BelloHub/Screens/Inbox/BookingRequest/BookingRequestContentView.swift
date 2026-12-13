@@ -82,18 +82,21 @@ struct BookingRequestContentView: View {
                 RequestSummaryCard(
                     clientName: booking.client.name, clientID: viewModel.historyClientID,
                     serviceLine: "\(booking.serviceName) · \(formatters.minutes(booking.totalMinutes))",
-                    note: booking.note, identifier: "bookingRequest"
+                    note: booking.note, noteTitle: "bookingRequest.writtenByClient",
+                    // Decision 8 (D319): on accept the note becomes the visit note; the line says so before an answer.
+                    noteFooter: viewModel.phase.canAnswer ? Text("bookingRequest.writtenByClient.line") : nil,
+                    identifier: "bookingRequest"
                 ) {
                     timeLine(booking)
                     if viewModel.cancelsOften { CancelsOftenBadge(identifier: "bookingRequest.cancelsOften") }
                 }
                 notices(name: name)
                 // A30 (D237, #17): a new client's first visit is booked; the health form is her next step, right
-                // under the client, before the other ways on. The answer bar is gone, so Send is the screen's primary.
-                if !healthFormLater, let request = viewModel.healthFormStep {
-                    HealthFormNextStepCard(
-                        firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest", isPrimary: true,
-                        onSend: { agendaSheet = .clientMessage(request) }, onLater: { healthFormLater = true }
+                // under the client, before the other ways on, through the one Send sheet (CV-PE1).
+                if !healthFormLater, let clientID = viewModel.healthFormClientID {
+                    HealthFormNotice(
+                        clientID: clientID, firstName: viewModel.clientFirstName, identifierPrefix: "bookingRequest",
+                        onDone: { healthFormLater = true }
                     )
                 }
                 if viewModel.phase.canAnswer, viewModel.offersCountReset { resetCount }

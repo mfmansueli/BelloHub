@@ -64,8 +64,6 @@ struct BeforeVisitSummary: Equatable, Sendable {
     var isFirstTime: Bool { last.isEmpty }
     /// Nothing about the client and no visit: the record shows no summary.
     var isEmpty: Bool { important.isEmpty && remember.isEmpty && last.isEmpty }
-    /// Nothing is written about the client, whatever visits there were.
-    var hasNothingNoted: Bool { important.isEmpty && remember.isEmpty }
 
     init(important: ImportantToKnow, remember: [String] = [], last: [LastTime] = []) {
         self.important = important
@@ -112,9 +110,6 @@ struct BeforeVisitSummary: Equatable, Sendable {
         let rest = remember.map(ImportantToKnow.Part.note) + importantRest
         return (alwaysWhole + rest).prefix(limit).map { ImportantToKnow.text(of: $0, in: locale) }
     }
-
-    /// How many of the short version's first lines are allergies and sensitivities.
-    var briefAlerts: Int { alwaysWhole.count }
 
     /// Only the allergies and sensitivities, in one line; nil when there are none.
     func alert(in locale: Locale) -> String? {

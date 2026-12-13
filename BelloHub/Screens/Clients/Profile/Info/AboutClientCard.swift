@@ -16,8 +16,11 @@ struct AboutClientCard: View {
 
     var body: some View {
         let shown = AboutClientRow.shown(rows, highlighted: highlightedField)
-        Group {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             if shown.isEmpty { empty } else { filled(shown) }
+            // O10 (D337, track B): what every record asks, changed from here.
+            EditWhatToRecordLink(tab: .client, identifier: "clientRecord.editWhatToRecord")
+                .padding(.horizontal, Spacing.xs)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientProfile.knowledge")

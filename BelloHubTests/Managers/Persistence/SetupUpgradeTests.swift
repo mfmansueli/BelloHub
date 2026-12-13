@@ -144,8 +144,8 @@ struct SetupUpgradeTests {
             let profile = ProfileService(vault: vault)
             await profile.load()
             let professions = ProfessionEditViewModel(profile: profile)
-            professions.toggle(.lash)
-            #expect(await professions.saveAsync())
+            await professions.toggleAsync(.lash)
+            #expect(profile.profile?.professions.contains(.lash) == true)
             let region = LanguageRegionViewModel(
                 profile: profile, bookingSetup: BookingSetupService(repository: repository),
                 regions: try RegionCatalog.loadBundled(), now: { TestClock.now }

@@ -11,6 +11,8 @@ enum VisitFormSheet: String, Identifiable {
     case plan
     case reuse
     case about
+    /// O9 (D299): What to record, at the visit's tab, without leaving the visit.
+    case whatToRecord
 
     var id: String { rawValue }
 }

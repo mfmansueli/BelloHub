@@ -30,9 +30,4 @@ extension TreatmentFlowViewModel {
     /// The iPhone's clock, for what just happened on it: "Draft saved at 00:07" must match the status bar even when
     /// the business is in another time zone.
     var phoneClock: Formatters { formatters.onPhoneClock(phoneZone()) }
-
-    /// "Brazilian Glow · Sep 30, 15:00".
-    var visitSubtitle: String {
-        "\(BidiIsolate.wrap(serviceName)) · \(formatters.dateTime(visitDate))"
-    }
 }

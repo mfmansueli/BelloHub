@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Her clients to pick one from, with search on top and "New client" as the bar's plus: the list of
+/// Her clients to pick one from, with search on top and "Add" in the bar's corner (MR-R5, CV-EN2): the list of
 /// `ClientPickerSheet`, and of any flow that asks who it is for inside its own stack (1R). A caller may add a line
 /// under each name and put the latest clients first; with an empty list it offers the new client.
 struct ClientPickerList: View {
@@ -89,7 +89,7 @@ struct ClientPickerList: View {
     private var newClientButton: some ToolbarContent {
         if !clients.isEmpty {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { addsClient = true } label: { Image(icon: .plus) }
+                Button { addsClient = true } label: { Text("common.add") }
                     .accessibilityLabel(Text("newAppointment.client.new"))
                     .accessibilityIdentifier("clientPicker.newClientButton")
             }

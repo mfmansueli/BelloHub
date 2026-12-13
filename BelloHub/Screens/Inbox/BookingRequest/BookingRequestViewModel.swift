@@ -122,12 +122,12 @@ final class BookingRequestViewModel {
     }
 
     /// A30 (D237): after she accepted a new client (a phone she did not have), the visit on her calendar and no health
-    /// form from the page yet: send the health form. Nil otherwise.
-    var healthFormStep: ClientMessageRequest? {
+    /// form from the page yet: the client to send the health form to. Nil otherwise.
+    var healthFormClientID: UUID? {
         guard let booking, phase == .accepted, historyClientID == nil, booking.intakeSubmittedAt == nil,
-              let visitID = sync.visitIDs[bookingID], let clientID = acceptedClientID
+              sync.visitIDs[bookingID] != nil
         else { return nil }
-        return ClientMessageRequest(clientID: clientID, kind: .healthForm(appointmentID: visitID))
+        return acceptedClientID
     }
 
     /// Reads whose visit the approval made (the import keeps a new client's id on the visit).
@@ -151,10 +151,6 @@ final class BookingRequestViewModel {
     }
 
     // MARK: - Actions
-
-    func load() {
-        Task { await loadAsync() }
-    }
 
     /// Finds her client with the same phone, so the no-show notice can open the history and the chip can show, and
     /// reads the registration gate for a phone that is new to her (D61).

@@ -55,7 +55,9 @@ struct LanguageRegionViewModelTests {
         #expect(after.messages != before.messages, "the quick replies render in German now")
         #expect(after.messages.allSatisfy { $0.contains("Ana") }, "the sample client is in every message")
         #expect(viewModel.isOnPage(.de) && !viewModel.isOnPage(.ptBR))
-        #expect(viewModel.canSave)
+
+        await viewModel.saveAsync()
+        #expect(!viewModel.canSave, "each change saves at once")
     }
 
     @Test("Week start and clock overrides change the preview rows and survive Save")

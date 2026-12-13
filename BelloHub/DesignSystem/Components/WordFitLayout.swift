@@ -5,10 +5,9 @@
 
 import SwiftUI
 
-/// A label that may wrap between its words, whose ideal width is its longest word rather than its whole line. Inside a
-/// `FittingGrid` that is what lets a card with "Manicure e pedicure" or "Tatuagem / Micropigmentação" stay in a
-/// half-width column on two lines (the profession grid, D115), while a word that cannot fit a column whole still sends
-/// the grid to one column: no word is ever broken in the middle (ROW-1).
+/// A label that may wrap between its words, whose ideal width is its longest word rather than its whole line, so a
+/// layout that asks for ideal widths ("Tatuagem / Micropigmentação" in a `SegmentGridLayout` cell) never breaks a word
+/// in the middle (ROW-1).
 ///
 /// The first child is the visible label; the rest are hidden one-line copies of each word (give them `.hidden()`),
 /// measured by `sizeThatFits` below.

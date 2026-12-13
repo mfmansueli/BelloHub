@@ -84,18 +84,18 @@ final class PerformanceUITests: XCTestCase {
     /// Budget: memory with 200 photos ≤ 250 MB (thumbnails only in strips and grids, full size on demand).
     func testMemoryWithTwoHundredPhotos() {
         let app = XCUIApplication.launchedForUITests(arguments: [
-            "-uiSeed", "clientWithHealth", "-uiPerfPhotos", "200", "-uiRoute", "recordHistory"
+            "-uiSeed", "clientWithHealth", "-uiPerfPhotos", "200", "-uiRoute", "lockedVisit"
         ])
-        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 120), "no record history")
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 120), "no record history")
         // The screen may load before the 200 photos are seeded: pull to refresh until the strip has photos. The strip
         // is found through its photos (the section's identifier is passed down to its children).
         let photos = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.photo.'"))
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'visitDetail.photo'"))
         for _ in 0..<12 where !photos.firstMatch.waitToExist(timeout: 5) {
-            app.element("recordHistory.overview").swipeDown()
+            app.element("visitDetail.overview").swipeDown()
         }
         let strip = photos.firstMatch
-        for _ in 0..<6 where !strip.isHittable { app.element("recordHistory.overview").swipeUp() }
+        for _ in 0..<6 where !strip.isHittable { app.element("visitDetail.overview").swipeUp() }
         XCTAssertTrue(strip.exists, "no photo on the timeline")
         // Drag at the strip's height across the screen: a photo element scrolls out from under a swipe on itself.
         let origin = app.coordinate(withNormalizedOffset: .zero)

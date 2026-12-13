@@ -10,7 +10,7 @@ extension SheetSurfaceAuditUITests {
     static let nestedSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "reschedule", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
-            reachesEdges: true, ready: "reschedule.visit"
+            reachesEdges: true, ready: "appointmentEdit.form"
         ) { app in
             app.tapButton("debugAppointments.upcoming")
             app.tapButton("appointment.runningLateButton")
@@ -47,17 +47,17 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("clients.addButton")
             app.tapButton("newClient.importRow")
         },
-        SheetSurfaceVisit(name: "import-in-integrations", kind: .sheet, ready: "importClients.sources.intro") { app in
-            app.openSettingsRow("more.integrationsRow")
-            app.tapButton("integrations.importButton")
+        SheetSurfaceVisit(name: "import-in-more", kind: .sheet, ready: "importClients.sources.intro") { app in
+            app.openSettingsRow("more.importRow")
         },
         SheetSurfaceVisit(
             name: "avatar-framing", kind: .cover, arguments: ["-uiSeed", "onboarded", "-uiAvatarPhoto"],
             reachesEdges: true, ready: "avatarFraming.photo"
         ) { app in
             app.tab(4).tap()
-            app.tapButton("more.profileCard.photo")
-            app.tapButton("more.profileCard.photo.adjust")
+            app.tapButton("more.profileCard")
+            app.tapButton("account.photo")
+            app.tapButton("account.photo.adjust")
         }
     ]
 }

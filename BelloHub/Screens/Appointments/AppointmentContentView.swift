@@ -60,11 +60,6 @@ struct AppointmentContentView: View {
                     ClientRecordScreen(clientID: clientID, section: section)
                 }
             }
-            .alert(Text("appointment.error.actionTitle"), isPresented: actionFailed) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text(verbatim: viewModel.actionErrorMessage ?? "")
-            }
     }
 
     /// Edit appointment (D62-7): the service and her private note, while the visit still holds its time.
@@ -121,6 +116,11 @@ struct AppointmentContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
+                // CV-AN4: an action that did not save says so on top, with Try again; nothing changed.
+                if let failed = viewModel.failedAction {
+                    FailureNotice(message: failed.message.resolved(in: locale), retry: viewModel.retryFailedAction)
+                        .accessibilityIdentifier("appointment.actionFailed")
+                }
                 AppointmentHeader(
                     client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,
                     plan: viewModel.checklist?.plan, formatters: formatters, now: now,
@@ -145,7 +145,6 @@ struct AppointmentContentView: View {
                     )
                     roundActions(visit)
                 }
-                readyLine(visit, formatters: formatters, now: now)
                 AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
                 AppointmentMoreSection(
                     clientID: visit.client.id, actions: roundPlaces?.rest ?? [],
@@ -222,9 +221,8 @@ struct AppointmentContentView: View {
         .environment(\.isOnMist, false)
     }
 
-    /// What to read before it, right under the visit itself (9C). A closed visit keeps it, without the note she left
-    /// for that day.
-    @ViewBuilder
+    /// "Before you start" (F13, CV-AN1-AN3), right under the visit itself: one card with what to read and, while the
+    /// visit holds its time, what may be missing. A closed visit keeps what to read, without the note for that day.
     private func beforeVisit(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
         let isAhead = AppointmentDetailRules.showsBeforeYouStart(visit.appointment)
         let summary = BeforeVisitSummary(
@@ -235,59 +233,30 @@ struct AppointmentContentView: View {
             ),
             visits: viewModel.visitsBefore, remembersToday: isAhead
         )
-        if isAhead || !summary.isEmpty {
-            AppointmentBeforeVisitSection(
-                summary: summary, firstName: visit.client.firstName, formatters: formatters, now: now,
-                onOpenAbout: { opensClientRecord = .info }, onOpenVisit: { recordRoute = .visit(recordID: $0.id) },
-                onNoteVisit: { visitFlow = viewModel.recordRequest(for: $0) },
-                onSendHealthForm: offersHealthForm(visit, now: now) ? { sendHealthForm(visit) } : nil
+        return AppointmentBeforeYouStart(
+            visit: visit, summary: summary, checklist: viewModel.checklist, reminder: viewModel.reminder,
+            showsPhotoReminder: viewModel.checklist.map {
+                AppointmentDetailRules.showsPhotoReminder(
+                    checklist: $0, appointment: visit.appointment, record: viewModel.record
+                )
+            } ?? false,
+            formatters: formatters, now: now,
+            actions: AppointmentBeforeYouStart.Actions(
+                onOpenAbout: { opensClientRecord = .info },
+                onOpenLast: { last in
+                    switch last {
+                    case .written(let written): recordRoute = .visit(recordID: written.id)
+                    case .unwritten(let booking): visitFlow = viewModel.recordRequest(for: booking)
+                    }
+                },
+                onRecordCheck: { healthStart = $0 },
+                onOpenDocuments: { opensClientRecord = .documents },
+                onSigned: viewModel.refresh,
+                onConfirmed: viewModel.markClientConfirmed, onMarkSent: viewModel.markReminderSent,
+                onRemind: { sheet = .message(appointmentID: visit.appointment.id) },
+                onCall: viewModel.callClient
             )
-        }
-    }
-
-    private func offersHealthForm(_ visit: VisitContext, now: Date) -> Bool {
-        viewModel.checklist.map {
-            HealthFormRequestRule.offers(checklist: $0, appointment: visit.appointment, now: now)
-        } ?? false
-    }
-
-    /// D62-6: the client's own link on the health form, from the message sheet (which says so when no link can be
-    /// made).
-    private func sendHealthForm(_ visit: VisitContext) {
-        sheet = .clientMessage(ClientMessageRequest(
-            clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
-        ))
-    }
-
-    /// The reminder has something to say for as long as the visit holds its time, as the rest of the line.
-    @ViewBuilder
-    private func readyLine(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
-        if AppointmentDetailRules.showsBeforeYouStart(visit.appointment) {
-            // On a first visit the summary above already offers it, once (9E).
-            let offersForm = offersHealthForm(visit, now: now)
-            let offeredAbove = offersForm && viewModel.visitsBefore.isEmpty
-            AppointmentReadyLine(
-                reminder: viewModel.reminder, checklist: viewModel.checklist,
-                serviceName: visit.appointment.serviceName,
-                showsPhotoReminder: viewModel.checklist.map {
-                    AppointmentDetailRules.showsPhotoReminder(
-                        checklist: $0, appointment: visit.appointment, record: viewModel.record
-                    )
-                } ?? false,
-                formatters: formatters, now: now,
-                actions: AppointmentReadyLine.Actions(
-                    onConfirmed: viewModel.markClientConfirmed, onMarkSent: viewModel.markReminderSent,
-                    onRemind: { sheet = .message(appointmentID: visit.appointment.id) },
-                    onCall: viewModel.callClient,
-                    onRecord: { healthStart = $0 },
-                    onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
-                    onOpenHealth: { opensClientRecord = .documents }
-                ),
-                showsHealthForm: !offeredAbove,
-                client: visit.client,
-                onSigned: viewModel.refresh
-            )
-        }
+        )
     }
 }
 
@@ -348,9 +317,5 @@ extension AppointmentContentView {
                 })
             }
         }
-    }
-
-    private var actionFailed: Binding<Bool> {
-        Binding(get: { viewModel.actionErrorMessage != nil }, set: { if !$0 { viewModel.dismissActionError() } })
     }
 }

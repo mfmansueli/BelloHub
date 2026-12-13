@@ -18,4 +18,7 @@ struct StatusStyle {
     /// The symbol always leads instead of the dot: a chip that says where or what (D116 "Home visit"), not how a visit
     /// stands, so it never looks like one of the status dots.
     var leadsWithSymbol = false
+    /// A 1 pt edge around the capsule, for a chip whose fill alone does not stand out on a dark row (the amber "No
+    /// price", whose fill stands at 1.4:1 there). Measured by `PaletteContrastTests`.
+    var edge: Color?
 }

@@ -35,8 +35,6 @@ struct PlanPresentation: Equatable, Sendable {
     /// The period a new buyer starts on: the highlighted one, else monthly.
     var defaultChoice: PlanPeriod { highlighted ?? .monthly }
 
-    var isActive: Bool { state.hasActivePlan }
-
     /// Her member card in place of the offer: a plan runs (also while Apple retries a payment with access kept).
     var showsMember: Bool { state.hasActivePlan }
 

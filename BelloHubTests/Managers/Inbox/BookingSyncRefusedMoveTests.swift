@@ -66,19 +66,6 @@ struct BookingSyncRefusedMoveTests {
         #expect(rig.queue.pending.isEmpty, "a refusal is final: nothing is retried")
     }
 
-    @Test("Keeping the current time clears the refusal from the visit and from Alerts")
-    func keepCurrentTime() async throws {
-        let refused = try await refusedMove(with: .conflict)
-        let (rig, visit) = (refused.rig, refused.visit)
-        defer { rig.cleanUp() }
-        #expect(await settled(refused))
-
-        await rig.sync.keepCurrentTime(appointmentID: visit.id)
-
-        #expect(rig.sync.refusedMoves.isEmpty)
-        #expect(await rig.visits(bookingID: "bk-1").first?.moveRefusal == nil)
-    }
-
     @Test("Moving the visit again replaces the refusal")
     func movingAgain() async throws {
         let refused = try await refusedMove(with: .rejected)

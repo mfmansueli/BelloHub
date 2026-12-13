@@ -248,11 +248,6 @@ final class ServicesViewModel {
         }
     }
 
-    /// Entry point for the drag handles; `moveAsync` is what tests await.
-    func move(from source: IndexSet, to destination: Int) {
-        Task { await moveAsync(from: source, to: destination) }
-    }
-
     func moveAsync(from source: IndexSet, to destination: Int) async {
         await writeOrder(PositionRules.moving(services, from: source, to: destination)) { [weak self] in
             await self?.moveAsync(from: source, to: destination)

@@ -82,7 +82,8 @@ struct VisitFieldsLine: View {
             VisitLineField(
                 viewModel: viewModel, entry: entry, field: field, isOpen: openID == entry.id, isLast: isLast,
                 onTap: { onTap(entry) }, onWrite: { onWrite(field.key) },
-                onEdit: viewModel.canEditField(field) ? { onEditField(field) } : nil
+                onEdit: viewModel.canEditField(field) ? { onEditField(field) } : nil,
+                onEditTemplate: { onOpenSheet(.whatToRecord) }
             )
         case .result(let reaction):
             resultRow(entry, reaction: reaction, isLast: isLast)
@@ -173,6 +174,11 @@ struct VisitFieldsLine: View {
             .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("visitForm.newField")
+            // O9 (D299): her whole template, one tap away from the visit; a long press on any field offers it too.
+            Button { onOpenSheet(.whatToRecord) } label: { Text("visitForm.editWhatToRecord") }
+                .buttonStyle(.belloLink)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("visitForm.editWhatToRecord")
         }
     }
 

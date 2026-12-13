@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// 1.3 Onb-2-Profession. She can choose more than one; the choice shapes the suggested services, tags and record
-/// fields on the next steps. The cards are the shared profession grid (D115, also Account, Profession): an icon tile
-/// per profession, two columns while every word fits; the thirteen (D181) scroll above Continue when they do not fit.
+/// 1.3 Onb-2-Profession (MR-O2, MR-O11, D330). She can choose more than one; the choice shapes the suggested services,
+/// tags and record fields on the next steps. The professions are the shared checked list (also Account, Profession),
+/// each with its icon; under it, a live line says what her records will ask for, so the profession's words arrive as
+/// suggestions with no extra step.
 /// Under the grid, for injectors and foot care, the word for the people she sees comes already set to "Patients"
 /// (forms plan 12.5), with the system menu to change it; she can change it later in Language and region too.
 struct ProfessionStepView: View {
@@ -19,12 +20,30 @@ struct ProfessionStepView: View {
             title: Text("onb.profession.title"), subtitle: Text("onb.profession.subtitle"),
             canContinue: viewModel.canContinue, identifier: "profession", onContinue: viewModel.goNext
         ) {
-            ProfessionChoiceGrid(
+            ProfessionChoiceList(
                 entries: viewModel.availableProfessions, isSelected: viewModel.isSelected,
                 identifierPrefix: "onboarding.profession", onToggle: viewModel.toggle
             )
+            if let recordLine {
+                LiveResultLine(text: Text(verbatim: recordLine), identifier: "onboarding.profession.live")
+            }
             if viewModel.showsClientTerm { clientTermSection }
         }
+    }
+
+    /// "Your records will ask for: Skin condition, Procedure, Reaction and more, in your profession's words. …"
+    private var recordLine: String? {
+        let names = viewModel.availableProfessions.filter { viewModel.isSelected($0.id) }
+            .flatMap { $0.fields.filter(\.on).map(\.name) }
+        guard !names.isEmpty else { return nil }
+        let items = SettingsStatusText.firstItems(names, locale: locale)
+        return LocalizedStringResource(
+            "onb.profession.live",
+            defaultValue: """
+            Your records will ask for: \(items) and more, in your profession's words. \
+            Change it anytime in More › What to record.
+            """
+        ).resolved(in: locale)
     }
 
     // MARK: - Client term

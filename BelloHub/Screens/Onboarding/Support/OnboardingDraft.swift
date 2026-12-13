@@ -38,8 +38,6 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     var customTags: [String] = []
     /// Record fields she changed from the catalog's default, keyed by `RecordFieldSetting.id`.
     var fieldOverrides: [String: Bool] = [:]
-    /// Intake items she changed from the catalog's default, keyed by `IntakeSetting.id`.
-    var intakeOverrides: [String: Bool] = [:]
     /// Profession whose record fields the Record step shows.
     var recordProfession: ProfessionID?
     /// "WhatsApp for clients" as she typed it on About you; nil while she has not touched the field (it then shows her

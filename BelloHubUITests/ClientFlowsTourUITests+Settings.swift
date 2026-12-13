@@ -5,43 +5,23 @@
 
 import XCTest
 
-/// Area d, continued: personalization (with its saved-option editing), tags (editor and deletion) and contact import.
+/// Area d, continued: a thing's suggestions in What to record (D292, which replaced Personalization), tags (editor
+/// and deletion) and contact import.
 extension ClientFlowsTourUITests {
     func walkPersonalization() {
-        let light = launchMore("more.personalizationRow", light: true)
-        _ = light.buttons["personalization.addButton"].waitToExist(timeout: 10)
-        shot(light, "personalization", light: true)
+        let light = launchMore("more.recordFieldsRow", light: true)
+        if tap(light, "recordTemplate.field.allergy") { shot(light, "personalization", light: true) }
         light.terminate()
 
-        let app = launchMore("more.personalizationRow")
-        guard wait(app, "personalization.addButton") else { return }
+        let app = launchMore("more.recordFieldsRow")
+        guard tap(app, "recordTemplate.field.allergy") else { return }
+        guard wait(app, "fieldEditor.preview") else { return }
         shot(app, "personalization")
         scrollShots(app, "personalization", pages: 2)
-        for _ in 0..<4 { app.swipeDown() }
-        if tap(app, "personalization.context", timeout: 3) {
-            shot(app, "personalization-context")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
-        }
-        if tap(app, "personalization.addButton") {
+        if tap(app, "fieldEditor.suggestions.addButton") {
             shot(app, "personalization-add-option")
             close(app)
         }
-        if tap(app, prefix: "personalization.option.", timeout: 3) {
-            shot(app, "saved-option-editing")
-            if app.element("personalization.renameField").waitToExist(timeout: 2) { shot(app, "saved-option-rename") }
-            close(app)
-        }
-        let option = app.element(withPrefix: "personalization.option.")
-        if option.waitToExist(timeout: 2) {
-            swipeRow(option)
-            shot(app, "personalization-option-swipe")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
-        }
-        if tap(app, "personalization.edit", timeout: 3, scroll: false) {
-            shot(app, "personalization-edit-mode")
-            tap(app, "personalization.edit", timeout: 2, scroll: false)
-        }
-        if tap(app, prefix: "personalization.restore.", timeout: 2) { shot(app, "personalization-restore") }
         app.terminate()
     }
 
@@ -76,10 +56,6 @@ extension ClientFlowsTourUITests {
             swipeRow(row)
             shot(app, "tag-row-swipe")
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
-        }
-        if tap(app, "tags.editButton", timeout: 3, scroll: false) {
-            shot(app, "tags-edit-mode")
-            tap(app, "tags.editButton", timeout: 2, scroll: false)
         }
         app.terminate()
     }

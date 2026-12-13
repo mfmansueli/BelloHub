@@ -14,8 +14,6 @@ struct AppointmentRecords: Equatable, Sendable {
     /// Her latest finalized visit before this appointment's start, with its photos and current values.
     let previousVisit: VisitSummary?
 
-    static let empty = AppointmentRecords(record: nil, previousVisit: nil)
-
     static func make(
         appointmentID: UUID?, startsAt: Date, records: [TreatmentRecord], corrections: [RecordCorrection] = [],
         appointments: [Appointment] = [], photos: [Photo] = [], now: Date, list: ([String]) -> String

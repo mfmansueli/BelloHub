@@ -65,16 +65,9 @@ struct PriceCard: View {
     var body: some View {
         ListCard(dividerInset: Spacing.md) {
             valueRow
-            if isInvalid {
-                Text("services.editor.priceInvalid").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.sm)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("\(idPrefix).priceError")
-            }
+                .fieldError(isInvalid ? "services.editor.priceInvalid" : nil, identifier: "\(idPrefix).priceError")
             modeRow
-            liveLine
+            LiveResultLine(text: Text(verbatim: lineWords), identifier: "\(idPrefix).priceLine")
         }
     }
 
@@ -84,9 +77,9 @@ struct PriceCard: View {
     private var valueRow: some View {
         switch amount {
         case .typed(let text):
-            LabeledValueRow(label: Text(fieldLabel), style: .setting, combines: false) {
+            LabeledValueRow(label: fieldTitle, style: .setting, combines: false) {
                 HStack(spacing: Spacing.sm) {
-                    if showsChip { ValueMissingChip().accessibilityIdentifier("\(idPrefix).valueMissing") }
+                    if showsChip { StatusChip.valueMissing.accessibilityIdentifier("\(idPrefix).valueMissing") }
                     PriceField(
                         text: text, label: fieldLabel, prompt: Text.prompt(verbatim: formatters.moneyTotal(0)),
                         isInvalid: isInvalid
@@ -101,7 +94,7 @@ struct PriceCard: View {
             LabeledValueRow(label: Text(label), style: .setting) {
                 VStack(alignment: .trailing, spacing: Spacing.xxs) {
                     if showsChip {
-                        ValueMissingChip().accessibilityIdentifier("\(idPrefix).valueMissing")
+                        StatusChip.valueMissing.accessibilityIdentifier("\(idPrefix).valueMissing")
                     } else if let lowest {
                         Text(verbatim: formatters.money(lowest))
                     }
@@ -129,23 +122,17 @@ struct PriceCard: View {
         .accessibilityIdentifier("\(idPrefix).priceModeMenu")
     }
 
-    private var liveLine: some View {
-        Text(verbatim: lineWords)
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.row)
-            .accessibilityAddTraits(.updatesFrequently)
-            .accessibilityIdentifier("\(idPrefix).priceLine")
-    }
-
     // MARK: - Words
 
     /// "Price" while the page shows it; "Price, just for you (optional)" when it never leaves her iPhone (E5, E6).
     private var fieldLabel: LocalizedStringKey {
         PriceCardRules.isJustForYou(display) ? "services.priceCard.priceJustForYou" : label
+    }
+
+    /// The row's title, spoken without the " · " of "Price · just for you (optional)" (W8 audit).
+    private var fieldTitle: Text {
+        guard PriceCardRules.isJustForYou(display) else { return Text(label) }
+        return Text(spoken: LocalizedStringResource("services.priceCard.priceJustForYou"), locale: locale)
     }
 
     private var lineWords: String {

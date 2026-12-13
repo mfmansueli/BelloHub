@@ -23,6 +23,9 @@ struct FormUsageSection: View {
                 )
                 LabeledValueRow("forms.detail.usage.waiting", verbatim: number(usage.waiting))
                 LabeledValueRow("forms.detail.usage.expired", verbatim: number(usage.expired))
+                if let toUpdate = usage.toUpdate {
+                    LabeledValueRow("forms.detail.usage.toUpdate", verbatim: number(toUpdate))
+                }
             }
             .environment(\.isOnMist, false)
         }

@@ -36,8 +36,7 @@ struct SavedServicesUntouchedTests {
     func profession() async throws {
         let world = try await world()
         let model = ProfessionEditViewModel(profile: world.profile)
-        model.toggle(.hair)
-        #expect(await model.saveAsync())
+        await model.toggleAsync(.hair)
         #expect(world.profile.profile?.professions == [.esthetician, .hair])
         #expect(try await world.repository.services() == mine)
     }

@@ -207,22 +207,6 @@
    "يُبقي تسجيل الخروج سجلاتك على هذا iPhone محمية. للمساعدة، يمكن الكتابة إلى %@."
   ],
   [
-   "locked.noWords",
-   "Locked screen, when this iPhone has no key: what happens without the 12 words.",
-   "Check that iCloud Keychain is on, with the same Apple Account, then try again.",
-   "Confira se as Chaves do iCloud estão ativadas, com a mesma Conta Apple, e tente de novo.",
-   "Confirme que o Porta-chaves em iCloud está ativado, com a mesma Conta Apple, e tente novamente.",
-   "Revisa que el Llavero de iCloud esté activado, con la misma Cuenta de Apple, y vuelve a intentarlo.",
-   "Comprueba que el Llavero de iCloud esté activado, con la misma Cuenta de Apple, y vuelve a intentarlo.",
-   "Controlla che il Portachiavi iCloud sia attivo, con lo stesso Account Apple, e riprova.",
-   "Vérifiez que le trousseau iCloud est activé, avec le même compte Apple, puis réessayez.",
-   "Prüfe, ob der iCloud-Schlüsselbund mit demselben Apple Account aktiv ist, und versuche es erneut.",
-   "iCloud Anahtar Zinciri’nin aynı Apple Hesabı ile açık olduğunu kontrol edip yeniden deneyin.",
-   "Pastikan Rantai Kunci iCloud aktif dengan Akun Apple yang sama, lalu coba lagi.",
-   "देखें कि iCloud कीचेन उसी Apple खाते के साथ चालू है, फिर कोशिश करें।",
-   "يُرجى التحقق من تشغيل سلسلة مفاتيح iCloud بنفس حساب Apple، ثم المحاولة مجددًا."
-  ],
-  [
    "sessionExpired.title",
    "Sheet over the app when the server ended the session: title.",
    "Sign in again",

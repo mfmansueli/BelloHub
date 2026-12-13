@@ -35,9 +35,9 @@ struct DataRequestProgressTests {
         var progress = DataRequestProgress()
         progress.noteDeletion(at: now, serverActions: [first, second])
 
-        #expect(progress.deletionWaits(pending: [second, UUID()]))
+        #expect(progress.deletion(pending: [second, UUID()]) == .waiting)
         #expect(!progress.canTell(isDeletion: true, pending: [second]))
-        #expect(!progress.deletionWaits(pending: [UUID()]))
+        #expect(progress.deletion(pending: [UUID()]) != .waiting)
         #expect(progress.canTell(isDeletion: true, pending: []))
     }
 
@@ -46,7 +46,7 @@ struct DataRequestProgressTests {
         var progress = DataRequestProgress()
         progress.noteDeletion(at: now, serverActions: [])
         #expect(progress.serverDeletionIDs == nil)
-        #expect(!progress.deletionWaits(pending: [UUID()]))
+        #expect(progress.deletion(pending: [UUID()]) != .waiting)
         #expect(progress.canTell(isDeletion: true, pending: [UUID()]))
     }
 
@@ -65,7 +65,7 @@ struct DataRequestProgressTests {
         #expect(!other, "an action of another request is not this one's")
         #expect(progress.deletion(pending: []) == .failed)
         #expect(!progress.canTell(isDeletion: true, pending: []))
-        #expect(!progress.deletionWaits(pending: []))
+        #expect(progress.deletion(pending: []) != .waiting)
 
         // Try again: it is back in the queue with the same id.
         progress.noteRetried([second])

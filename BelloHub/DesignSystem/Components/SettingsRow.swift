@@ -17,11 +17,15 @@ struct SettingsRow: View {
     let area: IconTile.Area
     let title: Text
     var subtitle: Text?
-    /// A short status under the subtitle ("2 to see"), in the chip that asks for attention.
+    /// Its state in plain words under the subtitle (More canvas R11, D273: "On, the day before at 18:00"), in grey.
+    var status: Text?
+    /// A short status under the subtitle ("2 to see"), in the chip that asks for attention. One chip per row.
     var badge: Text?
     var showsChevron = false
     /// A row that deletes: a coral tile, a state and not an area.
     var isDestructive = false
+    /// Lit by a check that found it missing (D261, D276): an accent outline; the caller decides how long.
+    var isLit = false
 
     /// The shared row (ROW-1). The title and the subtitle grow to every line they need: a long subtitle (the form key)
     /// must never be cut.
@@ -30,6 +34,7 @@ struct SettingsRow: View {
             IconTile(icon: icon, area: area, isDestructive: isDestructive)
         } details: {
             if let subtitle { subtitle }
+            if let status { status.foregroundStyle(Palette.ink2) }
         } badges: {
             if let badge { StatusChip(text: badge, style: StatusPalette.pending) }
         }
@@ -37,6 +42,7 @@ struct SettingsRow: View {
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: 64)
         .contentShape(Rectangle())
+        .litOutline(isLit)
         .accessibilityElement(children: .combine)
     }
 }

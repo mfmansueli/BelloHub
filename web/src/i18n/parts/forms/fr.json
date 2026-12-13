@@ -1,5 +1,6 @@
 {
   "flink.answeredWhen": "{name} l’a reçu le {date} à {time}.",
+  "flink.cancelled": "{name} a annulé cette demande.",
   "flink.copy.save": "Enregistrer ma copie (PDF)",
   "flink.copy.hint": "Sur l’écran suivant, choisissez d’enregistrer en PDF.",
   "flink.copy.initials": "Paraphe sur chaque page",

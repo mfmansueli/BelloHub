@@ -152,7 +152,7 @@ struct MailboxAlertsTests {
             MailboxAlerts.Imported(id: "f1", clientID: ana, formID: anaForm, name: "Ana Costa"),
             MailboxAlerts.Imported(id: "f2", clientID: gone, formID: goneForm, name: nil)
         ])
-        #expect(alerts.importedCount == 2)
+        #expect(alerts.imported.count == 2)
     }
 
     @Test("A notification's place is shown once its card or the records owed are on the list")

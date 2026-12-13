@@ -13,7 +13,9 @@ FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through Sect
 soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
 18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158),
 20 a row of a list of people only through PersonRow (D160), 21 registering or continuing a visit is Icon.register,
-never the pencil (D167), 22 a symbol only through Icon (D167)."""
+never the pencil (D167), 22 a symbol only through Icon (D167), 23 the mist through screenMist (D270), 24 choices
+as a checked list, not option cards (D274), 25 a failure as a notice, not a system alert (D275), 26 an editor's Cancel
+and Save through editorToolbar (D271)."""
 import pathlib
 import re
 import sys
@@ -91,6 +93,81 @@ CONTAINERS = {"ScrollView", "List", "Form", "VStack", "LazyVStack", "HStack", "L
               "NavigationStack", "NavigationSplitView", "TabView", "GeometryReader", "ScrollViewReader", "Section",
               "ForEach", "Grid", "LazyVGrid", "LazyHGrid", "ViewThatFits", "if", "switch"}
 CONTAINER_SUFFIXES = ("View", "Card", "Section", "Content", "Stack", "Grid")
+
+
+# The brand's mist behind a screen by hand (rule 23): `screenMist()` says it once (D270). The screens that still pair it
+# by hand, moved by their tracks (master build plan W3 to W5); a new file may not.
+MIST_BY_HAND = re.compile(r"\.background\s*\{\s*MistBackdrop\(\)\s*\}")
+MIST_BY_HAND_ALLOWED = (
+    "Screens/Alerts/AlertsContentView.swift",
+    "Screens/Appearance/AppearanceView.swift",
+    "Screens/Clients/Profile/Cover/ClientCoverSkeleton.swift",
+    "Screens/FollowUps/FollowUpsContentView.swift",
+    "Screens/Home/Card/HomeActionRow.swift",
+    "Screens/Home/HomeContentView.swift",
+    "Screens/Home/Offers/HomeOfferCard.swift",
+    "Screens/Onboarding/OnboardingView.swift",
+    "Screens/Plan/PlanContentView.swift",
+    "Screens/Shared/Agenda/ToClose/VisitToCloseButtons.swift",
+    "Screens/SignIn/SignInView.swift",
+    "Screens/Welcome/WelcomeView.swift",
+)
+# Option cards (rule 24): a checked list is InlineChoiceList / InlineChoiceRow (D274). ChoiceCard left in W7; the rule
+# stays so an option card never comes back.
+CHOICE_CARD_ALLOWED: tuple[str, ...] = ()
+# System alerts (rule 25): a failure is a FailureNotice / failureNotice (D275). Alerts that name something stay (the
+# first three); the rest are failure alerts that their tracks turn into the notice (C1: clients; C2: Alerts and the
+# appointment; B: saved options; forms review).
+ALERT_NAMING = (
+    "Screens/Services/Categories/NewServiceCategoryAlert.swift",
+    "Screens/Services/Categories/ServiceCategoryRenameAlert.swift",
+    "Screens/Clients/Form/ClientTagList.swift",
+)
+ALERT_FAILURE_NOT_YET_MOVED = (
+    "Screens/Alerts/AlertsContentView.swift",
+    "Screens/Alerts/Sections/UnprovenBookingsCard.swift",
+    "Screens/Appointments/AppointmentContentView.swift",
+    "Screens/Clients/ClientsView.swift",
+    "Screens/Clients/Form/ClientDeleteDataRow.swift",
+    "Screens/Clients/Form/ClientEditView.swift",
+    "Screens/Clients/Form/ClientMergeSheet.swift",
+    "Screens/Clients/Form/NewClientView.swift",
+    "Screens/Clients/Profile/ClientProfileView.swift",
+    "Screens/Forms/Review/FormResponseReviewContentView.swift",
+)
+# An editor's Cancel, its question and the swipe lock by hand (rule 26): `editorToolbar` owns all three (D271). The
+# editors that still build them, moved by their tracks; a sheet with its own header (SheetHeader) keeps its question.
+EDITOR_BY_HAND = re.compile(r"\.interactiveDismissDisabled\(|\.discardChangesDialog\(")
+EDITOR_BY_HAND_ALLOWED = (
+    "Screens/Account/Sheets/DeleteAccountSheet.swift",
+    "Screens/Calendar/NewAppointment/NewAppointmentContent.swift",
+    "Screens/Clients/Form/ClientEditView.swift",
+    "Screens/Clients/Form/NewClientView.swift",
+    "Screens/Clients/Import/ImportClientsFlowView.swift",
+    "Screens/Clients/Profile/Info/ClientFieldFillSheet.swift",
+    "Screens/Clients/Profile/Info/ClientNoteSheet.swift",
+    "Screens/Forms/Builder/FormBuilderContentView.swift",
+    "Screens/Forms/Builder/Requests/FormRequestEditorSheet.swift",
+    "Screens/Forms/Consent/ConsentEditorView.swift",
+    "Screens/Forms/Indicators/FormIndicatorEditorSheet.swift",
+    "Screens/Forms/Questions/FormQuestionEditorSheet.swift",
+    "Screens/Forms/Review/FormResponseReviewContentView.swift",
+    "Screens/Forms/Review/Sheets/FormRememberSheet.swift",
+    "Screens/Health/Sheets/ClientFileSheet.swift",
+    "Screens/Health/Sheets/ConsentRecordSheet.swift",
+    "Screens/Health/Sheets/PatchTestSheet.swift",
+    "Screens/Products/Sheets/ProductEditorSheet.swift",
+    "Screens/Records/Export/ExportRecordContentView.swift",
+    "Screens/Records/Visit/RecordCorrectionSheet.swift",
+    "Screens/Records/Incident/IncidentContentView.swift",
+    "Screens/Records/Incident/IncidentDetailContentView.swift",
+    "Screens/Records/Visit/VisitDaySheet.swift",
+    "Screens/RecordTemplate/Sheets/FieldAnswersSheet.swift",
+    "Screens/RecordTemplate/Sheets/FieldEditorSheet.swift",
+    "Screens/Shared/Change/ChangeConfirmSheet.swift",
+    "Screens/Shared/RememberAlways/RememberWriteSheet.swift",
+    "Screens/Tags/Sheets/TagEditorSheet.swift",
+)
 
 
 def blocks(text, opener):
@@ -358,6 +435,25 @@ def check(path, text):
     if ICON_OWNER not in str(rel):
         for match in re.finditer(RAW_SYMBOL, code):
             yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a symbol by its name; add it to Icon"
+    screens = str(rel).startswith("BelloHub/Screens/")
+    # 23. One mist (D270): the brand's mist behind a screen is screenMist(), so the clouds and the inks on them never
+    #     part.
+    if screens and not any(owner in str(rel) for owner in MIST_BY_HAND_ALLOWED):
+        for match in MIST_BY_HAND.finditer(code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: the mist by hand; use .screenMist()"
+    # 24. Choices are a checked list (D274): no option cards.
+    if screens and not any(owner in str(rel) for owner in CHOICE_CARD_ALLOWED):
+        for match in re.finditer(r"\bChoiceCard\(", code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an option card; use InlineChoiceList"
+    # 25. A failure is a notice where it happened, never a system alert (D275); naming and confirming stay native.
+    if screens and not any(owner in str(rel) for owner in ALERT_NAMING + ALERT_FAILURE_NOT_YET_MOVED):
+        for match in re.finditer(r"\.alert\(\s*(?:Text\(|isPresented)", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a system alert; a failure is FailureNotice "
+                   "(or .failureNotice), a question anchoredConfirmation")
+    # 26. One way to save (D271): an editor's Cancel, its question and the swipe lock come with editorToolbar.
+    if screens and not any(owner in str(rel) for owner in EDITOR_BY_HAND_ALLOWED):
+        for match in EDITOR_BY_HAND.finditer(code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an editor's Cancel by hand; use .editorToolbar"
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

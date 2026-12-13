@@ -16,11 +16,3 @@ protocol PhotoProcessing: Sendable {
     /// When the picture says it was taken, for one she imports; nil when it does not say.
     func takenDate(of source: Data) -> Date?
 }
-
-/// Why a photo could not be prepared. The screen says "this picture could not be used" and lets her choose another.
-enum PhotoProcessingError: Error, Equatable {
-    /// The bytes are not an image the system can decode.
-    case unreadable
-    /// The image could not be re-encoded.
-    case encodingFailed
-}

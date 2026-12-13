@@ -5,15 +5,20 @@
 
 import SwiftUI
 
-/// The body of the Edit appointment sheet: a native form with the service, the add-ons, the guests, the treatment plan
-/// (when the client has one), the time (changed in Reschedule) and her private note. On a visit the booking page
-/// holds, a new service, add-ons or number of guests reach the server too (`updateBookingByOwner`); guest names stay on
-/// the phone (D48).
-/// A longer visit that runs into another one is said before Save, which then stays off.
+/// The body of the Edit appointment sheet (CV-NA8): a native form with the pieces of New appointment in its order, the
+/// client, the service, the add-ons, the guests, the treatment plan (when the client has one), Date and time (D338:
+/// Reschedule opens here, scrolled to it) and the note for this visit (D318), the same field and live line as New
+/// appointment. "Save" in the corner, dimmed until something changes (`editorToolbar`); a moved visit then offers the
+/// client's message.
+/// On a visit the booking page holds, a new service, add-ons or number of guests reach the server too
+/// (`updateBookingByOwner`); guest names stay on the phone (D48).
+/// A longer visit that runs into another one is said before Save; it stops Save only on a visit her booking page holds,
+/// whose server re-checks her calendar (decision 9: her own visits never block).
 struct EditAppointmentContent: View {
     @State private var viewModel: EditAppointmentViewModel
     private let settings: CalendarSettings
-    private let onChangeTime: () -> Void
+    /// Opened as Reschedule: the form scrolls to Date and time once it is there.
+    private let focusesTime: Bool
 
     /// "New service" and "New add-on" on the pushed lists (D108).
     @State private var addsService = false
@@ -24,12 +29,13 @@ struct EditAppointmentContent: View {
     @State private var addOnRequest: CatalogChoiceRequest?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     @Environment(ProfileService.self) private var profile
 
-    init(viewModel: EditAppointmentViewModel, settings: CalendarSettings, onChangeTime: @escaping () -> Void) {
+    init(viewModel: EditAppointmentViewModel, settings: CalendarSettings, focusesTime: Bool = false) {
         _viewModel = State(initialValue: viewModel)
         self.settings = settings
-        self.onChangeTime = onChangeTime
+        self.focusesTime = focusesTime
     }
 
     private var formatters: Formatters { settings.formatters(locale: locale) }
@@ -37,20 +43,18 @@ struct EditAppointmentContent: View {
     var body: some View {
         NavigationStack {
             Group {
-                switch viewModel.phase {
-                case .loading:
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .accessibilityIdentifier("appointmentEdit.loading")
-                case .notFound: message(viewModel.errorMessage.map { Text(verbatim: $0) }
-                    ?? Text("appointmentEdit.notFound"), identifier: "appointmentEdit.notFound")
-                case .closed: message(Text("appointmentEdit.closed"), identifier: "appointmentEdit.closed")
-                case .editing: form
+                if let moved = viewModel.moved {
+                    EditAppointmentMovedView(
+                        moved: moved, clientName: viewModel.time?.client?.name ?? "", formatters: formatters
+                    )
+                } else {
+                    phaseContent
                 }
             }
             .onClientMist(viewModel.appointment?.clientID)
-            .navigationTitle(Text("appointmentEdit.title"))
+            .navigationTitle(Text(viewModel.moved == nil ? "appointmentEdit.title" : "reschedule.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .toolbar { closeButton }
             .belloSheet(isPresented: $addsService) {
                 NewServiceSheet { viewModel.serviceWasCreated($0) }
             }
@@ -60,44 +64,84 @@ struct EditAppointmentContent: View {
         }
         .task { await viewModel.loadAsync() }
         .onChange(of: viewModel.didSave) { _, saved in if saved { dismiss() } }
-        .alert(Text("appointment.error.actionTitle"), isPresented: saveFailed) {
-            Button(role: .cancel) {} label: { Text("common.close") }
-        } message: {
-            Text(verbatim: viewModel.saveErrorMessage ?? "")
+    }
+
+    @ViewBuilder
+    private var phaseContent: some View {
+        switch viewModel.phase {
+        case .loading: loading
+        case .notFound: message(viewModel.errorMessage.map { Text(verbatim: $0) }
+            ?? Text("appointmentEdit.notFound"), identifier: "appointmentEdit.notFound")
+        case .closed: message(Text("appointmentEdit.closed"), identifier: "appointmentEdit.closed")
+        case .editing:
+            form
+                .editorToolbar(
+                    hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, idPrefix: "appointmentEdit",
+                    onSave: viewModel.save
+                )
+                .failureNotice(
+                    viewModel.saveErrorMessage, identifier: "appointmentEdit.saveError", retry: viewModel.save
+                )
         }
     }
 
+    /// While there is nothing to edit (loading, gone, closed, moved) the sheet only closes; the editor brings its own
+    /// pair.
     @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { dismiss() }
-                .accessibilityIdentifier("appointmentEdit.cancelButton")
-                .keyboardShortcut(.cancelAction)
-        }
-        if viewModel.phase == .editing {
-            ToolbarItem(placement: .confirmationAction) {
-                ToolbarConfirmButton { viewModel.save() }
-                    .disabled(!viewModel.canSave)
-                    .accessibilityIdentifier("appointmentEdit.saveButton")
+    private var closeButton: some ToolbarContent {
+        if viewModel.phase != .editing, viewModel.moved == nil {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(role: .cancel) { dismiss() }
+                    .accessibilityIdentifier("appointmentEdit.cancelButton")
+                    .keyboardShortcut(.cancelAction)
             }
         }
+    }
+
+    /// CV-NA9: the form's shape while it loads, never a spinner (CV-R5).
+    private var loading: some View {
+        VStack(spacing: Spacing.row) {
+            Skeleton(height: 112, cornerRadius: Radius.card)
+            Skeleton(height: 56, cornerRadius: Radius.card)
+            Skeleton(height: 96, cornerRadius: Radius.card)
+        }
+        .padding(Spacing.gutter)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("scheduling.loading"))
+        .accessibilityIdentifier("appointmentEdit.loading")
     }
 
     // MARK: - Form
 
     private var form: some View {
-        Form {
-            serviceSection
-            addOnsSection
-            guestsSection
-            EditAppointmentPlanSection(viewModel: viewModel)
-            timeSection
-            noteSection
+        ScrollViewReader { proxy in
+            Form {
+                if let client = viewModel.time?.client { EditAppointmentClientRow(client: client) }
+                serviceSection
+                addOnsSection
+                guestsSection
+                EditAppointmentPlanSection(viewModel: viewModel)
+                if let time = viewModel.time {
+                    EditAppointmentTimeSection(time: time, formatters: formatters) { scrollToTime(proxy) }
+                }
+                noteSection
+            }
+            .scrollContentBackground(.hidden)
+            // The rows are a surface of their own; only the titles and the notes between them stand on the mist.
+            .environment(\.isOnMist, false)
+            .accessibilityIdentifier("appointmentEdit.form")
+            // Reschedule (D338): once the times are there, Date and time comes up.
+            .task(id: viewModel.time?.phase == .choosing) {
+                if focusesTime, viewModel.time?.phase == .choosing { scrollToTime(proxy) }
+            }
         }
-        .scrollContentBackground(.hidden)
-        // The rows are a surface of their own; only the titles and the notes between them stand on the mist.
-        .environment(\.isOnMist, false)
-        .accessibilityIdentifier("appointmentEdit.form")
+    }
+
+    private func scrollToTime(_ proxy: ScrollViewProxy) {
+        withAnimation(MotionChange.animation(.settle, policy: policy)) {
+            proxy.scrollTo(EditAppointmentTimeSection.anchor, anchor: .top)
+        }
     }
 
     private var serviceSection: some View {
@@ -216,41 +260,24 @@ struct EditAppointmentContent: View {
         }
     }
 
-    private var timeSection: some View {
-        Section {
-            if let preview = viewModel.preview {
-                LabeledContent {
-                    Text(verbatim: formatters.timeSpan(from: preview.startsAt, to: preview.endsAt))
-                } label: {
-                    Text(verbatim: formatters.visitDay(
-                        preview.startsAt, now: Date(),
-                        today: LocalizedStringResource("appointment.today").resolved(in: locale),
-                        tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
-                    ))
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("appointmentEdit.time")
-            }
-            Button(action: onChangeTime) { Text("appointmentEdit.changeTime") }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("appointmentEdit.changeTimeButton")
-        }
-        .listRowBackground(Palette.surface)
-    }
-
+    /// Decision 6 (D318): the note for this visit, the field New appointment uses, with where she reads it again.
     private var noteSection: some View {
         Section {
-            TextField(text: $viewModel.note, prompt: Text("appointmentEdit.note.prompt"), axis: .vertical) {
-                Text("appointment.note.title")
-            }
-            .lineLimit(3 ... 8)
-            .accessibilityIdentifier("appointmentEdit.noteField")
+            BelloNoteField(
+                title: Text("newAppointment.note.title"), text: $viewModel.note, prompt: "newAppointment.note.prompt",
+                showsTitle: false, isSensitive: true, identifier: "appointmentEdit.noteField",
+                appearsIn: Text(verbatim: NoteShowsInLine.text(
+                    day: viewModel.appointment.map { formatters.weekdayDayMonth($0.startsAt) },
+                    byClient: viewModel.noteIsByClient, locale: locale
+                ))
+            )
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
         } header: {
-            Label { Text("appointment.note.title") } icon: { Image(icon: .lock) }.foregroundStyle(Palette.ink2)
-        } footer: {
-            Text("appointmentEdit.note.footer").foregroundStyle(Palette.ink2)
+            // The form's own section header, like Guests above: the field's title drawn in the row lost its first
+            // letter to the row's rounded corner (W5 capture AD-14).
+            Text("newAppointment.note.title").foregroundStyle(Palette.ink2)
         }
-        .listRowBackground(Palette.surface)
     }
 
     private func guestName(at index: Int) -> String {
@@ -267,10 +294,6 @@ struct EditAppointmentContent: View {
             .padding(Spacing.gutter)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier(identifier)
-    }
-
-    private var saveFailed: Binding<Bool> {
-        Binding(get: { viewModel.saveErrorMessage != nil }, set: { if !$0 { viewModel.dismissSaveError() } })
     }
 }
 

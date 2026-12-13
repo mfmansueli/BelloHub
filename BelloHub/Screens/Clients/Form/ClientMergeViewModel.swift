@@ -70,10 +70,6 @@ final class ClientMergeViewModel {
 
     var hasNoCandidates: Bool { !isLoading && candidates.isEmpty && errorMessage == nil }
 
-    var tagsByID: [UUID: Tag] {
-        Dictionary(profile.tags.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
     // MARK: - Actions
 
     func load() async {

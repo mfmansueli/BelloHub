@@ -43,18 +43,6 @@ final class DeleteSwipeColorUITests: XCTestCase {
         assertRedDelete(app.button(withPrefix: "addOns.deleteAction."), in: app, list: "addOns")
     }
 
-    func testProductsDeleteIsRedInDarkMode() {
-        let app = launchedInDark()
-        openMore(app, row: "more.productsRow")
-        app.tapAdd(in: "products")
-        app.type("Vitamin C serum", intoField: "productEditor.nameField")
-        app.tapButton("productEditor.saveButton")
-        let row = app.element(withPrefix: "products.row.")
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the product was not saved")
-        row.swipeLeft()
-        assertRedDelete(app.button(withPrefix: "products.deleteAction."), in: app, list: "products")
-    }
-
     func testTagsDeleteIsRedInDarkMode() {
         let app = launchedInDark()
         openMore(app, row: "more.tagsRow")
@@ -81,7 +69,8 @@ final class DeleteSwipeColorUITests: XCTestCase {
 
     func testCredentialsDeleteIsRedInDarkMode() {
         let app = launchedInDark()
-        openMore(app, row: "more.credentialsRow")
+        openMore(app, row: "more.bookingPageRow")
+        app.scrollToAndTap("bookingSettings.trainingRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["credentials.addButton"]))
         app.tapButton("credentials.addButton")
         app.type("Microneedling course", intoField: "credentialEditor.titleField")
@@ -95,8 +84,8 @@ final class DeleteSwipeColorUITests: XCTestCase {
     func testRecordFieldDeleteIsRedInDarkMode() {
         let app = launchedInDark()
         openMore(app, row: "more.recordFieldsRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addClientFieldButton"]))
-        app.tapButton("recordTemplate.addClientFieldButton")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addButton"]))
+        app.tapButton("recordTemplate.addButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.saveButton")
         let row = app.button(prefix: "recordTemplate.field.custom-", containing: "Mood")

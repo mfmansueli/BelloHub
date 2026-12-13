@@ -21,7 +21,6 @@ struct CancellationPolicy: Hashable, Codable, Sendable {
     var graceMinutes: Int
 
     static let freeWindowOptions = [2, 12, 24, 48, 72]
-    static let graceRange = 5...20
 
     /// The defaults of the prototype: free changes up to 24 hours, reschedule up to 2 times, cancelling after
     /// that is allowed with an honest warning, 15 minutes of grace.

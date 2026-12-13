@@ -262,7 +262,9 @@ struct TreatmentFlowViewModelTests {
             autosaveDelay: .zero, now: { TestClock.now }
         )
         await model.load()
-        let field = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+        let field = TreatmentFormField(
+            key: TreatmentFormField.aftercareKey, name: "Aftercare", input: .text, role: .aftercare
+        )
 
         model.addTag("Classic lift", save: true, field: field)
 
@@ -275,7 +277,7 @@ struct TreatmentFlowViewModelTests {
         let world = try await TreatmentFlowWorld.make()
         let setting = RecordFieldSetting(profession: .esthetician, key: "esthetician.skinCondition", isOn: true)
         try await world.model.profile.saveTemplate(
-            RecordTemplate(fields: [setting], intake: [], updatedAt: TestClock.now)
+            RecordTemplate(fields: [setting], updatedAt: TestClock.now)
         )
         var field = TreatmentFormField(key: setting.key, name: "Skin condition", input: .text, role: .generic)
         field.tags = ["Oily", "Dry"]

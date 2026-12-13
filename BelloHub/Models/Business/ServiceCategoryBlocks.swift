@@ -74,15 +74,4 @@ enum ServiceCategoryBlocks {
         guard !isOpen, block.services.count > closedPreviewCount else { return (block.services, 0) }
         return (Array(block.services.prefix(closedPreviewCount)), block.services.count - closedPreviewCount)
     }
-
-    /// The lowest price a client sees in a block: each service's own price, or its "from" price with options. A price
-    /// she hides or gives on request does not count. Nil when no price shows.
-    static func lowestPrice(of block: ServiceCategoryBlock) -> Decimal? {
-        block.services.compactMap { service -> Decimal? in
-            switch ServiceOptionRules.priceLabel(service) {
-            case .exact(let amount), .startingFrom(let amount): amount
-            case .hidden, .onRequest: nil
-            }
-        }.min()
-    }
 }

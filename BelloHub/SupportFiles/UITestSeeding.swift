@@ -50,6 +50,8 @@ enum UITestSeeding {
         // After the workspace, so Home's visits are of its "Glow Facial": seeded before it, Home made a second one
         // and Choose service showed it twice, once under "No category".
         await HomeUITestSeeding.seedIfRequested(dependencies)
+        // W5 closing: after every seed, so the seeds' own writes never trip it (`-uiVaultWrites failAppointmentOnce`).
+        VaultWriteTestHook.armIfRequested()
     }
 
     /// The onboarded workspace (`-uiSeed onboarded` and the seeds built on it), then the single features' seeds.
@@ -131,6 +133,14 @@ enum UITestSeeding {
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)
         await SendQueueUITestSeeding.seedIfRequested(dependencies, options: options)
+        // One stub per canvas track (master build plan, W2): each track fills only its own.
+        await BookingPageUITestSeeding.seedIfRequested(dependencies, options: options)
+        await RecordSetupUITestSeeding.seedIfRequested(dependencies, options: options)
+        await ClientRecordUITestSeeding.seedIfRequested(dependencies, options: options)
+        await BeforeVisitUITestSeeding.seedIfRequested(dependencies, options: options)
+        await SchedulingUITestSeeding.seedIfRequested(dependencies, options: options)
+        await MoreUITestSeeding.seedIfRequested(dependencies, options: options)
+        await DevicesUITestSeeding.seedIfRequested(dependencies, options: options)
     }
 }
 #endif

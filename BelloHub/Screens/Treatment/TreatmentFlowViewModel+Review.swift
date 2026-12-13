@@ -5,63 +5,65 @@
 
 import Foundation
 
-/// The review step (5.4): she decides on every proposed field, and only then does anything go into the form. The gate
-/// itself is `ReviewMerge`; this file keeps the cards' state and hands the kept answers to the draft.
+/// The review step (5.4, CV-DT6–DT9): she checks or unchecks every proposed field, and only "Add to visit" puts
+/// anything into the form. The gate itself is `ReviewMerge`; this file keeps the rows' state and hands the used answers
+/// to the draft.
 extension TreatmentFlowViewModel {
-    var isReviewComplete: Bool { ReviewMerge.isComplete(proposals) }
-
-    var pendingCount: Int { proposals.filter(\.isPending).count }
-
     /// The fields the technology left empty, which the review says stay empty.
     var notMentioned: [TreatmentFormField] {
         ReviewMerge.notMentioned(proposals, fields: reviewFields)
     }
 
-    func accept(_ key: String) { decide(key, .accepted) }
-
-    func drop(_ key: String) { decide(key, .dropped) }
-
-    func edit(_ key: String, to text: String) { decide(key, .edited(text)) }
-
-    func acceptAll() {
-        for index in proposals.indices where proposals[index].isPending { proposals[index].decision = .accepted }
+    /// Check or uncheck a row; she can switch as often as she likes before "Add to visit".
+    func setUse(_ key: String, _ uses: Bool) {
+        guard let index = proposals.firstIndex(where: { $0.field.key == key }) else { return }
+        proposals[index].decision = uses ? .accepted : .dropped
     }
 
-    /// Back to undecided, for a card she tapped by mistake.
-    func reopen(_ key: String) { decide(key, .pending) }
+    /// Never dimmed (CV-R2): with nothing checked it still goes back to the visit (CV-DT7).
+    var canSaveReview: Bool { !isSaving }
 
-    /// "Use" or "Don't use" on a card; she can switch as often as she likes before "Add to the record".
-    func setUse(_ key: String, _ uses: Bool) { decide(key, uses ? .accepted : .dropped) }
+    /// Nothing is checked: the line under the rows says what the button does then (CV-DT7).
+    var nothingChecked: Bool { ReviewMerge.nothingUsed(proposals) }
 
-    var canSaveReview: Bool { isReviewComplete && !isSaving }
-
-    /// Puts the kept answers into the visit form and goes back to it; the draft saves them. `aiAssisted` is set
-    /// here and only here, from a finished review. Nothing is finalized: she reads the form and finalizes it herself.
+    /// Puts the used answers into the visit form and goes back to it; the draft saves them. `aiAssisted` is set here
+    /// and only here, from a finished review. Nothing is finalized: she reads the form and finalizes it herself
+    /// (D129d). With nothing checked she goes back to the visit as it was (D303): her words are not written as a note
+    /// behind her back; the notes row is one of the rows she could have kept.
     func saveReview() async {
-        guard canSaveReview else { return }
+        guard canSaveReview, ReviewMerge.isComplete(proposals) else { return }
+        let kept = proposals.filter { $0.finalValue != nil }
+        defer {
+            proposals = []
+            returnToForm()
+        }
+        guard !kept.isEmpty else { return }
         var merged = ReviewMerge.apply(proposals, to: draft)
         merged.result = ReviewMerge.result(after: proposals, current: merged.result)
         showsValidation = true
-        guard !merged.isEmpty else { return }
         draft = merged
         aiAssisted = aiAssisted || ReviewMerge.isAIAssisted(proposals)
-        proposals = []
-        returnToForm()
+        extras.dictatedKeys.formUnion(kept.map(\.field.key))
+        keepNewWords(of: kept)
         draftChanged()
         await autosaveNow()
     }
 
     func saveReviewTapped() { Task { await saveReview() } }
 
-    /// Nothing is kept: she dropped every card and chose no result.
-    var reviewIsEmptyAfterDecisions: Bool {
-        isReviewComplete && ReviewMerge.apply(proposals, to: draft).isEmpty
-    }
-
     // MARK: - Private
 
-    private func decide(_ key: String, _ decision: ReviewProposal.Decision) {
-        guard let index = proposals.firstIndex(where: { $0.field.key == key }) else { return }
-        proposals[index].decision = decision
+    /// A word her list does not have is used on this visit only, like "+ New option" (D297): it leads the field's
+    /// list, and the newest one is offered for her suggestions.
+    private func keepNewWords(of kept: [ReviewProposal]) {
+        for item in kept {
+            let key = item.field.key
+            for word in item.newWords where OptionNameRules.match(word, in: newWords.words[key] ?? []) == nil {
+                newWords.words[key, default: []].append(word)
+            }
+        }
+        if let last = kept.last(where: { !$0.newWords.isEmpty }), let word = last.newWords.last {
+            newWords.offer = VisitNewWords.Offer(fieldKey: last.field.key, word: word)
+        }
     }
 }

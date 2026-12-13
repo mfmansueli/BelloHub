@@ -115,7 +115,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         XCTAssertTrue(app.buttons["more.bookingPageRow"].waitToExist(timeout: 8), "pseudo more")
         app.bringIntoView(app.buttons["more.bookingPageRow"])
         app.tapButton("more.bookingPageRow")
-        let cancelRow = app.buttons["bookingSettings.cancelRow"]
+        let cancelRow = app.buttons["bookingSettings.policyRow"]
         XCTAssertTrue(app.scrollUntilExists(cancelRow), "pseudo: Cancellations row reachable")
         app.bringIntoView(cancelRow)
         XCTAssertTrue(cancelRow.isHittable, "pseudo: Cancellations row can be tapped")
@@ -165,25 +165,22 @@ final class LocalizationScreenshotUITests: XCTestCase {
 
     private func more(_ app: XCUIApplication, _ locale: String) throws {
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) more")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 8), "\(locale) more")
         try check(app, locale, "more")
-        let cancelRow = app.buttons["bookingSettings.cancelRow"]
+        let cancelRow = app.buttons["bookingSettings.policyRow"]
         try open(app, row: "more.bookingPageRow", first: cancelRow, screen: (locale, "booking-page")) {
-            app.bringIntoView(app.buttons["bookingSettings.cancelRow"])
-            app.tapButton("bookingSettings.cancelRow")
-            XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")), "\(locale) cancellations")
+            app.bringIntoView(app.buttons["bookingSettings.policyRow"])
+            app.tapButton("bookingSettings.policyRow")
+            XCTAssertTrue(app.scrollUntilExists(app.element("bookingPolicy.ruleText")), "\(locale) cancellations")
             app.swipeDown()
             app.swipeDown()
             try self.check(app, locale, "cancel-policy")
             app.goBack()
         }
-        let regionRow = app.buttons["account.languageRegionRow"]
-        try open(app, row: "more.accountRow", first: regionRow, screen: (locale, "account")) {
-            app.tapButton("account.languageRegionRow")
-            XCTAssertTrue(app.element("languageRegion.sets.currency").waitToExist(timeout: 8), "\(locale) region")
-            try self.check(app, locale, "language-region")
-            app.goBack()
-        }
+        let regionRow = app.buttons["languageRegion.regionRow"]
+        try open(app, row: "more.languageRegionRow", first: regionRow, screen: (locale, "language-region")) {}
+        let nameField = app.textFields["account.nameField"]
+        try open(app, row: "more.profileCard", first: nameField, screen: (locale, "account")) {}
         try open(app, row: "more.privacyRow", first: app.element("privacy.icloudRow"), screen: (locale, "privacy")) {}
     }
 
@@ -199,7 +196,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         try check(app, locale, name)
         try then()
         app.goBack()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) back on More")
+        XCTAssertTrue(app.buttons["more.profileCard"].waitToExist(timeout: 8), "\(locale) back on More")
     }
 
     // MARK: - Helpers
@@ -221,7 +218,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
             // These say a duration in full to VoiceOver ("31 minutes") and abbreviated on screen ("31 min"); the audit
             // measures the longer spoken label, so it reports a line the screenshot shows whole.
             if Self.spokenLongerThanShown.contains(element.identifier) { return true }
-            if screen == "calendar", Self.isBarTitle(element, in: app) { return true }
+            if Self.barTitleScreens.contains(screen), Self.isBarTitle(element, in: app) { return true }
             XCTFail("[\(locale) \(screen)] \(issue.compactDescription): \(element.identifier) | \(element.label) "
                     + "\(element.frame)")
             return true
@@ -229,6 +226,11 @@ final class LocalizationScreenshotUITests: XCTestCase {
     }
 
     private static let spokenLongerThanShown: Set<String> = ["home.next.client"]
+
+    /// Screens whose inline title shares its bar with a wide button, so the system draws it beside it at the leading
+    /// edge: Calendar (This week), New appointment (Book: "Nuovo appuntamento" beside "Prenota", it, W8 audit, whole in
+    /// the screenshot). Their fit is measured by NavigationTitleFitTests.
+    private static let barTitleScreens: Set<String> = ["calendar", "new-appointment"]
 
     /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
     /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it
