@@ -706,22 +706,6 @@
    "كل يوم"
   ],
   [
-   "availability.break.add",
-   "Button that adds a recurring break.",
-   "Add a break",
-   "Adicionar uma pausa",
-   "Adicionar uma pausa",
-   "Añadir un descanso",
-   "Añadir un descanso",
-   "Aggiungi una pausa",
-   "Ajouter une pause",
-   "Pause hinzufügen",
-   "Mola ekle",
-   "Tambah istirahat",
-   "ब्रेक जोड़ें",
-   "إضافة فترة راحة"
-  ],
-  [
    "availability.break.defaultLabel",
    "Name given to a break she did not name.",
    "Break",
@@ -738,22 +722,6 @@
    "استراحة"
   ],
   [
-   "availability.breaks.empty",
-   "Shown under Breaks when she has none.",
-   "No breaks. Clients can book any time in your hours.",
-   "Sem pausas. Os clientes agendam em todo o seu horário.",
-   "Sem pausas. Os clientes marcam em todo o seu horário.",
-   "Sin descansos. Tus clientes reservan en todo tu horario.",
-   "Sin descansos. Tus clientes reservan en todo tu horario.",
-   "Nessuna pausa. I clienti prenotano in tutto il tuo orario.",
-   "Aucune pause. Vos clients réservent sur tous vos horaires.",
-   "Keine Pausen: Buchbar ist deine ganze Arbeitszeit.",
-   "Mola yok. Müşteriler tüm çalışma saatlerinizde randevu alabilir.",
-   "Tidak ada istirahat. Klien bisa memesan di semua jam kerjamu.",
-   "कोई ब्रेक नहीं। क्लाइंट आपके काम के पूरे समय में बुक कर सकते हैं।",
-   "لا توجد فترات راحة. يمكن الحجز في أي وقت ضمن ساعات عملك."
-  ],
-  [
    "availability.section.buffer",
    "Section header: the time kept between two visits.",
    "Time between clients",
@@ -768,38 +736,6 @@
    "Jeda antar klien",
    "क्लाइंट के बीच का समय",
    "الوقت بين العملاء"
-  ],
-  [
-   "availability.buffer.subtitle",
-   "Explains the buffer between visits.",
-   "Time to tidy up and take notes before the next client.",
-   "Tempo para arrumar e anotar antes do próximo cliente.",
-   "Tempo para arrumar e tomar notas antes do cliente seguinte.",
-   "Tiempo para ordenar y anotar antes del siguiente cliente.",
-   "Tiempo para ordenar y tomar notas antes del siguiente cliente.",
-   "Tempo per riordinare e prendere appunti prima del cliente successivo.",
-   "Le temps de ranger et de prendre des notes avant le client suivant.",
-   "Zeit zum Aufräumen und für Notizen vor dem nächsten Termin.",
-   "Sıradaki müşteriden önce toparlanmak ve not almak için süre.",
-   "Waktu untuk merapikan dan mencatat sebelum klien berikutnya.",
-   "अगले क्लाइंट से पहले समेटने और नोट्स लिखने का समय।",
-   "وقت للترتيب وكتابة الملاحظات قبل العميل التالي."
-  ],
-  [
-   "availability.buffer.label",
-   "Label of the menu that picks the buffer between visits.",
-   "Buffer",
-   "Intervalo",
-   "Intervalo",
-   "Margen",
-   "Margen",
-   "Margine",
-   "Marge",
-   "Puffer",
-   "Ara süre",
-   "Jeda",
-   "अंतराल",
-   "الفاصل"
   ],
   [
    "availability.buffer.none",
@@ -832,38 +768,6 @@
    "Hari libur dan cuti",
    "छुट्टी के दिन और अवकाश",
    "أيام العطلة والإجازات"
-  ],
-  [
-   "availability.dayOff.add",
-   "Button that adds days off.",
-   "Add days off",
-   "Adicionar folgas",
-   "Adicionar folgas",
-   "Añadir días libres",
-   "Añadir días libres",
-   "Aggiungi giorni di chiusura",
-   "Ajouter des jours de congé",
-   "Freie Tage hinzufügen",
-   "İzin günü ekle",
-   "Tambah hari libur",
-   "छुट्टी के दिन जोड़ें",
-   "إضافة أيام عطلة"
-  ],
-  [
-   "availability.daysOff.empty",
-   "Shown under Days off when there are none coming up.",
-   "No days off coming up.",
-   "Nenhuma folga programada.",
-   "Nenhuma folga programada.",
-   "No hay días libres próximos.",
-   "No hay días libres próximos.",
-   "Nessun giorno di chiusura in programma.",
-   "Aucun jour de congé à venir.",
-   "Keine freien Tage geplant.",
-   "Yaklaşan izin günü yok.",
-   "Belum ada hari libur mendatang.",
-   "आने वाली कोई छुट्टी नहीं।",
-   "لا توجد أيام عطلة قادمة."
   ],
   [
    "availability.dayOff.kind.dayOff",

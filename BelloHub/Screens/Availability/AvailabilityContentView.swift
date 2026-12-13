@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The Availability list: working hours by weekday, breaks, the time between clients and days off. A native `List`,
-/// so the switches, swipe actions and Dynamic Type behave as everywhere on iOS. Each row opens a sheet for its
-/// details; every change is saved at once.
+/// The Availability list (MR-H1, H1b): working hours by weekday, the time between clients with the line that says what
+/// clients see, then breaks and days off, each section only when it has a row. One Add in the corner (D272) opens a
+/// new break or a day off. A native `List`, so the switches, swipe actions and Dynamic Type behave as everywhere on
+/// iOS. Each row opens a sheet for its details; every change is saved at once.
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
@@ -56,9 +57,9 @@ struct AvailabilityContentView: View {
         List {
             introSection
             hoursSection
-            breaksSection
             bufferSection
-            daysOffSection
+            if !viewModel.sortedBreaks.isEmpty { breaksSection }
+            if !viewModel.upcomingDaysOff.isEmpty { daysOffSection }
             Section {
                 FooterNote(text: "availability.footer", icon: .lock)
                     .listRowBackground(Color.clear)
@@ -70,6 +71,7 @@ struct AvailabilityContentView: View {
         .screenMist()
         .navigationTitle(Text("availability.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { addMenu } }
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .belloSheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
@@ -165,23 +167,15 @@ struct AvailabilityContentView: View {
                 .listRowInsets(rowInsets)
                 .accessibilityIdentifier("availability.break.\(entry.index)")
             }
-            if viewModel.sortedBreaks.isEmpty && viewModel.hasLoaded {
-                Text("availability.breaks.empty")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .listRowBackground(Palette.surface)
-                    .listRowInsets(rowInsets)
-                    .padding(.vertical, Spacing.row)
-                    .accessibilityIdentifier("availability.breaks.empty")
-            }
         } header: {
-            header("availability.section.breaks", trailing: addBreak)
+            header("availability.section.breaks")
         }
     }
 
     private var bufferSection: some View {
         Section {
             MenuRow(
-                title: "availability.buffer.label", selection: bufferBinding,
+                title: "availability.section.buffer", selection: bufferBinding,
                 value: bufferLabel(bufferBinding.wrappedValue)
             ) {
                 ForEach(bufferOptions, id: \.self) { minutes in
@@ -191,10 +185,8 @@ struct AvailabilityContentView: View {
             .accessibilityIdentifier("availability.bufferPicker")
             .listRowBackground(Palette.surface)
             .listRowInsets(rowInsets)
-        } header: {
-            header("availability.section.buffer")
         } footer: {
-            Text("availability.buffer.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
+            LiveResultLine(text: bufferLiveLine, identifier: "availability.buffer.live")
         }
     }
 
@@ -216,21 +208,8 @@ struct AvailabilityContentView: View {
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
                 .confirmationRow(dayOff.id)
             }
-            if viewModel.upcomingDaysOff.isEmpty && viewModel.hasLoaded {
-                Text("availability.daysOff.empty")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .listRowBackground(Palette.surface)
-                    .listRowInsets(rowInsets)
-                    .padding(.vertical, Spacing.row)
-                    .accessibilityIdentifier("availability.daysOff.empty")
-            }
         } header: {
-            header(
-                "availability.section.daysOff",
-                trailing: .add(identifier: "availability.addDayOffButton", hint: Text("availability.dayOff.add")) {
-                    editor = .addDayOff
-                }
-            )
+            header("availability.section.daysOff")
         }
     }
 
@@ -242,15 +221,38 @@ struct AvailabilityContentView: View {
 // MARK: - Parts
 
 extension AvailabilityContentView {
-    private func header(_ key: LocalizedStringKey, trailing: SectionHeader.Trailing = .none) -> some View {
-        SectionHeader(key, trailing: trailing, placement: .inline)
+    private func header(_ key: LocalizedStringKey) -> some View {
+        SectionHeader(key, placement: .inline)
     }
 
-    private var addBreak: SectionHeader.Trailing {
-        guard viewModel.canAddBreak else { return .none }
-        return .add(identifier: "availability.addBreakButton", hint: Text("availability.break.add")) {
-            editor = .addBreak
+    /// The one Add (MR-H1, D272): a new break while one more fits, and a day off or holiday; the plain word when only
+    /// the day off is left.
+    @ViewBuilder
+    private var addMenu: some View {
+        if viewModel.canAddBreak {
+            AddMenu(identifier: "availability.addButton") {
+                Button { editor = .addBreak } label: {
+                    Label { Text("availability.breakSheet.addTitle") } icon: { Image(icon: .pause) }
+                }
+                .accessibilityIdentifier("availability.add.break")
+                Button { editor = .addDayOff } label: {
+                    Label { Text("availability.add.dayOff") } icon: { Image(icon: .calendar) }
+                }
+                .accessibilityIdentifier("availability.add.dayOff")
+            }
+        } else {
+            AddMenu.single(identifier: "availability.addButton") { editor = .addDayOff }
         }
+    }
+
+    /// "Clients see: 15 min free after each visit." (MR-H1): the time between clients as her page uses it.
+    private var bufferLiveLine: Text {
+        let minutes = viewModel.settings.bufferMinutes
+        guard minutes > 0 else { return Text("availability.buffer.live.none") }
+        let time = formatters.minutes(minutes)
+        return Text(spoken: LocalizedStringResource(
+            "availability.buffer.live", defaultValue: "Clients see: \(time) free after each visit."
+        ), locale: locale)
     }
 
     private func detailRow(title: String?, titleResource: LocalizedStringResource? = nil, detail: String) -> some View {

@@ -109,6 +109,54 @@
    "Belum ada reaksi yang dicatat.",
    "कोई प्रतिक्रिया दर्ज नहीं की गई।",
    "لم تُسجَّل أي تفاعلات."
+  ],
+  [
+   "availability.add.dayOff",
+   "MR-H1. Item of Availability's one Add menu in the top corner, beside \"New break\" (availability.breakSheet.addTitle): opens the sheet for days she is closed (a day off or a holiday).",
+   "Day off or vacation",
+   "Folga ou férias",
+   "Folga ou férias",
+   "Día libre o vacaciones",
+   "Día libre o vacaciones",
+   "Giorno di chiusura o ferie",
+   "Jour de congé ou vacances",
+   "Freier Tag oder Urlaub",
+   "İzin günü veya tatil",
+   "Hari libur atau cuti",
+   "छुट्टी का दिन या अवकाश",
+   "يوم عطلة أو إجازة"
+  ],
+  [
+   "availability.buffer.live",
+   "MR-H1. Live line under the \"Time between clients\" row of Availability: what her booking page does with it. %@ is the time, already formatted (\"15 min\").",
+   "Clients see: %@ free after each visit.",
+   "Os clientes veem: %@ livres depois de cada atendimento.",
+   "Os clientes veem: %@ livres depois de cada atendimento.",
+   "Tus clientes ven: %@ libres después de cada cita.",
+   "Tus clientes ven: %@ libres después de cada cita.",
+   "I clienti vedono: %@ liberi dopo ogni appuntamento.",
+   "Vos clients voient : %@ libres après chaque rendez-vous.",
+   "Deine Kundschaft sieht: %@ frei nach jedem Termin.",
+   "Müşteriler şunu görür: her randevudan sonra %@ boşluk.",
+   "Klien melihat: %@ kosong setelah setiap kunjungan.",
+   "क्लाइंट को दिखता है: हर अपॉइंटमेंट के बाद %@ खाली।",
+   "يرى العملاء: %@ فارغة بعد كل موعد."
+  ],
+  [
+   "availability.buffer.live.none",
+   "MR-H1. The same live line when she chose no time between clients: the next free time on her page starts right where a visit ends.",
+   "Clients see: free times right after each visit.",
+   "Os clientes veem: horários livres logo depois de cada atendimento.",
+   "Os clientes veem: horários livres logo a seguir a cada atendimento.",
+   "Tus clientes ven: horarios libres justo después de cada cita.",
+   "Tus clientes ven: horarios libres justo después de cada cita.",
+   "I clienti vedono: orari liberi subito dopo ogni appuntamento.",
+   "Vos clients voient : des créneaux libres juste après chaque rendez-vous.",
+   "Deine Kundschaft sieht: freie Zeiten direkt nach jedem Termin.",
+   "Müşteriler şunu görür: her randevudan hemen sonra boş saatler.",
+   "Klien melihat: jam kosong tepat setelah setiap kunjungan.",
+   "क्लाइंट को दिखता है: हर अपॉइंटमेंट के ठीक बाद खाली समय।",
+   "يرى العملاء: أوقاتًا متاحة مباشرةً بعد كل موعد."
   ]
  ]
 }

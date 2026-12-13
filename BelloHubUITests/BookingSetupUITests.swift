@@ -26,8 +26,7 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("more.availabilityRow")
         app.flipSwitch("availability.dayToggle.7")
         XCTAssertTrue(app.buttons["availability.day.7"].label.contains("9:00"), app.buttons["availability.day.7"].label)
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addBreakButton"]))
-        app.tapButton("availability.addBreakButton")
+        app.addOnAvailability("break")
         app.type("Lunch", intoField: "availability.breakSheet.nameField")
         app.tapButton("availability.breakSheet.saveButton")
         let lunch = app.buttons["availability.break.0"]
@@ -119,8 +118,7 @@ final class BookingSetupUITests: XCTestCase {
     func testSwipingADayOffAsksFirst() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openSettingsRow("more.availabilityRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
-        app.tapButton("availability.addDayOffButton")
+        app.addOnAvailability("dayOff")
         app.tapButton("availability.dayOffSheet.saveButton")
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'availability.dayOff.'")).firstMatch
         XCTAssertTrue(app.scrollUntilExists(row))
@@ -133,7 +131,8 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "a swipe does not delete without a word")
         XCTAssertTrue(row.exists)
         confirm.tap()
-        XCTAssertTrue(app.element("availability.daysOff.empty").waitToExist(timeout: 5))
+        // With no day off left the section goes too (MR-H1b).
+        XCTAssertTrue(row.waitToVanish(timeout: 5), "the day off is still listed")
     }
 
     func testPoliciesAndQuickReplies() {

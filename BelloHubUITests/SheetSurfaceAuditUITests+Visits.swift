@@ -207,13 +207,11 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(name: "break-editor", kind: .sheet, ready: "availability.breakSheet.nameField") { app in
             app.openSettingsRow("more.availabilityRow")
-            _ = app.scrollUntilExists(app.buttons["availability.addBreakButton"])
-            app.tapButton("availability.addBreakButton")
+            app.addOnAvailability("break")
         },
         SheetSurfaceVisit(name: "day-off-editor", kind: .sheet, ready: "availability.dayOffSheet.saveButton") { app in
             app.openSettingsRow("more.availabilityRow")
-            _ = app.scrollUntilExists(app.buttons["availability.addDayOffButton"])
-            app.tapButton("availability.addDayOffButton")
+            app.addOnAvailability("dayOff")
         }
     ]
 

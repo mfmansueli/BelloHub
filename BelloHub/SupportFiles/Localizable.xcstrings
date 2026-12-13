@@ -29209,92 +29209,92 @@
         }
       }
     },
-    "availability.break.add" : {
-      "comment" : "Button that adds a recurring break.",
+    "availability.add.dayOff" : {
+      "comment" : "MR-H1. Item of Availability's one Add menu in the top corner, beside \"New break\" (availability.breakSheet.addTitle): opens the sheet for days she is closed (a day off or a holiday).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إضافة فترة راحة"
+            "value" : "يوم عطلة أو إجازة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pause hinzufügen"
+            "value" : "Freier Tag oder Urlaub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a break"
+            "value" : "Day off or vacation"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add a break"
+            "value" : "Day off or vacation"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir un descanso"
+            "value" : "Día libre o vacaciones"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir un descanso"
+            "value" : "Día libre o vacaciones"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir un descanso"
+            "value" : "Día libre o vacaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajouter une pause"
+            "value" : "Jour de congé ou vacances"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ब्रेक जोड़ें"
+            "value" : "छुट्टी का दिन या अवकाश"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah istirahat"
+            "value" : "Hari libur atau cuti"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi una pausa"
+            "value" : "Giorno di chiusura o ferie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar uma pausa"
+            "value" : "Folga ou férias"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar uma pausa"
+            "value" : "Folga ou férias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mola ekle"
+            "value" : "İzin günü veya tatil"
           }
         }
       }
@@ -30289,182 +30289,182 @@
         }
       }
     },
-    "availability.breaks.empty" : {
-      "comment" : "Shown under Breaks when she has none.",
+    "availability.buffer.live" : {
+      "comment" : "MR-H1. Live line under the \"Time between clients\" row of Availability: what her booking page does with it. %@ is the time, already formatted (\"15 min\").",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد فترات راحة. يمكن الحجز في أي وقت ضمن ساعات عملك."
+            "value" : "يرى العملاء: %@ فارغة بعد كل موعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Pausen: Buchbar ist deine ganze Arbeitszeit."
+            "value" : "Deine Kundschaft sieht: %@ frei nach jedem Termin."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No breaks. Clients can book any time in your hours."
+            "value" : "Clients see: %@ free after each visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No breaks. Clients can book any time in your hours."
+            "value" : "Clients see: %@ free after each visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin descansos. Tus clientes reservan en todo tu horario."
+            "value" : "Tus clientes ven: %@ libres después de cada cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin descansos. Tus clientes reservan en todo tu horario."
+            "value" : "Tus clientes ven: %@ libres después de cada cita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin descansos. Tus clientes reservan en todo tu horario."
+            "value" : "Tus clientes ven: %@ libres después de cada cita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune pause. Vos clients réservent sur tous vos horaires."
+            "value" : "Vos clients voient : %@ libres après chaque rendez-vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई ब्रेक नहीं। क्लाइंट आपके काम के पूरे समय में बुक कर सकते हैं।"
+            "value" : "क्लाइंट को दिखता है: हर अपॉइंटमेंट के बाद %@ खाली।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada istirahat. Klien bisa memesan di semua jam kerjamu."
+            "value" : "Klien melihat: %@ kosong setelah setiap kunjungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna pausa. I clienti prenotano in tutto il tuo orario."
+            "value" : "I clienti vedono: %@ liberi dopo ogni appuntamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem pausas. Os clientes agendam em todo o seu horário."
+            "value" : "Os clientes veem: %@ livres depois de cada atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem pausas. Os clientes marcam em todo o seu horário."
+            "value" : "Os clientes veem: %@ livres depois de cada atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mola yok. Müşteriler tüm çalışma saatlerinizde randevu alabilir."
+            "value" : "Müşteriler şunu görür: her randevudan sonra %@ boşluk."
           }
         }
       }
     },
-    "availability.buffer.label" : {
-      "comment" : "Label of the menu that picks the buffer between visits.",
+    "availability.buffer.live.none" : {
+      "comment" : "MR-H1. The same live line when she chose no time between clients: the next free time on her page starts right where a visit ends.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الفاصل"
+            "value" : "يرى العملاء: أوقاتًا متاحة مباشرةً بعد كل موعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puffer"
+            "value" : "Deine Kundschaft sieht: freie Zeiten direkt nach jedem Termin."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buffer"
+            "value" : "Clients see: free times right after each visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buffer"
+            "value" : "Clients see: free times right after each visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Margen"
+            "value" : "Tus clientes ven: horarios libres justo después de cada cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Margen"
+            "value" : "Tus clientes ven: horarios libres justo después de cada cita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Margen"
+            "value" : "Tus clientes ven: horarios libres justo después de cada cita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marge"
+            "value" : "Vos clients voient : des créneaux libres juste après chaque rendez-vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अंतराल"
+            "value" : "क्लाइंट को दिखता है: हर अपॉइंटमेंट के ठीक बाद खाली समय।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jeda"
+            "value" : "Klien melihat: jam kosong tepat setelah setiap kunjungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Margine"
+            "value" : "I clienti vedono: orari liberi subito dopo ogni appuntamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intervalo"
+            "value" : "Os clientes veem: horários livres logo depois de cada atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intervalo"
+            "value" : "Os clientes veem: horários livres logo a seguir a cada atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ara süre"
+            "value" : "Müşteriler şunu görür: her randevudan hemen sonra boş saatler."
           }
         }
       }
@@ -30555,96 +30555,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ara yok"
-          }
-        }
-      }
-    },
-    "availability.buffer.subtitle" : {
-      "comment" : "Explains the buffer between visits.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "وقت للترتيب وكتابة الملاحظات قبل العميل التالي."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zeit zum Aufräumen und für Notizen vor dem nächsten Termin."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time to tidy up and take notes before the next client."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Time to tidy up and take notes before the next client."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tiempo para ordenar y tomar notas antes del siguiente cliente."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tiempo para ordenar y anotar antes del siguiente cliente."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tiempo para ordenar y anotar antes del siguiente cliente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le temps de ranger et de prendre des notes avant le client suivant."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अगले क्लाइंट से पहले समेटने और नोट्स लिखने का समय।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Waktu untuk merapikan dan mencatat sebelum klien berikutnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tempo per riordinare e prendere appunti prima del cliente successivo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tempo para arrumar e anotar antes do próximo cliente."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tempo para arrumar e tomar notas antes do cliente seguinte."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sıradaki müşteriden önce toparlanmak ve not almak için süre."
           }
         }
       }
@@ -30825,96 +30735,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu günün saatlerini açar."
-          }
-        }
-      }
-    },
-    "availability.dayOff.add" : {
-      "comment" : "Button that adds days off.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إضافة أيام عطلة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Freie Tage hinzufügen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add days off"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add days off"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añadir días libres"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añadir días libres"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añadir días libres"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajouter des jours de congé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "छुट्टी के दिन जोड़ें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambah hari libur"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aggiungi giorni di chiusura"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicionar folgas"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicionar folgas"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İzin günü ekle"
           }
         }
       }
@@ -32085,96 +31905,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bitiş"
-          }
-        }
-      }
-    },
-    "availability.daysOff.empty" : {
-      "comment" : "Shown under Days off when there are none coming up.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد أيام عطلة قادمة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Keine freien Tage geplant."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No days off coming up."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No days off coming up."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay días libres próximos."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay días libres próximos."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay días libres próximos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun jour de congé à venir."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आने वाली कोई छुट्टी नहीं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada hari libur mendatang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessun giorno di chiusura in programma."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhuma folga programada."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhuma folga programada."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yaklaşan izin günü yok."
           }
         }
       }

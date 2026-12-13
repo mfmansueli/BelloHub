@@ -178,7 +178,7 @@ final class PublishUITests: XCTestCase {
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.hoursRow"]))
         app.tapButton("bookingSettings.requirements.hoursRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addBreakButton"]))
+        XCTAssertTrue(app.buttons["availability.addButton"].waitToExist(timeout: 5), "Availability did not open")
     }
 
     /// "Before going online" (owner, 2026-11-28): only the link and a service read as required. Before her link the

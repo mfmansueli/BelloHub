@@ -95,22 +95,17 @@ final class BookingSetupAuditUITests: XCTestCase {
         try audit(app, "\(tag) hours sheet with two stretches")
         app.tapButton("availability.hoursSheet.cancelButton")
 
-        // At the largest size the list once came back from the sheet scrolled to its end with the rows not yet
-        // rebuilt, so the downward search found nothing; from the top it does.
-        let addBreak = app.buttons["availability.addBreakButton"]
-        findRow(addBreak, in: app)
-        XCTAssertTrue(addBreak.exists, "\(tag) add break row")
+        // The rest of the list, then the corner Add (MR-H1): a new break, then a day off.
+        let buffer = app.buttons["availability.bufferPicker"]
+        findRow(buffer, in: app)
+        XCTAssertTrue(buffer.exists, "\(tag) time between clients row")
         try audit(app, "\(tag) availability, scrolled")
-        // The audit re-lays the lazy list out at AX5 and the row can leave the tree (S12 Full run, fourth language):
-        // find it again before the tap.
-        if !addBreak.waitToExist(timeout: 2) { findRow(addBreak, in: app) }
-        app.tapButton("availability.addBreakButton")
+        app.addOnAvailability("break")
         XCTAssertTrue(app.textFields["availability.breakSheet.nameField"].waitToExist(timeout: 5), "\(tag) break")
         try audit(app, "\(tag) break sheet")
         app.tapButton("availability.breakSheet.cancelButton")
 
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]), "\(tag) add day off row")
-        app.tapButton("availability.addDayOffButton")
+        app.addOnAvailability("dayOff")
         XCTAssertTrue(app.buttons["availability.dayOffSheet.saveButton"].waitToExist(timeout: 5), "\(tag) day off")
         try audit(app, "\(tag) days off sheet")
         app.tapButton("availability.dayOffSheet.cancelButton")

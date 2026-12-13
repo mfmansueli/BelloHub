@@ -161,7 +161,8 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
             screen.shot("MA-30", prefix: "availability.day.")
-            screen.tap("availability.addDayOffButton")
+            screen.tap("availability.addButton")
+            screen.tap("availability.add.dayOff")
             screen.shot("MA-34", "availability.dayOffSheet.saveButton")
             screen.peek("MA-104", "availability.dayOffSheet.kindPicker")
         }
@@ -178,7 +179,8 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
-            screen.tap("availability.addBreakButton")
+            screen.tap("availability.addButton")
+            screen.tap("availability.add.break")
             screen.shot("MA-33", "availability.breakSheet.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-103", "availability.breakSheet.appliesPicker")

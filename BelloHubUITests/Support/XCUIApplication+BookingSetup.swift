@@ -13,6 +13,15 @@ extension XCUIApplication {
         launchedForUITests(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
     }
 
+    /// Availability's one Add in the corner (MR-H1, D272), then "New break" (`break`) or "Day off or vacation"
+    /// (`dayOff`). With no room for another break the corner is a plain Add that opens the day off at once.
+    @MainActor
+    func addOnAvailability(_ item: String, file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("availability.addButton", file: file, line: line)
+        let choice = buttons["availability.add.\(item)"]
+        if choice.waitToExist(timeout: 3) { choice.tap() }
+    }
+
     /// Opens the More tab and pushes the screen behind `rowIdentifier`.
     @MainActor
     func openSettingsRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {
