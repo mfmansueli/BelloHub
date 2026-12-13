@@ -9,6 +9,89 @@ Why now: the W7 cleanup and the W8 audit changed shared components after each tr
 `LabelValueLayout` stacked placement, `AddMenu` fillsTarget, `Text(spoken:)` labels, `InlineChoiceList` in place of
 `ChoiceCard`, and "Save" in the corner of Edit client and the incident editor.
 
+## RESUME HERE (2026-12-14 00:20 CET, stopped for a Mac restart)
+
+**Committed** on `qa/final-capture`: batch 1 (27a699dc9 to 21c88f589, the defect list's "committed" rows), and batch 2,
+one commit per item: H1 5c89ba336, SO7 8fd2bb811, SO1 b6cd40019, B6/B7 3b9b25c0f, B9 76ec40b20. Follow-ups:
+53de9da2c (line length), 825b3e00c (en-GB "holiday", Ready's intro as a ScreenIntro), 4c060ed68 (a new consent
+saves as it opens; the A19 test picks the first client), and this list.
+
+**Verified so far:**
+- Batch-1 UI check (`build/results/test-Full-20261213-210443.xcresult`, the batch-1 build): 121 passed, 3 failed,
+  5 skipped. Two failures were fixed in 4c060ed68 but not re-run: HealthUITests.testNoteAConsentThenEditItToNotSigned
+  and FormTemplatesUITests.testTheHealthDetailPreviewsAndFillsInHere. The third,
+  RecordUITests.testExportBuildsAClientCopyWithoutPrivateNotes, looks like a tap during the menu's opening animation
+  (the screenshot shows the menu open with Export there); no batch change touches export. Re-run it. The Audit phase
+  of that run (ClientFlowsTourUITests, BoardsRecordsUITests, 12 tests) was stopped after 16 min with none finished.
+- check-strings --final passes at 825b3e00c.
+- Fast at 4c060ed68 (`build/results/test-Fast-20261213-213056.xcresult`, on the thrashing Mac): 4387 passed,
+  2 failed, both timing: StoreKitSubscriptionProviderTests/offersListBothPeriods (over the 1 min allowance) and
+  ClientListBuilderTests/twoThousandClientsStayFast (4.17 s against 3 s). Xcode also killed one test process past its
+  time allowance, so about 1,700 of the 6,083 tests did not run. The new tests passed: AboutClientRow (SO1 grouping),
+  ShareLinkViewModel (resetDraft), WorkplaceViewModel (addressDetail).
+- Not verified: no batch-2 UI test and no re-capture has run. Every batch-2 row says "re-capture pending".
+
+**Still to run, in order** (from the worktree root; one xcodebuild at a time):
+
+1. The batch-2 UI classes, the pt-BR dark re-capture of the walks behind every committed fix, and six audit methods,
+   in one run:
+```
+RC=$PWD/build/final-capture/recap; mkdir -p $RC/ptBR-dark/app $RC/ptBR-dark/forms $RC/services $RC/review
+TEST_RUNNER_PROTOTYPE_DIR=$RC/ptBR-dark/app TEST_RUNNER_PROTOTYPE_LOCALE=pt-BR TEST_RUNNER_PROTOTYPE_THEME=dark \
+TEST_RUNNER_FORMS_SHOTS_DIR=$RC/ptBR-dark/forms TEST_RUNNER_FORMS_SHOTS_LOCALE=pt-BR TEST_RUNNER_FORMS_SHOTS_THEME=dark \
+TEST_RUNNER_FORMS_SHOTS_VARIANTS=default TEST_RUNNER_SHOTS_DIR=$RC/services TEST_RUNNER_SHOTS_LOCALES=pt-BR,en \
+TEST_RUNNER_SCREENSHOT_DIR=$RC/review TEST_RUNNER_SCREENSHOT_LOCALES=en TEST_RUNNER_AUDIT_WALKS=workplace \
+TEST_RUNNER_BELLO_A11Y=1 TEST_RUNNER_SHEET_ONLY=break-editor,day-off-editor,consent,ready-link \
+scripts/test.sh only \
+  BelloHubUITests/HomeUITests \
+  BelloHubUITests/BookingSetupUITests \
+  BelloHubUITests/PublishUITests \
+  BelloHubUITests/OnboardingUITests \
+  BelloHubUITests/AvailabilityUITests \
+  BelloHubUITests/TreatmentPlanUITests \
+  BelloHubUITests/ClientAboutUITests \
+  BelloHubUITests/ClientRecordUITests \
+  BelloHubUITests/HealthUITests \
+  BelloHubUITests/FormTemplatesUITests \
+  BelloHubUITests/FormPageUITests \
+  BelloHubUITests/DeleteSwipeColorUITests \
+  BelloHubUITests/RecordUITests/testExportBuildsAClientCopyWithoutPrivateNotes \
+  BelloHubUITests/BookingPageReviewUITests \
+  BelloHubUITests/PrototypeShotsUITests/testCanvasBookingPage \
+  BelloHubUITests/PrototypeShotsSecondUITests/testCanvasMoreSettings \
+  BelloHubUITests/PrototypeShotsUITests/testCanvasRecord \
+  BelloHubUITests/PrototypeShotsSecondUITests/testCanvasVisit \
+  BelloHubUITests/PrototypeShotsUITests/testTrackC1Boards \
+  BelloHubUITests/PrototypeShotsSecondUITests/testTrackBBoards \
+  BelloHubUITests/PrototypeShotsUITests/testCanvasEntryAndAccount \
+  BelloHubUITests/PrototypeShotsSecondUITests/testCanvasClients \
+  BelloHubUITests/PrototypeShotsUITests/testDevicesBoards \
+  BelloHubUITests/PrototypeShotsSecondUITests/testW5Closing \
+  BelloHubUITests/FormsShotsUITests/testPaper \
+  BelloHubUITests/FormsShotsUITests/testLibrary \
+  BelloHubUITests/FormsShotsUITests/testRecordDocuments \
+  BelloHubUITests/ServicesShotsUITests/testBookingShots \
+  BelloHubUITests/BookingSetupAuditUITests/testBookingPageAtDefaultSize \
+  BelloHubUITests/BookingSetupAuditUITests/testPublishStatesAtDefaultSize \
+  BelloHubUITests/BookingSetupAuditUITests/testPublishFailureAtDefaultSize \
+  BelloHubUITests/BookingSetupAuditUITests/testAvailabilityAtDefaultSize \
+  BelloHubUITests/AccessibilityAuditUITests/testDefaultSize \
+  BelloHubUITests/SheetSurfaceAuditUITests/testEveryPresentationIsOneSurfaceEdgeToEdge \
+  --parallel 2
+```
+2. Compare `build/final-capture/recap/ptBR-dark/{app,forms}` and `recap/services` with the boards
+   (`build/final-capture/boards/`). For each "committed … re-capture pending" row, set "verified" or reopen it. Check
+   that "consent.subtitle" is not cut in the consent sheet's bar (if it is, move it into the content as on ReadyLinkSheet).
+3. Only if there is time: Run 2 (English, light), limited to the walks with boards drawn in English light
+   (MR-M2, M2b, M7, BB18, CV-TP5, NA12). Same command with `--no-build`, `TEST_RUNNER_PROTOTYPE_DIR=$PWD/build/final-capture/en-light/app`,
+   `TEST_RUNNER_PROTOTYPE_LOCALE=en`, `TEST_RUNNER_PROTOTYPE_THEME=light`, ids
+   `BelloHubUITests/PrototypeShotsUITests/testCanvasMoreSettings BelloHubUITests/PrototypeShotsSecondUITests/testW5Closing
+   BelloHubUITests/PrototypeShotsUITests/testCanvasBookingPage BelloHubUITests/PrototypeShotsSecondUITests/testCanvasRecord
+   BelloHubUITests/PrototypeShotsUITests/testCanvasAppointments`. The lead's call: cut Run 2 before the pt-BR re-capture.
+4. `scripts/test.sh fast`, then `scripts/check-warnings.sh`.
+5. Cleanup: `scripts/clean-worktrees.sh`; `xcrun simctl --set testing delete all` if clones remain; delete
+   `build/final-capture/fail-attach`.
+
 ## Canvases
 
 | Canvas | Source | Boards | In scope (no "hoje", no pointer, no "sai") |
