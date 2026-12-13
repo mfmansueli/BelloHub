@@ -145,6 +145,8 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
             // Products live in the products field of What to record (MR-S1, D292).
             app.openSettingsRow("more.recordFieldsRow")
+            // Products is a field of the visit, the second of What to record's two moments (D187).
+            app.chooseSegment("recordTemplate.tabs", index: 1)
             let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
             _ = app.scrollUntilExists(field)
             field.tap()

@@ -42,6 +42,11 @@ struct PageThumbnailCard: View {
         }
     }
 
+    /// "Your booking link", for the address's accessibility label.
+    private var linkTitle: String {
+        String(localized: LocalizedStringResource("bookingSettings.link.title").localized(in: locale))
+    }
+
     // MARK: - Miniature
 
     private func miniature(_ page: PageThumbnail) -> some View {
@@ -49,6 +54,9 @@ struct PageThumbnailCard: View {
             if let link = page.link {
                 part(.link, page) {
                     Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                        // A bare address is not a readable label (ar audit, W8): said with the link card's title,
+                        // as BookingLinkCard does.
+                        .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, Spacing.xs)

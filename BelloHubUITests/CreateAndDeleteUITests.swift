@@ -180,6 +180,8 @@ final class CreateAndDeleteUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         // Products live in the products field of What to record (MR-S1, D292).
         app.openBusinessScreen(row: "more.recordFieldsRow")
+        // Products is a field of the visit, the second of What to record's two moments (D187).
+        app.chooseSegment("recordTemplate.tabs", index: 1)
         let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
         XCTAssertTrue(app.scrollUntilExists(field), "no products field in What to record")
         field.tap()
