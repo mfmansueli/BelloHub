@@ -6,18 +6,22 @@
 import SwiftUI
 
 /// Sets the day the treatment happened. On a locked record the change is a logged correction, so it asks why, like
-/// any correction. A day in the future is refused.
+/// any correction. A day in the future is refused. Save in the corner, dimmed until the day or the reason changed
+/// (CV-NT10, D271).
 struct VisitDaySheet: View {
     let viewModel: VisitDetailViewModel
 
     @State private var day: Date
     @State private var reason = ""
     @State private var triedToSave = false
+    private let initialDay: Date
     @Environment(\.dismiss) private var dismiss
 
     init(viewModel: VisitDetailViewModel) {
         self.viewModel = viewModel
-        _day = State(initialValue: viewModel.visitDate?.date ?? Date())
+        let day = viewModel.visitDate?.date ?? Date()
+        initialDay = day
+        _day = State(initialValue: day)
     }
 
     var body: some View {
@@ -46,23 +50,11 @@ struct VisitDaySheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("visitDay.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                        .accessibilityIdentifier("visitDay.cancel")
-                        .keyboardShortcut(.cancelAction)
-                }
-            }
-            .safeAreaInset(edge: .bottom) {
-                FloatingDock {
-                    Button(action: save) { Text("visitDay.save") }
-                        .buttonStyle(.belloPrimary)
-                        .buttonLoading(viewModel.isWorking)
-                        .accessibilityIdentifier("visitDay.save")
-                }
-            }
+            .editorToolbar(
+                hasChanges: day != initialDay || !reason.isEmpty, isSaving: viewModel.isWorking, idPrefix: "visitDay",
+                onSave: save
+            )
         }
-        .interactiveDismissDisabled(viewModel.isWorking)
     }
 
     @ViewBuilder
