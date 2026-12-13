@@ -46,10 +46,7 @@ final class BookingPageReviewUITests: XCTestCase {
                 save(app, "readiness-pending-\(mode)-\(locale)")
 
                 link.tap()
-                app.tapButton("shareLink.suggestion.maria-silva")
-                let saveLink = app.buttons["shareLink.saveAddressButton"]
-                _ = saveLink.waitToBeEnabled(timeout: 5)
-                saveLink.tap()
+                app.saveSuggestedLink()
                 _ = app.element("shareLink.notOnline").waitToExist(timeout: 5)
                 app.goBack()
                 let ready = app.element("bookingSettings.requirements.readyNotice")

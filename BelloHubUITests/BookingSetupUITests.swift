@@ -56,13 +56,9 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.shareRow"]))
         app.tapButton("bookingSettings.shareRow")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        XCTAssertTrue(app.buttons["shareLink.saveAddressButton"].waitToExist(timeout: 5))
-        let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(save.waitToBeEnabled(timeout: 5), "a valid address can be saved before it can be checked")
-        save.tap()
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"))
+        XCTAssertTrue(app.buttons["shareLink.addressRow"].label.contains("bellohub.app/maria-silva"))
         XCTAssertTrue(app.element("shareLink.notOnline").exists, "the screen says the page is not online yet")
         XCTAssertTrue(app.buttons["shareLink.shareButton"].exists && app.buttons["shareLink.copyButton"].exists)
     }
@@ -188,10 +184,9 @@ final class BookingSetupUITests: XCTestCase {
         app.scrollUntilHittable(whole)
         whole.tap()
         // No address yet: Your link comes first (the preview lives under her address).
-        XCTAssertTrue(app.buttons["shareLink.suggestion.maria-silva"].waitToExist(timeout: 5), "Your link opens")
+        XCTAssertTrue(app.buttons["shareLink.addressRow"].waitToExist(timeout: 5), "Your link opens")
         XCTAssertFalse(app.element("pagePreview.banner").exists, "no preview without an address")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        app.tapButton("shareLink.saveAddressButton")
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
         app.navigationBars.buttons.element(boundBy: 0).tap()
 

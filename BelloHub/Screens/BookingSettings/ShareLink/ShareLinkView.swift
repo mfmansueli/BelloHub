@@ -5,15 +5,15 @@
 
 import SwiftUI
 
-/// 6.8 Share your link. Her address (typed or picked from suggestions, checked as she types), then the link with its
-/// QR code, the system share sheet, a printable table card and the texts for an Instagram bio and WhatsApp chats.
-/// Until she goes online (S8) a notice says the link does not work yet. Pushed from the booking page settings.
+/// 6.8 Share your link (MR-B6). "Your link" is a row that opens the "Your link" sheet (`LinkAddressSheet`, MR-B7,
+/// Save in the corner); the rest is action: the QR code with Share and Copy link side by side, a printable table card,
+/// and "Where to put it" (Instagram bio, WhatsApp greeting), each a row with Copy. Until she goes online (S8) a notice
+/// says the link does not work yet. Pushed from the booking page settings.
 struct ShareLinkView: View {
     @State private var viewModel: ShareLinkViewModel
     @State private var cardImage: Image?
     @State private var showsPage = false
-    /// "Change your booking address?" before a live address changes (SET-05).
-    @State private var confirmsAddressChange = false
+    @State private var editsAddress = false
     let publishing: PublishingService
     let toasts: ToastService?
 
@@ -40,11 +40,6 @@ struct ShareLinkView: View {
         if case .publishing = publishing.state { true } else { false }
     }
 
-    /// "Your booking link", for the address's accessibility label (Text concatenation is deprecated in iOS 26).
-    private var linkTitle: String {
-        String(localized: LocalizedStringResource("bookingSettings.link.title").localized(in: locale))
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
@@ -52,11 +47,11 @@ struct ShareLinkView: View {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("shareLink.saveError")
                 }
-                address
+                addressRow
                 if let link = viewModel.savedLink, let texts = viewModel.texts {
                     publishNotice
                     qrCard(link: link, texts: texts)
-                    actions(link: link, texts: texts)
+                    tableCard(texts: texts)
                     whereToPutIt(texts: texts)
                 }
             }
@@ -71,6 +66,8 @@ struct ShareLinkView: View {
         // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
         .publishFailureShownInPlace()
         .onAppear { viewModel.appear() }
+        // What she typed and did not save goes with the sheet: the row and the next opening show the saved address.
+        .belloSheet(isPresented: $editsAddress, onDismiss: viewModel.resetDraft) { addressSheet }
         .task(id: viewModel.savedLink) { renderCard() }
     }
 
@@ -145,49 +142,48 @@ struct ShareLinkView: View {
 
     // MARK: - Address
 
-    private var address: some View {
-        SettingsSection(title: "shareLink.address.title") {
-            LinkAddressField(
-                checker: viewModel.checker, host: viewModel.host, suggestions: viewModel.suggestions,
-                identifierPrefix: "shareLink"
-            )
-            saveButton
+    /// "Your link · bellohub.app/maria", or "Choose your link" before she has one; it opens the sheet.
+    private var addressRow: some View {
+        ListCard {
+            Button { editsAddress = true } label: {
+                SettingsRow(
+                    icon: .link, area: .agenda, title: Text("shareLink.address.title"),
+                    subtitle: viewModel.savedLink.map { Text(verbatim: $0.display) }
+                        ?? Text("bookingSettings.link.noAddress"),
+                    showsChevron: true
+                )
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityIdentifier("shareLink.addressRow")
         }
+        .environment(\.isOnMist, false)
     }
 
-    private var saveButton: some View {
-        Button {
-            if AddressChangeRule.needsWarning(
-                savedSlug: viewModel.editor.setup.slug, newSlug: viewModel.draft, state: publishing.state
-            ) {
-                confirmsAddressChange = true
-            } else {
-                saveAddress()
-            }
-        } label: {
-            Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
-        }
-        // The first address is the step that matters; once a link exists, going online or sharing it is (BTN-1).
-        .buttonStyle(viewModel.savedLink == nil ? .belloPrimary : .belloSecondary)
-        .buttonLoading(viewModel.isSavingAddress)
-        .disabled(!viewModel.canSaveAddress)
-        .accessibilityIdentifier("shareLink.saveAddressButton")
-        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
-            saveAddress()
-        })
+    private var addressSheet: some View {
+        LinkAddressSheet(
+            checker: viewModel.checker, host: viewModel.host, suggestions: viewModel.suggestions,
+            savedSlug: viewModel.editor.setup.slug, identifierPrefix: "shareLink",
+            asksBeforeSaving: { slug in
+                AddressChangeRule.needsWarning(
+                    savedSlug: viewModel.editor.setup.slug, newSlug: slug, state: publishing.state
+                )
+            },
+            failure: { viewModel.errorMessage },
+            onSave: saveAddress
+        )
     }
 
     /// Her own choice of address, made here: this device claims it with its next publish (D205). Any other address
     /// difference follows the one the server holds.
-    private func saveAddress() {
-        let slug = viewModel.draft
-        Task {
-            if await viewModel.saveAddress() { publishing.chooseAddress(slug) }
-        }
+    private func saveAddress(_ slug: String) async -> Bool {
+        guard await viewModel.saveAddress() else { return false }
+        publishing.chooseAddress(slug)
+        return true
     }
 
     // MARK: - Link
 
+    /// The QR code with its caption, and Share and Copy link side by side under it (MR-B6).
     private func qrCard(link: BookingLink, texts: ShareTexts) -> some View {
         VStack(spacing: Spacing.row) {
             if let image = viewModel.qrImage {
@@ -195,67 +191,67 @@ struct ShareLinkView: View {
                     .interpolation(.none)
                     .resizable()
                     .scaledToFit()
-                    .frame(maxWidth: 260)
+                    .frame(maxWidth: 220)
                     .accessibilityElement()
                     .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
                         "shareLink.qr.label", defaultValue: "QR code for \(link.display)"
                     ).resolved(in: locale))))
                     .accessibilityIdentifier("shareLink.qr")
             }
-            Text(verbatim: link.display).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .environment(\.layoutDirection, .leftToRight)
-                // A bare address is not a readable label on its own (accessibility audit); say what it is.
-                .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link.display)"))
-                .accessibilityIdentifier("shareLink.linkText")
             Text(verbatim: texts.qrCaption).font(Typography.meta).foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)
+            // One above the other when the words do not fit side by side (`FittingRow`).
+            FittingRow(spacing: Spacing.sm, fillsWidth: true) {
+                ClientLinkShareButton(message: ClientLinkMessage(sentence: texts.shareMessage, url: link.url)) {
+                    Label { Text("shareLink.share") } icon: { Image(icon: .share) }
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("shareLink.shareButton")
+                Button { viewModel.copyLink() } label: {
+                    Label {
+                        Text(viewModel.copied == .link ? "shareLink.copied" : "shareLink.copy")
+                    } icon: { Image(icon: viewModel.copied == .link ? .check : .copy) }
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("shareLink.copyButton")
+            }
+            .padding(.top, Spacing.xs)
         }
         .padding(Spacing.lg)
         .frame(maxWidth: .infinity)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
     }
 
-    private func actions(link: BookingLink, texts: ShareTexts) -> some View {
-        VStack(spacing: Spacing.row) {
-            ClientLinkShareButton(message: ClientLinkMessage(sentence: texts.shareMessage, url: link.url)) {
-                Label { Text("shareLink.share") } icon: { Image(icon: .share) }
-            }
-            // Until the page is online, Go online above is the one main step; sharing a link that does not work yet
-            // comes after it (BTN-1: one primary at a time).
-            .buttonStyle(publishing.state.isLive ? .belloPrimary : .belloSecondary)
-            .accessibilityIdentifier("shareLink.shareButton")
-            Button { viewModel.copyLink() } label: {
-                Label {
-                    Text(viewModel.copied == .link ? "shareLink.copied" : "shareLink.copy")
-                } icon: { Image(icon: viewModel.copied == .link ? .check : .link) }
+    /// The printable table card, once it is drawn.
+    @ViewBuilder
+    private func tableCard(texts: ShareTexts) -> some View {
+        if let cardImage {
+            ShareLink(item: cardImage, preview: SharePreview(Text(verbatim: texts.cardTitle), image: cardImage)) {
+                Label { Text("shareLink.card") } icon: { Image(icon: .download) }
             }
             .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("shareLink.copyButton")
-            if let cardImage {
-                ShareLink(
-                    item: cardImage, preview: SharePreview(Text(verbatim: texts.cardTitle), image: cardImage)
-                ) {
-                    Label { Text("shareLink.card") } icon: { Image(icon: .download) }
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("shareLink.cardButton")
-            }
+            .accessibilityIdentifier("shareLink.cardButton")
         }
     }
 
     private func whereToPutIt(texts: ShareTexts) -> some View {
-        SettingsSection(title: "shareLink.section.where") {
-            CopyTextCard(
-                icon: .globe, area: .agenda, title: "shareLink.instagram.title", text: texts.instagramBio,
-                isCopied: viewModel.copied == .instagram, identifier: "shareLink.instagramCopy",
-                action: viewModel.copyInstagram
-            )
-            CopyTextCard(
-                icon: .chat, area: .messages, title: "shareLink.whatsapp.title",
-                subtitle: "shareLink.whatsapp.subtitle",
-                text: texts.whatsAppGreeting, isCopied: viewModel.copied == .whatsApp,
-                identifier: "shareLink.whatsappCopy", action: viewModel.copyWhatsApp
-            )
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            SectionHeader("shareLink.section.where", placement: .inline)
+            ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+                CopyTextRow(
+                    icon: .image, area: .agenda, title: "shareLink.instagram.title", text: texts.instagramBio,
+                    isCopied: viewModel.copied == .instagram, identifier: "shareLink.instagramCopy",
+                    action: viewModel.copyInstagram
+                )
+                CopyTextRow(
+                    icon: .chat, area: .messages, title: "shareLink.whatsapp.title",
+                    text: texts.whatsAppGreeting, isCopied: viewModel.copied == .whatsApp,
+                    identifier: "shareLink.whatsappCopy", action: viewModel.copyWhatsApp
+                )
+            }
+            .environment(\.isOnMist, false)
         }
     }
 }

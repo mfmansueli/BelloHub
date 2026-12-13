@@ -52,12 +52,7 @@ final class HomeUITests: XCTestCase {
 
         // Choose the suggested link and save it, without going online there.
         app.tapButton("bookingSettings.chooseAddressButton")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        // Save stays disabled while the suggestion is being checked (a 400 ms pause, then the server): a tap before
-        // the answer does nothing, which is what failed on a busy run.
-        let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable")
-        save.tap()
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "the link was not saved")
 
         app.tab(0).tap()
@@ -74,10 +69,7 @@ final class HomeUITests: XCTestCase {
         XCTAssertFalse(app.buttons["home.empty.shareLink"].exists, "Share your link before the page is online")
         app.tapButton("home.pageOffline.openButton")
         app.tapButton("bookingSettings.chooseAddressButton")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable")
-        save.tap()
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "the link was not saved")
         app.tab(0).tap()
         app.tapButton("home.pageOffline.button")

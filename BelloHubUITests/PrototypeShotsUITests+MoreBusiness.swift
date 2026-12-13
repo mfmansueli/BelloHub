@@ -37,9 +37,10 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.bookingPageRow")
             screen.tap("bookingSettings.chooseAddressButton")
+            screen.tap("shareLink.addressRow")
             screen.shot("MA-09", "shareLink.suggestion.maria-silva")
             screen.tap("shareLink.suggestion.maria-silva")
-            screen.tap("shareLink.saveAddressButton")
+            screen.tap("shareLink.saveButton")
             screen.shot("MA-10", "shareLink.notOnline")
             screen.tap("shareLink.goOnlineButton")
             screen.shot("MA-11", "shareLink.online")
@@ -58,11 +59,10 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             openLink(screen)
             screen.tap("shareLink.goOnlineButton")
-            guard screen.waits("shareLink.online"), screen.app.textFields["shareLink.addressField"].exists else {
-                return screen.miss("MA-15: not online")
-            }
+            guard screen.waits("shareLink.online") else { return screen.miss("MA-15: not online") }
+            screen.tap("shareLink.addressRow")
             screen.app.replaceText(inField: "shareLink.addressField", with: "maria-silva-studio")
-            screen.tap("shareLink.saveAddressButton")
+            screen.tap("shareLink.saveButton")
             screen.shot("MA-15", "shareLink.changeConfirmButton")
         }
     }
@@ -215,8 +215,9 @@ extension PrototypeShotsUITests {
     private func openLink(_ screen: PrototypeWalk) {
         screen.settings("more.bookingPageRow")
         screen.tap("bookingSettings.chooseAddressButton")
+        screen.tap("shareLink.addressRow")
         screen.tap("shareLink.suggestion.maria-silva")
-        screen.tap("shareLink.saveAddressButton")
+        screen.tap("shareLink.saveButton")
     }
 
     /// Tomorrow's weekday (1 = Sunday) in the seeded business time zone, as AvailabilityUITests counts it.

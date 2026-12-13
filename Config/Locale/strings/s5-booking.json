@@ -2048,38 +2048,6 @@
    "اقتراحات"
   ],
   [
-   "shareLink.address.save",
-   "Button that saves the address.",
-   "Save link",
-   "Salvar link",
-   "Guardar link",
-   "Guardar enlace",
-   "Guardar enlace",
-   "Salva link",
-   "Enregistrer le lien",
-   "Link speichern",
-   "Bağlantıyı kaydet",
-   "Simpan tautan",
-   "लिंक सहेजें",
-   "حفظ الرابط"
-  ],
-  [
-   "shareLink.address.saved",
-   "Button state after the address was saved.",
-   "Saved",
-   "Salvo",
-   "Guardado",
-   "Guardado",
-   "Guardado",
-   "Salvato",
-   "Enregistré",
-   "Gespeichert",
-   "Kaydedildi",
-   "Tersimpan",
-   "सहेज लिया गया",
-   "تم الحفظ"
-  ],
-  [
    "shareLink.notOnline.title",
    "Notice title: the page is not online yet.",
    "Not online yet",
@@ -2302,22 +2270,6 @@
    "Sapaan WhatsApp",
    "WhatsApp अभिवादन",
    "رسالة ترحيب WhatsApp"
-  ],
-  [
-   "shareLink.whatsapp.subtitle",
-   "Row subtitle: how to use the WhatsApp greeting.",
-   "Use it as an automatic reply for new chats.",
-   "Use como resposta automática em conversas novas.",
-   "Use-a como resposta automática em novas conversas.",
-   "Úsalo como respuesta automática en chats nuevos.",
-   "Úsalo como respuesta automática en chats nuevos.",
-   "Usalo come risposta automatica nelle nuove chat.",
-   "À utiliser en réponse automatique aux nouvelles conversations.",
-   "Als automatische Antwort für neue Chats.",
-   "Yeni sohbetlerde otomatik yanıt olarak kullanın.",
-   "Pakai sebagai balasan otomatis untuk obrolan baru.",
-   "नई चैट के लिए ऑटोमैटिक जवाब के रूप में इस्तेमाल करें।",
-   "للاستخدام كردّ تلقائي في المحادثات الجديدة."
   ],
   [
    "shareLink.whatsapp.text",

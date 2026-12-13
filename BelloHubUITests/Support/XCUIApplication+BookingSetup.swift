@@ -22,6 +22,19 @@ extension XCUIApplication {
         if choice.waitToExist(timeout: 3) { choice.tap() }
     }
 
+    /// Share your link > "Your link" (MR-B6, MR-B7): opens the sheet, picks the suggested address and saves it in the
+    /// corner; the sheet closes once it is saved.
+    @MainActor
+    func saveSuggestedLink(_ slug: String = "maria-silva", file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("shareLink.addressRow", file: file, line: line)
+        tapButton("shareLink.suggestion.\(slug)", file: file, line: line)
+        // Save waits for the check (a 400 ms pause, then the server): a tap before the answer does nothing.
+        let save = buttons["shareLink.saveButton"]
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable", file: file, line: line)
+        save.tap()
+        XCTAssertTrue(waitUntilGone(save, timeout: 5), "the link sheet stayed open", file: file, line: line)
+    }
+
     /// Opens the More tab and pushes the screen behind `rowIdentifier`.
     @MainActor
     func openSettingsRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {
