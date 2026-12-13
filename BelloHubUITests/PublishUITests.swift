@@ -45,7 +45,8 @@ final class PublishUITests: XCTestCase {
         openAndCloseLivePage(app)
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Taking bookings"))
+        // The row's words since the More canvas (MR-M1): "Online · taking bookings".
+        XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "taking bookings"))
 
         // Stop: the page says it is offline (not "not online yet": it was online) and the link goes back to a preview.
         app.tapButton("more.bookingPageRow")
