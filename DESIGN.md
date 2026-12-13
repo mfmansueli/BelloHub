@@ -702,8 +702,7 @@ its zone). One rule for every row and card, in every language and at every text 
    removed); the owner chose the squarer look of the forms canvas for the whole app.
 8. **A custom layout places a text with the proposal it measured it at** (none for one line that fits): placed in
    exactly the width it measured, a text can round past it and wrap or cut its last word. `FlowLayout`, `OneLineFit`
-   and `LabelValueLayout` follow it, side by side and stacked; the stacked branch still placed each text at its own
-   width and cut Clients' "On your list twice" and its Merge at AX5 (W8 audit, `LabelValueLayoutTests`).
+   and `LabelValueLayout` follow it, side by side and stacked (`LabelValueLayoutTests`).
 
 Components: `ListRowContent` (rows), `LabelValueLayout` (pairs, inside the shared rows only: `LabeledValueRow`,
 `FieldHeader`, `CardMetaLine`, `LineWithAction`; rule 10), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,

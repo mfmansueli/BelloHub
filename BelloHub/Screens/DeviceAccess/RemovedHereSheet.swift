@@ -14,9 +14,7 @@ struct RemovedHereSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    /// Full height at the accessibility sizes: the medium detent showed only the title and half a sentence at AX5,
-    /// and iOS draws a sheet at that height a little scaled down, so the audit read the whole one-line title as
-    /// clipped (W8 audit, "Not approved").
+    /// Full height at the accessibility sizes: at AX5 the medium detent showed only the title and half a sentence.
     private var detents: Set<PresentationDetent> {
         dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium, .large]
     }
