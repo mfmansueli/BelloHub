@@ -69,16 +69,7 @@ final class HealthAuditUITests: XCTestCase {
             app.setSwitch("consent.signedToggle", on: false)
             try audit(app, "\(tag) consent sheet, not signed")
             app.tapButton("consent.saveButton")
-            let consent = app.button(withPrefix: "clientRecord.documents.consent.")
-            // At AX5 the list only has the rows near the screen in its tree.
-            XCTAssertTrue(consent.waitToExist(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
-            app.bringIntoView(consent)
-            try audit(app, "\(tag) consents")
-            consent.tap()
-            // Delete sits under "More" (D130, F4): opened, so the audit covers it too.
-            XCTAssertTrue(app.openConsentMore(), "\(tag) consent edit")
-            try audit(app, "\(tag) consent edit")
-            app.closeConsentFromBelow()
+            try walkSavedConsent(app, tag: tag)
 
             app.addDocument("clientRecord.documents.recordPatchTest")
             XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15), "\(tag) patch sheet")
@@ -109,6 +100,23 @@ final class HealthAuditUITests: XCTestCase {
             try audit(app, "\(tag) form settings")
             app.terminate()
         }
+    }
+
+    /// The saved consent: its row, its read-only page (A23d), and Edit with More open, so the audit covers Delete too
+    /// (D130, F4).
+    private func walkSavedConsent(_ app: XCUIApplication, tag: String) throws {
+        let consent = app.button(withPrefix: "clientRecord.documents.consent.")
+        // At AX5 the list only has the rows near the screen in its tree.
+        XCTAssertTrue(consent.waitToExist(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
+        app.bringIntoView(consent)
+        try audit(app, "\(tag) consents")
+        consent.tap()
+        XCTAssertTrue(app.buttons["documentDetail.edit"].waitToExist(timeout: 10), "\(tag) consent page")
+        try audit(app, "\(tag) consent page")
+        app.tapButton("documentDetail.edit")
+        XCTAssertTrue(app.openConsentMore(), "\(tag) consent edit")
+        try audit(app, "\(tag) consent edit")
+        app.closeConsentFromBelow()
     }
 
     // MARK: - Audit

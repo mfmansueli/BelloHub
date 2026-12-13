@@ -19,7 +19,8 @@ struct EditAppointmentPlanSection: View {
                     Text("newAppointment.plan.none").tag(UUID?.none)
                         .accessibilityIdentifier("appointmentEdit.plan.none")
                     ForEach(viewModel.planChoices) { choice in
-                        Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
+                        // Spoken without the plan name's isolates and the " · " (W8 audit).
+                        Text(spoken: label(choice), locale: locale).tag(UUID?.some(choice.id))
                     }
                 } label: {
                     Text("newAppointment.section.plan")

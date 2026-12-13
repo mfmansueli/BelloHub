@@ -51,9 +51,10 @@ struct KeepOnRecordSheet<Content: View>: View {
             .onClientMist(clientID)
             .navigationTitle(Text("keepOnRecord.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .navigationSubtitle(Text(LocalizedStringResource(
+            // A bar subtitle is read as written: no isolate marks around her name (W8 audit, "معلومات ⁨Ana⁩").
+            .navigationSubtitle(Text(verbatim: BidiIsolate.strip(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
-            ).localized(in: locale)))
+            ).resolved(in: locale))))
             .editorToolbar(
                 hasChanges: true, canSave: canSave && !isSaving, idPrefix: "keepOnRecord", onSave: onSave
             )
