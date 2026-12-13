@@ -102,7 +102,9 @@ final class ServicesAuditUITests: XCTestCase {
         app.tapButton("more.recordFieldsRow")
         // Products is a field of the visit, the second of What to record's two moments (D187).
         app.chooseSegment("recordTemplate.tabs", index: 1)
-        let field = app.button(prefix: "recordTemplate.field.", containing: "Products")
+        // Found by its name in each audited language: the walk looked for the English word only and stopped at the
+        // pt-BR pass (W8 closing audit).
+        let field = Self.productsField(in: app)
         XCTAssertTrue(app.scrollUntilExists(field), "\(tag) products field")
         field.tap()
         // Her products sit under the field's switches, below the first screen of the sheet's list.
@@ -150,6 +152,18 @@ final class ServicesAuditUITests: XCTestCase {
         app.tapButton("credentialEditor.cancelButton")
         app.goBack()
         app.goBack()
+    }
+
+    /// The products field's name in the audited languages (`record.field.products`, `products.title`).
+    private static let productsWords = ["Products", "Produtos", "Produkte", "المنتجات", "उत्पाद", "प्रोडक्ट"]
+
+    private static func productsField(in app: XCUIApplication) -> XCUIElement {
+        let named = productsWords.map { NSPredicate(format: "label CONTAINS %@", $0) }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "identifier BEGINSWITH %@", "recordTemplate.field."),
+            NSCompoundPredicate(orPredicateWithSubpredicates: named)
+        ])
+        return app.buttons.matching(predicate).firstMatch
     }
 
     // MARK: - Audit
