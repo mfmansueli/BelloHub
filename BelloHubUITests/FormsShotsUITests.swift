@@ -11,7 +11,8 @@ import XCTest
 /// at AX3. It proves nothing: a step it cannot reach is written to `missed-forms-<area>.txt` and the walk goes on
 /// (`PrototypeWalk`). Skipped unless the folder is set, so no test plan pays for it:
 /// TEST_RUNNER_FORMS_SHOTS_DIR=build/shots/forms scripts/test.sh only BelloHubUITests/FormsShotsUITests
-/// `TEST_RUNNER_FORMS_SHOTS_VARIANTS=ax3` narrows it to one text size.
+/// `TEST_RUNNER_FORMS_SHOTS_VARIANTS=ax3` narrows it to one text size; `TEST_RUNNER_FORMS_SHOTS_LOCALE=en` and
+/// `TEST_RUNNER_FORMS_SHOTS_THEME=light` run it in another case (a canvas check in English and light).
 @MainActor
 final class FormsShotsUITests: XCTestCase {
     struct Variant {
@@ -137,10 +138,14 @@ extension FormsShotsUITests {
         }
     }
 
-    /// One launch in the owner's case (pt-BR, dark, the variant's text size) and its steps.
+    /// One launch in the owner's case (pt-BR, dark, the variant's text size, unless the environment names another)
+    /// and its steps.
     func walk(_ arguments: [String], _ steps: (PrototypeWalk) -> Void) {
+        let environment = ProcessInfo.processInfo.environment
+        let theme = environment["FORMS_SHOTS_THEME"] == "light" ? [] : ["-uiDark"]
         let app = XCUIApplication.launchedForUITests(
-            locale: "pt-BR", textSize: variant.textSize, arguments: arguments + ["-uiDark"]
+            locale: environment["FORMS_SHOTS_LOCALE"] ?? "pt-BR", textSize: variant.textSize,
+            arguments: arguments + theme
         )
         let screen = PrototypeWalk(app: app, folder: folder)
         steps(screen)
@@ -185,18 +190,19 @@ extension FormsShotsUITests {
         return screen.tap(item, named: choice)
     }
 
-    /// One item of Add's native menu, which reads by its words, not its identifier: the walk runs in pt-BR.
+    /// One item of Add's native menu, which reads by its words, not its identifier: pt-BR, or English.
     func addItem(_ choice: String, _ screen: PrototypeWalk) -> XCUIElement {
-        screen.app.menuItem(choice, englishLabel: Self.addLabels[choice] ?? choice)
+        screen.app.menuItem(choice, labels: Self.addLabels[choice] ?? [choice])
     }
 
     static let addLabels = [
-        "clientRecord.documents.sendForm": "Enviar formulário",
-        "clientRecord.documents.askSignature": "Pedir assinatura",
-        "clientRecord.documents.fillForm": "Preencher um formulário",
-        "clientRecord.documents.signConsent": "Assinar um consentimento",
-        "clientRecord.documents.addConsent": "Papel assinado", "clientRecord.documents.addFile": "Arquivo",
-        "clientRecord.documents.recordPatchTest": "Teste de alergia"
+        "clientRecord.documents.sendForm": ["Enviar formulário", "Send form"],
+        "clientRecord.documents.askSignature": ["Pedir assinatura", "Ask for a signature"],
+        "clientRecord.documents.fillForm": ["Preencher um formulário", "Fill in a form"],
+        "clientRecord.documents.signConsent": ["Assinar um consentimento", "Sign a consent"],
+        "clientRecord.documents.addConsent": ["Papel assinado", "Signed paper"],
+        "clientRecord.documents.addFile": ["Arquivo", "File"],
+        "clientRecord.documents.recordPatchTest": ["Teste de alergia", "Patch test"]
     ]
 
     /// Saves the screen once any of these elements is there.

@@ -9,12 +9,15 @@ import XCTest
 /// Brazilian Portuguese, light, at the default text size (a few are dark, and the setup's nine lists are also in
 /// English). `scripts/prototype.sh app` runs it and rebuilds the page:
 /// TEST_RUNNER_PROTOTYPE_DIR=<folder> scripts/test.sh only BelloHubUITests/PrototypeShotsUITests
+/// A canvas check runs the same walks in another case: `TEST_RUNNER_PROTOTYPE_LOCALE=en` changes the language and
+/// `TEST_RUNNER_PROTOTYPE_THEME=dark` makes every launch dark (the approved canvases draw pt-BR dark).
 ///
 /// It proves nothing: a step it cannot reach is written to `missed-<area>.txt` in the same folder and the walk goes
 /// on, so one run keeps every picture it can. Skipped unless the folder is set.
 @MainActor
 class PrototypeShotsUITests: XCTestCase {
-    static let locale = "pt-BR"
+    static let locale = ProcessInfo.processInfo.environment["PROTOTYPE_LOCALE"] ?? "pt-BR"
+    static let isDark = ProcessInfo.processInfo.environment["PROTOTYPE_THEME"] == "dark"
     static let treatmentFlow = [
         "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
     ]
@@ -225,7 +228,10 @@ extension PrototypeShotsUITests {
         _ arguments: [String], environment: [String: String] = [:], locale: String = PrototypeShotsUITests.locale,
         _ steps: (PrototypeWalk) -> Void
     ) {
-        let app = XCUIApplication.launchedForUITests(locale: locale, arguments: arguments, environment: environment)
+        let theme = Self.isDark && !arguments.contains("-uiDark") ? ["-uiDark"] : []
+        let app = XCUIApplication.launchedForUITests(
+            locale: locale, arguments: arguments + theme, environment: environment
+        )
         let walk = PrototypeWalk(app: app, folder: folder)
         steps(walk)
         app.terminate()
