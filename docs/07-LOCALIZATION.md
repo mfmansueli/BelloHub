@@ -1877,6 +1877,15 @@ pass is closed: the W5 closing replaced `toast.integrations.calendarOn` and `.ca
 rows copy their siblings: `account.live.nameOnly[.initials]` are `account.live[.initials]` with one name, and
 `quickReplies.insert.word` is the chips' "+ word" in every language. No native person has read these texts; every one stays `needs_review`.
 
+### 4.34 Tag color names (LANG-66, copywriter and translator, decided 2026-12-13)
+
+The four tag colors (`tag.color.rose`, `.sage`, `.peach`, `.sand`, D355) are named as they are drawn, in the plain word
+someone new to apps would say: Orange, Green, Blue, Gray (en-GB *Grey*). Not *Light gray*: the `sand` dot is dark grey
+in dark mode. Not *Slate* or *Blue-gray* for `peach`: it would blur with the grey dot beside it. Each word is the one
+VoiceOver itself says for that color (pt-PT *Cinzento*, it *Arancione*, id *Abu-abu* in sentence case), except
+**hi Gray is *ग्रे***: VoiceOver's *धूसर* is the textbook word (the loanword rule of §1), and *स्लेटी* names a slate,
+bluish grey, which is what the *नीला* dot looks like. No native person has read these texts; they stay `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
