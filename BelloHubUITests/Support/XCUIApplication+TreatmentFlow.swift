@@ -67,7 +67,7 @@ extension XCUIApplication {
         XCTAssertTrue(field.waitToExist(timeout: 10), "no notes field", file: file, line: line)
         field.tap()
         field.typeText(text)
-        tapButton("visitWriting.doneButton")
+        tapButton("visitWriting.closeButton")
         XCTAssertTrue(field.waitToVanish(timeout: 10), "the writing page did not close", file: file, line: line)
     }
 }

@@ -10,7 +10,8 @@ import SwiftUI
 /// by swipe or long press (PICK-2); the booking question when several of today's fit, or the booking it was linked to
 /// with "Not this booking"; and the day and time, never in the future. The prototype put the day under "Change day and
 /// time" of the visit's details; it stays here too, because a draft of an old visit needs its real day before it is
-/// finalized (D129a).
+/// finalized (D129a). A tap already chooses and saves, so the sheet closes with the system X and has no ✓ (CV-DU3,
+/// MR-R4), on the client's mist like the form under it.
 struct VisitServiceSheet: View {
     @Bindable var viewModel: TreatmentFlowViewModel
 
@@ -33,13 +34,13 @@ struct VisitServiceSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("visitForm.service"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    ToolbarConfirmButton { dismiss() }
-                        .accessibilityIdentifier("visitService.doneButton")
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close) { dismiss() }
+                        .accessibilityIdentifier("visitService.closeButton")
                 }
             }
         }

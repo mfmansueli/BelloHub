@@ -40,7 +40,7 @@ extension PrototypeShotsUITests {
         walkVisit { screen in
             screen.app.openVisitRow("notes")
             screen.strayed()
-            screen.shot("RA-39", "visitWriting.doneButton")
+            screen.shot("RA-39", "visitWriting.closeButton")
         }
         walk(Self.treatmentFlow + ["-uiAskService"]) { screen in
             screen.shot("RA-42", "visitForm.service.0", timeout: 30)

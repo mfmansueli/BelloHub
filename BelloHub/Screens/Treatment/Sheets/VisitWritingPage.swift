@@ -5,9 +5,11 @@
 
 import SwiftUI
 
-/// Where every written field of the visit is written (D163, R8): the field's name, her words large, "only you see
-/// this", and above the keyboard Previous and Next through the written fields. A page of its own, so the keyboard
-/// never hides the line or its bottom bar; every letter is in the draft at once.
+/// Where every written field of the visit is written (D163, R8): the field's name, her words large, the live line
+/// that says where they are read again (CV-DU4, CV-NT1: `NotePlace.visit`, and "Only you see it." on a private field),
+/// and above the keyboard Previous and Next through the written fields. A page of its own, so the keyboard never hides
+/// the line or its bottom bar; every letter is in the draft at once, so it closes with the system X and no ✓ (MR-R4),
+/// on the client's mist.
 struct VisitWritingPage: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     @State var writing: VisitWriting
@@ -16,6 +18,7 @@ struct VisitWritingPage: View {
 
     @FocusState private var isFocused: Bool
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -28,7 +31,8 @@ struct VisitWritingPage: View {
                             .foregroundStyle(Palette.ink2)
                             .accessibilityAddTraits(.isHeader)
                         field(place)
-                        if place.isPrivate { FooterNote(text: "visitForm.write.private", icon: .lock) }
+                        StatusLine(text: Text(verbatim: appearsIn(place)), icon: place.isPrivate ? .lock : nil)
+                            .accessibilityIdentifier("visitWriting.appearsIn")
                     }
                     .padding(.horizontal, Spacing.gutter)
                     .padding(.vertical, Spacing.md)
@@ -36,7 +40,7 @@ struct VisitWritingPage: View {
                     .motionSwap(place.key)
                 }
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("visitForm.navTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -59,9 +63,9 @@ struct VisitWritingPage: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .confirmationAction) {
-            ToolbarConfirmButton { dismiss() }
-                .accessibilityIdentifier("visitWriting.doneButton")
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .close) { dismiss() }
+                .accessibilityIdentifier("visitWriting.closeButton")
         }
         ToolbarItemGroup(placement: .keyboard) {
             Button { go(to: writing.previous) } label: { Text("visitForm.write.previous") }
@@ -73,6 +77,14 @@ struct VisitWritingPage: View {
                 .tint(Palette.accent)
                 .accessibilityIdentifier("visitWriting.nextButton")
         }
+    }
+
+    /// "Shows in: this visit, and in “Last time” at the next one. Only you see it."
+    private func appearsIn(_ place: VisitWriting.Place) -> String {
+        var parts = [NotePlace.visit.appearsIn]
+        if place.isPrivate { parts.append(LocalizedStringResource("appointment.note.onlyYou")) }
+        for index in parts.indices { parts[index].locale = locale }
+        return parts.map { String(localized: $0) }.joined(separator: " ")
     }
 
     private func go(to place: VisitWriting.Place?) {
