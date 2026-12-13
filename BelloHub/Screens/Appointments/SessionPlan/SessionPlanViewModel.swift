@@ -32,6 +32,8 @@ final class SessionPlanViewModel {
     var draft = SessionPlanDraft() {
         didSet { if draft != oldValue { didSave = false } }
     }
+    /// The form as it opened (a new plan's starting values), so Back turns into Cancel only once she changed it.
+    private(set) var openedDraft = SessionPlanDraft()
 
     private let planID: UUID?
     private let vault: VaultService
@@ -67,6 +69,11 @@ final class SessionPlanViewModel {
     /// The form differs from what is stored (always true for a new plan).
     var hasChanges: Bool {
         existing.map { draft != SessionPlanDraft(plan: $0) } ?? true
+    }
+
+    /// She changed the form since it opened (a new plan counts only once she touched it): Cancel asks first.
+    var isEdited: Bool {
+        existing.map { draft != SessionPlanDraft(plan: $0) } ?? (draft != openedDraft)
     }
 
     var canSave: Bool {
@@ -143,7 +150,10 @@ final class SessionPlanViewModel {
             let isFirstLoad = client == nil
             client = loaded
             existing = stored
-            if isFirstLoad { draft = stored.map(SessionPlanDraft.init(plan:)) ?? newDraft() }
+            if isFirstLoad {
+                draft = stored.map(SessionPlanDraft.init(plan:)) ?? newDraft()
+                openedDraft = draft
+            }
             errorMessage = nil
             isLoading = false
         } catch {
