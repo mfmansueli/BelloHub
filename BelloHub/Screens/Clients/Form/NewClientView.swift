@@ -8,8 +8,9 @@ import SwiftUI
 /// 4.2 NewClient, as a sheet: name, WhatsApp, email, tags and the private note, with the free-registration counter and
 /// a way to import many people at once. Saving goes through the registration gate: it can open the new client's
 /// profile, point at a client who already has the number, or show the paywall. Opened from the Clients tab it also
-/// offers "Save and book" (CLI-18): the client is saved and New appointment opens for her; from New appointment, the
-/// save already goes back to the booking, so it is not offered there.
+/// offers "Save and book" (CLI-18) at the bottom: the client is saved and New appointment opens for her; from New
+/// appointment, the save already goes back to the booking, so it is not offered there. Save is in the corner, dimmed
+/// until she typed something (CV-CL2, D271).
 struct NewClientView: View {
     let onFinish: (ClientFormViewModel.Finish) -> Void
     let onOpenExisting: (UUID) -> Void
@@ -20,7 +21,6 @@ struct NewClientView: View {
 
     @State private var viewModel: ClientFormViewModel
     @State private var showsImport = false
-    @State private var confirmsDiscard = false
     /// She pressed "Save and book": the save, also one that goes on after the paywall, ends in New appointment.
     @State private var booksAfterSave = false
     @Environment(\.dismiss) private var dismiss
@@ -78,18 +78,14 @@ struct NewClientView: View {
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: cancel)
-                        .accessibilityIdentifier("newClient.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $confirmsDiscard, identifier: "newClient.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
+            .editorToolbar(
+                hasChanges: viewModel.isDirty, canSave: !viewModel.isLoading, isSaving: viewModel.isSaving,
+                idPrefix: "newClient"
+            ) {
+                booksAfterSave = false
+                viewModel.save()
             }
-            .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
+            .safeAreaInset(edge: .bottom) { saveAndBookBar }
             // CV-CL3: a failed save stays on the form with what she typed, one notice with Try again.
             .failureNotice(viewModel.errorMessage, identifier: "newClient.failure") { viewModel.save() }
         }
@@ -100,7 +96,6 @@ struct NewClientView: View {
             if case .registered = new { true } else { false }
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(viewModel.isDirty)
         .belloSheet(isPresented: $model.showsPaywall, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
         .belloSheet(isPresented: $showsImport) {
             ImportClientsView(onViewClients: {
@@ -164,40 +159,26 @@ struct NewClientView: View {
         }
     }
 
-    private var saveBar: some View {
-        VStack(spacing: Spacing.sm) {
+    /// "Save and book" from the Clients tab only: a task with a result, so it keeps the bottom (D271).
+    @ViewBuilder
+    private var saveAndBookBar: some View {
+        if onSaveAndBook != nil {
             Button {
-                booksAfterSave = false
+                booksAfterSave = true
                 viewModel.save()
             } label: {
-                Text("clientForm.save")
+                Label { Text("clientForm.saveAndBook") } icon: { Image(icon: .calendar) }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
-            .accessibilityIdentifier("newClient.saveButton")
-            if onSaveAndBook != nil {
-                Button {
-                    booksAfterSave = true
-                    viewModel.save()
-                } label: {
-                    Label { Text("clientForm.saveAndBook") } icon: { Image(icon: .calendar) }
-                }
-                .buttonStyle(.belloSecondary)
-                .disabled(!viewModel.canSave)
-                .accessibilityIdentifier("newClient.saveAndBookButton")
-            }
+            .disabled(!viewModel.canSave || !viewModel.isDirty)
+            .accessibilityIdentifier("newClient.saveAndBookButton")
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
+            .motionBar()
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
     }
 
     // MARK: - Actions
-
-    /// Asks before throwing away what she typed; closes at once when there is nothing to lose.
-    private func cancel() {
-        if viewModel.isDirty { confirmsDiscard = true } else { dismiss() }
-    }
 
     private func createTag(_ name: String) {
         Task { await viewModel.addTag(named: name) }
