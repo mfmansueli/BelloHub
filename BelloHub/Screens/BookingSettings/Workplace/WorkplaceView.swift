@@ -75,7 +75,8 @@ struct WorkplaceView: View {
                 Button { showsAddressSearch = true } label: {
                     SettingsRow(
                         icon: .search, area: .agenda,
-                        title: viewModel.street.isEmpty ? Text("workplace.address.search") : Text(verbatim: viewModel.street),
+                        title: viewModel.street.isEmpty
+                            ? Text("workplace.address.search") : Text(verbatim: viewModel.street),
                         subtitle: viewModel.addressDetail.map { Text(verbatim: $0) }, showsChevron: true
                     )
                 }

@@ -30,7 +30,9 @@ extension XCUIApplication {
         tapButton("shareLink.suggestion.\(slug)", file: file, line: line)
         // Save waits for the check (a 400 ms pause, then the server): a tap before the answer does nothing.
         let save = buttons["shareLink.saveButton"]
-        XCTAssertTrue(save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable", file: file, line: line)
+        XCTAssertTrue(
+            save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable", file: file, line: line
+        )
         save.tap()
         XCTAssertTrue(waitUntilGone(save, timeout: 5), "the link sheet stayed open", file: file, line: line)
     }

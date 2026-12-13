@@ -175,7 +175,8 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(place))
         app.scrollUntilHittable(place)
         place.tap()
-        XCTAssertTrue(app.buttons["workplace.addressSearchButton"].waitToExist(timeout: 5), "the place opens Where you work")
+        let address = app.buttons["workplace.addressSearchButton"]
+        XCTAssertTrue(address.waitToExist(timeout: 5), "the place opens Where you work")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         let whole = app.buttons["bookingSettings.thumbnail.seeWhole"]
