@@ -86,7 +86,7 @@ of them it is noted in "Intended / already compared".
 
 ## Defects
 
-Counts: 14 high, 15 medium, 36 low.
+Counts: 14 high, 15 medium, 38 low.
 
 | # | Board | Screen | What differs | Severity | File | Status |
 |---|---|---|---|---|---|---|
@@ -155,6 +155,8 @@ Counts: 14 high, 15 medium, 36 low.
 | FD-63 | F15a (forms) | Visit form › Before you start (health form to update, consent to sign) | "Pedir pelo link", "Atualizar aqui", "Assinar aqui" and "Enviar" are four full-width buttons stacked inside the card (canvas: "Atualizar aqui" and "Pedir pelo link" small, side by side) | low | BelloHub/Screens/Shared/BeforeVisit/BeforeVisitCareCard.swift | open |
 | FD-64 | A23e (forms) | File detail | The action is "Compartilhar" where the canvas has "Abrir"; the walk's 8-byte test file draws no preview, so the preview could not be compared | low | BelloHub/Screens/Clients/Profile/Documents/ | open |
 | FD-65 | A23f (forms) | Allergy test detail | A test still waiting for its result opens the edit sheet ("Editar teste de alergia") where the canvas has a detail page with the result; a test with a result was not in the walk | low | BelloHub/Screens/Clients/Profile/Documents/ | open |
+| FD-66 | MR-B7 | Your link sheet (Share your link) | "Change your booking address?" (SET-05) opens anchored on the sheet's content, not on Save in the corner as the board says ("confirmação ancorada de hoje"): the corner Save is the shared editorToolbar's, which takes no confirmation of its own yet | low | BelloHub/Screens/Shared/BookingLink/LinkAddressSheet.swift, BelloHub/DesignSystem/Components/Editor/EditorToolbar.swift | left: needs a confirmation hook in editorToolbar, a shared-component change for one screen |
+| FD-67 | MR-B6, MR-B7 | Share your link | A failed address save shows in the sheet (failureNotice) and on the page behind it (ErrorNotice), both reading the editor's one save error; after Cancel the page's notice stays until she dismisses it | low | BelloHub/Screens/BookingSettings/ShareLink/ShareLinkView.swift | left: the page notice also carries other booking-setup save errors; splitting them is not a canvas change |
 
 ## Intended (already decided; not defects)
 
