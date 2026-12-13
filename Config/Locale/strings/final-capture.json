@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "common.saving",
+   "In the top corner of an editor, in place of Save while what she wrote is being kept; the editor closes only once it is saved (D271).",
+   "Saving…",
+   "Salvando…",
+   "A guardar…",
+   "Guardando…",
+   "Guardando…",
+   "Salvataggio…",
+   "Enregistrement…",
+   "Wird gespeichert…",
+   "Kaydediliyor…",
+   "Menyimpan…",
+   "सहेजा जा रहा है…",
+   "جارٍ الحفظ…"
+  ]
+ ]
+}

@@ -88,7 +88,7 @@ extension ClientFlowsTourUITests {
             } else if !services, tap(app, prefix: "recordTemplate.services.action.", timeout: 1) {
                 services = true
                 shot(app, "field-services-sheet")
-                close(app, ["recordTemplate.services.cancel"])
+                close(app, ["recordTemplate.services.cancelButton"])
             } else {
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
             }

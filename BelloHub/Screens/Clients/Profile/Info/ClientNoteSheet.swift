@@ -12,7 +12,6 @@ struct ClientNoteSheet: View {
     let formatters: Formatters
     /// The lines as they are now, when the sheet closes after a change.
     let onSaved: () -> Void
-    @State private var asksDiscard = false
     @FocusState private var focused: String?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -58,11 +57,14 @@ struct ClientNoteSheet: View {
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
             ).localized(in: locale)))
-            .toolbar { toolbar }
+            .editorToolbar(
+                Text("clientRecord.fillField.save"), hasChanges: viewModel.isChanged, canSave: viewModel.isLoaded,
+                needsChange: false, isSaving: viewModel.isSaving, hasFailed: viewModel.hasFailed, idPrefix: "clientNote",
+                onSave: save
+            )
             .task { await start() }
         }
         .toastHost(inPresentation: true)
-        .interactiveDismissDisabled(viewModel.isChanged || viewModel.isSaving)
         .onDisappear(perform: onSaved)
     }
 
@@ -137,26 +139,6 @@ struct ClientNoteSheet: View {
             .buttonStyle(.belloLink)
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("clientNote.writeAnother")
-        }
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { if viewModel.isChanged { asksDiscard = true } else { dismiss() } }
-                .disabled(viewModel.isSaving)
-                .accessibilityIdentifier("clientNote.cancel")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "clientNote.discard", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            SheetConfirmButton(
-                title: Text(viewModel.hasFailed ? "clientProfile.error.retry" : "clientRecord.fillField.save"),
-                busyTitle: Text("clientRecord.fillField.saving"), isBusy: viewModel.isSaving,
-                isEnabled: viewModel.isLoaded, identifier: "clientNote.save", action: save
-            )
         }
     }
 

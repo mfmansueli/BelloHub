@@ -65,7 +65,7 @@ extension PrototypeShotsUITests {
             screen.shot("RA-37", "rememberAlways.sheet")
             screen.tap("rememberAlways.write")
             screen.type("Ácido mandélico arde um pouco. Avisar antes.", "rememberWrite.field")
-            screen.shot("RA-34", "rememberWrite.save")
+            screen.shot("RA-34", "rememberWrite.saveButton")
         }
         walkDaySaved(["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "rememberAlways.chip.")

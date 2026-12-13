@@ -303,22 +303,6 @@
    "تعذّر الحفظ"
   ],
   [
-   "clientRecord.fillField.saving",
-   "Fill sheet: in place of Save while the answer is being kept; the sheet closes only once it is saved.",
-   "Saving…",
-   "Salvando…",
-   "A guardar…",
-   "Guardando…",
-   "Guardando…",
-   "Salvataggio…",
-   "Enregistrement…",
-   "Wird gespeichert…",
-   "Kaydediliyor…",
-   "Menyimpan…",
-   "सहेजा जा रहा है…",
-   "جارٍ الحفظ…"
-  ],
-  [
    "clientRecord.history.visitLine",
    "Top line of a visit in History: its day, then the word for what the line is. %@ is the day.",
    "%@ · Visit",
