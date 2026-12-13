@@ -93,6 +93,22 @@
    "Dokumen tidak dapat dimuat. Coba lagi.",
    "दस्तावेज़ लोड नहीं हो सके। फिर कोशिश करें।",
    "تعذّر تحميل المستندات. يُرجى المحاولة مرة أخرى."
+  ],
+  [
+   "visitDetail.incidents.none",
+   "CV-DP2. Visit details, under the section title \"After the visit\" (whose corner has \"+ Add\" to log a reaction): no reaction was logged for this visit. Quiet status line.",
+   "No reaction logged.",
+   "Nenhuma reação registrada.",
+   "Nenhuma reação registada.",
+   "No se anotó ninguna reacción.",
+   "No se ha anotado ninguna reacción.",
+   "Nessuna reazione annotata.",
+   "Aucune réaction notée.",
+   "Keine Reaktion festgehalten.",
+   "Kaydedilmiş reaksiyon yok.",
+   "Belum ada reaksi yang dicatat.",
+   "कोई प्रतिक्रिया दर्ज नहीं की गई।",
+   "لم تُسجَّل أي تفاعلات."
   ]
  ]
 }

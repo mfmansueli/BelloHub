@@ -2335,8 +2335,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   that does not apply is not shown. "What was done" has the link "Correct" beside it and is the line, read only
   (`VisitAnswersLine` on `TimelineRow`): label over value, a lock on a private one, an empty field as "Not filled", and a
   corrected one with the old value struck through and "Corrected today · reason" under it. Then the history of changes, the
-  other photos with "+ Add" (Type on a long press, D143), "After the visit" (`VisitLinksCard`: reactions, "+ Log a
-  reaction", documents) and Use as base. The menu (`VisitDetailMenu`): Always remember, Log a reaction, Add correction,
+  other photos with "+ Add" (Type on a long press, D143), "After the visit" (`VisitLinksCard`: "+ Add" in the
+  title's corner logs a reaction, CV-DP2; its reactions or "No reaction logged.", then documents) and Use as base. The menu (`VisitDetailMenu`): Always remember, Log a reaction, Add correction,
   Set the day, Link to a booking. A draft has one main action, "Continue record", in the floating bar. Add correction is
   the kit's change sheet: the field and the three reasons as lists with a check, before and after, the required reason
   (D163, V3); another field asks first when she typed in this one (`recordHistory.correction.discardField`).

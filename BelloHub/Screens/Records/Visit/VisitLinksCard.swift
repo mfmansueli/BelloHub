@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// "After the visit" (the approved prototype, VISIT-2 item 11): the reactions noted for this visit as rows of one list
-/// card, ending in "+ Log a reaction", which notes one already tied to this visit; then the documents she attached to
-/// it, when there are any. No empty line: the add row is the next step when nothing was noted.
+/// "After the visit" (the approved prototype, VISIT-2 item 11): "+ Add" in the title's corner notes a reaction already
+/// tied to this visit (CV-DP2, D272: one Add per section, in its title); the reactions noted for it as rows of one list
+/// card, or one quiet line when none was; then the documents she attached to it, when there are any.
 struct VisitLinksCard: View {
     let incidents: [Incident]
     let documents: [ConsentRecord]
@@ -19,15 +19,23 @@ struct VisitLinksCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            SectionHeader("visitDetail.afterVisit", placement: .inline)
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(incidents) { incident in
-                    IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
+            SectionHeader(
+                "visitDetail.afterVisit",
+                trailing: .add(
+                    identifier: "visitDetail.reportIncident", hint: Text("visitDetail.incidents.add"),
+                    perform: onReportIncident
+                ),
+                placement: .inline
+            )
+            if incidents.isEmpty {
+                StatusLine(text: Text("visitDetail.incidents.none"), icon: .info)
+                    .accessibilityIdentifier("visitDetail.incidents.none")
+            } else {
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(incidents) { incident in
+                        IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
+                    }
                 }
-                Button(action: onReportIncident) { AddRowLabel(title: "visitDetail.incidents.add") }
-                    .buttonStyle(.belloRow)
-                    .padding(.horizontal, Spacing.md)
-                    .accessibilityIdentifier("visitDetail.reportIncident")
             }
             if !documents.isEmpty {
                 SectionHeader("visitDetail.documents", placement: .inline)
