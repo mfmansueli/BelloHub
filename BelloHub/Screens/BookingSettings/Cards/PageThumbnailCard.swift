@@ -51,18 +51,7 @@ struct PageThumbnailCard: View {
 
     private func miniature(_ page: PageThumbnail) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            if let link = page.link {
-                part(.link, page) {
-                    Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                        // A bare address is not a readable label (ar audit, W8): said with the link card's title,
-                        // as BookingLinkCard does.
-                        .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, Spacing.xs)
-                        .background(Palette.sunken, in: Capsule())
-                }
-            }
+            if let link = page.link { linkPart(link, page) }
             part(.name, page) { header(page) }
             if let place = page.place {
                 part(.place, page) {
@@ -103,6 +92,19 @@ struct PageThumbnailCard: View {
         .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("bookingSettings.thumbnail")
+    }
+
+    private func linkPart(_ link: String, _ page: PageThumbnail) -> some View {
+        part(.link, page) {
+            Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                // A bare address is not a readable label (ar audit, W8): said with the link card's title, as
+                // BookingLinkCard does.
+                .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Spacing.xs)
+                .background(Palette.sunken, in: Capsule())
+        }
     }
 
     private func header(_ page: PageThumbnail) -> some View {
