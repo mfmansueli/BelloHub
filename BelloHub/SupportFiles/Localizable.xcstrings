@@ -257072,7 +257072,7 @@
       }
     },
     "incident.needsChoices" : {
-      "comment" : "Log a reaction: hint under the disabled Save button while no symptom or no severity is chosen (nothing is chosen for her).",
+      "comment" : "Log a reaction: hint under the disabled Save button while no symptom or no severity is chosen (nothing is chosen for her). Says the level with the incident.severity word (LANG-67), never the clinical grade.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -257084,7 +257084,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zum Speichern wähle aus, was passiert ist, und den Schweregrad."
+            "value" : "Zum Speichern wähle aus, was passiert ist, und die Stärke."
           }
         },
         "en" : {
@@ -257102,55 +257102,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar, elige qué ha pasado y la gravedad."
+            "value" : "Para guardar, elige qué ha pasado y la intensidad."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar, elige qué pasó y la gravedad."
+            "value" : "Para guardar, elige qué pasó y la intensidad."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar, elige qué pasó y la gravedad."
+            "value" : "Para guardar, elige qué pasó y la intensidad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour enregistrer, choisissez ce qui s'est passé et la gravité."
+            "value" : "Pour enregistrer, choisissez ce qui s'est passé et l'intensité."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेजने के लिए चुनें कि क्या हुआ और उसकी गंभीरता।"
+            "value" : "सहेजने के लिए चुनें कि क्या हुआ और उसकी तीव्रता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk menyimpan, pilih apa yang terjadi dan tingkat keparahannya."
+            "value" : "Untuk menyimpan, pilih apa yang terjadi dan tingkatnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per salvare, scegli cosa è successo e la gravità."
+            "value" : "Per salvare, scegli cosa è successo e l'intensità."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para salvar, escolha o que aconteceu e a gravidade."
+            "value" : "Para salvar, escolha o que aconteceu e a intensidade."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar, escolha o que aconteceu e a gravidade."
+            "value" : "Para guardar, escolha o que aconteceu e a intensidade."
           }
         },
         "tr" : {
@@ -257882,7 +257882,7 @@
       }
     },
     "incident.severity" : {
-      "comment" : "4.9 chips title",
+      "comment" : "4.9 chips title: over her own reaction rating (Mild / Moderate / Severe). The same everyday word as export.csv.severity (LANG-67), never the clinical grade (Gravidade, Schweregrad, keparahan, गंभीरता).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -257894,7 +257894,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schweregrad"
+            "value" : "Stärke"
           }
         },
         "en" : {
@@ -257912,55 +257912,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravedad"
+            "value" : "Intensidad"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravedad"
+            "value" : "Intensidad"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravedad"
+            "value" : "Intensidad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravité"
+            "value" : "Intensité"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "गंभीरता"
+            "value" : "तीव्रता"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tingkat keparahan"
+            "value" : "Tingkat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravità"
+            "value" : "Intensità"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravidade"
+            "value" : "Intensidade"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gravidade"
+            "value" : "Intensidade"
           }
         },
         "tr" : {
