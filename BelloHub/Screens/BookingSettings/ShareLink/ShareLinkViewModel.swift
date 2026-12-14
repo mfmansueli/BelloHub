@@ -103,7 +103,11 @@ final class ShareLinkViewModel {
         editor.setup.slug != nil && editor.setup.slug == draft
     }
 
+    /// A booking-setup save that failed elsewhere and still waits for her; the page shows it.
     var errorMessage: String? { editor.saveErrorMessage }
+    /// Why the last address save failed. Only the "Your link" sheet shows it, so a failure reads once, where she typed
+    /// (FD-67), and it goes with the sheet.
+    private(set) var addressSaveError: String?
 
     // MARK: - Address
 
@@ -116,6 +120,7 @@ final class ShareLinkViewModel {
     /// Back to the saved address once the "Your link" sheet closes, so what she typed and did not save goes with it.
     func resetDraft() {
         checker.show(editor.setup.slug ?? "")
+        addressSaveError = nil
     }
 
     /// Called as she types: cleans the text, and checks it after a short pause.
@@ -136,6 +141,9 @@ final class ShareLinkViewModel {
         defer { isSavingAddress = false }
         let slug = draft
         let saved = await editor.apply { $0.slug = slug }
+        // The editor's message would also show on the page behind the sheet: the sheet keeps it alone.
+        addressSaveError = saved ? nil : editor.saveErrorMessage
+        if !saved { editor.dismissSaveError() }
         refreshQR()
         if saved { toasts?.announce(BookingSettingsToast.addressSaved.message, haptic: true) }
         return saved

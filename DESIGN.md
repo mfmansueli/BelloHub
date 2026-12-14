@@ -2168,7 +2168,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.
 - **Share your link** (6.8, MR-B6). "Your link" is a `SettingsRow` (link tile, the address or "Choose your link", chevron;
-  `shareLink.addressRow`) that opens `LinkAddressSheet`; what she typed and did not save goes with the sheet. Then the
+  `shareLink.addressRow`) that opens `LinkAddressSheet`; what she typed and did not save goes with the sheet, and so does
+  a failed address save, which shows only in the sheet (its `failureNotice`, never also on the page behind; FD-67). Then the
   publish notice, the QR card (QR, caption, Share and Copy link side by side in a `FittingRow`, stacked when the words
   do not fit), the table card, and "Where to put it": Instagram bio and WhatsApp greeting as `CopyTextRow`s (tile,
   title, the start of the text in grey, Copy at the end, "Copied" for a moment). No Save inside the page.

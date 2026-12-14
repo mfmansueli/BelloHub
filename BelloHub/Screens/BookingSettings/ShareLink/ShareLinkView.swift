@@ -168,7 +168,7 @@ struct ShareLinkView: View {
                     savedSlug: viewModel.editor.setup.slug, newSlug: slug, state: publishing.state
                 )
             },
-            failure: { viewModel.errorMessage },
+            failure: { viewModel.addressSaveError },
             onSave: saveAddress
         )
     }
