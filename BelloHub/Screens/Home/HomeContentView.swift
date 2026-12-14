@@ -68,7 +68,9 @@ struct HomeContentView: View {
         .belloSheet(isPresented: $showsPlan) { PaywallSheet(door: .plan) }
         .belloSheet(isPresented: $showsSetPrices) { SetPricesView() }
         .belloSheet(isPresented: $picksClient) {
-            ClientPickerSheet(title: "formSend.who.title") { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
+            ClientPickerSheet(title: "formSend.who.title") { client in
+                visitFlow = TreatmentFlowRequest(clientID: client.id)
+            }
         }
     }
 
