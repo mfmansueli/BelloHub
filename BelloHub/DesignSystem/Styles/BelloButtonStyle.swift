@@ -86,6 +86,8 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloAttention: BelloButtonStyle { BelloButtonStyle(variant: .attention) }
     /// The secondary glass, small, for a row of short actions (`isCompact`).
     static var belloCompactSecondary: BelloButtonStyle { BelloButtonStyle(variant: .secondary, isCompact: true) }
+    /// The hero's glass, small, for its pair of short actions (Copy and Share on the booking link card, MR-BB13).
+    static var belloCompactOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero, isCompact: true) }
     /// The first destructive step, small, beside `belloCompactSecondary` buttons.
     static var belloCompactDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive, isCompact: true) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }

@@ -1027,22 +1027,6 @@
    "إضافة %@"
   ],
   [
-   "clientForm.save",
-   "New client sheet and edit screen: the save button (glossary: save).",
-   "Save",
-   "Salvar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Salva",
-   "Enregistrer",
-   "Speichern",
-   "Kaydet",
-   "Simpan",
-   "सहेजें",
-   "حفظ"
-  ],
-  [
    "clientForm.import.title",
    "New client sheet: row that opens the importer.",
    "Import many at once",

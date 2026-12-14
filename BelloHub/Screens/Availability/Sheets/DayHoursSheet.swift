@@ -6,13 +6,14 @@
 import SwiftUI
 
 /// The hours of one weekday: one stretch, or several (a morning and an evening). Edits are drafts; Save checks them
-/// with `AvailabilityEditor` and the sheet closes only when they were accepted.
+/// with `AvailabilityEditor` and the sheet closes only when they were accepted. Save in the corner (MR-H2, D271).
 struct DayHoursSheet: View {
     let weekday: Int
     let viewModel: AvailabilityViewModel
     let formatters: Formatters
 
     @State private var drafts: [StretchDraft]
+    private let stored: [StretchDraft]
     @State private var issue: AvailabilityIssue?
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
@@ -22,9 +23,13 @@ struct DayHoursSheet: View {
         self.viewModel = viewModel
         self.formatters = formatters
         let stored = AvailabilityEditor.stretches(for: weekday, in: viewModel.settings)
-        _drafts = State(initialValue: stored.map {
-            StretchDraft(startMinutes: $0.startMinutes, endMinutes: $0.endMinutes)
-        })
+        let drafts = stored.map { StretchDraft(startMinutes: $0.startMinutes, endMinutes: $0.endMinutes) }
+        self.stored = drafts
+        _drafts = State(initialValue: drafts)
+    }
+
+    private var hasChanges: Bool {
+        drafts.map { [$0.startMinutes, $0.endMinutes] } != stored.map { [$0.startMinutes, $0.endMinutes] }
     }
 
     var body: some View {
@@ -48,14 +53,10 @@ struct DayHoursSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: formatters.weekdayName(weekday)))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                        .accessibilityIdentifier("availability.hoursSheet.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .editorToolbar(
+                hasChanges: hasChanges, canSave: !drafts.isEmpty, isSaving: isSaving,
+                idPrefix: "availability.hoursSheet", onSave: save
+            )
             .onDisappear { viewModel.dismissSaveError() }
         }
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
@@ -100,19 +101,6 @@ struct DayHoursSheet: View {
         }
         .buttonStyle(.belloLink)
         .accessibilityIdentifier("availability.hoursSheet.addButton")
-    }
-
-    private var saveButton: some View {
-        Button(action: save) {
-            Text("availability.hoursSheet.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .disabled(drafts.isEmpty)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("availability.hoursSheet.saveButton")
     }
 
     private func issueText(_ issue: AvailabilityIssue) -> LocalizedStringKey {

@@ -17,7 +17,7 @@ extension BoardsRecordsUITests {
             screen.tap("clientProfile.knowledge.note")
             board("14E", screen, "clientNote.sheet")
             screen.tap(prefix: "clientNote.remove.B")
-            screen.tap("clientNote.cancel")
+            screen.tap("clientNote.cancelButton")
             board("14F", screen, "toast.message.done")
         }
         walk { screen in
@@ -26,16 +26,16 @@ extension BoardsRecordsUITests {
         }
         walkNewField { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
-            board("14I", screen, "clientRecord.fillField.save")
-            screen.tap("clientRecord.fillField.cancel")
-            board("14L", screen, "clientRecord.fillField.discard")
+            board("14I", screen, "clientRecord.fillField.saveButton")
+            screen.tap("clientRecord.fillField.cancelButton")
+            board("14L", screen, "clientRecord.fillField.discardButton")
         }
         walkNewField(shots: false, more: ["-uiVaultWrites", "slowClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
-            screen.tap("clientRecord.fillField.save")
+            screen.tap("clientRecord.fillField.saveButton")
             // Not waited still: the sheet says it is saving, and closes in three seconds.
             keepScreenshot(screen.app, named: "board-14J")
-            _ = screen.app.element("clientRecord.fillField.save").waitToVanish(timeout: 10)
+            _ = screen.app.element("clientRecord.fillField.saveButton").waitToVanish(timeout: 10)
             // The toast of the new field is held too: this one is about the value.
             if !screen.app.staticTexts["Salvo em Sobre"].firstMatch.waitToExist(timeout: 10) {
                 screen.miss("board 14M: no saved message")
@@ -46,7 +46,7 @@ extension BoardsRecordsUITests {
         }
         walkNewField(shots: false, more: ["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
-            screen.tap("clientRecord.fillField.save")
+            screen.tap("clientRecord.fillField.saveButton")
             board("14K", screen, "clientRecord.fillField.error")
         }
     }

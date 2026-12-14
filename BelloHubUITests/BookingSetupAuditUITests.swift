@@ -94,23 +94,20 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("availability.hoursSheet.addButton")
         try audit(app, "\(tag) hours sheet with two stretches")
         app.tapButton("availability.hoursSheet.cancelButton")
+        // The second stretch is a change: Cancel asks before dropping it (D271).
+        app.tapButton("availability.hoursSheet.discardButton")
 
-        // At the largest size the list once came back from the sheet scrolled to its end with the rows not yet
-        // rebuilt, so the downward search found nothing; from the top it does.
-        let addBreak = app.buttons["availability.addBreakButton"]
-        findRow(addBreak, in: app)
-        XCTAssertTrue(addBreak.exists, "\(tag) add break row")
+        // The rest of the list, then the corner Add (MR-H1): a new break, then a day off.
+        let buffer = app.buttons["availability.bufferPicker"]
+        findRow(buffer, in: app)
+        XCTAssertTrue(buffer.exists, "\(tag) time between clients row")
         try audit(app, "\(tag) availability, scrolled")
-        // The audit re-lays the lazy list out at AX5 and the row can leave the tree (S12 Full run, fourth language):
-        // find it again before the tap.
-        if !addBreak.waitToExist(timeout: 2) { findRow(addBreak, in: app) }
-        app.tapButton("availability.addBreakButton")
+        app.addOnAvailability("break")
         XCTAssertTrue(app.textFields["availability.breakSheet.nameField"].waitToExist(timeout: 5), "\(tag) break")
         try audit(app, "\(tag) break sheet")
         app.tapButton("availability.breakSheet.cancelButton")
 
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]), "\(tag) add day off row")
-        app.tapButton("availability.addDayOffButton")
+        app.addOnAvailability("dayOff")
         XCTAssertTrue(app.buttons["availability.dayOffSheet.saveButton"].waitToExist(timeout: 5), "\(tag) day off")
         try audit(app, "\(tag) days off sheet")
         app.tapButton("availability.dayOffSheet.cancelButton")
@@ -122,14 +119,11 @@ final class BookingSetupAuditUITests: XCTestCase {
         try audit(app, "\(tag) booking page")
         // The pause sheet, then the paused state with a return date.
         XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.acceptingSwitch"]), "\(tag) switch")
-        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"])
-        XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.pauseSheet.dateSwitch"]), "\(tag) pause")
-        // At the largest size in pt-BR and de the message pushes the switch under the pinned confirm button.
-        app.flipSwitch(
-            "bookingSettings.pauseSheet.dateSwitch", clearOf: app.buttons["bookingSettings.pauseSheet.confirmButton"]
-        )
+        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"])
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.pauseSheet.backOn.date"]), "\(tag) pause")
+        app.tapButton("bookingSettings.pauseSheet.backOn.date")
         try audit(app, "\(tag) pause sheet")
-        app.tapButton("bookingSettings.pauseSheet.confirmButton")
+        app.tapButton("bookingSettings.pauseSheet.saveButton")
         XCTAssertTrue(app.element("bookingSettings.returnDatePicker").waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page paused")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.policyRow"]), "\(tag) rules")
@@ -142,8 +136,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.bringIntoView(app.buttons["bookingSettings.shareRow"])
         app.tapButton("bookingSettings.shareRow")
         try audit(app, "\(tag) share link, no address")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        app.tapButton("shareLink.saveAddressButton")
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "\(tag) qr")
         try audit(app, "\(tag) share link")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["shareLink.whatsappCopy"]), "\(tag) where to put it")
@@ -154,8 +147,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("more.bookingPageRow")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "\(tag) preview")
         app.tapButton("bookingSettings.chooseAddressButton")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        app.tapButton("shareLink.saveAddressButton")
+        app.saveSuggestedLink()
         XCTAssertTrue(app.element("shareLink.notOnline").waitToExist(timeout: 5), "\(tag) share preview")
         try audit(app, "\(tag) share link, preview")
         app.tapButton("shareLink.goOnlineButton")
@@ -166,8 +158,8 @@ final class BookingSetupAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingSettings.onlineStatus").waitToExist(timeout: 5), "\(tag) card online")
         try audit(app, "\(tag) booking page, online")
         XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.acceptingSwitch"]), "\(tag) switch")
-        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"])
-        app.tapButton("bookingSettings.pauseSheet.confirmButton")
+        app.flipSwitch("bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"])
+        app.tapButton("bookingSettings.pauseSheet.saveButton")
         XCTAssertTrue(app.buttons["bookingSettings.resumeButton"].waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page, paused online")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]), "\(tag) stop")
@@ -197,8 +189,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("more.bookingPageRow")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "\(tag) preview")
         app.tapButton("bookingSettings.chooseAddressButton")
-        app.tapButton("shareLink.suggestion.maria-silva")
-        app.tapButton("shareLink.saveAddressButton")
+        app.saveSuggestedLink()
         XCTAssertTrue(app.buttons["shareLink.goOnlineButton"].waitToExist(timeout: 5), "\(tag) go online")
         app.tapButton("shareLink.goOnlineButton")
         XCTAssertTrue(app.element("shareLink.publishError").waitToExist(timeout: 10), "\(tag) failure")

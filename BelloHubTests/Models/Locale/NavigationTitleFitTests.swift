@@ -30,7 +30,8 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "devices.title",
+        "devices.title", "onb.ready.linkSheet.title",
+        "consent.title.paper", "consent.title.edit", "consent.title.editForm",
         "keepOnRecord.title", "clientRecord.documents.healthForm", "clientFile.title", "clientFile.title.edit",
         "patch.edit.title", "health.patch.record",
         "formImport.title", "formImport.review.title", "formImport.health.title", "formImport.question.title",
@@ -74,7 +75,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "iPhoneCalendar.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
-        "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.fillField.title", "clientProfile.important.title",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 

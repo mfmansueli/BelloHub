@@ -51,6 +51,20 @@ struct OnboardingWhatsAppTests {
         #expect(apple.model.readyReadiness.state(of: .whatsApp) == .done)
     }
 
+    @Test("The live line's number: her sign-in phone untouched, nothing while she types, her number once whole (MR-O4)")
+    func numberOnPage() throws {
+        let phone = try makeRig(signInPhone: "+5511987654321").model
+        #expect(phone.clientWhatsAppOnPage == PhoneFormatter.shown("+5511987654321"))
+        let apple = try makeRig().model
+        #expect(apple.clientWhatsAppOnPage == nil)
+        apple.setClientWhatsApp(.typed("+55119777"))
+        #expect(apple.clientWhatsAppOnPage == nil, "half a number is not on her page")
+        apple.setClientWhatsApp(.typed("+5511977771234"))
+        #expect(apple.clientWhatsAppOnPage == PhoneFormatter.shown("+5511977771234"))
+        phone.setClientWhatsApp(.typed(" "))
+        #expect(phone.clientWhatsAppOnPage == nil, "cleared: her page shows no button")
+    }
+
     @Test("The field starts in her sign-in phone's country with the national number, else in her business country")
     func countryCode() throws {
         let portuguese = try makeRig(signInPhone: "+351912345678").model.clientWhatsApp

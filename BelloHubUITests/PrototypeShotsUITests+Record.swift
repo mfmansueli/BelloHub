@@ -188,8 +188,8 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("consent.scanButton")
             screen.shot("FC-37", "consent.documentPreview", timeout: 20)
-            screen.tap("consent.closeButton")
-            screen.shot("FC-38", "consent.discardConfirmButton")
+            screen.tap("consent.cancelButton")
+            screen.shot("FC-38", "consent.discardButton")
         }
         walk(route + ["-uiCamera", "scripted"]) { screen in
             screen.tap("clientRecord.documents.add", timeout: 20)

@@ -78,6 +78,7 @@ extension OnboardingViewModel {
         BookingReadiness.evaluate(
             slug: readySlug, linkCheck: readyLinkCheck, setup: readySetup, services: readyServices,
             hoursAreStarter: true,
+            hasName: GoOnlineMinimums.hasName(displayName: draft.displayName, businessName: draft.businessName),
             whatsAppShown: ClientWhatsApp.isShown(stored: clientWhatsAppChoice, signInPhone: signInPhone),
             pricesAreNextStep: true
         )

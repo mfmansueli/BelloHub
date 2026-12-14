@@ -132,11 +132,13 @@ struct AboutListSheet: View {
     }
 
     /// Her saved words for this list, the ones on this client chosen, then this client's words that are not saved
-    /// (still chosen, so a tap removes them), ending in "New option".
+    /// (`KnowledgeChoice.offered`: one she unticks stays until the sheet closes), ending in "New option".
     private var savedWordsList: some View {
         let saved = options?.names(in: section.optionContext) ?? []
         let entries = viewModel.entries(in: section)
-        let shown = saved + entries.filter { !saved.contains($0) }
+        let shown = KnowledgeChoice.offered(
+            saved: saved, opened: viewModel.original.map { section.entries(of: $0) } ?? [], current: entries
+        )
         return OptionCheckList(
             title: Text(section.title), options: shown, isSelected: { entries.contains($0) },
             identifier: { "clientKnowledge.chip.\(section.rawValue).\($0)" },

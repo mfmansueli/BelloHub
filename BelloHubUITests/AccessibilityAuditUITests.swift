@@ -134,12 +134,10 @@ final class AccessibilityAuditUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(placeRow), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
         app.tapButton("bookingSettings.requirements.placeRow")
-        XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 8), "\(tag) workplace")
+        XCTAssertTrue(app.buttons["workplace.addressSearchButton"].waitToExist(timeout: 8), "\(tag) workplace")
         try audit(app, "\(tag) where you work")
-        app.type("Rua Augusta 1200", intoField: "workplace.streetField")
-        app.type("São Paulo", intoField: "workplace.cityField")
-        // Return ends editing: the keyboard's prediction bar is the system's, not this screen's.
-        app.typeText("\n")
+        app.searchAddress()
+        // The keyboard's prediction bar is the system's, not this screen's: the audit runs once it is down.
         XCTAssertTrue(app.keyboards.firstMatch.waitToVanish(timeout: 5), "\(tag) keyboard still up")
         XCTAssertTrue(app.scrollUntilExists(app.element("workplace.preview.address")), "\(tag) workplace preview")
         try audit(app, "\(tag) where you work, preview")

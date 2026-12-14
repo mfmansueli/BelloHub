@@ -239,6 +239,22 @@ final class OnboardingUITests: XCTestCase {
         let area = app.textFields["workplace.areaField"]
         XCTAssertTrue(area.waitToExist(timeout: 5))
         XCTAssertEqual(area.value as? String, "Zona Sul")
-        XCTAssertFalse(app.textFields["workplace.streetField"].exists, "home visits show no address fields")
+        XCTAssertFalse(app.buttons["workplace.addressSearchButton"].exists, "home visits show no address")
+    }
+}
+
+extension OnboardingUITests {
+    /// MR-O4: with a name and her sign-in number, About you shows the button her clients will see instead of the
+    /// static note; the note stays while there is no name.
+    func testAboutYouShowsTheWhatsAppButtonClientsSee() {
+        let app = XCUIApplication.launchedForUITests()
+        app.createAccount()
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 5))
+        XCTAssertFalse(app.element("onboarding.about.whatsAppLive").exists, "no name yet: the static note")
+
+        app.type("Maria Silva", intoField: "onboarding.about.nameField")
+        let live = app.element("onboarding.about.whatsAppLive")
+        XCTAssertTrue(live.waitToExist(timeout: 5))
+        XCTAssertTrue(live.label.contains("Maria") && live.label.contains("2671"), live.label)
     }
 }

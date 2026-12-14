@@ -351,22 +351,6 @@
    "ردود بعد الزيارة"
   ],
   [
-   "clientRecord.remember.footnote",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon under What to remember, also in the fill-in sheet: privacy (the client never sees it) and where it comes back. Two very short sentences, one or two lines in 335 pt; a link (New field) may share the line. Arabic: لا يراه سواك (§4.7).",
-   "Only you see this. It shows before every visit.",
-   "Só você vê. Aparece antes de cada atendimento.",
-   "Só é visível para si. Aparece antes de cada atendimento.",
-   "Solo tú lo ves. Aparece antes de cada cita.",
-   "Solo tú lo ves. Aparece antes de cada cita.",
-   "Lo vedi solo tu. Compare prima di ogni appuntamento.",
-   "Visible par vous uniquement. Apparaît avant chaque rendez-vous.",
-   "Nur du siehst das. Es erscheint vor jedem Termin.",
-   "Bunu yalnızca siz görürsünüz. Her randevudan önce görünür.",
-   "Hanya kamu yang melihat ini. Muncul sebelum setiap kunjungan.",
-   "इसे सिर्फ़ आप देखते हैं। यह हर विज़िट से पहले दिखता है।",
-   "لا يراه سواك. يظهر قبل كل زيارة."
-  ],
-  [
    "clientRecord.remember.newField",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Link under What to remember: creates a new client field (same words as fieldEditor.addTitle). Short, about 14 characters.",
    "New field",

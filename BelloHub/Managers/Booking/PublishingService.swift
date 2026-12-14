@@ -130,6 +130,9 @@ final class PublishingService {
                 self?.scheduleMinimumsRead()
             }
         }
+        // What her page still misses is read at once, not after the first vault change: until then Home offered the
+        // one-tap publish while her prices were missing (H2, final capture 2026-12-13).
+        minimumsTask = Task { [weak self] in await self?.readMinimums() }
         // D205: whatever this iPhone chose before, the page the server serves is her page.
         isConfirmingPage = true
         servedPageTask = Task { [weak self, followEvery, sleeper] in

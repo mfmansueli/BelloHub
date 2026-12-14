@@ -40,9 +40,11 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             label: draft.field.title(in: locale), before: viewModel.draftCurrentValue, after: draft.newValue,
             reason: isCorrection ? Binding(get: { draft.reason }, set: { viewModel.draft?.reason = $0 }) : nil,
             reasonChoices: Self.quickReasons.map { $0.resolved(in: locale) },
-            confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
-            confirmIdentifier: "recordHistory.correction.saveButton", isSaving: viewModel.isWorking,
+            // The corner holds one short word, as on every editor (CV-DP5): "Save correction" cut the title.
+            confirmTitle: Text("common.save"),
+            idPrefix: "recordHistory.correction", isSaving: viewModel.isWorking,
             canConfirm: viewModel.draftProblem == nil, note: note, allowsEmpty: true,
+            ground: .clientMist(viewModel.clientID),
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
             content: { content(draft) }
         )
@@ -98,7 +100,8 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         if viewModel.hasTypedValue { pendingField = field } else { viewModel.selectField(field) }
     }
 
-    /// What is missing, under the Save that waits for it: it used to wait for a tap on a Save that was off (FC-24).
+    /// What is missing, at the end of the sheet while Save waits for it: it used to wait for a tap on a Save that was
+    /// off (FC-24).
     private var note: SheetPrimaryBar.Note? {
         let text: Text? = switch viewModel.draftProblem {
         case .unchanged: Text("recordHistory.correction.unchanged")

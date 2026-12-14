@@ -100,7 +100,7 @@ final class BoardsRecordsUITests: XCTestCase {
             )
             if shots { board("14H", screen, bringing: row) }
             screen.tap(row, named: "the new field")
-            guard screen.waits("clientRecord.fillField.save") else { return }
+            guard screen.waits("clientRecord.fillField.saveButton") else { return }
             steps(screen)
         }
     }

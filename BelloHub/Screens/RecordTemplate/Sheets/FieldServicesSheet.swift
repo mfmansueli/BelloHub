@@ -43,19 +43,10 @@ struct FieldServicesSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.services.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                        .accessibilityIdentifier("recordTemplate.services.cancel")
-                        .keyboardShortcut(.cancelAction)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    SheetConfirmButton(
-                        title: Text("common.done"), busyTitle: Text("common.done"), isEnabled: choice.isValid,
-                        identifier: "recordTemplate.services.save", action: save
-                    )
-                }
-            }
+            .editorToolbar(
+                Text("common.done"), hasChanges: false, canSave: choice.isValid, needsChange: false,
+                idPrefix: "recordTemplate.services", onSave: save
+            )
         }
     }
 

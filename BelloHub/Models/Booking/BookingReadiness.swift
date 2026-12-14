@@ -11,7 +11,8 @@ import Foundation
 struct BookingReadiness: Equatable, Sendable {
     /// The same names as `GoOnlineMinimums.Item` where both exist, so a missing minimum finds its row.
     enum Item: String, Sendable {
-        /// Her name or business name: a row only while it is missing (only what exists is drawn).
+        /// Her name or business name: always the first row, checked once set (MR-O3: "Your name" is on the list, like
+        /// every other part of her page).
         case name
         case link
         /// Where she sees clients: her address, the area she covers, or both, by her mode.
@@ -66,7 +67,7 @@ struct BookingReadiness: Equatable, Sendable {
         hoursAreStarter: Bool, hasBookableDay: Bool = true, hasName: Bool = true, whatsAppShown: Bool? = nil,
         pricesAreNextStep: Bool = false
     ) -> BookingReadiness {
-        var entries = hasName ? [] : [Entry(item: .name, state: .missing)]
+        var entries = [Entry(item: .name, state: hasName ? .done : .missing)]
         entries += [
             Entry(item: .link, state: linkState(slug: slug, check: linkCheck)),
             Entry(item: .place, state: placeState(setup)),

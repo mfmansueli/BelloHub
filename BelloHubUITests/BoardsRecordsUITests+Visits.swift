@@ -66,7 +66,7 @@ extension BoardsRecordsUITests {
             screen.tap("rememberAlways.all")
             screen.tap("rememberAlways.write")
             screen.type("Ácido mandélico arde um pouco. Avisar antes.", "rememberWrite.field")
-            board("10S", screen, "rememberWrite.save")
+            board("10S", screen, "rememberWrite.saveButton")
         }
         walkSaved(more: ["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "rememberAlways.chip.")

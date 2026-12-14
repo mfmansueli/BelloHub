@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// Days she is closed: a kind (day off, vacation, blocked) and the first and last day. Visits already booked on those
-/// days are not moved (the note says so); the calendar's "block days" with its cancel-or-invite choice is S6.
+/// days are not moved (the note says so); the calendar's "block days" with its cancel-or-invite choice is S6. Save in
+/// the corner (MR-H4, D271).
 struct DayOffSheet: View {
     let dayOff: DayOff?
     let viewModel: AvailabilityViewModel
@@ -29,6 +30,12 @@ struct DayOffSheet: View {
         _kind = State(initialValue: dayOff?.kind ?? .dayOff)
         _firstDay = State(initialValue: dayOff?.startDate ?? today)
         _lastDay = State(initialValue: dayOff?.endDate ?? today)
+    }
+
+    /// A new day off is valid as it opens (today), so Save is lit; Cancel asks only once she changed something.
+    private var hasChanges: Bool {
+        kind != (dayOff?.kind ?? .dayOff) || firstDay != (dayOff?.startDate ?? today)
+            || lastDay != (dayOff?.endDate ?? today)
     }
 
     var body: some View {
@@ -61,14 +68,10 @@ struct DayOffSheet: View {
                 dayOff == nil ? "availability.dayOffSheet.addTitle" : "availability.dayOffSheet.editTitle"
             ))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                        .accessibilityIdentifier("availability.dayOffSheet.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                }
-            }
-            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            .editorToolbar(
+                hasChanges: hasChanges, needsChange: dayOff != nil, isSaving: isSaving,
+                idPrefix: "availability.dayOffSheet", onSave: save
+            )
             .onChange(of: firstDay) { _, new in if lastDay < new { lastDay = new } }
             .onDisappear { viewModel.dismissSaveError() }
         }
@@ -109,18 +112,6 @@ struct DayOffSheet: View {
         } label: { Text("availability.dayOffSheet.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("availability.dayOffSheet.deleteButton")
-    }
-
-    private var saveButton: some View {
-        Button(action: save) {
-            Text("availability.dayOffSheet.save")
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(isSaving)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("availability.dayOffSheet.saveButton")
     }
 
     // MARK: - Actions

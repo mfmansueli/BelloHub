@@ -53,6 +53,17 @@ extension OnboardingViewModel {
         return false
     }
 
+    /// The number her page will offer, as clients read it: the line under the field (MR-O4) and Ready's row. Nil while
+    /// what she types is not a whole number yet, and when the page shows no button.
+    var clientWhatsAppOnPage: String? {
+        if let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
+           (try? phoneEditor.number(in: clientWhatsApp).get()) == nil {
+            return nil
+        }
+        return ClientWhatsApp.published(stored: clientWhatsAppChoice, signInPhone: signInPhone)
+            .map(PhoneFormatter.shown)
+    }
+
     /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
     var clientWhatsAppChoice: String? {
         guard draft.clientWhatsApp != nil else { return nil }

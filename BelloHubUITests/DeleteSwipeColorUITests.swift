@@ -55,8 +55,7 @@ final class DeleteSwipeColorUITests: XCTestCase {
     func testDaysOffDeleteIsRedInDarkMode() {
         let app = launchedInDark()
         openMore(app, row: "more.availabilityRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
-        app.tapButton("availability.addDayOffButton")
+        app.addOnAvailability("dayOff")
         app.tapButton("availability.dayOffSheet.saveButton")
         let row = app.button(withPrefix: "availability.dayOff.")
         XCTAssertTrue(app.scrollUntilExists(row), "the day off was not saved")

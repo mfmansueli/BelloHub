@@ -20,7 +20,7 @@ extension PrototypeShotsUITests {
             screen.shot("FC-78", "clientNote.sheet")
             screen.tap(prefix: "clientNote.remove.B")
             screen.strayed()
-            screen.tap("clientNote.cancel")
+            screen.tap("clientNote.cancelButton")
             _ = screen.app.element("clientNote.sheet").waitToVanish(timeout: 5)
             screen.shot("FC-79", "clientProfile.knowledge")
         }
@@ -42,19 +42,19 @@ extension PrototypeShotsUITests {
         walkNewField { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
             screen.strayed()
-            screen.shot("FC-83", "clientRecord.fillField.save")
-            screen.tap("clientRecord.fillField.cancel")
-            screen.shot("FC-84", "clientRecord.fillField.discard")
+            screen.shot("FC-83", "clientRecord.fillField.saveButton")
+            screen.tap("clientRecord.fillField.cancelButton")
+            screen.shot("FC-84", "clientRecord.fillField.discardButton")
         }
     }
 
     func walkFieldStates() {
         walkNewField(shots: false, ["-uiVaultWrites", "slowClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
-            screen.tap("clientRecord.fillField.save")
+            screen.tap("clientRecord.fillField.saveButton")
             // The sheet says it is saving, and closes in three seconds.
             screen.moment("FC-85")
-            _ = screen.app.element("clientRecord.fillField.save").waitToVanish(timeout: 10)
+            _ = screen.app.element("clientRecord.fillField.saveButton").waitToVanish(timeout: 10)
             let row = newFieldRow(screen)
             guard row.waitToExist(timeout: 5) else { return screen.miss("FC-86: no new field") }
             screen.app.bringIntoView(row)
@@ -63,7 +63,7 @@ extension PrototypeShotsUITests {
         }
         walkNewField(shots: false, ["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
-            screen.tap("clientRecord.fillField.save")
+            screen.tap("clientRecord.fillField.saveButton")
             screen.shot("FC-87", "clientRecord.fillField.error")
         }
     }
@@ -118,7 +118,7 @@ extension PrototypeShotsUITests {
             screen.app.bringIntoView(row)
             if shots { screen.shot("FC-82", row, named: "the new field") }
             screen.tap(row, named: "the new field")
-            guard screen.waits("clientRecord.fillField.save") else { return }
+            guard screen.waits("clientRecord.fillField.saveButton") else { return }
             steps(screen)
         }
     }

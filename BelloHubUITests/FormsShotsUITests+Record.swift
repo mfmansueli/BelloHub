@@ -75,7 +75,7 @@ extension FormsShotsUITests {
             screen.app.scrollAboveBottomBar(filter)
             screen.tap(filter, named: "clientRecord.documents.filter")
             // The filter is a native menu: its items read by their words ("Tudo" is All in pt-BR).
-            let item = screen.app.menuItem("clientRecord.documents.filter.all", englishLabel: "Tudo")
+            let item = screen.app.menuItem("clientRecord.documents.filter.all", labels: ["Tudo", "All"])
             screen.shot(code("A23b-filtro"), item, named: "filter menu")
         }
     }

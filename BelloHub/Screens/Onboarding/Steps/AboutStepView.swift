@@ -61,7 +61,13 @@ struct AboutStepView: View {
                 identifier: "onboarding.about.whatsAppField"
             )
             .environment(\.fieldFocusRequest, viewModel.clientWhatsAppFocusRequest)
-            Text("onb.about.whatsAppNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            // MR-O4: the same live line as Booking page's WhatsApp row, once there is a number and a name to show.
+            let name = viewModel.draft.displayName.trimmingCharacters(in: .whitespaces)
+            if let number = viewModel.clientWhatsAppOnPage, !name.isEmpty {
+                WhatsAppLiveLine(displayName: name, number: number, identifier: "onboarding.about.whatsAppLive")
+            } else {
+                Text("onb.about.whatsAppNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            }
         }
     }
 

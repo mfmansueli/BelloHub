@@ -35,4 +35,16 @@ struct KnowledgeChoiceTests {
         #expect(KnowledgeChoice.renaming("Latx", to: "Latex", in: ["Latx", "Latex"]) == ["Latex"])
         #expect(KnowledgeChoice.renaming("latex", to: "Latex", in: ["latex"]) == ["Latex"])
     }
+
+    @Test("Offered: her saved words, then the client's own, each once; an unticked own word stays (CV-SO4)")
+    func offered() {
+        let saved = ["Latex", "Nickel"]
+        #expect(KnowledgeChoice.offered(saved: saved, opened: ["Fragrance", "latex"], current: []) == [
+            "Latex", "Nickel", "Fragrance"
+        ])
+        #expect(KnowledgeChoice.offered(saved: saved, opened: [], current: ["Henna"]) == ["Latex", "Nickel", "Henna"])
+        #expect(KnowledgeChoice.offered(saved: [], opened: ["Fragrance"], current: ["Fragrance ", "Henna"]) == [
+            "Fragrance", "Henna"
+        ])
+    }
 }

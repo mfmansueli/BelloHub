@@ -95,9 +95,9 @@ final class HealthUITests: XCTestCase {
         scan.tap()
         XCTAssertTrue(app.element("consent.documentPreview").waitToExist(timeout: 20), "the scan is not attached")
 
-        app.tapButton("consent.closeButton")
-        XCTAssertTrue(app.buttons["consent.discardConfirmButton"].waitToExist(timeout: 5), "Close did not ask")
-        app.tapButton("consent.discardConfirmButton")
+        app.tapButton("consent.cancelButton")
+        XCTAssertTrue(app.buttons["consent.discardButton"].waitToExist(timeout: 5), "Cancel did not ask")
+        app.tapButton("consent.discardButton")
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToVanish(timeout: 5))
         XCTAssertFalse(app.element(withPrefix: "clientRecord.documents.consent.").exists, "nothing was saved")
     }

@@ -52,7 +52,7 @@ extension PrototypeShotsUITests {
             screen.tap("onboarding.services.continueButton")
             screen.shot("EN-14", "onboarding.ready.title")
             screen.tap("onboarding.ready.linkRow")
-            screen.shot("EN-15", "onboarding.linkSheet.closeButton")
+            screen.shot("EN-15", "onboarding.linkSheet.cancelButton")
         }
     }
 

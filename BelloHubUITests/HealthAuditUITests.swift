@@ -58,7 +58,7 @@ final class HealthAuditUITests: XCTestCase {
             app.tapButton("healthAnswer.minor.recordConsent")
             XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) guardian sheet")
             try audit(app, "\(tag) guardian consent sheet")
-            app.tapButton("consent.closeButton")
+            app.tapButton("consent.cancelButton")
             XCTAssertTrue(app.buttons["consent.saveButton"].waitToVanish(timeout: 10), "\(tag) guardian sheet closed")
             app.navigationBars.buttons.element(boundBy: 0).tap()
             XCTAssertTrue(minor.waitToExist(timeout: 15), "\(tag) back on documents")

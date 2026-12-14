@@ -24,6 +24,18 @@ enum KnowledgeChoice {
         return result
     }
 
+    /// What the list offers: her saved words, then the words this client had when the sheet opened or has now that she
+    /// never saved, each once. A word of this client alone that she unticks stays offered until the sheet closes, so a
+    /// second tap brings it back and a failed save still shows it (CV-SO4: it vanished from the list).
+    static func offered(saved: [String], opened: [String], current: [String]) -> [String] {
+        var keys = Set(saved.map(key))
+        var result = saved
+        for word in opened + current where keys.insert(key(word)).inserted {
+            result.append(word)
+        }
+        return result
+    }
+
     /// The client's list after one of her saved words was deleted from the pushed list (owner, 2026-11-28): the word
     /// leaves this client too, as a deleted item leaves every choice; nothing is saved until Done.
     static func removing(_ word: String, from entries: [String]) -> [String] {

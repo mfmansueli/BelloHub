@@ -71,7 +71,7 @@ extension ClientFlowsTourUITests {
         let day = ["visitDetail.setDayInline", "visitDetail.day"].first { app.buttons[$0].exists }
         if let day, tap(app, day) {
             shot(app, "visit-day-sheet")
-            close(app, ["visitDay.cancel"])
+            close(app, ["visitDay.cancelButton"])
         } else {
             miss("visit day sheet")
         }

@@ -14,6 +14,7 @@ import Observation
 final class VisitDetailViewModel: RecordCorrecting {
     let recordID: UUID
     private(set) var record: TreatmentRecord?
+    var clientID: UUID? { record?.clientID }
     private(set) var client: Client?
     private(set) var appointment: Appointment?
     private(set) var corrections: [RecordCorrection] = []

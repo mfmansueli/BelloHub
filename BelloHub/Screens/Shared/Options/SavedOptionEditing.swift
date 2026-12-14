@@ -11,7 +11,7 @@ import SwiftUI
 /// first and says that what she already wrote stays. Both go through `SavedWordsViewModel`, which says a duplicate
 /// name or a failed write in the error alert here.
 ///
-/// Identifiers: `personalization.renameField`, `personalization.renameSaveButton`,
+/// Identifiers: `personalization.renameField`, `personalization.rename.saveButton`,
 /// `personalization.deleteConfirmButton`.
 private struct SavedOptionEditing: ViewModifier {
     let viewModel: SavedWordsViewModel?
@@ -69,7 +69,7 @@ private struct SavedOptionEditing: ViewModifier {
             title: "personalization.rename", intro: Text("personalization.rename.message"),
             before: option.name, after: name,
             confirmTitle: Text("personalization.rename.save"),
-            confirmIdentifier: "personalization.renameSaveButton", isSaving: isSaving,
+            idPrefix: "personalization.rename", isSaving: isSaving,
             canConfirm: !isSaving, fitsContent: true, onConfirm: rename, onClose: { renaming = nil },
             content: { renameField(option) }
         )

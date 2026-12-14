@@ -13,7 +13,6 @@ struct RememberWriteSheet: View {
     @State private var text = ""
     @State private var isSaving = false
     @State private var hasFailed = false
-    @State private var asksDiscard = false
     @FocusState private var isFocused: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -48,29 +47,11 @@ struct RememberWriteSheet: View {
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
             ).localized(in: locale)))
-            .toolbar { toolbar }
-            .task { isFocused = true }
-        }
-        .interactiveDismissDisabled(!words.isEmpty || isSaving)
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { if words.isEmpty { dismiss() } else { asksDiscard = true } }
-                .disabled(isSaving)
-                .accessibilityIdentifier("rememberWrite.cancel")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "rememberWrite.discard", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            SheetConfirmButton(
-                title: Text(hasFailed ? "clientProfile.error.retry" : "clientRecord.fillField.save"),
-                busyTitle: Text("clientRecord.fillField.saving"), isBusy: isSaving, isEnabled: !words.isEmpty,
-                identifier: "rememberWrite.save", action: save
+            .editorToolbar(
+                hasChanges: !words.isEmpty, isSaving: isSaving, hasFailed: hasFailed, idPrefix: "rememberWrite",
+                onSave: save
             )
+            .task { isFocused = true }
         }
     }
 

@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// The body of 4.8, a treatment plan (D62-9). A new plan is its form, with the timeline the numbers would give. A
-/// stored plan shows where the client is first (the timeline), then its details; the one primary action is "Book
-/// session n" while the plan runs and the form is saved, "Save" while she edits. Finishing, stopping and resuming are
-/// in the toolbar menu. No prices, no advice: only the rhythm she chose.
+/// The body of 4.8, a treatment plan (D62-9), pushed on her mist (CV-SO7). A new plan is its form, with the timeline
+/// the numbers would give. A stored plan shows where the client is first (the timeline), then its details. Save is in
+/// the corner (D271, `editorToolbar`); "Book session n" is an action of the line of sessions while the plan runs and
+/// the form is saved. Finishing, stopping and resuming are in the toolbar menu. No prices, no advice: only the rhythm
+/// she chose.
 struct SessionPlanContentView: View {
     @State private var viewModel: SessionPlanViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -29,7 +30,7 @@ struct SessionPlanContentView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text(viewModel.isNew ? "sessionPlan.newTitle" : "sessionPlan.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -82,9 +83,9 @@ struct SessionPlanContentView: View {
                 }
                 if viewModel.isNew {
                     SessionPlanFormFields(viewModel: viewModel)
-                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                    timeline
                 } else {
-                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                    timeline
                     SectionHeader(title: "sessionPlan.details")
                     SessionPlanFormFields(viewModel: viewModel)
                 }
@@ -94,7 +95,11 @@ struct SessionPlanContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("sessionPlan.form")
-        .safeAreaInset(edge: .bottom) { bottomBar.motionBar() }
+        .editorToolbar(
+            hasChanges: viewModel.isEdited, canSave: SessionPlanRules.canSave(viewModel.draft),
+            needsChange: !viewModel.isNew, isSaving: viewModel.isSaving, presentation: .pushed,
+            idPrefix: "sessionPlan", onSave: viewModel.save
+        )
     }
 
     /// Why a stored plan has nothing to book: it ended (with Resume), or every session is done (with Mark as finished).
@@ -169,42 +174,14 @@ struct SessionPlanContentView: View {
         }
     }
 
-    // MARK: - Bottom bar
+    // MARK: - Timeline
 
-    @ViewBuilder
-    private var bottomBar: some View {
-        Group {
-            if let session = viewModel.sessionToBook, let sheet = viewModel.bookingSheet {
-                Button { agendaSheet = sheet } label: {
-                    Label {
-                        Text(spoken: LocalizedStringResource(
-                            "sessionPlan.book", defaultValue: "Book session \(session)"
-                        ), locale: locale)
-                    } icon: { Image(icon: .calendar) }
-                }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("sessionPlan.bookButton")
-            } else if viewModel.hasChanges || viewModel.isNew || viewModel.didSave {
-                saveButton
-            }
-        }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-    }
-
-    private var saveButton: some View {
-        Button { viewModel.save() } label: {
-            if viewModel.didSave, !viewModel.hasChanges {
-                Text("sessionPlan.saved")
-            } else {
-                Text(viewModel.isNew ? "sessionPlan.save" : "sessionPlan.saveChanges")
-            }
-        }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(viewModel.isSaving)
-        // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
-        .disabled(!viewModel.isSaving && !viewModel.canSave)
-        .accessibilityIdentifier("sessionPlan.saveButton")
+    /// "Book session n" is an action of the line (CV-SO7), there once the plan is saved and a session is due.
+    private var timeline: some View {
+        SessionPlanTimeline(
+            progress: viewModel.timeline, formatters: formatters,
+            bookable: viewModel.bookingSheet == nil ? nil : viewModel.sessionToBook,
+            onBook: { agendaSheet = viewModel.bookingSheet }
+        )
     }
 }

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The body of A19-detalhe: the name and "Free · version N", Send as on every form's detail (F6, D219), its usage, and
-/// "Questions you ask" (A19a) one step in. "Fill in here" comes with the in-person mode (P4).
+/// The body of A19-detalhe: the name and "Free · version N", Send and "Fill in here" as on every form's detail (F6,
+/// D219), its usage, "Questions you ask" (A19a) one step in and "See it as the client does".
 struct HealthFormDetailContentView: View {
     @State private var viewModel: HealthFormDetailViewModel
     @Environment(\.locale) private var locale
@@ -19,13 +19,16 @@ struct HealthFormDetailContentView: View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
                 header
-                FormDetailSendButton(
-                    title: "forms.page.sendShort", hint: "forms.page.send", identifier: "healthFormDetail.send",
-                    action: viewModel.send
+                FormDetailActions(
+                    sendTitle: "forms.page.sendShort", sendHint: "forms.page.send", identifier: "healthFormDetail",
+                    onSend: viewModel.send, onFillHere: viewModel.fillHere
                 )
                 if let usage = viewModel.usage { FormUsageSection(usage: usage) }
-                ListCard { questionsRow }
-                    .environment(\.isOnMist, false)
+                ListCard {
+                    questionsRow
+                    if viewModel.canPreview { previewRow }
+                }
+                .environment(\.isOnMist, false)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -62,5 +65,19 @@ struct HealthFormDetailContentView: View {
         }
         .buttonStyle(.belloRow)
         .accessibilityIdentifier("healthFormDetail.questions")
+    }
+
+    private var previewRow: some View {
+        Button {
+            viewModel.preview(
+                title: LocalizedStringResource("formSend.choice.health").resolved(in: locale),
+                noneLabel: LocalizedStringResource("health.answer.none").resolved(in: locale)
+            )
+        } label: {
+            SettingsRow(icon: .play, area: .forms, title: Text("forms.detail.seeAsClient"), showsChevron: true)
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityHint(Text("forms.page.test.hint"))
+        .accessibilityIdentifier("healthFormDetail.seeAsClient")
     }
 }

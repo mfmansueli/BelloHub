@@ -5,14 +5,15 @@
 
 import SwiftUI
 
-/// The note about a client, line by line (14E). Each dated line shows since when it is true.
+/// The note about a client, line by line (14E): "Important to know" (CV-NT6), what she keeps in mind before every
+/// visit. Each dated line shows since when it is true. The sheet ends with the line that says where she reads it again
+/// (`NotePlace.importantToKnow`, CV-NT1), under the new line's field or, with no field open, on its own.
 struct ClientNoteSheet: View {
     @State private var viewModel: ClientNoteViewModel
     let firstName: String
     let formatters: Formatters
     /// The lines as they are now, when the sheet closes after a change.
     let onSaved: () -> Void
-    @State private var asksDiscard = false
     @FocusState private var focused: String?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -37,13 +38,15 @@ struct ClientNoteSheet: View {
                         }
                     }
                     newLine
-                    if viewModel.items.isEmpty {
-                        FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
-                    } else {
+                    if !viewModel.items.isEmpty {
                         Text("clientNote.hint")
                             .font(Typography.footnote)
                             .foregroundStyle(Palette.ink2)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if viewModel.newLine == nil, viewModel.isLoaded {
+                        StatusLine(text: Text(NotePlace.importantToKnow.appearsIn), icon: .lock)
+                            .accessibilityIdentifier("clientNote.appearsIn")
                     }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -53,16 +56,19 @@ struct ClientNoteSheet: View {
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
             .accessibilityIdentifier("clientNote.sheet")
-            .navigationTitle(Text("clientRecord.remember.note"))
+            .navigationTitle(Text("clientProfile.important.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
             ).localized(in: locale)))
-            .toolbar { toolbar }
+            .editorToolbar(
+                Text("clientRecord.fillField.save"), hasChanges: viewModel.isChanged, canSave: viewModel.isLoaded,
+                needsChange: false, isSaving: viewModel.isSaving, hasFailed: viewModel.hasFailed,
+                idPrefix: "clientNote", onSave: save
+            )
             .task { await start() }
         }
         .toastHost(inPresentation: true)
-        .interactiveDismissDisabled(viewModel.isChanged || viewModel.isSaving)
         .onDisappear(perform: onSaved)
     }
 
@@ -123,7 +129,8 @@ struct ClientNoteSheet: View {
             BelloNoteField(
                 title: Text("clientNote.new"),
                 text: Binding(get: { viewModel.newLine ?? "" }, set: { viewModel.newLine = $0 }),
-                prompt: "clientForm.note.prompt", isSensitive: true, identifier: "clientNote.newLine"
+                prompt: "clientForm.note.prompt", isSensitive: true, identifier: "clientNote.newLine",
+                appearsIn: Text(NotePlace.importantToKnow.appearsIn)
             )
             .focused($focused, equals: Self.newLineID)
             .disabled(viewModel.isSaving)
@@ -137,26 +144,6 @@ struct ClientNoteSheet: View {
             .buttonStyle(.belloLink)
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("clientNote.writeAnother")
-        }
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { if viewModel.isChanged { asksDiscard = true } else { dismiss() } }
-                .disabled(viewModel.isSaving)
-                .accessibilityIdentifier("clientNote.cancel")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "clientNote.discard", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            SheetConfirmButton(
-                title: Text(viewModel.hasFailed ? "clientProfile.error.retry" : "clientRecord.fillField.save"),
-                busyTitle: Text("clientRecord.fillField.saving"), isBusy: viewModel.isSaving,
-                isEnabled: viewModel.isLoaded, identifier: "clientNote.save", action: save
-            )
         }
     }
 

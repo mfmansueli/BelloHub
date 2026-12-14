@@ -21,7 +21,7 @@ struct DevicesSection: View {
                     SettingsRow(
                         icon: .iPhone, area: .rest, title: Text("devices.row"),
                         subtitle: devices.devices.isEmpty ? nil : Text(spoken: names, locale: locale),
-                        badge: devices.devices.isEmpty ? nil : Text(verbatim: "\(devices.devices.count)"),
+                        figure: devices.devices.isEmpty ? nil : "\(devices.devices.count)",
                         showsChevron: true
                     )
                 }

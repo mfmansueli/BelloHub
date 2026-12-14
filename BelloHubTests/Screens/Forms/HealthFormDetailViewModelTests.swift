@@ -43,6 +43,32 @@ struct HealthFormDetailViewModelTests {
         #expect(viewModel.host.sending?.formID == nil && viewModel.host.proReason == nil)
     }
 
+    @Test("Fill in here asks who it is for, free without Pro")
+    func fillHere() {
+        let viewModel = makeViewModel()
+        viewModel.fillHere()
+        #expect(viewModel.host.fillsHealthHere && viewModel.host.proReason == nil)
+    }
+
+    @Test("See it as the client does opens her health form's questions, with no earlier answers")
+    func preview() async {
+        let viewModel = makeViewModel()
+        #expect(!viewModel.canPreview)
+        await viewModel.load()
+        #expect(viewModel.canPreview)
+        viewModel.preview(title: "Health form", noneLabel: "None")
+        let form = viewModel.host.tested
+        #expect(form?.title == "Health form" && !(form?.questions.isEmpty ?? true))
+    }
+
+    @Test("Without the vault there is nothing to preview")
+    func noPreviewWithoutVault() async {
+        let viewModel = makeViewModel(health: nil)
+        await viewModel.load()
+        viewModel.preview(title: "Health form", noneLabel: "None")
+        #expect(!viewModel.canPreview && viewModel.host.tested == nil)
+    }
+
     @Test("Questions you ask pushes the topics screen")
     func openQuestions() {
         let viewModel = makeViewModel()

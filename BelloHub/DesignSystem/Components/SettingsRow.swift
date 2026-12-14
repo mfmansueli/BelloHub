@@ -21,6 +21,8 @@ struct SettingsRow: View {
     var status: Text?
     /// A short status under the subtitle ("2 to see"), in the chip that asks for attention. One chip per row.
     var badge: Text?
+    /// A plain count or figure at the row's end, before the chevron ("3" devices): it says how many, it asks nothing.
+    var figure: String?
     var showsChevron = false
     /// A row that deletes: a coral tile, a state and not an area.
     var isDestructive = false
@@ -30,7 +32,9 @@ struct SettingsRow: View {
     /// The shared row (ROW-1). The title and the subtitle grow to every line they need: a long subtitle (the form key)
     /// must never be cut.
     var body: some View {
-        ListRowContent(title: title, accessories: showsChevron ? [.chevron] : []) {
+        ListRowContent(
+            title: title, accessories: (figure.map { [.figure($0)] } ?? []) + (showsChevron ? [.chevron] : [])
+        ) {
             IconTile(icon: icon, area: area, isDestructive: isDestructive)
         } details: {
             if let subtitle { subtitle }
@@ -45,4 +49,5 @@ struct SettingsRow: View {
         .litOutline(isLit)
         .accessibilityElement(children: .combine)
     }
+
 }

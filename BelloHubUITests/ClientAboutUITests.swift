@@ -33,8 +33,10 @@ final class ClientAboutUITests: XCTestCase {
         XCTAssertTrue(field.waitToExist(timeout: 5), "nothing to type in")
         // The sheet is still taking its height when the field appears, so a first tap can be lost.
         app.typeIntoField("Prefere silêncio", identifier: field.identifier)
-        app.tapButton("clientRecord.fillField.save")
-        XCTAssertTrue(app.element("clientRecord.fillField.save").waitToVanish(timeout: 5), "the sheet did not close")
+        app.tapButton("clientRecord.fillField.saveButton")
+        XCTAssertTrue(
+            app.element("clientRecord.fillField.saveButton").waitToVanish(timeout: 5), "the sheet did not close"
+        )
         XCTAssertTrue(app.button(
             prefix: "clientProfile.knowledge.field.", containing: "Prefere silêncio"
         ).waitToExist(timeout: 5), "About does not show the answer")
@@ -57,7 +59,7 @@ final class ClientAboutUITests: XCTestCase {
         XCTAssertTrue(remove.waitToVanish(timeout: 5), "the line is still there")
         app.tapButton("toast.action")
         XCTAssertTrue(remove.waitToExist(timeout: 5), "Undo did not bring it back")
-        app.tapButton("clientNote.cancel")
+        app.tapButton("clientNote.cancelButton")
         XCTAssertTrue(note.waitToExist(timeout: 5))
         XCTAssertTrue(note.label.contains("Leve ardência"), note.label)
     }

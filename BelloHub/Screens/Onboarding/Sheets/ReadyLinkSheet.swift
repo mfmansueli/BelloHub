@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// Change on Ready's link row (D115): the same field as Share your link (`LinkAddressField` with its checker), her
-/// names' suggestions, and one button that uses the address. Nothing changes until she taps it.
+/// Change on Ready's link row (D115, MR-O5): the shared "Your link" sheet (`LinkAddressSheet`, the same as Share your
+/// link's, MR-B7) on a checker of its own, with the sentence that says what the link is for. Nothing changes until she
+/// saves.
 struct ReadyLinkSheet: View {
     @State private var checker: LinkAddressChecker
-    @Environment(\.dismiss) private var dismiss
     let viewModel: OnboardingViewModel
 
     init(viewModel: OnboardingViewModel) {
@@ -18,43 +18,16 @@ struct ReadyLinkSheet: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.md) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    LinkAddressField(
-                        checker: checker, host: BookingLink(slug: "").host,
-                        suggestions: BookingSlug.suggestions(
-                            displayName: viewModel.draft.displayName, businessName: viewModel.draft.businessName
-                        ),
-                        identifierPrefix: "onboarding.linkSheet"
-                    )
-                }
-                .padding(.horizontal, Spacing.gutter)
-            }
-            .padding(.top, Spacing.sm)
-            .padding(.bottom, Spacing.lg)
+        LinkAddressSheet(
+            checker: checker, host: BookingLink(slug: "").host,
+            suggestions: BookingSlug.suggestions(
+                displayName: viewModel.draft.displayName, businessName: viewModel.draft.businessName
+            ),
+            savedSlug: viewModel.readySlug, identifierPrefix: "onboarding.linkSheet",
+            intro: ScreenIntro("onb.ready.linkSheet.subtitle")
+        ) { slug in
+            viewModel.chooseSlug(slug)
+            return true
         }
-        .pinnedHeader {
-            SheetHeader(
-                title: "onb.ready.linkSheet.title", subtitle: "onb.ready.linkSheet.subtitle",
-                closeLabel: "common.cancel", closeIdentifier: "onboarding.linkSheet.closeButton"
-            ) { dismiss() }
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .background(Palette.bg)
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                viewModel.chooseSlug(checker.draft)
-                dismiss()
-            } label: { Text("onb.ready.linkSheet.use") }
-            .buttonStyle(.belloPrimary)
-            .disabled(!checker.isUsable)
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .accessibilityIdentifier("onboarding.linkSheet.useButton")
-        }
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
     }
 }

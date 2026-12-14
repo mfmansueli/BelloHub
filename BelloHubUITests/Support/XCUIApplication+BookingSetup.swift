@@ -13,6 +13,46 @@ extension XCUIApplication {
         launchedForUITests(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
     }
 
+    /// Availability's one Add in the corner (MR-H1, D272), then "New break" (`break`) or "Day off or vacation"
+    /// (`dayOff`). With no room for another break the corner is a plain Add that opens the day off at once.
+    @MainActor
+    func addOnAvailability(_ item: String, file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("availability.addButton", file: file, line: line)
+        let choice = buttons["availability.add.\(item)"]
+        if choice.waitToExist(timeout: 3) { choice.tap() }
+    }
+
+    /// Share your link > "Your link" (MR-B6, MR-B7): opens the sheet, picks the suggested address and saves it in the
+    /// corner; the sheet closes once it is saved.
+    @MainActor
+    func saveSuggestedLink(_ slug: String = "maria-silva", file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("shareLink.addressRow", file: file, line: line)
+        tapButton("shareLink.suggestion.\(slug)", file: file, line: line)
+        // Save waits for the check (a 400 ms pause, then the server): a tap before the answer does nothing.
+        let save = buttons["shareLink.saveButton"]
+        XCTAssertTrue(
+            save.waitToBeEnabled(timeout: 8), "the suggested link never became saveable", file: file, line: line
+        )
+        save.tap()
+        XCTAssertTrue(waitUntilGone(save, timeout: 5), "the link sheet stayed open", file: file, line: line)
+    }
+
+    /// The address row's system search (MR-B9, D115): a few letters, then one of the two fixed addresses of a UI-test
+    /// launch (`UITestAddressSearch`: 0 is "Rua Augusta, 1200", 1 is "Avenida Paulista, 900", both in São Paulo).
+    @MainActor
+    func searchAddress(
+        result: Int = 0, from button: String = "workplace.addressSearchButton",
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        tapButton(button, file: file, line: line)
+        let search = searchFields.firstMatch
+        XCTAssertTrue(search.waitToExist(timeout: 5), "no address search", file: file, line: line)
+        search.tap()
+        search.typeText("Rua")
+        tapButton("addressSearch.result.\(result)", file: file, line: line)
+        XCTAssertTrue(search.waitToVanish(timeout: 5), "the address search stayed open", file: file, line: line)
+    }
+
     /// Opens the More tab and pushes the screen behind `rowIdentifier`.
     @MainActor
     func openSettingsRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {

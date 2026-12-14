@@ -41,14 +41,9 @@ struct WhatsAppPartRow: View {
                     .accessibilityIdentifier("clientWhatsApp.saveError")
             }
             if let number = shownNumber {
-                let name = booking.professionalName
-                Text(spoken: LocalizedStringResource(
-                    "bookingSettings.whatsApp.live",
-                    defaultValue: "Clients see: a “Message \(name) on WhatsApp” button for \(number)."
-                ), locale: locale)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.updatesFrequently)
-                .accessibilityIdentifier("bookingSettings.whatsAppLive")
+                WhatsAppLiveLine(
+                    displayName: booking.displayName, number: number, identifier: "bookingSettings.whatsAppLive"
+                )
             } else {
                 Text("clientWhatsApp.hidden.message").font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("clientWhatsApp.hiddenNotice")

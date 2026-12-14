@@ -46,6 +46,13 @@ extension XCUIElement {
         Self.poll(timeout: timeout) { exists && isEnabled }
     }
 
+    /// Waits until the element exists and is disabled: a corner Save dims again once what it saved is stored (D271).
+    @MainActor
+    @discardableResult
+    func waitToBeDisabled(timeout: TimeInterval) -> Bool {
+        Self.poll(timeout: timeout) { exists && !isEnabled }
+    }
+
     /// Checks `condition` now and then every `pollInterval` until it holds or `timeout` has passed, letting the run
     /// loop turn in between (no `sleep`: the test's own run loop keeps serving XCTest).
     @MainActor

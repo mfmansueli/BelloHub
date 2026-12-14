@@ -189,6 +189,15 @@ struct ShareLinkViewModelTests {
         #expect(rig.model.qrImage != nil && rig.model.texts != nil)
     }
 
+    @Test("Closing the Your link sheet unsaved puts the saved address back in the field (MR-B7)")
+    func resetDraft() async throws {
+        let rig = try await make(slug: "maria-silva")
+        rig.model.updateDraft("maria-studio")
+        rig.model.resetDraft()
+        #expect(rig.model.draft == "maria-silva" && rig.model.isAddressSaved)
+        #expect(rig.model.status == .idle)
+    }
+
     @Test("Without an address there is no QR code and nothing to share")
     func nothingWithoutAddress() async throws {
         let rig = try await make()

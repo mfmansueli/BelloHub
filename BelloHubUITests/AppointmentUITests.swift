@@ -67,7 +67,7 @@ final class AppointmentUITests: XCTestCase {
         app.scrollToAndTap("appointment.healthLink")
         XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
         app.addDocument("clientRecord.documents.addConsent")
-        XCTAssertTrue(app.buttons["consent.closeButton"].waitToExist(timeout: 10), "the consent form did not open")
+        XCTAssertTrue(app.buttons["consent.cancelButton"].waitToExist(timeout: 10), "the consent form did not open")
     }
 
     /// D62-7 (WORK-07): a booked visit is edited from its detail; her private note shows on it.

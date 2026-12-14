@@ -5,8 +5,16 @@
 
 import Foundation
 
-/// One row of "About" a client (D161 A1): the question and what it says, or the step that fills it. Pure.
+/// One row of "About" a client (D161 A1): the question and what it says, or the step that fills it, and the group it
+/// stands in (CV-SO1, MR-O10). Pure.
 struct AboutClientRow: Identifiable {
+    /// "Important to know" (allergies, sensitivities, the note and the fields she marked for it) above "What to
+    /// remember" (preferences, recurring requests, her other fields).
+    enum Group {
+        case important
+        case remember
+    }
+
     /// What a tap opens.
     enum Target {
         case list(KnowledgeSection)
@@ -37,6 +45,7 @@ struct AboutClientRow: Identifiable {
     /// Since when, for an answer kept from a form.
     var source: String?
     var isOff = false
+    var group: Group = .remember
 
     /// Nothing to show yet: the row waits in "Add".
     var isEmpty: Bool {
@@ -77,6 +86,11 @@ extension AboutClientRow {
         rows.filter { !$0.isEmpty || $0.isHighlighted(highlighted) }
     }
 
+    /// The shown rows in their two groups, each in the order of `rows`.
+    static func grouped(_ shown: [AboutClientRow]) -> (important: [AboutClientRow], remember: [AboutClientRow]) {
+        (shown.filter { $0.group == .important }, shown.filter { $0.group == .remember })
+    }
+
     /// What "Add" offers.
     static func missing(_ rows: [AboutClientRow]) -> [AboutClientRow] {
         rows.filter(\.isEmpty)
@@ -88,7 +102,8 @@ extension AboutClientRow {
             ? .alert(entries.formatted(.list(type: .and, width: .narrow).locale(locale))) : .chips(entries)
         return AboutClientRow(
             id: section.rawValue, label: section.titleResource.resolved(in: locale),
-            value: entries.isEmpty ? add(locale) : filled, target: .list(section)
+            value: entries.isEmpty ? add(locale) : filled, target: .list(section),
+            group: section == .allergies || section == .sensitivities ? .important : .remember
         )
     }
 
@@ -102,7 +117,7 @@ extension AboutClientRow {
         }
         return AboutClientRow(
             id: "note", label: LocalizedStringResource("clientRecord.remember.note").resolved(in: locale),
-            value: lines.isEmpty ? add(locale) : .lines(lines), target: .note
+            value: lines.isEmpty ? add(locale) : .lines(lines), target: .note, group: .important
         )
     }
 
@@ -112,14 +127,21 @@ extension AboutClientRow {
         let id = "field.\(field.key)"
         guard let entry = field.entry else {
             let fill = LocalizedStringResource("clientRecord.remember.fill").resolved(in: locale)
-            return AboutClientRow(id: id, label: field.name, value: .step(fill), target: .field(field))
+            return AboutClientRow(
+                id: id, label: field.name, value: .step(fill), target: .field(field), group: group(of: field)
+            )
         }
         let text = RecordEntryText.text(entry, formatters: formatters, locale: locale)
         return AboutClientRow(
             id: id, label: field.name, value: .lines([Line(id: id, text: text)]), target: .field(field),
             source: source.map { RememberedLine.sinceAnswer(formatters.shortDate($0)).resolved(in: locale) },
-            isOff: field.switchedOff != nil
+            isOff: field.switchedOff != nil, group: group(of: field)
         )
+    }
+
+    /// A field she marked "In Important to know" stands there; the others under "What to remember".
+    private static func group(of field: ClientFieldRows.Row) -> Group {
+        (field.setting ?? field.switchedOff)?.showsInImportant == true ? .important : .remember
     }
 
     private static func add(_ locale: Locale) -> Value {

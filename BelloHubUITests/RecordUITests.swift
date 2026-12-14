@@ -63,8 +63,8 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(discardField.waitToVanish(timeout: 5))
 
         app.typeIntoNote(" Typed again.", identifier: "recordHistory.correction.newValueField")
-        app.tapButton("changeConfirm.close")
-        let discard = app.buttons["changeConfirm.discard"].firstMatch
+        app.tapButton("recordHistory.correction.cancelButton")
+        let discard = app.buttons["recordHistory.correction.discardButton"].firstMatch
         XCTAssertTrue(discard.waitToExist(timeout: 5), "Close dropped the text without asking")
         discard.tap()
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))

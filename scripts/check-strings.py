@@ -378,7 +378,7 @@ LANG65_KEYS = r"^(" + "|".join(re.escape(key) for key in (
 
 # LANG-65: every "Shows in" line (docs/07 §4.33).
 SHOWS_IN_KEYS = (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.showsIn$|(keepOnRecord|healthAnswer\.note|"
-                 r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$)")
+                 r"clientProfile\.important|recordHistory\.correction|sessionPlan\.note)\.live$|incident\.live(\.visit)?$)")
 
 # LANG-65: every key that names her tags (glossary tag).
 TAG_KEYS = r"^((onb\.)?tags\.|clientForm\.tags|more\.row\.tags|toast\.(tags|clients\.tagFailed)|clientPicker\.search$|export\.(csv\.tags|include\.clients\.subtitle)$)"
@@ -556,6 +556,9 @@ KEY_RULES = [
     (TAG_KEYS, ("id",), r"(?i)\btag\b", False, "LANG-65 id: a tag is label (glossary tag)"),
     (SHOWS_IN_KEYS, ("hi",), r"^इनमें दिखता है", True, "LANG-65 hi: every Shows in line opens with इनमें दिखता है"),
     (SHOWS_IN_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-65 fr: a no-break space (U+00A0) before : and inside « » (LANG-38)"),
+    # LANG-67 (docs/07 §4.35): the strongest reaction chip is her own everyday word, never a clinical grade.
+    (r"^incident\.severity\.severe$", ("pt-BR", "pt-PT", "es-MX", "es", "it", "fr", "de", "hi"),
+     r"(?i)grave|sévère|schwer|गंभीर", False, "LANG-67: the strongest reaction chip is Forte / Fuerte / Stark / तेज़"),
     (r"^reschedule\.(title|done\.title|error\.save)$", ("tr",), r"(?i)ertel", False,
      "LANG-65 tr: a visit moved is taşındı (it can move earlier); ertelemek is to postpone"),
     (r"^clientRecord\.documents\.remind$", ("it",), r"^Sollecita$", True,

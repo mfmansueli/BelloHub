@@ -113,6 +113,11 @@ final class ShareLinkViewModel {
         refreshQR()
     }
 
+    /// Back to the saved address once the "Your link" sheet closes, so what she typed and did not save goes with it.
+    func resetDraft() {
+        checker.show(editor.setup.slug ?? "")
+    }
+
     /// Called as she types: cleans the text, and checks it after a short pause.
     func updateDraft(_ raw: String) {
         checker.update(raw)

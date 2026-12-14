@@ -199,21 +199,19 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("account.deleteButton")
             app.tapButton("deleteAccount.exportButton")
         },
-        SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.dateSwitch") { app in
+        SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.backOn.date") { app in
             app.openSettingsRow("more.bookingPageRow")
             app.flipSwitch(
-                "bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"]
+                "bookingSettings.acceptingSwitch", opens: app.buttons["bookingSettings.pauseSheet.backOn.date"]
             )
         },
         SheetSurfaceVisit(name: "break-editor", kind: .sheet, ready: "availability.breakSheet.nameField") { app in
             app.openSettingsRow("more.availabilityRow")
-            _ = app.scrollUntilExists(app.buttons["availability.addBreakButton"])
-            app.tapButton("availability.addBreakButton")
+            app.addOnAvailability("break")
         },
         SheetSurfaceVisit(name: "day-off-editor", kind: .sheet, ready: "availability.dayOffSheet.saveButton") { app in
             app.openSettingsRow("more.availabilityRow")
-            _ = app.scrollUntilExists(app.buttons["availability.addDayOffButton"])
-            app.tapButton("availability.addDayOffButton")
+            app.addOnAvailability("dayOff")
         }
     ]
 
@@ -327,7 +325,7 @@ extension SheetSurfaceAuditUITests {
 
     static let otherSheets: [SheetSurfaceVisit] = nestedSheets + [
         SheetSurfaceVisit(
-            name: "ready-link", kind: .sheet, arguments: [], ready: "onboarding.linkSheet.closeButton"
+            name: "ready-link", kind: .sheet, arguments: [], ready: "onboarding.linkSheet.cancelButton"
         ) { app in
             app.createAccount()
             app.completeSetup()

@@ -66,6 +66,9 @@ struct BookingReadinessSection<Extras: View>: View {
         ReadinessChecklist(
             readiness: viewModel.readiness,
             values: ReadinessChecklist.Values(
+                name: ReadinessChecklist.shownName(
+                    displayName: viewModel.displayName, businessName: viewModel.businessName
+                ),
                 link: viewModel.link?.display, linkCheck: viewModel.hasConfiguredLink ? .available : .unknown,
                 setup: viewModel.setup, services: viewModel.servicesReadiness, hours: hoursSummary
             ),

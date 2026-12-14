@@ -25,10 +25,10 @@ extension PrototypeShotsUITests {
                 return screen.miss("MA-07: no accepting switch")
             }
             screen.flip(
-                "bookingSettings.acceptingSwitch", opens: screen.app.switches["bookingSettings.pauseSheet.dateSwitch"]
+                "bookingSettings.acceptingSwitch", opens: screen.app.buttons["bookingSettings.pauseSheet.backOn.date"]
             )
-            screen.shot("MA-07", "bookingSettings.pauseSheet.dateSwitch")
-            screen.tap("bookingSettings.pauseSheet.confirmButton")
+            screen.shot("MA-07", "bookingSettings.pauseSheet.backOn.date")
+            screen.tap("bookingSettings.pauseSheet.saveButton")
             screen.shot("MA-08", "bookingSettings.resumeButton")
         }
     }
@@ -37,9 +37,10 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.bookingPageRow")
             screen.tap("bookingSettings.chooseAddressButton")
+            screen.tap("shareLink.addressRow")
             screen.shot("MA-09", "shareLink.suggestion.maria-silva")
             screen.tap("shareLink.suggestion.maria-silva")
-            screen.tap("shareLink.saveAddressButton")
+            screen.tap("shareLink.saveButton")
             screen.shot("MA-10", "shareLink.notOnline")
             screen.tap("shareLink.goOnlineButton")
             screen.shot("MA-11", "shareLink.online")
@@ -58,11 +59,10 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             openLink(screen)
             screen.tap("shareLink.goOnlineButton")
-            guard screen.waits("shareLink.online"), screen.app.textFields["shareLink.addressField"].exists else {
-                return screen.miss("MA-15: not online")
-            }
+            guard screen.waits("shareLink.online") else { return screen.miss("MA-15: not online") }
+            screen.tap("shareLink.addressRow")
             screen.app.replaceText(inField: "shareLink.addressField", with: "maria-silva-studio")
-            screen.tap("shareLink.saveAddressButton")
+            screen.tap("shareLink.saveButton")
             screen.shot("MA-15", "shareLink.changeConfirmButton")
         }
     }
@@ -77,13 +77,6 @@ extension PrototypeShotsUITests {
             screen.tap("workplace.mode.both")
             screen.tap("workplace.addressSearchButton")
             screen.shot("MA-18", screen.app.searchFields.firstMatch, named: "the address search")
-        }
-        walk(Self.more) { screen in
-            screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.requirements.placeRow")
-            screen.waits("workplace.mode.studio")
-            screen.tap("workplace.countryPicker")
-            screen.shot("MA-90", screen.app.collectionViews.firstMatch, named: "countries")
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
@@ -161,7 +154,8 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
             screen.shot("MA-30", prefix: "availability.day.")
-            screen.tap("availability.addDayOffButton")
+            screen.tap("availability.addButton")
+            screen.tap("availability.add.dayOff")
             screen.shot("MA-34", "availability.dayOffSheet.saveButton")
             screen.peek("MA-104", "availability.dayOffSheet.kindPicker")
         }
@@ -178,7 +172,8 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
-            screen.tap("availability.addBreakButton")
+            screen.tap("availability.addButton")
+            screen.tap("availability.add.break")
             screen.shot("MA-33", "availability.breakSheet.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-103", "availability.breakSheet.appliesPicker")
@@ -213,8 +208,9 @@ extension PrototypeShotsUITests {
     private func openLink(_ screen: PrototypeWalk) {
         screen.settings("more.bookingPageRow")
         screen.tap("bookingSettings.chooseAddressButton")
+        screen.tap("shareLink.addressRow")
         screen.tap("shareLink.suggestion.maria-silva")
-        screen.tap("shareLink.saveAddressButton")
+        screen.tap("shareLink.saveButton")
     }
 
     /// Tomorrow's weekday (1 = Sunday) in the seeded business time zone, as AvailabilityUITests counts it.

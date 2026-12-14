@@ -18,6 +18,8 @@ protocol RecordCorrecting: AnyObject, Observable {
     /// Why the draft cannot be saved as it stands now; Save waits and the sheet says it.
     var draftProblem: RecordEditRules.Problem? { get }
     var editableFields: [RecordEditableField] { get }
+    /// Whose record it is: the sheet stands on her mist.
+    var clientID: UUID? { get }
     var isWorking: Bool { get }
     var actionErrorMessage: String? { get }
 

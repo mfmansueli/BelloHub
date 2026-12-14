@@ -16,7 +16,6 @@ struct ClientFieldFillSheet: View {
     @State private var value: String
     @State private var isSaving = false
     @State private var hasFailed = false
-    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -54,27 +53,9 @@ struct ClientFieldFillSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("clientRecord.fillField.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
-        }
-        .interactiveDismissDisabled(isChanged || isSaving)
-    }
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel) { if isChanged { asksDiscard = true } else { dismiss() } }
-                .disabled(isSaving)
-                .accessibilityIdentifier("clientRecord.fillField.cancel")
-                .keyboardShortcut(.cancelAction)
-                .discardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "clientRecord.fillField.discard", onDiscard: { dismiss() }
-                )
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            SheetConfirmButton(
-                title: Text("clientRecord.fillField.save"),
-                busyTitle: Text("clientRecord.fillField.saving"), isBusy: isSaving,
-                identifier: "clientRecord.fillField.save", action: save
+            .editorToolbar(
+                Text("clientRecord.fillField.save"), hasChanges: isChanged, needsChange: false, isSaving: isSaving,
+                hasFailed: hasFailed, idPrefix: "clientRecord.fillField", onSave: save
             )
         }
     }
