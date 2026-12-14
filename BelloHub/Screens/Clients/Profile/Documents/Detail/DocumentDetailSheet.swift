@@ -31,7 +31,7 @@ struct DocumentDetailSheet: View {
                         }
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("documentDetail.open")
-                        .fullScreenCover(isPresented: $isViewing) {
+                        .belloFullScreenCover(isPresented: $isViewing) {
                             DocumentViewer(document: document, title: title)
                         }
                     }
