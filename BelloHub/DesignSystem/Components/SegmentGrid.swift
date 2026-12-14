@@ -107,7 +107,9 @@ struct SegmentGrid<Value: Hashable>: View {
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: Self.trackHeight - 2 * Self.thumbInset)
+            // The whole height the row gives every cell, so a chosen option of one line beside one of two keeps the
+            // thumb as tall as the track (FD-45: "Sobre a cliente" beside "Depois do / atendimento").
+            .frame(maxWidth: .infinity, minHeight: Self.trackHeight - 2 * Self.thumbInset, maxHeight: .infinity)
             .background { if selected { thumb.matchedGeometryEffect(id: Self.thumbID, in: track) } }
             .padding(.vertical, reach + Self.thumbInset)
             .contentShape(Rectangle())
