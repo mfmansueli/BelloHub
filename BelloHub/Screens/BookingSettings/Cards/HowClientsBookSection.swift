@@ -108,20 +108,14 @@ struct HowClientsBookSection: View {
 
     // MARK: - Rules
 
+    /// A menu like the notice rows ("Up to 1", MR-BB5, FD-30): three choices read faster than a stepper.
     private var guestsRow: some View {
-        StepperRow(
-            value: Binding(get: { viewModel.setup.page.maxGuests }, set: viewModel.setMaxGuests),
-            range: BookingPageSettings.guestRange, identifier: "bookingSettings.guestsStepper",
-            spokenValue: Text(guestsValue)
-        ) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("bookingSettings.guests.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("bookingSettings.guests.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
-                Text(guestsValue).font(Typography.metaStrong).foregroundStyle(Palette.ink)
-            }
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        MenuPickerRow(
+            title: "bookingSettings.guests.title",
+            selection: Binding(get: { viewModel.setup.page.maxGuests }, set: viewModel.setMaxGuests),
+            options: Array(BookingPageSettings.guestRange),
+            label: guestsLabel, identifier: "bookingSettings.guestsPicker", hint: "bookingSettings.guests.subtitle"
+        )
     }
 
     private var noticeRow: some View {
@@ -174,8 +168,7 @@ struct HowClientsBookSection: View {
         String(localized: LocalizedStringResource(key, locale: locale))
     }
 
-    private var guestsValue: String {
-        let guests = viewModel.setup.page.maxGuests
+    private func guestsLabel(_ guests: Int) -> String {
         guard guests > 0 else { return text("bookingSettings.guests.none") }
         return LocalizedStringResource("bookingSettings.guests.value", defaultValue: "Up to \(guests)")
             .resolved(in: locale)
