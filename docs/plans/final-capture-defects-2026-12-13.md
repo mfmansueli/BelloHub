@@ -23,15 +23,15 @@ CV-CL3), locked rows (MR-C4, MR-C5), the native ⋯ menu (FC-16), capsule button
 aqui), "Levar para o atendimento" on one line at the largest text (CV-DT8), the note sheet (FC-78). Tracks S and A's own
 screens (MA-*, W5-*, K*, services) are not in this run, so their rows were not re-checked here.
 
-**W9 closing capture, late walks (2026-12-14 22:21 to 22:42; compared 2026-12-15).** testCanvasVisit (RA-*) and
+**W9 closing capture, late walks (2026-12-14 21:53 to 22:42; compared 2026-12-15).** testCanvasVisit (RA-*) and
 testTrackC1Boards (CV-DO1 to DO8, CV-RE1 to RE4, CV-SO3, CV-SO4) finished after the first comparison. FD-54 verified
 (CV-RE1, CV-RE3: the attention card; underlined link and red-tinted value left). Re-confirmed on these walks: FD-13
 (CV-DO4), FD-20 (CV-DO1, CV-DO3), FD-25 (CV-DO5, CV-DO6), FD-26 (CV-SO4), FD-50 (RA-04), FD-52 (CV-SO3: the live line now
 pictured, alone; its ⚠ draws as the emoji and the value is not red), FD-53 (CV-DO3, CV-RE4), FD-63 (RA-29), FD-65
 (CV-DO6: a test with a result now pictured; chip, Onde row and footnote left). New FD-71 (low, RA-28: no period between
-the missing list and "Preencha…") and FD-72 (low, CV-RE4: no back chevron); both pre-existing. No W9 regression: every
-difference here is the same in the w76 recap (CV-DO1, CV-DO7, CV-RE1 to RE4, CV-SO3, RA-28) apart from the intended
-changes. Track S's shared parts on these walks: EmptyState art (CV-DO3, CV-RE4, RA-07, RA-10), editorToolbar ✕ with
+the missing list and "Preencha…") and FD-72 (low, CV-RE4: "Tentar de novo" big, board a capsule); both pre-existing. No W9 regression: every
+difference here is the same in the w76 recap (CV-DO1, CV-DO7, CV-RE1 to RE4, CV-SO3, RA-01, RA-28, RA-29, RA-31) apart
+from the intended changes (RA-01 and RA-29: Enviar / Preencher aqui now small and side by side, FD-37, FD-63). Track S's shared parts on these walks: EmptyState art (CV-DO3, CV-RE4, RA-07, RA-10), editorToolbar ✕ with
 Salvar dimmed then live (RA-25, RA-34, CV-SO3, CV-SO4, CV-RE3), BeforeVisitCareCard / HealthFormNotice (RA-29). These two
 walks picture no screen of track A (MA-*, W5-*, K*, services) and no AD-07, so FD-34 still has no picture. Newly
 pictured boards with no row, all low and the same before W9: CV-DO7 (the signed PDF fills the sheet edge to edge; board:
@@ -312,7 +312,7 @@ Counts: 14 high, 16 medium, 40 low.
 | FD-69 | CV-HI1 | Client › History | Every History line is the same height, whatever it holds: 146 pt each in FC-01.tree.json (visit A003 582 to 728, visit A002 728 to 874, booking A004 874 to 1020). A short line leaves about 75 pt empty under it (under Lash lift's "Continuar"; between Brow design's "Atendimento sem registro" and "Registrar"); a tall one runs into the next (Hydrating facial's photo ends at 886, under Brow design's title; the "Novembro" header is drawn over Deep cleansing's photos and "1 reação registrada", long/FC-01/1 and long/FC-01/2). The board draws each line as tall as what it says. The booking line has it too, so it is the shared line, not FD-38's change; no cause looked for, and no earlier FC-01 in this worktree tells whether it predates W9 | medium | BelloHub/Screens/Clients/Profile/History/ (RecordTimelineSection, RecordTimelineRow), BelloHub/DesignSystem/Components/TimelineRow.swift | open: found in the W9 closing capture (build/w9-final/ptBR-dark, FC-01, FC-41, FC-16, long/FC-01/1, long/FC-01/2) **Pre-existing (checked 2026-12-14):** the main capture before W9 (w76 recap long/FC-01/1.png) shows the same fixed heights and the month header over the photos; not a W9 regression; next wave |
 | FD-70 | MR-O10 | Client › About | The quiet link "Ajustar o que anotar" has no pencil and sits at the leading edge (board: a pencil and the words, centered under the list); the Register line's link (FD-50) already has the pencil and is centered, so the two doors to What to record look different. Words per FD-57 | low | BelloHub/Screens/Clients/Profile/Info/ (clientRecord.editWhatToRecord) | open: found in the W9 closing capture (build/w9-final/ptBR-dark, MR-O10 under the empty state, and FC-77 / FC-79 under a filled "O que lembrar": the same leading link, 147 pt wide at x 24, no pencil) |
 | FD-71 | CV-DU1 (state: missing fields) | Register visit, missing fields | The amber line reads "Falta preencher: Anamnese do dia e Condição da pele Preencha para finalizar. Seu rascunho está salvo.": no period between the list and "Preencha", so two sentences run together | low | BelloHub/Screens/Treatment/Steps/VisitFormStepView.swift (missingNotice joins visitForm.missing.title and visitForm.required.missing with a space; the title has no closing period) | open: found in the W9 closing capture (build/w9-final/ptBR-dark, RA-28); pre-existing (w76 recap RA-28 reads the same); words, for the copywriter or the join |
-| FD-72 | CV-RE4 | Health form answer that did not open | The error page has no back chevron in the bar (title "Formulário de saúde" alone) and no tab bar; the board keeps the back chevron. Also the board's "Tentar de novo" is a small capsule (EmptyState primary action draws the big orange one) and the title reads "Não deu para abrir as respostas" (board "… esta resposta") | low | BelloHub/Screens/Health/Answer/HealthAnswerPage.swift (error state) | open: found in the W9 closing capture (build/w9-final/ptBR-dark, CV-RE4); pre-existing (w76 recap CV-RE4 the same, with the old icon art); cause not looked for: check whether the walk's presentation hides the bar or the page drops its back button |
+| FD-72 | CV-RE4 | Health form answer that did not open | "Tentar de novo" is the big full-width orange button (EmptyState's primary action); the board draws a small capsule under the text | low | BelloHub/Screens/Health/Answer/HealthAnswerPage.swift (error state's EmptyState action) | open: found in the W9 closing capture (build/w9-final/ptBR-dark, CV-RE4); pre-existing (w76 recap CV-RE4 the same, with the old icon art). The missing back chevron and tab bar in the picture are the walk's: it opens the page as the root through `-uiRoute healthAnswer` (see Not captured) |
 
 ## Intended (already decided; not defects)
 
@@ -345,6 +345,8 @@ Counts: 14 high, 16 medium, 40 low.
 - MR-M5 link row: the seed has no link, so Quick access shows the full "Escolha seu link" card instead of the canvas's "Seu link · Copiar" row; not comparable.
 - MR-S1, MR-S2 (products) and MR-T1 live state: walk misses "no fieldEditor.products.addButton", "no productEditor.nameField", "no credentials.live" (the seed's template has no products field reachable at that index).
 - CV-CL3 (New client: missing name, save failed), MR-C16 (a new word saved to suggestions): states the walks do not reach.
+- CV-RE4 back chevron and tab bar: the walk opens the answer page as the root (`-uiRoute healthAnswer`), so neither shows.
+  MR-C16 (a new word saved to suggestions) on the visit walk: "RA-26: no new field in the form".
 - CV-DO5 editor sheet (the walk opens the detail, not the editor); CV-RE1 "Mudou desde a última vez" and "Sua parte" (no earlier answer in the seed); CV-EN1 "Respostas para revisar" (no unread answer in the seed).
 - Forms canvas, replaced by the canvas itself (a newer board says it left): F3a, A26, I5, I6, F9a, F9g, F2a, I1, F2b (F3c "Substitui F3a, A26, I5 e I6"; F9b "F9a saiu"; F9f "F9g saiu"; A20a "F2a saiu"; F1-ia "Substitui I1"; F2b: Novo consentimento opens the consent editor directly, F5a).
 - Forms canvas, system screens a walk cannot draw: A21a (the iPhone's document scanner), A27 (the lock-screen notification).
