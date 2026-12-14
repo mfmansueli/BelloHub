@@ -94,6 +94,8 @@ final class BookingSetupAuditUITests: XCTestCase {
         app.tapButton("availability.hoursSheet.addButton")
         try audit(app, "\(tag) hours sheet with two stretches")
         app.tapButton("availability.hoursSheet.cancelButton")
+        // The second stretch is a change: Cancel asks before dropping it (D271).
+        app.tapButton("availability.hoursSheet.discardButton")
 
         // The rest of the list, then the corner Add (MR-H1): a new break, then a day off.
         let buffer = app.buttons["availability.bufferPicker"]
