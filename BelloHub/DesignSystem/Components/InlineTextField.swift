@@ -32,6 +32,8 @@ struct InlineTextField: View {
     /// The keyboard opens in it as soon as it shows (a new form's name, D188 B1).
     var startsFocused = false
     @FocusState private var isFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.typographyLegibilityWeight) private var legibilityWeight
 
     var body: some View {
         Group {
@@ -50,6 +52,10 @@ struct InlineTextField: View {
         ) { label }
             .wrappingPrompt(prompt, isShown: text.isEmpty)
             .font(font)
+            // The first line's baseline, said outright: the drawn prompt over the system field gave none a row could
+            // use, so a title beside it on the first text baseline ("How to get there") sat a line above a prompt of
+            // two lines (FD-68). The prompt and the typed words both start at the top.
+            .alignmentGuide(.firstTextBaseline) { $0[.top] + firstBaseline }
             .foregroundStyle(Palette.ink)
             .multilineTextAlignment(.leading)
             .submitLabel(axis == .vertical ? .return : onSubmit == nil ? .done : .next)
@@ -59,6 +65,11 @@ struct InlineTextField: View {
             // A vertical text field does not read its label closure.
             .accessibilityLabel(label)
             .accessibilityIdentifier(identifier ?? "")
+    }
+
+    /// How far below the top the first line's baseline sits in `font` at her text size.
+    private var firstBaseline: CGFloat {
+        font.uiFont(at: dynamicTypeSize, legibilityWeight: legibilityWeight).ascender
     }
 
     private var oneParagraph: Binding<String> {
