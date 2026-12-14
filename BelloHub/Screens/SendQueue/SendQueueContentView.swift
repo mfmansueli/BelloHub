@@ -17,7 +17,6 @@ struct SendQueueContentView: View {
     @State private var formLinkItem: SendQueueItem?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
-    @Environment(NotificationSettingsService.self) private var notifications: NotificationSettingsService?
 
     init(viewModel: SendQueueViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -92,24 +91,8 @@ struct SendQueueContentView: View {
     }
 
     /// The door to the settings of the queue: the kinds, their times and the notice (D176).
-    @ViewBuilder
     private var whenToSuggest: some View {
-        if let notifications {
-            let prefs = notifications.prefs
-            let time = formatters.time(minutes: prefs.reminderTimeMinutes)
-            ListCard(dividerInset: 72) {
-                NavigationLink { SendQueueSettingsView() } label: {
-                    LinkedSettingRow(
-                        icon: .send, area: .messages, title: Text("sendQueue.door.whenToSuggest"),
-                        value: Text(verbatim: SendQueueDoorText.value(prefs, reminderTime: time, locale: locale))
-                    )
-                }
-                .buttonStyle(.belloRow)
-                .accessibilityIdentifier("sendQueue.whenToSuggest")
-            }
-            .environment(\.isOnMist, false)
-            .padding(.top, Spacing.section)
-        }
+        SendQueueDoor(formatters: formatters).padding(.top, Spacing.section)
     }
 
     @ViewBuilder

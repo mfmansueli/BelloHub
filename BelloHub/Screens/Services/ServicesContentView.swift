@@ -30,6 +30,8 @@ struct ServicesContentView: View {
     @State private var asksCategoryName = false
     /// "Set prices" of the invitation (L3): every missing value on one screen (`SetPricesView`, V1).
     @State private var showsSetPrices = false
+    /// Her prices were saved from the invitation: it stays on this visit without its button (V4, FD-60).
+    @State private var pricesSaved = false
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let profile: ProfileService
@@ -63,7 +65,12 @@ struct ServicesContentView: View {
                 async let extras: Void = addOns.loadAsync()
                 _ = await (services, extras)
             }
-            .belloSheet(isPresented: $showsSetPrices) { SetPricesView { viewModel.load() } }
+            .belloSheet(isPresented: $showsSetPrices) {
+                SetPricesView {
+                    pricesSaved = true
+                    viewModel.load()
+                }
+            }
             .belloSheet(item: $editor) { mode in
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
@@ -105,9 +112,9 @@ struct ServicesContentView: View {
     private var list: some View {
         List {
             notices
-            if ServicesListRules.showsInvitation(viewModel.services), !isSearching, !editMode.isEditing {
+            if showsInvitation || pricesSaved, !isSearching, !editMode.isEditing {
                 Section {
-                    ServicesInvitationCard(onSetPrices: setPrices)
+                    ServicesInvitationCard(onSetPrices: setPricesAction)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }
@@ -286,5 +293,18 @@ struct ServicesContentView: View {
     private var formatters: Formatters {
         let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Invitation
+
+// Kept outside the struct's body so it stays within the type length rule.
+extension ServicesContentView {
+    private var showsInvitation: Bool { ServicesListRules.showsInvitation(viewModel.services) }
+
+    /// The invitation's button while prices are missing; none once they were saved (V4).
+    private var setPricesAction: (() -> Void)? {
+        guard showsInvitation else { return nil }
+        return { setPrices() }
     }
 }

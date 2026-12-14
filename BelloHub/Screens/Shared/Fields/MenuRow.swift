@@ -27,13 +27,20 @@ struct MenuRow<Selection: Hashable, Options: View>: View {
     var titleFont = Typography.bodyStrong
     var titleColor = Palette.ink
     var minHeight: CGFloat = 56
+    /// Off for choices that need a short line under their words: a picker's option keeps one line in the system
+    /// menu, so the caller passes toggles whose two texts become the item's title and subtitle (services E2, FD-58).
+    var wrapsInPicker = true
     @ViewBuilder var options: Options
 
     @Environment(\.locale) private var locale
 
     var body: some View {
         Menu {
-            Picker(selection: $selection) { options } label: { Text(title.localized(in: locale)) }
+            if wrapsInPicker {
+                Picker(selection: $selection) { options } label: { Text(title.localized(in: locale)) }
+            } else {
+                options
+            }
         } label: {
             HStack(spacing: Spacing.row) {
                 // Each part reads without " · " or isolate marks too: the row's own label is joined from them, but

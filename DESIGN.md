@@ -1620,6 +1620,32 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   on (a `DatePicker` `sendQueueSettings.time.<kind>`, or a `MenuRow` of hours `sendQueueSettings.hours.<kind>`), and the
   fixed rule in the footer.
 
+### W9 track A: booking page, account, services and devices (FD-19 to FD-60, 2026-12-14)
+
+The final canvas pass left these differences open (docs/plans/final-capture-defects-2026-12-13.md); each now follows
+its newest approved board.
+- Booking page (MR-BB1 to BB7, B2): the link card says the status and a quiet accent "See what's missing" above the
+  address (`HeroPalette.accent`, measured on the hero's orange glow at its peak; the hero link style uses it). The
+  thumbnail is drawn on the page's own paper, in the light tokens whatever her appearance, under its address bar
+  (lock and address); each block of the page is a white card with a pencil in its corner; WhatsApp is the page's
+  outlined button. "On your page": the name row reads "Maria Silva · Studio Bella" with "In Account" under it; the photo
+  row has its clients tile and her avatar before the switch (`ToggleRow.accessory`). Guests per booking is a menu
+  ("Up to 1") like the notice rows. The sample times of What clients see are neutral chips (ink on sunken).
+- Account (MR-A1): name, business name and @ are label · value rows of one card, edited in place (`LabeledValueRow`
+  with a trailing text field); a field's error is one line under the card. The booking link row has Copy with its icon.
+- Language and region (MR-A3): the pushed list of page languages has its own short title.
+- Alerts (MR-G3): "To send" ends with the "When to suggest" door, the same `SendQueueDoor` as the full queue.
+- Services (E2, V4): each price display choice has its short line under it in the system menu; after saving prices from
+  the invitation, the card stays on that visit without its button.
+- New appointment, booked (CV-NA5): "Not now" is a plain link; "Edit text" has its pencil.
+- Privacy and security (K15, D358): Devices in the agenda blue, Recovery key in the forms pink.
+- Devices (K4, K8, K10, K11, K17, K20, K22): the number to compare sits in its card (`ApprovalNumberCard`) on both
+  iPhones; the new iPhone shows the two-iPhones picture (`TwoPhonesPicture`) over a centered title and a spinner on the
+  waiting line. Refused: the shield in a coral circle, centered words, the note in a sunken card. The key offer: the key
+  tile in the forms pink beside the round glass X, its three points as sage checks in one card (`KeyPointsCard`), the
+  key on Save. Device detail: the iPhone in an agenda circle over a centered name, Find My on a messages tile. No key:
+  what stays as sage checks and what stays sealed as amber marks, each in one card; "Look again" has its arrow.
+
 ### Changes from the prototype (S8 inbox: 2.9, 2.10, 2.11)
 
 - **Entry**: the three screens are pushed from rows at the top of Alerts ("Waiting for your answer"): one row per

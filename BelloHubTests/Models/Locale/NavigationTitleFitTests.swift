@@ -74,7 +74,8 @@ struct NavigationTitleFitTests {
         "optionAdd.chip", "waitlist.chooseTime.title", "weekGlance.title", "products.title", "waitlist.title",
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "iPhoneCalendar.title", "team.title", "availability.title", "shareLink.title", "account.title",
-        "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
+        "languageRegion.title", "languageRegion.pageLanguages.listTitle", "services.title", "addOns.title",
+        "recordField.screen.title", "home.toSort.title",
         "clientRecord.fillField.title", "clientProfile.important.title",
         "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]

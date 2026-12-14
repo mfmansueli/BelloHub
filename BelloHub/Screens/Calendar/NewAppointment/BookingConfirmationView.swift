@@ -93,7 +93,10 @@ struct BookingConfirmationView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("newAppointment.booked.messagePreview")
                 }
-                Button { editedText = messageText } label: { Text("newAppointment.message.editText") }
+                // The pencil says the bubble's words change here (CV-NA5, FD-34).
+                Button { editedText = messageText } label: {
+                    Label { Text("newAppointment.message.editText") } icon: { Image(icon: .pencil) }
+                }
                     .buttonStyle(.belloLink)
                     .accessibilityIdentifier("newAppointment.booked.editTextButton")
             }
@@ -141,7 +144,8 @@ struct BookingConfirmationView: View {
 
     // MARK: - Bottom bar
 
-    /// The task's one button (CV-R1): send, or share when no chat can open; "Not now" closes without sending.
+    /// The task's one button (CV-R1): send, or share when no chat can open; "Not now", a plain link under it (CV-NA5,
+    /// FD-34), closes without sending.
     private var bottomBar: some View {
         FloatingDock {
             VStack(spacing: Spacing.sm) {
@@ -157,7 +161,7 @@ struct BookingConfirmationView: View {
                     .accessibilityIdentifier("newAppointment.booked.shareButton")
                 }
                 Button(action: onDone) { Text("newAppointment.message.notNow") }
-                    .buttonStyle(.belloSecondary)
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("newAppointment.booked.doneButton")
             }
         }

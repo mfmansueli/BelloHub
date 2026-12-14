@@ -21,7 +21,10 @@ struct SocialHandleField: View {
         }
     }
 
-    private var error: LocalizedStringKey? {
+    private var error: LocalizedStringKey? { Self.error(for: text) }
+
+    /// What is wrong with the typed @, in words; nil when it can be saved. Account's inline row says it too.
+    static func error(for text: String) -> LocalizedStringKey? {
         switch SocialHandle.issue(text) {
         case .characters: "socialHandle.error.characters"
         case .tooLong: "socialHandle.error.tooLong"
