@@ -7,8 +7,8 @@ import SwiftUI
 
 /// Her clients to pick one from, with the search field open on top (`belloSearchField`, FD-47) and "Add" in the
 /// bar's corner (MR-R5, CV-EN2): the list of `ClientPickerSheet`, and of any flow that asks who it is for inside its
-/// own stack (1R). A caller may add a line under each name and put the latest clients first ("Recent", then everyone); with an
-/// empty list it offers the new client.
+/// own stack (1R). A caller may add a line under each name and put the latest clients first ("Recent", then
+/// everyone); with an empty list it offers the new client.
 struct ClientPickerList: View {
     /// Clients shown first, in this order, under "Recent".
     var recentIDs: [UUID] = []
