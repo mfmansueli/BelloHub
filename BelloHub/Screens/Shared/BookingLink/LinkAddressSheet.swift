@@ -39,6 +39,9 @@ struct LinkAddressSheet: View {
                     LinkAddressField(
                         checker: checker, host: host, suggestions: suggestions, identifierPrefix: identifierPrefix
                     )
+                    // The question is about the address, so it opens from the field: the corner Save is drawn by
+                    // editorToolbar, which has no place for it (rule 8, check-ui-patterns).
+                    .modifier(AddressChangeDialog(isPresented: $confirmsChange) { save() })
                     if !checker.draft.isEmpty {
                         LiveResultLine(text: liveLine, identifier: "\(identifierPrefix).live")
                     }
@@ -55,7 +58,6 @@ struct LinkAddressSheet: View {
                 hasFailed: failure() != nil, idPrefix: identifierPrefix, onSave: askThenSave
             )
             .failureNotice(failure(), identifier: "\(identifierPrefix).error")
-            .modifier(AddressChangeDialog(isPresented: $confirmsChange) { save() })
         }
         .task { if !checker.draft.isEmpty { await checker.checkShown() } }
         .presentationDetents([.large])
