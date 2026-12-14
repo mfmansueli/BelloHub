@@ -198,7 +198,7 @@ struct ShareLinkView: View {
                     ).resolved(in: locale))))
                     .accessibilityIdentifier("shareLink.qr")
             }
-            Text(verbatim: texts.qrCaption).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: texts.qrCaption, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)
             // One above the other when the words do not fit side by side (`FittingRow`).
             FittingRow(spacing: Spacing.sm, fillsWidth: true) {
