@@ -11,6 +11,8 @@ import SwiftUI
 /// "New client" sits on top of the list and in the empty state (CLI-19): a first-time walk-in is added without
 /// leaving the flow, and saving her picks her.
 struct ClientPickerSheet: View {
+    /// Home's "Register visit" asks "Who is it for?" (FD-47, board CV-EN2); the other callers keep "Choose client".
+    var title: LocalizedStringResource = "clientPicker.title"
     let onPick: (Client) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -20,7 +22,7 @@ struct ClientPickerSheet: View {
                 dismiss()
                 onPick(client)
             }
-            .navigationTitle(Text("clientPicker.title"))
+            .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
