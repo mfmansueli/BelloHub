@@ -24,7 +24,6 @@ struct ConsentRecordSheet: View {
             form
                 .navigationTitle(Text(title))
                 .navigationBarTitleDisplayMode(.inline)
-                .navigationSubtitle(Text("consent.subtitle"))
                 // A new record is ready as it opens (the kind alone names it); an edit waits for a change.
                 .editorToolbar(
                     hasChanges: viewModel.hasChanges, canSave: viewModel.canSave, needsChange: viewModel.isEditing,
@@ -42,6 +41,8 @@ struct ConsentRecordSheet: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
+                // A sentence, not a bar subtitle: in the bar it was cut ("O papel fica com você; o que você a…").
+                ScreenIntro("consent.subtitle")
                 documentSection
                 kindRow
                 if viewModel.offersConsents { consentRow }
