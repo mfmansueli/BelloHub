@@ -8,7 +8,8 @@ import SwiftUI
 /// K4, K5, K20: a signed-in iPhone without her vault key (it replaces Locked's "No key on this iPhone"). It asks her
 /// other device for the key and shows the number to compare once that device opened the request: never a field, the
 /// digits are only checked. If iCloud Keychain brings the key first, it opens by itself. The way out is always here:
-/// the recovery key (K14), "I don't have another device" (K22) and Sign out.
+/// the recovery key (K14), "I don't have another device" (K22) and Sign out. While it asks, the two-iPhones picture
+/// sits over a centered title, the number is in its card and the waiting line turns a spinner (FD-41).
 struct DeviceAccessView: View {
     let onSignOut: () -> Void
 
@@ -61,14 +62,13 @@ struct DeviceAccessView: View {
 
     private func asking(number: String?) -> some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
+            TwoPhonesPicture()
             header(
-                title: Text("deviceAccess.approve.title"), message: Text(verbatim: askMessage(hasNumber: number != nil))
+                title: Text("deviceAccess.approve.title"), message: Text(verbatim: askMessage(hasNumber: number != nil)),
+                centered: true
             )
             if let number {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    ApprovalNumber(number: number)
-                    Text("deviceAccess.approve.numberHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                }
+                ApprovalNumberCard(number: number) { Text("deviceAccess.approve.numberHint") }
             }
             statusLine
             FooterNote(text: "deviceAccess.approve.keychainNote", icon: .cloud)
@@ -99,9 +99,15 @@ struct DeviceAccessView: View {
     private func waitingLine(key: String, expiresAt: Date) -> some View {
         TimelineView(.periodic(from: .now, by: 15)) { context in
             let minutes = KeyRequestTiming.minutesLeft(until: expiresAt, now: context.date)
-            Text(verbatim: waitingText(key: key, minutes: minutes))
-                .font(Typography.callout).foregroundStyle(Palette.ink2)
+            HStack(spacing: Spacing.sm) {
+                // Something is happening on the other iPhone: the spinner says so without words (K4).
+                ProgressView().controlSize(.small)
+                Text(verbatim: waitingText(key: key, minutes: minutes))
+                    .font(Typography.callout).foregroundStyle(Palette.ink2)
+            }
+            .frame(maxWidth: .infinity)
         }
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("deviceAccess.waiting")
     }
 
@@ -118,10 +124,12 @@ struct DeviceAccessView: View {
 
     private func expired(_ number: String?) -> some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            header(title: Text("deviceAccess.expired.title"), message: Text("deviceAccess.expired.message"))
+            TwoPhonesPicture(isWaiting: false)
+            header(
+                title: Text("deviceAccess.expired.title"), message: Text("deviceAccess.expired.message"), centered: true
+            )
             if let number {
-                HStack(spacing: Spacing.sm) {
-                    ApprovalNumber(number: number, isExpired: true)
+                ApprovalNumberCard(number: number, isExpired: true) {
                     StatusChip(text: Text("deviceAccess.expired.badge"), style: StatusPalette.pending)
                 }
             }
@@ -133,13 +141,16 @@ struct DeviceAccessView: View {
         }
     }
 
-    private func header(title: Text, message: Text) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
+    /// Centered under the two-iPhones picture (K4, K20); leading on the approved screen.
+    private func header(title: Text, message: Text, centered: Bool = false) -> some View {
+        VStack(alignment: centered ? .center : .leading, spacing: Spacing.sm) {
             title.font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("deviceAccess.title")
             message.font(Typography.body).foregroundStyle(Palette.ink2)
         }
+        .multilineTextAlignment(centered ? .center : .leading)
+        .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
     }
 
     // MARK: - Ways out

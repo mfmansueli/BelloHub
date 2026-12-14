@@ -72,8 +72,7 @@ struct DeviceApprovalSheet: View {
         case .comparing(let number):
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("deviceApproval.compare").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                ApprovalNumber(number: number)
-                Text("deviceApproval.compare.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                ApprovalNumberCard(number: number) { Text("deviceApproval.compare.hint") }
             }
         case .approving:
             ProgressView()
