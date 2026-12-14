@@ -350168,91 +350168,91 @@
       }
     },
     "recordHistory.correction.title" : {
-      "comment" : "4.7 correction sheet title",
+      "comment" : "4.7 correction sheet title (CV-DP5, FD-11): one word, a noun; the sheet saves with Save in the corner and opens from \"Add correction\" (recordHistory.addCorrection).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إضافة تصحيح"
+            "value" : "تصحيح"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Korrektur hinzufügen"
+            "value" : "Korrektur"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add correction"
+            "value" : "Correction"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add correction"
+            "value" : "Correction"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir corrección"
+            "value" : "Corrección"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar corrección"
+            "value" : "Corrección"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar corrección"
+            "value" : "Corrección"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajouter une correction"
+            "value" : "Correction"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सुधार जोड़ें"
+            "value" : "सुधार"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah koreksi"
+            "value" : "Koreksi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi correzione"
+            "value" : "Correzione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar correção"
+            "value" : "Correção"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar correção"
+            "value" : "Correção"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Düzeltme ekle"
+            "value" : "Düzeltme"
           }
         }
       }
