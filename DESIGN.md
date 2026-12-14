@@ -3370,7 +3370,7 @@ Components.
   Add as the native menu ("From paper" on top) and Export as a quiet link (CV-DO1–DO3, DO8, A23a, F7); a kept
   paper, file or patch test opens read-only in `DocumentDetailSheet` with Edit in the corner, a consent signed by the
   client opens its signed copy (CV-DO5–DO7); one answer page `ClientAnswerView` for a health form and her own forms,
-  allergies first with Keep on record (CV-RE1, RE2); one "Keep on record" sheet (`KeepOnRecordSheet`,
+  allergies first, as the safety `InlineNotice` with Keep on record as its link (CV-RE1, RE2, FD-54); one "Keep on record" sheet (`KeepOnRecordSheet`,
   `KeepOnRecordPlaceRow`, CV-RE3); About's lists open one at a time in `AboutListSheet` (CV-SO3); "To update" on the
   health form's Usage (A19). `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
   and VM are gone.
