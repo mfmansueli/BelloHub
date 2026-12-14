@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// Two or three overlapping shapes in the brand illustration fills and one symbol, a title, one line saying what to do
-/// next, and the actions. Every list and every screen that loads data defines this state.
+/// The brand art (three soft orbs, MR-R9), a serif title, one line saying what to do next, and the actions. Every list
+/// and every screen that loads data defines this state.
 ///
 /// The state owns its buttons (`EmptyStateAction`): primary first, then secondary, each at the full content width with
 /// 12 pt between them, and the tertiary text actions under them, so no host stacks its own buttons beside a state and
@@ -17,12 +17,13 @@ import SwiftUI
 struct EmptyState: View {
     /// What sits above the title.
     enum Artwork {
-        /// The brand's composed shapes: an empty list, a missing record, an error.
+        /// The brand's orbs (`EmptyStateArt`, MR-R9): an empty list, a missing record, an error. The icon is not drawn.
         case brand
         /// One neutral tile, for news that is neither good nor bad (the Calendar's day off, D118).
         case neutral
     }
 
+    /// Drawn only by the neutral artwork; the brand art has no symbol.
     let icon: Icon
     let title: Text
     let message: Text
@@ -62,13 +63,17 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             switch artwork {
-            case .brand: EmptyStateArt(icon: icon)
+            case .brand: EmptyStateArt()
             case .neutral:
                 IconTile(icon: icon, isChosen: false, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
-            VStack(spacing: Spacing.md) {
+            // The serif title close over its line (MR-R9, CV-DO3, FD-53).
+            VStack(spacing: Spacing.sm) {
                 title
-                    .font(Typography.section)
+                    .font(Typography.subtitle)
+                    // Past accessibility2 the serif would outgrow the sans title it replaced (about 49 pt at the
+                    // largest size) and break a long word ("Buchungsanfragen") on a narrow iPhone.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
