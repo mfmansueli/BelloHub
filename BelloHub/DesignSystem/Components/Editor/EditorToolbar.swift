@@ -15,20 +15,16 @@ import SwiftUI
 /// with what she typed still there (boards 14I-14J): the sheet closes only once the write is confirmed. An action sheet
 /// (Pause) or a new item that is valid as it opens sets `needsChange` off: the word is lit while `canSave`.
 ///
+/// A save that asks first ("Change your booking address?", SET-05) passes its question as `saveQuestion`, a modifier
+/// put on the corner Save itself, so the question opens from the word she tapped (rule 8, `anchoredConfirmation`).
+///
 /// Put it on the editor's root inside its `NavigationStack`. Identifiers (`idPrefix` first): `.cancelButton`,
 /// `.discardButton`, `.saveButton`.
-struct EditorToolbar: ViewModifier {
-    enum Presentation: Sendable {
-        /// A sheet: Cancel is always there.
-        case sheet
-        /// Pushed on a stack: Back until there is a change, then Cancel.
-        case pushed
-    }
-
+struct EditorToolbar<SaveQuestion: ViewModifier>: ViewModifier {
     let title: Text
     let hasChanges: Bool
     let canSave: Bool
-    let presentation: Presentation
+    let presentation: EditorPresentation
     /// Off: the word is lit without a change (an action such as Pause, a new item valid as it opens).
     let needsChange: Bool
     /// A save under way: "Saving…", and nothing closes the editor.
@@ -39,6 +35,8 @@ struct EditorToolbar: ViewModifier {
     /// Cancel without a question, or Discard after one: closes the editor unless the caller says otherwise.
     let onCancel: (() -> Void)?
     let onSave: () -> Void
+    /// On the corner Save: a question the save asks first opens from it (`EmptyModifier` when it asks nothing).
+    let saveQuestion: SaveQuestion
 
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
@@ -63,6 +61,7 @@ struct EditorToolbar: ViewModifier {
                     ToolbarConfirmButton(title: word, action: onSave)
                         .disabled((needsChange && !hasChanges) || !canSave || isSaving)
                         .accessibilityIdentifier("\(idPrefix).saveButton")
+                        .modifier(saveQuestion)
                 }
             }
             .navigationBarBackButtonHidden(presentation == .pushed && hasChanges)
@@ -90,13 +89,26 @@ extension View {
     /// `hasFailed` says "Try again".
     func editorToolbar(
         _ title: Text = Text("common.save"), hasChanges: Bool, canSave: Bool = true, needsChange: Bool = true,
-        isSaving: Bool = false, hasFailed: Bool = false, presentation: EditorToolbar.Presentation = .sheet,
+        isSaving: Bool = false, hasFailed: Bool = false, presentation: EditorPresentation = .sheet,
         idPrefix: String, onCancel: (() -> Void)? = nil, onSave: @escaping () -> Void
+    ) -> some View {
+        editorToolbar(
+            title, hasChanges: hasChanges, canSave: canSave, needsChange: needsChange, isSaving: isSaving,
+            hasFailed: hasFailed, presentation: presentation, idPrefix: idPrefix, onCancel: onCancel,
+            saveQuestion: EmptyModifier(), onSave: onSave
+        )
+    }
+
+    /// The same, with a question the save asks first (`saveQuestion`, put on the corner Save so it opens from it).
+    func editorToolbar<SaveQuestion: ViewModifier>(
+        _ title: Text = Text("common.save"), hasChanges: Bool, canSave: Bool = true, needsChange: Bool = true,
+        isSaving: Bool = false, hasFailed: Bool = false, presentation: EditorPresentation = .sheet,
+        idPrefix: String, onCancel: (() -> Void)? = nil, saveQuestion: SaveQuestion, onSave: @escaping () -> Void
     ) -> some View {
         modifier(EditorToolbar(
             title: title, hasChanges: hasChanges, canSave: canSave, presentation: presentation,
             needsChange: needsChange, isSaving: isSaving, hasFailed: hasFailed, idPrefix: idPrefix,
-            onCancel: onCancel, onSave: onSave
+            onCancel: onCancel, onSave: onSave, saveQuestion: saveQuestion
         ))
     }
 }
