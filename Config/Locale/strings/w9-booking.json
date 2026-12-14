@@ -1,0 +1,34 @@
+{
+  "languages": [
+    "en",
+    "pt-BR",
+    "pt-PT",
+    "es-MX",
+    "es",
+    "it",
+    "fr",
+    "de",
+    "tr",
+    "id",
+    "hi",
+    "ar"
+  ],
+  "strings": [
+    [
+      "languageRegion.pageLanguages.listTitle",
+      "Language and region: title of the pushed list of booking page languages; short so it fits the navigation bar.",
+      "Page languages",
+      "Idiomas da página",
+      "Idiomas da página",
+      "Idiomas de la página",
+      "Idiomas de la página",
+      "Lingue della pagina",
+      "Langues de la page",
+      "Seitensprachen",
+      "Sayfa dilleri",
+      "Bahasa halaman",
+      "पेज की भाषाएँ",
+      "لغات الصفحة"
+    ]
+  ]
+}

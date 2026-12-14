@@ -25,9 +25,10 @@ struct PageLanguagesSection: View {
         }
     }
 
+    /// The pushed list has its own short title: the row's full words were cut in the bar (MR-A3, FD-46).
     private var list: some View {
         ChoiceListView(
-            title: LocalizedStringResource("languageRegion.section.pageLanguages"),
+            title: LocalizedStringResource("languageRegion.pageLanguages.listTitle"),
             options: options,
             selection: .multiple(selection),
             idPrefix: "languageRegion.pageLanguage"
