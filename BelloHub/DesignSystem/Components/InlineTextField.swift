@@ -46,7 +46,8 @@ struct InlineTextField: View {
     }
 
     private var plain: some View {
-        TextField(
+        let baseline = firstBaseline
+        return TextField(
             text: axis == .vertical ? $text : oneParagraph,
             prompt: prompt?.foregroundStyle(Color.clear) ?? Text(verbatim: ""), axis: .vertical
         ) { label }
@@ -55,7 +56,7 @@ struct InlineTextField: View {
             // The first line's baseline, said outright: the drawn prompt over the system field gave none a row could
             // use, so a title beside it on the first text baseline ("How to get there") sat a line above a prompt of
             // two lines (FD-68). The prompt and the typed words both start at the top.
-            .alignmentGuide(.firstTextBaseline) { $0[.top] + firstBaseline }
+            .alignmentGuide(.firstTextBaseline) { $0[.top] + baseline }
             .foregroundStyle(Palette.ink)
             .multilineTextAlignment(.leading)
             .submitLabel(axis == .vertical ? .return : onSubmit == nil ? .done : .next)

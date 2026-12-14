@@ -238,9 +238,11 @@ struct BeforeVisitCareCard<Extra: View>: View {
     /// (CV-NT4: the same card everywhere); they stay 44 pt to the touch.
     private func steps(@ViewBuilder _ buttons: () -> some View) -> some View {
         let inset = BeforeVisitLineLayout.stepsInset(typeSize)
+        // A `FittingRow` in each try, not an HStack: an HStack shares its width equally between the two flexible
+        // buttons, so the longer label broke ("Hier unterschreibe|n") while the pair fitted.
         return ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.sm) { buttons() }.padding(.leading, inset)
-            HStack(spacing: Spacing.sm) { buttons() }
+            FittingRow { buttons() }.padding(.leading, inset)
+            FittingRow { buttons() }
             FittingRow { buttons() }.padding(.leading, inset)
         }
         .controlSize(.regular)
