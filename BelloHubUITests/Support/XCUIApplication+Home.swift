@@ -38,7 +38,9 @@ extension XCUIApplication {
         let target = elements(prefix: prefix).firstMatch
         XCTAssertTrue(target.waitToExist(timeout: 8), "nothing starts with \(prefix)", file: file, line: line)
         var swipes = 0
-        while !target.isHittable, !windows.firstMatch.frame.contains(target.frame), swipes < 8 {
+        // The window check comes first: on the iOS 27 runtime, asking a row far below the screen whether it is hittable
+        // fails the test ("Activation point invalid") instead of answering false. A long evening Home put To do there.
+        while !windows.firstMatch.frame.contains(target.frame), swipes < 8 {
             swipeUp()
             swipes += 1
         }
