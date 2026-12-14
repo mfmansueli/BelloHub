@@ -28,6 +28,8 @@ enum HeroPalette {
     static let ink2 = Color(light: 0xECEAFB, dark: 0xD6D6D3)
     /// An allergy or a sensitivity on the hero: its words and its mark.
     static let alert = Color(light: 0xFFE3DD, dark: 0xFFD9D2)
+    /// A quiet link on the hero ("See what's missing", FD-55): a pale accent, measured on the orange glow at its peak.
+    static let accent = Color(light: 0xFFD3BA, dark: 0xFFC2A0)
     /// The clients' color (D158) on the hero: "Last time" and its bar.
     static let clients = Color(light: 0xE4D6FF, dark: 0xD2BBFF)
     /// Quiet chips and secondary buttons on the hero (a deeper blue in light, a lighter graphite in dark).

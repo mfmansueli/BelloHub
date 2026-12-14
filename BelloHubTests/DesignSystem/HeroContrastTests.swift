@@ -28,6 +28,8 @@ struct HeroContrastTests {
         Token(name: "alert", color: HeroPalette.alert, minimum: 4.5),
         // "Last time" and its bar on Home's card (D162).
         Token(name: "clients", color: HeroPalette.clients, minimum: 4.5),
+        // "See what's missing" on the booking link card (FD-55).
+        Token(name: "accent", color: HeroPalette.accent, minimum: 4.5),
         // The edge of a chip or a row.
         Token(name: "raisedEdge", color: HeroPalette.raisedEdge, minimum: 3)
     ]
