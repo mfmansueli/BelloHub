@@ -160544,7 +160544,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como responde"
+            "value" : "Como se responde"
           }
         },
         "pt-PT" : {
@@ -160700,7 +160700,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fourni avec l'app ; ne change pas."
+            "value" : "Fourni avec l’app ; ne change pas."
           }
         },
         "hi" : {
@@ -160718,7 +160718,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene con l'app; non cambia."
+            "value" : "Viene con l’app; non cambia."
           }
         },
         "pt-BR" : {
@@ -160790,7 +160790,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans À savoir"
+            "value" : "Dans « À savoir »"
           }
         },
         "hi" : {
@@ -160808,7 +160808,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In Da sapere"
+            "value" : "In “Da sapere”"
           }
         },
         "pt-BR" : {
@@ -273836,7 +273836,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुक हो गया"
+            "value" : "बुक हो गई"
           }
         },
         "id" : {
@@ -343892,7 +343892,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Em Conta"
+            "value" : "Na Conta"
           }
         },
         "pt-PT" : {
@@ -388352,7 +388352,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajustez ce que vous voulez : suivi, photos, conseils après-soin."
+            "value" : "Ajustez ce que vous voulez : suivi, photos, conseils après-soin."
           }
         },
         "hi" : {
@@ -391538,7 +391538,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mulai %@"
+            "value" : "Mulai dari %@"
           }
         },
         "it" : {
@@ -391562,7 +391562,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@'den başlayan"
+            "value" : "%@ ve üzeri"
           }
         }
       }
@@ -392588,7 +392588,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«%@»"
+            "value" : "“%@”"
           }
         },
         "es-419" : {
@@ -392624,7 +392624,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«%@»"
+            "value" : "“%@”"
           }
         },
         "pt-BR" : {
@@ -392678,7 +392678,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Desde» antes del precio"
+            "value" : "“Desde” antes del precio"
           }
         },
         "es-419" : {
@@ -392714,7 +392714,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Da» prima del prezzo"
+            "value" : "“Da” prima del prezzo"
           }
         },
         "pt-BR" : {
@@ -392732,7 +392732,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyattan sonra “ile başlayan”"
+            "value" : "Fiyattan sonra “ve üzeri”"
           }
         }
       }

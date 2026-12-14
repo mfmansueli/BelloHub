@@ -519,7 +519,7 @@
   "phone.hint.area": "Alan koduyla. Örnek ({country}): {example}",
   "phone.search": "Ülke veya kod",
   "phone.search.none": "Ülke bulunamadı.",
-  "price.from": "{price} ile başlayan",
+  "price.from": "{price} ve üzeri",
   "price.onRequest": "Fiyat talep üzerine",
   "state.crash.text": "Sayfa çalışmayı bıraktı. Yenileyip tekrar deneyin. Yazdıklarınızdan hiçbiri gönderilmedi.",
   "state.crash.title": "Bir şeyler ters gitti.",
