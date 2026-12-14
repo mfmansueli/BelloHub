@@ -2400,7 +2400,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   `ToastPill`, board 19), so it stays in view while she scrolls. Closing with a draft asks Keep draft / Delete draft /
   Keep writing.
 - **Dictate** (D163, R10): Listening, Organizing and Review on the same mist with the same floating bar; Review is a line
-  and each answer is Use / Don't use as a list with a check (`ReviewRow`).
+  and each answer is Use / Don't use as a list with a check (`ReviewRow`). "Add to visit" stays one line in the bar at
+  every text size: at the accessibility sizes it takes the largest size that holds the line, with the Large Content
+  Viewer (CV-DT8, FD-49).
 - **Appointment** (D127, D166, the one screen about a booking), on the client's mist: the client's 60 pt face, name and
   "Today, 16:00 · service" (`AppointmentHeader`; a tap opens the client's record), then what is not normal (booked, late, at the
   client's, the plan; "First visit" is quiet words and a confirmed visit says nothing). The main step stays
