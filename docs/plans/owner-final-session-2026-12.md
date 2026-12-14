@@ -3,6 +3,8 @@
 Kept by the coordinator. One session, booked with the owner first ([[feedback-owner-test-sessions]]). Check `brctl quota` on his iPhone first (iCloud nearly full, 2026-12-09).
 
 ## Deploy and merge
+**Done 2026-12-13/14:** PR #32 merged and deployed (deploy/prod/20261213-163303); PR #33 (final canvas pass, app only) merged 2026-12-14. B3 answered by D360 (the D59 functions stay until after v1).
+
 - The one PR of W2–W8 (stacked branch from feat/w2-foundation) and the one deploy: `scripts/deploy-firebase.sh prod all --yes` from a clean worktree at origin/main. Ships: MD server (W1, D340–D348 + the security-review fixes), page preview (D280), F web (D281, D282), cancelled-link page (#33), everything after.
 - B3 (W7): remove the D59 functions after v1? If yes, the deploy deletes them (a function deletion needs his explicit yes).
 
@@ -13,6 +15,8 @@ Kept by the coordinator. One session, booked with the owner first ([[feedback-ow
 - Booking page preview (BB11) on his real page.
 
 ## Accounts and DNS
+**Postponed to just before the January launch (owner, 2026-12-13):** the AutoFill host below, and with it the spare-key AutoFill test above.
+
 - A DNS record for the AutoFill-only host `keys.bellohub.app` (D349a): it serves only apple-app-site-association (web/autofill-host/, deployed with the Firebase deploy as its own hosting site; security review 2026-12-11: no pages on that host, so no password field can be offered the key). Steps, in this order: (1) his yes to create the Hosting site `bellohub-keys` on bello-hub (`firebase hosting:sites:create bellohub-keys`, or the console); (2) the coordinator adds web/autofill-host/hosting.json to firebase.json and deploys that site; (3) in the console, Hosting › bellohub-keys › Add custom domain `keys.bellohub.app`: it shows the DNS records he adds at the domain registrar; (4) once verified, the coordinator checks https://keys.bellohub.app/.well-known/apple-app-site-association. Until it resolves, saving the spare key to Passwords fails quietly (the offer says so).
 
 ## Legal (his yes)
@@ -25,6 +29,7 @@ Kept by the coordinator. One session, booked with the owner first ([[feedback-ow
 - Submit for review.
 
 ## Cleanup answers (W7), with the recommended answer
+**Decided by the coordinator 2026-12-14 (D360), by these recommended answers.**
 - B2 portal: keep. B4 AI code: keep. B5 handoff files: archive.
 
 ## Informational (decided by the coordinator)
