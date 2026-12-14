@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "clientRecord.visit.continue",
+   "CV-HI1, FD-38. History: the accent word on a draft visit's line; the line opens the visit form on the draft. Same words as forms.draft.continue. Draft for the W9 copy pass.",
+   "Continue",
+   "Continuar",
+   "Continuar",
+   "Continuar",
+   "Continuar",
+   "Continua",
+   "Continuer",
+   "Fortsetzen",
+   "Devam et",
+   "Lanjutkan",
+   "जारी रखें",
+   "متابعة"
+  ],
+  [
+   "clientRecord.visit.continueHint",
+   "CV-HI1, FD-38. VoiceOver hint on a draft visit's line on History: it opens the visit form, not the details. Draft for the W9 copy pass.",
+   "Opens the visit form to finish it.",
+   "Abre o registro do atendimento para terminar.",
+   "Abre o registo do atendimento para terminar.",
+   "Abre el registro de la visita para terminarlo.",
+   "Abre el registro de la visita para terminarlo.",
+   "Apre il modulo della visita per completarlo.",
+   "Ouvre la fiche de la visite pour la terminer.",
+   "Öffnet das Besuchsformular zum Abschließen.",
+   "Bitirmek için ziyaret formunu açar.",
+   "Membuka formulir kunjungan untuk menyelesaikannya.",
+   "इसे पूरा करने के लिए विज़िट फ़ॉर्म खोलता है।",
+   "يفتح نموذج الزيارة لإكماله."
+  ]
+ ]
+}

@@ -2335,8 +2335,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   (default), Photos, About, Documents (D161). Export, booking, incident and edit live in
   the actions menu.
 - **History** is a timeline of `VisitTimelineRow`s: the real visit day (`RecordVisitDate`: the visit day she noted,
-  else the linked booking's start, else "written on"), service, a short summary, photo thumbnails and the state chip
-  (Draft only; Finalized and Locked appear in the details). The next booking is on top (D161). Bookings that did not
+  else the linked booking's start, else "written on"), service, a short summary and photo thumbnails; a draft's line
+  says "Continue" in the accent under them and opens the visit form on the draft (CV-HI1, FD-38,
+  `TreatmentFlowRequest.continuing`); Finalized and Locked appear in the details. The next booking is on top (D161). Bookings that did not
   happen (cancelled, no-show) are thin rows, never treatment cards; a completed booking with nothing written is
   "Visit with no record" with a Register action. Everything is grouped by stored links, never by date; photos with no visit
   wait in an "Organize" card.

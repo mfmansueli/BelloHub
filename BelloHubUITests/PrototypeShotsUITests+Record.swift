@@ -144,9 +144,11 @@ extension PrototypeShotsUITests {
             screen.tap("visitDetail.reuseButton")
             screen.shot("FC-20", "reuseVisit.start")
         }
+        // A draft's line says Continue and opens the visit form on it (CV-HI1, FD-38).
         walkProfile { screen in
-            openVisit(screen, Self.draftRecord)
-            screen.shot("FC-21", "visitDetail.continueButton")
+            screen.shot("FC-21", bringing: "clientRecord.visit.continue.\(Self.draftRecord)")
+            screen.tap("clientRecord.visit.\(Self.draftRecord)")
+            screen.shot("FC-21b", "visitForm.line", timeout: 15)
         }
         walkProfile { screen in
             screen.shot("FC-22", bringing: "clientRecord.pending.fill.C0FFEE00-0000-4000-8000-00000000A004")
