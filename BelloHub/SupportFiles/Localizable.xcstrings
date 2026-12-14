@@ -12206,85 +12206,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طلبات الحجز والتذكيرات ستظهر هنا."
+            "value" : "ما يحتاج إلى انتباهك سيظهر هنا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminanfragen und Erinnerungen erscheinen hier."
+            "value" : "Wenn etwas deine Aufmerksamkeit braucht, erscheint es hier."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Booking requests and reminders will show up here."
+            "value" : "When something needs your attention, it shows up here."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Booking requests and reminders will show up here."
+            "value" : "When something needs your attention, it shows up here."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
+            "value" : "Cuando algo necesite tu atención, aparecerá aquí."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
+            "value" : "Cuando algo necesite tu atención, aparecerá aquí."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
+            "value" : "Cuando algo necesite tu atención, aparecerá aquí."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les demandes de réservation et les rappels apparaîtront ici."
+            "value" : "Ce qui demande votre attention apparaîtra ici."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग अनुरोध और रिमाइंडर यहाँ दिखेंगे।"
+            "value" : "जब किसी चीज़ पर आपका ध्यान चाहिए होगा, वह यहाँ दिखेगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Permintaan booking dan pengingat akan muncul di sini."
+            "value" : "Kalau ada yang perlu perhatianmu, akan muncul di sini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le richieste di prenotazione e i promemoria compariranno qui."
+            "value" : "Quando qualcosa richiede la tua attenzione, compare qui."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedidos de agendamento e lembretes vão aparecer aqui."
+            "value" : "Quando algo pedir sua atenção, aparece aqui."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedidos de marcação e lembretes vão aparecer aqui."
+            "value" : "Quando algo precisar da sua atenção, aparece aqui."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu talepleri ve hatırlatmalar burada görünecek."
+            "value" : "İlgilenmeniz gereken bir şey olunca burada görünür."
           }
         }
       }
@@ -12296,85 +12296,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تنبيهات"
+            "value" : "لا شيء بانتظارك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Hinweise"
+            "value" : "Alles erledigt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No alerts"
+            "value" : "All caught up"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No alerts"
+            "value" : "All caught up"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin alertas"
+            "value" : "Todo al día"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin alertas"
+            "value" : "Todo al día"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin alertas"
+            "value" : "Todo al día"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune alerte"
+            "value" : "Tout est à jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई अलर्ट नहीं"
+            "value" : "कुछ भी बाकी नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada peringatan"
+            "value" : "Semua beres"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessun avviso"
+            "value" : "Tutto in ordine"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum alerta"
+            "value" : "Tudo em dia"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem alertas"
+            "value" : "Tudo em dia"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uyarı yok"
+            "value" : "Bekleyen bir şey yok"
           }
         }
       }
@@ -13892,7 +13892,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar uma reação"
+            "value" : "Registrar reação"
           }
         },
         "pt-PT" : {
@@ -43022,85 +43022,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحتسب الإلغاء قبل أقل من %lld ساعة"
+            "value" : "يُحتسب الإلغاء قبل أقل من %lld ساعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Absagen weniger als %lld Std. vorher zählt"
+            "value" : "Absagen weniger als %lld Std. vorher zählt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Canceling less than %lld h before counts"
+            "value" : "Canceling less than %lld h before counts"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelling less than %lld h before counts"
+            "value" : "Cancelling less than %lld h before counts"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar con menos de %lld h cuenta"
+            "value" : "Cancelar con menos de %lld h cuenta"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar con menos de %lld h cuenta"
+            "value" : "Cancelar con menos de %lld h cuenta"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar con menos de %lld h cuenta"
+            "value" : "Cancelar con menos de %lld h cuenta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Annuler moins de %lld h avant compte"
+            "value" : "Annuler moins de %lld h avant compte"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld घंटे से कम समय पहले रद्द करना गिना जाता है"
+            "value" : "%lld घंटे से कम समय पहले रद्द करना गिना जाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membatalkan kurang dari %lld jam sebelumnya dihitung"
+            "value" : "Membatalkan kurang dari %lld jam sebelumnya dihitung"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Annullare meno di %lld h prima conta"
+            "value" : "Annullare meno di %lld h prima conta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar com menos de %lld h conta"
+            "value" : "Cancelar com menos de %lld h conta"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desmarcar com menos de %lld h conta"
+            "value" : "Desmarcar com menos de %lld h conta"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld saatten az kala iptal sayılır"
+            "value" : "%lld saatten az kala iptal sayılır"
           }
         }
       }
@@ -43382,85 +43382,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حتى %lld ساعة قبل الموعد"
+            "value" : "حتى %lld ساعة قبل الموعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bis %lld Std. vorher"
+            "value" : "Bis %lld Std. vorher"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Up to %lld h before"
+            "value" : "Up to %lld h before"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Up to %lld h before"
+            "value" : "Up to %lld h before"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta %lld h antes"
+            "value" : "Hasta %lld h antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta %lld h antes"
+            "value" : "Hasta %lld h antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta %lld h antes"
+            "value" : "Hasta %lld h antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jusqu’à %lld h avant"
+            "value" : "Jusqu’à %lld h avant"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld घंटे पहले तक"
+            "value" : "%lld घंटे पहले तक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hingga %lld jam sebelumnya"
+            "value" : "Hingga %lld jam sebelumnya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fino a %lld h prima"
+            "value" : "Fino a %lld h prima"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Até %lld h antes"
+            "value" : "Até %lld h antes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Até %lld h antes"
+            "value" : "Até %lld h antes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld saat öncesine kadar"
+            "value" : "%lld saat öncesine kadar"
           }
         }
       }
@@ -53060,85 +53060,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مجانًا حتى %lld ساعة قبل الموعد"
+            "value" : "مجانًا حتى %lld ساعة قبل الموعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kostenlos bis %lld Std. vorher"
+            "value" : "Kostenlos bis %lld Std. vorher"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free up to %lld h before"
+            "value" : "Free up to %lld h before"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free up to %lld h before"
+            "value" : "Free up to %lld h before"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin coste hasta %lld h antes"
+            "value" : "Sin coste hasta %lld h antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin costo hasta %lld h antes"
+            "value" : "Sin costo hasta %lld h antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin costo hasta %lld h antes"
+            "value" : "Sin costo hasta %lld h antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratuit jusqu’à %lld h avant"
+            "value" : "Gratuit jusqu’à %lld h avant"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld घंटे पहले तक मुफ़्त"
+            "value" : "%lld घंटे पहले तक मुफ़्त"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis hingga %lld jam sebelumnya"
+            "value" : "Gratis hingga %lld jam sebelumnya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis fino a %lld h prima"
+            "value" : "Gratis fino a %lld h prima"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem custo até %lld h antes"
+            "value" : "Sem custo até %lld h antes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grátis até %lld h antes"
+            "value" : "Grátis até %lld h antes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld saat öncesine kadar ücretsiz"
+            "value" : "%lld saat öncesine kadar ücretsiz"
           }
         }
       }
@@ -55418,79 +55418,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei 2 Stunden kann man um 9:00 ab 11:00 buchen."
+            "value" : "Bei 2 Stunden kann man um 9:00 ab 11:00 buchen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With 2 hours, at 9:00 clients can book from 11:00."
+            "value" : "With 2 hours, at 9:00 clients can book from 11:00."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With 2 hours, at 9:00 clients can book from 11:00."
+            "value" : "With 2 hours, at 9:00 clients can book from 11:00."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
+            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
+            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
+            "value" : "Con 2 horas, a las 9:00 se puede reservar desde las 11:00."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avec un préavis de 2 heures, à 9 h on peut réserver dès 11 h."
+            "value" : "Avec un préavis de 2 heures, à 9 h on peut réserver dès 11 h."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2 घंटे रखने पर, 9:00 बजे क्लाइंट 11:00 बजे से बुक कर सकते हैं।"
+            "value" : "2 घंटे रखने पर, 9:00 बजे क्लाइंट 11:00 बजे से बुक कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jika 2 jam, pada pukul 9.00 klien bisa memesan mulai pukul 11.00."
+            "value" : "Jika 2 jam, pada pukul 9.00 klien bisa memesan mulai pukul 11.00."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con 2 ore, alle 9:00 si prenota dalle 11:00 in poi."
+            "value" : "Con 2 ore, alle 9:00 si prenota dalle 11:00 in poi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com 2 horas, às 9:00 dá para agendar a partir das 11:00."
+            "value" : "Com 2 horas, às 9:00 dá para agendar a partir das 11:00."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com 2 horas, às 9:00 pode marcar-se a partir das 11:00."
+            "value" : "Com 2 horas, às 9:00 pode marcar-se a partir das 11:00."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "2 saat seçiliyse, saat 9:00’da 11:00’den itibaren randevu alınabilir."
+            "value" : "2 saat seçiliyse, saat 9:00’da 11:00’den itibaren randevu alınabilir."
           }
         }
       }
@@ -55634,7 +55634,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes les 15 min : 9 h, 9 h 15, 9 h 30… et juste après chaque rendez-vous."
+            "value" : "Toutes les 15 min : 9 h, 9 h 15, 9 h 30… et juste après chaque rendez-vous."
           }
         },
         "hi" : {
@@ -96344,7 +96344,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar uma reação"
+            "value" : "Registrar reação"
           }
         },
         "pt-PT" : {
@@ -104930,85 +104930,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "موعد جديد"
+            "value" : "حجز موعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neuer Termin"
+            "value" : "Buchen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New appointment"
+            "value" : "Book"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "New appointment"
+            "value" : "Book"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nueva cita"
+            "value" : "Reservar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nueva cita"
+            "value" : "Agendar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nueva cita"
+            "value" : "Agendar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouveau rendez-vous"
+            "value" : "Réserver"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई अपॉइंटमेंट"
+            "value" : "बुक करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu baru"
+            "value" : "Buat janji"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuovo appuntamento"
+            "value" : "Prenota"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novo agendamento"
+            "value" : "Agendar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nova marcação"
+            "value" : "Marcar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni randevu"
+            "value" : "Randevu oluştur"
           }
         }
       }
@@ -113285,19 +113285,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld reação anotada"
+                  "value" : "%lld reação registrada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld reações anotadas"
+                  "value" : "%lld reações registradas"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld reações anotadas"
+                  "value" : "%lld reações registradas"
                 }
               }
             }
@@ -257864,7 +257864,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotado na ficha."
+            "value" : "Registrado na ficha."
           }
         },
         "pt-PT" : {
@@ -258674,7 +258674,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar uma reação"
+            "value" : "Registrar reação"
           }
         },
         "pt-PT" : {
@@ -273248,85 +273248,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حجز الموعد."
+            "value" : "تم الحجز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin gebucht."
+            "value" : "Gebucht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appointment booked."
+            "value" : "Booked"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Appointment booked."
+            "value" : "Booked"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita reservada."
+            "value" : "Cita reservada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita agendada."
+            "value" : "Cita agendada"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita agendada."
+            "value" : "Cita agendada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rendez-vous confirmé."
+            "value" : "Rendez-vous pris"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट तय हो गया।"
+            "value" : "बुक हो गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu dijadwalkan."
+            "value" : "Terjadwal"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Appuntamento confermato."
+            "value" : "Prenotato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agendamento confirmado."
+            "value" : "Agendado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcação confirmada."
+            "value" : "Marcado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu oluşturuldu."
+            "value" : "Randevu oluşturuldu"
           }
         }
       }
@@ -316580,85 +316580,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتولى Apple الفوترة. يتجدد الاشتراك تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى إلغائه. يلزم الإلغاء قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
+            "value" : "تتولى Apple الفوترة. يتجدد الاشتراك تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى إلغائه. يلزم الإلغاء قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrechnung über Apple. Das Abo verlängert sich automatisch zum angezeigten Preis, monatlich oder jährlich, bis du kündigst. Kündige spätestens 24 Stunden vor Ende des Zeitraums in deinen App-Store-Abos."
+            "value" : "Abrechnung über Apple. Das Abo verlängert sich automatisch zum angezeigten Preis, monatlich oder jährlich, bis du kündigst. Kündige spätestens 24 Stunden vor Ende des Zeitraums in deinen App-Store-Abos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
+            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
+            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo cobra Apple. Se renueva automáticamente al precio indicado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que acabe el periodo, en tus suscripciones del App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio indicado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que acabe el periodo, en tus suscripciones del App Store."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facturé par Apple. Renouvellement automatique au prix indiqué, chaque mois ou chaque année, sauf annulation au moins 24 h avant la fin de la période, dans vos abonnements App Store."
+            "value" : "Facturé par Apple. Renouvellement automatique au prix indiqué, chaque mois ou chaque année, sauf annulation au moins 24 h avant la fin de la période, dans vos abonnements App Store."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बिलिंग Apple करता है। जब तक आप रद्द न करें, प्लान दिखाए गए मूल्य पर हर महीने या हर साल अपने आप रिन्यू होता है। अवधि खत्म होने से कम से कम 24 घंटे पहले App Store सदस्यताओं में रद्द करें।"
+            "value" : "बिलिंग Apple करता है। जब तक आप रद्द न करें, प्लान दिखाए गए मूल्य पर हर महीने या हर साल अपने आप रिन्यू होता है। अवधि खत्म होने से कम से कम 24 घंटे पहले App Store सदस्यताओं में रद्द करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditagih oleh Apple. Diperpanjang otomatis dengan harga yang ditampilkan, tiap bulan atau tahun, sampai dibatalkan. Batalkan paling lambat 24 jam sebelum periode berakhir di langganan App Store."
+            "value" : "Ditagih oleh Apple. Diperpanjang otomatis dengan harga yang ditampilkan, tiap bulan atau tahun, sampai dibatalkan. Batalkan paling lambat 24 jam sebelum periode berakhir di langganan App Store."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Addebito tramite Apple. Rinnovo automatico al prezzo indicato, ogni mese o anno, finché non annulli. Annulla almeno 24 ore prima della fine del periodo, negli abbonamenti App Store."
+            "value" : "Addebito tramite Apple. Rinnovo automatico al prezzo indicato, ogni mese o anno, finché non annulli. Annulla almeno 24 ore prima della fine del periodo, negli abbonamenti App Store."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cobrado pela Apple. Renova automaticamente pelo preço mostrado, todo mês ou todo ano, até você cancelar. Cancele até 24 h antes do fim do período, nas assinaturas da App Store."
+            "value" : "Cobrado pela Apple. Renova automaticamente pelo preço mostrado, todo mês ou todo ano, até você cancelar. Cancele até 24 h antes do fim do período, nas assinaturas da App Store."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cobrado pela Apple. Renova-se automaticamente ao preço apresentado, todos os meses ou anos, até cancelar. Cancele pelo menos 24 h antes do fim do período, nas subscrições da App Store."
+            "value" : "Cobrado pela Apple. Renova-se automaticamente ao preço apresentado, todos os meses ou anos, até cancelar. Cancele pelo menos 24 h antes do fim do período, nas subscrições da App Store."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ücreti Apple tahsil eder. İptal edene kadar her ay veya her yıl gösterilen fiyattan otomatik yenilenir. Dönem bitmeden en az 24 saat önce App Store aboneliklerinizden iptal edin."
+            "value" : "Ücreti Apple tahsil eder. İptal edene kadar her ay veya her yıl gösterilen fiyattan otomatik yenilenir. Dönem bitmeden en az 24 saat önce App Store aboneliklerinizden iptal edin."
           }
         }
       }
@@ -343334,7 +343334,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अकाउंट में"
+            "value" : "खाते में"
           }
         },
         "id" : {
@@ -378998,7 +378998,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun message n’apparaît entre 21 h et 8 h, ni pendant vos jours de repos ou vos vacances."
+            "value" : "Aucun message n’apparaît entre 21 h et 8 h, ni pendant vos jours de repos ou vos vacances."
           }
         },
         "hi" : {
@@ -380882,85 +380882,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بعد الزيارة بـ %lld ساعة"
+            "value" : "بعد الزيارة بـ %lld ساعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld Std. nach dem Besuch"
+            "value" : "%lld Std. nach dem Besuch"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld h after the visit"
+            "value" : "%lld h after the visit"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h after the visit"
+            "value" : "%lld h after the visit"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h después de la visita"
+            "value" : "%lld h después de la visita"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h después de la visita"
+            "value" : "%lld h después de la visita"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h después de la visita"
+            "value" : "%lld h después de la visita"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h après la visite"
+            "value" : "%lld h après la visite"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट के %lld घंटे बाद"
+            "value" : "विज़िट के %lld घंटे बाद"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld jam setelah kunjungan"
+            "value" : "%lld jam setelah kunjungan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h dopo la visita"
+            "value" : "%lld h dopo la visita"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h depois do atendimento"
+            "value" : "%lld h depois do atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld h depois do atendimento"
+            "value" : "%lld h depois do atendimento"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaretten %lld saat sonra"
+            "value" : "Ziyaretten %lld saat sonra"
           }
         }
       }
@@ -391418,19 +391418,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ningún precio en tu página"
+            "value" : "Sin precio en tu página"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ningún precio en tu página"
+            "value" : "Sin precio en tu página"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ningún precio en tu página"
+            "value" : "Sin precio en tu página"
           }
         },
         "fr" : {
@@ -391460,13 +391460,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum preço na página"
+            "value" : "Sem preço na página"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum preço na página"
+            "value" : "Sem preço na página"
           }
         },
         "tr" : {
@@ -391760,7 +391760,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der genaue Preis, etwa %@"
+            "value" : "Der genaue Preis, z. B. %@"
           }
         },
         "en" : {
@@ -392066,7 +392066,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« %@ »"
+            "value" : "« %@ »"
           }
         },
         "hi" : {
@@ -392156,19 +392156,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« À partir de » avant le prix"
+            "value" : "« À partir de » avant le prix"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कीमत से पहले “से शुरू”"
+            "value" : "कीमत के बाद “से शुरू”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Mulai” sebelum harga"
+            "value" : "“Mulai dari” sebelum harga"
           }
         },
         "it" : {
@@ -392192,7 +392192,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatın önünde “başlayan”"
+            "value" : "Fiyattan sonra “ile başlayan”"
           }
         }
       }
@@ -430292,7 +430292,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimento salvo, mas a reação não. Anote pelo atendimento."
+            "value" : "Atendimento salvo, mas a reação não. Registre pelo atendimento."
           }
         },
         "pt-PT" : {
@@ -443276,7 +443276,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar uma reação"
+            "value" : "Registrar reação"
           }
         },
         "pt-PT" : {

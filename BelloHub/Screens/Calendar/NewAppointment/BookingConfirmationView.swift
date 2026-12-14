@@ -30,7 +30,7 @@ struct BookingConfirmationView: View {
     @State private var editedText: String?
     @Environment(\.locale) private var locale
 
-    private let title = LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked.")
+    private let title = LocalizedStringResource("newAppointment.booked.title", defaultValue: "Booked")
 
     private var text: String { editedText ?? messageText }
 
@@ -107,7 +107,7 @@ struct BookingConfirmationView: View {
         client.name.split(separator: " ").first.map(String.init) ?? client.name
     }
 
-    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet. D125:
+    /// "Booked" is true on her calendar; the line says when the booking page does not have it yet. D125:
     /// waiting resolves by itself (a clock line, level 1); a refusal is a line in the failure tone, since this screen
     /// has no retry of its own (the appointment has it).
     @ViewBuilder

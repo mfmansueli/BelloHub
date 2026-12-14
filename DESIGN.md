@@ -2766,7 +2766,7 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
 - **VoiceOver only** (`announce`, success haptic) where the screen shows the result in place: Marked completed (with a
   record), Reopened, Marked as confirmed, Marked as sent, Chat opened, Forgiven, Count starts again, Plan saved /
   finished / stopped / resumed, Photo saved, Photo added, Reminder set for tomorrow, Photo updated (viewer, history).
-- **Not toasts**: New appointment's "Appointment booked" step gets an amber line when her booking page does not hold the
+- **Not toasts**: New appointment's "Booked" step gets an amber line when her booking page does not hold the
   visit yet ("Your booking page gets it when you're online." / "It isn't on your booking page yet. Open the
   appointment to try again."); New appointment's Cancel asks "Discard your changes?" when she chose something
   (`discardChangesDialog`, no swipe-away); Block time's edit says "The new time is blocked, but the old block is
@@ -3437,7 +3437,7 @@ _Nothing yet._
   anyway" and "Block time instead" under it (CV-NA4). Outside her hours, a block and the rest are level-1 status lines
   ("19:30 is after your hours (until 19:00). You can still book it; …", "Overlaps your block: Lunch, 12:00–13:00.",
   CV-CX1). Reschedule's button keeps the name "Confirm new time" whatever the lines say.
-- **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Appointment booked.", one line "Ana Costa · Thu, 10
+- **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Booked", one line "Ana Costa · Thu, 10
   Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
   (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
   (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".

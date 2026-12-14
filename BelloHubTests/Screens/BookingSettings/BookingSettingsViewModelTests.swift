@@ -242,9 +242,9 @@ struct BookingSettingsViewModelTests {
         #expect(text(until) == "Paused until Oct 20")
         let english = Locale(identifier: "en")
         #expect(BookingSetupSummary.policy(.standard, noShow: .standard, locale: english)
-            == "Free up to 24 h before · limit of 3 no-shows")
+            == "Free up to 24\u{00A0}h before · limit of 3 no-shows")
         var off = NoShowPolicy.standard
         off.isOn = false
-        #expect(BookingSetupSummary.policy(.standard, noShow: off, locale: english) == "Free up to 24 h before")
+        #expect(BookingSetupSummary.policy(.standard, noShow: off, locale: english) == "Free up to 24\u{00A0}h before")
     }
 }

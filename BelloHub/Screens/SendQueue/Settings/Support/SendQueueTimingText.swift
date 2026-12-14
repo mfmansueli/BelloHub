@@ -16,7 +16,7 @@ enum SendQueueTimingText {
             LocalizedStringResource("sendQueue.timing.dayBefore", defaultValue: "The day before, at \(time)")
                 .resolved(in: locale)
         case .afterEnd:
-            LocalizedStringResource("sendQueue.timing.hoursAfter", defaultValue: "\(hours) h after the visit")
+            LocalizedStringResource("sendQueue.timing.hoursAfter", defaultValue: "\(hours)\u{00A0}h after the visit")
                 .resolved(in: locale)
         case .afterStart:
             LocalizedStringResource(

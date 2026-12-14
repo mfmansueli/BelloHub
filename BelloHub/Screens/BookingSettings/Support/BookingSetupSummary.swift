@@ -13,7 +13,7 @@ enum BookingSetupSummary {
     static func policy(_ cancellation: CancellationPolicy, noShow: NoShowPolicy, locale: Locale) -> String {
         let hours = cancellation.freeWindowHours
         let free = LocalizedStringResource(
-            "bookingSettings.policy.value.free", defaultValue: "Free up to \(hours) h before"
+            "bookingSettings.policy.value.free", defaultValue: "Free up to \(hours)\u{00A0}h before"
         ).resolved(in: locale)
         guard noShow.isOn else { return free }
         let limit = LocalizedStringResource(
