@@ -7,7 +7,8 @@ import SwiftUI
 
 /// The parts of "On your page" that are not required to go online (MR-BB3, D286): her photo, her training (MR-T1: it
 /// lives here now), the WhatsApp button edited in place (BB4) and the other ways to share (B6). The required ones are
-/// the readiness rows above.
+/// the readiness rows above. The photo row carries its tile and a preview of what the page shows, her photo or her
+/// initials (MR-BB3, FD-32).
 struct PagePartsCard<ShareLink: View>: View {
     let viewModel: BookingSettingsViewModel
     let signInPhone: String?
@@ -15,6 +16,7 @@ struct PagePartsCard<ShareLink: View>: View {
     @ViewBuilder let shareLink: () -> ShareLink
 
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
         ListCard(dividerInset: 72) {
@@ -24,7 +26,9 @@ struct PagePartsCard<ShareLink: View>: View {
                     viewModel.setup.page.showsPhoto ? "bookingSettings.photo.subtitle" : "bookingSettings.photo.none"
                 ).resolved(in: locale),
                 isOn: Binding(get: { viewModel.setup.page.showsPhoto }, set: viewModel.setShowsPhoto),
-                identifier: "bookingSettings.photoSwitch"
+                identifier: "bookingSettings.photoSwitch",
+                tile: IconTile(icon: .image, area: .clients),
+                accessory: AnyView(PhotoAvatar(name: avatarName, ownerID: profile?.profile?.id, size: 36))
             )
             NavigationLink { CredentialsView() } label: {
                 SettingsRow(
@@ -44,6 +48,11 @@ struct PagePartsCard<ShareLink: View>: View {
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("bookingSettings.shareRow")
         }
+    }
+
+    /// The name her initials come from, as the page's own header takes it.
+    private var avatarName: String {
+        ReadinessChecklist.shownName(displayName: viewModel.displayName, businessName: viewModel.businessName) ?? ""
     }
 
     /// "Brow design, Brow Academy, 2023 · +2", or "Not added yet".

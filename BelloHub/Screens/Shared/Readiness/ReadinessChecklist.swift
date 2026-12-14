@@ -20,6 +20,10 @@ struct ReadinessChecklist: View {
     struct Values {
         /// Her name as her page shows it ("Maria Silva"), or nil while she has none.
         var name: String?
+        /// Her business name beside it ("Maria Silva · Studio Bella", MR-BB3); nil where the row shows the name alone.
+        var business: String?
+        /// "In Account" under the name: where she changes it (MR-BB3). Off on the setup's Ready step.
+        var saysWhereNameLives = false
         /// `bellohub.app/ana`, or nil before she has a link.
         var link: String?
         var linkCheck = BookingReadiness.LinkCheck.unknown
@@ -85,8 +89,8 @@ struct ReadinessChecklist: View {
         case .name:
             return ChecklistRow(
                 icon: .user, area: .agenda, title: Text("readiness.name"),
-                value: values.name.map { Text(verbatim: $0) },
-                note: values.name == nil ? Text("readiness.name.hint") : nil, noteColor: Palette.roseText,
+                value: nameValue.map { Text(spoken: $0, locale: locale) },
+                note: nameNote, noteColor: Palette.roseText,
                 status: status, showsChevron: opensSomething, isLit: isLit
             )
         case .link:
@@ -131,6 +135,19 @@ struct ReadinessChecklist: View {
     }
 
     // MARK: - Words
+
+    /// "Maria Silva · Studio Bella", or her name alone.
+    private var nameValue: String? {
+        guard let name = values.name else { return nil }
+        guard let business = values.business?.trimmingCharacters(in: .whitespacesAndNewlines), !business.isEmpty,
+              business != name else { return name }
+        return "\(BidiIsolate.wrap(name)) · \(BidiIsolate.wrap(business))"
+    }
+
+    private var nameNote: Text? {
+        if values.name == nil { return Text("readiness.name.hint") }
+        return values.saysWhereNameLives ? Text("readiness.name.inAccount") : nil
+    }
 
     private var linkNote: (text: Text, color: Color)? {
         switch values.linkCheck {
