@@ -1898,8 +1898,9 @@ every localization; three things were fixed or written down.
 - **Her own reaction rating** (`incident.severity.mild`, `.moderate`, `.severe`) is everyday words, never a clinical
   grade: pt-BR *Leve / Moderada / Forte* (pt-PT *Ligeira* for the mild one), es *Leve / Moderada / Fuerte*, it *Lieve /
   Moderata / Forte*, fr *Légère / Modérée / Forte* (agreeing with *réaction*), de *Leicht / Mittel / Stark*, hi *हल्की /
-  मध्यम / तेज़*. tr *Hafif / Orta / Şiddetli*, id *Ringan / Sedang / Berat* and ar *خفيفة / متوسطة / شديدة* stay: there the
-  trio is what anyone says of rain or pain, and *Ağır*, *Parah* or *خطيرة* would be the verdict. Never *Grave*, *Sévère*, *Schwer* or *गंभीर* for
+  मध्यम / तेज़*. tr *Hafif / Orta / Şiddetli*, id *Ringan / Sedang / Berat* and ar *خفيفة / متوسطة / شديدة* stay: tr and ar say
+  that trio of rain or pain, and id *Ringan / Sedang / Berat* is the one everyday scale (*Kuat* would break it); *Ağır*,
+  *Parah* or *خطيرة* would be the verdict. Never *Grave*, *Sévère*, *Schwer* or *गंभीर* for
   the strongest chip; a `LANG-67` rule in scripts/check-strings.py fails on them.
 - **Day off or vacation** (`availability.dayOffSheet.addTitle`, the same words as `availability.add.dayOff`) is an inline
   title: measured at 17 pt semibold, the widest is fr *Jour de congé ou vacances* (216 pt) and it *Giorno di chiusura o
