@@ -2157,9 +2157,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   lines in the region's order, her directions in `ink2`, one combined element (`appointment.visitAddress`), and a
   native `Menu` "Open in Maps" (`belloSecondary`, `appointment.visitAddress.openMaps`) with Apple Maps and, when
   installed, Google Maps and Waze (`appointment.visitAddress.map.<app>`).
-- **Health form next step (A30, D237, D313).** `HealthFormNotice` (`Screens/Shared/BeforeVisit`): the forms tile,
-  "Health form", "Send the health form so {name} can answer before the visit.", then "Send" (`belloLink`) and "Later"
-  (`belloQuietLink`) side by side in a `FittingRow`. Send opens the one Send sheet with the health form ticked
+- **Health form next step (A30, D237, D313).** `HealthFormNotice` (`Screens/Shared/BeforeVisit`): the forms tile
+  with the shield, "Health form", "Send the health form so {name} can answer before the visit.", then under them, across
+  the card, "Later" (`belloSecondary`) and a filled "Send" (`belloPrimary`, the send icon) sharing the width
+  (`FittingRow(fillsWidth: true)`, one under the other only when a label would not fit; CV-TP2, FD-37). Send opens the one Send sheet with the health form ticked
   (`FormSendSheet`, CV-TP2). On a just-saved client's record it is the one notice under the allergy (`CoverNoticeOrder`:
   the form, then what is new, then a new photo; `clientProfile.healthFormNext.*`), and once a new client's request is
   accepted (`bookingRequest.healthFormNext.*`).
