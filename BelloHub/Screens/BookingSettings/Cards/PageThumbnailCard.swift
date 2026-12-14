@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// Her page in miniature (MR-BB1, BB13, BB14, D286), drawn like the client's page from her own data, so it shows with
-/// no connection. Every part is a button to the screen that changes it (BB2); a part that needs attention carries the
-/// outline. Under it, "See the whole page" opens the real page in preview mode (BB11). At the accessibility text
+/// no connection. Every part is a button to the screen that changes it (BB2), a card with a pencil that says so; a
+/// part that needs attention carries the outline. The miniature is drawn on the page's own paper, light as clients
+/// first meet it, under its address bar, so it reads as her page and not as one more card of the app (FD-31). Under it, "See the whole page" opens the real page in preview mode (BB11). At the accessibility text
 /// sizes a miniature cannot be read, so one row takes its place (BB17). While her settings load, a skeleton (BB15).
 struct PageThumbnailCard: View {
     let thumbnail: PageThumbnail?
@@ -89,21 +90,26 @@ struct PageThumbnailCard: View {
         }
         .padding(Spacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
+        .background(Palette.bg, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        // The page's paper: the light tokens whatever her appearance, measured as the light page (PaletteContrastTests).
+        .environment(\.colorScheme, .light)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("bookingSettings.thumbnail")
     }
 
     private func linkPart(_ link: String, _ page: PageThumbnail) -> some View {
         part(.link, page) {
-            Text(verbatim: link).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                // A bare address is not a readable label (ar audit, W8): said with the link card's title, as
-                // BookingLinkCard does.
-                .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
-                .lineLimit(1)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Spacing.xs)
-                .background(Palette.sunken, in: Capsule())
+            // The page's address bar, as a browser shows it over the page.
+            HStack(spacing: Spacing.xs) {
+                Image(icon: .lock).font(Typography.footnote).accessibilityHidden(true)
+                Text(verbatim: link).font(Typography.footnote).lineLimit(1)
+            }
+            .foregroundStyle(Palette.ink2)
+            // A bare address is not a readable label (ar audit, W8): said with the link card's title, as
+            // BookingLinkCard does.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link)"))
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -146,9 +152,19 @@ struct PageThumbnailCard: View {
 
     private func pageButton(_ title: Text, filled: Bool) -> some View {
         title.font(Typography.metaStrong)
-            .foregroundStyle(filled ? Palette.onAction : Palette.ink)
+            .foregroundStyle(filled ? Palette.onAction : Palette.roseText)
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
-            .background(filled ? Palette.action : Palette.sunken, in: Capsule())
+            .background(filled ? Palette.action : Palette.surface, in: Capsule())
+            .overlay { if !filled { Capsule().strokeBorder(Palette.hairline) } }
+    }
+
+    /// The parts that are blocks of the page: a white card with the pencil in its corner. The address bar and the two
+    /// buttons are drawn as the page draws them.
+    private func isCard(_ part: PageThumbnail.Part) -> Bool {
+        switch part {
+        case .name, .place, .training, .services: true
+        case .link, .book, .whatsApp: false
+        }
     }
 
     /// One tappable part: a button to its editor, with the outline while it needs attention.
@@ -158,8 +174,21 @@ struct PageThumbnailCard: View {
         Button { onOpen(part) } label: {
             // The inset keeps the attention outline off the words.
             // At least 44 pt high: a one-line part (where she works) answered in 27 pt (W8 audit).
-            content().padding(Spacing.xs)
+            content().padding(isCard(part) ? Spacing.row : Spacing.xs)
+                .padding(.trailing, isCard(part) ? Spacing.md : 0)
                 .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .background {
+                    if isCard(part) {
+                        RoundedRectangle(cornerRadius: Radius.tile, style: .continuous).fill(Palette.surface)
+                    }
+                }
+                .overlay(alignment: .topTrailing) {
+                    if isCard(part) {
+                        Image(icon: .pencil).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                            .padding(Spacing.sm)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
