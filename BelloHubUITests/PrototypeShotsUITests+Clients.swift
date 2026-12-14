@@ -67,6 +67,8 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             openEdit(screen)
             screen.shot("CL-11", "clientEdit.nameField")
+            screen.shot("CL-11b", bringing: "clientEdit.exportDataRow")
+            screen.tap("clientEdit.birthdayRow")
             screen.peek("CL-27", "clientEdit.birthdayDay")
             screen.peek("CL-28", "clientEdit.birthdayYear")
             screen.peek("CL-29", "clientEdit.birthdayMonth")

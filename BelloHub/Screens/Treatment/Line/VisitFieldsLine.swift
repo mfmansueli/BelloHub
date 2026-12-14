@@ -39,6 +39,7 @@ struct VisitFieldsLine: View {
                 }
                 row(entry, isLast: index == line.entries.count - 1)
             }
+            if !viewModel.isLocked { editTemplateLink }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitForm.line")
@@ -174,12 +175,19 @@ struct VisitFieldsLine: View {
             .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("visitForm.newField")
-            // O9 (D299): her whole template, one tap away from the visit; a long press on any field offers it too.
-            Button { onOpenSheet(.whatToRecord) } label: { Text("visitForm.editWhatToRecord") }
-                .buttonStyle(.belloLink)
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("visitForm.editWhatToRecord")
         }
+    }
+
+    /// O9 (D299, MR-O9): her whole template, one tap away from the visit, as a quiet link at the end of the line, apart
+    /// from "New field" (which adds one field of each visit); a long press on any field offers it too.
+    private var editTemplateLink: some View {
+        Button { onOpenSheet(.whatToRecord) } label: {
+            Label { Text("visitForm.editWhatToRecord") } icon: { Image(icon: .pencil) }
+        }
+        .buttonStyle(.belloLink)
+        .frame(maxWidth: .infinity, minHeight: rowTarget)
+        .padding(.top, Spacing.sm)
+        .accessibilityIdentifier("visitForm.editWhatToRecord")
     }
 
     /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`); 44 elsewhere, as `VisitLineRow`.

@@ -81,11 +81,17 @@ struct FieldEditorSheet: View {
                                 name: previewName, words: draft.options,
                                 offersWriting: draft.kind == .text || productField
                             )
-                            nameSection
-                            FieldKindChoice(draft: $draft, isNew: field == nil)
                         }
                         .id(Self.topID)
                     }
+                    identity
+                    if let nameError {
+                        plain {
+                            Text(nameError).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                                .accessibilityIdentifier("fieldEditor.nameError")
+                        }
+                    }
+                    if field == nil { plain { FieldKindChoice(draft: $draft, isNew: true) } }
                     if draft.kind == .number { plain { unitField } }
                     switches
                     if productField { productsSection }
@@ -134,21 +140,29 @@ struct FieldEditorSheet: View {
         }
     }
 
-    /// The catalog's fields keep the catalog's name, so it is shown, not edited.
-    @ViewBuilder
-    private var nameSection: some View {
-        if let field, isCatalogField {
-            ReadOnlyField(
-                title: "fieldEditor.name", value: Text(verbatim: viewModel.name(of: field)),
-                identifier: "fieldEditor.catalogName"
-            )
-        } else {
-            BelloTextField(
-                title: "fieldEditor.name", text: $draft.name, prompt: "fieldEditor.namePrompt",
-                errorMessage: nameError, identifier: "fieldEditor.nameField"
-            )
-            .focused($isFocused)
+    /// The name and, once the field exists, how it is answered, as rows of one card (MR-C4): her own name typed in
+    /// place, the profession's with a lock (it keeps the catalog's name), and the kind with a lock.
+    private var identity: some View {
+        Section {
+            if let field, isCatalogField {
+                LockedValueRow(
+                    label: Text("fieldEditor.name"), value: Text(verbatim: viewModel.name(of: field)),
+                    hint: Text("fieldEditor.locked.hint"), identifier: "fieldEditor.catalogName"
+                )
+            } else {
+                LabeledFieldRow(label: "fieldEditor.name") {
+                    TextField(text: $draft.name, prompt: .prompt("fieldEditor.namePrompt")) {
+                        Text("fieldEditor.name")
+                    }
+                    .focused($isFocused)
+                    .accessibilityIdentifier("fieldEditor.nameField")
+                }
+            }
+            if field != nil { FieldKindChoice(draft: $draft, isNew: false) }
         }
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets())
+        .listRowSeparatorTint(Palette.hairline)
     }
 
     /// A new field's options are typed here; a field that exists has its one list of suggestions, archived ones last.

@@ -178,7 +178,7 @@ struct ClientsViewModelTests {
         #expect(model.hasNoMatches && model.archivedMatchCount == 0)
     }
 
-    @Test("The haven't-been-back strip shows on the filter of those due to return only")
+    @Test("The haven't-been-back strip shows on the whole list and on those due to return, not during a search")
     func winBackStrip() async throws {
         let world = try await ClientsWorld.make()
         let away = makeListedClient(name: "Away")
@@ -188,7 +188,7 @@ struct ClientsViewModelTests {
         model.startListening()
         defer { model.stopListening() }
         #expect(await loaded(model))
-        #expect(model.winBackCount == 0)
+        #expect(model.winBackCount == 1)
 
         model.select(.dueToReturn)
         #expect(model.winBackCount == 1)

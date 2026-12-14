@@ -110,19 +110,19 @@ struct AboutListSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 savedWordsList
+                // Allergies: the live line alone says where they show (CV-SO3), so no footnote repeats it. The other
+                // lists have no live line, and the footnote is what says where they show.
                 if section == .allergies {
                     if !viewModel.entries(in: .allergies).isEmpty {
                         LiveResultLine(
                             text: Text(spoken: allergiesLive, locale: locale), identifier: "clientKnowledge.live"
                         )
                     }
-                    Text("clientKnowledge.allergies.footer")
+                } else {
+                    Text(spoken: footer, locale: locale)
                         .font(Typography.footnote).foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(spoken: footer, locale: locale)
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)

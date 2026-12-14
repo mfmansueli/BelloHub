@@ -469,7 +469,7 @@ version of them.
 | `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does); `Note.isDone` says with a check what was just saved. `style` makes it the second button. With `SheetHeader` it is the head and foot every client-flow sheet shares |
 | `OptionCheckList` | `Screens/Shared/Options` | Her options as a list with a check (one or several, `OptionChipsRules`), every row as tall as a finger, ending in "New option", which opens the small New option sheet (`OptionAddSheet`) and hands the word back with "keep for next time"; where it is kept is the screen choice (`SavedOptionStoring` in `Managers/Options`). A long list shows the first ones and "All options", a pushed native list with search. A long press on a saved answer offers Rename and Delete from list, also as VoiceOver actions (`Manage`, D137). It replaced the chips (D163, R3) |
 | `removalDialog` + `RemovalRequest` | `Screens/Shared/Confirmation` | The one archive/delete confirmation: `anchoredConfirmation` on what asked (`.control`, or `.removalRow(key)` for a swipe or a menu), destructive "Archive" or "Delete" and Cancel, the caller's title and one message line. Identifiers `removalDialog.archive` / `.delete` / `.cancel` (or the screen's own). Respostas salvas' Delete uses it; the older per-feature `deletionDialog`s move to it as MORE-1 touches them. Archive is reversible: ask before it only when archiving hides something she relies on |
-| `ReadOnlyField` | `DesignSystem/Components` | A value she cannot change here, in a field's shape: no fill, a hairline outline, `ink2` words (8G: the kind of answer, a catalog field's name). |
+| `LockedValueRow` | `DesignSystem/Components` | A value she cannot change here, as a row of a card (MR-C4, C5, C8; FD-24, FD-51): the name in `bodyStrong` `ink`, a small lock and the value in `ink2` at the end (a `LabeledValueRow` in the setting look), the reason as its VoiceOver hint. The kind of answer once a field exists, a catalog field's name, and a built-in item's name, On the record and In Important to know. Replaced `ReadOnlyField`, whose bordered empty-looking box read as a field to fill. |
 | `SettingsRow` | `DesignSystem/Components` | Promoted from `MoreRow`: icon tile, title, optional line, chevron. With `ScreenIntro` (intro line), a native `Section` or `SettingsSection` (section header), Add in the section's header (`SectionHeader` `.add`), `EmptyState` and the system `EditButton` (reorder) it is the settings-list pattern of More and every Mais › Clientes screen |
 
 #### Notice levels (D126; NOTICE-1 applies them app-wide)
@@ -537,8 +537,10 @@ Rules every pushed list follows:
   tab, above the keyboard in a sheet, as iOS places it) and the system's X ends it. Choice lists have it from 8 options
   (`ChoiceSearch.threshold`); clients search by name, phone and tag (`ClientSearch`), the rest by title and the line
   under it, ignoring case and accents. Forms and the list of forms to send have it from 8 too; the form she chose stays
-  in sight, and a search that finds none says so. Only the address search keeps its field open: it has nothing to show before she
-  types.
+  in sight, and a search that finds none says so. The address search keeps its field open: it has nothing to show
+  before she types. Clients and the client picker keep it open too, on the page under the title
+  (`belloSearchField`, the system's `navigationBarDrawer` field; CV-CL1, CV-EN2, FD-39, FD-47): finding someone is
+  what those screens are for, and the newer client-and-visit boards draw the field there.
 - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
 - **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
   language where they don't (and at the accessibility sizes) the value goes under the title and the row grows
@@ -861,12 +863,12 @@ options (B); the form review save (C1). None was in Services.
 | 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
 | 2.1 Home | `Screens/Home/HomeView` -> `HomeContentView` (`Header/`, `Card/`, `Today/`, `ToSortOut/`, `Offers/`, `Week/`, `States/`) | `HomeViewModel` (reads `AgendaDigestService`, `FollowUpQueueService`, `FormResponseService`; `HomeMoment`, `HomePrimaryAction`, `HomeToSort`, `HomeOffer`) | `home.*` (`docs/plans/home-card-map.md`) |
-| Choose client (sheet, from Home's round action "Register", D162) | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
+| Choose client (sheet, from Home's round action "Register", D162; the search field open on top, "Recent" before everyone, CV-EN2) | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`; `RecentClients` from its visits) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
 | Time-zone notice (one row with a menu, Home and Calendar; D125 retired Home's card) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, whose `mismatch(businessZoneID:now:)` also tells Home and Calendar whether it shows, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
 | 2.7 To reach out (2.8 Win back is its "Not back" filter) | `Screens/FollowUps/` (`FollowUpRow`) | `FollowUpsViewModel` (`FollowUpQueue`, `FollowUpAction`) | `followUps.*` (`followUps.filter.<filter>`, `followUps.row.<client>`, `followUps.reason.<occurrence>`, `followUps.action.<occurrence>`) |
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
-| 2.2 Clients (on the brand mist in every state; "Not back" is an `ActionLine`, `clients.winBack`, D166) | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filters` (the menu), `clients.filter.<filter>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
+| 2.2 Clients (on the brand mist in every state; the search field open under the title; "Not back" is an `ActionLine`, `clients.winBack`, D166, over the whole list and on its filter, `ClientsWinBackStrip`, CV-CL1) | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filters` (the menu), `clients.filter.<filter>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
 | 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`Cover/` (`ClientCover`, `ClientCoverWords`, `ClientCoverChips`, `ClientCoverPhoto`, `ClientCoverActions`, `ClientCoverNotices`, `ClientCoverSkeleton`), `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`, the bar's `ClientBarHeader` (`Screens/Shared/Client`); sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordTimelineRow`, `RecordEventRow`, `VisitTimelineRow`, `TimelineBookingRow`, `NextBookingRow`), `Photos/`, `Info/` (the About tab: `AboutClientCard`, `SessionPlanCard`, `HabitsCard`, `ClientNoteSheet`, `ClientFieldFillSheet`, plans), `Documents/` (one list: `ClientDocumentsSection`, `ClientDocumentRow`)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`, `ClientCoverLine`, `ClientCoverAction`, `RecordTabFold`, `RecordTimelineGroup`, `AboutClientRow`, `ClientDocumentGroups`, `ClientPhotoCounts`, `HabitsSummary`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.photoOffer[.use, .notNow]`, `clientProfile.line`, `clientProfile.photoMenu`, `clientRecord.navClient[.name]`, `clientRecord.bar.registerButton`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .message, .call, .newPlan, .sendForm, .sendLink, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filters`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.timeline.change.<key>`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filters, .filter.<id>, .latest[.<id>], .compare, .counts, .organize, .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>, .createLatestPost]`, `clientRecord.info`, `clientProfile.knowledge[.header, .<list>, .note, .field.<key>]`, `clientRecord.remember.newField`, `clientNote.<sheet, line.<id>, since.<id>, remove.<id>, writeAnother, newLine, save, cancel, discard, error>`, `clientRecord.fillField.<save, cancel, discard, error>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .review, .add[.sheet, .close], .sendForm, .addConsent, .recordPatchTest, .export]`, `clientRecord.about.add[.sheet, .close, .<row>]`, `clientProfile.habits[.toggle]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitCoverPhotos`, `VisitDetailHeader`, `VisitDetailActions`, `VisitAnswersLine`, `VisitPhotosCard`, `VisitLinksCard`, `VisitConflictCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day, conflicts; `RecordConflictRules`, `RecordCurrentValues`, `VisitReuse`, `VisitCorrectionMarks`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
@@ -875,7 +877,7 @@ options (B); the form review save (C1). None was in Services.
 | Respostas salvas (More, Clients; D130) | *Gone (W3 B, D277): the saved lists live in What to record; `Screens/Personalization` was deleted.* | | |
 | New option (sheet from "New option", the last line of an `OptionCheckList`, D163) | `Screens/Shared/Options/OptionAddSheet` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
-| 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
+| 4.3 ClientEdit (pushed from the record: Back until a change, then Cancel, Save in the corner, `editorToolbar(presentation: .pushed)`; the birthday one row that opens in place; Export, Merge, Archive and Delete data the rows of one card, CV-CL4, FD-36) (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `BirthdayField`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 About list (sheet, one list at a time, D308) | `Clients/Profile/Info/AboutListSheet` | `AboutListViewModel` | `clientKnowledge.*` |
 | 4.5 HealthFormAnswer: one health form's answers (pushed from a health form on Documents or History, Alerts, the send sheet; D173 replaced the "Health and consents" folder). The patch test and record sheets open from Documents, from the answer page (guardian consent) and from the visit's "Before you start" line (`HealthStartSheets`) | `Screens/Forms/Review/ClientAnswerView` (one answer page, D306) over `Screens/Health/Answer/` (`HealthAnswerPage`, `HealthMinorLine`), `Health/Components/HealthAnswersLine`, `Health/Sheets/`, shared header `Screens/Shared/Client/ClientAnswerHeader` | `ClientHealthViewModel` (one owner for the papers, the sheets, the review rule and one form's answers), `PatchTestViewModel`, `ConsentRecordViewModel` | `healthAnswer[.header, .minor, .minor.recordConsent, .answer.<key>, .minorName, .reportedBy, .loading, .error, .missing, .page]`, `patch.*`, `consent.*` (D55, D60, D173) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
@@ -1020,7 +1022,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
   você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
   script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
-  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a read-only field (`ReadOnlyField`, `FieldKindChoice`) after creation; a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); swipe Desligar/Ligar and Delete; a row is
+  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a locked row "How it's answered  🔒 Pick one" (`LockedValueRow`, `FieldKindChoice`) after creation, in one card with the name typed in place (`LabeledFieldRow`, MR-C4); a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); swipe Desligar/Ligar and Delete; a row is
   put in order by dragging it, from its long-press menu (Move up, Move down, then Switch off and Delete, 8H) or its
   accessibility actions, with no Edit button; section titles are flush with the cards; Add in each list's header (D167; its place fixed by the tab). Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
   `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
@@ -1722,7 +1724,7 @@ its newest approved board.
   `bookingRequest.unverified`, `bookingRequest.unverified.releases`.
 - **Accessibility (S12)**: `StepProgressBar` speaks through a 44 pt overlay; `BrandLockup` reads as one image; `SettingsRow`
   title and subtitle wrap to every line.
-- **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
+- **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow`, the last row of the actions card (CV-CL4), a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
 - **3.2 Appointment, "Edit"** (the native form on the client's mist, its titles and notes `ink2`, D170; `EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
@@ -2075,8 +2077,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   the person, with both forms where the language genders the title, feminine first ("Cabeleireira(o)", "Maquiadora(o)").
 
 ### Release hardening (S12)
-- **4.3 ClientEdit, "Export data"**: an `ActionRow` (share icon) right above "Delete data", opening 4.10
-  ExportRecord as a sheet; the two answers to a data-subject request sit together, export first. Help ("A client asked
+- **4.3 ClientEdit, "Export data"**: the first `ActionRow` (share icon) of the actions card, opening 4.10
+  ExportRecord as a sheet; the two answers to a data-subject request are the card's ends, export first (CV-CL4). Help ("A client asked
   me to delete her data") and Privacy ("From her profile, under Edit") now describe this screen.
 - **7.6 Apple Calendar write-through**: switched on with full access, the app keeps a calendar named "Bello Hub" in her
   default calendar account, one event per visit (booked, confirmed, completed; cancelled and no-shows leave), from
@@ -2363,8 +2365,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   (default), Photos, About, Documents (D161). Export, booking, incident and edit live in
   the actions menu.
 - **History** is a timeline of `VisitTimelineRow`s: the real visit day (`RecordVisitDate`: the visit day she noted,
-  else the linked booking's start, else "written on"), service, a short summary, photo thumbnails and the state chip
-  (Draft only; Finalized and Locked appear in the details). The next booking is on top (D161). Bookings that did not
+  else the linked booking's start, else "written on"), service, a short summary and photo thumbnails; a draft's line
+  says "Continue" in the accent under them and opens the visit form on the draft (CV-HI1, FD-38,
+  `TreatmentFlowRequest.continuing`); Finalized and Locked appear in the details. The next booking is on top (D161). Bookings that did not
   happen (cancelled, no-show) are thin rows, never treatment cards; a completed booking with nothing written is
   "Visit with no record" with a Register action. Everything is grouped by stored links, never by date; photos with no visit
   wait in an "Organize" card.
@@ -2428,7 +2431,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   `ToastPill`, board 19), so it stays in view while she scrolls. Closing with a draft asks Keep draft / Delete draft /
   Keep writing.
 - **Dictate** (D163, R10): Listening, Organizing and Review on the same mist with the same floating bar; Review is a line
-  and each answer is Use / Don't use as a list with a check (`ReviewRow`).
+  and each answer is Use / Don't use as a list with a check (`ReviewRow`). "Add to visit" stays one line in the bar at
+  every text size: at the accessibility sizes it takes the largest size that holds the line, with the Large Content
+  Viewer (CV-DT8, FD-49).
 - **Appointment** (D127, D166, the one screen about a booking), on the client's mist: the client's 60 pt face, name and
   "Today, 16:00 · service" (`AppointmentHeader`; a tap opens the client's record), then what is not normal (booked, late, at the
   client's, the plan; "First visit" is quiet words and a confirmed visit says nothing). The main step stays
@@ -2496,8 +2501,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 
 ### Daily work, wave 3 (2026-11-25, `docs/agent-notes/w3-work.md`)
 
-- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the patch-test sheet
-  on that test, titled "Edit patch test", with every field as saved; Save changes stays off until something changes.
+- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the test's read-only
+  detail (`DocumentDetailSheet`, D305, A23f), a test still waiting for its result too (FD-65); Edit in its corner opens
+  the patch-test sheet on that test, titled "Edit patch test", with every field as saved; Save changes stays off until
+  something changes.
 - **Incidents**: rows in the record history and on Visit details open **Incident detail** (`RecordRoute.incidentDetail`,
   sheet): severity chip, what / area / what she did / the visit, the **Follow up** toggle (her to-do, still editable
   after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
@@ -3378,7 +3385,7 @@ Components.
 <!-- track B: begin. Only track B writes between these two lines. -->
 - **What to record** (D292–D295): two tabs (About the client · After the visit), Add in the toolbar, one row per thing (`TemplateFieldRow`: name, status line "Pick one · 4 suggestions · added by you", chevron only when the row opens a sheet), the app's own things among her fields, switched-off fields in their own section. First visit: one info notice (`recordField.firstTime`) until her first change.
 - **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Archive, long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
-- **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link) under New field and in each field's long press.
+- **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link, with the pencil) at the end of the line, apart from New field (MR-O9, FD-50), and in each field's long press.
 - **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
 - **Dictation** (W3 B2, D303): Listening, Organizing and Check what I understood are titled Dictate. Listening: the breathing ring (still under Reduce Motion), the time, the live words in a card, a level-1 `StatusLine` for "plenty of detail" (3 min) or "Nothing heard" (stays, same button). Organizing: the step line (`TimelineRow`), one secondary dock button "Keep my words as notes"; a failure is `ErrorNotice` with Try again inside. Review: one `ListCard`, one `ReviewRow` per field (name; value, or before → now; "New: … · just this time"; a checkbox on the trailing side, moved under the words at the accessibility sizes); "Not dictated, left empty: …" and the lock footer; the primary "Add to visit" never dims. Back on the form a dictated row reads "✦ from dictation" under its answer until she edits it.
 - **Switches** (D336): the visit's own things (notes, reaction, aftercare, Come back in) have the same swipe/long-press "Switch off" as her fields and join the Off section.
@@ -3393,7 +3400,7 @@ Components.
   Add as the native menu ("From paper" on top) and Export as a quiet link (CV-DO1–DO3, DO8, A23a, F7); a kept
   paper, file or patch test opens read-only in `DocumentDetailSheet` with Edit in the corner, a consent signed by the
   client opens its signed copy (CV-DO5–DO7); one answer page `ClientAnswerView` for a health form and her own forms,
-  allergies first with Keep on record (CV-RE1, RE2); one "Keep on record" sheet (`KeepOnRecordSheet`,
+  allergies first, as the safety `InlineNotice` with Keep on record as its link (CV-RE1, RE2, FD-54); one "Keep on record" sheet (`KeepOnRecordSheet`,
   `KeepOnRecordPlaceRow`, CV-RE3); About's lists open one at a time in `AboutListSheet` (CV-SO3); "To update" on the
   health form's Usage (A19). `AboutClientHeader`, Clients/Knowledge and the ClientWhatsApp view
   and VM are gone.
@@ -3494,7 +3501,8 @@ Track E built the More canvas's settings (D322–D332):
 - **Messages to send rows** (MR-G3, D333e): a reminder ready earlier today ends "· ready at 18:00"; aftercare after
   today's visit ends "· ended at 11:00" (`SendQueueWording`), in Alerts and in See all.
 - **iPhone Calendar toasts** say iPhone Calendar (`toast.iPhoneCalendar.on`, `.failed`); the Apple Calendar keys are
-  gone. A kept document's share button says Share (`shareLink.share`); "Open" stays on the toasts. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
+  gone. A kept document's detail says Open (`documentDetail.open`, A23e, FD-64) and shows it full screen
+  (`DocumentViewer`, from memory), where Share (`shareLink.share`) sits in the corner. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
 - **Renames** (D333f): `NoShowPolicyView` is gone; "Change my rule" opens `BookingPolicyView(startsAt: .noShows)`.
 - **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
   which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link

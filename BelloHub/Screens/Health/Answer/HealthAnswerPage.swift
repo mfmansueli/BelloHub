@@ -114,27 +114,16 @@ struct HealthAnswerPage: View {
 
     // MARK: - Sections
 
+    /// The allergies she wrote, first, as the attention card (CV-RE1): the words, and "Keep on record" while some are
+    /// not in About yet.
     private var allergies: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader("healthAnswer.allergies", placement: .inline)
-            ListCard(dividerInset: Spacing.md) {
-                RowWithEnd(title: allergyWords) {
-                    Text(verbatim: allergyWords)
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.coralText)
-                        .padding(.vertical, Spacing.row)
-                } end: {
-                    if !viewModel.allergiesToKeep.isEmpty {
-                        Button { keeps = true } label: { Text("keepOnRecord.title") }
-                            .buttonStyle(.belloLink)
-                            .accessibilityIdentifier("healthAnswer.keepAllergies")
-                    }
-                }
-                .padding(.horizontal, Spacing.md)
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("healthAnswer.allergies")
-        }
+        InlineNotice(
+            style: .safety, title: Text("healthAnswer.allergies"), message: Text(verbatim: allergyWords),
+            action: viewModel.allergiesToKeep.isEmpty ? nil : InlineNotice.Action(
+                title: Text("keepOnRecord.title"), identifier: "healthAnswer.keepAllergies", perform: { keeps = true }
+            )
+        )
+        .accessibilityIdentifier("healthAnswer.allergies")
     }
 
     private var allergyWords: String { viewModel.formatters.list(viewModel.answerAllergies) }

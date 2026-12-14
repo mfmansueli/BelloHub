@@ -17,6 +17,7 @@ struct ReviewStepView: View {
     let onCancel: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
@@ -93,12 +94,27 @@ struct ReviewStepView: View {
 
     private var saveBar: some View {
         FloatingDock {
-            Button { viewModel.saveReviewTapped() } label: {
-                Text("treatmentFlow.review.addToVisit")
-            }
+            Button { viewModel.saveReviewTapped() } label: { saveLabel }
             .buttonStyle(.belloPrimary)
+            // The label is drawn smaller than her size when it would wrap; a long press shows it large.
+            .accessibilityShowsLargeContentViewer()
             .disabled(!viewModel.canSaveReview)
             .accessibilityIdentifier("treatmentFlow.review.saveButton")
+        }
+    }
+
+    /// One line at the largest size that holds it (CV-DT8): at the accessibility sizes the label wrapped into a
+    /// two-line button that covered half of the list above it.
+    private var saveLabel: some View {
+        // Explicit children in order: `ViewThatFits` shows the first that fits and, none fitting, the last.
+        ViewThatFits(in: .horizontal) {
+            // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
+            ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
+                Text("treatmentFlow.review.addToVisit")
+                    .lineLimit(1)
+                    .fixedSize()
+                    .dynamicTypeSize(...size)
+            }
         }
     }
 }

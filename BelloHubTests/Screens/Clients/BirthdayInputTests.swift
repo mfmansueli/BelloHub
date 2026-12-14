@@ -27,6 +27,18 @@ struct BirthdayInputTests {
         #expect(resolve(withYear) == .success(Birthday(month: 3, day: 14, year: 1990)))
     }
 
+    @Test("The row says the birthday only once it is whole (CV-CL4)")
+    func complete() {
+        #expect(BirthdayInput(day: 12, month: 3).complete(currentYear: 2026) == Birthday(month: 3, day: 12))
+        #expect(
+            BirthdayInput(day: 12, month: 3, year: 1990).complete(currentYear: 2026)
+                == Birthday(month: 3, day: 12, year: 1990)
+        )
+        #expect(BirthdayInput().complete(currentYear: 2026) == nil)
+        #expect(BirthdayInput(day: 12).complete(currentYear: 2026) == nil)
+        #expect(BirthdayInput(day: 31, month: 4).complete(currentYear: 2026) == nil)
+    }
+
     @Test("A day without a month, a month without a day, or a year alone is incomplete")
     func incomplete() {
         #expect(resolve(BirthdayInput(day: 14)) == .failure(.incomplete))

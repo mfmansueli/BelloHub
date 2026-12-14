@@ -181,10 +181,7 @@ final class VisitDetailViewModel: RecordCorrecting {
 
     /// Continues a draft, or completes a record still open, in the visit flow.
     var continueRequest: TreatmentFlowRequest? {
-        record.map {
-            TreatmentFlowRequest(clientID: $0.clientID, appointmentID: $0.appointmentID, serviceID: $0.serviceID,
-                                 recordID: $0.id)
-        }
+        record.map(TreatmentFlowRequest.continuing)
     }
 
     /// A new visit for the same client and service, with the parts she chose copied from this one.
