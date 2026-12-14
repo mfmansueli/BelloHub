@@ -387673,6 +387673,96 @@
         }
       }
     },
+    "services.invitation.messageSettled" : {
+      "comment" : "Services, invitation card once her prices are saved (V4): the card stays without its button and says what else she can adjust.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عدّلي ما تريدين: المتابعة والصور والعناية اللاحقة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Passe an, was du möchtest: Folgetermin, Fotos, Nachsorge."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust what you like: follow-up, photos, aftercare."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adjust what you like: follow-up, photos, aftercare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajusta lo que quieras: seguimiento, fotos, cuidados posteriores."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajusta lo que quieras: seguimiento, fotos, cuidados posteriores."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajusta lo que quieras: seguimiento, fotos, cuidados posteriores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajustez ce que vous voulez : suivi, photos, conseils après-soin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो चाहें बदलें: फ़ॉलो-अप, फ़ोटो, ट्रीटमेंट के बाद की देखभाल।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesuaikan sesukamu: tindak lanjut, foto, perawatan lanjutan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Regola quello che vuoi: richiamo, foto, indicazioni post-trattamento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuste o que quiser: retorno, fotos, cuidados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajuste o que quiser: seguimento, fotos, cuidados."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dilediğinizi ayarlayın: takip, fotoğraf, bakım önerileri."
+          }
+        }
+      }
+    },
     "services.invitation.setPrices" : {
       "comment" : "Services, invitation card: opens the screen that sets every missing price.",
       "extractionState" : "manual",
