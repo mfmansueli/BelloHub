@@ -6,10 +6,11 @@
 import SwiftUI
 
 /// The sheet of one of the app's own things with words (MR-C5, C8, C11, C13; D293): allergies, sensitivities,
-/// preferences, recurring requests, the reaction, the aftercare. The preview on top, the name (fixed: the app brings
-/// it), where it shows (fixed: a noted allergy never leaves "Important to know"), then its one list of suggestions
-/// with the archived ones at the end. Save in the corner, dimmed until something changed; a failed save keeps the
-/// sheet open with what she did and says so in one notice with Try again (MR-C14).
+/// preferences, recurring requests, the reaction, the aftercare. The preview on top, then one card of locked rows
+/// (MR-C5): the name (the app brings it), On the record (always), and for an allergy In Important to know (always: a
+/// noted allergy never leaves it), then its one list of suggestions with the archived ones at the end. Save in the
+/// corner, dimmed until something changed; a failed save keeps the sheet open with what she did and says so in one
+/// notice with Try again (MR-C14).
 struct BuiltInThingSheet: View {
     let thing: BuiltInThing
     let viewModel: RecordTemplateViewModel
@@ -51,20 +52,7 @@ struct BuiltInThingSheet: View {
                         .listRowBackground(Color.clear)
                         .listRowInsets(Self.rowInsets)
                 }
-                Section {
-                    ReadOnlyField(title: "fieldEditor.name", value: Text(verbatim: name),
-                                  identifier: "fieldEditor.catalogName")
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(Self.rowInsets)
-                    if thing.isAlwaysImportant {
-                        Text("recordField.status.alwaysImportant")
-                            .font(Typography.footnote)
-                            .foregroundStyle(Palette.ink2)
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(Self.rowInsets)
-                            .accessibilityIdentifier("fieldEditor.alwaysImportant")
-                    }
-                }
+                lockedRows
                 SuggestionsSection(name: name, active: $active, archived: $archived, usage: usage)
                 if viewModel.canRestore(thing) {
                     Section {
@@ -90,6 +78,29 @@ struct BuiltInThingSheet: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    /// What the app fixes, as rows with a lock (MR-C5): the name, On the record, and In Important to know.
+    private var lockedRows: some View {
+        Section {
+            LockedValueRow(
+                label: Text("fieldEditor.name"), value: Text(verbatim: name), hint: Text("fieldEditor.locked.hint"),
+                identifier: "fieldEditor.catalogName"
+            )
+            LockedValueRow(
+                label: Text("fieldEditor.group.onRecord"), value: Text("fieldEditor.locked.always"),
+                hint: Text("fieldEditor.locked.hint"), identifier: "fieldEditor.alwaysOnRecord"
+            )
+            if thing.isAlwaysImportant {
+                LockedValueRow(
+                    label: Text("fieldEditor.locked.inImportant"), value: Text("fieldEditor.locked.always"),
+                    hint: Text("fieldEditor.locked.hint"), identifier: "fieldEditor.alwaysImportant"
+                )
+            }
+        }
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets())
+        .listRowSeparatorTint(Palette.hairline)
     }
 
     private func save() {
