@@ -59,7 +59,7 @@ struct NewClientView: View {
                         onToggle: viewModel.toggleTag, onCreate: createTag,
                         onDeleted: viewModel.tagDeleted
                     )
-                    allergiesList
+                    allergiesRow
                     fieldLines
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         BelloNoteField(
@@ -122,20 +122,37 @@ struct NewClientView: View {
         return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").barTitle(in: locale)
     }
 
-    /// AL-02 (D301): what she is allergic to, from the first visit on: her allergies list, and a new one typed here
-    /// is used for this client only (What to record keeps the list).
-    private var allergiesList: some View {
+    /// AL-02 (D301), CV-CL2: what she is allergic to, from the first visit on, as one row under Tags ("Allergies ·
+    /// Latex") that pushes her allergies list to tick; a new one typed there is used for this client only (What to
+    /// record keeps the list). The row lists every name: allergies are few, and a count would hide which ones.
+    private var allergiesRow: some View {
         let saved = options?.names(in: .allergy) ?? []
         let chosen = viewModel.draft.allergies
-        return OptionCheckList(
-            title: Text(KnowledgeSection.allergies.title), options: OptionNameRules.unique(saved + chosen),
-            isSelected: { OptionNameRules.match($0, in: chosen) != nil },
-            identifier: { "newClient.allergy.\($0)" }, onTap: viewModel.toggleAllergy,
-            newOption: OptionCheckList.NewOption(
-                sheetTitle: Text(KnowledgeSection.allergies.title), existing: saved,
-                identifier: "newClient.allergies.addOption"
-            ) { name, _ in viewModel.toggleAllergy(name) }
-        )
+        return ChoiceLink(
+            title: KnowledgeSection.allergies.titleResource,
+            value: chosen.isEmpty ? nil : chosen.joined(separator: ChoiceSummary.separator),
+            placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
+            identifier: "newClient.allergiesRow"
+        ) {
+            ScrollView {
+                OptionCheckList(
+                    title: Text(KnowledgeSection.allergies.title), options: OptionNameRules.unique(saved + chosen),
+                    isSelected: { OptionNameRules.match($0, in: viewModel.draft.allergies) != nil },
+                    identifier: { "newClient.allergy.\($0)" }, onTap: viewModel.toggleAllergy,
+                    newOption: OptionCheckList.NewOption(
+                        sheetTitle: Text(KnowledgeSection.allergies.title), existing: saved,
+                        identifier: "newClient.allergies.addOption"
+                    ) { name, _ in viewModel.toggleAllergy(name) },
+                    showsTitle: false
+                )
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.md)
+            }
+            .background(Palette.bg)
+            .navigationTitle(Text(KnowledgeSection.allergies.title))
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .belloCard(cornerRadius: Radius.tile)
         .task { await options?.loadIfNeeded() }
     }
 

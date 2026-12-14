@@ -3354,7 +3354,7 @@ Components.
 - **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
 - **Dictation** (W3 B2, D303): Listening, Organizing and Check what I understood are titled Dictate. Listening: the breathing ring (still under Reduce Motion), the time, the live words in a card, a level-1 `StatusLine` for "plenty of detail" (3 min) or "Nothing heard" (stays, same button). Organizing: the step line (`TimelineRow`), one secondary dock button "Keep my words as notes"; a failure is `ErrorNotice` with Try again inside. Review: one `ListCard`, one `ReviewRow` per field (name; value, or before → now; "New: … · just this time"; a checkbox on the trailing side, moved under the words at the accessibility sizes); "Not dictated, left empty: …" and the lock footer; the primary "Add to visit" never dims. Back on the form a dictated row reads "✦ from dictation" under its answer until she edits it.
 - **Switches** (D336): the visit's own things (notes, reaction, aftercare, Come back in) have the same swipe/long-press "Switch off" as her fields and join the Off section.
-- **New client** (D336): her About-the-client lines under the allergies, a `SectionHeader` "About the client" and one `TreatmentFieldInput` per line.
+- **New client** (D336, CV-CL2): Allergies is one `ChoiceLink` row under Tags ("Allergies · Latex") that pushes her allergies list to tick; her About-the-client lines under it, a `SectionHeader` "About the client" and one `TreatmentFieldInput` per line.
 - **Client record** (D337): `EditWhatToRecordLink` ("Edit what to record", link style) under About's card opens `WhatToRecordSheet` at About the client; the visit's O9 opens the same sheet at After the visit.
 <!-- track B: end -->
 
