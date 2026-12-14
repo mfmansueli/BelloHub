@@ -258152,7 +258152,7 @@
       }
     },
     "incident.severity.severe" : {
-      "comment" : "4.9 chip",
+      "comment" : "4.9 chip (FD-07): the strongest of three levels she gives a reaction she saw, her own word, never a clinical grade. Romance languages and German use the everyday \"strong\" (pt Forte, the board's word), not \"grave\" / \"schwer\", which read as a medical verdict.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -258164,7 +258164,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schwer"
+            "value" : "Stark"
           }
         },
         "en" : {
@@ -258182,25 +258182,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Fuerte"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Fuerte"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Fuerte"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sévère"
+            "value" : "Forte"
           }
         },
         "hi" : {
@@ -258218,19 +258218,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Forte"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Forte"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grave"
+            "value" : "Forte"
           }
         },
         "tr" : {
