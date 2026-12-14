@@ -25,7 +25,10 @@ extension XCUIApplication {
         let button = buttons[identifier].firstMatch
         XCTAssertTrue(button.waitToExist(timeout: 8), "no button \(identifier)", file: file, line: line)
         var swipes = 0
-        while !button.isHittable || isBehindPinnedAction(button), swipes < 8 {
+        // A row wholly below the window is swiped to without asking isHittable: on the iOS 27 runtime that question
+        // fails the test ("Activation point invalid") instead of answering false. A long evening Home put it there.
+        while !windows.firstMatch.frame.intersects(button.frame) || !button.isHittable || isBehindPinnedAction(button),
+              swipes < 8 {
             swipeUp()
             swipes += 1
         }
