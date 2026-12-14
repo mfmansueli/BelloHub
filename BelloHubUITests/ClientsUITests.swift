@@ -284,3 +284,39 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(line.waitToVanish(timeout: 5), "Keep both did not let the line go")
     }
 }
+
+// MARK: - New client allergies
+
+extension ClientsUITests {
+    /// AL-02, CV-CL2: Allergies on New client is one row under Tags; it pushes the list, a new word typed there comes
+    /// back ticked, the row shows it, and the saved client's record warns about it.
+    func testAnAllergyChosenWhileAddingAClientShowsOnHerRecord() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Bia Souza", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+
+        let row = app.buttons["newClient.allergiesRow"]
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no Allergies row")
+        app.bringIntoView(row)
+        row.tap()
+        app.tapButton("newClient.allergies.addOption")
+        app.type("Latex", intoField: "optionAdd.field")
+        app.tapButton("optionAdd.confirm")
+        let option = app.buttons["newClient.allergy.Latex"]
+        XCTAssertTrue(option.waitToExist(timeout: 5), "the new allergy is not on the list")
+        XCTAssertTrue(option.isSelected, "the new allergy is not ticked")
+        app.goBack()
+        XCTAssertTrue(row.waitToExist(timeout: 5), "Back did not return to the form")
+        XCTAssertTrue(row.label.contains("Latex"), "the row does not show the allergy: \(row.label)")
+
+        app.tapButton("newClient.saveButton")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5), "the client did not save")
+        let important = app.element("clientProfile.summary.important")
+        XCTAssertTrue(important.waitToExist(timeout: 5), "no allergy warning on the record")
+        XCTAssertTrue(important.label.contains("Latex"))
+    }
+}
