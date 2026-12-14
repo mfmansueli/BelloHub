@@ -1047,8 +1047,8 @@ texts; every one stays `needs_review`.
   primera sesión*, *la prima seduta*, *la première séance*, *die erste Sitzung*, *ilk seans*, *sesi pertama*; never *1ª*, *1.ª*,
   *1re* or *ke-1*.
 - **id *paket perawatan***, in the app and on the page: *Paket* alone is the subscription plan. id an option is *opsi*, never *pilihan*.
-- **A quoted page price quotes the page** (`services.options.hintFrom`): tr *%@ ile başlayan*, id *Mulai dari %@*, as the web's
-  `price.from` writes it.
+- **A quoted page price quotes the page** (`services.options.hintFrom`, since removed): id *Mulai dari %@*, as the web's
+  `price.from` writes it; tr is *%@ ve üzeri* since LANG-68 (§4.36).
 - **The toxin suggestion says what it does, not the drug** (`injectables.toxin`, the pt-BR `toxin` category): *Anti-wrinkle
   injections* in every language (pt-BR *Aplicação antirrugas*, fr *Injections antirides*, de *Anti-Falten-Injektionen*). The
   suggestion is published on her booking page, and many markets forbid naming a prescription drug to the public. She can
@@ -1907,6 +1907,33 @@ every localization; three things were fixed or written down.
   ferie* (198 pt), under the 250 pt of `NavigationTitleFitTests`; en-GB says *holiday* by override.
 
 No native person has read these texts; they stay `needs_review`.
+
+### 4.36 W9 strings, native pass (LANG-68, translator, decided 2026-12-14)
+
+The new and changed keys of W9 (`w9-booking.json`, `w9-clients.json` and the copywriter's FD rows of the same day), read in all
+fourteen localizations. Two questions the copy pass left open are settled here.
+
+- **A reaction is logged with each market's own verb** (FD-44, LANG-45): en *Log a reaction* stays the master; pt-BR *Registrar
+  reação* (the boards' word: Brazilian professionals *registram* anything they keep, and the visit beside it is *Registrar* too,
+  without clash, because the object is always said); pt-PT keeps *Anotar uma reação*, since there *registar* is the visit's verb
+  only (LANG-42). Every other localization keeps its LANG-45 verb. The split is meant; the LANG-45 check stays pt-PT only.
+- **Her "From" price has the page's words** (`services.price.from` in the app, `price.from` on the web): the W9 picker hint
+  quotes the app's line as "the page's own words", so both must match in every language. tr was *%@'den başlayan* in the app and
+  *{price} ile başlayan* on the page; both are now **`%@ ve üzeri`** (`{price} ve üzeri`). *ile başlayan* is "starting with" (a word
+  that starts with a letter), not a price; *'den başlayan* is the native phrase, but its suffix follows the spoken amount
+  (*60'tan*, *30'dan*, *500'den*, *TL'den*), which a fixed string cannot do. *ve üzeri* takes no suffix and is the price-list form
+  (*300 ₺ ve üzeri*); the picker's plain hint says *Fiyattan sonra “ve üzeri”*. id was *Mulai %@* in the app and *Mulai dari
+  {price}* on the page: the app now says *Mulai dari %@* (LANG-48).
+- **hi *बुक हो गई*** for the booked confirmation: its subject is the feminine *अपॉइंटमेंट* (glossary).
+- **Quotation marks of the new keys**: es (Spain) and it “ ” (LANG-65, §4.32), fr « » with no-break spaces, de „ “, ar « ».
+  fr and it write *l’app* with the typographic apostrophe; fr has the no-break space before *:* and *;*.
+- **A place whose name starts with a preposition is quoted**: it *In “Da sapere”*, fr *Dans « À savoir »*; the other languages
+  keep the plain name, as `bookingSettings.linked.inAvailability` does. pt-BR *Na Conta*, not *Em Conta* (*em conta* reads as
+  "affordable"), as pt-PT already said.
+- **pt-BR *Como se responde*** for the locked kind row: *Como responde* reads as "how he or she answers".
+
+`LANG-68` rules in scripts/check-strings.py hold the tr and id "From" lines and the hi feminine. No native person has read these
+texts; they stay `needs_review`.
 
 ## 5. Profession catalog
 
