@@ -108,7 +108,7 @@ struct IncidentContentView: View {
         }
         let day = visitDay(record)
         return Text(spoken: LocalizedStringResource(
-            "incident.live.visit", defaultValue: "Shows in: History, and on the visit of \(day)."
+            "incident.live.visit", defaultValue: "Shows in: History and the \(day) visit."
         ), locale: locale)
     }
 

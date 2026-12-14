@@ -101588,85 +101588,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل المستندات. يُرجى المحاولة مرة أخرى."
+            "value" : "تعذّر فتح المستندات. يُرجى إعادة المحاولة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Dokumente konnten nicht geladen werden. Versuche es erneut."
+            "value" : "Die Dokumente ließen sich nicht öffnen. Versuche es erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Could not load the documents. Try again."
+            "value" : "Couldn't open the documents. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Could not load the documents. Try again."
+            "value" : "Couldn't open the documents. Try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron cargar los documentos. Inténtalo de nuevo."
+            "value" : "No se han podido abrir los documentos. Vuelve a intentarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron cargar los documentos. Inténtalo de nuevo."
+            "value" : "No se pudieron abrir los documentos. Vuelve a intentarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron cargar los documentos. Inténtalo de nuevo."
+            "value" : "No se pudieron abrir los documentos. Vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de charger les documents. Réessayez."
+            "value" : "Impossible d’ouvrir les documents. Réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दस्तावेज़ लोड नहीं हो सके। फिर कोशिश करें।"
+            "value" : "दस्तावेज़ नहीं खुल सके। दोबारा कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dokumen tidak dapat dimuat. Coba lagi."
+            "value" : "Dokumen tidak bisa dibuka. Coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile caricare i documenti. Riprova."
+            "value" : "Impossibile aprire i documenti. Riprova."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível carregar os documentos. Tente de novo."
+            "value" : "Não foi possível abrir os documentos. Tente de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível carregar os documentos. Tente novamente."
+            "value" : "Não foi possível abrir os documentos. Tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belgeler yüklenemedi. Tekrar deneyin."
+            "value" : "Belgeler açılamadı. Tekrar deneyin."
           }
         }
       }
@@ -256910,13 +256910,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows in: History, and on the visit of %@."
+            "value" : "Shows in: History and the %@ visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shows in: History, and on the visit of %@."
+            "value" : "Shows in: History and the %@ visit."
           }
         },
         "es" : {
