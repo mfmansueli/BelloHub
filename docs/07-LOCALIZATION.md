@@ -1886,6 +1886,27 @@ VoiceOver itself says for that color (pt-PT *Cinzento*, it *Arancione*, id *Abu-
 **hi Gray is *ग्रे***: VoiceOver's *धूसर* is the textbook word (the loanword rule of §1), and *स्लेटी* names a slate,
 bluish grey, which is what the *नीला* dot looks like. No native person has read these texts; they stay `needs_review`.
 
+### 4.35 Final canvas copy, native pass (LANG-67, translator, decided 2026-12-14)
+
+The five keys the copywriter changed for the final canvas check (FD-07, FD-09, FD-11, CV-DP3, CV-DO4) read natively in
+every localization; three things were fixed or written down.
+
+- **Shows in a reaction note** (`incident.live`, `incident.live.visit`) is a "Shows in" line like the others (LANG-65):
+  fr *Apparaît dans :* with the no-break space, and the `SHOWS_IN_KEYS` checks cover both keys now. The visit's date
+  is the abbreviated one with its year, so it says *nella visita in data %@*, as LANG-44: *del* changes before 8 and 11.
+  pt *de %@*, es *del %@*, fr *du %@* and de *vom %@* stay the same before every number.
+- **Her own reaction rating** (`incident.severity.mild`, `.moderate`, `.severe`) is everyday words, never a clinical
+  grade: pt-BR *Leve / Moderada / Forte* (pt-PT *Ligeira* for the mild one), es *Leve / Moderada / Fuerte*, it *Lieve /
+  Moderata / Forte*, fr *Légère / Modérée / Forte* (agreeing with *réaction*), de *Leicht / Mittel / Stark*, hi *हल्की /
+  मध्यम / तेज़*. tr *Hafif / Orta / Şiddetli*, id *Ringan / Sedang / Berat* and ar *خفيفة / متوسطة / شديدة* stay: there the
+  trio is what anyone says of rain or pain, and *Ağır*, *Parah* or *خطيرة* would be the verdict. Never *Grave*, *Sévère*, *Schwer* or *गंभीर* for
+  the strongest chip; a `LANG-67` rule in scripts/check-strings.py fails on them.
+- **Day off or vacation** (`availability.dayOffSheet.addTitle`, the same words as `availability.add.dayOff`) is an inline
+  title: measured at 17 pt semibold, the widest is fr *Jour de congé ou vacances* (216 pt) and it *Giorno di chiusura o
+  ferie* (198 pt), under the 250 pt of `NavigationTitleFitTests`; en-GB says *holiday* by override.
+
+No native person has read these texts; they stay `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

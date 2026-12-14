@@ -256850,7 +256850,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Historique."
+            "value" : "Apparaît dans : Historique."
           }
         },
         "hi" : {
@@ -256892,7 +256892,7 @@
       }
     },
     "incident.live.visit" : {
-      "comment" : "CV-DP3. Live line under a new reaction note when she chose the visit it belongs to. %@ is that visit's short date (\"Dec 12\"). \"History\" is the record's History tab.",
+      "comment" : "CV-DP3. Live line under a new reaction note when she chose the visit it belongs to. %@ is that visit's date, abbreviated with its year (\"Dec 12, 2026\"). \"History\" is the record's History tab. it says in data %@: del changes before 8 and 11 (LANG-44, LANG-67).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -256940,7 +256940,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apparaît dans : Historique et dans la visite du %@."
+            "value" : "Apparaît dans : Historique et dans la visite du %@."
           }
         },
         "hi" : {
@@ -256958,7 +256958,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compare in: Storico e nella visita del %@."
+            "value" : "Compare in: Storico e nella visita in data %@."
           }
         },
         "pt-BR" : {
