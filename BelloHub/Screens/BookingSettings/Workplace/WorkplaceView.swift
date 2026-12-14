@@ -77,7 +77,7 @@ struct WorkplaceView: View {
                         icon: .search, area: .agenda,
                         title: viewModel.street.isEmpty
                             ? Text("workplace.address.search") : Text(verbatim: viewModel.street),
-                        subtitle: viewModel.addressDetail.map { Text(verbatim: $0) }, showsChevron: true
+                        subtitle: viewModel.addressDetail.map { Text(spoken: $0, locale: locale) }, showsChevron: true
                     )
                 }
                 .buttonStyle(.belloRow)
