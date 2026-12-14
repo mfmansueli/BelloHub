@@ -67,6 +67,9 @@ final class ServicesShotsUITests: XCTestCase {
                 price.typeText("60")
                 saveScreen(app, "\(prefix)-E3-show")
                 app.tapButton("serviceEditor.priceModeMenu")
+                // The menu grows out of its row: the picture waits for its last choice, or it catches the morph.
+                let last = Self.modeWords[locale]?["hide"] ?? "Don't show"
+                _ = app.menuItem("serviceEditor.priceModeMenu.hide", englishLabel: last).waitToBeHittable(timeout: 5)
                 saveScreen(app, "\(prefix)-E2-menu")
                 chooseMode(app, "onRequest", locale: locale)
                 save(app, "\(prefix)-E5-on-request")

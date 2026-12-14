@@ -112,15 +112,20 @@ struct PriceCard: View {
             selection: Binding(
                 get: { PriceCardRules.shownMode(display, hasOptions: hasOptions) }, set: { display = $0 }
             ),
-            value: PriceCardRules.shownMode(display, hasOptions: hasOptions).label.resolved(in: locale)
+            value: PriceCardRules.shownMode(display, hasOptions: hasOptions).label.resolved(in: locale),
+            wrapsInPicker: false
         ) {
-            // Two texts make the system menu's title and its short line under it (services E2, FD-58).
+            // A toggle's two sibling texts are the system menu item's title and the short line under it, with the
+            // check on the chosen one (services E2, FD-58); a picker's option showed only its first line.
             ForEach(PriceCardRules.modes(offered, hasOptions: hasOptions), id: \.self) { mode in
-                VStack {
+                Toggle(isOn: Binding(
+                    get: { PriceCardRules.shownMode(display, hasOptions: hasOptions) == mode },
+                    set: { if $0 { display = mode } }
+                )) {
                     Text(mode.label.resolved(in: locale))
                     Text(verbatim: modeHint(mode))
                 }
-                .tag(mode)
+                .accessibilityIdentifier("\(idPrefix).priceModeMenu.\(mode.rawValue)")
             }
         }
         .padding(.horizontal, Spacing.md)
