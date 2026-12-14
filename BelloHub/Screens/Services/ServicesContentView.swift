@@ -114,7 +114,7 @@ struct ServicesContentView: View {
             notices
             if showsInvitation || pricesSaved, !isSearching, !editMode.isEditing {
                 Section {
-                    ServicesInvitationCard(onSetPrices: showsInvitation ? setPrices : nil)
+                    ServicesInvitationCard(onSetPrices: setPricesAction)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }
@@ -281,8 +281,6 @@ struct ServicesContentView: View {
         withAnimation(reduceMotion ? nil : .default) { editMode = .active }
     }
 
-    private var showsInvitation: Bool { ServicesListRules.showsInvitation(viewModel.services) }
-
     /// Set prices (L3, V1): every missing value on one screen.
     private func setPrices() {
         showsSetPrices = true
@@ -295,5 +293,18 @@ struct ServicesContentView: View {
     private var formatters: Formatters {
         let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Invitation
+
+// Kept outside the struct's body so it stays within the type length rule.
+extension ServicesContentView {
+    private var showsInvitation: Bool { ServicesListRules.showsInvitation(viewModel.services) }
+
+    /// The invitation's button while prices are missing; none once they were saved (V4).
+    private var setPricesAction: (() -> Void)? {
+        guard showsInvitation else { return nil }
+        return { setPrices() }
     }
 }

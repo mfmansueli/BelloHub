@@ -95,55 +95,6 @@ struct AccountContentView: View {
         }
     }
 
-    /// Name, business and @ as label · value rows of one card, edited where they are read (MR-A1, FD-35); a field's
-    /// error is one line under the card.
-    private var profileSection: some View {
-        SettingsSection(title: "account.section.profile") {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ListCard(dividerInset: Spacing.md) {
-                    inlineField(
-                        "account.field.name", text: $viewModel.displayName, prompt: nil, identifier: "account.nameField"
-                    )
-                    inlineField(
-                        "account.field.businessName", text: $viewModel.businessName,
-                        prompt: "account.field.businessName.prompt", identifier: "account.businessNameField"
-                    )
-                    inlineField(
-                        "socialHandle.title", text: $viewModel.socialHandle, prompt: "socialHandle.prompt",
-                        isSensitive: true, identifier: "account.socialHandleField"
-                    )
-                }
-                ForEach(fieldErrors, id: \.self) { message in
-                    Text(message).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                        .accessibilityAddTraits(.updatesFrequently)
-                }
-                FooterNote(text: "socialHandle.note", icon: .info)
-            }
-        }
-    }
-
-    /// One row: the title, and the field after it with its words at the trailing edge.
-    private func inlineField(
-        _ title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey?, isSensitive: Bool = false,
-        identifier: String
-    ) -> some View {
-        LabeledValueRow(label: Text(title), style: .setting, combines: false) {
-            TextField(text: text, prompt: prompt.map { Text.prompt($0) }) { Text(title) }
-                .multilineTextAlignment(.trailing)
-                .autocorrectionDisabled(isSensitive)
-                .textInputAutocapitalization(isSensitive ? .never : .words)
-                .accessibilityIdentifier(identifier)
-        }
-    }
-
-    /// The errors of the three fields, in their order.
-    private var fieldErrors: [LocalizedStringKey] {
-        [
-            nameError(viewModel.nameIssue), nameError(viewModel.businessNameIssue),
-            SocialHandleField.error(for: viewModel.socialHandle)
-        ].compactMap { $0 }
-    }
-
     /// "On your page: Maria Silva · Studio Bella, with your photo." Her page's name follows what she types.
     /// With only her name, her name alone (`AccountRules.pageLine`).
     @ViewBuilder
@@ -289,14 +240,6 @@ struct AccountContentView: View {
         String(localized: LocalizedStringResource("bookingSettings.link.copied").localized(in: locale))
     }
 
-    private func nameError(_ issue: AccountRules.NameIssue?) -> LocalizedStringKey? {
-        switch issue {
-        case .empty: "account.error.nameEmpty"
-        case .tooLong: "account.error.nameTooLong"
-        case nil: nil
-        }
-    }
-
     private var deletionSheetBinding: Binding<Bool> {
         Binding(
             get: { viewModel.deletion != .idle },
@@ -317,5 +260,67 @@ struct AccountContentView: View {
 
     private var bookingLinkText: String {
         bookingSetup.setup.slug.map { BookingLink(slug: $0).display } ?? ""
+    }
+}
+
+// MARK: - Profile
+
+// The profile card's three inline fields live here so the screen's body stays within the type length rule.
+extension AccountContentView {
+    /// Name, business and @ as label · value rows of one card, edited where they are read (MR-A1, FD-35); a field's
+    /// error is one line under the card.
+    private var profileSection: some View {
+        SettingsSection(title: "account.section.profile") {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                ListCard(dividerInset: Spacing.md) {
+                    inlineField(
+                        "account.field.name", text: $viewModel.displayName, prompt: nil, identifier: "account.nameField"
+                    )
+                    inlineField(
+                        "account.field.businessName", text: $viewModel.businessName,
+                        prompt: "account.field.businessName.prompt", identifier: "account.businessNameField"
+                    )
+                    inlineField(
+                        "socialHandle.title", text: $viewModel.socialHandle, prompt: "socialHandle.prompt",
+                        isSensitive: true, identifier: "account.socialHandleField"
+                    )
+                }
+                ForEach(Array(fieldErrors.enumerated()), id: \.offset) { _, message in
+                    Text(message).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+                FooterNote(text: "socialHandle.note", icon: .info)
+            }
+        }
+    }
+
+    /// One row: the title, and the field after it with its words at the trailing edge.
+    private func inlineField(
+        _ title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey?, isSensitive: Bool = false,
+        identifier: String
+    ) -> some View {
+        LabeledValueRow(label: Text(title), style: .setting, combines: false) {
+            TextField(text: text, prompt: prompt.map { Text.prompt($0) }) { Text(title) }
+                .multilineTextAlignment(.trailing)
+                .autocorrectionDisabled(isSensitive)
+                .textInputAutocapitalization(isSensitive ? .never : .words)
+                .accessibilityIdentifier(identifier)
+        }
+    }
+
+    /// The errors of the three fields, in their order.
+    private var fieldErrors: [LocalizedStringKey] {
+        [
+            nameError(viewModel.nameIssue), nameError(viewModel.businessNameIssue),
+            SocialHandleField.error(for: viewModel.socialHandle)
+        ].compactMap { $0 }
+    }
+
+    private func nameError(_ issue: AccountRules.NameIssue?) -> LocalizedStringKey? {
+        switch issue {
+        case .empty: "account.error.nameEmpty"
+        case .tooLong: "account.error.nameTooLong"
+        case nil: nil
+        }
     }
 }

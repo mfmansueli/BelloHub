@@ -64,8 +64,8 @@ struct DeviceAccessView: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             TwoPhonesPicture()
             header(
-                title: Text("deviceAccess.approve.title"), message: Text(verbatim: askMessage(hasNumber: number != nil)),
-                centered: true
+                title: Text("deviceAccess.approve.title"),
+                message: Text(verbatim: askMessage(hasNumber: number != nil)), centered: true
             )
             if let number {
                 ApprovalNumberCard(number: number) { Text("deviceAccess.approve.numberHint") }

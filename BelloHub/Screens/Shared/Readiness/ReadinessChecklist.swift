@@ -136,12 +136,8 @@ struct ReadinessChecklist: View {
 
     // MARK: - Words
 
-    /// "Maria Silva · Studio Bella", or her name alone.
     private var nameValue: String? {
-        guard let name = values.name else { return nil }
-        guard let business = values.business?.trimmingCharacters(in: .whitespacesAndNewlines), !business.isEmpty,
-              business != name else { return name }
-        return "\(BidiIsolate.wrap(name)) · \(BidiIsolate.wrap(business))"
+        values.name.map { Self.nameLine(name: $0, business: values.business) }
     }
 
     private var nameNote: Text? {
@@ -160,6 +156,13 @@ struct ReadinessChecklist: View {
 
     /// Her place, the area she covers, or both, by her mode ("Rua Augusta 1200, São Paulo · Zona Sul").
     private var placeValue: String? { values.setup.placeSummary }
+
+    /// "Maria Silva · Studio Bella" (MR-BB3), or her name alone when there is no business name or it is the same.
+    nonisolated static func nameLine(name: String, business: String?) -> String {
+        guard let business = business?.trimmingCharacters(in: .whitespacesAndNewlines), !business.isEmpty,
+              business != name else { return name }
+        return "\(BidiIsolate.wrap(name)) · \(BidiIsolate.wrap(business))"
+    }
 
     /// The name the name row shows: hers, or her business's when she gave only that; nil while both are empty.
     nonisolated static func shownName(displayName: String, businessName: String) -> String? {
