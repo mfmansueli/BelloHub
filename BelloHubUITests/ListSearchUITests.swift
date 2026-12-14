@@ -6,26 +6,27 @@
 import XCTest
 
 /// The one search of every list (D151): a magnifying glass at the top trailing corner that opens the field and narrows
-/// the list, on Clients, the client picker, the merge and a long choice list.
+/// the list, on the merge and a long choice list. Clients and the client picker keep the field open on the page, under
+/// the title (CV-CL1, CV-EN2, FD-39, FD-47).
 @MainActor
 final class ListSearchUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    func testClientsHasTheGlassAtTheTopAndFindsOne() {
+    func testClientsHasTheFieldOnThePageAndFindsOne() {
         let app = XCUIApplication.launchedOnHome()
         app.openClientsTab()
         XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 10), "no client")
-        expectGlassAtTopTrailing(app)
+        expectFieldOnTop(app)
         narrow(app, rows: "clients.row.")
     }
 
-    func testTheClientPickerHasTheGlassAndFindsOne() {
+    func testTheClientPickerHasTheFieldAndFindsOne() {
         let app = XCUIApplication.launchedOnHome()
         app.tapButton("home.quick.registerVisit")
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "no picker")
-        expectGlassAtTopTrailing(app)
+        expectFieldOnTop(app)
         narrow(app, rows: "clientPicker.client.")
     }
 
@@ -62,6 +63,14 @@ final class ListSearchUITests: XCTestCase {
         XCTAssertTrue(glass.waitToExist(timeout: 5), "no magnifying glass")
         XCTAssertGreaterThan(glass.frame.midX, app.frame.width / 2, "not at the trailing side")
         XCTAssertLessThan(glass.frame.midY, app.frame.height / 4, "not at the top")
+    }
+
+    /// The field is there without a tap, in the top part of the screen, and no glass stands for it.
+    private func expectFieldOnTop(_ app: XCUIApplication) {
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitToExist(timeout: 5), "no search field on the page")
+        XCTAssertLessThan(field.frame.midY, app.frame.height / 3, "not at the top")
+        XCTAssertFalse(app.searchGlass.exists, "a glass stands for the field")
     }
 
     private func narrow(_ app: XCUIApplication, rows prefix: String) {
