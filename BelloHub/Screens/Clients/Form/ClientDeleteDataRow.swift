@@ -15,6 +15,8 @@ struct ClientDeleteDataRow: View {
     let firstName: String
     /// Its own identifier where several can show (the data requests in Alerts); the edit screen keeps its own.
     var identifier = "clientEdit.deleteDataRow"
+    /// Off inside a grouped card (Edit client's last rows, CV-CL4).
+    var standsAlone = true
     /// Called with the ids of the queued server deletions (D74: a data request waits for them).
     let onDeleted: (_ serverActions: [UUID]) -> Void
 
@@ -31,7 +33,7 @@ struct ClientDeleteDataRow: View {
         ActionRow(
             icon: .trash, area: .clients, title: "clientEdit.deleteData.title",
             subtitle: Text("clientEdit.deleteData.subtitle"), isDestructive: true,
-            showsChevron: false, identifier: identifier, action: ask
+            showsChevron: false, standsAlone: standsAlone, identifier: identifier, action: ask
         )
         // Everything of hers leaves the vault (photos included) before the toast: the row works until then.
         .buttonLoading(deletion.isDeleting)

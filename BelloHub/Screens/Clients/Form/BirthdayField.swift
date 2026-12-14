@@ -5,35 +5,43 @@
 
 import SwiftUI
 
-/// "Birthday": a day, a month and an optional year, each a native menu. Nothing to type, so nothing invalid can be
-/// entered one piece at a time; only a half-picked date ("day, no month") is a problem, and it is said under the field.
-/// A client who does not share her year still has a birthday, so the year can stay empty.
+/// "Birthday" as one row of a card (CV-CL4): "Birthday  12 Mar" closed; opened in place (the native disclosure,
+/// `ValueDisclosure`), a day, a month and an optional year, each a native menu, and Clear. Nothing to type, so nothing
+/// invalid can be entered one piece at a time; only a half-picked date ("day, no month") is a problem, said under the
+/// row, which opens to show it. A client who does not share her year still has a birthday, so the year can stay empty.
 struct BirthdayField: View {
     @Binding var birthday: BirthdayInput
     let problem: BirthdayInput.Problem?
     let currentYear: Int
+    let formatters: Formatters
+    @State private var isExpanded = false
     @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            // The label and Clear share the line only while both fit whole (ROW-1).
-            FieldHeader("clientForm.birthday") {
-                if !birthday.isEmpty {
-                    // The link level puts the 44 pt frame and the tap shape on the label: outside it they drew space
-                    // that did not answer (F2-05, a 38 x 19 pt target).
-                    Button { birthday = BirthdayInput() } label: { Text("clientForm.birthday.clear") }
-                        .buttonStyle(.belloLink)
-                        .accessibilityIdentifier("clientEdit.birthdayClearButton")
+            ValueDisclosure(
+                title: Text("clientForm.birthday"), value: summary, isExpanded: $isExpanded,
+                identifier: "clientEdit.birthdayRow"
+            ) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    // Side by side while the day and the year keep their width and the month name fits whole between
+                    // them; otherwise one under the other (ROW-1). Equal thirds broke "Septiembre" inside its menu.
+                    // A layout and not a `ViewThatFits` of two stacks: the menus keep their identity when they stack,
+                    // so a larger text size grows them in place (the Dynamic Type audit read the swap as text that does
+                    // not scale).
+                    FittingRow(spacing: Spacing.sm) {
+                        dayMenu
+                        monthMenu.fittingRowFlexible()
+                        yearMenu
+                    }
+                    if !birthday.isEmpty {
+                        // The link level puts the 44 pt frame and the tap shape on the label: outside it they drew
+                        // space that did not answer (F2-05, a 38 x 19 pt target).
+                        Button { birthday = BirthdayInput() } label: { Text("clientForm.birthday.clear") }
+                            .buttonStyle(.belloLink)
+                            .accessibilityIdentifier("clientEdit.birthdayClearButton")
+                    }
                 }
-            }
-            // Side by side while the day and the year keep their width and the month name fits whole between them;
-            // otherwise one under the other (ROW-1). Equal thirds broke "Septiembre" inside its menu.
-            // A layout and not a `ViewThatFits` of two stacks: the menus keep their identity when they stack, so a
-            // larger text size grows them in place (the Dynamic Type audit read the swap as text that does not scale).
-            FittingRow(spacing: Spacing.sm) {
-                dayMenu
-                monthMenu.fittingRowFlexible()
-                yearMenu
             }
             if let problem {
                 Text(message(for: problem))
@@ -43,6 +51,14 @@ struct BirthdayField: View {
                     .accessibilityIdentifier("clientEdit.birthdayError")
             }
         }
+        // A save that found a half-picked date opens the row on the menus that need her.
+        .onChange(of: problem) { _, problem in if problem != nil { isExpanded = true } }
+    }
+
+    /// "12 Mar" or "12 Mar 1990" once whole; nothing while empty or half-picked (the problem line says what is
+    /// missing).
+    private var summary: String? {
+        birthday.complete(currentYear: currentYear).map(formatters.birthday)
     }
 
     private var dayMenu: some View {

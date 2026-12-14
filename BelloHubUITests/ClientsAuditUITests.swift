@@ -102,7 +102,8 @@ final class ClientsAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("clientMerge.list").waitToExist(timeout: 5), "\(tag) merge")
         try audit(app, "\(tag) merge")
         app.tapButton("clientMerge.cancelButton")
-        app.tapButton("clientEdit.cancelButton")
+        // Nothing changed: Back, not Cancel, leaves Edit (CV-CL4).
+        app.navigationBars.buttons.element(boundBy: 0).tap()
 
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)

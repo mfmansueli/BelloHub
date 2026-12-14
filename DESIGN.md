@@ -877,7 +877,7 @@ options (B); the form review save (C1). None was in Services.
 | Respostas salvas (More, Clients; D130) | *Gone (W3 B, D277): the saved lists live in What to record; `Screens/Personalization` was deleted.* | | |
 | New option (sheet from "New option", the last line of an `OptionCheckList`, D163) | `Screens/Shared/Options/OptionAddSheet` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
-| 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
+| 4.3 ClientEdit (pushed from the record: Back until a change, then Cancel, Save in the corner, `editorToolbar(presentation: .pushed)`; the birthday one row that opens in place; Export, Merge, Archive and Delete data the rows of one card, CV-CL4, FD-36) (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `BirthdayField`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 About list (sheet, one list at a time, D308) | `Clients/Profile/Info/AboutListSheet` | `AboutListViewModel` | `clientKnowledge.*` |
 | 4.5 HealthFormAnswer: one health form's answers (pushed from a health form on Documents or History, Alerts, the send sheet; D173 replaced the "Health and consents" folder). The patch test and record sheets open from Documents, from the answer page (guardian consent) and from the visit's "Before you start" line (`HealthStartSheets`) | `Screens/Forms/Review/ClientAnswerView` (one answer page, D306) over `Screens/Health/Answer/` (`HealthAnswerPage`, `HealthMinorLine`), `Health/Components/HealthAnswersLine`, `Health/Sheets/`, shared header `Screens/Shared/Client/ClientAnswerHeader` | `ClientHealthViewModel` (one owner for the papers, the sheets, the review rule and one form's answers), `PatchTestViewModel`, `ConsentRecordViewModel` | `healthAnswer[.header, .minor, .minor.recordConsent, .answer.<key>, .minorName, .reportedBy, .loading, .error, .missing, .page]`, `patch.*`, `consent.*` (D55, D60, D173) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
@@ -1698,7 +1698,7 @@ your client does" rows. Creating opens the gallery with Blank first and the prof
   `bookingRequest.unverified`, `bookingRequest.unverified.releases`.
 - **Accessibility (S12)**: `StepProgressBar` speaks through a 44 pt overlay; `BrandLockup` reads as one image; `SettingsRow`
   title and subtitle wrap to every line.
-- **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
+- **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow`, the last row of the actions card (CV-CL4), a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
 - **3.2 Appointment, "Edit"** (the native form on the client's mist, its titles and notes `ink2`, D170; `EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
@@ -2051,8 +2051,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   the person, with both forms where the language genders the title, feminine first ("Cabeleireira(o)", "Maquiadora(o)").
 
 ### Release hardening (S12)
-- **4.3 ClientEdit, "Export data"**: an `ActionRow` (share icon) right above "Delete data", opening 4.10
-  ExportRecord as a sheet; the two answers to a data-subject request sit together, export first. Help ("A client asked
+- **4.3 ClientEdit, "Export data"**: the first `ActionRow` (share icon) of the actions card, opening 4.10
+  ExportRecord as a sheet; the two answers to a data-subject request are the card's ends, export first (CV-CL4). Help ("A client asked
   me to delete her data") and Privacy ("From her profile, under Edit") now describe this screen.
 - **7.6 Apple Calendar write-through**: switched on with full access, the app keeps a calendar named "Bello Hub" in her
   default calendar account, one event per visit (booked, confirmed, completed; cancelled and no-shows leave), from

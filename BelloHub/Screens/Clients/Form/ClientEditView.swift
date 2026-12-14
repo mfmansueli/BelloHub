@@ -8,10 +8,11 @@ import SwiftUI
 /// 4.3 ClientEdit. Name, WhatsApp, email, birthday and tags; stopping online booking with a private reason; turning
 /// reminders off; archiving (the client leaves the lists, the record stays, and she can be restored) and merging a
 /// duplicate profile into this one; exporting her record (4.10) and deleting her data when she asks
-/// (`ClientDeleteDataRow`, D30): the two answers to a data-subject request sit together, export first.
+/// (`ClientDeleteDataRow`, D30): Export, Merge, Archive and Delete data are the rows of one card (CV-CL4), the two
+/// answers to a data-subject request at its ends. The birthday is one row that opens in place (`BirthdayField`).
 ///
-/// It is pushed on the Clients stack, so the back button is replaced by Cancel: leaving with unsaved changes asks
-/// first.
+/// It is pushed from the record (CV-CL4, D271): Back until she changes something, then Cancel, which asks before it
+/// drops a change, and Save lit in the corner (`editorToolbar`).
 struct ClientEditView: View {
     let onFinish: (ClientFormViewModel.Finish) -> Void
     let onOpenExisting: (UUID) -> Void
@@ -22,10 +23,8 @@ struct ClientEditView: View {
 
     @State private var viewModel: ClientFormViewModel
     @State private var confirmsArchive = false
-    @State private var confirmsDiscard = false
     @State private var showsMerge = false
     @State private var recordSheet: RecordSheet?
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(FormLinkService.self) private var formLinks: FormLinkService?
@@ -66,26 +65,12 @@ struct ClientEditView: View {
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
             .toolbarVisibility(.hidden, for: .tabBar)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: cancel)
-                        .accessibilityIdentifier("clientEdit.cancelButton")
-                        .keyboardShortcut(.cancelAction)
-                        .discardChangesDialog(
-                            isPresented: $confirmsDiscard, identifier: "clientEdit.discardButton",
-                            onDiscard: { dismiss() }
-                        )
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    // An editor says "Save", never a bare check (D271).
-                    ToolbarConfirmButton(title: Text("common.save")) { viewModel.save() }
-                        .disabled(!viewModel.canSave)
-                        .accessibilityIdentifier("clientEdit.saveButton")
-                }
-            }
+            .editorToolbar(
+                hasChanges: viewModel.isDirty, canSave: viewModel.canSave, isSaving: viewModel.isSaving,
+                presentation: .pushed, idPrefix: "clientEdit", onSave: viewModel.save
+            )
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
             .belloSheet(isPresented: $showsMerge) {
@@ -153,10 +138,14 @@ struct ClientEditView: View {
                     .fixedAvatarText()
                     .frame(maxWidth: .infinity)
                 ClientFormFields(viewModel: viewModel, idPrefix: "clientEdit", onOpenExisting: onOpenExisting)
-                BirthdayField(
-                    birthday: Binding(get: { viewModel.draft.birthday }, set: { viewModel.draft.birthday = $0 }),
-                    problem: viewModel.birthdayProblem, currentYear: viewModel.currentYear
-                )
+                ListCard {
+                    BirthdayField(
+                        birthday: Binding(get: { viewModel.draft.birthday }, set: { viewModel.draft.birthday = $0 }),
+                        problem: viewModel.birthdayProblem, currentYear: viewModel.currentYear, formatters: formatters
+                    )
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.xs)
+                }
                 .revealed(as: .birthday, by: viewModel)
                 ClientTagPicker(
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
@@ -173,18 +162,30 @@ struct ClientEditView: View {
         .accessibilityIdentifier("clientEdit.form")
     }
 
+    /// One card of rows (CV-CL4): Export (its home is Documents; this row opens it), Merge, Archive or Restore, and
+    /// Delete data last.
     private var actions: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+            ActionRow(
+                icon: .share, area: .clients, title: "clientEdit.exportData.title",
+                subtitle: Text("clientEdit.export.inDocuments"), standsAlone: false,
+                identifier: "clientEdit.exportDataRow", action: { recordSheet = .exportRecord(clientID: clientID) }
+            )
+            ActionRow(
+                icon: .clients, area: .clients, title: "clientEdit.merge",
+                subtitle: Text("clientEdit.merge.subtitle"), standsAlone: false, identifier: "clientEdit.mergeRow",
+                action: { showsMerge = true }
+            )
             if viewModel.original?.isArchived == true {
                 ActionRow(
                     icon: .box, area: .clients, title: Text(spoken: restoreTitle, locale: locale),
-                    subtitle: Text("clientEdit.restore.subtitle"), showsChevron: false,
+                    subtitle: Text("clientEdit.restore.subtitle"), showsChevron: false, standsAlone: false,
                     identifier: "clientEdit.restoreRow", action: { viewModel.setArchived(false) }
                 )
             } else {
                 ActionRow(
                     icon: .box, area: .clients, title: Text(spoken: archiveRowTitle, locale: locale),
-                    subtitle: Text("clientEdit.archive.subtitle"), showsChevron: false,
+                    subtitle: Text("clientEdit.archive.subtitle"), showsChevron: false, standsAlone: false,
                     identifier: "clientEdit.archiveRow", action: { confirmsArchive = true }
                 )
                 .anchoredConfirmation(archiveTitle, isPresented: $confirmsArchive) {
@@ -195,17 +196,9 @@ struct ClientEditView: View {
                     Text(archiveMessage)
                 }
             }
-            ActionRow(
-                icon: .clients, area: .clients, title: "clientEdit.merge",
-                subtitle: Text("clientEdit.merge.subtitle"), identifier: "clientEdit.mergeRow",
-                action: { showsMerge = true }
-            )
-            ActionRow(
-                icon: .share, area: .clients, title: "clientEdit.exportData.title",
-                subtitle: Text("clientEdit.export.inDocuments"), identifier: "clientEdit.exportDataRow",
-                action: { recordSheet = .exportRecord(clientID: clientID) }
-            )
-            ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName) { _ in onDeleted() }
+            ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName, standsAlone: false) { _ in
+                onDeleted()
+            }
         }
     }
 
@@ -245,11 +238,12 @@ struct ClientEditView: View {
         ).localized(in: locale)
     }
 
-    // MARK: - Actions
-
-    private func cancel() {
-        if viewModel.isDirty { confirmsDiscard = true } else { dismiss() }
+    private var formatters: Formatters {
+        let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
     }
+
+    // MARK: - Actions
 
     private func createTag(_ name: String) {
         Task { await viewModel.addTag(named: name) }
