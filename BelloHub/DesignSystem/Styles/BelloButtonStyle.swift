@@ -158,8 +158,9 @@ extension BelloButtonStyle {
         /// the level's measured color, and a spinner over it while the action runs (the words stay for VoiceOver).
         private var label: some View {
             configuration.label
-                // At the accessibility sizes the icon goes above the words, so the words have the whole width.
-                .labelStyle(IconAboveLabelStyle(isAbove: dynamicTypeSize.isAccessibilitySize))
+                // At the accessibility sizes the icon goes above words that would not fit beside it, so they have the
+                // whole width; words that fit keep their icon on their line.
+                .labelStyle(IconAboveLabelStyle(mayGoAbove: dynamicTypeSize.isAccessibilitySize))
                 .font(font)
                 .foregroundStyle(isLoading ? AnyShapeStyle(.clear) : AnyShapeStyle(foreground))
                 .multilineTextAlignment(.center)
