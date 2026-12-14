@@ -52,7 +52,7 @@ struct BirthdayInput: Equatable, Sendable {
         return .success(birthday)
     }
 
-    /// The birthday when it is whole, for the row that says it ("12 Mar"); nil while empty, half-picked or wrong.
+    /// The birthday when it is whole, for the row that says it ("March 12"); nil while empty, half-picked or wrong.
     func complete(currentYear: Int) -> Birthday? {
         if case .success(let birthday) = resolve(currentYear: currentYear) { return birthday }
         return nil
