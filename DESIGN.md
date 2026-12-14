@@ -3471,7 +3471,8 @@ Track E built the More canvas's settings (D322–D332):
 - **Messages to send rows** (MR-G3, D333e): a reminder ready earlier today ends "· ready at 18:00"; aftercare after
   today's visit ends "· ended at 11:00" (`SendQueueWording`), in Alerts and in See all.
 - **iPhone Calendar toasts** say iPhone Calendar (`toast.iPhoneCalendar.on`, `.failed`); the Apple Calendar keys are
-  gone. A kept document's share button says Share (`shareLink.share`); "Open" stays on the toasts. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
+  gone. A kept document's detail says Open (`documentDetail.open`, A23e, FD-64) and shows it full screen
+  (`DocumentViewer`, from memory), where Share (`shareLink.share`) sits in the corner. `-uiMore paused` pauses her booking page with a return date (MR-B5, MR-BB14).
 - **Renames** (D333f): `NoShowPolicyView` is gone; "Change my rule" opens `BookingPolicyView(startsAt: .noShows)`.
 - **Quick reply words** (MR-G4, D333g): every insert chip reads "+ word"; Address, Business name and Aftercare,
   which the canvas does not draw, take the same "+" (`quickReplies.insert.word`). The paused seed gives her a link

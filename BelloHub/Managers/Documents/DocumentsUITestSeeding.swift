@@ -48,7 +48,7 @@ enum DocumentsUITestSeeding {
             product: "Brow tint", area: nil, result: nil, notes: nil
         ))
         let pdf = ConsentDocument(
-            kind: .file, fileName: "blood-test.pdf", contentType: "com.adobe.pdf", data: Data("%PDF-1.4".utf8)
+            kind: .file, fileName: "blood-test.pdf", contentType: "com.adobe.pdf", data: paper()
         )
         try? await repository.save(ClientFile(
             id: keptFileID, clientID: client, createdAt: now.addingTimeInterval(-5 * day), label: "Blood test",
@@ -63,6 +63,23 @@ enum DocumentsUITestSeeding {
             visibility: .professionalOnly, captureSettings: nil, fromClient: true
         )
         try? await repository.save(photo, data: image())
+    }
+
+    /// A one-page PDF with a title and lines, so the file's preview and Open draw a page (A23e); the 8 bytes of a
+    /// bare header drew nothing to compare.
+    private static func paper() -> Data {
+        let page = CGRect(x: 0, y: 0, width: 595, height: 842)
+        return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
+            context.beginPage()
+            NSString(string: "Blood test").draw(
+                at: CGPoint(x: 56, y: 64), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 28)]
+            )
+            UIColor.lightGray.setFill()
+            for line in 0..<14 {
+                let width: CGFloat = line.isMultiple(of: 4) ? 300 : 483
+                context.fill(CGRect(x: 56, y: 140 + CGFloat(line) * 28, width: width, height: 8))
+            }
+        }
     }
 
     private static func image() -> PhotoData {

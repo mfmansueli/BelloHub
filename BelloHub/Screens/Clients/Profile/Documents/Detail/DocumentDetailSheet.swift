@@ -5,16 +5,17 @@
 
 import SwiftUI
 
-/// The read-only detail of a kept paper, file or patch test (#7, #8, A23f, D305), in the client's mist (D270):
-/// what it is, its facts as rows, the document itself with "Open" (the share sheet), and for a patch test with a
-/// reaction the live line that says it is at the top of the record (CV-DO6). "Edit" in the corner opens its editor;
-/// nothing is changed here.
+/// The read-only detail of a kept paper, file or patch test (#7, #8, A23e, A23f, D305), in the client's mist (D270):
+/// what it is, its facts as rows, the document itself with "Open" (`DocumentViewer`, full screen, Share in its
+/// corner), and for a patch test with a reaction the live line that says it is at the top of the record (CV-DO6).
+/// "Edit" in the corner opens its editor; nothing is changed here.
 struct DocumentDetailSheet: View {
     let detail: DocumentDetail
     let clientID: UUID
     let formatters: Formatters
     let onEdit: () -> Void
 
+    @State private var isViewing = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -25,11 +26,14 @@ struct DocumentDetailSheet: View {
                     DocumentDetailFacts(detail: detail, formatters: formatters)
                     if let document = detail.document {
                         ConsentDocumentPreview(document: document)
-                        ShareLink(item: SharedDocument(document: document), preview: SharePreview(title)) {
-                            Label { Text("shareLink.share") } icon: { Image(icon: .share) }
+                        Button { isViewing = true } label: {
+                            Label { Text("documentDetail.open") } icon: { Image(icon: .document) }
                         }
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("documentDetail.open")
+                        .fullScreenCover(isPresented: $isViewing) {
+                            DocumentViewer(document: document, title: title)
+                        }
                     }
                 }
                 .padding(Spacing.gutter)

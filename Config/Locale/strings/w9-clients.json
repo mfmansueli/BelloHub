@@ -45,6 +45,22 @@
    "Membuka formulir kunjungan untuk menyelesaikannya.",
    "इसे पूरा करने के लिए विज़िट फ़ॉर्म खोलता है।",
    "يفتح نموذج الزيارة لإكماله."
+  ],
+  [
+   "documentDetail.open",
+   "A23e, FD-64. Detail of a kept file or paper: the button that shows the document full screen (Share sits in that screen's corner). Same words as toast.action.open. Draft for the W9 copy pass.",
+   "Open",
+   "Abrir",
+   "Abrir",
+   "Abrir",
+   "Abrir",
+   "Apri",
+   "Ouvrir",
+   "Öffnen",
+   "Aç",
+   "Buka",
+   "खोलें",
+   "فتح"
   ]
  ]
 }
