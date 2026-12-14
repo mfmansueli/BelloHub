@@ -46,6 +46,18 @@ struct SegmentedChoiceFormTests {
         #expect(largest == .init(textSize: .xxxLarge, wrapsBetweenWords: true))
     }
 
+    @Test("At the accessibility sizes phrases break onto two lines rather than shrink below the largest standard size")
+    func phrasesGrowAtAccessibilitySizes() {
+        let tries = SegmentedChoiceForm.rowTries(upTo: .accessibility3, hasPhrases: true)
+        #expect(tries.dropLast().map(\.textSize) == [.accessibility3, .accessibility2, .accessibility1, .xxxLarge])
+        #expect(tries.dropLast().allSatisfy { !$0.wrapsBetweenWords })
+        #expect(tries.last == .init(textSize: .xxxLarge, wrapsBetweenWords: true))
+        #expect(Set(tries).count == tries.count, "ViewThatFits needs one id per child")
+        // Single words have nowhere to break: they still shrink to fit one line.
+        let words = SegmentedChoiceForm.rowTries(upTo: .accessibility3, hasPhrases: false)
+        #expect(words.count == SegmentedChoiceForm.textSizes(upTo: .accessibility3).count + 1)
+    }
+
     @Test("Single words cannot break, so their last resort is the smallest size, where the longest shrinks whole")
     func singleWordLastResort() {
         for size in [DynamicTypeSize.large, .accessibility3] {

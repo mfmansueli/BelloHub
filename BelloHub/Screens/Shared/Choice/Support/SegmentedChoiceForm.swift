@@ -46,9 +46,15 @@ enum SegmentedChoiceForm: Hashable {
     /// on the German export audience). Single words have nowhere to break, so a larger size would cut the longest
     /// ("Informações" on a 375 pt iPhone): they all hold the smallest size. Each try is unique: `ViewThatFits` stops
     /// the app on two children with one id.
+    ///
+    /// At the accessibility sizes phrases do not shrink below the largest standard size to stay on one line: past it
+    /// they break onto two lines there, so the words keep growing with hers (MR-C15, FD-45: "Depois do / atendimento"
+    /// at the largest text, not a small line). Below the accessibility sizes the one line wins, as D136 asks.
     static func rowTries(upTo size: DynamicTypeSize, hasPhrases: Bool) -> [RowTry] {
-        textSizes(upTo: size).map { RowTry(textSize: $0, wrapsBetweenWords: false) }
-            + [RowTry(textSize: hasPhrases ? min(size, .xxxLarge) : .xSmall, wrapsBetweenWords: true)]
+        let twoLines = hasPhrases ? min(size, .xxxLarge) : .xSmall
+        let oneLine = textSizes(upTo: size).filter { !hasPhrases || !size.isAccessibilitySize || $0 >= twoLines }
+        return oneLine.map { RowTry(textSize: $0, wrapsBetweenWords: false) }
+            + [RowTry(textSize: twoLines, wrapsBetweenWords: true)]
     }
 
     /// The grid's column count; nil for the other forms.

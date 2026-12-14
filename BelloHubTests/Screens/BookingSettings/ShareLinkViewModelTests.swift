@@ -169,7 +169,7 @@ struct ShareLinkViewModelTests {
         #expect(!rig.model.canSaveAddress)
     }
 
-    @Test("A failed save keeps the old address and shows the error")
+    @Test("A failed save keeps the old address and says why in the sheet only, never also on the page (FD-67)")
     func saveFailure() async throws {
         let rig = try await make(slug: "old-address")
         rig.model.updateDraft("new-address")
@@ -177,6 +177,31 @@ struct ShareLinkViewModelTests {
         await rig.repository.setFailsWrites(true)
         #expect(await rig.model.saveAddress() == false)
         #expect(rig.model.savedLink?.display == "bellohub.app/old-address")
+        #expect(rig.model.addressSaveError != nil)
+        #expect(rig.model.errorMessage == nil)
+        // Cancel: nothing is left on the page.
+        rig.model.resetDraft()
+        #expect(rig.model.addressSaveError == nil && rig.model.errorMessage == nil)
+    }
+
+    @Test("A save that works after a failed one clears the sheet's failure")
+    func saveAfterFailure() async throws {
+        let rig = try await make(slug: "old-address")
+        rig.model.updateDraft("new-address")
+        await Wait.untilMain { rig.model.status != .checking }
+        await rig.repository.setFailsWrites(true)
+        #expect(await rig.model.saveAddress() == false)
+        await rig.repository.setFailsWrites(false)
+        #expect(await rig.model.saveAddress())
+        #expect(rig.model.addressSaveError == nil)
+    }
+
+    @Test("Closing the sheet leaves a failure of another booking screen on the page")
+    func otherFailureStays() async throws {
+        let rig = try await make(slug: "old-address")
+        await rig.repository.setFailsWrites(true)
+        #expect(await rig.editor.apply { $0.slug = "elsewhere" } == false)
+        rig.model.resetDraft()
         #expect(rig.model.errorMessage != nil)
         rig.model.dismissError()
         #expect(rig.model.errorMessage == nil)

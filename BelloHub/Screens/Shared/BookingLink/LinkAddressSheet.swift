@@ -39,9 +39,6 @@ struct LinkAddressSheet: View {
                     LinkAddressField(
                         checker: checker, host: host, suggestions: suggestions, identifierPrefix: identifierPrefix
                     )
-                    // The question is about the address, so it opens from the field: the corner Save is drawn by
-                    // editorToolbar, which has no place for it (rule 8, check-ui-patterns).
-                    .modifier(AddressChangeDialog(isPresented: $confirmsChange) { save() })
                     if !checker.draft.isEmpty {
                         LiveResultLine(text: liveLine, identifier: "\(identifierPrefix).live")
                     }
@@ -55,7 +52,9 @@ struct LinkAddressSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .editorToolbar(
                 hasChanges: checker.draft != (savedSlug ?? ""), canSave: checker.isUsable, isSaving: isSaving,
-                hasFailed: failure() != nil, idPrefix: identifierPrefix, onSave: askThenSave
+                hasFailed: failure() != nil, idPrefix: identifierPrefix,
+                // MR-B7: the question opens from Save in the corner, the word she tapped (rule 8).
+                saveQuestion: AddressChangeDialog(isPresented: $confirmsChange) { save() }, onSave: askThenSave
             )
             .failureNotice(failure(), identifier: "\(identifierPrefix).error")
         }
