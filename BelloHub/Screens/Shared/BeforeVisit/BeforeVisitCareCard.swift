@@ -212,7 +212,7 @@ struct BeforeVisitCareCard<Extra: View>: View {
     }
 
     /// One row: the tile, the title and what is missing, read as one element, with its steps under it: side by side
-    /// while they fit (#16), one under the other only when a label would not (`FittingRow`).
+    /// while they fit (#16), one under the other only when a label would not (`steps`).
     private func row(
         title: Text, detail: Text, icon: Icon, identifier: String, @ViewBuilder buttons: () -> some View
     ) -> some View {
@@ -224,13 +224,26 @@ struct BeforeVisitCareCard<Extra: View>: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
-            // Under the text beside the tile; at the accessibility sizes the tile sits above, so the steps take the
-            // whole width and a long label ("Hier unterschreiben") never breaks inside a word.
-            FittingRow { buttons() }
-                .padding(.leading, BeforeVisitLineLayout.stepsInset(typeSize))
+            steps(buttons)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The two steps, small and side by side (CV-AN2, F15a, FD-63): under the words while they fit there, else from the
+    /// card's edge under the tile, and one under the other only when even that is too narrow. At the accessibility
+    /// sizes the tile sits above, so they take the whole width and a long label ("Hier unterschreiben") never breaks
+    /// inside a word. The regular control size even in the visit form, drawn at the glove size: there the steps kept
+    /// their large words and stacked as four full-width buttons, where the board draws the appointment's small pair
+    /// (CV-NT4: the same card everywhere); they stay 44 pt to the touch.
+    private func steps(@ViewBuilder _ buttons: () -> some View) -> some View {
+        let inset = BeforeVisitLineLayout.stepsInset(typeSize)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.sm) { buttons() }.padding(.leading, inset)
+            HStack(spacing: Spacing.sm) { buttons() }
+            FittingRow { buttons() }.padding(.leading, inset)
+        }
+        .controlSize(.regular)
     }
 
     // MARK: - Actions
