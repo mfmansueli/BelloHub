@@ -43,9 +43,17 @@ struct ChangeConfirmSheet<Content: View>: View {
     /// A short change (a rename): the sheet takes the height of its content (`fitsSheetToContent`) instead of the
     /// caller's detents.
     var fitsContent = false
+    /// What it stands on: a client's record (a correction) on her mist, like every sheet opened from it (CV-DP5);
+    /// a rename from her settings on the plain page.
+    var ground = Ground.plain
     let onConfirm: () -> Void
     let onClose: () -> Void
     @ViewBuilder var content: Content
+
+    enum Ground {
+        case plain
+        case clientMist(UUID?)
+    }
 
     private var changes: Bool {
         let new = after.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -60,32 +68,12 @@ struct ChangeConfirmSheet<Content: View>: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.md) {
-                    if let intro { ScreenIntro(intro) }
-                    content
-                    if changes { preview }
-                    if let reason {
-                        BelloTextField(
-                            title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.why",
-                            isSensitive: true, identifier: "changeConfirm.reason"
-                        )
-                        if !reasonChoices.isEmpty { reasonList(reason) }
-                    }
-                    if let note {
-                        note.text
-                            .font(Typography.footnote)
-                            .foregroundStyle(Palette.ink2)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier(note.identifier)
-                    }
+            Group {
+                switch ground {
+                case .plain: form.background(Palette.bg)
+                case .clientMist(let clientID): form.onClientMist(clientID)
                 }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.md)
             }
-            .scrollDismissesKeyboard(.interactively)
-            .fitsSheetToContent(fitsContent)
-            .background(Palette.bg)
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .editorToolbar(
@@ -93,6 +81,34 @@ struct ChangeConfirmSheet<Content: View>: View {
                 idPrefix: idPrefix, onCancel: onClose, onSave: onConfirm
             )
         }
+    }
+
+    private var form: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                if let intro { ScreenIntro(intro) }
+                content
+                if changes { preview }
+                if let reason {
+                    BelloTextField(
+                        title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.why",
+                        isSensitive: true, identifier: "changeConfirm.reason"
+                    )
+                    if !reasonChoices.isEmpty { reasonList(reason) }
+                }
+                if let note {
+                    note.text
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier(note.identifier)
+                }
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .fitsSheetToContent(fitsContent)
     }
 
     /// The field above names them, so the list carries no title of their own.

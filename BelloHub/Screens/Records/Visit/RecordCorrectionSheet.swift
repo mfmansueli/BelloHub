@@ -40,9 +40,11 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             label: draft.field.title(in: locale), before: viewModel.draftCurrentValue, after: draft.newValue,
             reason: isCorrection ? Binding(get: { draft.reason }, set: { viewModel.draft?.reason = $0 }) : nil,
             reasonChoices: Self.quickReasons.map { $0.resolved(in: locale) },
-            confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
+            // The corner holds one short word, as on every editor (CV-DP5): "Save correction" cut the title.
+            confirmTitle: Text("common.save"),
             idPrefix: "recordHistory.correction", isSaving: viewModel.isWorking,
             canConfirm: viewModel.draftProblem == nil, note: note, allowsEmpty: true,
+            ground: .clientMist(viewModel.clientID),
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
             content: { content(draft) }
         )

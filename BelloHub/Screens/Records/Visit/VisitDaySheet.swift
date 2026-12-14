@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Sets the day the treatment happened. On a locked record the change is a logged correction, so it asks why, like
 /// any correction. A day in the future is refused. Save in the corner, dimmed until the day or the reason changed
-/// (CV-NT10, D271).
+/// (CV-NT10, D271), on her mist like the correction (CV-DP5).
 struct VisitDaySheet: View {
     let viewModel: VisitDetailViewModel
 
@@ -47,7 +47,7 @@ struct VisitDaySheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("visitDay.title"))
             .navigationBarTitleDisplayMode(.inline)
             .editorToolbar(
