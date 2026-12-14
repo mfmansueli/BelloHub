@@ -31190,91 +31190,91 @@
       }
     },
     "availability.dayOffSheet.addTitle" : {
-      "comment" : "Sheet title: add days off.",
+      "comment" : "Sheet title (MR-H4, FD-09): days she is closed, a day off or a vacation. Same words as the Add menu item that opens it (availability.add.dayOff).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إضافة أيام عطلة"
+            "value" : "يوم عطلة أو إجازة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Freie Tage hinzufügen"
+            "value" : "Freier Tag oder Urlaub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add days off"
+            "value" : "Day off or vacation"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add days off"
+            "value" : "Day off or holiday"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir días libres"
+            "value" : "Día libre o vacaciones"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir días libres"
+            "value" : "Día libre o vacaciones"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir días libres"
+            "value" : "Día libre o vacaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajouter des jours de congé"
+            "value" : "Jour de congé ou vacances"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "छुट्टी के दिन जोड़ें"
+            "value" : "छुट्टी का दिन या अवकाश"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah hari libur"
+            "value" : "Hari libur atau cuti"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi giorni di chiusura"
+            "value" : "Giorno di chiusura o ferie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar folgas"
+            "value" : "Folga ou férias"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar folgas"
+            "value" : "Folga ou férias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İzin günü ekle"
+            "value" : "İzin günü veya tatil"
           }
         }
       }
