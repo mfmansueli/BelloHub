@@ -2468,8 +2468,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 
 ### Daily work, wave 3 (2026-11-25, `docs/agent-notes/w3-work.md`)
 
-- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the patch-test sheet
-  on that test, titled "Edit patch test", with every field as saved; Save changes stays off until something changes.
+- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the test's read-only
+  detail (`DocumentDetailSheet`, D305, A23f), a test still waiting for its result too (FD-65); Edit in its corner opens
+  the patch-test sheet on that test, titled "Edit patch test", with every field as saved; Save changes stays off until
+  something changes.
 - **Incidents**: rows in the record history and on Visit details open **Incident detail** (`RecordRoute.incidentDetail`,
   sheet): severity chip, what / area / what she did / the visit, the **Follow up** toggle (her to-do, still editable
   after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
