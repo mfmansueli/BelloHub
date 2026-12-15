@@ -102,15 +102,16 @@ struct SchedulingTimeSection: View {
                 }
             }
         } else {
-            DatePicker(
-                selection: Binding(get: { day }, set: { onSelectDay($0) }), displayedComponents: .date
-            ) {
-                Text("scheduling.time.date").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            }
+            // The shared compact date field: it offers the picker its own width from the first layout, so the date
+            // reads "Dec 14, 2026" on the first open too, where the bare picker, squeezed by the row on its first
+            // pass, fell back to "12/14/26" (FD-78).
+            DateFieldRow(
+                title: Text("scheduling.time.date").font(Typography.bodyStrong).foregroundStyle(Palette.ink),
+                selection: Binding(get: { day }, set: { onSelectDay($0) }),
+                identifier: "\(idPrefix).datePicker"
+            )
             .environment(\.timeZone, formatters.timeZone)
             .environment(\.calendar, formatters.calendar)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("\(idPrefix).datePicker")
         }
     }
 

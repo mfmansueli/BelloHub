@@ -64,7 +64,7 @@ struct RecordTemplateContentView: View {
             EmptyState(
                 icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message",
                 actions: [
-                    .primary(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
+                    .retry(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("recordTemplate.empty")
@@ -90,13 +90,12 @@ struct RecordTemplateContentView: View {
         .refreshable { await viewModel.loadAsync() }
     }
 
-    /// Add, one word in the corner (rule 4): a new thing of the moment the segmented control shows (item 26).
+    /// "+ Add" in the corner (rule 4, `AddMenu`): a new thing of the moment the segmented control shows (item 26).
     @ToolbarContentBuilder
     private var addButton: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button { editor = .add(tab.place) } label: { Text("common.add") }
+            AddMenu.single(identifier: "recordTemplate.addButton") { editor = .add(tab.place) }
                 .disabled(!canAdd)
-                .accessibilityIdentifier("recordTemplate.addButton")
         }
     }
 

@@ -102,7 +102,7 @@ struct VisitDetailContentView: View {
             EmptyState(
                 icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
                 actions: [
-                    .primary(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)
+                    .retry(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("visitDetail.error")

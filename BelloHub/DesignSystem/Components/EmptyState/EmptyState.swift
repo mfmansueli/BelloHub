@@ -5,25 +5,27 @@
 
 import SwiftUI
 
-/// The brand art (three soft orbs, MR-R9), a serif title, one line saying what to do next, and the actions. Every list
-/// and every screen that loads data defines this state.
+/// Two or three overlapping shapes in the brand illustration fills with the screen's own symbol (D362), a serif title,
+/// one line saying what to do next, and the actions. Every list and every screen that loads data defines this state.
 ///
 /// The state owns its buttons (`EmptyStateAction`): primary first, then secondary, each at the full content width with
-/// 12 pt between them, and the tertiary text actions under them, so no host stacks its own buttons beside a state and
-/// every empty state in the app lines up the same way. Ways to start that each need a line of their own (the empty
-/// Clients list) are `.choice` actions: one card of rows above the buttons, as the canvas draws them. An optional
-/// footnote (an address she can copy, what is read from the contacts) closes the block.
+/// 12 pt between them, a failed page's "Try again" as a small capsule (`.retry`), and the tertiary text actions under
+/// them, so no host stacks its own buttons beside a state and every empty state in the app lines up the same way.
+/// Ways to start that each need a line of their own (the empty Clients list) are `.choice` actions: one card of rows
+/// above the buttons, as the canvas draws them. An optional footnote (an address she can copy, what is read from the
+/// contacts) closes the block.
 /// When the state is the whole screen, the host puts it in `CenteredScreen` (`.centeredOnScreen()`).
 struct EmptyState: View {
     /// What sits above the title.
     enum Artwork {
-        /// The brand's orbs (`EmptyStateArt`, MR-R9): an empty list, a missing record, an error. The icon is not drawn.
+        /// The brand's composed shapes with the icon (`EmptyStateArt`, D362): an empty list, a missing record, an
+        /// error.
         case brand
         /// One neutral tile, for news that is neither good nor bad (the Calendar's day off, D118).
         case neutral
     }
 
-    /// Drawn only by the neutral artwork; the brand art has no symbol.
+    /// The screen's own symbol: in the brand art's shapes, or alone on the neutral tile.
     let icon: Icon
     let title: Text
     let message: Text
@@ -63,7 +65,7 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             switch artwork {
-            case .brand: EmptyStateArt()
+            case .brand: EmptyStateArt(icon: icon)
             case .neutral:
                 IconTile(icon: icon, isChosen: false, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
@@ -112,6 +114,7 @@ struct EmptyState: View {
             }
             VStack(spacing: Spacing.row) {
                 ForEach(arranged.glass) { button($0) }
+                ForEach(arranged.retry) { retry($0) }
             }
             ForEach(arranged.tertiary) { button($0) }
             if let footnote {
@@ -139,6 +142,15 @@ struct EmptyState: View {
         .buttonStyle(style(action.level))
         .buttonLoading(action.isLoading)
         .accessibilityIdentifier(action.identifier)
+    }
+
+    /// The capsule sized to its words while they fit on one line; a longer one (a long language at the largest sizes)
+    /// takes the width and wraps, as every glass button does.
+    private func retry(_ action: EmptyStateAction) -> some View {
+        ViewThatFits(in: .horizontal) {
+            button(action).fixedSize(horizontal: true, vertical: false)
+            button(action)
+        }
     }
 
     /// The line between choices starts under the words, past the tile, as in a settings list.
@@ -172,7 +184,7 @@ struct EmptyState: View {
     private func style(_ level: EmptyStateAction.Level) -> BelloButtonStyle {
         switch level {
         case .primary: .belloPrimary
-        case .secondary: .belloSecondary
+        case .secondary, .retry: .belloSecondary
         case .tertiary, .choice: .belloTertiary
         }
     }

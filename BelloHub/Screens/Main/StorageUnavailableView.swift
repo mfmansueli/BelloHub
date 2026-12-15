@@ -32,7 +32,7 @@ struct StorageUnavailableView: View {
     private var actions: [EmptyStateAction] {
         var actions: [EmptyStateAction] = []
         if let onRetry {
-            actions.append(.primary(Text("bookingSetup.retry"), id: "storage.retryButton", isLoading: isRetrying) {
+            actions.append(.retry(Text("bookingSetup.retry"), id: "storage.retryButton", isLoading: isRetrying) {
                 Task { await retry(onRetry) }
             })
         }

@@ -18,6 +18,8 @@ struct PageThumbnailCard: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
+    /// Her appearance, read before the paper forces light: the paper's edge is drawn only on the light mist.
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
@@ -92,6 +94,13 @@ struct PageThumbnailCard: View {
         .padding(Spacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.bg, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        // On the light mist the paper's edge barely shows, so it gets a hairline (MR-BB18, FD-79); on the dark mist
+        // the light paper stands out by itself.
+        .overlay {
+            if colorScheme == .light {
+                RoundedRectangle(cornerRadius: Radius.card, style: .continuous).strokeBorder(Palette.hairline)
+            }
+        }
         // The page's paper: the light tokens whatever her appearance, measured as the light page
         // (PaletteContrastTests).
         .environment(\.colorScheme, .light)

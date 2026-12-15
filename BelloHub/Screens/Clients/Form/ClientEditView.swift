@@ -108,7 +108,7 @@ struct ClientEditView: View {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
                 actions: [
-                    .primary(Text("clientProfile.error.retry"), id: "clientEdit.retryButton") {
+                    .retry(Text("clientProfile.error.retry"), id: "clientEdit.retryButton") {
                         Task { await viewModel.load() }
                     }
                 ]

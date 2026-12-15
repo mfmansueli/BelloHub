@@ -82,7 +82,7 @@ struct AboutListSheet: View {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
                 actions: [
-                    .primary(
+                    .retry(
                         Text("clientProfile.error.retry"), id: "clientKnowledge.retryButton", action: viewModel.retry
                     )
                 ]

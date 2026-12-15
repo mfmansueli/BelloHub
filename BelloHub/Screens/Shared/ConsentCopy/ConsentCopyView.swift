@@ -51,7 +51,7 @@ struct ConsentCopyView: View {
         case .failed:
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text("clientProfile.error.message"),
-                actions: [.primary(Text("formSend.tryAgain"), id: "consentCopy.retry", action: viewModel.load)]
+                actions: [.retry(Text("formSend.tryAgain"), id: "consentCopy.retry", action: viewModel.load)]
             )
             .accessibilityIdentifier("consentCopy.failed")
             .centeredOnScreen()

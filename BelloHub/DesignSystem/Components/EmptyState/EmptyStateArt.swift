@@ -5,50 +5,32 @@
 
 import SwiftUI
 
-/// The brand art over an empty screen (MR-R9, CV-DO3): three soft orbs, orange, violet and pink, overlapping and
-/// floating slowly in place (D161 E1). No symbol: the title under it says what is empty. Still where every decoration
-/// is (`AmbientTimeline`): Reduce Motion, Low Power Mode, the app not active, pictures and UI tests.
+/// The brand's composed shapes over an empty list, floating slowly in place (D161 E1). Still where every decoration is
+/// (`AmbientTimeline`): Reduce Motion, Low Power Mode, the app not active, pictures and UI tests.
 struct EmptyStateArt: View {
-    @Environment(\.colorScheme) private var colorScheme
-
-    /// The canvas's art box (170 x 120 pt); each orb's diameter and where its center sits from the box's center.
-    private static let height: CGFloat = 120
+    let icon: Icon
 
     var body: some View {
         AmbientTimeline { elapsed in
             ZStack {
-                orb(EmptyArtPalette.orange, side: 86, part: .orange, elapsed: elapsed)
-                    .directionalOffset(x: -24, y: -3)
-                orb(EmptyArtPalette.violet, side: 70, part: .violet, elapsed: elapsed)
-                    .directionalOffset(x: 26, y: -21)
-                    .blendMode(lightens)
-                orb(EmptyArtPalette.pink, side: 56, part: .pink, elapsed: elapsed)
-                    .directionalOffset(x: 29, y: 24)
-                    .blendMode(lightens)
+                Circle().fill(Palette.roseFill).frame(width: 84, height: 84)
+                    .modifier(FloatingPart(part: .circle, elapsed: elapsed))
+                    .directionalOffset(x: -18, y: 6)
+                Circle().fill(Palette.sageFill).frame(width: 64, height: 64)
+                    .modifier(FloatingPart(part: .smallCircle, elapsed: elapsed))
+                    .directionalOffset(x: 22, y: -8)
+                RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
+                    .fill(Palette.peachFill).frame(width: 56, height: 56)
+                    .modifier(FloatingPart(part: .tile, elapsed: elapsed))
+                    .directionalOffset(x: 4, y: 20)
+                Image(icon: icon)
+                    .iconFont(26, weight: .medium)
+                    .foregroundStyle(Palette.roseDeepText)
+                    .modifier(FloatingPart(part: .symbol, elapsed: elapsed))
             }
-            .compositingGroup()
         }
-        .frame(height: Self.height)
+        .frame(height: 110)
         .accessibilityHidden(true)
-    }
-
-    /// Where two orbs overlap the light adds up on the dark mist, as in the canvas; on the light page that would wash
-    /// them out, so they simply lie one over the other.
-    private var lightens: BlendMode { colorScheme == .dark ? .screen : .normal }
-
-    /// A ball lit from its upper leading side: the gradient's center a third of the way in, its color reached at 70 %
-    /// of the way to the far corner, the edge softened.
-    private func orb(_ colors: EmptyArtPalette.Orb, side: CGFloat, part: EmptyArtDrift, elapsed: TimeInterval)
-        -> some View {
-        Circle()
-            .fill(RadialGradient(
-                colors: [colors.center, colors.edge], center: UnitPoint(x: 0.35, y: 0.35), startRadius: 0,
-                endRadius: side * 0.64
-            ))
-            .frame(width: side, height: side)
-            .blur(radius: 2)
-            .opacity(0.9)
-            .modifier(FloatingPart(part: part, elapsed: elapsed))
     }
 
     private struct FloatingPart: ViewModifier {
@@ -59,6 +41,7 @@ struct EmptyStateArt: View {
             let pose = part.pose(at: elapsed)
             content
                 .scaleEffect(pose.scale)
+                .rotationEffect(.degrees(pose.degrees))
                 .directionalOffset(x: pose.across, y: pose.down)
         }
     }
@@ -66,6 +49,6 @@ struct EmptyStateArt: View {
 
 #if DEBUG
 #Preview {
-    EmptyStateArt().padding().background(Palette.bg)
+    EmptyStateArt(icon: .camera).padding().background(Palette.bg)
 }
 #endif

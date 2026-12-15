@@ -73,7 +73,7 @@ struct ClientMergeSheet: View {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
                 actions: [
-                    .primary(Text("clientProfile.error.retry"), id: "clientMerge.retryButton") {
+                    .retry(Text("clientProfile.error.retry"), id: "clientMerge.retryButton") {
                         Task { await viewModel.load() }
                     }
                 ]

@@ -23,7 +23,7 @@ struct RecordStateView: View {
         } else if let errorMessage {
             EmptyState(
                 icon: .alert, title: Text("recordHistory.error.title"), message: Text(verbatim: errorMessage),
-                actions: [.primary(Text("recordHistory.error.retry"), id: "\(prefix).retryButton", action: retry)]
+                actions: [.retry(Text("recordHistory.error.retry"), id: "\(prefix).retryButton", action: retry)]
             )
             .accessibilityIdentifier("\(prefix).error")
             .centeredOnScreen()

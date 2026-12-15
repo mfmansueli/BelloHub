@@ -70,17 +70,16 @@ struct ServiceTimingSection: View {
         _ title: LocalizedStringResource, selection: Binding<Int>, options: [Int], identifier: String,
         zero: LocalizedStringResource = "services.timing.none"
     ) -> some View {
-        // The shared menu row (ROW-1), as the service's other timing rows: "Keine" or a long length wraps.
-        LabeledFieldRow(label: LocalizedStringKey(title.key)) {
-            MenuRow(
-                title: title, selection: selection, value: label(selection.wrappedValue, zero: zero), showsTitle: false
-            ) {
-                ForEach(options, id: \.self) { minutes in
-                    Text(verbatim: label(minutes, zero: zero)).tag(minutes)
-                }
+        // The shared menu row with its own title, as Consent and Recommended follow-up in the same editor (E10): the
+        // title and its value share the line whenever both fit, so "Clean-up after · None" reads like "Prep before ·
+        // None" (FD-76); the form's 96 pt label column stacked any title longer than it.
+        MenuRow(title: title, selection: selection, value: label(selection.wrappedValue, zero: zero)) {
+            ForEach(options, id: \.self) { minutes in
+                Text(verbatim: label(minutes, zero: zero)).tag(minutes)
             }
-            .accessibilityIdentifier(identifier)
         }
+        .padding(.horizontal, Spacing.md)
+        .accessibilityIdentifier(identifier)
     }
 
     /// "None", "Now" or "15 min".
