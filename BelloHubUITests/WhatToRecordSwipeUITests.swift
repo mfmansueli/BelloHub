@@ -49,8 +49,9 @@ final class WhatToRecordSwipeUITests: XCTestCase {
         XCTAssertNotEqual(switchOn.label, offLabel, "the reaction did not switch off")
         switchOn.tap()
 
-        // Her own field: Edit and Delete on the trailing swipe; Delete asks first.
-        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addButton"]))
+        // Her own field (About the client, as Add makes it there with no more choices): Edit and Delete on the
+        // trailing swipe; Delete asks first.
+        app.chooseSegment("recordTemplate.tabs", index: 0)
         app.tapButton("recordTemplate.addButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.saveButton")
