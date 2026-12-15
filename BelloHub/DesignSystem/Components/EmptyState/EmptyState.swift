@@ -17,7 +17,8 @@ import SwiftUI
 struct EmptyState: View {
     /// What sits above the title.
     enum Artwork {
-        /// The brand's composed shapes with the icon (`EmptyStateArt`, D362): an empty list, a missing record, an error.
+        /// The brand's composed shapes with the icon (`EmptyStateArt`, D362): an empty list, a missing record, an
+        /// error.
         case brand
         /// One neutral tile, for news that is neither good nor bad (the Calendar's day off, D118).
         case neutral
