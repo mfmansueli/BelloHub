@@ -1900,7 +1900,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 ### Smart slots (D56)
 
 - **6.2 ServiceEdit, "Time around the visit"** (`ServiceTimingSection`, "Extra time"; drawn only once the service has
-  some or she adds it from "Add to service", D262 E11): native menu rows
+  some or she adds it from "Add to service", D262 E11): native menu rows (`MenuRow` with its own title, title and
+  value on one line whenever both fit, as Consent and Recommended follow-up; FD-76)
   "Prep before" and "Clean-up after" (None, 5 to 60 min; `serviceEditor.prepMenu`, `serviceEditor.cleanupMenu`), a
   "Processing time" switch with its hint ("You're free while it works…", `serviceEditor.processingToggle`) and, only
   while it is on, "Processing lasts" and "Starts after" (`serviceEditor.processingMenu`,
