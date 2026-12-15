@@ -14,6 +14,11 @@ import SwiftUI
 ///
 /// Rows stand in a stack with no spacing between them, so the line is unbroken. VoiceOver reads the date first when the
 /// caller combines the row.
+///
+/// A dated row is as tall as its words, whatever the stack offers it (FD-69): the line beside the dot has no height of
+/// its own, so a stack that was offered more than its rows need (a record tab's minimum height) shared the rest among
+/// every row with a line, and History's lines came out one height, 146 pt each: a short one left a gap, a tall one ran
+/// under the next and its month title.
 struct TimelineRow<Content: View>: View {
     /// "3", and "Dec" under it; nil for a moment with no day.
     let day: String?
@@ -68,6 +73,7 @@ struct TimelineRow<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, isOneColumn ? Spacing.row : 0)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var datedLayout: AnyLayout {
