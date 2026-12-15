@@ -61,7 +61,8 @@ struct NewAppointmentContent: View {
                 }
             }
             .onClientMist(viewModel.clientID)
-            .navigationTitle(Text("newAppointment.title"))
+            // Over Booked the bar shows only ✕: the screen's own title says what happened (CV-NA5, FD-74).
+            .navigationTitle(viewModel.didBook ? Text(verbatim: "") : Text("newAppointment.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

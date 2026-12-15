@@ -25,9 +25,11 @@ enum SpokenLabel {
         return cleaned.joined(separator: separator(for: locale))
     }
 
-    /// A single string as it should be spoken: isolate marks and visual separators out, spaces tidied.
+    /// A single string as it should be spoken: isolate marks, word joiners (`Formatters.unbroken`) and visual
+    /// separators out, spaces tidied.
     static func clean(_ text: String) -> String {
         BidiIsolate.strip(text)
+            .replacingOccurrences(of: "\u{2060}", with: "")
             .replacingOccurrences(of: visualSeparator, with: " ")
             .split(whereSeparator: \.isWhitespace)
             .joined(separator: " ")

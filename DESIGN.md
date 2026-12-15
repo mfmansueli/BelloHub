@@ -3449,7 +3449,8 @@ _Nothing yet._
 - **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Booked", one line "Ana Costa · Thu, 10
   Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
   (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
-  (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".
+  with the chat glyph (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now". The bar
+  shows only ✕ (no title), and the time range never breaks inside (`Formatters.unbroken`, FD-74).
 - **Edit appointment** (`Appointments/Edit`, CV-NA8, D338): the pieces of New appointment in its order, the client row
   (avatar and name) on top, then service, add-ons, guests, plan, **Date and time** (`EditAppointmentTimeSection`: the
   days with room, the free times with the visit's own chosen, the scheduling lines with "Pick another time") and the

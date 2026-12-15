@@ -27,12 +27,12 @@ struct CalendarDayLine: View {
     /// The count in `ink2` and the rest in `ink`: two runs of one text, so the line wraps as one sentence.
     private var styledLine: AttributedString {
         let parts = text.parts(brief)
-        var line = AttributedString(DayBriefText.unbroken(parts.first ?? ""))
+        var line = AttributedString(Formatters.unbroken(parts.first ?? ""))
         line.foregroundColor = Palette.ink2
         for part in parts.dropFirst() {
             var separator = AttributedString(" · ")
             separator.foregroundColor = Palette.ink2
-            var rest = AttributedString(DayBriefText.unbroken(part))
+            var rest = AttributedString(Formatters.unbroken(part))
             rest.foregroundColor = Palette.ink
             line += separator + rest
         }
