@@ -59,8 +59,8 @@ final class ClientRecordUITests: XCTestCase {
         }
     }
 
-    /// Each History line is as tall as what it says (FD-69, CV-HI1): the draft's short line (its service, one detail and
-    /// "Continue") used to take the same 146 pt as a visit with photos, and the lines with more ran under the next.
+    /// Each History line is as tall as what it says (FD-69, CV-HI1): the draft's short line (its service, one detail
+    /// and "Continue") used to take the same 146 pt as a visit with photos, and the lines with more ran under the next.
     @MainActor
     func testEachHistoryLineIsAsTallAsItsWords() {
         let app = XCUIApplication.launchedOnSeededProfile()

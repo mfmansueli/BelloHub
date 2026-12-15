@@ -31,9 +31,6 @@ struct SwipeEditButton: View {
 #Preview {
     List {
         Text(verbatim: "Glow Facial")
-            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                SwipeDeleteButton(title: Text(verbatim: "Delete"), icon: .trash) {}
-                SwipeEditButton {}
-            }
+            .swipeRowActions(SwipeRowActions(edit: .init {}, delete: .init(title: Text(verbatim: "Delete")) {}))
     }
 }
