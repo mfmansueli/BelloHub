@@ -166,8 +166,8 @@
     "other": "%lld reactions logged"
    },
    {
-    "one": "%lld reação anotada",
-    "other": "%lld reações anotadas"
+    "one": "%lld reação registrada",
+    "other": "%lld reações registradas"
    },
    {
     "one": "%lld reação anotada",
@@ -449,18 +449,18 @@
   [
    "clientRecord.menu.book",
    "Client record actions menu: new booking for this client",
-   "New appointment",
-   "Novo agendamento",
-   "Nova marcação",
-   "Nueva cita",
-   "Nueva cita",
-   "Nuovo appuntamento",
-   "Nouveau rendez-vous",
-   "Neuer Termin",
-   "Yeni randevu",
-   "Janji temu baru",
-   "नई अपॉइंटमेंट",
-   "موعد جديد"
+   "Book",
+   "Agendar",
+   "Marcar",
+   "Agendar",
+   "Reservar",
+   "Prenota",
+   "Réserver",
+   "Buchen",
+   "Randevu oluştur",
+   "Buat janji",
+   "बुक करें",
+   "حجز موعد"
   ],
   [
    "clientProfile.message",
@@ -1058,7 +1058,7 @@
    "visitDetail.incidents.add",
    "Visit details: chip that notes an incident tied to this visit",
    "Log a reaction",
-   "Anotar uma reação",
+   "Registrar reação",
    "Anotar uma reação",
    "Anotar una reacción",
    "Anotar una reacción",

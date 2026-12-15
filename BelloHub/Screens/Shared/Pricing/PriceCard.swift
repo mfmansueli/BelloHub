@@ -112,10 +112,16 @@ struct PriceCard: View {
             selection: Binding(
                 get: { PriceCardRules.shownMode(display, hasOptions: hasOptions) }, set: { display = $0 }
             ),
-            value: PriceCardRules.shownMode(display, hasOptions: hasOptions).label.resolved(in: locale)
+            value: PriceCardRules.shownMode(display, hasOptions: hasOptions).label.resolved(in: locale),
+            wrapsInPicker: false
         ) {
+            // Each choice shows its short line under it, with the check on the chosen one (services E2, FD-58).
             ForEach(PriceCardRules.modes(offered, hasOptions: hasOptions), id: \.self) { mode in
-                Text(mode.label.resolved(in: locale)).tag(mode)
+                MenuChoiceItem(
+                    title: mode.label.resolved(in: locale), detail: modeHint(mode),
+                    isChosen: PriceCardRules.shownMode(display, hasOptions: hasOptions) == mode
+                ) { display = mode }
+                .accessibilityIdentifier("\(idPrefix).priceModeMenu.\(mode.rawValue)")
             }
         }
         .padding(.horizontal, Spacing.md)
@@ -148,6 +154,32 @@ struct PriceCard: View {
             let words = [linePrefix, priceWords(label)].compactMap { $0 }.joined(separator: " · ")
             return LocalizedStringResource("services.priceCard.sees", defaultValue: "Clients see: \(words)")
                 .resolved(in: locale)
+        }
+    }
+
+    /// The short line under each choice of the menu: what the client will read, with her own value once typed.
+    private func modeHint(_ mode: PriceDisplay) -> String {
+        let money = value.map { formatters.money($0) }
+        switch mode {
+        case .show:
+            guard let money else {
+                return LocalizedStringResource("services.priceCard.mode.show.hintPlain").resolved(in: locale)
+            }
+            return LocalizedStringResource(
+                "services.priceCard.mode.show.hint", defaultValue: "The exact price, like \(money)"
+            ).resolved(in: locale)
+        case .startingFrom:
+            guard let money else {
+                return LocalizedStringResource("services.priceCard.mode.startingFrom.hintPlain").resolved(in: locale)
+            }
+            let words = LocalizedStringResource("services.price.from", defaultValue: "From \(money)")
+                .resolved(in: locale)
+            return LocalizedStringResource("services.priceCard.mode.startingFrom.hint", defaultValue: "“\(words)”")
+                .resolved(in: locale)
+        case .onRequest:
+            return LocalizedStringResource("services.priceCard.mode.onRequest.hint").resolved(in: locale)
+        case .hide:
+            return LocalizedStringResource("services.priceCard.mode.hide.hint").resolved(in: locale)
         }
     }
 

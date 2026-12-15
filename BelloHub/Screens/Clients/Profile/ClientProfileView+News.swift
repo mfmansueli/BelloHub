@@ -48,9 +48,19 @@ extension ClientProfileView {
         onRecordSheet(.sendForm(clientID: viewModel.clientID))
     }
 
+    /// A visit's line on History: a draft says "Continue" and opens the visit form on it (CV-HI1); the others open
+    /// their details.
+    func openTimelineVisit(_ visit: VisitSummary) {
+        if visit.state == .draft {
+            onVisitFlow(.continuing(visit.record))
+        } else {
+            openVisit(visit)
+        }
+    }
+
     func timelineActions(clientID: UUID) -> RecordTimelineActions {
         RecordTimelineActions(
-            openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
+            openVisit: openTimelineVisit, openRecord: { onRecord(.visit(recordID: $0)) },
             fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
             openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
             openMailboxItem: openMailboxItem, openHealthForm: openHealthForm, openAnswer: openAnswer,

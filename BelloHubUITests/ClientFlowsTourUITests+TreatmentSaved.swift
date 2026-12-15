@@ -84,12 +84,15 @@ extension ClientFlowsTourUITests {
         }
         reuse.terminate()
 
+        // A draft's row says Continue and opens the visit form on it (CV-HI1), not its detail.
         let draft = launchProfile()
-        if openVisit(draft, Self.draftRecord) {
-            shot(draft, "draft-visit-detail")
-            if tap(draft, "visitDetail.continueButton"), draft.element("treatmentFlow.form").waitToExist(timeout: 15) {
-                shot(draft, "draft-resumed")
-            }
+        let card = draft.element("clientRecord.visit.\(Self.draftRecord)")
+        if draft.scrollUntilExists(card) {
+            draft.scrollAboveBottomBar(card)
+            card.tap()
+            if draft.element("treatmentFlow.form").waitToExist(timeout: 15) { shot(draft, "draft-resumed") }
+        } else {
+            miss("visit card \(Self.draftRecord)")
         }
         draft.terminate()
 

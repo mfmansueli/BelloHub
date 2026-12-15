@@ -147,4 +147,13 @@ struct BookingReadinessTests {
         #expect(ReadinessChecklist.shownName(displayName: "", businessName: "Studio M") == "Studio M")
         #expect(ReadinessChecklist.shownName(displayName: " ", businessName: "") == nil)
     }
+
+    @Test("The name row adds her business after her name, unless it is missing or the same")
+    func nameLine() {
+        let both = ReadinessChecklist.nameLine(name: "Maria Silva", business: " Studio Bella ")
+        #expect(both == "\(BidiIsolate.wrap("Maria Silva")) · \(BidiIsolate.wrap("Studio Bella"))")
+        #expect(ReadinessChecklist.nameLine(name: "Maria Silva", business: nil) == "Maria Silva")
+        #expect(ReadinessChecklist.nameLine(name: "Maria Silva", business: "  ") == "Maria Silva")
+        #expect(ReadinessChecklist.nameLine(name: "Studio Bella", business: "Studio Bella") == "Studio Bella")
+    }
 }

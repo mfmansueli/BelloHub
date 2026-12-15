@@ -212,7 +212,7 @@ struct BookingPolicyView: View {
     }
 
     private func freeValue(_ hours: Int) -> String {
-        LocalizedStringResource("bookingPolicy.free.value", defaultValue: "Up to \(hours) h before")
+        LocalizedStringResource("bookingPolicy.free.value", defaultValue: "Up to \(hours)\u{00A0}h before")
             .resolved(in: locale)
     }
 

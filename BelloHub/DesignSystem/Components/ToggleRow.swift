@@ -20,6 +20,9 @@ struct ToggleRow: View {
     /// The tile before the words, in its area's color, as in a settings list (the Apple Calendar switch). Hidden at the
     /// accessibility sizes, where the words need the width more than a decoration does.
     var tile: IconTile?
+    /// A small preview just before the switch (her avatar on the booking page's photo row, MR-BB3); decoration, so
+    /// hidden from VoiceOver and at the accessibility sizes, like the tile.
+    var accessory: AnyView?
     /// False when the row sits in a card or a stack that already pads its content, so the words line up with what is
     /// above and under them instead of starting a second inset in.
     var insetsContent = true
@@ -40,6 +43,10 @@ struct ToggleRow: View {
         HStack(spacing: Spacing.row) {
             if let tile, !dynamicTypeSize.isAccessibilitySize { tile }
             words
+            if let accessory, !dynamicTypeSize.isAccessibilitySize {
+                Spacer(minLength: 0)
+                accessory.accessibilityHidden(true)
+            }
         }
     }
 

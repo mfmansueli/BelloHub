@@ -7,7 +7,8 @@ import SwiftUI
 
 /// Her account on the mist (MR-A1, D329), a pushed form: Save in the corner, dimmed until something changed, and Back
 /// becomes Cancel with a change (`editorToolbar`, R2). Her photo is the large circle at the top with its menu (the
-/// one place for it, M3); her name, business name and social media @ with the live line of how her page names her;
+/// one place for it, M3); her name, business name and social media @ as inline label-value rows in one card (FD-35),
+/// with the live line of how her page names her;
 /// her profession, her booking link with Copy, and how she signs in as a fact; sign-out and the delete-account flow
 /// at the end. Language and region moved to Preferences (A3). While the booking
 /// page settings show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking
@@ -91,23 +92,6 @@ struct AccountContentView: View {
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("account.error")
-        }
-    }
-
-    private var profileSection: some View {
-        SettingsSection(title: "account.section.profile") {
-            VStack(spacing: Spacing.row) {
-                BelloTextField(
-                    title: "account.field.name", text: $viewModel.displayName,
-                    errorMessage: nameError(viewModel.nameIssue), identifier: "account.nameField"
-                )
-                BelloTextField(
-                    title: "account.field.businessName", text: $viewModel.businessName,
-                    prompt: "account.field.businessName.prompt",
-                    errorMessage: nameError(viewModel.businessNameIssue), identifier: "account.businessNameField"
-                )
-                SocialHandleField(text: $viewModel.socialHandle, identifier: "account.socialHandleField")
-            }
         }
     }
 
@@ -228,8 +212,11 @@ struct AccountContentView: View {
             )
             // Copy in sight (MR-A1); the long press keeps it too.
             if let link {
-                Button { viewModel.copyBookingLink(link) } label: { Text("bookingSettings.link.copy") }
+                Button { viewModel.copyBookingLink(link) } label: {
+                    Label { Text("shareLink.copy.short") } icon: { Image(icon: .copy) }
+                }
                     .buttonStyle(.belloLink)
+                    .accessibilityLabel(Text("bookingSettings.link.copy"))
                     .padding(.trailing, Spacing.md)
                     .accessibilityIdentifier("account.bookingLinkCopy")
             }
@@ -253,14 +240,6 @@ struct AccountContentView: View {
         String(localized: LocalizedStringResource("bookingSettings.link.copied").localized(in: locale))
     }
 
-    private func nameError(_ issue: AccountRules.NameIssue?) -> LocalizedStringKey? {
-        switch issue {
-        case .empty: "account.error.nameEmpty"
-        case .tooLong: "account.error.nameTooLong"
-        case nil: nil
-        }
-    }
-
     private var deletionSheetBinding: Binding<Bool> {
         Binding(
             get: { viewModel.deletion != .idle },
@@ -281,5 +260,67 @@ struct AccountContentView: View {
 
     private var bookingLinkText: String {
         bookingSetup.setup.slug.map { BookingLink(slug: $0).display } ?? ""
+    }
+}
+
+// MARK: - Profile
+
+// The profile card's three inline fields live here so the screen's body stays within the type length rule.
+extension AccountContentView {
+    /// Name, business and @ as label · value rows of one card, edited where they are read (MR-A1, FD-35); a field's
+    /// error is one line under the card.
+    private var profileSection: some View {
+        SettingsSection(title: "account.section.profile") {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                ListCard(dividerInset: Spacing.md) {
+                    inlineField(
+                        "account.field.name", text: $viewModel.displayName, prompt: nil, identifier: "account.nameField"
+                    )
+                    inlineField(
+                        "account.field.businessName", text: $viewModel.businessName,
+                        prompt: "account.field.businessName.prompt", identifier: "account.businessNameField"
+                    )
+                    inlineField(
+                        "socialHandle.title", text: $viewModel.socialHandle, prompt: "socialHandle.prompt",
+                        isSensitive: true, identifier: "account.socialHandleField"
+                    )
+                }
+                ForEach(Array(fieldErrors.enumerated()), id: \.offset) { _, message in
+                    Text(message).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+                FooterNote(text: "socialHandle.note", icon: .info)
+            }
+        }
+    }
+
+    /// One row: the title, and the field after it with its words at the trailing edge.
+    private func inlineField(
+        _ title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey?, isSensitive: Bool = false,
+        identifier: String
+    ) -> some View {
+        LabeledValueRow(label: Text(title), style: .setting, combines: false) {
+            TextField(text: text, prompt: prompt.map { Text.prompt($0) }) { Text(title) }
+                .multilineTextAlignment(.trailing)
+                .autocorrectionDisabled(isSensitive)
+                .textInputAutocapitalization(isSensitive ? .never : .words)
+                .accessibilityIdentifier(identifier)
+        }
+    }
+
+    /// The errors of the three fields, in their order.
+    private var fieldErrors: [LocalizedStringKey] {
+        [
+            nameError(viewModel.nameIssue), nameError(viewModel.businessNameIssue),
+            SocialHandleField.error(for: viewModel.socialHandle)
+        ].compactMap { $0 }
+    }
+
+    private func nameError(_ issue: AccountRules.NameIssue?) -> LocalizedStringKey? {
+        switch issue {
+        case .empty: "account.error.nameEmpty"
+        case .tooLong: "account.error.nameTooLong"
+        case nil: nil
+        }
     }
 }

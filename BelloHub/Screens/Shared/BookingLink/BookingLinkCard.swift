@@ -42,6 +42,19 @@ struct BookingLinkCard<Destination: View>: View {
             VStack(alignment: .leading, spacing: Spacing.row) {
                 Text("bookingSettings.link.title")
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
+                // The status and its quiet accent link sit above the address (MR-BB1, services B2, FD-55): she reads
+                // where the page stands before the address itself.
+                Text(
+                    spoken: PublishStatusText.linkStatus(state, missing: missingCount, formatters: formatters),
+                    locale: locale
+                )
+                    .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
+                    .accessibilityIdentifier(statusIdentifier)
+                if let onSeeMissing, !state.isLive, missingCount > 0 {
+                    Button(action: onSeeMissing) { Text("goOnline.seeMissing") }
+                        .buttonStyle(.belloOnHeroLink)
+                        .accessibilityIdentifier("bookingSettings.seeMissingButton")
+                }
                 if let link {
                     Text(verbatim: link.display)
                         .font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
@@ -57,17 +70,6 @@ struct BookingLinkCard<Destination: View>: View {
                         .accessibilityIdentifier("bookingSettings.linkText")
                 }
                 Text("bookingSettings.link.subtitle").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                Text(
-                    spoken: PublishStatusText.linkStatus(state, missing: missingCount, formatters: formatters),
-                    locale: locale
-                )
-                    .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                    .accessibilityIdentifier(statusIdentifier)
-                if let onSeeMissing, !state.isLive, missingCount > 0 {
-                    Button(action: onSeeMissing) { Text("goOnline.seeMissing") }
-                        .buttonStyle(.belloOnHeroLink)
-                        .accessibilityIdentifier("bookingSettings.seeMissingButton")
-                }
                 buttons
             }
         }

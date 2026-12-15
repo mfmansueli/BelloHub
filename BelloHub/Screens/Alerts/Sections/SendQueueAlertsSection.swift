@@ -8,6 +8,7 @@ import SwiftUI
 /// The top of Alerts (D176, canvas boards "Dia cheio" and "Dia calmo"): "To send" with "See all", the one primary
 /// button "Send one by one" with its count, at most 3 messages, and one line for the rest that opens the full list.
 /// With nothing due now it is one slim line with the time of the next one. What passed its time is never shown here.
+/// It ends with the "When to suggest" door (MR-G3, FD-56), as the full queue does.
 struct SendQueueAlertsSection: View {
     let queue: SendQueue
     let wording: SendQueueWording
@@ -44,6 +45,7 @@ struct SendQueueAlertsSection: View {
                 lineButton(summary, identifier: "alerts.sendQueue.more").motionRow()
             }
         }
+        SendQueueDoor(formatters: wording.formatters, identifier: "alerts.sendQueue.whenToSuggest").motionRow()
     }
 
     private var oneByOneButton: some View {

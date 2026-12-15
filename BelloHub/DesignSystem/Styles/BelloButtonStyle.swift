@@ -54,7 +54,7 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     var variant: Variant = .primary
     /// A link that stands second beside another ("Not now" after "See plans"): ink instead of the accent.
     var isQuiet = false
-    /// A link on the dark hero (`.belloOnHeroLink`): the hero's ink, measured on its gradient, instead of the accent.
+    /// A link on the dark hero (`.belloOnHeroLink`): the hero's pale accent, measured on its gradient (FD-55).
     var isOnHero = false
     /// A glass level with smaller words and a tighter side inset, for up to three short actions side by side in one
     /// row (a visit to close: Completed, No-show, Cancel). Same 44 pt height as the regular glass.
@@ -158,8 +158,9 @@ extension BelloButtonStyle {
         /// the level's measured color, and a spinner over it while the action runs (the words stay for VoiceOver).
         private var label: some View {
             configuration.label
-                // At the accessibility sizes the icon goes above the words, so the words have the whole width.
-                .labelStyle(IconAboveLabelStyle(isAbove: dynamicTypeSize.isAccessibilitySize))
+                // At the accessibility sizes the icon goes above words that would not fit beside it, so they have the
+                // whole width; words that fit keep their icon on their line.
+                .labelStyle(IconAboveLabelStyle(mayGoAbove: dynamicTypeSize.isAccessibilitySize))
                 .font(font)
                 .foregroundStyle(isLoading ? AnyShapeStyle(.clear) : AnyShapeStyle(foreground))
                 .multilineTextAlignment(.center)
@@ -256,7 +257,7 @@ extension BelloButtonStyle {
                 if configuration.role == .destructive {
                     Palette.coralText
                 } else if isOnHero {
-                    HeroPalette.ink
+                    HeroPalette.accent
                 } else if isQuiet {
                     Palette.ink
                 } else {

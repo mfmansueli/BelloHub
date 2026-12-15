@@ -102,8 +102,11 @@ final class ClientsViewModel {
 
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// The "haven't been back" strip, only on the filter of those due to return: the plain list is the clients (5J).
-    var winBackCount: Int { filter == .dueToReturn && !isSearching ? list.winBack.count : 0 }
+    /// The "haven't been back" strip over the whole list and the filter of those due to return (CV-CL1, FD-39), not
+    /// under another filter or a search, which are about someone else.
+    var winBackCount: Int {
+        ClientsWinBackStrip.count(filter: filter, isSearching: isSearching, candidates: list.winBack.count)
+    }
 
     // MARK: - Query
 

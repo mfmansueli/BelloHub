@@ -12,8 +12,8 @@ import SwiftUI
 /// The health form's row says when to review it (decision 3); "Export record (PDF)" is a quiet link at the end.
 /// While it loads it shows the list's shape (CV-DO4); empty, the brand art (CV-DO3).
 ///
-/// The sheets and the review rule belong to `ClientHealthViewModel`. A kept paper, file or patch test opens its
-/// read-only detail first (`DocumentDetailSheet`), with Edit in the corner.
+/// The sheets and the review rule belong to `ClientHealthViewModel`. A kept paper, file or patch test (one still
+/// waiting for its result too, A23f) opens its read-only detail first (`DocumentDetailSheet`), with Edit in the corner.
 struct ClientDocumentsSection: View {
     let forms: [HealthForm]
     let formatters: Formatters
@@ -238,7 +238,9 @@ struct ClientDocumentsSection: View {
             } else {
                 detail = .paper(consent)
             }
-        case .patchTest(let test): if test.isWaiting { health.open(test) } else { detail = .patchTest(test) }
+        // A test still waiting for its result reads first too (A23f): its facts say "See later", and Edit in the
+        // corner is where she notes the result.
+        case .patchTest(let test): detail = .patchTest(test)
         case .file(let file): detail = .file(health.markSeen(file))
         }
     }

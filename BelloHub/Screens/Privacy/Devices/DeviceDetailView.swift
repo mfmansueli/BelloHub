@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// K17 and K18: one of her devices. When it joined, Find My for a lost one (Apple locks or erases the device itself)
-/// and Remove, which the native confirmation explains first (D342). This iPhone cannot remove itself here.
+/// and Remove, which the native confirmation explains first (D342). This iPhone cannot remove itself here. The device
+/// sits in its circle over a centered name, Find My has its own tile and the footnote its info mark (K17, FD-42).
 struct DeviceDetailView: View {
     let device: AccountDevice
 
@@ -22,12 +23,15 @@ struct DeviceDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                VStack(alignment: .leading, spacing: Spacing.xs) {
+                VStack(spacing: Spacing.sm) {
+                    ScreenSeal(icon: .iPhone, tone: .area(.agenda))
                     Text(verbatim: device.name).font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                     Text(spoken: DeviceRowText.lastUsed(device.lastSeenAt, locale: locale), locale: locale)
                         .font(Typography.callout).foregroundStyle(Palette.ink2)
                 }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
                 if let joined = device.firstSeenAt {
                     ListCard {
                         LabeledValueRow(
@@ -40,7 +44,7 @@ struct DeviceDetailView: View {
                     SettingsSection(title: "devices.detail.lost") {
                         ListCard {
                             Button { if let url = Self.findMy { openURL(url) } } label: {
-                                SettingsRow(icon: .mapPin, area: .rest, title: Text("devices.detail.findMy"),
+                                SettingsRow(icon: .mapPin, area: .messages, title: Text("devices.detail.findMy"),
                                             subtitle: Text("devices.detail.findMy.detail"), showsChevron: true)
                             }
                             .buttonStyle(.belloRow)
@@ -59,7 +63,7 @@ struct DeviceDetailView: View {
                         } message: {
                             Text("devices.remove.confirm.message")
                         }
-                    Text("devices.detail.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    FooterNote(text: "devices.detail.footer", icon: .info)
                 }
             }
             .padding(.horizontal, Spacing.gutter)

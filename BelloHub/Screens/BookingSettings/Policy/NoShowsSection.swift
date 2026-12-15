@@ -142,7 +142,7 @@ struct NoShowsSection: View {
     private var lateCancelTitle: String {
         LocalizedStringResource(
             "bookingPolicy.counts.lateCancel",
-            defaultValue: "Canceling less than \(viewModel.cancellation.freeWindowHours) h before counts"
+            defaultValue: "Canceling less than \(viewModel.cancellation.freeWindowHours)\u{00A0}h before counts"
         ).resolved(in: locale)
     }
 

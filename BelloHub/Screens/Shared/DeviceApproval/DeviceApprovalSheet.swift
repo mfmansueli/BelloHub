@@ -72,8 +72,7 @@ struct DeviceApprovalSheet: View {
         case .comparing(let number):
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("deviceApproval.compare").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                ApprovalNumber(number: number)
-                Text("deviceApproval.compare.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                ApprovalNumberCard(number: number) { Text("deviceApproval.compare.hint") }
             }
         case .approving:
             ProgressView()
@@ -138,23 +137,29 @@ struct DeviceApprovalSheet: View {
         }
     }
 
+    /// K10: the shield in its coral circle over centered words, and the calm note in its own card (FD-42).
     private var refused: some View {
-        VStack(alignment: .leading, spacing: Spacing.lg) {
-            Text("deviceApproval.refused.title").font(Typography.title).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("deviceApproval.refused")
-            if devices.step == .checkFailed {
-                Text("deviceApproval.checkFailed").font(Typography.body).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("deviceApproval.checkFailed")
-            } else {
-                Text(spoken: LocalizedStringResource(
-                    "deviceApproval.refused.message",
-                    defaultValue: """
-                    The \(model) didn't get your key and was removed from your account. No records were opened on it.
-                    """
-                ), locale: locale)
-                .font(Typography.body).foregroundStyle(Palette.ink2)
-                Text("deviceApproval.refused.note").font(Typography.body).foregroundStyle(Palette.ink2)
+        VStack(spacing: Spacing.lg) {
+            ScreenSeal(icon: .shield, tone: .alert, side: 64)
+            VStack(spacing: Spacing.sm) {
+                Text("deviceApproval.refused.title").font(Typography.title).foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("deviceApproval.refused")
+                if devices.step == .checkFailed {
+                    Text("deviceApproval.checkFailed").font(Typography.body).foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("deviceApproval.checkFailed")
+                } else {
+                    Text(spoken: refusedMessage, locale: locale)
+                        .font(Typography.body).foregroundStyle(Palette.ink2)
+                }
+            }
+            .multilineTextAlignment(.center)
+            if devices.step != .checkFailed {
+                Text("deviceApproval.refused.note").font(Typography.callout).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             }
             VStack(spacing: Spacing.sm) {
                 Button { dismiss() } label: { Text("common.done") }
@@ -175,6 +180,15 @@ struct DeviceApprovalSheet: View {
     }
 
     // MARK: - Words
+
+    private var refusedMessage: LocalizedStringResource {
+        LocalizedStringResource(
+            "deviceApproval.refused.message",
+            defaultValue: """
+            The \(model) didn't get your key and was removed from your account. No records were opened on it.
+            """
+        )
+    }
 
     /// "Asked just now · signed in with Apple".
     private var asked: String {

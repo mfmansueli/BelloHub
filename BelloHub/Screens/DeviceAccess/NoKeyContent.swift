@@ -7,7 +7,8 @@ import SwiftUI
 
 /// K22, the honest screen: no other device and no recovery key. What stays hers, what stays sealed (never deleted),
 /// and the two ways on: look for the key again, or start with a new key (K23, the one confirmation on the whole path,
-/// because it is the only step that cannot be undone). A new key needs Face ID and a recent sign-in (D347).
+/// because it is the only step that cannot be undone). A new key needs Face ID and a recent sign-in (D347). What stays
+/// and what stays sealed are two cards of checks and amber marks, as the K22 board draws them (FD-42).
 struct NoKeyContent: View {
     let onSignOut: () -> Void
     let onLookAgain: () -> Void
@@ -26,28 +27,19 @@ struct NoKeyContent: View {
                 Text("deviceAccess.noKey.message").font(Typography.body).foregroundStyle(Palette.ink2)
             }
             SettingsSection(title: "deviceAccess.noKey.stays") {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    item("deviceAccess.noKey.stays.page", icon: .globe)
-                    item("deviceAccess.noKey.stays.bookings", icon: .calendar)
-                    item("deviceAccess.noKey.stays.plan", icon: .star)
-                }
+                KeyPointsCard(points: [
+                    .check("deviceAccess.noKey.stays.page"), .check("deviceAccess.noKey.stays.bookings"),
+                    .check("deviceAccess.noKey.stays.plan")
+                ])
             }
             SettingsSection(title: "deviceAccess.noKey.sealed") {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    item("deviceAccess.noKey.sealed.records", icon: .lock)
-                    item("deviceAccess.noKey.sealed.reopen", icon: .key)
-                }
+                KeyPointsCard(points: [
+                    .sealed("deviceAccess.noKey.sealed.records", icon: .lock),
+                    .sealed("deviceAccess.noKey.sealed.reopen", icon: .key)
+                ])
             }
             if let refusal { refusalLine(refusal) }
             actions
-        }
-    }
-
-    private func item(_ key: LocalizedStringKey, icon: Icon) -> some View {
-        Label {
-            Text(key).font(Typography.body).foregroundStyle(Palette.ink)
-        } icon: {
-            Image(icon: icon).foregroundStyle(Palette.ink2).accessibilityHidden(true)
         }
     }
 
@@ -64,7 +56,9 @@ struct NoKeyContent: View {
                 } message: {
                     Text("deviceAccess.newKey.confirm.message")
                 }
-            Button(action: onLookAgain) { Text("deviceAccess.noKey.lookAgain") }
+            Button(action: onLookAgain) {
+                Label { Text("deviceAccess.noKey.lookAgain") } icon: { Image(icon: .refresh) }
+            }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("noKey.lookAgainButton")
         }

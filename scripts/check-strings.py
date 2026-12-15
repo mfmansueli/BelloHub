@@ -565,6 +565,11 @@ KEY_RULES = [
      "LANG-65 it: Remind is Sollecita; Ricorda is Remember (rememberAlways.remember)"),
     (r"^more\.row\.quickReplies\.count$", ("de",), r"Schnellantwort", True,
      "LANG-65 de: the count says the row title's noun (Schnellantwort), never fertige Antwort"),
+    # LANG-68 (docs/07 §4.36): her "From" price has the booking page's words (price.from), because the W9 picker hint
+    # quotes it; tr needs no suffix after the amount, and hi agrees with the feminine अपॉइंटमेंट.
+    (r"^services\.price\.from$", ("tr",), r"^%@ ve üzeri$", True, "LANG-68 tr: From is %@ ve üzeri, as the page writes it"),
+    (r"^services\.price\.from$", ("id",), r"^Mulai dari %@$", True, "LANG-68 id: From is Mulai dari %@, as the page writes it"),
+    (r"^newAppointment\.booked\.title$", ("hi",), r"गई", True, "LANG-68 hi: अपॉइंटमेंट is feminine (बुक हो गई)"),
 ]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.

@@ -9,7 +9,7 @@ import SwiftUI
 /// phone as she changes any rule above (`SlotPreviewBuilder`, the same `FreeSlotsCalculator` as the page; no server
 /// call). The times shown first are chips; the other bookable ones are one line, as behind "Show all times" on her
 /// page. One row pushes the list of the services previewed (D108). The chips are not buttons: nothing here books
-/// anything.
+/// anything, so they are drawn neutral, not in the selection's accent (MR-BB7, FD-33).
 struct SlotPreviewSection: View {
     let viewModel: BookingSettingsViewModel
 
@@ -107,10 +107,10 @@ struct SlotPreviewSection: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                 ForEach(preview.shownFirst, id: \.self) { start in
                     Text(verbatim: formatters.time(start))
-                        .font(Typography.metaStrong).foregroundStyle(Palette.selectionInk)
+                        .font(Typography.metaStrong).foregroundStyle(Palette.ink)
                         .padding(.horizontal, Spacing.row)
                         .frame(minHeight: 32)
-                        .background(Palette.selectionFill, in: Capsule())
+                        .background(Palette.sunken, in: Capsule())
                 }
             }
             .accessibilityElement(children: .ignore)

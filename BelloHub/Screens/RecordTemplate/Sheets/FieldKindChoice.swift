@@ -6,24 +6,21 @@
 import SwiftUI
 
 /// "Tipo de resposta" in the field editor, as the list with a check the visit form uses (D167): all five stay visible,
-/// so she sees the choice at once (a menu hid them). Once the field exists it only says its kind, with the note why
-/// (8G).
+/// so she sees the choice at once (a menu hid them). Once the field exists it is a locked row of the sheet's card,
+/// "How it's answered  🔒 Pick one" (MR-C4), the note why its VoiceOver hint (8G).
 struct FieldKindChoice: View {
     @Binding var draft: RecordFieldDraft
     let isNew: Bool
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            if isNew {
-                list
-            } else {
-                ReadOnlyField(
-                    title: "fieldEditor.kind", value: Text(spoken: draft.kind.title, locale: locale),
-                    identifier: "fieldEditor.kindValue"
-                )
-                Text("fieldEditor.kind.locked").font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
+        if isNew {
+            list
+        } else {
+            LockedValueRow(
+                label: Text("fieldEditor.kind.row"), value: Text(spoken: draft.kind.title, locale: locale),
+                hint: Text("fieldEditor.kind.locked"), identifier: "fieldEditor.kindValue"
+            )
         }
     }
 

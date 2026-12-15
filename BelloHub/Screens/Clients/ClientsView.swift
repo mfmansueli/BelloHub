@@ -172,7 +172,7 @@ struct ClientsView: View {
             context: [AnyHashable(viewModel.filter), AnyHashable(viewModel.searchText)]
         )
         .refreshable { await viewModel.refreshAsync() }
-        .belloSearch(text: searchText, prompt: Text(verbatim: searchPrompt))
+        .belloSearchField(text: searchText, prompt: Text(verbatim: searchPrompt))
         .accessibilityIdentifier("clients.list")
     }
 
