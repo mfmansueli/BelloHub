@@ -94,9 +94,8 @@ struct NewAppointmentClientSection: View {
         .toolbar {
             if !hasNobody {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: onNewClient) { Text("common.add") }
+                    AddMenu.single(identifier: "newAppointment.client.newButton", action: onNewClient)
                         .accessibilityLabel(Text("newAppointment.client.new"))
-                        .accessibilityIdentifier("newAppointment.client.newButton")
                 }
             }
         }
