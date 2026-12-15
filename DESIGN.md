@@ -1962,9 +1962,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
   booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
   field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
-  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
-  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Options
-  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Restore your profession's options"); the empty state has Try
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: the
+  rows follow D363's swipe (trailing Edit opens the field's sheet, where Options live: `FieldAnswersSheet`, swipe to
+  delete, Edit to reorder, "Restore your profession's options"); the empty state has Try
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
   Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, More's plan
   row reads "x of 10 free registrations used" from the first registration ("No plan yet" while none is used) and the
