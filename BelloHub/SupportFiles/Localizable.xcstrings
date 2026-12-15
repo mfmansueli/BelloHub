@@ -163543,98 +163543,98 @@
         }
       }
     },
-    "followUpQueue.delivery.marked" : {
-      "comment" : "Message state: she said she sent it (her own statement). %@ = day and time.",
+    "followUpQueue.delivery.markedSent" : {
+      "comment" : "Message state, one sentence: she said she sent it (her own statement, always called hers). %@ = day and time (\"Monday, December 14, 9:22 PM\"). Stands alone in the follow-up queue (beside followUpQueue.delivery.opened, which also ends with a full stop) and starts the appointment's reminder line, where appointment.reminder.noReply follows after a space (FD-75; it replaces followUpQueue.delivery.marked, which had no full stop). The time ends the sentence: es, es-MX and es-419 put it in parentheses, because their p.m. already ends with a dot (LANG-36).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُيّزت كمُرسَلة من قِبلك، %@"
+            "value" : "مُيّزت كمُرسَلة من قِبلك، %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von dir als gesendet markiert, %@"
+            "value" : "Von dir als gesendet markiert, %@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marked as sent by you, %@"
+            "value" : "Marked as sent by you, %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marked as sent by you, %@"
+            "value" : "Marked as sent by you, %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcado como enviado por ti, %@"
+            "value" : "Marcado como enviado por ti (%@)."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcado como enviado por ti, %@"
+            "value" : "Marcado como enviado por ti (%@)."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcado como enviado por ti, %@"
+            "value" : "Marcado como enviado por ti (%@)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marqué comme envoyé par vous, %@"
+            "value" : "Marqué comme envoyé par vous, %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने भेजा गया के रूप में चिह्नित किया, %@"
+            "value" : "आपने भेजा गया के रूप में चिह्नित किया, %@।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditandai terkirim olehmu, %@"
+            "value" : "Ditandai terkirim olehmu, %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Segnato come inviato da te, %@"
+            "value" : "Segnato come inviato da te, %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcada como enviada por você, %@"
+            "value" : "Marcada como enviada por você, %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcada como enviada por si, %@"
+            "value" : "Marcada como enviada por si, %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sizin tarafınızdan gönderildi olarak işaretlendi, %@"
+            "value" : "Sizin tarafınızdan gönderildi olarak işaretlendi, %@."
           }
         }
       }
     },
     "followUpQueue.delivery.opened" : {
-      "comment" : "Message state: the chat was opened. Opening WhatsApp proves neither sending nor delivery. %@ = day and time.",
+      "comment" : "Message state: the chat was opened. Opening WhatsApp proves neither sending nor delivery. %@ = day and time. es, es-MX and es-419 put the moment in parentheses: their p.m. already ends with a dot, and a full stop follows (LANG-36, FD-75).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -163664,19 +163664,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto el %@. Eso no confirma que se haya enviado."
+            "value" : "Chat abierto (%@). Eso no confirma que se haya enviado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto el %@. Eso no confirma que se envió."
+            "value" : "Chat abierto (%@). Eso no confirma que se envió."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto el %@. Eso no confirma que se envió."
+            "value" : "Chat abierto (%@). Eso no confirma que se envió."
           }
         },
         "fr" : {
@@ -165164,7 +165164,7 @@
       }
     },
     "followUpQueue.reason.reminder" : {
-      "comment" : "Why a reminder is in the queue. %@ = day and time of the visit.",
+      "comment" : "Why a reminder is in the queue. %@ = day and time of the visit (\"Monday, December 14, 9:22 PM\"). es, es-MX and es-419 put the moment in parentheses: their p.m. already ends with a dot, and a full stop follows (LANG-36), as in followUpQueue.delivery.opened and .markedSent.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -165194,19 +165194,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "fr" : {
@@ -443924,7 +443924,7 @@
       }
     },
     "visitDetail.linkBooking" : {
-      "comment" : "Visit detail menu: link this record to an appointment of its day.",
+      "comment" : "Visit detail ⋯ menu item: link this record to an appointment of its day; the question that follows (visitDetail.linkBooking.title) names the appointment. A system menu item fits one line at the default size in every localization, at most 137.5 pt at 17 pt, no word long enough to be hyphenated (docs/07 \"Menu items fit one line\", FD-73: \"Link to an appointment\" broke as \"appoint-ment\"). Where the glossary's appointment word does not fit beside a verb, the bare verb stays, as Apple does (pt-BR, it, fr).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -443936,79 +443936,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit einem Termin verknüpfen"
+            "value" : "Termin zuordnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link to an appointment"
+            "value" : "Link appointment"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link to an appointment"
+            "value" : "Link appointment"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vincular a una cita"
+            "value" : "Vincular cita"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vincular a una cita"
+            "value" : "Vincular cita"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vincular a una cita"
+            "value" : "Vincular cita"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lier à un rendez-vous"
+            "value" : "Associer"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी अपॉइंटमेंट से जोड़ें"
+            "value" : "अपॉइंटमेंट से जोड़ें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautkan ke janji temu"
+            "value" : "Kaitkan janji temu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Collega a un appuntamento"
+            "value" : "Collega"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vincular a um agendamento"
+            "value" : "Vincular"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Associar a uma marcação"
+            "value" : "Ligar à marcação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir randevuya bağla"
+            "value" : "Randevuya bağla"
           }
         }
       }
@@ -445094,19 +445094,19 @@
       }
     },
     "visitDetail.setDay" : {
-      "comment" : "Visit details: action that sets the day the treatment happened",
+      "comment" : "Visit details: sets the day the treatment happened. One text in two places: the ⋯ menu item and the amber row on a visit whose day was never said (VisitSetDayRow); both open the Visit day sheet, whose title (visitDay.title) names the visit, so the label may say just the day. A system menu item fits one line at the default size, at most 137.5 pt at 17 pt, no word long enough to be hyphenated (docs/07 \"Menu items fit one line\", FD-82).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد يوم الزيارة"
+            "value" : "تحديد اليوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besuchstag festlegen"
+            "value" : "Tag festlegen"
           }
         },
         "en" : {
@@ -445124,61 +445124,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indiquer le jour de la visite"
+            "value" : "Indiquer le jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट का दिन तय करें"
+            "value" : "दिन तय करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atur hari kunjungan"
+            "value" : "Atur hari"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Imposta giorno della visita"
+            "value" : "Imposta il giorno"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir dia do atendimento"
+            "value" : "Definir o dia"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir dia do atendimento"
+            "value" : "Definir o dia"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaret gününü belirle"
+            "value" : "Günü belirle"
           }
         }
       }
@@ -448075,92 +448075,92 @@
         }
       }
     },
-    "visitForm.missing.title" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: field names already joined with \"and\") Title of the warning notice after she taps Finalize with needed fields empty. The line under it is visitForm.required.missing (\"Fill this in to finalize. Your draft is saved.\"): same verb. Short: about 20 Latin characters before the list. Keep %@.",
+    "visitForm.missing.notice" : {
+      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: field names already joined with \"and\") The amber line above the form after she taps Finalize with needed fields empty: what to fill in, then that the draft is saved, one line (FD-71; it replaces visitForm.missing.title and visitForm.required.missing joined with a space). Nothing before the list takes a case or agrees with the number of fields (one or several). The list is names, not a time, so the full stop after it is safe. Keep %@.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم ملء: %@"
+            "value" : "لإنهاء السجل، يلزم ملء: %@. المسودة محفوظة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch auszufüllen: %@"
+            "value" : "Zum Abschließen noch ausfüllen: %@. Dein Entwurf ist gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Still to fill in: %@"
+            "value" : "Fill in to finalize: %@. Your draft is saved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Still to fill in: %@"
+            "value" : "Fill in to finalise: %@. Your draft is saved."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falta rellenar: %@"
+            "value" : "Para finalizar, falta rellenar: %@. Tu borrador está guardado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falta llenar: %@"
+            "value" : "Para finalizar, falta llenar: %@. Tu borrador está guardado."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falta llenar: %@"
+            "value" : "Para finalizar, falta llenar: %@. Tu borrador está guardado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À remplir : %@"
+            "value" : "À remplir pour finaliser : %@. Votre brouillon est enregistré."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी भरना है: %@"
+            "value" : "पूरा करने के लिए भरें: %@। आपका ड्राफ़्ट सहेजा हुआ है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum diisi: %@"
+            "value" : "Perlu diisi untuk menyelesaikan: %@. Drafmu sudah tersimpan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Da compilare: %@"
+            "value" : "Da compilare per finalizzare: %@. La bozza è salvata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falta preencher: %@"
+            "value" : "Preencha para finalizar: %@. Seu rascunho está salvo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falta preencher: %@"
+            "value" : "Preencha para finalizar: %@. O seu rascunho está guardado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Doldurulacak: %@"
+            "value" : "Tamamlamak için doldurun: %@. Taslağınız kaydedildi."
           }
         }
       }
