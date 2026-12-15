@@ -448075,6 +448075,96 @@
         }
       }
     },
+    "visitForm.missing.notice" : {
+      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: field names already joined with \"and\") The amber line above the form after she taps Finalize with needed fields empty: what to fill in, then that the draft is saved, one line (FD-71; it replaces visitForm.missing.title and visitForm.required.missing joined with a space). Nothing before the list takes a case or agrees with the number of fields (one or several). The list is names, not a time, so the full stop after it is safe. Keep %@.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لإنهاء السجل، يلزم ملء: %@. المسودة محفوظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zum Abschließen noch ausfüllen: %@. Dein Entwurf ist gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill in to finalize: %@. Your draft is saved."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fill in to finalise: %@. Your draft is saved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para finalizar, falta rellenar: %@. Tu borrador está guardado."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para finalizar, falta llenar: %@. Tu borrador está guardado."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para finalizar, falta llenar: %@. Tu borrador está guardado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À remplir pour finaliser : %@. Votre brouillon est enregistré."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पूरा करने के लिए भरें: %@। आपका ड्राफ़्ट सहेजा हुआ है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perlu diisi untuk menyelesaikan: %@. Drafmu sudah tersimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da compilare per finalizzare: %@. La bozza è salvata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preencha para finalizar: %@. Seu rascunho está salvo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preencha para finalizar: %@. O seu rascunho está guardado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamamlamak için doldurun: %@. Taslağınız kaydedildi."
+          }
+        }
+      }
+    },
     "visitForm.missing.title" : {
       "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: field names already joined with \"and\") Title of the warning notice after she taps Finalize with needed fields empty. The line under it is visitForm.required.missing (\"Fill this in to finalize. Your draft is saved.\"): same verb. Short: about 20 Latin characters before the list. Keep %@.",
       "extractionState" : "manual",
