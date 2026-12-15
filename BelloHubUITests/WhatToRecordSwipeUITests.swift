@@ -51,6 +51,8 @@ final class WhatToRecordSwipeUITests: XCTestCase {
 
         // Her own field (About the client, as Add makes it there with no more choices): Edit and Delete on the
         // trailing swipe; Delete asks first.
+        // The tabs sit at the top of the list, above the Off section the reaction was swiped in.
+        XCTAssertTrue(app.scrollUpUntilVisible(app.element("recordTemplate.tabs")), "the tabs are out of reach")
         app.chooseSegment("recordTemplate.tabs", index: 0)
         app.tapButton("recordTemplate.addButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
