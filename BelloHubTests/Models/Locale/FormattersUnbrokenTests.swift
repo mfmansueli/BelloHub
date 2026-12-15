@@ -34,7 +34,8 @@ struct FormattersUnbrokenTests {
           arguments: ["en_US", "pt_BR", "fr_FR", "de_DE", "es_MX", "ar"])
     func rangeStaysWhole(identifier: String) {
         let range = Formatters.unbroken(span(identifier))
-        #expect(breakPoints(range).isEmpty, "\(identifier): \(range.unicodeScalars.map { String($0.value, radix: 16) })")
+        let scalars = range.unicodeScalars.map { String($0.value, radix: 16) }
+        #expect(breakPoints(range).isEmpty, "\(identifier): \(scalars)")
     }
 
     @Test("Read aloud, the joiners are gone and the times are as before")

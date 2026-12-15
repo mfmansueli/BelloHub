@@ -22,8 +22,8 @@ struct ScreenStateView<Empty: View, Content: View>: View {
             ListLoadingView(rows: rows)
                 .accessibilityIdentifier("\(prefix).loading")
         case .failed(let message):
-            // Try again is a recovery, not the screen's next step: the small capsule (CV-RE4), so a screen that keeps its
-            // own primary above the state (Home's New appointment) still shows only one (BTN-1).
+            // Try again is a recovery, not the screen's next step: the small capsule (CV-RE4), so a screen that keeps
+            // its own primary above the state (Home's New appointment) still shows only one (BTN-1).
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
                 actions: retryActions
