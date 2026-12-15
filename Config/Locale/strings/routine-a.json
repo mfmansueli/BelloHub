@@ -464,12 +464,12 @@
   ],
   [
    "followUpQueue.delivery.opened",
-   "Message state: the chat was opened. Opening WhatsApp proves neither sending nor delivery. %@ = day and time.",
+   "Message state: the chat was opened. Opening WhatsApp proves neither sending nor delivery. %@ = day and time. es, es-MX and es-419 put the moment in parentheses: their p.m. already ends with a dot, and a full stop follows (LANG-36, FD-75).",
    "Chat opened %@. That doesn't confirm it was sent.",
    "Conversa aberta em %@. Isso não confirma o envio.",
    "Conversa aberta a %@. Isso não confirma o envio.",
-   "Chat abierto el %@. Eso no confirma que se envió.",
-   "Chat abierto el %@. Eso no confirma que se haya enviado.",
+   "Chat abierto (%@). Eso no confirma que se envió.",
+   "Chat abierto (%@). Eso no confirma que se haya enviado.",
    "Chat aperta il %@. Questo non conferma l’invio.",
    "Conversation ouverte le %@. Cela ne confirme pas l’envoi.",
    "Chat geöffnet am %@. Das bestätigt keinen Versand.",
@@ -493,6 +493,22 @@
    "Ditandai terkirim olehmu, %@",
    "आपने भेजा गया के रूप में चिह्नित किया, %@",
    "مُيّزت كمُرسَلة من قِبلك، %@"
+  ],
+  [
+   "followUpQueue.delivery.markedSent",
+   "Message state, one sentence: she said she sent it (her own statement, always called hers). %@ = day and time (\"Monday, December 14, 9:22 PM\"). Stands alone in the follow-up queue (beside followUpQueue.delivery.opened, which also ends with a full stop) and starts the appointment's reminder line, where appointment.reminder.noReply follows after a space (FD-75; it replaces followUpQueue.delivery.marked, which had no full stop). The time ends the sentence: es, es-MX and es-419 put it in parentheses, because their p.m. already ends with a dot (LANG-36).",
+   "Marked as sent by you, %@.",
+   "Marcada como enviada por você, %@.",
+   "Marcada como enviada por si, %@.",
+   "Marcado como enviado por ti (%@).",
+   "Marcado como enviado por ti (%@).",
+   "Segnato come inviato da te, %@.",
+   "Marqué comme envoyé par vous, %@.",
+   "Von dir als gesendet markiert, %@.",
+   "Sizin tarafınızdan gönderildi olarak işaretlendi, %@.",
+   "Ditandai terkirim olehmu, %@.",
+   "आपने भेजा गया के रूप में चिह्नित किया, %@।",
+   "مُيّزت كمُرسَلة من قِبلك، %@."
   ],
   [
    "followUpQueue.step.photos",
