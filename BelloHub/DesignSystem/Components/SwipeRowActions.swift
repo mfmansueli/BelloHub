@@ -20,7 +20,7 @@ struct SwipeRowActions {
     struct Delete {
         let title: Text
         var icon: Icon?
-        /// On the swipe only, so the id names one button.
+        /// The swipe's and the menu's (they never show together).
         var identifier: String?
         let perform: () -> Void
     }

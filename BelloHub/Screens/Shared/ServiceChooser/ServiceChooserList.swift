@@ -181,8 +181,7 @@ struct ServiceChooserList: View {
         }
         .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) { rowActions(service.id) }
-        .contextMenu { rowActions(service.id) }
+        .swipeRowActions(rowActions(service.id))
         // The Delete question opens from this row (`anchor: .row` keyed by the service's id), as in every list.
         .confirmationRow(service.id)
         // Numbered in the order shown, as every choice list (`ChoiceListView`), so the UI tests read both the same.
@@ -229,18 +228,16 @@ struct ServiceChooserList: View {
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
-    @ViewBuilder
-    private func rowActions(_ id: UUID) -> some View {
-        if let onDelete {
-            SwipeDeleteButton(title: Text("choice.action.delete"), icon: .trash, place: .swipe,
-                              identifier: "\(idPrefix).deleteAction") { onDelete(id) }
-        }
-        if let onEdit {
-            Button { onEdit(id) } label: {
-                Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) }
+    /// D363: Edit and Delete of her service, on the trailing swipe and in the long-press menu.
+    private func rowActions(_ id: UUID) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: onEdit.map { edit in SwipeRowActions.Edit(identifier: "\(idPrefix).editAction") { edit(id) } },
+            delete: onDelete.map { delete in
+                SwipeRowActions.Delete(
+                    title: Text("choice.action.delete"), icon: .trash, identifier: "\(idPrefix).deleteAction"
+                ) { delete(id) }
             }
-            .tint(SwipePalette.neutral)
-        }
+        )
     }
 
     // MARK: - Text and actions

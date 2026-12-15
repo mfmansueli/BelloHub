@@ -93,7 +93,7 @@ struct ServicesBlockSection: View {
         ServiceListRow(
             service: service, title: title(of: service), formatters: formatters,
             onOpen: { actions.open(service) }, onDelete: { actions.delete(service) },
-            onSetActive: { viewModel.setActive($0, for: service) }
+            onSetActive: { viewModel.setActive($0, for: service) }, showsMenu: false
         )
     }
 
@@ -104,9 +104,12 @@ struct ServicesBlockSection: View {
             Button(action: actions.reorder) { Text("services.reorder") }
                 .accessibilityIdentifier("services.reorderAction")
         }
-        ServiceListRow.Actions(
-            service: service, place: .menu, onDelete: { actions.delete(service) },
-            onSetActive: { viewModel.setActive($0, for: service) }
+        SwipeRowActionButtons(
+            actions: ServiceListRow.actions(
+                for: service, onOpen: { actions.open(service) }, onDelete: { actions.delete(service) },
+                onSetActive: { viewModel.setActive($0, for: service) }
+            ),
+            place: .menu
         )
     }
 

@@ -136,6 +136,16 @@ struct TagsContentView: View {
     }
 
     /// "2 clientes", in her client term; "No one yet" for a tag nobody has.
+    /// D363: Edit opens the tag's sheet; Delete asks first.
+    private func actions(for tag: Tag) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: .init(identifier: "tags.editAction.\(tag.id.uuidString)") { editor = .edit(tag) },
+            delete: .init(title: Text("tags.editor.delete"), identifier: "tags.deleteAction.\(tag.id.uuidString)") {
+                pendingDeletion = tag
+            }
+        )
+    }
+
     private func countText(for tag: Tag) -> String? {
         viewModel.clientCount(for: tag).map { count in
             count == 0
@@ -156,19 +166,12 @@ struct TagsContentView: View {
                 .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
-                // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
-                // tint.
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    SwipeDeleteButton(
-                        title: Text("tags.editor.delete"), identifier: "tags.deleteAction.\(tag.id.uuidString)"
-                    ) { pendingDeletion = tag }
-                }
-                // Delete (the swipe's twin, asked first) and Move up / down in the long-press menu (AX-M).
+                // D363: Edit and Delete (asked first, on the readable red) on the trailing swipe; Move up / down and
+                // the swipe's twins in the long-press menu (AX-M).
+                .swipeRowSwipes(actions(for: tag))
                 .reorderActions(
                     index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) },
-                    rowActions: {
-                        SwipeDeleteButton(title: Text("tags.editor.delete"), place: .menu) { pendingDeletion = tag }
-                    }
+                    rowActions: { SwipeRowActionButtons(actions: actions(for: tag), place: .menu) }
                 )
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")
                 .confirmationRow(tag.id)

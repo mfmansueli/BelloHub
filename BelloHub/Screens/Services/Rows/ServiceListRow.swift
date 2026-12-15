@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// One service or package as a row of the Services list (L1): the lean `ServiceRow` as the button that opens it (on
-/// its value when it waits for one, E3), on the row's surface, with the trailing swipe (delete, switch off or on). The
-/// block adds the long-press menu (move, Reorder and the swipe's twins). Search results use the same row.
+/// its value when it waits for one, E3), on the row's surface, with D363's swipes: Edit and Delete trailing, Switch off
+/// or on leading. The block draws the long-press menu (move, Reorder and the swipes' twins, `showsMenu` off); search
+/// results use the same row with its own menu.
 struct ServiceListRow: View {
     let service: Service
     let title: String
@@ -15,17 +16,10 @@ struct ServiceListRow: View {
     let onOpen: () -> Void
     let onDelete: () -> Void
     let onSetActive: (Bool) -> Void
+    var showsMenu = true
 
     var body: some View {
-        Button(action: onOpen) {
-            ServiceRow(service: service, title: title, formatters: formatters)
-        }
-        .buttonStyle(.belloRow)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Actions(service: service, place: .swipe, onDelete: onDelete, onSetActive: onSetActive)
-        }
+        withActions
         // The swipe's two for VoiceOver, wherever the row is (list or search results).
         .itemStateAction(isOn: service.isActive, onSetOn: onSetActive)
         .accessibilityAction(named: Text("services.delete.action"), onDelete)
@@ -34,28 +28,45 @@ struct ServiceListRow: View {
         .accessibilityHint(Text("services.row.hint"))
     }
 
-    /// Delete and Switch off / Switch on of one service: its swipe, and the same two in its long-press menu.
-    struct Actions: View {
-        let service: Service
-        let place: SwipeDeleteButton.Place
-        let onDelete: () -> Void
-        let onSetActive: (Bool) -> Void
+    /// A second menu on the row would hide the block's, so the row adds its own only where nothing else does.
+    @ViewBuilder
+    private var withActions: some View {
+        if showsMenu {
+            button.swipeRowActions(actions)
+        } else {
+            button.swipeRowSwipes(actions)
+        }
+    }
 
-        // Delete leads a swipe (the full swipe) and ends a menu, where the destructive item goes last.
-        var body: some View {
-            if place == .swipe { delete }
-            ItemStateSwipeButton(
+    private var button: some View {
+        Button(action: onOpen) {
+            ServiceRow(service: service, title: title, formatters: formatters)
+        }
+        .buttonStyle(.belloRow)
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
+    }
+
+    private var actions: SwipeRowActions {
+        Self.actions(for: service, onOpen: onOpen, onDelete: onDelete, onSetActive: onSetActive)
+    }
+
+    /// Edit (it opens the service), Delete and Switch off / Switch on of one service (D363): its swipes, and the same
+    /// in its long-press menu.
+    static func actions(
+        for service: Service, onOpen: @escaping () -> Void, onDelete: @escaping () -> Void,
+        onSetActive: @escaping (Bool) -> Void
+    ) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: .init(identifier: "services.editAction.\(service.id.uuidString)", perform: onOpen),
+            delete: .init(
+                title: Text("services.delete.action"), identifier: "services.deleteAction.\(service.id.uuidString)",
+                perform: onDelete
+            ),
+            state: .init(
                 isOn: service.isActive, identifier: "services.activeAction.\(service.id.uuidString)",
                 onSetOn: onSetActive
             )
-            if place == .menu { delete }
-        }
-
-        private var delete: some View {
-            SwipeDeleteButton(
-                title: Text("services.delete.action"), place: place,
-                identifier: "services.deleteAction.\(service.id.uuidString)", action: onDelete
-            )
-        }
+        )
     }
 }

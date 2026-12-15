@@ -3,8 +3,8 @@
 //  BelloHubTests
 //
 
-import Testing
 @testable import BelloHub
+import Testing
 
 /// D363 on What to record: which rows offer Edit, Delete and Switch off.
 @Suite("RecordThing actions")

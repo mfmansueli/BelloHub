@@ -269,9 +269,10 @@ struct ChoiceListView<ID: Hashable>: View {
     }
 }
 
-/// Edit and Delete on one of her own rows: the trailing swipe (Delete in `SwipePalette.destructive`, never the tab
-/// tint) and the same two in the long-press menu, so neither needs a swipe (AX-M). Fixed options get neither.
-/// Delete is `SwipeDeleteButton` (a question follows, so the swipe has no destructive role).
+/// Edit and Delete on one of her own rows (D363, `swipeRowActions`): the trailing swipe (Delete in
+/// `SwipePalette.destructive`, never the tab tint) and the same two in the long-press menu, so neither needs a swipe
+/// (AX-M). Fixed options get neither. Delete is `SwipeDeleteButton` (a question follows, so the swipe has no
+/// destructive role).
 private struct ChoiceRowActions: ViewModifier {
     let isOn: Bool
     let identifier: String
@@ -280,28 +281,21 @@ private struct ChoiceRowActions: ViewModifier {
 
     func body(content: Content) -> some View {
         if isOn && (onEdit != nil || onDelete != nil) {
-            content
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(place: .swipe) }
-                .contextMenu { actions(place: .menu) }
+            content.swipeRowActions(actions)
         } else {
             content
         }
     }
 
-    @ViewBuilder
-    private func actions(place: SwipeDeleteButton.Place) -> some View {
-        if let onDelete {
-            SwipeDeleteButton(
-                title: Text("choice.action.delete"), icon: .trash, place: place,
-                identifier: "\(identifier).deleteAction", action: onDelete
-            )
-        }
-        if let onEdit {
-            Button(action: onEdit) {
-                Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) }
+    private var actions: SwipeRowActions {
+        SwipeRowActions(
+            edit: onEdit.map { SwipeRowActions.Edit(identifier: "\(identifier).editAction", perform: $0) },
+            delete: onDelete.map {
+                SwipeRowActions.Delete(
+                    title: Text("choice.action.delete"), icon: .trash, identifier: "\(identifier).deleteAction",
+                    perform: $0
+                )
             }
-            .tint(SwipePalette.neutral)
-            .accessibilityIdentifier("\(identifier).editAction")
-        }
+        )
     }
 }

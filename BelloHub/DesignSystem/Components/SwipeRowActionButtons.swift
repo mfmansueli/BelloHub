@@ -48,8 +48,8 @@ struct SwipeRowActionButtons: View {
     private func deleteButton(_ swipePlace: SwipeDeleteButton.Place) -> some View {
         if let delete = actions.delete {
             SwipeDeleteButton(
-                title: delete.title, icon: delete.icon, place: swipePlace,
-                identifier: swipePlace == .swipe ? delete.identifier : nil, action: delete.perform
+                title: delete.title, icon: delete.icon, place: swipePlace, identifier: delete.identifier,
+                action: delete.perform
             )
         }
     }
