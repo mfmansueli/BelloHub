@@ -165164,7 +165164,7 @@
       }
     },
     "followUpQueue.reason.reminder" : {
-      "comment" : "Why a reminder is in the queue. %@ = day and time of the visit.",
+      "comment" : "Why a reminder is in the queue. %@ = day and time of the visit (\"Monday, December 14, 9:22 PM\"). es, es-MX and es-419 put the moment in parentheses: their p.m. already ends with a dot, and a full stop follows (LANG-36), as in followUpQueue.delivery.opened and .markedSent.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -165194,19 +165194,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita el %@. Los recordatorios están listos desde la noche anterior."
+            "value" : "Cita (%@). Los recordatorios están listos desde la noche anterior."
           }
         },
         "fr" : {
