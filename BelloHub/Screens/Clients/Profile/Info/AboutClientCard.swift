@@ -39,7 +39,6 @@ struct AboutClientCard: View {
             }
             // O10 (D337, track B): what every record asks, changed from here.
             EditWhatToRecordLink(tab: .client, identifier: "clientRecord.editWhatToRecord")
-                .padding(.horizontal, Spacing.xs)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientProfile.knowledge")

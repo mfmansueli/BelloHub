@@ -59,6 +59,20 @@ final class ClientRecordUITests: XCTestCase {
         }
     }
 
+    /// Each History line is as tall as what it says (FD-69, CV-HI1): the draft's short line (its service, one detail
+    /// and "Continue") used to take the same 146 pt as a visit with photos, and the lines with more ran under the next.
+    @MainActor
+    func testEachHistoryLineIsAsTallAsItsWords() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        let draft = app.element("clientRecord.visit.\(draftRecordID)")
+        XCTAssertTrue(app.scrollUntilExists(draft), "no draft line")
+        let continueWord = app.element("clientRecord.visit.continue.\(draftRecordID)")
+        XCTAssertTrue(continueWord.waitToExist(timeout: 5), "no Continue on the draft line")
+        XCTAssertLessThan(draft.frame.height, 130, "the draft's short line is \(draft.frame.height) pt tall")
+        // Its last words end the line: no empty band under "Continue".
+        XCTAssertLessThan(draft.frame.maxY - continueWord.frame.maxY, 40, "an empty band under Continue")
+    }
+
     /// The "last time" line of the cover opens that visit (here the one finished an hour ago).
     @MainActor
     func testTheLastTimeLineOpensTheVisit() {

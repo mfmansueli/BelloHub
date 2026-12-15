@@ -18,12 +18,25 @@ enum RecordThing: Identifiable, Hashable, Sendable {
         }
     }
 
-    /// The accessibility identifier's last part: a field's key, or the thing's name.
     /// Whether its row opens a sheet: every field does; one of the app's own things only when it has words.
     var opensSheet: Bool {
         if case .builtIn(let builtIn) = self { builtIn.opensSheet } else { true }
     }
 
+    /// Delete is only on what she created (D363): the profession's fields and the app's own things stay.
+    var canDelete: Bool {
+        if case .field(let field) = self { field.isCustom } else { false }
+    }
+
+    /// Switch off / on (D363's leading swipe): every field of her template, and the app's own things that can be.
+    var canSwitchOff: Bool {
+        switch self {
+        case .field: true
+        case .builtIn(let builtIn): builtIn.canSwitchOff
+        }
+    }
+
+    /// The accessibility identifier's last part: a field's key, or the thing's name.
     var key: String {
         switch self {
         case .field(let field): field.key

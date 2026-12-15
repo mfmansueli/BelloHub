@@ -202,9 +202,8 @@ struct AvailabilityContentView: View {
                 .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
-                .swipeActions { deleteDayOffAction(dayOff) }
-                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteDayOffAction(dayOff, place: .menu) }
+                // D363: Edit and Delete on the swipe, their twins in the long-press menu (AX-M).
+                .swipeRowActions(dayOffActions(dayOff))
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
                 .confirmationRow(dayOff.id)
             }
@@ -213,8 +212,11 @@ struct AvailabilityContentView: View {
         }
     }
 
-    private func deleteDayOffAction(_ dayOff: DayOff, place: SwipeDeleteButton.Place = .swipe) -> some View {
-        SwipeDeleteButton(title: Text("availability.dayOffSheet.delete"), place: place) { dayOffToDelete = dayOff }
+    private func dayOffActions(_ dayOff: DayOff) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: .init(identifier: "availability.dayOff.editAction") { editor = .editDayOff(dayOff) },
+            delete: .init(title: Text("availability.dayOffSheet.delete")) { dayOffToDelete = dayOff }
+        )
     }
 }
 

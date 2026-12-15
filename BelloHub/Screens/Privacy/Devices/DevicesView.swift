@@ -43,13 +43,12 @@ struct DevicesView: View {
                                 Button { removing = device } label: { Text("devices.remove") }
                             }
                         }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            if !isThis(device) {
-                                SwipeDeleteButton(title: Text("devices.remove"), identifier: "devices.removeAction") {
-                                    removing = device
-                                }
+                        // D363: Remove on the trailing swipe and in the long-press menu; this iPhone has none.
+                        .swipeRowActions(isThis(device) ? SwipeRowActions() : SwipeRowActions(
+                            delete: .init(title: Text("devices.remove"), identifier: "devices.removeAction") {
+                                removing = device
                             }
-                        }
+                        ))
                         .confirmationRow(device.id)
                 }
             } header: {

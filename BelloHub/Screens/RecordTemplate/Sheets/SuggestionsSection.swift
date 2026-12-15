@@ -36,9 +36,13 @@ struct SuggestionsSection: View {
             }
             ForEach(Array(active.enumerated()), id: \.element) { index, word in
                 row(word)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) { archiveButton(word) }
+                    // D363: Edit, and Archive where the list's remove is (Delete waits in Archived and the menu).
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        archiveButton(word)
+                        editButton(word)
+                    }
                     .reorderActions(index: index, count: active.count, move: move) {
-                        Button { renaming = word } label: { Text("choice.action.edit") }
+                        editButton(word)
                         archiveButton(word)
                         deleteButton(word)
                     }
@@ -123,6 +127,10 @@ struct SuggestionsSection: View {
                     .foregroundStyle(Palette.ink2)
             }
         }
+    }
+
+    private func editButton(_ word: String) -> some View {
+        SwipeEditButton(identifier: "fieldEditor.editSuggestion.\(word)") { renaming = word }
     }
 
     private func archiveButton(_ word: String) -> some View {
