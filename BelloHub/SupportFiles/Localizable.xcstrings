@@ -445094,19 +445094,19 @@
       }
     },
     "visitDetail.setDay" : {
-      "comment" : "Visit details: action that sets the day the treatment happened",
+      "comment" : "Visit details: sets the day the treatment happened. One text in two places: the ⋯ menu item and the amber row on a visit whose day was never said (VisitSetDayRow); both open the Visit day sheet, whose title (visitDay.title) names the visit, so the label may say just the day. A system menu item fits one line at the default size, at most 137.5 pt at 17 pt, no word long enough to be hyphenated (docs/07 \"Menu items fit one line\", FD-82).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد يوم الزيارة"
+            "value" : "تحديد اليوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besuchstag festlegen"
+            "value" : "Tag festlegen"
           }
         },
         "en" : {
@@ -445124,61 +445124,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar día de la visita"
+            "value" : "Indicar el día"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indiquer le jour de la visite"
+            "value" : "Indiquer le jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट का दिन तय करें"
+            "value" : "दिन तय करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atur hari kunjungan"
+            "value" : "Atur hari"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Imposta giorno della visita"
+            "value" : "Imposta il giorno"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir dia do atendimento"
+            "value" : "Definir o dia"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definir dia do atendimento"
+            "value" : "Definir o dia"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaret gününü belirle"
+            "value" : "Günü belirle"
           }
         }
       }
