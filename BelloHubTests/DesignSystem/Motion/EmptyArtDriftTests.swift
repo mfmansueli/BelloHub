@@ -14,7 +14,7 @@ struct EmptyArtDriftTests {
         #expect(part.pose(at: 0) == EmptyArtDrift.Pose())
         let end = part.pose(at: part.duration)
         #expect(abs(end.across - part.end.across) < 0.001 && abs(end.down - part.end.down) < 0.001)
-        #expect(abs(end.scale - part.end.scale) < 0.001)
+        #expect(abs(end.scale - part.end.scale) < 0.001 && abs(end.degrees - part.end.degrees) < 0.001)
         let back = part.pose(at: part.duration * 2)
         #expect(abs(back.across) < 0.001 && abs(back.down) < 0.001 && abs(back.scale - 1) < 0.001)
     }
