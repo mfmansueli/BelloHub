@@ -64,7 +64,7 @@ struct RecordTemplateContentView: View {
             EmptyState(
                 icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message",
                 actions: [
-                    .primary(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
+                    .retry(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("recordTemplate.empty")

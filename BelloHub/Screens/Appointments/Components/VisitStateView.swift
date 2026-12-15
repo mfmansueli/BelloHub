@@ -23,7 +23,7 @@ struct VisitStateView: View {
         } else if let errorMessage {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: errorMessage),
-                actions: [.primary(Text("appointment.error.retry"), id: "\(prefix).retryButton", action: retry)]
+                actions: [.retry(Text("appointment.error.retry"), id: "\(prefix).retryButton", action: retry)]
             )
             .accessibilityIdentifier("\(prefix).error")
             .centeredOnScreen()

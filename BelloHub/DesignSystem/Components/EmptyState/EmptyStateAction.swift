@@ -18,6 +18,9 @@ struct EmptyStateAction: Identifiable {
         /// A row of the card of ways to start (the empty Clients list, canvas Cv-B "CL-02"): an icon tile, the title,
         /// a line under it and, for the quickest way, a badge. The card sits above the buttons.
         case choice
+        /// The way back from a page that failed to load ("Try again", CV-RE4, FD-72): the neutral glass as a small
+        /// capsule sized to its words, centered under the line, so the failure does not read as the screen's task.
+        case retry
     }
 
     enum Kind {
@@ -46,6 +49,7 @@ struct EmptyStateAction: Identifiable {
         Arrangement(
             choices: actions.filter { $0.level == .choice },
             glass: actions.filter { $0.level == .primary } + actions.filter { $0.level == .secondary },
+            retry: actions.filter { $0.level == .retry },
             tertiary: actions.filter { $0.level == .tertiary }
         )
     }
@@ -54,6 +58,8 @@ struct EmptyStateAction: Identifiable {
     struct Arrangement {
         let choices: [EmptyStateAction]
         let glass: [EmptyStateAction]
+        /// Under the glass buttons, each a capsule sized to its words.
+        let retry: [EmptyStateAction]
         let tertiary: [EmptyStateAction]
     }
 
@@ -63,6 +69,13 @@ struct EmptyStateAction: Identifiable {
         EmptyStateAction(
             level: .primary, title: title, icon: icon, identifier: id, isLoading: isLoading, kind: .perform(action)
         )
+    }
+
+    /// "Try again" on a page that could not load (CV-RE4): one small capsule under the words.
+    static func retry(
+        _ title: Text, id: String, isLoading: Bool = false, action: @escaping () -> Void
+    ) -> EmptyStateAction {
+        EmptyStateAction(level: .retry, title: title, identifier: id, isLoading: isLoading, kind: .perform(action))
     }
 
     static func secondary(

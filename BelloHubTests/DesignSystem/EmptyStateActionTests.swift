@@ -47,11 +47,26 @@ struct EmptyStateActionTests {
         #expect(text.hasSuffix("https://example.com"))
     }
 
+    @Test("Try again is its own capsule under the glass buttons, never one of them (CV-RE4)")
+    func retryUnderTheGlass() {
+        let actions: [EmptyStateAction] = [
+            .retry(Text(verbatim: "Try again"), id: "retry") {},
+            .tertiary(Text(verbatim: "Contact us"), id: "contact") {},
+            .secondary(Text(verbatim: "Go back"), id: "back") {}
+        ]
+        let arranged = EmptyStateAction.arranged(actions)
+        #expect(arranged.glass.map(\.id) == ["back"])
+        #expect(arranged.retry.map(\.id) == ["retry"])
+        #expect(arranged.tertiary.map(\.id) == ["contact"])
+        #expect(arranged.retry.first?.level == .retry)
+    }
+
     @Test("No actions, no buttons")
     func none() {
         let arranged = EmptyStateAction.arranged([])
         #expect(arranged.choices.isEmpty)
         #expect(arranged.glass.isEmpty)
+        #expect(arranged.retry.isEmpty)
         #expect(arranged.tertiary.isEmpty)
     }
 }

@@ -152,7 +152,7 @@ struct ClientProfileView: View {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(message),
                 actions: [
-                    .primary(
+                    .retry(
                         Text("clientProfile.error.retry"), id: "clientProfile.retryButton", action: viewModel.refresh
                     )
                 ]

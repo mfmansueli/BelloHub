@@ -74,7 +74,7 @@ struct ClientMessageContentView: View {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
                 actions: [
-                    .primary(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)
+                    .retry(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("clientMessage.error")

@@ -144,7 +144,7 @@ struct FormSendContentView<NewForm: View>: View {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text("clientProfile.error.message"),
                 actions: [
-                    .primary(Text("formSend.tryAgain"), id: "formSend.retryButton", action: viewModel.load)
+                    .retry(Text("formSend.tryAgain"), id: "formSend.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("formSend.failed")
