@@ -479,22 +479,6 @@
    "فُتحت المحادثة في %@. هذا لا يؤكد الإرسال."
   ],
   [
-   "followUpQueue.delivery.marked",
-   "Message state: she said she sent it (her own statement). %@ = day and time.",
-   "Marked as sent by you, %@",
-   "Marcada como enviada por você, %@",
-   "Marcada como enviada por si, %@",
-   "Marcado como enviado por ti, %@",
-   "Marcado como enviado por ti, %@",
-   "Segnato come inviato da te, %@",
-   "Marqué comme envoyé par vous, %@",
-   "Von dir als gesendet markiert, %@",
-   "Sizin tarafınızdan gönderildi olarak işaretlendi, %@",
-   "Ditandai terkirim olehmu, %@",
-   "आपने भेजा गया के रूप में चिह्नित किया, %@",
-   "مُيّزت كمُرسَلة من قِبلك، %@"
-  ],
-  [
    "followUpQueue.delivery.markedSent",
    "Message state, one sentence: she said she sent it (her own statement, always called hers). %@ = day and time (\"Monday, December 14, 9:22 PM\"). Stands alone in the follow-up queue (beside followUpQueue.delivery.opened, which also ends with a full stop) and starts the appointment's reminder line, where appointment.reminder.noReply follows after a space (FD-75; it replaces followUpQueue.delivery.marked, which had no full stop). The time ends the sentence: es, es-MX and es-419 put it in parentheses, because their p.m. already ends with a dot (LANG-36).",
    "Marked as sent by you, %@.",

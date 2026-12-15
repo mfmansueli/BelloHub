@@ -13,7 +13,7 @@ enum NoticeTone: Sendable {
     case neutral
     /// Something new to look at ("2 new · answer and check-in").
     case accent
-    /// Something to fill in, check or change before going on; nothing failed ("Still to fill in: Procedure",
+    /// Something to fill in, check or change before going on; nothing failed ("Fill in to finalize: Procedure.",
     /// "Start this range at 10 or less").
     case warning
     /// Something to fix or know now ("Not saved", "iCloud is full").
