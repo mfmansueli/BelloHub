@@ -386,3 +386,34 @@ Counts: 14 high, 17 medium, 49 low.
 - Low, found while building A19-detalhe: on the health form's "Fill in here", picking a client does nothing when the health form cannot be read (vault closed, no health form): ClientModeWhoSheet's .health branch gets nil from ClientModeHealthStart and says nothing.
 - MA-90 (the country list of Where you see clients) is gone with the typed address fields (MR-B9: the system search fills the country); the walk no longer shoots it, and the prototype catalog under design/ keeps the old picture until its next build.
 
+## FD-81 swipe inventory
+
+Written 2026-12-15 (W10, track B) before any change, from `git grep swipeActions|contextMenu` and the lists that edit,
+delete, archive or switch without either. "T" trailing swipe, "L" leading swipe, "LP" long-press menu. D363: T = Edit
+(when the row opens an editor) then Delete (asks first, `SwipeDeleteButton`) on what she created; L = Switch off / on
+(`ItemStateSwipeButton`) on what can be switched off; LP = all of them; no action, no swipe; card rows keep LP.
+
+| Screen | Row kind | Today (T / L / LP) | D363 asks | Change |
+|---|---|---|---|---|
+| More › What to record, Ativos | her field | T Delete / L Desligar (graphite) / LP moves, switch, Delete | T Edit, Delete / L Switch (ItemState) / LP moves, Edit, Switch, Delete | yes |
+| More › What to record, Ativos | visit's built-in (notes, reaction, aftercare, next session) | T none / L Desligar / LP switch | T Edit (reaction, aftercare: they open a sheet) / L Switch / LP Edit, Switch | yes |
+| More › What to record, Ativos | client's built-in (allergies, sensitivities, preferences, requests, note) | nothing | T Edit (the four lists open a sheet; the note opens nothing: no swipe) / LP Edit | yes |
+| More › What to record, Desligados | her field / visit built-in | T Delete / L Ligar / LP switch, Delete | as Ativos | yes |
+| Services list (blocks and search results) | service | T Delete, Switch / LP Reorder, moves, Switch, Delete | T Edit, Delete / L Switch / LP Reorder, moves, Edit, Switch, Delete | yes |
+| Services list | add-on | T Delete, Switch / LP Reorder, moves, Switch, Delete | T Edit, Delete / L Switch / LP all | yes |
+| More › Tags | tag | T Delete / LP moves, Delete | T Edit, Delete / LP moves, Edit, Delete | yes |
+| More › Quick replies | her reply / built-in reply | T Delete (hers) / LP Delete (hers) | T Edit (+ Delete on hers) / LP the same | yes |
+| More › Credentials | training | T Delete / LP Delete | T Edit, Delete / LP Edit, Delete | yes |
+| More › Availability, days off | day off | T Delete / LP Delete | T Edit, Delete / LP Edit, Delete | yes |
+| Choice lists (`ChoiceListView`: service categories, visit form options, client form tags, message quick replies) | her option | T Delete, Edit / LP Delete, Edit | the same; LP order Edit then Delete | yes (shared buttons, menu order) |
+| Service chooser (`ServiceChooserList`) | service | T Delete, Edit / LP the same buttons (swipe ids) | the same; LP Edit then Delete | yes (shared buttons) |
+| Field sheet › Suggestions | suggestion word | T Archive / LP moves, Edit, Archive, Delete | T Edit, Archive (archive is this list's remove) / LP as today | yes (Edit on the swipe) |
+| Field sheet › Archived suggestions | archived word | T Delete / Restore in the row | the same | no |
+| Privacy › Devices | another device | T Remove / VoiceOver action | T Remove (no editor: the row opens its details) / LP Remove | yes (LP) |
+| Clients | client | T Book, Message, Call / LP the same | not an edit, remove or switch (CLI-24) | no; for the coordinator |
+| Field sheet › Answers (`FieldAnswersSheet`), new field's options (`FieldOptionsSection`), form question options, import health matches, import review (`.onDelete`) | a line of a draft in an editor, removed at once | T Remove / Delete | inside an editor, no editor of its own | no |
+| Services edit mode (`.onDelete` minus) | service, add-on | system minus, asks first | system edit mode | no |
+| Forms library, archived forms, form builder questions, health form questions, waitlist, visit service choice, visit form fields, form ranges | card rows (`ListCard` in a scroll view) | LP | card rows keep LP | no |
+| Calendar day (blocks and list rows) | visit | LP Reschedule, Cancel | not her item list | no |
+| About › list sheet, option check lists (`OptionCheckList`) | saved word | LP Rename, Delete | card rows (scroll view) | no |
+| Photos (`PhotoKindMenu`), Account booking link | photo tile, link row | LP | not a list of rows | no |
