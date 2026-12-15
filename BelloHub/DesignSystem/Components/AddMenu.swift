@@ -41,11 +41,14 @@ extension AddMenu where Items == EmptyView {
     }
 }
 
-/// "+ Add" in the corner: a toolbar shows a label's icon alone unless told to show both.
+/// "+ Add" in the corner. Not a `Label`: a toolbar draws a label's icon alone, even with `.titleAndIcon` (FD-47, the
+/// client picker showed a bare "+"), so the plus and the word are two views side by side, read as the one word "Add".
 private struct AddMenuLabel: View {
     var body: some View {
-        Label { Text("common.add") } icon: { Image(icon: .plus) }
-            .labelStyle(.titleAndIcon)
+        HStack(spacing: Spacing.xs) {
+            Image(icon: .plus).accessibilityHidden(true)
+            Text("common.add")
+        }
     }
 }
 
