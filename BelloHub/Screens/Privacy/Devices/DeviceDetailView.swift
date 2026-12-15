@@ -24,10 +24,7 @@ struct DeviceDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 VStack(spacing: Spacing.sm) {
-                    Image(icon: .iPhone).font(Typography.title).foregroundStyle(AreaPalette.agendaIcon)
-                        .frame(width: 72, height: 72)
-                        .background(AreaPalette.agendaWash, in: Circle())
-                        .accessibilityHidden(true)
+                    ScreenSeal(icon: .iPhone, tone: .area(.agenda))
                     Text(verbatim: device.name).font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                     Text(spoken: DeviceRowText.lastUsed(device.lastSeenAt, locale: locale), locale: locale)

@@ -140,10 +140,7 @@ struct DeviceApprovalSheet: View {
     /// K10: the shield in its coral circle over centered words, and the calm note in its own card (FD-42).
     private var refused: some View {
         VStack(spacing: Spacing.lg) {
-            Image(icon: .shield).font(Typography.title).foregroundStyle(Palette.coralText)
-                .frame(width: 64, height: 64)
-                .background(Palette.coralBg, in: Circle())
-                .accessibilityHidden(true)
+            ScreenSeal(icon: .shield, tone: .alert, side: 64)
             VStack(spacing: Spacing.sm) {
                 Text("deviceApproval.refused.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)

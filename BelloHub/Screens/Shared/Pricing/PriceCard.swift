@@ -115,16 +115,12 @@ struct PriceCard: View {
             value: PriceCardRules.shownMode(display, hasOptions: hasOptions).label.resolved(in: locale),
             wrapsInPicker: false
         ) {
-            // A toggle's two sibling texts are the system menu item's title and the short line under it, with the
-            // check on the chosen one (services E2, FD-58); a picker's option showed only its first line.
+            // Each choice shows its short line under it, with the check on the chosen one (services E2, FD-58).
             ForEach(PriceCardRules.modes(offered, hasOptions: hasOptions), id: \.self) { mode in
-                Toggle(isOn: Binding(
-                    get: { PriceCardRules.shownMode(display, hasOptions: hasOptions) == mode },
-                    set: { if $0 { display = mode } }
-                )) {
-                    Text(mode.label.resolved(in: locale))
-                    Text(verbatim: modeHint(mode))
-                }
+                MenuChoiceItem(
+                    title: mode.label.resolved(in: locale), detail: modeHint(mode),
+                    isChosen: PriceCardRules.shownMode(display, hasOptions: hasOptions) == mode
+                ) { display = mode }
                 .accessibilityIdentifier("\(idPrefix).priceModeMenu.\(mode.rawValue)")
             }
         }
