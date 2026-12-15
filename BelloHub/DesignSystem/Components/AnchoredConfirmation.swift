@@ -80,7 +80,7 @@ private struct AnchoredQuestion<Actions: View, Message: View>: ViewModifier {
             content.confirmationDialog(title, isPresented: $isPresented, titleVisibility: .visible) {
                 actions
             } message: {
-                message.foregroundStyle(Palette.ink2)
+                message
             }
         } else {
             content.confirmationDialog(title, isPresented: $isPresented, titleVisibility: .visible) { actions }
