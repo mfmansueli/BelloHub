@@ -1631,7 +1631,8 @@ its newest approved board.
 - Booking page (MR-BB1 to BB7, B2): the link card says the status and a quiet accent "See what's missing" above the
   address (`HeroPalette.accent`, measured on the hero's orange glow at its peak; the hero link style uses it). The
   thumbnail is drawn on the page's own paper, in the light tokens whatever her appearance, under its address bar
-  (lock and address); each block of the page is a white card with a pencil in its corner; WhatsApp is the page's
+  (lock and address), with a `hairline` edge in the light appearance only, where the paper meets the light mist (MR-BB18,
+  FD-79); each block of the page is a white card with a pencil in its corner; WhatsApp is the page's
   outlined button. "On your page": the name row reads "Maria Silva · Studio Bella" with "In Account" under it; the photo
   row has its clients tile and her avatar before the switch (`ToggleRow.accessory`). Guests per booking is a menu
   ("Up to 1") like the notice rows. The sample times of What clients see are neutral chips (ink on sunken).
