@@ -287,6 +287,17 @@ without a row the data still had (the next update stopped the app; `DeleteSwipeC
 at once (a client's preferences, a field's options) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
 swipe that asks. The question it raises opens from the row (`anchor: .row` and `confirmationRow`, rule 8).
 
+**One swipe rule (D363, FD-81).** Every row of hers answers the same way, through `swipeRowActions(_:)`
+(`SwipeRowActions`, `SwipeRowActionButtons`): the **trailing** swipe holds Edit (`SwipeEditButton`, pencil,
+`neutral`, when the row's tap opens an editor) and then Delete (`SwipeDeleteButton`, asks first) only on what she
+created, Delete at the edge and Edit inside it; the **leading** swipe holds Switch off / Switch on
+(`ItemStateSwipeButton`, `positive`) on everything that can be switched off, hers and the app's; the **long-press**
+menu holds all of them, Edit first and Delete last (a row with `reorderActions` lists the moves first:
+`swipeRowSwipes(_:)` plus `SwipeRowActionButtons(place: .menu)` in its `rowActions`). A row with no action has no
+swipe; a list that archives instead of deleting keeps Archive where Delete would be (a field's suggestions); a row drawn
+inside a card (`ListCard` in a scroll view) keeps its long-press menu. The lists and what each offers are in the FD-81
+inventory (docs/plans/final-capture-defects-2026-12-13.md).
+
 ### Icons (`Icon`)
 
 The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Directional symbols
@@ -814,7 +825,8 @@ files on them; their allow-lists name the files each track still moves.
 | `editorToolbar(_:hasChanges:canSave:needsChange:isSaving:hasFailed:presentation:idPrefix:onCancel:onSave:)` (D271) | "Save" in the corner (`ToolbarConfirmButton`, `common.save` unless the editor says "Add"), dimmed until something changed (unless `needsChange` is off: an action such as Pause, a new item valid as it opens) and while it cannot save; "Saving…" (`common.saving`) while the write runs, with Cancel and the swipe held, and "Try again" (`common.tryAgain`) after a failed one (boards 14I-14J; replaces `SheetConfirmButton`); Cancel asks before dropping a change (`DiscardChangesDialog`, moved here); no swipe down with changes; on a pushed form Back becomes Cancel once there is a change; a save that asks first passes its question as `saveQuestion`, put on the corner Save so it opens from it (the Your link sheet's "Change your booking address?", SET-05, MR-B7). Ids `<prefix>.cancelButton`, `.discardButton`, `.saveButton`. Services: service, package, option, add-on and Set prices. |
 | `saveOnLeave(focused:perform:)` (D271) | A typed field of a settings screen saves when it loses the focus or the screen goes away. |
 | `AddMenu` / `AddMenu.single` (D272) | The word "Add" (`common.add`) in the top corner, a native menu when more than one thing can be added. Services keeps `services.addButton` and `services.add.*`. In a section title (Documents) `fillsTarget: true` draws it as the section titles' accent "+ Add" link and makes it a 44 pt target. |
-| `ItemStateLine` + `ItemStateSwipeButton` + `itemStateAction` (D273) | A switched-off item says so in grey under its words ("Switched off"); the swipe and the long-press menu switch it ("Switch off" / "Switch on", `SwipePalette.positive`); VoiceOver gets the same action. Services and add-ons rows. |
+| `ItemStateLine` + `ItemStateSwipeButton` + `itemStateAction` (D273) | A switched-off item says so in grey under its words ("Switched off"); the leading swipe and the long-press menu switch it ("Switch off" / "Switch on", `SwipePalette.positive`, D363); VoiceOver gets the same action. Services, add-ons and What to record rows. |
+| `swipeRowActions(_:)` + `SwipeRowActions` + `SwipeRowActionButtons` + `SwipeEditButton` (D363) | The one swipe rule of a list row of hers: trailing Edit (pencil, `SwipePalette.neutral`, `choice.action.edit`) then Delete (`SwipeDeleteButton`) on what she created, leading Switch off / on (`ItemStateSwipeButton`), all of them in the long-press menu (Edit first, Delete last); `swipeRowSwipes(_:)` for a row whose menu `reorderActions` draws. Sides with nothing show no swipe. |
 | `StatusChip.valueMissing` (D256, D273) | The one chip: `ValueMissingChip` folded into `StatusChip` as `StatusPalette.valueMissing` (attention symbol always, amber fill, `amberEdge` stroke through `StatusStyle.edge`). `ChecklistRow` shows it through `chip(for: .missingValue)`. |
 | `InlineChoiceRow` / `InlineChoiceList` (D274) | A checked list in place: optional icon tile, words, an optional line, the check at the end while chosen (`roseText`); `reservesTrailing` keeps a control's place. Replaced `ChoiceCard`, deleted in W7 (the cancel and no-show sheets were its last callers). The setup's services step is the first caller (`ServiceChoiceRow`, rows in one card per category). |
 | `fieldError(_:identifier:inset:)` (D275) | A field's error under the field, inside its card, coral footnote, read as it changes. Services' name and price errors, the price card, Set prices. |
@@ -1024,8 +1036,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
   você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
   script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
-  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a locked row "How it's answered  🔒 Pick one" (`LockedValueRow`, `FieldKindChoice`) after creation, in one card with the name typed in place (`LabeledFieldRow`, MR-C4); a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); swipe Desligar/Ligar and Delete; a row is
-  put in order by dragging it, from its long-press menu (Move up, Move down, then Switch off and Delete, 8H) or its
+  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a locked row "How it's answered  🔒 Pick one" (`LockedValueRow`, `FieldKindChoice`) after creation, in one card with the name typed in place (`LabeledFieldRow`, MR-C4); a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); every row follows D363's swipe (FD-81): trailing Edit (`recordTemplate.editAction.<key>`, on the rows that open a sheet) and Delete (her fields only), leading Switch off / on (`ItemStateSwipeButton`, her fields and the visit's own things); the client's own things (allergies, sensitivities, preferences, requests) offer Edit only, the note nothing; a row is
+  put in order by dragging it, from its long-press menu (Move up, Move down, then Edit, Switch off and Delete, 8H) or its
   accessibility actions, with no Edit button; section titles are flush with the cards; Add in each list's header (D167; its place fixed by the tab). Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
   `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
   `fieldEditor.kind.<raw>`, `fieldEditor.answer.<n>`.
