@@ -26,3 +26,28 @@ More › Forms and consents › Health form › Questions you ask (`Screens/Heal
 5. The rows follow D363 (swipe: Edit, then Delete for hers or Switch off for the app's; the same in the long-press menu).
 6. Check the booking page's health step, client mode ("Fill in here", "Update here") and the answer page with a reordered
    form and a deleted question of hers: the order follows her list; an old answer still shows its question.
+
+## Built (2026-12-16, branch feat/w11, on top of feat/w10)
+
+- **Model.** `HealthFormTemplate.questionKeys` now places every asked question, the app's and hers (`own.`), in the
+  client's order. `allQuestionKeys` is the one reader of that order; a version stored before D364 reads as before
+  (the app's, then hers). `HealthFormTemplateRules.edited(_:asking:…)` takes the ordered list; a move alone is the next
+  version, and `accepts` compares the order. The import adds matched questions after what she asks, hers last.
+- **Readers that follow her order with no change of their own:** the booking page (`PublishPayloads.intake`; the
+  page renders `intake.questions` in array order), "Fill in here" / "Update here" (`ClientModeHealth`), the answer
+  list (`HealthAnswerSummary`, by the version answered), the question counts.
+- **Screen.** One native list (`FormTemplatesContentView`): the app's questions as switches showing the client's
+  sentence and how it is answered; hers open her editor. D363: the app's switch off from the leading swipe, hers have
+  Edit and Delete trailing; the long press holds Move up, Move down, Move to top and the row's actions (no drag, as in
+  What to record). Switched-off app questions wait under "Switched off"; one switched back on returns to its place, or
+  comes last if it was off when she opened the screen (`HealthFormTemplateRules.askingAgain`).
+- **Calls made (reversible):** Delete on her question does not ask here: the screen is an editor with Save, so nothing
+  is final until Save and Cancel brings it back ("confirm only the irreversible"); once saved, answers already given
+  keep it in their version.
+- **Copy:** `formTemplates.orderNote`, `offNote`, `section.off` (new); `askHelp`, `versionNote` rewritten
+  (copywriter, translator, LANG-70, glossary "ready-made question").
+- **Tests:** `HealthFormTemplateOrderTests`, new cases in `FormTemplatesViewModelTests`, `HealthOwnQuestionTests`
+  (booking page order), `ClientModeHealthTests` (Update here order), `HealthAnswerSummaryTests` (an old answer keeps a
+  question since deleted), `FormImportHealthRulesTests`; UI `FormTemplatesUITests.testHerQuestionMovesAmongTheAppsAndDeletes`.
+- **Open (product, not built):** if she switches off the app's allergy question, the form stops feeding Important to
+  know with allergies; she still writes them in the record. The copywriter flagged it; no line was added.
