@@ -158,7 +158,7 @@ struct FormTemplatesContentView: View {
                     appRow(question).swipeRowActions(actions(for: .app(question), ownNumber: nil))
                 }
             } header: {
-                sectionHeader("itemState.off", identifier: "formTemplates.section.off")
+                sectionHeader("formTemplates.section.off", identifier: "formTemplates.section.off")
             } footer: {
                 sectionNote("formTemplates.offNote")
             }
