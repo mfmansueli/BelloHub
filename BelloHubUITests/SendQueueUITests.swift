@@ -38,8 +38,14 @@ final class SendQueueUITests: XCTestCase {
 
     func testNothingDueShowsTheCalmLine() throws {
         let app = launch(["-uiSendQueueCalm"])
-        XCTAssertTrue(app.element("alerts.sendQueue.calm").waitToExist(timeout: 10), "no calm line")
+        let calm = app.element("alerts.sendQueue.calm")
+        XCTAssertTrue(calm.waitToExist(timeout: 10), "no calm line")
         XCTAssertFalse(app.buttons["sendQueue.sendOneByOne"].exists, "Send one by one with nothing to send")
+        // FD-83: "See all" is said once, in the header; the calm line opens the same list without the word.
+        XCTAssertFalse(calm.label.contains("See all"), calm.label)
+        XCTAssertTrue(app.buttons["alerts.sendQueue.seeAll"].exists, "the header lost See all")
+        calm.tap()
+        XCTAssertTrue(app.element("sendQueue.screen").waitToExist(timeout: 5), "the calm line did not open the list")
     }
 
     func testSeeAllListsTheDayAndIDidntSendItPutsItBack() throws {
