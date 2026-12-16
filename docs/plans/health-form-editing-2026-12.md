@@ -48,5 +48,8 @@ More › Forms and consents › Health form › Questions you ask (`Screens/Heal
 - **Tests:** `HealthFormTemplateOrderTests`, new cases in `FormTemplatesViewModelTests`, `HealthOwnQuestionTests`
   (booking page order), `ClientModeHealthTests` (Update here order), `HealthAnswerSummaryTests` (an old answer keeps a
   question since deleted), `FormImportHealthRulesTests`; UI `FormTemplatesUITests.testHerQuestionMovesAmongTheAppsAndDeletes`.
+- **Verified:** Fast 6110/0, check-warnings zero, strings check, `FormTemplatesUITests` 4/4, capture FO-11 and FO-28
+  in pt-BR dark (the list, "Desativadas", the notes, the months menu). The same walk misses FO-06 to FO-10: it taps
+  `forms.template.*`, an identifier the app dropped on 2026-12-09 (004df3490), so that walk is stale, not D364.
 - **Open (product, not built):** if she switches off the app's allergy question, the form stops feeding Important to
   know with allergies; she still writes them in the record. The copywriter flagged it; no line was added.
