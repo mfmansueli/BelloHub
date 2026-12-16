@@ -69,7 +69,10 @@ final class FormTemplatesUITests: XCTestCase {
 
         app.bringIntoView(mine)
         mine.press(forDuration: 1)
-        app.tapButton("reorder.moveToTop")
+        // The system menu drops the item's identifier: found by it or by its English words.
+        let toTop = app.menuItem("reorder.moveToTop", englishLabel: "Move to top")
+        XCTAssertTrue(toTop.waitToExist(timeout: 5), "no Move to top in the long press")
+        toTop.tap()
         XCTAssertTrue(app.scrollUpUntilVisible(app.element("formTemplates.section.questions")), "the top is gone")
         let allergies = app.switches["formTemplates.question.allergies"]
         XCTAssertTrue(mine.waitToExist(timeout: 5) && allergies.waitToExist(timeout: 5), "the rows are gone")

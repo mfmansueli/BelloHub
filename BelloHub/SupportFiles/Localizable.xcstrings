@@ -213014,91 +213014,91 @@
       }
     },
     "formTemplates.askHelp" : {
-      "comment" : "Screen intro of A19a under the title formTemplates.askTitle, and subtitle of its row on the health form detail. One line (SecondaryTextFitTests). Replaces formTemplates.subtitle.",
+      "comment" : "Screen intro of A19a under the title formTemplates.askTitle, and subtitle of its row on the health form detail. One line (SecondaryTextFitTests). Replaces formTemplates.subtitle. D364: the list shows every question as the client reads it, in her order; 'them' = the questions of the title. It leads with that outcome; the footer formTemplates.orderNote says how to move and reword, so this line does not list actions. Addressed to the professional (pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar حسب ترتيبك with the unvoweled suffix, no second-person verb §4.1/§4.7). Clients in the generic form (LANG-01); pt-PT in the plural, so the client is not the one who chooses (LANG-70).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تفعيل المواضيع التي يجيب عنها كل عميل جديد."
+            "value" : "يجيب العملاء عنها حسب ترتيبك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schalte die Themen ein, die neue Kundschaft beantwortet."
+            "value" : "Die Kundschaft beantwortet sie in deiner Reihenfolge."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on the topics every new client answers."
+            "value" : "Clients answer them in the order you set."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turn on the topics every new client answers."
+            "value" : "Clients answer them in the order you set."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Activa los temas que responde cada cliente nuevo."
+            "value" : "Tus clientes responden en el orden que elijas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Activa los temas que responde cada cliente nuevo."
+            "value" : "Tus clientes responden en el orden que elijas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Activa los temas que responde cada cliente nuevo."
+            "value" : "Tus clientes responden en el orden que elijas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Activez les sujets auxquels répond chaque nouveau client."
+            "value" : "Vos clients y répondent dans l’ordre que vous choisissez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वे विषय चालू करें जिनके जवाब हर नया क्लाइंट देता है।"
+            "value" : "क्लाइंट आपके तय किए क्रम में इनके जवाब देते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aktifkan topik yang dijawab setiap klien baru."
+            "value" : "Klien menjawabnya sesuai urutan yang kamu atur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Attiva gli argomenti a cui risponde ogni nuovo cliente."
+            "value" : "I clienti rispondono nell’ordine che scegli tu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ative os temas que todo cliente novo responde."
+            "value" : "O cliente responde na ordem que você escolher."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ative os temas a que cada cliente novo responde."
+            "value" : "Os clientes respondem pela ordem que escolher."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her yeni müşterinin yanıtlayacağı konuları açın."
+            "value" : "Müşteriler soruları belirlediğiniz sırayla yanıtlar."
           }
         }
       }
@@ -213651,6 +213651,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "En az bir soruyu açık bırakın."
+          }
+        }
+      }
+    },
+    "formTemplates.offNote" : {
+      "comment" : "Questions you ask (A19a, D364), footer under the Switched off section (the app's questions she switched off): clients are not asked them, and answers already given are kept (never deleted). One sentence. Like recordTemplate.offNote.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تُطرح هذه الأسئلة على العملاء، وتبقى الإجابات السابقة محفوظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Fragen werden nicht gestellt; bereits gegebene Antworten bleiben erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients aren't asked these; answers already given are kept."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients aren't asked these; answers already given are kept."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se les hacen a los clientes; las respuestas ya dadas se conservan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se les hacen a los clientes; las respuestas ya dadas se conservan."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se les hacen a los clientes; las respuestas ya dadas se conservan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elles ne sont pas posées aux clients ; les réponses déjà données sont conservées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ये सवाल क्लाइंट से नहीं पूछे जाते; पहले दिए गए जवाब बने रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pertanyaan ini tidak ditanyakan ke klien; jawaban yang sudah diberikan tetap tersimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non vengono fatte ai clienti; le risposte già date restano salvate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não são feitas aos clientes; as respostas já dadas continuam guardadas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não são feitas aos clientes; as respostas já dadas continuam guardadas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu sorular müşterilere sorulmaz; daha önce verilen yanıtlar saklanır."
+          }
+        }
+      }
+    },
+    "formTemplates.orderNote" : {
+      "comment" : "Questions you ask (A19a, D364), footer under the one list of health form questions, addressed to the professional (pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar يمكن + verbal noun §4.1). First sentence: a touch and hold on a row opens Move up / Move down / Move to top; same words as visitService.footnote ('Touch and hold'). Second: the app's ready-made questions keep their wording (translated for every client, the allergy one feeds Important to know), so to ask one in her own words she switches it off (itemState.switchOff) and adds her own (formTemplates.own.add). 'Ready-made' = the questions that come with the app, the ones with a switch (glossary ready-made question, LANG-70: pt-BR pronta, pt-PT/es/it/fr predefinida/predefinita/prédéfinie, de vorgegebene, tr hazır, id bawaan, hi पहले से तैयार, ar جاهز). At most 2 lines on iPhone 15 Pro.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن الضغط مطولًا على السؤال لنقله. ولطرح سؤال جاهز بصياغة أخرى، يمكن إلغاء تفعيله وإضافة سؤالك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halte eine Frage gedrückt, um sie zu verschieben. Um eine vorgegebene umzuformulieren, schalte sie aus und füge eine eigene hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold a question to move it. To reword a ready-made one, switch it off and add your own."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touch and hold a question to move it. To reword a ready-made one, switch it off and add your own."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén pulsada una pregunta para moverla. Para reescribir una predefinida, desactívala y añade la tuya."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén presionada una pregunta para moverla. Para reescribir una predefinida, desactívala y agrega la tuya."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén presionada una pregunta para moverla. Para reescribir una predefinida, desactívala y agrega la tuya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touchez longuement une question pour la déplacer. Pour en reformuler une prédéfinie, désactivez-la et ajoutez la vôtre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किसी सवाल की जगह बदलने के लिए उसे दबाकर रखें। पहले से तैयार किसी सवाल को अपने शब्दों में पूछना हो, तो उसे बंद करके अपना सवाल जोड़ें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekan lama pertanyaan untuk memindahkannya. Untuk menulis ulang pertanyaan bawaan, nonaktifkan lalu tambahkan pertanyaanmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tieni premuta una domanda per spostarla. Per riscriverne una predefinita, disattivala e aggiungi la tua."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toque e segure uma pergunta para movê-la. Para reescrever uma pergunta pronta, desative-a e adicione a sua."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantenha premida uma pergunta para a mover. Para reescrever uma pergunta predefinida, desative-a e adicione a sua."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taşımak için bir soruya basılı tutun. Hazır bir soruyu farklı sormak için kapatıp kendi sorunuzu ekleyin."
           }
         }
       }
@@ -215185,96 +215365,6 @@
         }
       }
     },
-    "formTemplates.own.section" : {
-      "comment" : "Header of her own questions on the health form settings.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أسئلتك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Fragen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your questions"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your questions"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus preguntas"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus preguntas"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus preguntas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos questions"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके सवाल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pertanyaanmu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le tue domande"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suas perguntas"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As suas perguntas"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sorularınız"
-          }
-        }
-      }
-    },
     "formTemplates.own.title" : {
       "comment" : "Navigation title of the sheet to write or edit her own health question.",
       "extractionState" : "manual",
@@ -215451,6 +215541,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Yeniden sorma sıklığı"
+          }
+        }
+      }
+    },
+    "formTemplates.section.off" : {
+      "comment" : "Questions you ask (A19a, D364): header of the second section, the app's health questions she switched off (kept, not asked). A plural header that agrees with 'questions' (perguntas, preguntas, domande, questions are feminine), unlike the generic singular line itemState.off under one item (LANG-63): pt Desativadas, es Desactivadas, it Disattivate, fr Désactivées; ar غير مفعّلة (§4.7, non-human plural), like recordTemplate.section.off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير مفعّلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ausgeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switched off"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Switched off"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desactivadas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desactivadas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desactivadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Désactivées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बंद"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nonaktif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disattivate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desativadas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desativadas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kapalı"
           }
         }
       }
@@ -215726,91 +215906,91 @@
       }
     },
     "formTemplates.versionNote" : {
-      "comment" : "Footnote of 6.14: editing questions creates a new version",
+      "comment" : "Footnote of 6.14 (A19a): any change to the questions (switching one off or on, adding, editing, deleting) or to their order starts a new version (D131, D364); answers already given keep the version they answered. Changing only 'Ask again every' does not, so never 'each save'. Filled-in forms are health forms: the glossary health form word (LANG-33, LANG-70: pt-PT questionários, es cuestionarios, it questionari, fr questionnaires, de Anamnesebögen).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تغيير الأسئلة ينشئ إصدارًا جديدًا، ولا تتغير الاستمارات المعبأة."
+            "value" : "أي تغيير في الأسئلة أو ترتيبها ينشئ إصدارًا جديدًا، ولا تتغير الاستمارات المعبأة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geänderte Fragen ergeben eine neue Version; ausgefüllte Fragebögen bleiben unverändert."
+            "value" : "Jede Änderung an den Fragen oder ihrer Reihenfolge ergibt eine neue Version; ausgefüllte Anamnesebögen bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editing questions starts a new version; filled-in forms stay as they were."
+            "value" : "Any change to the questions or their order starts a new version; filled-in forms stay as they were."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editing questions starts a new version; filled-in forms stay as they were."
+            "value" : "Any change to the questions or their order starts a new version; filled-in forms stay as they were."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar las preguntas crea una versión nueva; los formularios ya rellenados no cambian."
+            "value" : "Cualquier cambio en las preguntas o en su orden crea una versión nueva; los cuestionarios ya rellenados siguen como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar las preguntas crea una versión nueva; los formularios ya llenados no cambian."
+            "value" : "Cualquier cambio en las preguntas o en su orden crea una versión nueva; los cuestionarios ya llenados siguen como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar las preguntas crea una versión nueva; los formularios ya llenados no cambian."
+            "value" : "Cualquier cambio en las preguntas o en su orden crea una versión nueva; los cuestionarios ya llenados siguen como están."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifier les questions crée une nouvelle version ; les formulaires déjà remplis ne changent pas."
+            "value" : "Toute modification des questions ou de leur ordre crée une nouvelle version ; les questionnaires déjà remplis ne changent pas."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सवाल बदलने पर नया संस्करण बनता है; भरे हुए फ़ॉर्म नहीं बदलते।"
+            "value" : "सवालों या उनके क्रम में हर बदलाव से नया संस्करण बनता है; भरे हुए फ़ॉर्म नहीं बदलते।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengubah pertanyaan membuat versi baru; formulir yang sudah diisi tidak berubah."
+            "value" : "Setiap perubahan pada pertanyaan atau urutannya membuat versi baru; formulir yang sudah diisi tidak berubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiare le domande crea una nuova versione; i moduli già compilati non cambiano."
+            "value" : "Ogni modifica alle domande o al loro ordine crea una nuova versione; i questionari già compilati non cambiano."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mudar as perguntas cria uma nova versão; formulários já preenchidos não mudam."
+            "value" : "Qualquer alteração nas perguntas ou na ordem cria uma nova versão; formulários já preenchidos não mudam."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alterar as perguntas cria uma nova versão; os formulários preenchidos não mudam."
+            "value" : "Qualquer alteração às perguntas ou à ordem cria uma nova versão; os questionários preenchidos não mudam."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soruları değiştirmek yeni bir sürüm oluşturur; doldurulmuş formlar değişmez."
+            "value" : "Sorularda ya da sıralamada yapılan her değişiklik yeni bir sürüm oluşturur; doldurulmuş formlar değişmez."
           }
         }
       }

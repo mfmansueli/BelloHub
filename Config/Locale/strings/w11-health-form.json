@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formTemplates.orderNote",
+   "Questions you ask (A19a, D364), footer under the one list of health form questions, addressed to the professional (pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar يمكن + verbal noun §4.1). First sentence: a touch and hold on a row opens Move up / Move down / Move to top; same words as visitService.footnote ('Touch and hold'). Second: the app's ready-made questions keep their wording (translated for every client, the allergy one feeds Important to know), so to ask one in her own words she switches it off (itemState.switchOff) and adds her own (formTemplates.own.add). 'Ready-made' = the questions that come with the app, the ones with a switch (glossary ready-made question, LANG-70: pt-BR pronta, pt-PT/es/it/fr predefinida/predefinita/prédéfinie, de vorgegebene, tr hazır, id bawaan, hi पहले से तैयार, ar جاهز). At most 2 lines on iPhone 15 Pro.",
+   "Touch and hold a question to move it. To reword a ready-made one, switch it off and add your own.",
+   "Toque e segure uma pergunta para movê-la. Para reescrever uma pergunta pronta, desative-a e adicione a sua.",
+   "Mantenha premida uma pergunta para a mover. Para reescrever uma pergunta predefinida, desative-a e adicione a sua.",
+   "Mantén presionada una pregunta para moverla. Para reescribir una predefinida, desactívala y agrega la tuya.",
+   "Mantén pulsada una pregunta para moverla. Para reescribir una predefinida, desactívala y añade la tuya.",
+   "Tieni premuta una domanda per spostarla. Per riscriverne una predefinita, disattivala e aggiungi la tua.",
+   "Touchez longuement une question pour la déplacer. Pour en reformuler une prédéfinie, désactivez-la et ajoutez la vôtre.",
+   "Halte eine Frage gedrückt, um sie zu verschieben. Um eine vorgegebene umzuformulieren, schalte sie aus und füge eine eigene hinzu.",
+   "Taşımak için bir soruya basılı tutun. Hazır bir soruyu farklı sormak için kapatıp kendi sorunuzu ekleyin.",
+   "Tekan lama pertanyaan untuk memindahkannya. Untuk menulis ulang pertanyaan bawaan, nonaktifkan lalu tambahkan pertanyaanmu.",
+   "किसी सवाल की जगह बदलने के लिए उसे दबाकर रखें। पहले से तैयार किसी सवाल को अपने शब्दों में पूछना हो, तो उसे बंद करके अपना सवाल जोड़ें।",
+   "يمكن الضغط مطولًا على السؤال لنقله. ولطرح سؤال جاهز بصياغة أخرى، يمكن إلغاء تفعيله وإضافة سؤالك."
+  ],
+  [
+   "formTemplates.offNote",
+   "Questions you ask (A19a, D364), footer under the Switched off section (the app's questions she switched off): clients are not asked them, and answers already given are kept (never deleted). One sentence. Like recordTemplate.offNote.",
+   "Clients aren't asked these; answers already given are kept.",
+   "Não são feitas aos clientes; as respostas já dadas continuam guardadas.",
+   "Não são feitas aos clientes; as respostas já dadas continuam guardadas.",
+   "No se les hacen a los clientes; las respuestas ya dadas se conservan.",
+   "No se les hacen a los clientes; las respuestas ya dadas se conservan.",
+   "Non vengono fatte ai clienti; le risposte già date restano salvate.",
+   "Elles ne sont pas posées aux clients ; les réponses déjà données sont conservées.",
+   "Diese Fragen werden nicht gestellt; bereits gegebene Antworten bleiben erhalten.",
+   "Bu sorular müşterilere sorulmaz; daha önce verilen yanıtlar saklanır.",
+   "Pertanyaan ini tidak ditanyakan ke klien; jawaban yang sudah diberikan tetap tersimpan.",
+   "ये सवाल क्लाइंट से नहीं पूछे जाते; पहले दिए गए जवाब बने रहते हैं।",
+   "لا تُطرح هذه الأسئلة على العملاء، وتبقى الإجابات السابقة محفوظة."
+  ],
+  [
+   "formTemplates.section.off",
+   "Questions you ask (A19a, D364): header of the second section, the app's health questions she switched off (kept, not asked). A plural header that agrees with 'questions' (perguntas, preguntas, domande, questions are feminine), unlike the generic singular line itemState.off under one item (LANG-63): pt Desativadas, es Desactivadas, it Disattivate, fr Désactivées; ar غير مفعّلة (§4.7, non-human plural), like recordTemplate.section.off.",
+   "Switched off",
+   "Desativadas",
+   "Desativadas",
+   "Desactivadas",
+   "Desactivadas",
+   "Disattivate",
+   "Désactivées",
+   "Ausgeschaltet",
+   "Kapalı",
+   "Nonaktif",
+   "बंद",
+   "غير مفعّلة"
+  ]
+ ]
+}

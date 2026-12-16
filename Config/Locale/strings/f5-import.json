@@ -838,22 +838,6 @@
       "تم حفظ الاستمارة الصحية"
     ],
     [
-      "formTemplates.own.section",
-      "Header of her own questions on the health form settings.",
-      "Your questions",
-      "Suas perguntas",
-      "As suas perguntas",
-      "Tus preguntas",
-      "Tus preguntas",
-      "Le tue domande",
-      "Vos questions",
-      "Deine Fragen",
-      "Sorularınız",
-      "Pertanyaanmu",
-      "आपके सवाल",
-      "أسئلتك"
-    ],
-    [
       "formTemplates.own.add",
       "Last row of \"Your questions\" on the health form settings: add her own question (canvas 12.2).",
       "Add a question",

@@ -404,7 +404,8 @@ LANG69_KEYS = r"^(" + "|".join(re.escape(key) for key in (
 )) + r")$"
 
 # LANG-69: every text that names her switch on a list item, the field sheet's service switches included.
-SWITCH_KEYS = (r"^(itemState\.switch(Off|On)|recordTemplate\.(switchOff|section\.off|offNote)|fieldEditor\.(inUse\.hint|"
+SWITCH_KEYS = (r"^(itemState\.switch(Off|On)|recordTemplate\.(switchOff|section\.off|offNote)|"
+               r"formTemplates\.(section\.off|offNote|orderNote)|fieldEditor\.(inUse\.hint|"
                r"delete\.message)|toast\.recordField\.(off|on)|clientRecord\.about\.fieldOff(\.hint)?|"
                r"recordField\.(delete\.client\.message|services\.(none|footer))|services\.delete\.switchOff)$")
 
@@ -414,6 +415,20 @@ FOR_GOOD_KEYS = (r"^(alerts\.mailbox\.dismiss\.title|forms\.delete\.title|alerts
 FOR_GOOD = {"en": "for good", "en-GB": "for good", "pt-BR": "de vez", "pt-PT": "de vez", "es-MX": "para siempre",
             "es-419": "para siempre", "es": "para siempre", "it": "definitivamente", "fr": "définitivement",
             "de": "endgültig", "tr": "kalıcı olarak", "id": "secara permanen", "hi": "हमेशा के लिए", "ar": "نهائيًا"}
+
+# LANG-70 (docs/07 §4.38): the W11 health form keys (D364).
+LANG70_KEYS = r"^formTemplates\.(askHelp|orderNote|offNote|section\.off|versionNote)$"
+# LANG-70: the word for one of the app's own health questions (glossary "ready-made question").
+READY_MADE = {"en": "ready-made", "en-GB": "ready-made", "pt-BR": "pronta", "pt-PT": "predefinida",
+              "es-MX": "predefinida", "es-419": "predefinida", "es": "predefinida", "it": "predefinita",
+              "fr": "prédéfinie", "de": "vorgegebene", "tr": "Hazır", "id": "bawaan", "hi": "पहले से तैयार", "ar": "جاهز"}
+# LANG-70: filled-in health forms in the version footnote keep the health form's word (LANG-33).
+FILLED_HEALTH_FORMS = {"pt-PT": "questionários", "es-MX": "cuestionarios", "es-419": "cuestionarios",
+                       "es": "cuestionarios", "it": "questionari", "fr": "questionnaires", "de": "Anamnesebögen"}
+# LANG-70: "Switched off" over the questions agrees with them (feminine plural; ar the non-human plural).
+SWITCHED_OFF_QUESTIONS = {"pt-BR": "Desativadas", "pt-PT": "Desativadas", "es-MX": "Desactivadas",
+                          "es-419": "Desactivadas", "es": "Desactivadas", "it": "Disattivate", "fr": "Désactivées",
+                          "ar": "غير مفعّلة"}
 
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
@@ -611,10 +626,22 @@ KEY_RULES = [
     (r"^visitDetail\.linkBooking$", ("pt-PT",), r"(?i)\bligar", False, "LANG-69 pt-PT: Associar, never Ligar (also Call)"),
     (SWITCH_KEYS, ("ar",), r"إيقاف(?!ه? ?(ال)?مؤقت)|تشغيل", False,
      "LANG-69 ar: the switch is إلغاء التفعيل / تفعيل (LANG-63); إيقاف only for a pause (إيقاف مؤقت)"),
+    # LANG-70 (docs/07 §4.38): the W11 health form keys.
+    (LANG70_KEYS, ("fr", "it"), r"'", False, "LANG-70: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG70_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-70 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
 ]
 KEY_RULES += [(FOR_GOOD_KEYS, (code,), re.escape(words), True,
                f"LANG-69 {code}: \"for good\" in a confirmation title is {words}, as in the others (D365)")
               for code, words in FOR_GOOD.items()]
+KEY_RULES += [(r"^formTemplates\.orderNote$", (code,), re.escape(words), True,
+               f"LANG-70 {code}: one of the app's own health questions is {words} (glossary ready-made question)")
+              for code, words in READY_MADE.items()]
+KEY_RULES += [(r"^formTemplates\.versionNote$", (code,), re.escape(words), True,
+               f"LANG-70 {code}: filled-in health forms are {words}, the health form's word (LANG-33)")
+              for code, words in FILLED_HEALTH_FORMS.items()]
+KEY_RULES += [(r"^formTemplates\.section\.off$", (code,), "^" + re.escape(words) + "$", True,
+               f"LANG-70 {code}: Switched off over the questions agrees with them: {words}")
+              for code, words in SWITCHED_OFF_QUESTIONS.items()]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
 SAME_WORDS = [("visitForm.row.needed", "fieldEditor.required"),
