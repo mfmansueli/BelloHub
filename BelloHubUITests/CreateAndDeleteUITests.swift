@@ -219,11 +219,13 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[prefix + "Glass Skin UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not on the form")
         XCTAssertTrue(chip.isSelected, "the new answer is not chosen")
-        app.scrollToAndTap("visitForm.saveToSuggestions.esthetician.skinCondition")
-        XCTAssertTrue(
-            app.buttons["visitForm.saveToSuggestions.esthetician.skinCondition"].waitToVanish(timeout: 5),
-            "Save to suggestions is offered once"
-        )
+        // The link sits low in a long list: lift it above the bottom bar first, or the tap lands on Next.
+        let saveLink = app.buttons["visitForm.saveToSuggestions.esthetician.skinCondition"]
+        XCTAssertTrue(app.scrollUntilVisible(saveLink), "no Save to suggestions")
+        app.scrollAboveBottomBar(saveLink)
+        saveLink.tap()
+        XCTAssertTrue(saveLink.waitToVanish(timeout: 5), "Save to suggestions is offered once")
+        XCTAssertTrue(chip.exists, "the answer's field stays open after saving it")
 
         chip.press(forDuration: 1.0)
         app.tapButton("optionChips.deleteButton")
