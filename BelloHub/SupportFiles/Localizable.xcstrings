@@ -17042,7 +17042,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele entra na ficha quando o agendamento chegar a este iPhone, ou agora, se você escolher o cliente."
+            "value" : "Entra na ficha quando o agendamento chegar a este iPhone, ou agora, se você escolher o cliente."
           }
         },
         "pt-PT" : {
@@ -17132,7 +17132,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele entra na ficha quando o agendamento chegar a este iPhone."
+            "value" : "Entra na ficha quando o agendamento chegar a este iPhone."
           }
         },
         "pt-PT" : {
@@ -57308,91 +57308,91 @@
       }
     },
     "bookingSettings.thumbnail.training" : {
-      "comment" : "MR-BB1. Booking page: heading of the training part on the native page thumbnail; quotes the web's bk1.credentials.",
+      "comment" : "MR-BB1. Booking page: heading of the training part on the native page thumbnail, and the title of the row that opens Training (credentials.title, the same word, LANG-69); quotes the web's bk1.credentials.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التأهيل والشهادات"
+            "value" : "التدريب"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ausbildung und Zertifikate"
+            "value" : "Ausbildung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Training and credentials"
+            "value" : "Training"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Training and credentials"
+            "value" : "Training"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formation et certificats"
+            "value" : "Formation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्रशिक्षण और प्रमाणपत्र"
+            "value" : "प्रशिक्षण"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pendidikan dan sertifikat"
+            "value" : "Pelatihan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formazione e certificati"
+            "value" : "Formazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formação e certificados"
+            "value" : "Formação"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formação e certificados"
+            "value" : "Formação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eğitim ve sertifikalar"
+            "value" : "Eğitim"
           }
         }
       }
@@ -72824,7 +72824,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar definitivamente os dados de %@?"
+            "value" : "Eliminar de vez os dados de %@?"
           }
         },
         "tr" : {
@@ -80684,7 +80684,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "دمج هذين الملفين؟ لا يمكن التراجع عن هذا."
+            "value" : "دمج هذين الملفين؟ لا يمكن التراجع عن ذلك."
           }
         },
         "de" : {
@@ -85478,19 +85478,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora? Lo que se ha rellenado hasta ahora no se guardará."
+            "value" : "¿Devolver ahora? Lo que se ha rellenado hasta el momento no se guardará."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora? Lo que se llenó hasta ahora no se guardará."
+            "value" : "¿Devolver ahora? Lo que se llenó hasta el momento no se guardará."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora? Lo que se llenó hasta ahora no se guardará."
+            "value" : "¿Devolver ahora? Lo que se llenó hasta el momento no se guardará."
           }
         },
         "fr" : {
@@ -85514,7 +85514,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restituire ora? Quello che è stato compilato finora non viene salvato."
+            "value" : "Restituire ora? Quanto compilato finora non viene salvato."
           }
         },
         "pt-BR" : {
@@ -118394,7 +118394,7 @@
       }
     },
     "common.add" : {
-      "comment" : "One verb, no object: every corner Add (AddMenu, D272; D365 and FD-47 draw a plus before the word, \"+ Add\", in every localization; VoiceOver reads the word alone), the section titles' \"+ Add\" link (Documents), the About card's Add and the add rows of the field editor. Beside an inline bar title on a 375 pt iPhone (measured 2026-12-16 at 17 pt, plus, gap and glass padding about 45 pt): the widest word, de Hinzufügen (about 88 pt), leaves every title but Training and credentials room; keep the word as short as the platform's own Add.",
+      "comment" : "One verb, no object: every corner Add (AddMenu, D272; D365 and FD-47 draw a plus before the word, \"+ Add\", in every localization; VoiceOver reads the word alone), the section titles' \"+ Add\" link (Documents), the About card's Add and the add rows of the field editor. Beside an inline bar title on a 375 pt iPhone (measured 2026-12-16 at 17 pt, plus, gap and glass padding about 45 pt): the widest word, de Hinzufügen (about 88 pt), leaves every title room (Training is one word since LANG-69); keep the word as short as the platform's own Add.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -135452,91 +135452,91 @@
       }
     },
     "credentials.title" : {
-      "comment" : "Title of the Training and credentials screen (6.10).",
+      "comment" : "Title of the Training screen (6.10), inline beside the corner \"+ Add\" (common.add): one word, the same as its row and the page thumbnail (bookingSettings.thumbnail.training), the page heading (web bk1.credentials) and the live line (credentials.live). \"and credentials\" did not fit on a 375 pt iPhone in any language; keep it under about 150 pt at 17 pt semibold (LANG-69).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التدريب والشهادات"
+            "value" : "التدريب"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ausbildung und Zertifikate"
+            "value" : "Ausbildung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Training and credentials"
+            "value" : "Training"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Training and credentials"
+            "value" : "Training"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formación y certificados"
+            "value" : "Formación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formations et diplômes"
+            "value" : "Formation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्रशिक्षण और प्रमाणपत्र"
+            "value" : "प्रशिक्षण"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pelatihan dan sertifikat"
+            "value" : "Pelatihan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formazione e attestati"
+            "value" : "Formazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formação e certificados"
+            "value" : "Formação"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formação e certificados"
+            "value" : "Formação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eğitim ve sertifikalar"
+            "value" : "Eğitim"
           }
         }
       }
@@ -137354,7 +137354,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akten bleiben versiegelt in deiner iCloud, nicht gelöscht. Alles Neue nutzt den neuen Schlüssel."
+            "value" : "Die Akten bleiben in deiner iCloud versiegelt und werden nicht gelöscht. Alles Neue nutzt den neuen Schlüssel."
           }
         },
         "en" : {
@@ -137414,7 +137414,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elas continuam seladas no seu iCloud, sem ser excluídas. Tudo o que for novo usa a chave nova."
+            "value" : "Continuam seladas no seu iCloud, sem ser excluídas. Tudo o que for novo usa a chave nova."
           }
         },
         "pt-PT" : {
@@ -142484,7 +142484,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ entfernen? Beim nächsten Öffnen löscht es seine Kopie deiner Akten."
+            "value" : "%@ entfernen? Das Gerät löscht beim nächsten Öffnen seine Kopie deiner Akten."
           }
         },
         "en" : {
@@ -142532,7 +142532,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keluarkan %@? Perangkat itu menghapus salinan berkas klienmu saat dibuka berikutnya."
+            "value" : "Keluarkan %@? Perangkat itu akan menghapus salinan berkas klienmu saat dibuka lagi."
           }
         },
         "it" : {
@@ -163550,13 +163550,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُيّزت كمُرسَلة من قِبلك، %@."
+            "value" : "مُيّزت كمُرسَلة من قِبلك في %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von dir als gesendet markiert, %@."
+            "value" : "Am %@ von dir als gesendet markiert."
           }
         },
         "en" : {
@@ -163592,43 +163592,43 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marqué comme envoyé par vous, %@."
+            "value" : "Marqué comme envoyé par vous le %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने भेजा गया के रूप में चिह्नित किया, %@।"
+            "value" : "आपने %@ को भेजा गया के रूप में चिह्नित किया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditandai terkirim olehmu, %@."
+            "value" : "Ditandai terkirim olehmu pada %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Segnato come inviato da te, %@."
+            "value" : "Segnato come inviato da te il %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcada como enviada por você, %@."
+            "value" : "Marcada como enviada por você em %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcada como enviada por si, %@."
+            "value" : "Marcada como enviada por si a %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sizin tarafınızdan gönderildi olarak işaretlendi, %@."
+            "value" : "Gönderildi olarak işaretlediniz: %@."
           }
         }
       }
@@ -181634,7 +181634,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu gösterge ve yanıtlardaki değerleri silinsin mi?"
+            "value" : "Bu gösterge, yanıtlardaki değerleriyle birlikte silinsin mi?"
           }
         }
       }
@@ -221696,7 +221696,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele nunca foi enviado."
+            "value" : "Nunca foi enviado."
           }
         },
         "pt-PT" : {
@@ -306722,7 +306722,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Effacer définitivement l'autre espace de travail ?"
+            "value" : "Effacer définitivement l’autre espace de travail ?"
           }
         },
         "hi" : {
@@ -306740,19 +306740,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancellare definitivamente l'altro spazio di lavoro?"
+            "value" : "Cancellare definitivamente l’altro spazio di lavoro?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar para sempre o outro espaço de trabalho?"
+            "value" : "Apagar de vez o outro espaço de trabalho?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar para sempre o outro espaço de trabalho?"
+            "value" : "Apagar de vez o outro espaço de trabalho?"
           }
         },
         "tr" : {
@@ -327488,7 +327488,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplacer la clé du formulaire ? Un client qui l’a ouvert devra le renvoyer."
+            "value" : "Remplacer la clé du formulaire ? Un client en train de le remplir devra le renvoyer."
           }
         },
         "hi" : {
@@ -336266,7 +336266,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إيقاف صفحتك؟ سيُظهر رابطك أنه لا يتم قبول حجوزات حاليًا."
+            "value" : "إيقاف صفحتك؟ سيُظهر رابطك أن الحجز غير متاح حاليًا."
           }
         },
         "de" : {
@@ -348080,7 +348080,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن إيقاف الخدمات التي لا ينبغي أن يظهر فيها الحقل."
+            "value" : "يمكن إلغاء تفعيل الخدمات التي لا ينبغي أن يظهر فيها الحقل."
           }
         },
         "de" : {
@@ -348146,13 +348146,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligue os serviços em que o campo não deve aparecer."
+            "value" : "Desative os serviços em que o campo não deve aparecer."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligue os serviços em que o campo não deve aparecer."
+            "value" : "Desative os serviços em que o campo não deve aparecer."
           }
         },
         "tr" : {
@@ -348236,13 +348236,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deixe pelo menos um serviço ligado. Para parar de perguntar, desative o campo."
+            "value" : "Deixe pelo menos um serviço ativo. Para parar de perguntar, desative o campo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desative o campo."
+            "value" : "Deixe pelo menos um serviço ativo. Para deixar de perguntar, desative o campo."
           }
         },
         "tr" : {
@@ -443834,7 +443834,7 @@
       }
     },
     "visitDetail.linkBooking" : {
-      "comment" : "Visit detail ⋯ menu item: link this record to an appointment of its day; the question that follows (visitDetail.linkBooking.title) names the appointment. A system menu item fits one line at the default size in every localization, at most 137.5 pt at 17 pt, no word long enough to be hyphenated (docs/07 \"Menu items fit one line\", FD-73: \"Link to an appointment\" broke as \"appoint-ment\"). Where the glossary's appointment word does not fit beside a verb, the bare verb stays, as Apple does (pt-BR, it, fr).",
+      "comment" : "Visit detail ⋯ menu item: link this record to an appointment of its day; the question that follows (visitDetail.linkBooking.title) names the appointment. A system menu item fits one line at the default size in every localization, at most 137.5 pt at 17 pt, no word long enough to be hyphenated (docs/07 \"Menu items fit one line\", FD-73: \"Link to an appointment\" broke as \"appoint-ment\"). Where the glossary's appointment word does not fit beside a verb, the bare verb stays, as Apple does (pt-BR, pt-PT, it, fr; pt-PT never Ligar, which is also Call, LANG-69).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -443912,7 +443912,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ligar à marcação"
+            "value" : "Associar"
           }
         },
         "tr" : {
@@ -446348,7 +446348,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não dá para desfazer."
+            "value" : "Não é possível desfazer."
           }
         },
         "pt-PT" : {
@@ -448034,7 +448034,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À remplir pour finaliser : %@. Votre brouillon est enregistré."
+            "value" : "À remplir pour finaliser : %@. Votre brouillon est enregistré."
           }
         },
         "hi" : {

@@ -642,8 +642,8 @@
    "recordField.services.footer",
    "Sheet \"Appears in\" of a visit field, a list of switches: what switching one off does.",
    "Turn off the services where this field shouldn't show.",
-   "Desligue os serviços em que o campo não deve aparecer.",
-   "Desligue os serviços em que o campo não deve aparecer.",
+   "Desative os serviços em que o campo não deve aparecer.",
+   "Desative os serviços em que o campo não deve aparecer.",
    "Desactiva los servicios donde el campo no debe aparecer.",
    "Desactiva los servicios donde el campo no debe aparecer.",
    "Disattiva i servizi in cui il campo non deve comparire.",
@@ -652,14 +652,14 @@
    "Alanın görünmemesi gereken hizmetleri kapatın.",
    "Nonaktifkan layanan yang tidak perlu menampilkan kolom ini.",
    "जिन सेवाओं में यह फ़ील्ड नहीं दिखना चाहिए, उन्हें बंद करें।",
-   "يمكن إيقاف الخدمات التي لا ينبغي أن يظهر فيها الحقل."
+   "يمكن إلغاء تفعيل الخدمات التي لا ينبغي أن يظهر فيها الحقل."
   ],
   [
    "recordField.services.none",
    "Same sheet, when every service is switched off: the field would show nowhere, so the sheet cannot be confirmed yet.",
    "Keep at least one service on. To stop asking, switch the field off instead.",
-   "Deixe pelo menos um serviço ligado. Para parar de perguntar, desative o campo.",
-   "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desative o campo.",
+   "Deixe pelo menos um serviço ativo. Para parar de perguntar, desative o campo.",
+   "Deixe pelo menos um serviço ativo. Para deixar de perguntar, desative o campo.",
    "Deja al menos un servicio activo. Para dejar de preguntar, desactiva el campo.",
    "Deja al menos un servicio activo. Para dejar de preguntar, desactiva el campo.",
    "Lascia attivo almeno un servizio. Per non chiederlo più, disattiva il campo.",

@@ -383,6 +383,38 @@ SHOWS_IN_KEYS = (r"^(note\.appearsIn\.|newAppointment\.note\.live$|fieldEditor\.
 # LANG-65: every key that names her tags (glossary tag).
 TAG_KEYS = r"^((onb\.)?tags\.|clientForm\.tags|more\.row\.tags|toast\.(tags|clients\.tagFailed)|clientPicker\.search$|export\.(csv\.tags|include\.clients\.subtitle)$)"
 
+# LANG-69 (docs/07 §4.37): the keys of the W10 native pass.
+LANG69_KEYS = r"^(" + "|".join(re.escape(key) for key in (
+    "alerts.mailbox.checkin.delete.title", "alerts.mailbox.dismiss.message", "alerts.mailbox.dismiss.title",
+    "alerts.mailbox.unmatched.chooseMessage", "alerts.mailbox.unmatched.message",
+    "bookingRequest.decline.confirmTitle", "choice.action.edit", "clientEdit.deleteData.dialogMessage",
+    "clientEdit.deleteData.dialogTitle", "clientMerge.confirmMessage", "clientMerge.confirmTitle",
+    "clientMode.handBack.ask.title", "clientRecord.about.fieldOff", "clientRecord.about.fieldOff.hint",
+    "common.add", "credentials.title", "deviceAccess.newKey.confirm.message", "deviceAccess.newKey.confirm.title",
+    "devices.remove.confirm.message", "devices.remove.confirm.title", "fieldEditor.delete.message",
+    "fieldEditor.inUse.hint", "followUpQueue.delivery.markedSent", "followUpQueue.delivery.opened",
+    "followUpQueue.reason.reminder", "formIndicator.delete.confirm", "forms.delete.message", "forms.delete.title",
+    "itemState.switchOff", "itemState.switchOn", "otherWorkspace.erase.confirmMessage",
+    "otherWorkspace.erase.confirmTitle", "privacy.inboxKey.replace.confirm.message",
+    "privacy.inboxKey.replace.confirm.title", "publish.stop.confirmMessage", "publish.stop.confirmTitle",
+    "recordField.delete.client.message", "recordField.services.footer", "recordField.services.none",
+    "recordTemplate.offNote", "recordTemplate.section.off", "recordTemplate.switchOff", "toast.recordField.off",
+    "toast.recordField.on", "visitDetail.linkBooking", "visitDetail.setDay", "visitForm.deleteDraft.message",
+    "visitForm.deleteDraft.title", "visitForm.missing.notice",
+)) + r")$"
+
+# LANG-69: every text that names her switch on a list item, the field sheet's service switches included.
+SWITCH_KEYS = (r"^(itemState\.switch(Off|On)|recordTemplate\.(switchOff|section\.off|offNote)|fieldEditor\.(inUse\.hint|"
+               r"delete\.message)|toast\.recordField\.(off|on)|clientRecord\.about\.fieldOff(\.hint)?|"
+               r"recordField\.(delete\.client\.message|services\.(none|footer))|services\.delete\.switchOff)$")
+
+# LANG-69: the confirmations that say "for good" in the title (D365) say it with one phrase per localization.
+FOR_GOOD_KEYS = (r"^(alerts\.mailbox\.dismiss\.title|forms\.delete\.title|alerts\.mailbox\.checkin\.delete\.title|"
+                 r"visitForm\.deleteDraft\.title|clientEdit\.deleteData\.dialogTitle|otherWorkspace\.erase\.confirmTitle)$")
+FOR_GOOD = {"en": "for good", "en-GB": "for good", "pt-BR": "de vez", "pt-PT": "de vez", "es-MX": "para siempre",
+            "es-419": "para siempre", "es": "para siempre", "it": "definitivamente", "fr": "définitivement",
+            "de": "endgültig", "tr": "kalıcı olarak", "id": "secara permanen", "hi": "हमेशा के लिए", "ar": "نهائيًا"}
+
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
 KEY_RULES = [
     # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
@@ -570,12 +602,25 @@ KEY_RULES = [
     (r"^services\.price\.from$", ("tr",), r"^%@ ve üzeri$", True, "LANG-68 tr: From is %@ ve üzeri, as the page writes it"),
     (r"^services\.price\.from$", ("id",), r"^Mulai dari %@$", True, "LANG-68 id: From is Mulai dari %@, as the page writes it"),
     (r"^newAppointment\.booked\.title$", ("hi",), r"गई", True, "LANG-68 hi: अपॉइंटमेंट is feminine (बुक हो गई)"),
+    # LANG-69 (docs/07 §4.37): the W10 native pass. One switch verb per language on every list item: pt never
+    # (des)ligar (Ligar is also Call), ar the root of إلغاء التفعيل (LANG-63), never إيقاف or تشغيل but for a pause.
+    (LANG69_KEYS, ("fr", "it"), r"'", False, "LANG-69: the app writes the typographic apostrophe ’ (LANG-16, LANG-21)"),
+    (LANG69_KEYS, ("fr",), r" [:?!;»]|« ", False, "LANG-69 fr: a no-break space (U+00A0) before : ? ! ; » and after « (LANG-38)"),
+    (SWITCH_KEYS, ("pt-BR", "pt-PT"), r"(?i)\b(des)?lig", False,
+     "LANG-69 pt: a list item is ativado / desativado (Ativar, Desativar), never ligado: Ligar is also Call"),
+    (r"^visitDetail\.linkBooking$", ("pt-PT",), r"(?i)\bligar", False, "LANG-69 pt-PT: Associar, never Ligar (also Call)"),
+    (SWITCH_KEYS, ("ar",), r"إيقاف(?!ه? ?(ال)?مؤقت)|تشغيل", False,
+     "LANG-69 ar: the switch is إلغاء التفعيل / تفعيل (LANG-63); إيقاف only for a pause (إيقاف مؤقت)"),
 ]
+KEY_RULES += [(FOR_GOOD_KEYS, (code,), re.escape(words), True,
+               f"LANG-69 {code}: \"for good\" in a confirmation title is {words}, as in the others (D365)")
+              for code, words in FOR_GOOD.items()]
 
 # LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
 SAME_WORDS = [("visitForm.row.needed", "fieldEditor.required"),
               ("clientRecord.about.readOnly", "forms.row.readOnly"),
-              ("alerts.mailbox.imported.done", "deletedElsewhere.done")]
+              ("alerts.mailbox.imported.done", "deletedElsewhere.done"),
+              ("credentials.title", "bookingSettings.thumbnail.training")]
 
 # LANG-52 (docs/07 §4.21, D208, D211): one verb, the client merge screen's, so every localization has the first key's
 # words inside each of the others (case aside).

@@ -1935,6 +1935,48 @@ fourteen localizations. Two questions the copy pass left open are settled here.
 `LANG-68` rules in scripts/check-strings.py hold the tr and id "From" lines and the hi feminine. No native person has read these
 texts; they stay `needs_review`.
 
+### 4.37 W10 strings, native pass (LANG-69, translator, decided 2026-12-16)
+
+The keys W10 changed (FD-47, FD-71, FD-73, FD-75, FD-77 and D365, FD-81, FD-82, the Spanish LANG-36 fix), read in all
+fourteen localizations, and the Training title the copywriter measured.
+
+- **One switch verb per language on every list item** (D363): the swipe (`itemState.switchOff` / `switchOn`), the
+  lighter way in the delete question (`recordTemplate.switchOff`, the words of `services.delete.switchOff`), the
+  "Switched off" section, the grey line, the toasts and the field sheet's service switches (`recordField.services.footer`,
+  `.none`) share one root: pt *Desativar / Ativar* (*ativo*, *desativado*; never *ligar*, which is also Call), es
+  *Desactivar*, it *Disattiva*, fr *Désactiver*, de *Ausschalten / Einschalten*, tr *Kapat / Aç*, id *Nonaktifkan /
+  Aktifkan*, hi *बंद / चालू करें*, ar *إلغاء التفعيل / تفعيل* (LANG-63; *إيقاف* only for a pause, *إيقاف مؤقت*). tr keeps
+  *etkinleştir* in `clientRecord.about.fieldOff.hint`: that sentence starts with *Alanı açar* ("opens the field"), and a
+  second *açmak* would read as "open" again.
+- **What she must know goes in the title** (D365): the question, then one plain sentence. "For good" is one phrase per
+  localization: en *for good*, pt-BR and pt-PT *de vez*, es *para siempre*, it *definitivamente*, fr *définitivement*,
+  de *endgültig*, tr *kalıcı olarak*, id *secara permanen*, hi *हमेशा के लिए*, ar *نهائيًا*. "This cannot be undone" in
+  these dialogs is pt-BR *Não é possível desfazer*, ar *لا يمكن التراجع عن ذلك*. A second sentence names its subject
+  where a pronoun would point wrong: de *Das Gerät löscht…* (the model can be *der Mac*), *Die Akten bleiben … versiegelt
+  und werden nicht gelöscht* (*Sie* would read as the formal you); pt-BR drops *ele / ela* where the title already names
+  the thing (*Entra na ficha…*, *Nunca foi enviado.*, *Continuam seladas…*). es avoids *ahora … hasta ahora* (*hasta el
+  momento*); fr says a client "with the form open" is *en train de le remplir*; tr *değerleriyle birlikte silinsin mi*
+  (a passive takes no accusative object).
+- **Marked as sent** (`followUpQueue.delivery.markedSent`) places the moment as the opened line beside it does: pt-BR
+  *em %@*, pt-PT *a %@*, it *il %@*, fr *le %@*, de *Am %@ … markiert*, id *pada %@*, hi *%@ को*, ar *في %@*; tr says
+  it in her voice, *Gönderildi olarak işaretlediniz: %@.*, not the calque *Sizin tarafınızdan…*. es keeps the
+  parentheses (LANG-36).
+- **Link appointment** is the bare *Associar* in pt-PT, as pt-BR, it and fr: *Ligar à marcação* reads as a phone call.
+- **Training is one word in every language**: `credentials.title`, the Booking page row and thumbnail heading
+  (`bookingSettings.thumbnail.training`), the page's heading and sheet (web `bk1.credentials`) and the live line
+  (`credentials.live`): en *Training*, pt *Formação*, es *Formación*, it *Formazione*, fr *Formation*, de
+  *Ausbildung*, tr *Eğitim*, id *Pelatihan*, hi *प्रशिक्षण*, ar *التدريब*, the heading a CV or a salon page gives courses,
+  certificates and a registration in each market. "and credentials" measured 156 to 211 pt at 17 pt semibold in every
+  language, over the about 150 pt an inline title has beside "+ Add"; the single words are 50 to 95 pt. id and ar had
+  other words on the page and thumbnail (*Pendidikan*, *التأهيل*); it, fr and id had another second noun on the screen.
+- **+ Add** (`common.add`) stays the platform's own Add in each language (*Adicionar, Agregar, Añadir, Aggiungi,
+  Ajouter, Hinzufügen, Ekle, Tambah, जोड़ें, إضافة*); the plus is drawn before it, never typed.
+
+`LANG-69` rules in scripts/check-strings.py hold the typographic apostrophe and the fr no-break spaces on the W10 keys,
+the pt and ar switch words, pt-PT never *Ligar* for Link, one "for good" per localization, and the same words in
+`credentials.title` and `bookingSettings.thumbnail.training`. No native person has read these texts; they stay
+`needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
