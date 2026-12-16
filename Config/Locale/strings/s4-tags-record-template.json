@@ -728,8 +728,8 @@
   [
    "fieldEditor.delete.message",
    "Confirmation message before deleting a field of her own. Saved records keep what they hold; switching the field off is the way to pause it.",
-   "Saved records keep what you wrote. To pause it instead, turn it off.",
-   "Os registros salvos mantêm o que você escreveu. Para só pausar, desligue o campo.",
+   "Saved records keep what you wrote. To pause it instead, switch it off.",
+   "Os registros salvos mantêm o que você escreveu. Para só pausar, desative o campo.",
    "Os registos guardados mantêm o que escreveu. Para apenas o pausar, desative-o.",
    "Los registros guardados conservan lo que escribiste. Para pausarlo, desactívalo.",
    "Los registros guardados conservan lo que has escrito. Para pausarlo, desactívalo.",
@@ -737,9 +737,9 @@
    "Les fiches de soin enregistrées gardent ce que vous avez écrit. Pour le mettre en pause, désactivez-le.",
    "Gespeicherte Einträge behalten, was du geschrieben hast. Um es nur zu pausieren, schalte es aus.",
    "Mevcut kayıtlar yazdıklarınızı korur. Yalnızca duraklatmak için kapatın.",
-   "Catatan yang tersimpan tetap berisi tulisanmu. Untuk menjedanya, matikan saja.",
+   "Catatan yang tersimpan tetap berisi tulisanmu. Untuk menjedanya, nonaktifkan saja.",
    "सहेजे गए रिकॉर्ड में आपका लिखा हुआ बना रहेगा। रोकने के लिए इसे बंद कर दें।",
-   "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
+   "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إلغاء تفعيله بدلًا من حذفه."
   ],
   [
    "fieldEditor.delete.confirm",

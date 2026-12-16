@@ -97280,13 +97280,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Field turned off"
+            "value" : "Field switched off"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Field turned off"
+            "value" : "Field switched off"
           }
         },
         "es" : {
@@ -97334,13 +97334,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo desligado"
+            "value" : "Campo desativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo desligado"
+            "value" : "Campo desativado"
           }
         },
         "tr" : {
@@ -97358,7 +97358,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح الحقل حيث يمكن تشغيله من جديد."
+            "value" : "يفتح الحقل حيث يمكن تفعيله من جديد."
           }
         },
         "de" : {
@@ -97370,13 +97370,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the field, where you can turn it on again."
+            "value" : "Opens the field, where you can switch it on again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opens the field, where you can turn it on again."
+            "value" : "Opens the field, where you can switch it on again."
           }
         },
         "es" : {
@@ -97424,13 +97424,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre o campo, onde dá para ligar de novo."
+            "value" : "Abre o campo, onde dá para ativar de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre o campo, onde pode voltar a ligá-lo."
+            "value" : "Abre o campo, onde pode voltar a ativá-lo."
           }
         },
         "tr" : {
@@ -159038,7 +159038,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
+            "value" : "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إلغاء تفعيله بدلًا من حذفه."
           }
         },
         "de" : {
@@ -159050,13 +159050,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saved records keep what you wrote. To pause it instead, turn it off."
+            "value" : "Saved records keep what you wrote. To pause it instead, switch it off."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saved records keep what you wrote. To pause it instead, turn it off."
+            "value" : "Saved records keep what you wrote. To pause it instead, switch it off."
           }
         },
         "es" : {
@@ -159092,7 +159092,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan yang tersimpan tetap berisi tulisanmu. Untuk menjedanya, matikan saja."
+            "value" : "Catatan yang tersimpan tetap berisi tulisanmu. Untuk menjedanya, nonaktifkan saja."
           }
         },
         "it" : {
@@ -159104,7 +159104,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os registros salvos mantêm o que você escreveu. Para só pausar, desligue o campo."
+            "value" : "Os registros salvos mantêm o que você escreveu. Para só pausar, desative o campo."
           }
         },
         "pt-PT" : {
@@ -160208,7 +160208,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبقى ما كُتب سابقًا عند الإيقاف."
+            "value" : "يبقى ما كُتب سابقًا عند إلغاء التفعيل."
           }
         },
         "de" : {
@@ -160220,13 +160220,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turning it off keeps what's already written."
+            "value" : "Switching it off keeps what's already written."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turning it off keeps what's already written."
+            "value" : "Switching it off keeps what's already written."
           }
         },
         "es" : {
@@ -160274,13 +160274,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar guarda o que já foi escrito."
+            "value" : "Desativar guarda o que já foi escrito."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar mantém o que já foi escrito."
+            "value" : "Desativar mantém o que já foi escrito."
           }
         },
         "tr" : {
@@ -260222,7 +260222,7 @@
       }
     },
     "itemState.switchOff" : {
-      "comment" : "Swipe and long-press action that switches a list item off (D273). Same as services.switchOff.",
+      "comment" : "The one switch-off word of the app (D273, D363; LANG-63): the leading swipe and the long-press item on every list of hers, whatever the item (a service, an add-on, a field or one of the app's own visit items in What to record, a tag, a quick reply, a link), read beside itemState.off. Same as services.switchOff. pt-BR and pt-PT Desativar, never Desligar (Ligar is also Call, on the Clients row's swipe).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -260312,7 +260312,7 @@
       }
     },
     "itemState.switchOn" : {
-      "comment" : "Swipe and long-press action that switches a list item back on (D273). Same as services.switchOn.",
+      "comment" : "The one switch-on word of the app (D273, D363; LANG-63): the leading swipe and the long-press item that switches a list item back on, whatever the item. Same as services.switchOn. pt-BR and pt-PT Ativar, never Ligar (also Call).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -346724,13 +346724,13 @@
       }
     },
     "recordField.delete.client.message" : {
-      "comment" : "Asked before deleting a field about the client; the question also offers \"Turn off\", the lighter way.",
+      "comment" : "Asked before deleting a field about the client; the question also offers \"Switch off instead\" (recordTemplate.switchOff), the lighter way. The verb is the switch pair's (itemState.switchOff).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما كُتب سابقًا يبقى في السجل. للإيقاف المؤقت فقط، يمكن إيقاف الحقل."
+            "value" : "ما كُتب سابقًا يبقى في السجل. للإيقاف المؤقت فقط، يمكن إلغاء تفعيل الحقل."
           }
         },
         "de" : {
@@ -346742,13 +346742,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What's already written stays on the record. To just pause it, turn the field off."
+            "value" : "What's already written stays on the record. To just pause it, switch the field off."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What's already written stays on the record. To just pause it, turn the field off."
+            "value" : "What's already written stays on the record. To just pause it, switch the field off."
           }
         },
         "es" : {
@@ -346796,13 +346796,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que já foi escrito continua na ficha. Para só pausar, desligue o campo."
+            "value" : "O que já foi escrito continua na ficha. Para só pausar, desative o campo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que já foi escrito continua na ficha. Para só pausar, desligue o campo."
+            "value" : "O que já foi escrito continua na ficha. Para só pausar, desative o campo."
           }
         },
         "tr" : {
@@ -348170,7 +348170,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إيقاف الحقل."
+            "value" : "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إلغاء تفعيل الحقل."
           }
         },
         "de" : {
@@ -348182,13 +348182,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep at least one service on. To stop asking, turn the field off instead."
+            "value" : "Keep at least one service on. To stop asking, switch the field off instead."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep at least one service on. To stop asking, turn the field off instead."
+            "value" : "Keep at least one service on. To stop asking, switch the field off instead."
           }
         },
         "es" : {
@@ -348236,13 +348236,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deixe pelo menos um serviço ligado. Para parar de perguntar, desligue o campo."
+            "value" : "Deixe pelo menos um serviço ligado. Para parar de perguntar, desative o campo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desligue o campo."
+            "value" : "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desative o campo."
           }
         },
         "tr" : {
@@ -356576,7 +356576,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبقى ما كُتب سابقًا عند إيقاف الحقل."
+            "value" : "يبقى ما كُتب سابقًا عند إلغاء تفعيل الحقل."
           }
         },
         "de" : {
@@ -356588,13 +356588,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turning a field off keeps what's already written."
+            "value" : "Switching a field off keeps what's already written."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turning a field off keeps what's already written."
+            "value" : "Switching a field off keeps what's already written."
           }
         },
         "es" : {
@@ -356642,13 +356642,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar guarda o que já foi escrito."
+            "value" : "Desativar um campo guarda o que já foi escrito."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar mantém o que já foi escrito."
+            "value" : "Desativar um campo mantém o que já foi escrito."
           }
         },
         "tr" : {
@@ -356948,13 +356948,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off"
+            "value" : "Switched off"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Off"
+            "value" : "Switched off"
           }
         },
         "es" : {
@@ -357002,13 +357002,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligados"
+            "value" : "Desativados"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligados"
+            "value" : "Desativados"
           }
         },
         "tr" : {
@@ -357290,181 +357290,91 @@
       }
     },
     "recordTemplate.switchOff" : {
-      "comment" : "Swipe action on a visit field in use: switches it off. Very short.",
+      "comment" : "Field deletion question (FieldDeletionDialog, What to record and the field editor): the lighter way, which keeps the field and what was written, switched off. The same words as the services question's services.delete.switchOff, on the switch pair itemState.switchOff / switchOn (D363).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إيقاف"
+            "value" : "إلغاء التفعيل بدلًا من الحذف"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ausschalten"
+            "value" : "Stattdessen ausschalten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn off"
+            "value" : "Switch off instead"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turn off"
+            "value" : "Switch off instead"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivar"
+            "value" : "Mejor desactivar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivar"
+            "value" : "Mejor desactivar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desactivar"
+            "value" : "Mejor desactivar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Désactiver"
+            "value" : "Plutôt désactiver"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बंद करें"
+            "value" : "सिर्फ़ बंद करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nonaktifkan"
+            "value" : "Nonaktifkan saja"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disattiva"
+            "value" : "Meglio disattivarlo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar"
+            "value" : "Só desativar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desligar"
+            "value" : "Apenas desativar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kapat"
-          }
-        }
-      }
-    },
-    "recordTemplate.switchOn" : {
-      "comment" : "Swipe action on a visit field that is off: switches it back on. Very short.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تفعيل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einschalten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Turn on"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activer"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "चालू करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aktifkan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Attiva"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ligar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ligar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aç"
+            "value" : "Silmek yerine kapat"
           }
         }
       }
@@ -425636,7 +425546,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم إيقاف الحقل"
+            "value" : "تم إلغاء تفعيل الحقل"
           }
         },
         "de" : {
@@ -425648,13 +425558,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Field turned off"
+            "value" : "Field switched off"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Field turned off"
+            "value" : "Field switched off"
           }
         },
         "es" : {
@@ -425702,13 +425612,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo desligado"
+            "value" : "Campo desativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo desligado"
+            "value" : "Campo desativado"
           }
         },
         "tr" : {
@@ -425726,7 +425636,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تشغيل الحقل"
+            "value" : "تم تفعيل الحقل"
           }
         },
         "de" : {
@@ -425738,13 +425648,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Field turned on"
+            "value" : "Field switched on"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Field turned on"
+            "value" : "Field switched on"
           }
         },
         "es" : {
@@ -425792,13 +425702,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo ligado"
+            "value" : "Campo ativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campo ligado"
+            "value" : "Campo ativado"
           }
         },
         "tr" : {

@@ -193,9 +193,9 @@
   [
    "clientRecord.about.fieldOff",
    "Client record, About: under an old answer whose field she switched off. Tapping it opens the field.",
-   "Field turned off",
-   "Campo desligado",
-   "Campo desligado",
+   "Field switched off",
+   "Campo desativado",
+   "Campo desativado",
    "Campo desactivado",
    "Campo desactivado",
    "Campo disattivato",
@@ -209,9 +209,9 @@
   [
    "clientRecord.about.fieldOff.hint",
    "VoiceOver hint of an old answer whose field is switched off.",
-   "Opens the field, where you can turn it on again.",
-   "Abre o campo, onde dá para ligar de novo.",
-   "Abre o campo, onde pode voltar a ligá-lo.",
+   "Opens the field, where you can switch it on again.",
+   "Abre o campo, onde dá para ativar de novo.",
+   "Abre o campo, onde pode voltar a ativá-lo.",
    "Abre el campo, donde puedes volver a activarlo.",
    "Abre el campo, donde puedes volver a activarlo.",
    "Apre il campo, dove puoi riattivarlo.",
@@ -220,7 +220,7 @@
    "Alanı açar; oradan yeniden etkinleştirebilirsiniz.",
    "Membuka kolom, tempat kamu bisa mengaktifkannya lagi.",
    "फ़ील्ड खोलता है, जहाँ इसे फिर चालू किया जा सकता है।",
-   "يفتح الحقل حيث يمكن تشغيله من جديد."
+   "يفتح الحقل حيث يمكن تفعيله من جديد."
   ],
   [
    "clientRecord.about.readOnly",
@@ -416,10 +416,10 @@
   ],
   [
    "recordField.delete.client.message",
-   "Asked before deleting a field about the client; the question also offers \"Turn off\", the lighter way.",
-   "What's already written stays on the record. To just pause it, turn the field off.",
-   "O que já foi escrito continua na ficha. Para só pausar, desligue o campo.",
-   "O que já foi escrito continua na ficha. Para só pausar, desligue o campo.",
+   "Asked before deleting a field about the client; the question also offers \"Switch off instead\" (recordTemplate.switchOff), the lighter way. The verb is the switch pair's (itemState.switchOff).",
+   "What's already written stays on the record. To just pause it, switch the field off.",
+   "O que já foi escrito continua na ficha. Para só pausar, desative o campo.",
+   "O que já foi escrito continua na ficha. Para só pausar, desative o campo.",
    "Lo que ya se escribió sigue en la ficha. Para solo pausarlo, desactiva el campo.",
    "Lo que ya se ha escrito sigue en la ficha. Para solo pausarlo, desactiva el campo.",
    "Ciò che è scritto resta nella scheda. Per metterlo in pausa, disattiva il campo.",
@@ -428,7 +428,7 @@
    "Yazılmış olanlar dosyada kalır. Yalnızca duraklatmak için alanı kapatın.",
    "Yang sudah ditulis tetap ada di berkas. Untuk menjeda saja, nonaktifkan kolomnya.",
    "जो लिखा जा चुका है, वह रिकॉर्ड में रहता है। सिर्फ़ रोकने के लिए फ़ील्ड बंद करें।",
-   "ما كُتب سابقًا يبقى في السجل. للإيقاف المؤقت فقط، يمكن إيقاف الحقل."
+   "ما كُتب سابقًا يبقى في السجل. للإيقاف المؤقت فقط، يمكن إلغاء تفعيل الحقل."
   ],
   [
    "recordField.error.save",
@@ -657,9 +657,9 @@
   [
    "recordField.services.none",
    "Same sheet, when every service is switched off: the field would show nowhere, so the sheet cannot be confirmed yet.",
-   "Keep at least one service on. To stop asking, turn the field off instead.",
-   "Deixe pelo menos um serviço ligado. Para parar de perguntar, desligue o campo.",
-   "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desligue o campo.",
+   "Keep at least one service on. To stop asking, switch the field off instead.",
+   "Deixe pelo menos um serviço ligado. Para parar de perguntar, desative o campo.",
+   "Deixe pelo menos um serviço ligado. Para deixar de perguntar, desative o campo.",
    "Deja al menos un servicio activo. Para dejar de preguntar, desactiva el campo.",
    "Deja al menos un servicio activo. Para dejar de preguntar, desactiva el campo.",
    "Lascia attivo almeno un servizio. Per non chiederlo più, disattiva il campo.",
@@ -668,7 +668,7 @@
    "En az bir hizmet açık kalmalı. Artık sorulmaması için alanı kapatın.",
    "Biarkan minimal satu layanan aktif. Untuk berhenti bertanya, nonaktifkan kolomnya.",
    "कम से कम एक सेवा चालू रखें। पूछना बंद करने के लिए फ़ील्ड बंद करें।",
-   "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إيقاف الحقل."
+   "يلزم إبقاء خدمة واحدة على الأقل مفعّلة. للتوقف عن السؤال، يمكن إلغاء تفعيل الحقل."
   ],
   [
    "rememberAlways.done",
@@ -961,9 +961,9 @@
   [
    "toast.recordField.off",
    "Toast after a field was switched off (it is not deleted).",
-   "Field turned off",
-   "Campo desligado",
-   "Campo desligado",
+   "Field switched off",
+   "Campo desativado",
+   "Campo desativado",
    "Campo desactivado",
    "Campo desactivado",
    "Campo disattivato",
@@ -972,14 +972,14 @@
    "Alan kapatıldı",
    "Kolom dinonaktifkan",
    "फ़ील्ड बंद किया गया",
-   "تم إيقاف الحقل"
+   "تم إلغاء تفعيل الحقل"
   ],
   [
    "toast.recordField.on",
    "Toast after a switched-off field was switched on again.",
-   "Field turned on",
-   "Campo ligado",
-   "Campo ligado",
+   "Field switched on",
+   "Campo ativado",
+   "Campo ativado",
    "Campo activado",
    "Campo activado",
    "Campo attivato",
@@ -988,7 +988,7 @@
    "Alan açıldı",
    "Kolom diaktifkan",
    "फ़ील्ड चालू किया गया",
-   "تم تشغيل الحقل"
+   "تم تفعيل الحقل"
   ],
   [
    "visitDetail.title.on",

@@ -34,8 +34,8 @@ enum RecordTemplateToast: CaseIterable {
         case .answersRestored:
             LocalizedStringResource("toast.recordTemplate.answersRestored", defaultValue: "Options are back")
         case .fieldAdded: LocalizedStringResource("toast.recordField.added", defaultValue: "Field added")
-        case .fieldOff: LocalizedStringResource("toast.recordField.off", defaultValue: "Field turned off")
-        case .fieldOn: LocalizedStringResource("toast.recordField.on", defaultValue: "Field turned on")
+        case .fieldOff: LocalizedStringResource("toast.recordField.off", defaultValue: "Field switched off")
+        case .fieldOn: LocalizedStringResource("toast.recordField.on", defaultValue: "Field switched on")
         case .fieldSaved: LocalizedStringResource("toast.recordTemplate.fieldSaved", defaultValue: "Field saved")
         case .fieldDeleted: LocalizedStringResource("toast.recordTemplate.fieldDeleted", defaultValue: "Field deleted")
         }
