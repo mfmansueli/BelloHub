@@ -55,7 +55,8 @@ struct ClientDeleteDataRow: View {
 
     private var dialogTitle: Text {
         Text(LocalizedStringResource(
-            "clientEdit.deleteData.dialogTitle", defaultValue: "Delete the data of \(BidiIsolate.wrap(firstName))?"
+            "clientEdit.deleteData.dialogTitle",
+            defaultValue: "Delete the data of \(BidiIsolate.wrap(firstName)) for good?"
         ).localized(in: locale))
     }
 

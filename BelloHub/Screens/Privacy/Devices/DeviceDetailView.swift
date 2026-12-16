@@ -77,8 +77,11 @@ struct DeviceDetailView: View {
     private var isThis: Bool { device.deviceId == devices.thisDeviceID }
 
     private var confirmTitle: String {
-        LocalizedStringResource("devices.remove.confirm.title", defaultValue: "Remove \(device.name)?")
-            .resolved(in: locale)
+        LocalizedStringResource(
+            "devices.remove.confirm.title",
+            defaultValue: "Remove \(device.name)? It erases its copy of your records when it next opens."
+        )
+        .resolved(in: locale)
     }
 
     private func remove() async {

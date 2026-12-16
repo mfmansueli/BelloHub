@@ -13100,91 +13100,91 @@
       }
     },
     "alerts.mailbox.checkin.delete.title" : {
-      "comment" : "Title of the dialog after 'Mark as handled' on a check-in not linked to a client (FT-10).",
+      "comment" : "Title of the dialog after 'Mark as handled' on a check-in not linked to a client (FT-10): \"for good\", since nothing keeps it (D365: what is lost goes in the title).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذا الرد؟"
+            "value" : "حذف هذا الرد نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Rückmeldung löschen?"
+            "value" : "Diese Rückmeldung endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this check-in?"
+            "value" : "Delete this check-in for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this check-in?"
+            "value" : "Delete this check-in for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar esta respuesta?"
+            "value" : "¿Eliminar para siempre esta respuesta?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este check-in?"
+            "value" : "¿Eliminar para siempre este check-in?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este check-in?"
+            "value" : "¿Eliminar para siempre este check-in?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ces nouvelles ?"
+            "value" : "Supprimer définitivement ces nouvelles ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह हालचाल हटाएँ?"
+            "value" : "यह हालचाल हमेशा के लिए हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus kabar ini?"
+            "value" : "Hapus kabar ini secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questo check-in?"
+            "value" : "Eliminare definitivamente questo check-in?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este check-in?"
+            "value" : "Excluir de vez este check-in?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar estas notícias?"
+            "value" : "Eliminar de vez estas notícias?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu durum bildirimi silinsin mi?"
+            "value" : "Bu durum bildirimi kalıcı olarak silinsin mi?"
           }
         }
       }
@@ -14720,181 +14720,181 @@
       }
     },
     "alerts.mailbox.dismiss.message" : {
-      "comment" : "Confirmation message: dismissing deletes the sealed form for good; the client would have to send it again.",
+      "comment" : "Confirmation message (the title says it is for good, D365): the client would have to send the form again. The pronoun agrees with the title's health-form word (pt formulário / questionário, es cuestionario, it questionario, fr questionnaire, de Fragebogen: masculine).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحذف نهائيًا، وسيحتاج العميل إلى إرسالها مرة أخرى."
+            "value" : "سيحتاج العميل إلى إرسالها مرة أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er wird endgültig gelöscht. Die Person müsste ihn erneut senden."
+            "value" : "Die Person müsste ihn erneut senden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's deleted for good. The client would have to send it again."
+            "value" : "The client would have to send it again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It's deleted for good. The client would have to send it again."
+            "value" : "The client would have to send it again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se elimina para siempre. El cliente tendría que enviarla de nuevo."
+            "value" : "El cliente tendría que enviarlo de nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se elimina para siempre. El cliente tendría que enviarla de nuevo."
+            "value" : "El cliente tendría que enviarlo de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se elimina para siempre. El cliente tendría que enviarla de nuevo."
+            "value" : "El cliente tendría que enviarlo de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle est supprimée définitivement. Le client devrait la renvoyer."
+            "value" : "Le client devrait le renvoyer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह हमेशा के लिए हट जाएगा। क्लाइंट को इसे फिर से भेजना होगा।"
+            "value" : "क्लाइंट को इसे फिर से भेजना होगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir dihapus permanen. Klien harus mengirimnya lagi."
+            "value" : "Klien harus mengirimnya lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene eliminata definitivamente. Il cliente dovrebbe inviarla di nuovo."
+            "value" : "Il cliente dovrebbe inviarlo di nuovo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela é excluída de vez. O cliente teria que enviá-la de novo."
+            "value" : "O cliente teria que enviá-lo de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É eliminada de vez. O cliente teria de a enviar novamente."
+            "value" : "O cliente teria de o enviar novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalıcı olarak silinir. Müşterinin formu yeniden göndermesi gerekir."
+            "value" : "Müşterinin formu yeniden göndermesi gerekir."
           }
         }
       }
     },
     "alerts.mailbox.dismiss.title" : {
-      "comment" : "Confirmation title before deleting a health form that matched no client (it is gone from the server too).",
+      "comment" : "Confirmation title before deleting a health form that matched no client (it is gone from the server too): \"for good\". D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذه الاستمارة الصحية؟"
+            "value" : "حذف هذه الاستمارة الصحية نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diesen Fragebogen löschen?"
+            "value" : "Diesen Fragebogen endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this health form?"
+            "value" : "Delete this health form for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this health form?"
+            "value" : "Delete this health form for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este cuestionario de salud?"
+            "value" : "¿Eliminar para siempre este cuestionario de salud?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este cuestionario de salud?"
+            "value" : "¿Eliminar para siempre este cuestionario de salud?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este cuestionario de salud?"
+            "value" : "¿Eliminar para siempre este cuestionario de salud?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ce questionnaire santé ?"
+            "value" : "Supprimer définitivement ce questionnaire santé ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह स्वास्थ्य फ़ॉर्म हटाएँ?"
+            "value" : "यह स्वास्थ्य फ़ॉर्म हमेशा के लिए हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus formulir kesehatan ini?"
+            "value" : "Hapus formulir kesehatan ini secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questo questionario salute?"
+            "value" : "Eliminare definitivamente questo questionario salute?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este formulário de saúde?"
+            "value" : "Excluir de vez este formulário de saúde?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar este questionário de saúde?"
+            "value" : "Eliminar de vez este questionário de saúde?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu sağlık formu silinsin mi?"
+            "value" : "Bu sağlık formu kalıcı olarak silinsin mi?"
           }
         }
       }
@@ -17018,7 +17018,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle rejoint le dossier quand la réservation arrive sur cet iPhone, ou tout de suite si vous choisissez le client."
+            "value" : "Il rejoint le dossier quand la réservation arrive sur cet iPhone, ou tout de suite si vous choisissez le client."
           }
         },
         "hi" : {
@@ -17036,13 +17036,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene aggiunta alla scheda cliente quando la prenotazione arriva su questo iPhone, o subito se scegli il cliente."
+            "value" : "Viene aggiunto alla scheda cliente quando la prenotazione arriva su questo iPhone, o subito se scegli il cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela entra na ficha quando o agendamento chegar a este iPhone, ou agora, se você escolher o cliente."
+            "value" : "Ele entra na ficha quando o agendamento chegar a este iPhone, ou agora, se você escolher o cliente."
           }
         },
         "pt-PT" : {
@@ -17108,7 +17108,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle rejoint le dossier quand la réservation arrive sur cet iPhone."
+            "value" : "Il rejoint le dossier quand la réservation arrive sur cet iPhone."
           }
         },
         "hi" : {
@@ -17126,13 +17126,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene aggiunta alla scheda cliente quando la prenotazione arriva su questo iPhone."
+            "value" : "Viene aggiunto alla scheda cliente quando la prenotazione arriva su questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela entra na ficha quando o agendamento chegar a este iPhone."
+            "value" : "Ele entra na ficha quando o agendamento chegar a este iPhone."
           }
         },
         "pt-PT" : {
@@ -72656,181 +72656,181 @@
       }
     },
     "clientEdit.deleteData.dialogMessage" : {
-      "comment" : "Confirmation message before deleting a client's data. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
+      "comment" : "Confirmation message before deleting a client's data; the title says it is for good (D365), so the message no longer repeats it. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحذف الزيارات والسجلات والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone ومن iCloud الخاص بك، وينسى خادم الحجز هذا الشخص أيضًا. لا يمكن التراجع عن ذلك. يُرجى تصدير البيانات أولًا إذا طُلبت نسخة."
+            "value" : "تُحذف الزيارات والسجلات والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone ومن iCloud الخاص بك، وينسى خادم الحجز هذا الشخص أيضًا. يُرجى تصدير البيانات أولًا إذا طُلبت نسخة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besuche, Einträge, Fotos, Anamnesebögen und Notizen werden von diesem iPhone und aus deiner iCloud gelöscht, und auch der Buchungsserver vergisst diese Person. Das lässt sich nicht rückgängig machen. Exportiere vorher, wenn eine Kopie gewünscht wurde."
+            "value" : "Besuche, Einträge, Fotos, Anamnesebögen und Notizen werden von diesem iPhone und aus deiner iCloud gelöscht, und auch der Buchungsserver vergisst diese Person. Exportiere vorher, wenn eine Kopie gewünscht wurde."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
+            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. Export first if a copy was asked for."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
+            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. Export first if a copy was asked for."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te han pedido una copia."
+            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. Exporta antes si te han pedido una copia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
+            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. Exporta antes si te pidieron una copia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
+            "value" : "Visitas, registros, fotos, cuestionarios de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. Exporta antes si te pidieron una copia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visites, fiches de soin, photos, questionnaires santé et notes sont effacés de cet iPhone et de votre iCloud, et le serveur de réservation oublie aussi cette personne. C’est définitif. Exportez d’abord si une copie a été demandée."
+            "value" : "Visites, fiches de soin, photos, questionnaires santé et notes sont effacés de cet iPhone et de votre iCloud, et le serveur de réservation oublie aussi cette personne. Exportez d’abord si une copie a été demandée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone और आपके iCloud से हट जाएँगे, और बुकिंग सर्वर भी इस व्यक्ति को भूल जाएगा। इसे वापस नहीं किया जा सकता। अगर कॉपी माँगी गई है तो पहले एक्सपोर्ट करें।"
+            "value" : "विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone और आपके iCloud से हट जाएँगे, और बुकिंग सर्वर भी इस व्यक्ति को भूल जाएगा। अगर कॉपी माँगी गई है तो पहले एक्सपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan, catatan, foto, formulir kesehatan, dan catatan pribadi dihapus dari iPhone ini dan iCloud kamu, dan server pemesanan juga melupakan orang ini. Tindakan ini tidak bisa dibatalkan. Ekspor dulu jika diminta salinan."
+            "value" : "Kunjungan, catatan, foto, formulir kesehatan, dan catatan pribadi dihapus dari iPhone ini dan iCloud kamu, dan server pemesanan juga melupakan orang ini. Ekspor dulu jika diminta salinan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visite, schede trattamento, foto, questionari salute e note vengono cancellate da questo iPhone e dal tuo iCloud, e anche il server delle prenotazioni dimentica questa persona. Non si può annullare. Esporta prima se ti è stata chiesta una copia."
+            "value" : "Visite, schede trattamento, foto, questionari salute e note vengono cancellate da questo iPhone e dal tuo iCloud, e anche il server delle prenotazioni dimentica questa persona. Esporta prima se ti è stata chiesta una copia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimentos, registros, fotos, formulários de saúde e anotações são apagados deste iPhone e do seu iCloud, e o servidor de agendamento também esquece essa pessoa. Não dá para desfazer. Exporte antes se pediram uma cópia."
+            "value" : "Atendimentos, registros, fotos, formulários de saúde e anotações são apagados deste iPhone e do seu iCloud, e o servidor de agendamento também esquece essa pessoa. Exporte antes se pediram uma cópia."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimentos, registos, fotografias, questionários de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
+            "value" : "Atendimentos, registos, fotografias, questionários de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Exporte primeiro se foi pedida uma cópia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaretler, kayıtlar, fotoğraflar, sağlık formları ve notlar bu iPhone’dan ve iCloud’unuzdan silinir; randevu sunucusu da bu kişiyi unutur. Bu işlem geri alınamaz. Kopya istendiyse önce dışa aktarın."
+            "value" : "Ziyaretler, kayıtlar, fotoğraflar, sağlık formları ve notlar bu iPhone’dan ve iCloud’unuzdan silinir; randevu sunucusu da bu kişiyi unutur. Kopya istendiyse önce dışa aktarın."
           }
         }
       }
     },
     "clientEdit.deleteData.dialogTitle" : {
-      "comment" : "Confirmation title: %@ is the client's first name.",
+      "comment" : "Confirmation title: %@ is the client's first name. \"For good\": it cannot be undone. D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف بيانات %@؟"
+            "value" : "حذف بيانات %@ نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Daten von %@ löschen?"
+            "value" : "Daten von %@ endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete the data of %@?"
+            "value" : "Delete the data of %@ for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete the data of %@?"
+            "value" : "Delete the data of %@ for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar los datos de %@?"
+            "value" : "¿Eliminar para siempre los datos de %@?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar los datos de %@?"
+            "value" : "¿Eliminar para siempre los datos de %@?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar los datos de %@?"
+            "value" : "¿Eliminar para siempre los datos de %@?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer les données de %@ ?"
+            "value" : "Supprimer définitivement les données de %@ ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का डेटा हटाएँ?"
+            "value" : "%@ का डेटा हमेशा के लिए हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus data %@?"
+            "value" : "Hapus data %@ secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare i dati di %@?"
+            "value" : "Eliminare definitivamente i dati di %@?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir os dados de %@?"
+            "value" : "Excluir de vez os dados de %@?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar os dados de %@?"
+            "value" : "Eliminar definitivamente os dados de %@?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ verilerini silinsin mi?"
+            "value" : "%@ adlı kişinin verileri kalıcı olarak silinsin mi?"
           }
         }
       }
@@ -80588,181 +80588,181 @@
       }
     },
     "clientMerge.confirmMessage" : {
-      "comment" : "Merge sheet: message of the confirmation dialog. %1$@ is the full name of the profile that is removed, %2$@ the full name of the one that is kept.",
+      "comment" : "Merge sheet: message of the confirmation dialog (the title says it cannot be undone, D365). %1$@ is the full name of the profile that is removed, %2$@ the full name of the one that is kept.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنتقل السجلات والصور والملاحظات من %1$@ إلى %2$@. تتم إزالة ذلك الملف. لا يمكن التراجع عن هذا."
+            "value" : "تنتقل السجلات والصور والملاحظات من %1$@ إلى %2$@، وتتم إزالة ذلك الملف."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten, Fotos und Notizen von %1$@ gehen an %2$@. Dieses Profil wird entfernt. Das lässt sich nicht rückgängig machen."
+            "value" : "Akten, Fotos und Notizen von %1$@ gehen an %2$@, und dieses Profil wird entfernt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records, photos and notes of %1$@ move to %2$@. That profile is removed. This cannot be undone."
+            "value" : "Records, photos and notes of %1$@ move to %2$@, and that profile is removed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records, photos and notes of %1$@ move to %2$@. That profile is removed. This cannot be undone."
+            "value" : "Records, photos and notes of %1$@ move to %2$@, and that profile is removed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@. Ese perfil se elimina. No se puede deshacer."
+            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@, y ese perfil se elimina."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@. Ese perfil se elimina. No se puede deshacer."
+            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@, y ese perfil se elimina."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@. Ese perfil se elimina. No se puede deshacer."
+            "value" : "Las fichas, fotos y notas de %1$@ pasan a %2$@, y ese perfil se elimina."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les fiches, photos et notes de %1$@ sont transférées à %2$@. Ce profil est supprimé. Cette action est irréversible."
+            "value" : "Les fiches, photos et notes de %1$@ sont transférées à %2$@, et ce profil est supprimé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ के रिकॉर्ड, फ़ोटो और नोट %2$@ के पास चले जाएँगे। वह प्रोफ़ाइल हटा दी जाएगी। इसे वापस नहीं किया जा सकता।"
+            "value" : "%1$@ के रिकॉर्ड, फ़ोटो और नोट %2$@ के पास चले जाएँगे और वह प्रोफ़ाइल हटा दी जाएगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan, foto, dan catatan pribadi milik %1$@ pindah ke %2$@. Profil itu dihapus. Tindakan ini tidak dapat dibatalkan."
+            "value" : "Catatan, foto, dan catatan pribadi milik %1$@ pindah ke %2$@, dan profil itu dihapus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede, foto e note di %1$@ passano a %2$@. Quel profilo viene rimosso. Non si può annullare."
+            "value" : "Schede, foto e note di %1$@ passano a %2$@ e quel profilo viene rimosso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registros, fotos e anotações de %1$@ passam para %2$@. Esse perfil é removido. Não é possível desfazer."
+            "value" : "Registros, fotos e anotações de %1$@ passam para %2$@, e esse perfil é removido."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas, fotografias e notas de %1$@ passam para %2$@. Esse perfil é removido. Não é possível anular."
+            "value" : "As fichas, fotografias e notas de %1$@ passam para %2$@, e esse perfil é removido."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ profilindeki kayıtlar, fotoğraflar ve notlar %2$@ profiline taşınır. O profil kaldırılır. Bu işlem geri alınamaz."
+            "value" : "%1$@ profilindeki kayıtlar, fotoğraflar ve notlar %2$@ profiline taşınır ve o profil kaldırılır."
           }
         }
       }
     },
     "clientMerge.confirmTitle" : {
-      "comment" : "Merge sheet: title of the confirmation dialog.",
+      "comment" : "Merge sheet: title of the confirmation dialog; it cannot be undone. D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "دمج هذين الملفين؟"
+            "value" : "دمج هذين الملفين؟ لا يمكن التراجع عن هذا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Profile zusammenführen?"
+            "value" : "Diese Profile zusammenführen? Das lässt sich nicht rückgängig machen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merge these profiles?"
+            "value" : "Merge these profiles? This cannot be undone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merge these profiles?"
+            "value" : "Merge these profiles? This cannot be undone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Combinar estos perfiles?"
+            "value" : "¿Combinar estos perfiles? No se puede deshacer."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Combinar estos perfiles?"
+            "value" : "¿Combinar estos perfiles? No se puede deshacer."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Combinar estos perfiles?"
+            "value" : "¿Combinar estos perfiles? No se puede deshacer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fusionner ces profils ?"
+            "value" : "Fusionner ces profils ? Cette action est irréversible."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इन प्रोफ़ाइल को मिलाएँ?"
+            "value" : "इन प्रोफ़ाइल को मिलाएँ? इसे वापस नहीं किया जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gabungkan profil ini?"
+            "value" : "Gabungkan profil ini? Tindakan ini tidak bisa dibatalkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unire questi profili?"
+            "value" : "Unire questi profili? Non si può annullare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mesclar estes perfis?"
+            "value" : "Mesclar estes perfis? Não é possível desfazer."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Juntar estes perfis?"
+            "value" : "Juntar estes perfis? Não é possível anular."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu profiller birleştirilsin mi?"
+            "value" : "Bu profiller birleştirilsin mi? Bu işlem geri alınamaz."
           }
         }
       }
@@ -85448,91 +85448,91 @@
       }
     },
     "clientMode.handBack.ask.title" : {
-      "comment" : "Client mode: confirmation when \"Hand back\" is tapped before the end.",
+      "comment" : "Client mode: confirmation when \"Hand back\" is tapped before the end: the question, then that nothing filled in so far is saved (D365; the message clientMode.handBack.ask.message says it again with the client's name). No name here: the title takes no argument.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإرجاع الآن؟"
+            "value" : "الإرجاع الآن؟ لن يُحفَظ ما مُلئ حتى الآن."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jetzt zurückgeben?"
+            "value" : "Jetzt zurückgeben? Was bisher ausgefüllt wurde, wird nicht gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hand back now?"
+            "value" : "Hand back now? What's filled in so far won't be saved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hand back now?"
+            "value" : "Hand back now? What's filled in so far won't be saved."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora?"
+            "value" : "¿Devolver ahora? Lo que se ha rellenado hasta ahora no se guardará."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora?"
+            "value" : "¿Devolver ahora? Lo que se llenó hasta ahora no se guardará."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Devolver ahora?"
+            "value" : "¿Devolver ahora? Lo que se llenó hasta ahora no se guardará."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rendre maintenant ?"
+            "value" : "Rendre maintenant ? Ce qui a été rempli jusqu’ici ne sera pas enregistré."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी वापस दें?"
+            "value" : "अभी वापस दें? अब तक जो भरा गया है, वह सहेजा नहीं जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kembalikan sekarang?"
+            "value" : "Kembalikan sekarang? Yang sudah diisi sejauh ini tidak disimpan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restituire ora?"
+            "value" : "Restituire ora? Quello che è stato compilato finora non viene salvato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Devolver agora?"
+            "value" : "Devolver agora? O que foi preenchido até aqui não será salvo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Devolver agora?"
+            "value" : "Devolver agora? O que foi preenchido até aqui não fica guardado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şimdi geri verilsin mi?"
+            "value" : "Şimdi geri verilsin mi? Şimdiye kadar doldurulanlar kaydedilmez."
           }
         }
       }
@@ -137342,181 +137342,181 @@
       }
     },
     "deviceAccess.newKey.confirm.message" : {
-      "comment" : "K23, under the title.",
+      "comment" : "K23, under the title (which says only the old key opens her records, D365).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى سجلاتك مختومة في iCloud الخاص بك دون حذف، ولا يفتحها إلا المفتاح القديم. ويُستخدم المفتاح الجديد لكل ما هو جديد."
+            "value" : "تبقى مختومة في iCloud الخاص بك دون حذف. ويُستخدم المفتاح الجديد لكل ما هو جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Akten bleiben versiegelt in deiner iCloud, nicht gelöscht, und nur der alte Schlüssel öffnet sie. Alles Neue nutzt den neuen Schlüssel."
+            "value" : "Sie bleiben versiegelt in deiner iCloud, nicht gelöscht. Alles Neue nutzt den neuen Schlüssel."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your records stay sealed in your iCloud, not deleted, and only the old key opens them. Everything new uses the new key."
+            "value" : "They stay sealed in your iCloud, not deleted. Everything new uses the new key."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records stay sealed in your iCloud, not deleted, and only the old key opens them. Everything new uses the new key."
+            "value" : "They stay sealed in your iCloud, not deleted. Everything new uses the new key."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas siguen selladas en tu iCloud, sin eliminarse, y solo la clave anterior las abre. Todo lo nuevo usa la clave nueva."
+            "value" : "Siguen selladas en tu iCloud, sin eliminarse. Todo lo nuevo usa la clave nueva."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas siguen selladas en tu iCloud, sin eliminarse, y solo la llave anterior las abre. Todo lo nuevo usa la llave nueva."
+            "value" : "Siguen selladas en tu iCloud, sin eliminarse. Todo lo nuevo usa la llave nueva."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas siguen selladas en tu iCloud, sin eliminarse, y solo la llave anterior las abre. Todo lo nuevo usa la llave nueva."
+            "value" : "Siguen selladas en tu iCloud, sin eliminarse. Todo lo nuevo usa la llave nueva."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos dossiers restent scellés dans votre iCloud, sans être supprimés, et seule l’ancienne clé les ouvre. Tout ce qui est nouveau utilise la nouvelle clé."
+            "value" : "Ils restent scellés dans votre iCloud, sans être supprimés. Tout ce qui est nouveau utilise la nouvelle clé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड आपके iCloud में सील रहते हैं, हटाए नहीं जाते, और उन्हें सिर्फ़ पुरानी कुंजी खोलती है। हर नई चीज़ नई कुंजी इस्तेमाल करती है।"
+            "value" : "वे आपके iCloud में सील रहते हैं, हटाए नहीं जाते। हर नई चीज़ नई कुंजी इस्तेमाल करती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Berkas klienmu tetap tersegel di iCloud-mu, tidak dihapus, dan hanya kunci lama yang bisa membukanya. Semua yang baru memakai kunci baru."
+            "value" : "Berkas itu tetap tersegel di iCloud-mu, tidak dihapus. Semua yang baru memakai kunci baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue schede restano sigillate nel tuo iCloud, non eliminate, e solo la vecchia chiave le apre. Tutto ciò che è nuovo usa la nuova chiave."
+            "value" : "Restano sigillate nel tuo iCloud, non eliminate. Tutto ciò che è nuovo usa la nuova chiave."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas fichas continuam seladas no seu iCloud, sem ser excluídas, e só a chave antiga as abre. Tudo o que for novo usa a chave nova."
+            "value" : "Elas continuam seladas no seu iCloud, sem ser excluídas. Tudo o que for novo usa a chave nova."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As suas fichas continuam seladas no seu iCloud, sem serem eliminadas, e só a chave antiga as abre. Tudo o que for novo usa a chave nova."
+            "value" : "Continuam seladas no seu iCloud, sem serem eliminadas. Tudo o que for novo usa a chave nova."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri dosyalarınız silinmeden iCloud’unuzda mühürlü kalır ve onları yalnızca eski anahtar açar. Yeni her şey yeni anahtarı kullanır."
+            "value" : "Dosyalar silinmeden iCloud’unuzda mühürlü kalır. Yeni her şey yeni anahtarı kullanır."
           }
         }
       }
     },
     "deviceAccess.newKey.confirm.title" : {
-      "comment" : "K23, the one confirmation on the path (adjusts today's locked.keyMismatch.confirm).",
+      "comment" : "K23, the one confirmation on the path (adjusts today's locked.keyMismatch.confirm): the question, then that only the old key opens her records (D365: what she must know goes in the title).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "البدء بمفتاح جديد؟"
+            "value" : "البدء بمفتاح جديد؟ لا يفتح سجلاتك إلا المفتاح القديم."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit neuem Schlüssel beginnen?"
+            "value" : "Mit neuem Schlüssel beginnen? Nur der alte Schlüssel öffnet deine Akten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start with a new key?"
+            "value" : "Start with a new key? Only the old key opens your records."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with a new key?"
+            "value" : "Start with a new key? Only the old key opens your records."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Empezar con una clave nueva?"
+            "value" : "¿Empezar con una clave nueva? Solo la clave anterior abre tus fichas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Empezar con una llave nueva?"
+            "value" : "¿Empezar con una llave nueva? Solo la llave anterior abre tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Empezar con una llave nueva?"
+            "value" : "¿Empezar con una llave nueva? Solo la llave anterior abre tus fichas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Repartir avec une nouvelle clé ?"
+            "value" : "Repartir avec une nouvelle clé ? Seule l’ancienne clé ouvre vos dossiers."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई कुंजी से शुरू करें?"
+            "value" : "नई कुंजी से शुरू करें? आपके रिकॉर्ड सिर्फ़ पुरानी कुंजी से खुलते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mulai dengan kunci baru?"
+            "value" : "Mulai dengan kunci baru? Hanya kunci lama yang bisa membuka berkas klienmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iniziare con una nuova chiave?"
+            "value" : "Iniziare con una nuova chiave? Solo la vecchia chiave apre le tue schede."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar com uma chave nova?"
+            "value" : "Começar com uma chave nova? Só a chave antiga abre suas fichas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar com uma chave nova?"
+            "value" : "Começar com uma chave nova? Só a chave antiga abre as suas fichas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni anahtarla başlansın mı?"
+            "value" : "Yeni anahtarla başlansın mı? Müşteri dosyalarınızı yalnızca eski anahtar açar."
           }
         }
       }
@@ -142382,181 +142382,181 @@
       }
     },
     "devices.remove.confirm.message" : {
-      "comment" : "K18 (D342: the owner's words: signed out, no notices, erases its copy of the records when it next opens).",
+      "comment" : "K18 (D342: the owner's words: signed out, no notices, erases its copy of the records when it next opens; the erasing is in the title, D365).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُسجَّل خروجه ولا تصله إشعارات بعد الآن، ويمسح نسخته من سجلاتك عند فتحه في المرة القادمة. ولا يتغير شيء على هذا الـ iPhone أو في iCloud الخاص بك."
+            "value" : "يُسجَّل خروجه ولا تصله إشعارات بعد الآن. ولا يتغير شيء على هذا الـ iPhone أو في iCloud الخاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Gerät wird abgemeldet, bekommt keine Mitteilungen mehr und löscht seine Kopie deiner Akten, sobald es das nächste Mal geöffnet wird. Auf diesem iPhone und in deiner iCloud ändert sich nichts."
+            "value" : "Das Gerät wird abgemeldet und bekommt keine Mitteilungen mehr. Auf diesem iPhone und in deiner iCloud ändert sich nichts."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's signed out, gets no more notifications, and erases its copy of your records when it next opens. Nothing changes on this iPhone or in your iCloud."
+            "value" : "It's signed out and gets no more notifications. Nothing changes on this iPhone or in your iCloud."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It's signed out, gets no more notifications, and erases its copy of your records when it next opens. Nothing changes on this iPhone or in your iCloud."
+            "value" : "It's signed out and gets no more notifications. Nothing changes on this iPhone or in your iCloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se cierra su sesión, deja de recibir notificaciones y borra su copia de tus fichas la próxima vez que se abra. Nada cambia en este iPhone ni en tu iCloud."
+            "value" : "Se cierra su sesión y deja de recibir notificaciones. Nada cambia en este iPhone ni en tu iCloud."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se cierra su sesión, deja de recibir notificaciones y borra su copia de tus fichas la próxima vez que se abra. Nada cambia en este iPhone ni en tu iCloud."
+            "value" : "Se cierra su sesión y deja de recibir notificaciones. Nada cambia en este iPhone ni en tu iCloud."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se cierra su sesión, deja de recibir notificaciones y borra su copia de tus fichas la próxima vez que se abra. Nada cambia en este iPhone ni en tu iCloud."
+            "value" : "Se cierra su sesión y deja de recibir notificaciones. Nada cambia en este iPhone ni en tu iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il est déconnecté, ne reçoit plus de notifications et efface sa copie de vos dossiers à sa prochaine ouverture. Rien ne change sur cet iPhone ni dans votre iCloud."
+            "value" : "Il est déconnecté et ne reçoit plus de notifications. Rien ne change sur cet iPhone ni dans votre iCloud."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसका साइन आउट हो जाता है, उसे सूचनाएँ नहीं मिलतीं, और अगली बार खुलने पर वह आपके रिकॉर्ड की अपनी कॉपी मिटा देता है। इस iPhone और आपके iCloud में कुछ नहीं बदलता।"
+            "value" : "उसका साइन आउट हो जाता है और उसे सूचनाएँ नहीं मिलतीं। इस iPhone और आपके iCloud में कुछ नहीं बदलता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perangkat itu dikeluarkan dari akun, tidak menerima notifikasi lagi, dan menghapus salinan berkas klienmu saat dibuka berikutnya. Tidak ada yang berubah di iPhone ini atau di iCloud-mu."
+            "value" : "Perangkat itu dikeluarkan dari akun dan tidak menerima notifikasi lagi. Tidak ada yang berubah di iPhone ini atau di iCloud-mu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Viene disconnesso, non riceve più notifiche e cancella la sua copia delle tue schede alla prossima apertura. Su questo iPhone e nel tuo iCloud non cambia nulla."
+            "value" : "Viene disconnesso e non riceve più notifiche. Su questo iPhone e nel tuo iCloud non cambia nulla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele sai da sua conta, para de receber notificações e apaga a cópia das suas fichas na próxima vez que abrir. Nada muda neste iPhone nem no seu iCloud."
+            "value" : "Ele sai da sua conta e para de receber notificações. Nada muda neste iPhone nem no seu iCloud."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sessão dele é terminada, deixa de receber notificações e apaga a cópia das suas fichas da próxima vez que abrir. Nada muda neste iPhone nem no seu iCloud."
+            "value" : "A sessão dele é terminada e deixa de receber notificações. Nada muda neste iPhone nem no seu iCloud."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oturumu kapatılır, artık bildirim almaz ve bir sonraki açılışında müşteri dosyalarınızın kopyasını siler. Bu iPhone’da ve iCloud’unuzda hiçbir şey değişmez."
+            "value" : "Oturumu kapatılır ve artık bildirim almaz. Bu iPhone’da ve iCloud’unuzda hiçbir şey değişmez."
           }
         }
       }
     },
     "devices.remove.confirm.title" : {
-      "comment" : "K18, native confirmation title; %@ is the model name.",
+      "comment" : "K18, native confirmation title; %@ is the model name. The question, then that the device erases its copy of her records when it next opens (D342's words; D365: what is lost goes in the title, iOS draws the message in a grey under 4.5:1).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إزالة %@؟"
+            "value" : "إزالة %@؟ سيمسح نسخته من سجلاتك عند فتحه في المرة القادمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ entfernen?"
+            "value" : "%@ entfernen? Beim nächsten Öffnen löscht es seine Kopie deiner Akten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove %@?"
+            "value" : "Remove %@? It erases its copy of your records when it next opens."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remove %@?"
+            "value" : "Remove %@? It erases its copy of your records when it next opens."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Quitar el %@?"
+            "value" : "¿Quitar el %@? Borra su copia de tus fichas la próxima vez que se abra."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Quitar el %@?"
+            "value" : "¿Quitar el %@? Borra su copia de tus fichas la próxima vez que se abra."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Quitar el %@?"
+            "value" : "¿Quitar el %@? Borra su copia de tus fichas la próxima vez que se abra."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retirer %@ ?"
+            "value" : "Retirer %@ ? Il efface sa copie de vos dossiers à sa prochaine ouverture."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ हटाएँ?"
+            "value" : "%@ हटाएँ? अगली बार खुलने पर वह आपके रिकॉर्ड की अपनी कॉपी मिटा देगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keluarkan %@?"
+            "value" : "Keluarkan %@? Perangkat itu menghapus salinan berkas klienmu saat dibuka berikutnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rimuovere %@?"
+            "value" : "Rimuovere %@? Cancella la sua copia delle tue schede alla prossima apertura."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remover o %@?"
+            "value" : "Remover o %@? Ele apaga a cópia das suas fichas na próxima vez que abrir."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remover o %@?"
+            "value" : "Remover o %@? Apaga a cópia das suas fichas da próxima vez que abrir."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ kaldırılsın mı?"
+            "value" : "%@ kaldırılsın mı? Bir sonraki açılışında müşteri dosyalarınızın kopyasını siler."
           }
         }
       }
@@ -181550,91 +181550,91 @@
       }
     },
     "formIndicator.delete.confirm" : {
-      "comment" : "Confirmation title",
+      "comment" : "Confirmation title: the indicator and the answer values it holds are deleted (what is lost goes in the title, D365; the message formIndicator.delete.message repeats it).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذا المؤشر؟"
+            "value" : "حذف هذا المؤشر وقيم الإجابات الخاصة به؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Kennzahl löschen?"
+            "value" : "Diese Kennzahl und die Werte der Antworten löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this indicator?"
+            "value" : "Delete this indicator and its answer values?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this indicator?"
+            "value" : "Delete this indicator and its answer values?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este indicador?"
+            "value" : "¿Eliminar este indicador y los valores de sus respuestas?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este indicador?"
+            "value" : "¿Eliminar este indicador y los valores de sus respuestas?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este indicador?"
+            "value" : "¿Eliminar este indicador y los valores de sus respuestas?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer cet indicateur ?"
+            "value" : "Supprimer cet indicateur et les valeurs de ses réponses ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह इंडिकेटर हटाएँ?"
+            "value" : "यह इंडिकेटर और इसके जवाबों के अंक हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus indikator ini?"
+            "value" : "Hapus indikator ini beserta nilai jawabannya?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questo indicatore?"
+            "value" : "Eliminare questo indicatore e i valori delle sue risposte?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este indicador?"
+            "value" : "Excluir este indicador e os valores das respostas?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar este indicador?"
+            "value" : "Eliminar este indicador e os valores das respostas?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu gösterge silinsin mi?"
+            "value" : "Bu gösterge ve yanıtlardaki değerleri silinsin mi?"
           }
         }
       }
@@ -221624,181 +221624,181 @@
       }
     },
     "forms.delete.message" : {
-      "comment" : "Message of the question before deleting a form that was never sent: no client answered it, and it cannot come back.",
+      "comment" : "Message of the question before deleting a form that was never sent: no client answered it (the title says it is for good, D365).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُرسَل من قبل. لا يمكن التراجع عن ذلك."
+            "value" : "لم يُرسَل من قبل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es wurde nie gesendet. Das lässt sich nicht rückgängig machen."
+            "value" : "Es wurde nie gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It was never sent. This cannot be undone."
+            "value" : "It was never sent."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It was never sent. This cannot be undone."
+            "value" : "It was never sent."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se ha enviado. No se puede deshacer."
+            "value" : "Nunca se ha enviado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se envió. No se puede deshacer."
+            "value" : "Nunca se envió."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se envió. No se puede deshacer."
+            "value" : "Nunca se envió."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il n’a jamais été envoyé. Cette action est irréversible."
+            "value" : "Il n’a jamais été envoyé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह कभी भेजा नहीं गया। इसे पहले जैसा नहीं किया जा सकता।"
+            "value" : "यह कभी भेजा नहीं गया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir ini belum pernah dikirim. Tindakan ini tidak bisa dibatalkan."
+            "value" : "Formulir ini belum pernah dikirim."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è mai stato inviato. Non si può annullare."
+            "value" : "Non è mai stato inviato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele nunca foi enviado. Não dá para desfazer."
+            "value" : "Ele nunca foi enviado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca foi enviado. Não é possível anular."
+            "value" : "Nunca foi enviado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiç gönderilmedi. Bu işlem geri alınamaz."
+            "value" : "Hiç gönderilmedi."
           }
         }
       }
     },
     "forms.delete.title" : {
-      "comment" : "Title of the question before deleting one of her forms that was never sent to a client.",
+      "comment" : "Title of the question before deleting one of her forms that was never sent to a client: \"for good\", it cannot come back. D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذا النموذج؟"
+            "value" : "حذف هذا النموذج نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieses Formular löschen?"
+            "value" : "Dieses Formular endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this form?"
+            "value" : "Delete this form for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this form?"
+            "value" : "Delete this form for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este formulario?"
+            "value" : "¿Eliminar para siempre este formulario?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este formulario?"
+            "value" : "¿Eliminar para siempre este formulario?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este formulario?"
+            "value" : "¿Eliminar para siempre este formulario?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ce formulaire ?"
+            "value" : "Supprimer définitivement ce formulaire ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह फ़ॉर्म हटाएँ?"
+            "value" : "यह फ़ॉर्म हमेशा के लिए हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus formulir ini?"
+            "value" : "Hapus formulir ini secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questo modulo?"
+            "value" : "Eliminare definitivamente questo modulo?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este formulário?"
+            "value" : "Excluir de vez este formulário?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar este formulário?"
+            "value" : "Eliminar de vez este formulário?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu form silinsin mi?"
+            "value" : "Bu form kalıcı olarak silinsin mi?"
           }
         }
       }
@@ -306584,181 +306584,181 @@
       }
     },
     "otherWorkspace.erase.confirmMessage" : {
-      "comment" : "Other workspace screen: confirmation message before erasing. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
+      "comment" : "Other workspace screen: confirmation message before erasing; the title says it is for good (D365). (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحذف عملاؤها وسجلاتها وصورها نهائيًا من هذا الـ iPhone ومن حساب iCloud المسجَّل عليه. ولا يمكن تصديرها بحساب Apple هذا."
+            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا الـ iPhone ومن حساب iCloud المسجَّل عليه. ولا يمكن تصديرها بحساب Apple هذا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seine Kundschaft, Akten und Fotos werden endgültig von diesem iPhone und aus der iCloud gelöscht, bei der es angemeldet ist. Mit diesem Apple Account lassen sie sich nicht exportieren."
+            "value" : "Seine Kundschaft, Akten und Fotos werden von diesem iPhone und aus der iCloud gelöscht, bei der es angemeldet ist. Mit diesem Apple Account lassen sie sich nicht exportieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its clients, records and photos are deleted for good from this iPhone and from the iCloud it's signed in to. You can't export them while signed in with this Apple Account."
+            "value" : "Its clients, records and photos are deleted from this iPhone and from the iCloud it's signed in to. You can't export them while signed in with this Apple Account."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its clients, records and photos are deleted for good from this iPhone and from the iCloud it's signed in to. You can't export them while signed in with this Apple Account."
+            "value" : "Its clients, records and photos are deleted from this iPhone and from the iCloud it's signed in to. You can't export them while signed in with this Apple Account."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, fichas y fotos se eliminan para siempre de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
+            "value" : "Sus clientes, fichas y fotos se eliminan de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, fichas y fotos se eliminan para siempre de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
+            "value" : "Sus clientes, fichas y fotos se eliminan de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, fichas y fotos se eliminan para siempre de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
+            "value" : "Sus clientes, fichas y fotos se eliminan de este iPhone y del iCloud con el que tiene la sesión iniciada. Con esta Cuenta de Apple no se pueden exportar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ses clients, dossiers et photos sont supprimés définitivement de cet iPhone et de l’iCloud auquel il est connecté. Avec ce compte Apple, ils ne peuvent pas être exportés."
+            "value" : "Ses clients, dossiers et photos sont supprimés de cet iPhone et de l’iCloud auquel il est connecté. Avec ce compte Apple, ils ne peuvent pas être exportés."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से और इससे जुड़े iCloud से हमेशा के लिए मिट जाते हैं। इस Apple खाते से उन्हें एक्सपोर्ट नहीं किया जा सकता।"
+            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से और इससे जुड़े iCloud से मिट जाते हैं। इस Apple खाते से उन्हें एक्सपोर्ट नहीं किया जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien, berkas, dan foto di ruang kerja itu dihapus selamanya dari iPhone ini dan dari iCloud yang terhubung dengannya. Dengan Akun Apple ini, semuanya tidak bisa diekspor."
+            "value" : "Klien, berkas, dan foto di ruang kerja itu dihapus dari iPhone ini dan dari iCloud yang terhubung dengannya. Dengan Akun Apple ini, semuanya tidak bisa diekspor."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I suoi clienti, le schede e le foto vengono eliminati per sempre da questo iPhone e dall’iCloud a cui è collegato. Con questo Account Apple non si possono esportare."
+            "value" : "I suoi clienti, le schede e le foto vengono eliminati da questo iPhone e dall’iCloud a cui è collegato. Con questo Account Apple non si possono esportare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados para sempre deste iPhone e do iCloud conectado a ele. Com esta Conta Apple, não é possível exportá-los."
+            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone e do iCloud conectado a ele. Com esta Conta Apple, não é possível exportá-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, as fichas e as fotografias desse espaço são eliminados para sempre deste iPhone e do iCloud com sessão iniciada nele. Com esta Conta Apple, não podem ser exportados."
+            "value" : "Os clientes, as fichas e as fotografias desse espaço são eliminados deste iPhone e do iCloud com sessão iniciada nele. Com esta Conta Apple, não podem ser exportados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu çalışma alanının müşterileri, dosyaları ve fotoğrafları bu iPhone’dan ve bağlı olduğu iCloud’dan kalıcı olarak silinir. Bu Apple Hesabıyla dışa aktarılamazlar."
+            "value" : "Bu çalışma alanının müşterileri, dosyaları ve fotoğrafları bu iPhone’dan ve bağlı olduğu iCloud’dan silinir. Bu Apple Hesabıyla dışa aktarılamazlar."
           }
         }
       }
     },
     "otherWorkspace.erase.confirmTitle" : {
-      "comment" : "Other workspace screen: confirmation title before erasing.",
+      "comment" : "Other workspace screen: confirmation title before erasing; \"for good\": it cannot come back. D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مسح مساحة العمل الأخرى؟"
+            "value" : "مسح مساحة العمل الأخرى نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Den anderen Arbeitsbereich löschen?"
+            "value" : "Den anderen Arbeitsbereich endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erase the other workspace?"
+            "value" : "Erase the other workspace for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erase the other workspace?"
+            "value" : "Erase the other workspace for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Borrar el otro espacio de trabajo?"
+            "value" : "¿Borrar para siempre el otro espacio de trabajo?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Borrar el otro espacio de trabajo?"
+            "value" : "¿Borrar para siempre el otro espacio de trabajo?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Borrar el otro espacio de trabajo?"
+            "value" : "¿Borrar para siempre el otro espacio de trabajo?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Effacer l'autre espace de travail ?"
+            "value" : "Effacer définitivement l'autre espace de travail ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरा वर्कस्पेस मिटाएँ?"
+            "value" : "दूसरा वर्कस्पेस हमेशा के लिए मिटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus ruang kerja lain?"
+            "value" : "Hapus ruang kerja lain secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancellare l'altro spazio di lavoro?"
+            "value" : "Cancellare definitivamente l'altro spazio di lavoro?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar o outro espaço de trabalho?"
+            "value" : "Apagar para sempre o outro espaço de trabalho?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apagar o outro espaço de trabalho?"
+            "value" : "Apagar para sempre o outro espaço de trabalho?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer çalışma alanı silinsin mi?"
+            "value" : "Diğer çalışma alanı kalıcı olarak silinsin mi?"
           }
         }
       }
@@ -327350,181 +327350,181 @@
       }
     },
     "privacy.inboxKey.replace.confirm.message" : {
-      "comment" : "Message of the confirmation dialog: the old key stops accepting forms at once (it is treated as exposed), so a client with the form open must send it again. Buttons: Replace key, Cancel.",
+      "comment" : "Message of the confirmation dialog: the old key stops accepting forms at once (it is treated as exposed); the title says who must send again (D365). Buttons: Replace key, Cancel.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يسري المفتاح الجديد فورًا. إذا كان النموذج مفتوحًا لدى أحد العملاء، فسيلزم إرساله مرة أخرى."
+            "value" : "يسري المفتاح الجديد فورًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der neue Schlüssel gilt sofort. Wer das Formular gerade offen hat, muss es noch einmal senden."
+            "value" : "Der neue Schlüssel gilt sofort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The new key applies at once. A client with the form open must send it again."
+            "value" : "The new key applies at once."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The new key applies at once. A client with the form open must send it again."
+            "value" : "The new key applies at once."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clave nueva se aplica al momento. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+            "value" : "La clave nueva se aplica al momento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La llave nueva se aplica de inmediato. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+            "value" : "La llave nueva se aplica de inmediato."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La llave nueva se aplica de inmediato. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+            "value" : "La llave nueva se aplica de inmediato."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La nouvelle clé s’applique tout de suite. Un client qui a le formulaire ouvert devra le renvoyer."
+            "value" : "La nouvelle clé s’applique tout de suite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई कुंजी तुरंत लागू होती है। जिस क्लाइंट का फ़ॉर्म अभी खुला है, उन्हें उसे दोबारा भेजना होगा।"
+            "value" : "नई कुंजी तुरंत लागू होती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunci baru langsung berlaku. Klien yang sedang membuka formulir perlu mengirimnya lagi."
+            "value" : "Kunci baru langsung berlaku."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La nuova chiave vale subito. Chi ha il modulo aperto dovrà inviarlo di nuovo."
+            "value" : "La nuova chiave vale subito."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A chave nova vale na hora. Quem estiver com o formulário aberto vai precisar enviá-lo de novo."
+            "value" : "A chave nova vale na hora."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A chave nova aplica-se de imediato. Quem tiver o formulário aberto terá de o enviar outra vez."
+            "value" : "A chave nova aplica-se de imediato."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni anahtar hemen geçerli olur. Formu açık olan bir müşterinin onu yeniden göndermesi gerekir."
+            "value" : "Yeni anahtar hemen geçerli olur."
           }
         }
       }
     },
     "privacy.inboxKey.replace.confirm.title" : {
-      "comment" : "Title of the confirmation dialog before the form key is replaced (it cannot be undone).",
+      "comment" : "Title of the confirmation dialog before the form key is replaced (it cannot be undone): the question, then that a client with the form open must send it again (D365: what the client meets goes in the title).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استبدال مفتاح النموذج؟"
+            "value" : "استبدال مفتاح النموذج؟ إذا كان مفتوحًا لدى أحد العملاء، فسيلزم إرساله مرة أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formularschlüssel ersetzen?"
+            "value" : "Formularschlüssel ersetzen? Wer das Formular offen hat, muss es noch einmal senden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Replace the form key?"
+            "value" : "Replace the form key? Anyone with the form open will have to send it again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Replace the form key?"
+            "value" : "Replace the form key? Anyone with the form open will have to send it again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cambiar la clave del formulario?"
+            "value" : "¿Cambiar la clave del formulario? Quien lo tenga abierto tendrá que enviarlo de nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cambiar la llave del formulario?"
+            "value" : "¿Cambiar la llave del formulario? Quien lo tenga abierto tendrá que enviarlo de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cambiar la llave del formulario?"
+            "value" : "¿Cambiar la llave del formulario? Quien lo tenga abierto tendrá que enviarlo de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplacer la clé du formulaire ?"
+            "value" : "Remplacer la clé du formulaire ? Un client qui l’a ouvert devra le renvoyer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म कुंजी बदलें?"
+            "value" : "फ़ॉर्म कुंजी बदलें? जिस क्लाइंट का फ़ॉर्म अभी खुला है, उन्हें उसे दोबारा भेजना होगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganti kunci formulir?"
+            "value" : "Ganti kunci formulir? Klien yang sedang membukanya perlu mengirimnya lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sostituire la chiave del modulo?"
+            "value" : "Sostituire la chiave del modulo? Chi ha il modulo aperto dovrà inviarlo di nuovo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trocar a chave do formulário?"
+            "value" : "Trocar a chave do formulário? Quem estiver com ele aberto vai precisar enviá-lo de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Substituir a chave do formulário?"
+            "value" : "Substituir a chave do formulário? Quem o tiver aberto terá de o enviar outra vez."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Form anahtarı değiştirilsin mi?"
+            "value" : "Form anahtarı değiştirilsin mi? Formu açık olan müşterinin onu yeniden göndermesi gerekir."
           }
         }
       }
@@ -336170,181 +336170,181 @@
       }
     },
     "publish.stop.confirmMessage" : {
-      "comment" : "Message of the confirmation before taking her page offline.",
+      "comment" : "Message under publish.stop.confirmTitle (D365: the title already says what clients see): booked visits stay.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سيُظهر رابطك أنه لا يتم قبول حجوزات حاليًا، وتبقى الحجوزات الحالية كما هي."
+            "value" : "تبقى الحجوزات الحالية كما هي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Link zeigt dann, dass du keine Buchungen annimmst. Bestehende Buchungen bleiben, wie sie sind."
+            "value" : "Bestehende Buchungen bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your link will say you're not taking bookings. Booked visits stay as they are."
+            "value" : "Booked visits stay as they are."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your link will say you're not taking bookings. Booked visits stay as they are."
+            "value" : "Booked visits stay as they are."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu enlace indicará que no aceptas reservas. Las ya hechas siguen como están."
+            "value" : "Las reservas ya hechas siguen como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu enlace avisará que no aceptas reservas. Las ya hechas siguen como están."
+            "value" : "Las reservas ya hechas siguen como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu enlace avisará que no aceptas reservas. Las ya hechas siguen como están."
+            "value" : "Las reservas ya hechas siguen como están."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre lien indiquera que vous n’acceptez pas de réservations. Celles déjà faites restent inchangées."
+            "value" : "Les réservations déjà faites restent inchangées."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका लिंक बताएगा कि आप अभी बुकिंग नहीं ले रहे। पहले की बुकिंग जैसी हैं वैसी ही रहेंगी।"
+            "value" : "पहले की बुकिंग जैसी हैं वैसी ही रहेंगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautanmu akan menunjukkan kamu tidak menerima pemesanan. Pemesanan yang ada tetap berlaku."
+            "value" : "Pemesanan yang ada tetap berlaku."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo link avviserà che non accetti prenotazioni. Quelle già fatte restano invariate."
+            "value" : "Le prenotazioni già fatte restano invariate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu link vai avisar que você não está aceitando agendamentos. Os já feitos continuam como estão."
+            "value" : "Os agendamentos já feitos continuam como estão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu link vai indicar que não está a aceitar marcações. As já feitas ficam como estão."
+            "value" : "As marcações já feitas ficam como estão."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bağlantınız randevu kabul etmediğinizi gösterir. Alınmış randevular olduğu gibi kalır."
+            "value" : "Alınmış randevular olduğu gibi kalır."
           }
         }
       }
     },
     "publish.stop.confirmTitle" : {
-      "comment" : "Title of the confirmation before taking her page offline.",
+      "comment" : "Title of the confirmation before taking her page offline: the question, then what clients see on her link. D365: the title carries what she must read before choosing (iOS draws the message in its own grey, under 4.5:1); the message only adds detail she can live without. One or two short lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إيقاف صفحتك؟"
+            "value" : "إيقاف صفحتك؟ سيُظهر رابطك أنه لا يتم قبول حجوزات حاليًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Seite offline nehmen?"
+            "value" : "Deine Seite offline nehmen? Dein Link zeigt dann, dass du keine Buchungen annimmst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take your page offline?"
+            "value" : "Take your page offline? Your link will say you're not taking bookings."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Take your page offline?"
+            "value" : "Take your page offline? Your link will say you're not taking bookings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sacar tu página de línea?"
+            "value" : "¿Sacar tu página de línea? Tu enlace indicará que no aceptas reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sacar tu página de línea?"
+            "value" : "¿Sacar tu página de línea? Tu enlace avisará que no aceptas reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sacar tu página de línea?"
+            "value" : "¿Sacar tu página de línea? Tu enlace avisará que no aceptas reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mettre votre page hors ligne ?"
+            "value" : "Mettre votre page hors ligne ? Votre lien indiquera que vous n’acceptez pas de réservations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पेज ऑफ़लाइन करें?"
+            "value" : "पेज ऑफ़लाइन करें? आपका लिंक बताएगा कि आप अभी बुकिंग नहीं ले रहे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Offline-kan halaman kamu?"
+            "value" : "Offline-kan halaman kamu? Tautanmu akan menunjukkan kamu tidak menerima pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mettere la pagina offline?"
+            "value" : "Mettere la pagina offline? Il tuo link avviserà che non accetti prenotazioni."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tirar sua página do ar?"
+            "value" : "Tirar sua página do ar? Seu link vai avisar que você não está aceitando agendamentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tirar a sua página do ar?"
+            "value" : "Tirar a sua página do ar? O seu link vai indicar que não está a aceitar marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sayfanız çevrimdışı yapılsın mı?"
+            "value" : "Sayfanız çevrimdışı yapılsın mı? Bağlantınız randevu kabul etmediğinizi gösterir."
           }
         }
       }
@@ -446276,181 +446276,181 @@
       }
     },
     "visitForm.deleteDraft.message" : {
-      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Message under visitForm.deleteDraft.title: the draft's photos go with it and it is irreversible. Two short sentences; same \"cannot be undone\" wording as the other delete dialogs.",
+      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Message under visitForm.deleteDraft.title (which names the photos, D365): it is irreversible. One short sentence; same \"cannot be undone\" wording as the other delete dialogs.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحذف صورها أيضًا. لا يمكن التراجع عن ذلك."
+            "value" : "لا يمكن التراجع عن ذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Fotos darin werden auch gelöscht. Das lässt sich nicht rückgängig machen."
+            "value" : "Das lässt sich nicht rückgängig machen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its photos are deleted too. This cannot be undone."
+            "value" : "This cannot be undone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its photos are deleted too. This cannot be undone."
+            "value" : "This cannot be undone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus fotos también se eliminan. No se puede deshacer."
+            "value" : "No se puede deshacer."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus fotos también se eliminan. No se puede deshacer."
+            "value" : "No se puede deshacer."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus fotos también se eliminan. No se puede deshacer."
+            "value" : "No se puede deshacer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ses photos sont aussi supprimées. Cette action est irréversible."
+            "value" : "Cette action est irréversible."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसकी फ़ोटो भी हट जाएँगी। इसे वापस नहीं किया जा सकता।"
+            "value" : "इसे वापस नहीं किया जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotonya juga ikut terhapus. Tindakan ini tidak bisa dibatalkan."
+            "value" : "Tindakan ini tidak bisa dibatalkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anche le sue foto vengono eliminate. Non si può annullare."
+            "value" : "Non si può annullare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fotos dele também são excluídas. Não dá para desfazer."
+            "value" : "Não dá para desfazer."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fotografias também são eliminadas. Não é possível anular."
+            "value" : "Não é possível anular."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğrafları da silinir. Bu işlem geri alınamaz."
+            "value" : "Bu işlem geri alınamaz."
           }
         }
       }
     },
     "visitForm.deleteDraft.title" : {
-      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Title of the confirmation after she chose \"Delete draft\" (visitForm.leave.delete) when closing the visit form; the destructive button is removal.delete. Same verb as removal.delete.",
+      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Title of the confirmation after she chose \"Delete draft\" (visitForm.leave.delete) when closing the visit form; the destructive button is removal.delete. Same verb as removal.delete. It names the photos that go with the draft (D365: what is lost goes in the title; iOS draws the message in a grey under 4.5:1).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذه المسودة؟"
+            "value" : "حذف هذه المسودة وصورها؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diesen Entwurf löschen?"
+            "value" : "Diesen Entwurf und seine Fotos löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this draft?"
+            "value" : "Delete this draft and its photos?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this draft?"
+            "value" : "Delete this draft and its photos?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador?"
+            "value" : "¿Eliminar este borrador y sus fotos?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador?"
+            "value" : "¿Eliminar este borrador y sus fotos?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador?"
+            "value" : "¿Eliminar este borrador y sus fotos?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ce brouillon ?"
+            "value" : "Supprimer ce brouillon et ses photos ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह ड्राफ़्ट हटाएँ?"
+            "value" : "यह ड्राफ़्ट और इसकी फ़ोटो हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus draf ini?"
+            "value" : "Hapus draf ini beserta fotonya?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questa bozza?"
+            "value" : "Eliminare questa bozza e le sue foto?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este rascunho?"
+            "value" : "Excluir este rascunho e as fotos dele?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar este rascunho?"
+            "value" : "Eliminar este rascunho e as fotografias?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu taslak silinsin mi?"
+            "value" : "Bu taslak ve fotoğrafları silinsin mi?"
           }
         }
       }
