@@ -52,8 +52,8 @@ final class FormTemplatesUITests: XCTestCase {
     }
 
     /// D364: her question comes last, Move to top puts it above the app's, the app's question switches off from the
-    /// leading swipe, and hers has Edit and Delete on the trailing one. Delete takes it out at once (Cancel would
-    /// bring it back), and Save makes the next version.
+    /// leading swipe, and hers has Edit and Delete on the trailing one. Delete asks first (D363), and Save makes the
+    /// next version.
     func testHerQuestionMovesAmongTheAppsAndDeletes() {
         let app = XCUIApplication.launchedOnFormTemplates()
         XCTAssertTrue(app.element("formTemplates.section.questions").waitToExist(timeout: 20), "no questions")
@@ -87,6 +87,9 @@ final class FormTemplatesUITests: XCTestCase {
         mine.swipeLeft()
         XCTAssertTrue(app.buttons["formTemplates.own.editAction.1"].waitToExist(timeout: 5), "no Edit on hers")
         app.tapButton("formTemplates.own.deleteAction.1")
+        let confirm = app.buttons["formTemplates.own.deleteConfirmButton"]
+        XCTAssertTrue(confirm.waitToExist(timeout: 5), "Delete did not ask (D363)")
+        confirm.tap()
         XCTAssertTrue(mine.waitToVanish(timeout: 5), "Delete left her question")
 
         let save = app.buttons["formTemplates.saveButton"]

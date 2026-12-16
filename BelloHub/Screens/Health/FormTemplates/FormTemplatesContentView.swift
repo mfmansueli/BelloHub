@@ -12,12 +12,14 @@ import SwiftUI
 /// actions. The app's questions she switched off wait under "Switched off"; one switched back on returns to its place,
 /// or comes last when it was already off.
 /// Saving makes a new version of the health form, so it cannot save on every tap: an editor with Save in the corner,
-/// dimmed until something changed, and Back becomes Cancel with a change (MR-K2 A19a, R2, D332). So Delete takes her
-/// question out at once, without asking: nothing is final until Save, and Cancel brings it back.
+/// dimmed until something changed, and Back becomes Cancel with a change (MR-K2 A19a, R2, D332). Delete on her
+/// question asks first, from its row (D363, `healthOwnQuestionDeletionDialog`).
 struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
     /// The question open in "Your question": a new one has a key the list does not have yet.
     @State private var editingOwn: HealthOwnQuestion?
+    /// Her question whose Delete was tapped, until she answers the question.
+    @State private var pendingDeletion: HealthOwnQuestion?
     @Environment(\.locale) private var locale
 
     init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
@@ -35,6 +37,7 @@ struct FormTemplatesContentView: View {
         .listSectionSpacing(Spacing.sm)
         .contentMargins(.top, Spacing.sm, for: .scrollContent)
         .scrollContentBackground(.hidden)
+        .healthOwnQuestionDeletionDialog($pendingDeletion, anchor: .row) { viewModel.deleteOwn($0.key) }
         .navigationTitle(Text("formTemplates.askTitle"))
         .navigationBarTitleDisplayMode(.inline)
         .editorToolbar(
@@ -219,6 +222,7 @@ struct FormTemplatesContentView: View {
             .listRowBackground(Palette.surface)
             .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
             .environment(\.isOnMist, false)
+            .confirmationRow(question.id)
             .accessibilityIdentifier("formTemplates.own.question.\(ownNumber ?? 0)")
         }
     }
@@ -250,7 +254,7 @@ struct FormTemplatesContentView: View {
             actions.edit = .init(identifier: "formTemplates.own.editAction.\(number)") { editingOwn = question }
             actions.delete = .init(
                 title: Text("choice.action.delete"), identifier: "formTemplates.own.deleteAction.\(number)"
-            ) { viewModel.deleteOwn(question.key) }
+            ) { pendingDeletion = question }
         }
         return actions
     }

@@ -214285,6 +214285,96 @@
         }
       }
     },
+    "formTemplates.own.deleteMessage" : {
+      "comment" : "Questions you ask (A19a, D364), message of the question before one of HER OWN health questions is deleted (D363: Delete asks first; from the swipe, the long press or her question's sheet). Title formQuestion.delete.confirm, confirm button formTemplates.own.delete. The deletion takes effect only when she taps Save (Cancel brings the question back), then clients aren't asked it, and answers already given keep the question in the version they answered (D131). Reassurance only, since iOS draws the message low-contrast (D365); no 'for good', nothing is lost. One sentence; the second clause mirrors formTemplates.offNote. The question agrees in each language (pt, es, it, fr feminine; de sie; hi and ar masculine). pt-PT without você; es/es-MX tú; ar verbal noun, no second person (§4.1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بعد الحفظ، لن يُطرح هذا السؤال على العملاء، وتبقى الإجابات السابقة محفوظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach dem Speichern wird sie nicht mehr gestellt; bereits gegebene Antworten bleiben erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients won't be asked it once you save; answers already given are kept."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients won't be asked it once you save; answers already given are kept."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Après l’enregistrement, elle ne sera plus posée aux clients ; les réponses déjà données sont conservées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सहेजने के बाद यह सवाल क्लाइंट से नहीं पूछा जाएगा; पहले दिए गए जवाब बने रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setelah kamu simpan, pertanyaan ini tidak ditanyakan lagi ke klien; jawaban yang sudah diberikan tetap ada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando salvi, non verrà più fatta ai clienti; le risposte già date vengono conservate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ao salvar, ela deixa de ser feita aos clientes; as respostas já dadas continuam guardadas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Depois de guardar, deixa de ser feita aos clientes; as respostas já dadas mantêm-se."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaydettiğinizde bu soru müşterilere artık sorulmaz; daha önce verilen yanıtlar saklanır."
+          }
+        }
+      }
+    },
     "formTemplates.own.kind.choices" : {
       "comment" : "How her own health question is answered: choices.",
       "extractionState" : "manual",

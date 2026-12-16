@@ -147,8 +147,8 @@ final class FormTemplatesViewModel {
         }
     }
 
-    /// Takes her question out at once: nothing is final until Save, and Cancel brings it back. Once saved, the answers
-    /// already given keep it, in the version they answered (D131).
+    /// Takes her question out once she said yes to Delete's question (D363); until Save, Cancel still brings it back.
+    /// Once saved, the answers already given keep it, in the version they answered (D131).
     func deleteOwn(_ key: String) {
         ownQuestions.removeAll { $0.key == key }
         askedKeys.removeAll { $0 == key }

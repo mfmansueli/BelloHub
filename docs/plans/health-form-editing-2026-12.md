@@ -41,10 +41,9 @@ More › Forms and consents › Health form › Questions you ask (`Screens/Heal
   Edit and Delete trailing; the long press holds Move up, Move down, Move to top and the row's actions (no drag, as in
   What to record). Switched-off app questions wait under "Switched off"; one switched back on returns to its place, or
   comes last if it was off when she opened the screen (`HealthFormTemplateRules.askingAgain`).
-- **Calls made (reversible):** Delete on her question does not ask here: the screen is an editor with Save, so nothing
-  is final until Save and Cancel brings it back ("confirm only the irreversible"); once saved, answers already given
-  keep it in their version.
-- **Copy:** `formTemplates.orderNote`, `offNote`, `section.off` (new); `askHelp`, `versionNote` rewritten
+- **Delete asks first** (D363, and `check-ui-patterns.py` rule 8 requires it), from the row and from her question's
+  sheet (`healthOwnQuestionDeletionDialog`); once saved, answers already given keep it in their version.
+- **Copy:** `formTemplates.orderNote`, `offNote`, `section.off`, `own.deleteMessage` (new); `askHelp`, `versionNote` rewritten
   (copywriter, translator, LANG-70, glossary "ready-made question").
 - **Tests:** `HealthFormTemplateOrderTests`, new cases in `FormTemplatesViewModelTests`, `HealthOwnQuestionTests`
   (booking page order), `ClientModeHealthTests` (Update here order), `HealthAnswerSummaryTests` (an old answer keeps a
