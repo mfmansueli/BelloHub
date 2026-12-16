@@ -671,6 +671,11 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   tapped. `check-ui-patterns.py` rule 8 fails a `.confirmationDialog` outside `AnchoredConfirmation.swift`, a question
   on a screen, list, card or stack, and a swipe-Delete list whose rows are not marked; `ConfirmationAnchorUITests`
   (`assertAnchored`) checks Sign out, a client's Delete data, Language and region's Cancel and a Services swipe.
+- **What she must know goes in the question's title (D365, FD-77).** iOS draws a confirmation's message in its own
+  grey (2.9 to 4.4:1 on light glass), which the app cannot recolor; the title is about 11:1. So the title says the
+  question and then what she must know before choosing (what is lost, what the client sees, what cannot be undone),
+  and the message keeps only the detail she can live without. A line built in code goes under the question in the
+  title too (`SignOutWarning.title`, Delete data's appointments to come, the link change's days).
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
   `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,
