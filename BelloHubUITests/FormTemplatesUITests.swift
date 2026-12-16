@@ -82,7 +82,8 @@ final class FormTemplatesUITests: XCTestCase {
         app.tapButton("formTemplates.switchAction.allergies")
         XCTAssertTrue(app.scrollUntilExists(app.element("formTemplates.section.off")), "allergies did not switch off")
 
-        XCTAssertTrue(app.scrollUpUntilVisible(mine), "her question is out of reach")
+        // Her question is first now: the header above it brings it clear of the top bar.
+        XCTAssertTrue(app.scrollUpUntilVisible(app.element("formTemplates.section.questions")), "the top is gone")
         mine.swipeLeft()
         XCTAssertTrue(app.buttons["formTemplates.own.editAction.1"].waitToExist(timeout: 5), "no Edit on hers")
         app.tapButton("formTemplates.own.deleteAction.1")
