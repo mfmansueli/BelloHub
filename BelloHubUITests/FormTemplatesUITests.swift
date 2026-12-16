@@ -78,6 +78,19 @@ final class FormTemplatesUITests: XCTestCase {
         XCTAssertTrue(mine.waitToExist(timeout: 5) && allergies.waitToExist(timeout: 5), "the rows are gone")
         XCTAssertLessThan(mine.frame.minY, allergies.frame.minY, "Move to top did not put her question first")
 
+        // The app's question moves too (D364 item 3): Move down from its long press, pressed on its words.
+        let medication = app.switches["formTemplates.question.medication"]
+        let pregnancy = app.switches["formTemplates.question.pregnancy"]
+        XCTAssertTrue(medication.waitToExist(timeout: 5) && pregnancy.waitToExist(timeout: 5), "no app questions")
+        XCTAssertLessThan(medication.frame.minY, pregnancy.frame.minY)
+        medication.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).press(forDuration: 1)
+        let down = app.menuItem("reorder.moveDown", englishLabel: "Move down")
+        XCTAssertTrue(down.waitToExist(timeout: 5), "no Move down on the app's question")
+        down.tap()
+        XCTAssertTrue(medication.waitToExist(timeout: 5), "the app's question is gone")
+        XCTAssertGreaterThan(medication.frame.minY, pregnancy.frame.minY, "Move down did not move the app's question")
+        XCTAssertEqual(medication.value as? String, "1", "the long press flipped the switch")
+
         allergies.swipeRight()
         app.tapButton("formTemplates.switchAction.allergies")
         XCTAssertTrue(app.scrollUntilExists(app.element("formTemplates.section.off")), "allergies did not switch off")
