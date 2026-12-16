@@ -15,17 +15,22 @@ struct AddressChangeDialog: ViewModifier {
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
-        content.anchoredConfirmation(Text("shareLink.change.title"), isPresented: $isPresented) {
+        content.anchoredConfirmation(title, isPresented: $isPresented) {
             Button("shareLink.change.confirm", action: onConfirm)
                 .accessibilityIdentifier("shareLink.changeConfirmButton")
             Button("common.cancel", role: .cancel) {}
-        } message: {
-            Text(message)
         }
     }
 
+    /// The question, then how long the old links keep working: all in the title, because iOS draws a confirmation's
+    /// message in a grey under 4.5:1 and she must read this before choosing (D365, FD-77).
+    private var title: Text {
+        let question = String(localized: LocalizedStringResource("shareLink.change.title").localized(in: locale))
+        return Text(verbatim: "\(question)\n\(String(localized: redirectNotice))")
+    }
+
     /// The default is the English master's "other" form; the catalog carries every plural form.
-    private var message: LocalizedStringResource {
+    private var redirectNotice: LocalizedStringResource {
         let days = AddressChangeRule.redirectDays
         return LocalizedStringResource(
             "shareLink.change.message",

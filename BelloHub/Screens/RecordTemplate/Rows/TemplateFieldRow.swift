@@ -63,7 +63,7 @@ extension FieldDetail {
         case .suggestions, .noSuggestions, .products: countText(in: locale)
         case .required: LocalizedStringResource("recordField.status.requiredToFinalize").resolved(in: locale)
         case .alwaysImportant: LocalizedStringResource("recordField.status.alwaysImportant").resolved(in: locale)
-        case .off: LocalizedStringResource("recordField.status.off").resolved(in: locale)
+        case .off: LocalizedStringResource("itemState.off").resolved(in: locale)
         case .mine: LocalizedStringResource("recordTemplate.detail.mine").resolved(in: locale)
         case .onlyFor(let names):
             LocalizedStringResource("recordTemplate.detail.onlyFor", defaultValue: "only \(names)")

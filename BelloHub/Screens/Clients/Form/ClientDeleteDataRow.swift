@@ -42,7 +42,7 @@ struct ClientDeleteDataRow: View {
                 .accessibilityIdentifier("clientEdit.deleteDataConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         } message: {
-            Text(dialogMessage)
+            dialogMessage
         }
         .alert(Text("clientEdit.deleteData.error"), isPresented: $failed) {
             Button(action: delete) { Text("clientProfile.error.retry") }
@@ -53,43 +53,48 @@ struct ClientDeleteDataRow: View {
         }
     }
 
+    /// The question, then, when there are appointments to come, how many, the next one and what cancelling first
+    /// changes: in the title, because iOS draws a confirmation's message in a grey under 4.5:1 and she must read this
+    /// before choosing (D365, FD-77).
     private var dialogTitle: Text {
-        Text(LocalizedStringResource(
+        let question = String(localized: LocalizedStringResource(
             "clientEdit.deleteData.dialogTitle",
             defaultValue: "Delete the data of \(BidiIsolate.wrap(firstName)) for good?"
         ).localized(in: locale))
+        guard let upcomingNotice else { return Text(verbatim: question) }
+        return Text(verbatim: "\(question)\n\(upcomingNotice)")
     }
 
-    /// What goes, and, when there are appointments to come, how many, the next one and what cancelling first changes.
-    private var dialogMessage: String {
-        let base = String(
-            localized: LocalizedStringResource("clientEdit.deleteData.dialogMessage").localized(in: locale)
-        )
+    /// What goes.
+    private var dialogMessage: Text {
+        Text(LocalizedStringResource("clientEdit.deleteData.dialogMessage").localized(in: locale))
+    }
+
+    /// The appointments still to come, or that they could not be checked; nil when there are none.
+    private var upcomingNotice: String? {
         let name = BidiIsolate.wrap(firstName)
         guard let upcoming else {
-            let unknown = String(localized: LocalizedStringResource(
+            return String(localized: LocalizedStringResource(
                 "clientEdit.deleteData.upcomingUnknown",
                 defaultValue: """
                 Booked appointments couldn't be checked. Any still to come are deleted too, without telling \(name).
                 """
             ).localized(in: locale))
-            return "\(unknown)\n\n\(base)"
         }
-        guard let next = upcoming.first else { return base }
+        guard let next = upcoming.first else { return nil }
         let day = formatters.dayAndTime(
             next.startsAt, now: Date(),
             today: LocalizedStringResource("clientProfile.today").resolved(in: locale),
             tomorrow: LocalizedStringResource("clientProfile.tomorrow").resolved(in: locale)
         )
         let count = upcoming.count
-        let notice = String(localized: LocalizedStringResource(
+        return String(localized: LocalizedStringResource(
             "clientEdit.deleteData.upcoming",
             defaultValue: """
             Upcoming appointments: \(count) (next: \(day)). They are deleted too, without telling \(name). \
             To let \(name) know, cancel them first.
             """
         ).localized(in: locale))
-        return "\(notice)\n\n\(base)"
     }
 
     private var formatters: Formatters {
