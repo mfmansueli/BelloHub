@@ -100,12 +100,12 @@ extension ClientFlowsTourUITests {
 
     func walkFormTemplates() {
         let light = launchMore("more.formsRow", light: true)
-        _ = light.element("formTemplates.version").waitToExist(timeout: 20)
+        _ = light.element("formTemplates.section.questions").waitToExist(timeout: 20)
         shot(light, "forms", light: true)
         light.terminate()
 
         let app = launchMore("more.formsRow")
-        guard wait(app, "formTemplates.version", timeout: 20) else { return }
+        guard wait(app, "formTemplates.section.questions", timeout: 20) else { return }
         shot(app, "forms")
         scrollShots(app, "forms", pages: 3)
         if tap(app, "formTemplates.monthsMenu", timeout: 3) {

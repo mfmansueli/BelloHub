@@ -88,7 +88,7 @@ extension FormsShotsUITests {
             guard openForms(screen), screen.tap("forms.healthRow") else { return }
             screen.shot(code("A19-detalhe"), "healthFormDetail.header")
             screen.tap("healthFormDetail.questions")
-            screen.shot(code("A19a"), "formTemplates.version", timeout: 15)
+            screen.shot(code("A19a"), "formTemplates.section.questions", timeout: 15)
         }
         walk(Self.fullLibrary) { screen in
             guard openForms(screen), screen.tap("forms.form.\(Self.inPersonFormID)") else { return }

@@ -134,7 +134,7 @@ struct FormTemplatesContentView: View {
             .environment(\.isOnMist, false)
             .accessibilityIdentifier("formTemplates.own.addButton")
         } header: {
-            sectionHeader("formTemplates.section.questions")
+            sectionHeader("formTemplates.section.questions", identifier: "formTemplates.section.questions")
         } footer: {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 if viewModel.hasNoQuestionsOn {
@@ -158,7 +158,7 @@ struct FormTemplatesContentView: View {
                     appRow(question).swipeRowActions(actions(for: .app(question), ownNumber: nil))
                 }
             } header: {
-                sectionHeader("itemState.off")
+                sectionHeader("itemState.off", identifier: "formTemplates.section.off")
             } footer: {
                 sectionNote("formTemplates.offNote")
             }
@@ -181,7 +181,7 @@ struct FormTemplatesContentView: View {
             .environment(\.isOnMist, false)
             .accessibilityIdentifier("formTemplates.monthsMenu")
         } header: {
-            sectionHeader("formTemplates.section.ask")
+            sectionHeader("formTemplates.section.ask", identifier: nil)
         } footer: {
             versionNote
         }
@@ -257,8 +257,9 @@ struct FormTemplatesContentView: View {
 
     // MARK: - Helpers
 
-    private func sectionHeader(_ key: LocalizedStringKey) -> some View {
-        SectionHeader(key, placement: .inline)
+    /// The questions' header is also how the UI tests know the list has loaded: the version line is far below it.
+    private func sectionHeader(_ key: LocalizedStringKey, identifier: String?) -> some View {
+        SectionHeader(title: Text(key), placement: .inline, identifier: identifier)
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
     }
 

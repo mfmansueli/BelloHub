@@ -133,8 +133,7 @@ final class FormTemplatesViewModel {
 
     /// The list's `onMove`, by the rows' offsets (`askedRows`). A key the rows do not show keeps its place after them.
     func move(from source: IndexSet, to destination: Int) {
-        var shown = askedRows.map(\.key)
-        shown.move(fromOffsets: source, toOffset: destination)
+        let shown = askedRows.map(\.key).movingElements(at: source, to: destination)
         askedKeys = shown + askedKeys.filter { !shown.contains($0) }
     }
 

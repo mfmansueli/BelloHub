@@ -107,7 +107,8 @@ enum HealthFormTemplateRules {
     /// does not know (kept from `current`, where a newer build put it), each once. Every question of hers is asked: one
     /// the list does not place goes last, and so does a key from a newer build it left out.
     static func ordered(
-        _ keys: [String], own: [HealthOwnQuestion], preserving current: HealthFormTemplate, in catalog: HealthFormCatalog
+        _ keys: [String], own: [HealthOwnQuestion], preserving current: HealthFormTemplate,
+        in catalog: HealthFormCatalog
     ) -> [String] {
         let known = Set(catalog.questions.map(\.key))
         let ownKeys = own.map(\.key)
