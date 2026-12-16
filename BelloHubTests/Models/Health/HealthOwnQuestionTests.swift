@@ -33,10 +33,10 @@ struct HealthOwnQuestionTests {
     func versions() {
         let catalog = makeHealthCatalog()
         let current = template()
-        let added = HealthFormTemplateRules.edited(current, enabling: ["allergies"], reviewEveryMonths: 12,
+        let added = HealthFormTemplateRules.edited(current, asking: ["allergies"], reviewEveryMonths: 12,
                                                    ownQuestions: [keloids], in: catalog, now: TestClock.now)
         #expect(added.version == 2 && added.ownQuestions == [keloids])
-        let same = HealthFormTemplateRules.edited(added, enabling: ["allergies"], reviewEveryMonths: 12,
+        let same = HealthFormTemplateRules.edited(added, asking: ["allergies"], reviewEveryMonths: 12,
                                                   in: catalog, now: TestClock.now)
         #expect(same == added)
         #expect(!HealthFormTemplateRules.accepts(template(own: [keloids], version: 2), over: template(version: 2)))
@@ -67,6 +67,17 @@ struct HealthOwnQuestionTests {
         #expect(questions.map(\.key) == ["allergies", "own.k", "own.s"])
         #expect(questions[1].kind == "yesNo" && questions[1].label == ["en": keloids.prompt, "pt-BR": keloids.prompt])
         #expect(questions[2].kind == "multiChoice" && questions[2].options?.map(\.value) == ["o1", "o2"])
+    }
+
+    @Test("D364: the booking page asks the questions in her order, hers among the app's")
+    func intakeFollowsHerOrder() throws {
+        let catalog = makeHealthCatalog()
+        let choices = HealthOwnQuestion(key: "own.s", prompt: "Skin type?", kind: .text)
+        var mixed = template(own: [keloids, choices])
+        mixed.questionKeys = ["own.s", "allergies", "own.k"]
+        let publication = HealthFormPublication(template: mixed, catalogs: [.en: catalog], noneLabels: [:])
+        let intake = try #require(PublishPayloads.intake(publication, locales: [.en]))
+        #expect(intake.template.questions.map(\.key) == ["own.s", "allergies", "own.k"])
     }
 
     @Test("D235: the page's health form carries no consent: the booking never asks for a signature")

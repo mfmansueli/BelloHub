@@ -56,6 +56,21 @@ struct ClientModeHealthTests {
         #expect(try make(setup, last: nil).prefill == ClientModeAnswers())
     }
 
+    @Test("D364: \"Update here\" asks in her order, her questions among the app's")
+    func followsHerOrder() throws {
+        let setup = try setup()
+        let keloids = HealthOwnQuestion(key: "own.k", prompt: "Have you had keloids?", kind: .yesNo)
+        let keys = [setup.choices, "own.k", setup.yesNo]
+        let template = HealthFormTemplate(
+            version: 4, questionKeys: keys, reviewEveryMonths: 6, createdAt: formsNow, ownQuestions: [keloids]
+        )
+        let health = try #require(ClientModeHealth.make(
+            HealthUpdateSnapshot(template: template, catalog: setup.catalog, last: nil),
+            title: "Health form", noneLabel: "None", now: formsNow
+        ))
+        #expect(health.form.questions.compactMap { health.keys[$0.id] } == keys)
+    }
+
     @Test("Filed as a new health form by the client: the details stay only beside a yes still answered yes")
     func files() throws {
         let setup = try setup()
