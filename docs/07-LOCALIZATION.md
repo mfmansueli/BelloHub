@@ -1982,7 +1982,7 @@ the pt and ar switch words, pt-PT never *Ligar* for Link, one "for good" per loc
 ### 4.38 W11 health form strings, native pass (LANG-70, translator, decided 2026-12-16)
 
 The D364 keys of Questions you ask (`formTemplates.askHelp`, `.orderNote`, `.offNote`, `.section.off`,
-`.versionNote`), read in all fourteen localizations.
+`.versionNote`, `.own.deleteMessage`), read in all fourteen localizations.
 
 - **Ready-made question** (glossary): one of the health questions that come with the app, the ones with a switch and
   fixed wording; hers are *Your questions*. pt-BR *pergunta pronta*, pt-PT *predefinida*, es-MX, es-419 and es
@@ -2003,11 +2003,16 @@ The D364 keys of Questions you ask (`formTemplates.askHelp`, `.orderNote`, `.off
   question with *के जवाब* (*इनके जवाब देते हैं*; *इन्हें जवाब देते हैं* answers people). tr names the object (*Müşteriler
   soruları … yanıtlar*), so *yanıtlar* cannot read as the noun "answers". ar *حسب ترتيبك* keeps "you set" with the
   unvoweled suffix instead of a second-person verb (§4.1).
-- fr writes the no-break space before *;* in both footnotes (LANG-38).
+- **The delete message of her own question** (`formTemplates.own.deleteMessage`) says *asked* as `formTemplates.offNote`
+  does: es *ya no se les hará a los clientes* (never *dejarán de verla*: clients answer a question, and in *Al guardar,
+  los clientes…* the clients read as the ones who save). Its second clause takes offNote's words, except where they
+  would repeat the Save verb: pt-PT *mantêm-se* (not *guardadas* after *guardar*), it *vengono conservate* (not *salvate*
+  after *salvi*), id *tetap ada* (not *tersimpan* after *simpan*).
+- fr writes the no-break space before *;* in both footnotes and in the delete message (LANG-38).
 
 `LANG-70` rules in scripts/check-strings.py hold the ready-made word in `formTemplates.orderNote`, the health form
 word in `formTemplates.versionNote`, the feminine plural of `formTemplates.section.off`, the switch words on the new
-keys (`SWITCH_KEYS`), and the fr spaces and the typographic apostrophe. No native person has read these texts; they
+keys (`SWITCH_KEYS`), and the fr spaces and the typographic apostrophe (also on `formTemplates.own.deleteMessage`). No native person has read these texts; they
 stay `needs_review`.
 
 ## 5. Profession catalog

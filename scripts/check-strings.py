@@ -417,7 +417,7 @@ FOR_GOOD = {"en": "for good", "en-GB": "for good", "pt-BR": "de vez", "pt-PT": "
             "de": "endgültig", "tr": "kalıcı olarak", "id": "secara permanen", "hi": "हमेशा के लिए", "ar": "نهائيًا"}
 
 # LANG-70 (docs/07 §4.38): the W11 health form keys (D364).
-LANG70_KEYS = r"^formTemplates\.(askHelp|orderNote|offNote|section\.off|versionNote)$"
+LANG70_KEYS = r"^formTemplates\.(askHelp|orderNote|offNote|section\.off|versionNote|own\.deleteMessage)$"
 # LANG-70: the word for one of the app's own health questions (glossary "ready-made question").
 READY_MADE = {"en": "ready-made", "en-GB": "ready-made", "pt-BR": "pronta", "pt-PT": "predefinida",
               "es-MX": "predefinida", "es-419": "predefinida", "es": "predefinida", "it": "predefinita",

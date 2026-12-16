@@ -214316,19 +214316,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+            "value" : "Al guardar, ya no se les hará a los clientes; las respuestas ya dadas se conservan."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+            "value" : "Al guardar, ya no se les hará a los clientes; las respuestas ya dadas se conservan."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Al guardar, los clientes dejarán de verla; las respuestas ya dadas se conservan."
+            "value" : "Al guardar, ya no se les hará a los clientes; las respuestas ya dadas se conservan."
           }
         },
         "fr" : {
