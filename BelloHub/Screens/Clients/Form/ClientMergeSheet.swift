@@ -143,10 +143,7 @@ struct ClientMergeSheet: View {
         let into = BidiIsolate.wrap(viewModel.kept?.name ?? "")
         return LocalizedStringResource(
             "clientMerge.confirmMessage",
-            defaultValue: """
-            Records, photos and notes of \(from) move to \(into). That profile is removed. \
-            This cannot be undone.
-            """
+            defaultValue: "Records, photos and notes of \(from) move to \(into), and that profile is removed."
         ).localized(in: locale)
     }
 

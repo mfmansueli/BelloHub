@@ -97,8 +97,11 @@ struct DevicesView: View {
 
     private var confirmTitle: String {
         let name = removing?.name ?? ""
-        return LocalizedStringResource("devices.remove.confirm.title", defaultValue: "Remove \(name)?")
-            .resolved(in: locale)
+        return LocalizedStringResource(
+            "devices.remove.confirm.title",
+            defaultValue: "Remove \(name)? It erases its copy of your records when it next opens."
+        )
+        .resolved(in: locale)
     }
 
     private func remove(_ device: AccountDevice) async {
