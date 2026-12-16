@@ -241,7 +241,7 @@
   ],
   [
    "choice.action.edit",
-   "Swipe action and long-press menu item on one of her own rows in a choice list: opens the item's editor.",
+   "Edit: the trailing swipe (SwipeEditButton, D363) and long-press item of every row of hers that opens an editor (services, add-ons, fields and the app's own items in What to record, tags, quick replies, days off, options), with the pencil. One verb, no object.",
    "Edit",
    "Editar",
    "Editar",

@@ -71486,7 +71486,7 @@
       }
     },
     "choice.action.edit" : {
-      "comment" : "Swipe action and long-press menu item on one of her own rows in a choice list: opens the item's editor.",
+      "comment" : "Edit: the trailing swipe (SwipeEditButton, D363) and long-press item of every row of hers that opens an editor (services, add-ons, fields and the app's own items in What to record, tags, quick replies, days off, options), with the pencil. One verb, no object.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -118394,7 +118394,7 @@
       }
     },
     "common.add" : {
-      "comment" : "Button: adds something to the section it sits in (record, documents).",
+      "comment" : "One verb, no object: every corner Add (AddMenu, D272; D365 and FD-47 draw a plus before the word, \"+ Add\", in every localization; VoiceOver reads the word alone), the section titles' \"+ Add\" link (Documents), the About card's Add and the add rows of the field editor. Beside an inline bar title on a 375 pt iPhone (measured 2026-12-16 at 17 pt, plus, gap and glass padding about 45 pt): the widest word, de Hinzufügen (about 88 pt), leaves every title but Training and credentials room; keep the word as short as the platform's own Add.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
