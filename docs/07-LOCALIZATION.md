@@ -1947,10 +1947,9 @@ fourteen localizations, and the Training title the copywriter measured.
   *Desactivar*, it *Disattiva*, fr *Désactiver*, de *Ausschalten / Einschalten*, tr *Kapat / Aç*, id *Nonaktifkan /
   Aktifkan*, hi *बंद / चालू करें*, ar *إلغاء التفعيل / تفعيل* (LANG-63; *إيقاف* only for a pause, *إيقاف مؤقت*). tr keeps
   *etkinleştir* in `clientRecord.about.fieldOff.hint`: that sentence starts with *Alanı açar* ("opens the field"), and a
-  second *açmak* would read as "open" again. **Open (code):** a switched-off row in What to record still reads
-  `recordField.status.off` (pt *Desligado*, ar *متوقف*, en *Off*), the key the iPhone Calendar status on More pairs
-  with *Ligado* (`bookingSettings.suggestion.on`), so its text cannot change alone; until `TemplateFieldRow` reads
-  `itemState.off` for that row, it is the one place off this rule.
+  second *açmak* would read as "open" again. A switched-off row in What to record reads
+  `itemState.off` too (`TemplateFieldRow`, 364875873); `recordField.status.off` (pt *Desligado*) stays only for the
+  iPhone Calendar status on More, a setting paired with *Ligado* (`bookingSettings.suggestion.on`).
 - **What she must know goes in the title** (D365): the question, then one plain sentence. "For good" is one phrase per
   localization: en *for good*, pt-BR and pt-PT *de vez*, es *para siempre*, it *definitivamente*, fr *définitivement*,
   de *endgültig*, tr *kalıcı olarak*, id *secara permanen*, hi *हमेशा के लिए*, ar *نهائيًا*. "This cannot be undone" in
