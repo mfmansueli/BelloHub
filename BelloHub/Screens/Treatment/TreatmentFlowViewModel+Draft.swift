@@ -56,7 +56,11 @@ extension TreatmentFlowViewModel {
     // MARK: - Editing
 
     /// Sets one answer and saves the draft a moment later.
+    /// Her words for one field. The same words again change nothing: a text field writes its value back when it begins
+    /// editing, and on the writing page that write re-rendered the page, which focused the field again, which wrote
+    /// again, with no end (FD-84: the main thread stayed busy until XCTest gave up).
     func set(_ value: String, for key: String) {
+        guard value != draft.value(for: key) else { return }
         draft.set(value, for: key)
         // She changed it: it is her answer now, no longer the dictation's.
         extras.dictatedKeys.remove(key)

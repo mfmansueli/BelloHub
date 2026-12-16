@@ -86,6 +86,9 @@ struct TreatmentFlowVoiceTests {
         await Wait.untilMain { world.model.path == [.review] }
         await world.model.saveReview()
         #expect(world.model.extras.dictatedKeys == [TreatmentFormField.notesKey])
+        // FD-84: the same words written back (a text field does it when it begins editing) are no change.
+        world.model.set("Skin a little sensitive.", for: TreatmentFormField.notesKey)
+        #expect(world.model.extras.dictatedKeys == [TreatmentFormField.notesKey])
         world.model.set("Mine now", for: TreatmentFormField.notesKey)
         #expect(world.model.extras.dictatedKeys.isEmpty)
     }
