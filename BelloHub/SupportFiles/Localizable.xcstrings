@@ -44558,91 +44558,91 @@
       }
     },
     "bookingRequest.decline.confirmTitle" : {
-      "comment" : "Booking request: title of the confirmation shown when she taps Decline. %@ is the client's first name.",
+      "comment" : "Booking request: title of the confirmation shown when she taps Decline. %@ is the client's first name. The question, then that the client may get a link to choose another time (D365: what the client meets goes in the title; the message bookingRequest.decline.confirmMessage says when: only a client who gave an e-mail). \"May\": a request confirmed on WhatsApp may have no e-mail.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رفض طلب %@؟"
+            "value" : "رفض طلب %@؟ قد يصله رابط لاختيار وقت آخر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anfrage von %@ ablehnen?"
+            "value" : "Anfrage von %@ ablehnen? Die Person bekommt eventuell einen Link für eine andere Zeit."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decline %@'s request?"
+            "value" : "Decline %@'s request? They may get a link to choose another time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Decline %@'s request?"
+            "value" : "Decline %@'s request? They may get a link to choose another time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Rechazar la solicitud de %@?"
+            "value" : "¿Rechazar la solicitud de %@? Puede recibir un enlace para elegir otra hora."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Rechazar la solicitud de %@?"
+            "value" : "¿Rechazar la solicitud de %@? Puede recibir un enlace para elegir otro horario."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Rechazar la solicitud de %@?"
+            "value" : "¿Rechazar la solicitud de %@? Puede recibir un enlace para elegir otro horario."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Refuser la demande de %@ ?"
+            "value" : "Refuser la demande de %@ ? Le client peut recevoir un lien pour choisir un autre horaire."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का अनुरोध मना करें?"
+            "value" : "%@ का अनुरोध मना करें? उन्हें दूसरा समय चुनने का लिंक मिल सकता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tolak permintaan %@?"
+            "value" : "Tolak permintaan %@? Klien bisa menerima tautan untuk memilih waktu lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rifiutare la richiesta di %@?"
+            "value" : "Rifiutare la richiesta di %@? Potrebbe ricevere un link per scegliere un altro orario."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recusar o pedido de %@?"
+            "value" : "Recusar o pedido de %@? O cliente pode receber um link para escolher outro horário."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recusar o pedido de %@?"
+            "value" : "Recusar o pedido de %@? O cliente pode receber um link para escolher outro horário."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ adlı kişinin talebi reddedilsin mi?"
+            "value" : "%@ adlı kişinin talebi reddedilsin mi? Başka bir saat seçmesi için bağlantı alabilir."
           }
         }
       }
@@ -137354,7 +137354,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie bleiben versiegelt in deiner iCloud, nicht gelöscht. Alles Neue nutzt den neuen Schlüssel."
+            "value" : "Die Akten bleiben versiegelt in deiner iCloud, nicht gelöscht. Alles Neue nutzt den neuen Schlüssel."
           }
         },
         "en" : {
@@ -446366,91 +446366,91 @@
       }
     },
     "visitForm.deleteDraft.title" : {
-      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Title of the confirmation after she chose \"Delete draft\" (visitForm.leave.delete) when closing the visit form; the destructive button is removal.delete. Same verb as removal.delete. It names the photos that go with the draft (D365: what is lost goes in the title; iOS draws the message in a grey under 4.5:1).",
+      "comment" : "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Title of the confirmation after she chose \"Delete draft\" (visitForm.leave.delete) when closing the visit form; the destructive button is removal.delete. Same verb as removal.delete. It names the photos that go with the draft and says \"for good\" (D365: what is lost goes in the title; iOS draws the message in a grey under 4.5:1).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذه المسودة وصورها؟"
+            "value" : "حذف هذه المسودة وصورها نهائيًا؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diesen Entwurf und seine Fotos löschen?"
+            "value" : "Diesen Entwurf und seine Fotos endgültig löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this draft and its photos?"
+            "value" : "Delete this draft and its photos for good?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this draft and its photos?"
+            "value" : "Delete this draft and its photos for good?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador y sus fotos?"
+            "value" : "¿Eliminar para siempre este borrador y sus fotos?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador y sus fotos?"
+            "value" : "¿Eliminar para siempre este borrador y sus fotos?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este borrador y sus fotos?"
+            "value" : "¿Eliminar para siempre este borrador y sus fotos?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ce brouillon et ses photos ?"
+            "value" : "Supprimer définitivement ce brouillon et ses photos ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह ड्राफ़्ट और इसकी फ़ोटो हटाएँ?"
+            "value" : "यह ड्राफ़्ट और इसकी फ़ोटो हमेशा के लिए हटाएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus draf ini beserta fotonya?"
+            "value" : "Hapus draf ini beserta fotonya secara permanen?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questa bozza e le sue foto?"
+            "value" : "Eliminare definitivamente questa bozza e le sue foto?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir este rascunho e as fotos dele?"
+            "value" : "Excluir de vez este rascunho e as fotos dele?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar este rascunho e as fotografias?"
+            "value" : "Eliminar de vez este rascunho e as fotografias?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu taslak ve fotoğrafları silinsin mi?"
+            "value" : "Bu taslak ve fotoğrafları kalıcı olarak silinsin mi?"
           }
         }
       }
