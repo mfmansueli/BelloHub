@@ -139,8 +139,8 @@ struct VisitFormStepView: View {
         }
     }
 
-    /// "Fill in to finalize: Procedure and Products. Your draft is saved.", right above the line, where the form scrolls to (10K). The draft is
-    /// saved either way. A validation line, never a box (level 1, D125); each such field says the same on the line.
+    /// "Fill in to finalize: Procedure and Products. Your draft is saved.", right above the line, where the form
+    /// scrolls to (10K). A validation line, never a box (level 1, D125); each such field says the same on the line.
     private var missingNotice: some View {
         let names = viewModel.formatters.list(viewModel.missingFieldNames.map(BidiIsolate.wrap))
         let notice = LocalizedStringResource(
