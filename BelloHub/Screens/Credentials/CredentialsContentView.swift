@@ -171,9 +171,8 @@ struct CredentialsContentView: View {
                 .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
-                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteAction(credential, place: .menu) }
+                // D363: Edit and Delete on the swipe, their twins in the long-press menu (AX-M).
+                .swipeRowActions(actions(for: credential))
                 .accessibilityIdentifier("credentials.row.\(credential.id.uuidString)")
                 .confirmationRow(credential.id)
                 .accessibilityHint(Text("credentials.row.hint"))
@@ -183,11 +182,16 @@ struct CredentialsContentView: View {
         }
     }
 
-    private func deleteAction(_ credential: Credential, place: SwipeDeleteButton.Place = .swipe) -> some View {
-        SwipeDeleteButton(
-            title: Text("credentials.delete.action"), place: place,
-            identifier: "credentials.deleteAction.\(credential.id.uuidString)"
-        ) { pendingDeletion = credential }
+    private func actions(for credential: Credential) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: .init(identifier: "credentials.editAction.\(credential.id.uuidString)") {
+                editor = .edit(credential)
+            },
+            delete: .init(
+                title: Text("credentials.delete.action"),
+                identifier: "credentials.deleteAction.\(credential.id.uuidString)"
+            ) { pendingDeletion = credential }
+        )
     }
 
     // MARK: - Registration

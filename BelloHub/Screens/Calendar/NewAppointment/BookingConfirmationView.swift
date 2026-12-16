@@ -60,7 +60,8 @@ struct BookingConfirmationView: View {
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("newAppointment.booked.title")
-            Text(spoken: summary, locale: locale)
+            // The range stays whole on the line (FD-74); VoiceOver reads it as before.
+            Text(spoken: Formatters.unbroken(summary), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)
                 .accessibilityIdentifier("newAppointment.booked.schedule")
@@ -150,7 +151,10 @@ struct BookingConfirmationView: View {
         FloatingDock {
             VStack(spacing: Spacing.sm) {
                 if canMessage {
-                    Button { onSend(text) } label: { Text("newAppointment.message.sendWhatsApp") }
+                    // The chat glyph every send to one client carries (`ClientSendLabel`, CV-NA5).
+                    Button { onSend(text) } label: {
+                        Label { Text("newAppointment.message.sendWhatsApp") } icon: { Image(icon: .chat) }
+                    }
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("newAppointment.booked.whatsAppButton")
                 } else {

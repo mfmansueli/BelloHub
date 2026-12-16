@@ -139,14 +139,15 @@ struct VisitFormStepView: View {
         }
     }
 
-    /// "Still to fill in: Procedure and Products", right above the line, where the form scrolls to (10K). The draft is
-    /// saved either way. A validation line, never a box (level 1, D125); each such field says the same on the line.
+    /// "Fill in to finalize: Procedure and Products. Your draft is saved.", right above the line, where the form
+    /// scrolls to (10K). A validation line, never a box (level 1, D125); each such field says the same on the line.
     private var missingNotice: some View {
         let names = viewModel.formatters.list(viewModel.missingFieldNames.map(BidiIsolate.wrap))
-        let title = LocalizedStringResource("visitForm.missing.title", defaultValue: "Still to fill in: \(names)")
-        let message = LocalizedStringResource("visitForm.required.missing")
+        let notice = LocalizedStringResource(
+            "visitForm.missing.notice", defaultValue: "Fill in to finalize: \(names). Your draft is saved."
+        )
         return Label {
-            Text(verbatim: "\(title.resolved(in: locale)) \(message.resolved(in: locale))")
+            Text(verbatim: notice.resolved(in: locale))
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(icon: .alert).iconFont(14, weight: .semibold)

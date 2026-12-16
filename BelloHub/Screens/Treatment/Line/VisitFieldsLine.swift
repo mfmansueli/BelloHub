@@ -181,13 +181,10 @@ struct VisitFieldsLine: View {
     /// O9 (D299, MR-O9): her whole template, one tap away from the visit, as a quiet link at the end of the line, apart
     /// from "New field" (which adds one field of each visit); a long press on any field offers it too.
     private var editTemplateLink: some View {
-        Button { onOpenSheet(.whatToRecord) } label: {
-            Label { Text("visitForm.editWhatToRecord") } icon: { Image(icon: .pencil) }
+        EditWhatToRecordLink(identifier: "visitForm.editWhatToRecord", minHeight: rowTarget) {
+            onOpenSheet(.whatToRecord)
         }
-        .buttonStyle(.belloLink)
-        .frame(maxWidth: .infinity, minHeight: rowTarget)
         .padding(.top, Spacing.sm)
-        .accessibilityIdentifier("visitForm.editWhatToRecord")
     }
 
     /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`); 44 elsewhere, as `VisitLineRow`.

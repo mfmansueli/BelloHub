@@ -11,7 +11,7 @@ an off-white page in light and a near-black one in dark, black and white text, a
 primary action, links and the "next up" moments. Green only means confirmed or success, red only means attention; a
 cool slate is the quiet third family. The color is rare on purpose, so it is noticed. Depth comes from tonal surfaces, two-layer neutral shadows and one memorable "hero" card per key screen,
 not from decoration. Fraunces gives the headlines and big numerals a human, editorial voice; DM Sans keeps the
-interface clear. No theme, no mascot, no illustrations beyond the brand's three soft orbs over an empty screen.
+interface clear. No theme, no mascot, no illustrations beyond small composed shapes with the screen's icon in empty states (D362).
 Sentence case everywhere, no all-caps eyebrows. Warm, direct microcopy (docs/01-PRODUCT.md, "Voice").
 
 ## Principles
@@ -56,7 +56,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey. A ta
 | `fieldBorder` | `#7A7A77` | `#858582` | Input and secondary-button borders (3:1) |
 | `action` / `onAction` | `#E84A10` / `#141414` | `#FF6B33` / `#141414` | The one primary action (orange, near-black label); check discs, radios, filled progress |
 | `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint and the app's accent color (`AccentColor`, for what no screen tints: before sign-in, the lock window, alerts, text carets) |
-| `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card fills, green / slate / orange (the week summary tiles) |
+| `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card and illustration fills, green / slate / orange (the week summary tiles, the empty-state shapes) |
 | `onBrandCard` | `#141414` | `#F5F5F4` | Text on a brand card fill |
 | `sageText` | `#1D6638` | `#8EDBA6` | Green icon/accent: confirmed, success, info |
 | `peachText` | `#434A5E` | `#B5BCD8` | Slate icon/accent |
@@ -287,6 +287,17 @@ without a row the data still had (the next update stopped the app; `DeleteSwipeC
 at once (a client's preferences, a field's options) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
 swipe that asks. The question it raises opens from the row (`anchor: .row` and `confirmationRow`, rule 8).
 
+**One swipe rule (D363, FD-81).** Every row of hers answers the same way, through `swipeRowActions(_:)`
+(`SwipeRowActions`, `SwipeRowActionButtons`): the **trailing** swipe holds Edit (`SwipeEditButton`, pencil,
+`neutral`, when the row's tap opens an editor) and then Delete (`SwipeDeleteButton`, asks first) only on what she
+created, Delete at the edge and Edit inside it; the **leading** swipe holds Switch off / Switch on
+(`ItemStateSwipeButton`, `positive`) on everything that can be switched off, hers and the app's; the **long-press**
+menu holds all of them, Edit first and Delete last (a row with `reorderActions` lists the moves first:
+`swipeRowSwipes(_:)` plus `SwipeRowActionButtons(place: .menu)` in its `rowActions`). A row with no action has no
+swipe; a list that archives instead of deleting keeps Archive where Delete would be (a field's suggestions); a row drawn
+inside a card (`ListCard` in a scroll view) keeps its long-press menu. The lists and what each offers are in the FD-81
+inventory (docs/plans/final-capture-defects-2026-12-13.md).
+
 ### Icons (`Icon`)
 
 The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Directional symbols
@@ -382,7 +393,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `FloatingBrandMark` (D178) | The brand icon floating, with a gloss crossing it and an orange glow under it; static with Reduce Motion. Plan's hero, the member card, the welcome |
 | `ProWordmark` (D178) | "Bello Hub" with PRO in heavy tracking and a metallic shine; read as "Bello Hub Pro" |
 | `AuroraBackdrop` (D178) | Three soft clouds of orange, pink and lilac behind a hero, fading out at the bottom |
-| `EmptyState` | The brand art (three soft orbs, orange, violet and pink, `EmptyStateArt` + `EmptyArtPalette`, MR-R9, CV-DO3; no symbol), the title in the serif (`subtitle`, held at accessibility2 so a long word never breaks), next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`, `.choice`): the state lays them out itself, ways to start that each need a line (`.choice`: icon tile, title, line under it, optional badge, a tap or a share) as one `ListCard` of `SettingsRow`s above the buttons, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's orbs, which float slowly (`EmptyArtDrift`, 7 to 9 s each way, at most 10 pt, resting as every ambient motion; D161 E1; where two overlap the light adds up in dark, `screen`), or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
+| `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`) with the screen's own symbol in `roseDeepText` (`EmptyStateArt`, D362: the calendar on an empty day, the bell on Alerts), the title in the serif (`subtitle`, held at accessibility2 so a long word never breaks), next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`, `.choice`): the state lays them out itself, ways to start that each need a line (`.choice`: icon tile, title, line under it, optional badge, a tap or a share) as one `ListCard` of `SettingsRow`s above the buttons, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, a failed page's "Try again" (`.retry`, CV-RE4, FD-72) as the neutral glass in a small capsule sized to its words (full width only when its words would not fit one line), the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, which float slowly (`EmptyArtDrift`, 5 to 9 s each way, at most 10 pt, resting as every ambient motion; D161 E1), full screen and inline alike (D362), or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar; at the accessibility sizes the title goes under the close button; its foot is `SheetPrimaryBar` (D126) |
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
@@ -660,6 +671,11 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   tapped. `check-ui-patterns.py` rule 8 fails a `.confirmationDialog` outside `AnchoredConfirmation.swift`, a question
   on a screen, list, card or stack, and a swipe-Delete list whose rows are not marked; `ConfirmationAnchorUITests`
   (`assertAnchored`) checks Sign out, a client's Delete data, Language and region's Cancel and a Services swipe.
+- **What she must know goes in the question's title (D365, FD-77).** iOS draws a confirmation's message in its own
+  grey (2.9 to 4.4:1 on light glass), which the app cannot recolor; the title is about 11:1. So the title says the
+  question and then what she must know before choosing (what is lost, what the client sees, what cannot be undone),
+  and the message keeps only the detail she can live without. A line built in code goes under the question in the
+  title too (`SignOutWarning.title`, Delete data's appointments to come, the link change's days).
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
   `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,
@@ -813,8 +829,9 @@ files on them; their allow-lists name the files each track still moves.
 | `View.screenMist()` / `View.onClientMist(_:)` (D270) | The brand's mist behind a screen, and a client's own mist behind her pages and the sheets opened from her record or appointment (decision 1). Plain (D174) still draws the plain page. `ClientMist` moved here from Screens/Shared/Client. |
 | `editorToolbar(_:hasChanges:canSave:needsChange:isSaving:hasFailed:presentation:idPrefix:onCancel:onSave:)` (D271) | "Save" in the corner (`ToolbarConfirmButton`, `common.save` unless the editor says "Add"), dimmed until something changed (unless `needsChange` is off: an action such as Pause, a new item valid as it opens) and while it cannot save; "Saving…" (`common.saving`) while the write runs, with Cancel and the swipe held, and "Try again" (`common.tryAgain`) after a failed one (boards 14I-14J; replaces `SheetConfirmButton`); Cancel asks before dropping a change (`DiscardChangesDialog`, moved here); no swipe down with changes; on a pushed form Back becomes Cancel once there is a change; a save that asks first passes its question as `saveQuestion`, put on the corner Save so it opens from it (the Your link sheet's "Change your booking address?", SET-05, MR-B7). Ids `<prefix>.cancelButton`, `.discardButton`, `.saveButton`. Services: service, package, option, add-on and Set prices. |
 | `saveOnLeave(focused:perform:)` (D271) | A typed field of a settings screen saves when it loses the focus or the screen goes away. |
-| `AddMenu` / `AddMenu.single` (D272) | The word "Add" (`common.add`) in the top corner, a native menu when more than one thing can be added. Services keeps `services.addButton` and `services.add.*`. In a section title (Documents) `fillsTarget: true` draws it as the section titles' accent "+ Add" link and makes it a 44 pt target. |
-| `ItemStateLine` + `ItemStateSwipeButton` + `itemStateAction` (D273) | A switched-off item says so in grey under its words ("Switched off"); the swipe and the long-press menu switch it ("Switch off" / "Switch on", `SwipePalette.positive`); VoiceOver gets the same action. Services and add-ons rows. |
+| `AddMenu` / `AddMenu.single` (D272) | "+ Add" (`common.add` with the plus before it, as the boards draw it: L1, MR-C2, CV-EN2; FD-47) in the top corner of every list and picker (the client pickers and What to record too), a native menu when more than one thing can be added. Services keeps `services.addButton` and `services.add.*`. In a section title (Documents) `fillsTarget: true` draws it as the section titles' accent "+ Add" link and makes it a 44 pt target. |
+| `ItemStateLine` + `ItemStateSwipeButton` + `itemStateAction` (D273) | A switched-off item says so in grey under its words ("Switched off"); the leading swipe and the long-press menu switch it ("Switch off" / "Switch on", `SwipePalette.positive`, D363); VoiceOver gets the same action. Services, add-ons and What to record rows. |
+| `swipeRowActions(_:)` + `SwipeRowActions` + `SwipeRowActionButtons` + `SwipeEditButton` (D363) | The one swipe rule of a list row of hers: trailing Edit (pencil, `SwipePalette.neutral`, `choice.action.edit`) then Delete (`SwipeDeleteButton`) on what she created, leading Switch off / on (`ItemStateSwipeButton`), all of them in the long-press menu (Edit first, Delete last); `swipeRowSwipes(_:)` for a row whose menu `reorderActions` draws. Sides with nothing show no swipe. |
 | `StatusChip.valueMissing` (D256, D273) | The one chip: `ValueMissingChip` folded into `StatusChip` as `StatusPalette.valueMissing` (attention symbol always, amber fill, `amberEdge` stroke through `StatusStyle.edge`). `ChecklistRow` shows it through `chip(for: .missingValue)`. |
 | `InlineChoiceRow` / `InlineChoiceList` (D274) | A checked list in place: optional icon tile, words, an optional line, the check at the end while chosen (`roseText`); `reservesTrailing` keeps a control's place. Replaced `ChoiceCard`, deleted in W7 (the cancel and no-show sheets were its last callers). The setup's services step is the first caller (`ServiceChoiceRow`, rows in one card per category). |
 | `fieldError(_:identifier:inset:)` (D275) | A field's error under the field, inside its card, coral footnote, read as it changes. Services' name and price errors, the price card, Set prices. |
@@ -1024,8 +1041,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
   você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
   script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
-  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a locked row "How it's answered  🔒 Pick one" (`LockedValueRow`, `FieldKindChoice`) after creation, in one card with the name typed in place (`LabeledFieldRow`, MR-C4); a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); swipe Desligar/Ligar and Delete; a row is
-  put in order by dragging it, from its long-press menu (Move up, Move down, then Switch off and Delete, 8H) or its
+  as a list with a check (`OptionCheckList`, D167; id `fieldEditor.kind.<raw>`, as the question editor's `formQuestion.kind.<raw>`), a locked row "How it's answered  🔒 Pick one" (`LockedValueRow`, `FieldKindChoice`) after creation, in one card with the name typed in place (`LabeledFieldRow`, MR-C4); a new field's options as list rows written in place (`FieldOptionsSection`, W8: no boxes; swipe or the accessibility action deletes), an existing field's behind an "Options" row (`FieldOptionsPage`, id `fieldEditor.optionsRow`, 8G); Necessário; Delete as red words); every row follows D363's swipe (FD-81): trailing Edit (`recordTemplate.editAction.<key>`, on the rows that open a sheet) and Delete (her fields only), leading Switch off / on (`ItemStateSwipeButton`, her fields and the visit's own things); the client's own things (allergies, sensitivities, preferences, requests) offer Edit only, the note nothing; a row is
+  put in order by dragging it, from its long-press menu (Move up, Move down, then Edit, Switch off and Delete, 8H) or its
   accessibility actions, with no Edit button; section titles are flush with the cards; Add in each list's header (D167; its place fixed by the tab). Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
   `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
   `fieldEditor.kind.<raw>`, `fieldEditor.answer.<n>`.
@@ -1631,7 +1648,8 @@ its newest approved board.
 - Booking page (MR-BB1 to BB7, B2): the link card says the status and a quiet accent "See what's missing" above the
   address (`HeroPalette.accent`, measured on the hero's orange glow at its peak; the hero link style uses it). The
   thumbnail is drawn on the page's own paper, in the light tokens whatever her appearance, under its address bar
-  (lock and address); each block of the page is a white card with a pencil in its corner; WhatsApp is the page's
+  (lock and address), with a `hairline` edge in the light appearance only, where the paper meets the light mist (MR-BB18,
+  FD-79); each block of the page is a white card with a pencil in its corner; WhatsApp is the page's
   outlined button. "On your page": the name row reads "Maria Silva · Studio Bella" with "In Account" under it; the photo
   row has its clients tile and her avatar before the switch (`ToggleRow.accessory`). Guests per booking is a menu
   ("Up to 1") like the notice rows. The sample times of What clients see are neutral chips (ink on sunken).
@@ -1899,7 +1917,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 ### Smart slots (D56)
 
 - **6.2 ServiceEdit, "Time around the visit"** (`ServiceTimingSection`, "Extra time"; drawn only once the service has
-  some or she adds it from "Add to service", D262 E11): native menu rows
+  some or she adds it from "Add to service", D262 E11): native menu rows (`MenuRow` with its own title, title and
+  value on one line whenever both fit, as Consent and Recommended follow-up; FD-76)
   "Prep before" and "Clean-up after" (None, 5 to 60 min; `serviceEditor.prepMenu`, `serviceEditor.cleanupMenu`), a
   "Processing time" switch with its hint ("You're free while it works…", `serviceEditor.processingToggle`) and, only
   while it is on, "Processing lasts" and "Starts after" (`serviceEditor.processingMenu`,
@@ -1950,9 +1969,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
   booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
   field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
-  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
-  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Options
-  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Restore your profession's options"); the empty state has Try
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: the
+  rows follow D363's swipe (trailing Edit opens the field's sheet, where Options live: `FieldAnswersSheet`, swipe to
+  delete, Edit to reorder, "Restore your profession's options"); the empty state has Try
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
   Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, More's plan
   row reads "x of 10 free registrations used" from the first registration ("No plan yet" while none is used) and the
@@ -2941,8 +2960,9 @@ One screen, native skeleton, the brand on top. From top to bottom:
   amber "No price" chip (`StatusChip.valueMissing`, when `ServiceValue.isMissing`) or a grey "Switched off" line. There are no
   badges. A row with the chip opens the form with the price field in focus (E3, `ServiceEditorMode.opening`).
 - **Add-ons block** (last): rows read "Henna · +15 min · +$25 · with Brows" (`AddOnLine`, `AddOnRow`). The 30-add-on note
-  goes under the block title. Each row opens the add-on form (A1); swipe or long press switches it off or on, deletes or
-  moves it. In a long-press menu Delete is the last item; in a swipe it leads (the full swipe), for services and add-ons. The Add-ons screen is gone; the Products row lives only in More.
+  goes under the block title. Each row opens the add-on form (A1); D363's swipes (`swipeRowActions`): the trailing swipe edits
+  (`services.editAction.<id>`, `addOns.editAction.<id>`) or deletes it, the leading one switches it off or on, the long
+  press holds the moves and all of them. In a long-press menu Delete is the last item; in a swipe it keeps the edge, for services and add-ons. The Add-ons screen is gone; the Products row lives only in More.
 - **Invitation (L3)**: while two or more switched-on services wait for a value, a card on top says "Your services came
   with the basics" with "Set prices" (`services.invitation.setPricesButton`), which opens the Set prices sheet over the list. With one left, its row's chip says it alone.
 - **Price card (E1-E8, P1, `Screens/Shared/Pricing/PriceCard`)**: one card for services, packages and options. It holds
@@ -3386,13 +3406,13 @@ Components.
 
 <!-- track B: begin. Only track B writes between these two lines. -->
 - **What to record** (D292–D295): two tabs (About the client · After the visit), Add in the toolbar, one row per thing (`TemplateFieldRow`: name, status line "Pick one · 4 suggestions · added by you", chevron only when the row opens a sheet), the app's own things among her fields, switched-off fields in their own section. First visit: one info notice (`recordField.firstTime`) until her first change.
-- **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Archive, long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
+- **Thing sheet** (`FieldEditorSheet`, `BuiltInThingSheet`, `ThingSheet`): `ThingPreview` card on top (name + chips as on the record), name, How you answer, On the record, `SuggestionsSection` (header "Suggestions · N" with Add, rows with "Used in N records" or a "New" badge, swipe Edit and Archive (D363; `fieldEditor.editSuggestion.<word>`), long press Edit/Archive/Delete/order, Archived · N with Restore and its footer). editorToolbar (Cancel/Save in the corners), failureNotice on top. The products field lists her products (`ProductRow`) above its suggestions.
 - **Visit**: Dictate is a toolbar item (mic) in the bar's corner; "Save to suggestions" (link style) under a new word; "Edit what to record" (link, with the pencil) at the end of the line, apart from New field (MR-O9, FD-50), and in each field's long press.
 - **Client forms**: allergies as an `OptionCheckList` on the new-client form; failed saves as `failureNotice` with Try again.
 - **Dictation** (W3 B2, D303): Listening, Organizing and Check what I understood are titled Dictate. Listening: the breathing ring (still under Reduce Motion), the time, the live words in a card, a level-1 `StatusLine` for "plenty of detail" (3 min) or "Nothing heard" (stays, same button). Organizing: the step line (`TimelineRow`), one secondary dock button "Keep my words as notes"; a failure is `ErrorNotice` with Try again inside. Review: one `ListCard`, one `ReviewRow` per field (name; value, or before → now; "New: … · just this time"; a checkbox on the trailing side, moved under the words at the accessibility sizes); "Not dictated, left empty: …" and the lock footer; the primary "Add to visit" never dims. Back on the form a dictated row reads "✦ from dictation" under its answer until she edits it.
 - **Switches** (D336): the visit's own things (notes, reaction, aftercare, Come back in) have the same swipe/long-press "Switch off" as her fields and join the Off section.
 - **New client** (D336, CV-CL2): Allergies is one `ChoiceLink` row under Tags ("Allergies · Latex") that pushes her allergies list to tick; her About-the-client lines under it, a `SectionHeader` "About the client" and one `TreatmentFieldInput` per line.
-- **Client record** (D337): `EditWhatToRecordLink` ("Edit what to record", link style) under About's card opens `WhatToRecordSheet` at About the client; the visit's O9 opens the same sheet at After the visit.
+- **Client record** (D337): `EditWhatToRecordLink` ("Edit what to record", link style, a pencil before the words, centered under the list it ends; FD-70) under About's card opens `WhatToRecordSheet` at About the client; the visit's O9 at the end of Register visit's line is the same link (its `action` init opens the form's own sheet at After the visit; 56 pt with gloves).
 <!-- track B: end -->
 
 ### Track C1: Client record, documents, answers (W4)
@@ -3449,7 +3469,8 @@ _Nothing yet._
 - **After Book** (`BookingConfirmationView`, D320, CV-NA5): seal, "Booked", one line "Ana Costa · Thu, 10
   Dec · 14:00–15:00", the page line when the booking page does not hold it yet, "Ana gets:" over the WhatsApp bubble
   (`MessageBubble`) and "Edit text" (this time only, a `BelloNoteField` in place). Dock: **Send on WhatsApp**
-  (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now".
+  with the chat glyph (SMS fallback, `MessageDispatchPlan`; Share when there is no number) and "Not now". The bar
+  shows only ✕ (no title), and the time range never breaks inside (`Formatters.unbroken`, FD-74).
 - **Edit appointment** (`Appointments/Edit`, CV-NA8, D338): the pieces of New appointment in its order, the client row
   (avatar and name) on top, then service, add-ons, guests, plan, **Date and time** (`EditAppointmentTimeSection`: the
   days with room, the free times with the visit's own chosen, the scheduling lines with "Pick another time") and the

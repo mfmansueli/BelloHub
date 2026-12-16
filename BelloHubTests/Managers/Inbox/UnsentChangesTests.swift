@@ -59,12 +59,12 @@ struct UnsentChangesTests {
         #expect(OutboundAction.Kind.deleteClientServerData(phone: nil, bookingIds: []).isHerChange)
     }
 
-    @Test("The dialog keeps its words alone with nothing waiting and adds the count otherwise")
+    @Test("The dialog's title keeps its question alone with nothing waiting and adds the count under it otherwise")
     func dialogWords() {
-        #expect(SignOutWarning.message("Your records stay.", unsentChanges: 0) == "Your records stay.")
-        let message = SignOutWarning.message("Your records stay.", unsentChanges: 2)
-        #expect(message.hasPrefix("Your records stay.\n\n"))
-        #expect(message.hasSuffix(SignOutWarning.unsentLine(2)))
+        #expect(SignOutWarning.title("Sign out?", unsentChanges: 0) == "Sign out?")
+        let title = SignOutWarning.title("Sign out?", unsentChanges: 2)
+        #expect(title.hasPrefix("Sign out?\n"))
+        #expect(title.hasSuffix(SignOutWarning.unsentLine(2)))
         #expect(SignOutWarning.unsentLine(2).contains("2"))
         #expect(SignOutWarning.unsentLine(1) != SignOutWarning.unsentLine(2))
     }

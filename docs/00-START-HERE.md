@@ -35,7 +35,7 @@ Non-negotiables (full list in `01-PRODUCT.md`):
 | Topic | Repo today | This handoff |
 |---|---|---|
 | Devices | `TARGETED_DEVICE_FAMILY = 1,2` | **`1`** (iPhone only). Remove iPad orientations from `App.xcconfig`. iPad-compatibility mode is not offered (`UIRequiresFullScreen` not needed). |
-| `CLAUDE.md` intro and "Before writing code" paragraph | "[one-line description]", "propose… and wait for my answers" | Replace with the one-line description and the pre-answered decisions. **Do not wait for answers**: they are in `02-DECISIONS.md`. Exact text in `repo-patch/CLAUDE.md.edits.md`. |
+| `CLAUDE.md` intro and "Before writing code" paragraph | "[one-line description]", "propose… and wait for my answers" | Replace with the one-line description and the pre-answered decisions. **Do not wait for answers**: they are in `02-DECISIONS.md`. Exact text in `docs/archive/repo-patch/CLAUDE.md.edits.md` (archived, D360 B5). |
 | `CLAUDE.md` §5 languages | "[decide with me]" | The fourteen localizations above. |
 | Bundle ids (`Config/App.xcconfig`, `UnitTests.xcconfig`, `UITests.xcconfig`) | `com.iagoxavierdelima.BelloHub`, `…BelloHubTests`, `…BelloHubUITests` | `com.bellohub`, `com.bellohub.BelloHubTests`, `com.bellohub.BelloHubUITests` (D38). Team stays `X5392U638Q`. |
 | `DESIGN.md` identity | "Not decided yet" + blue placeholder palette | Real identity from `08-DESIGN-SYSTEM.md`. |

@@ -90,9 +90,8 @@ struct ClientPickerList: View {
     private var newClientButton: some ToolbarContent {
         if !clients.isEmpty {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { addsClient = true } label: { Text("common.add") }
+                AddMenu.single(identifier: "clientPicker.newClientButton") { addsClient = true }
                     .accessibilityLabel(Text("newAppointment.client.new"))
-                    .accessibilityIdentifier("clientPicker.newClientButton")
             }
         }
     }

@@ -1,7 +1,7 @@
 {
   "bk1.approval": "Prima volta? {name} conferma di persona la tua prima prenotazione, di solito entro poche ore.",
   "bk1.book": "Prenota appuntamento",
-  "bk1.credentials": "Formazione e certificati",
+  "bk1.credentials": "Formazione",
   "bk1.credentialsCount": {
     "one": "{count} certificato",
     "other": "{count} certificati"

@@ -16,7 +16,8 @@ enum IPhoneCalendarLiveLine {
         formatter.dateStyle = .none
         formatter.timeStyle = .short
         let start = Date(timeIntervalSince1970: 10 * 3600)
-        let range = formatter.string(from: start, to: start.addingTimeInterval(3600))
+        // Whole on the line ("10:00–" over "11:00 AM" in English, FD-74).
+        let range = Formatters.unbroken(formatter.string(from: start, to: start.addingTimeInterval(3600)))
         return LocalizedStringResource(
             "iPhoneCalendar.live", defaultValue: "In your calendar: “Bello Hub appointment · \(range)”"
         ).resolved(in: locale)

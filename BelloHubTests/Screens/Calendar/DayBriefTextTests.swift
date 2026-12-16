@@ -31,9 +31,9 @@ struct DayBriefTextTests {
 
     @Test("A stretch of time on the line never breaks at its dash")
     func unbroken() {
-        #expect(DayBriefText.unbroken("free 9:00–11:00 and 12:00–18:00")
+        #expect(Formatters.unbroken("free 9:00–11:00 and 12:00–18:00")
             == "free 9:00\u{2060}–\u{2060}11:00 and 12:00\u{2060}–\u{2060}18:00")
-        #expect(DayBriefText.unbroken("Nothing booked yet") == "Nothing booked yet")
+        #expect(Formatters.unbroken("Nothing booked yet") == "Nothing booked yet")
     }
 
     @Test("Two stretches are both said; three or more are counted with the first start")

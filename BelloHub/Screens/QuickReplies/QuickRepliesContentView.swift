@@ -80,10 +80,9 @@ struct QuickRepliesContentView: View {
                         .accessibilityHint(Text("quickReplies.row.hint"))
                         .accessibilityIdentifier("quickReplies.row.\(reply.id.uuidString)")
                         .confirmationRow(reply.id)
-                        // Only her own replies can go; a built-in one goes back to the original in its sheet. The
-                        // swipe's twin is in the long-press menu (AX-M).
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
-                        .contextMenu { deleteAction(reply, place: .menu) }
+                        // D363: Edit on every reply; Delete only on her own (a built-in one goes back to the original
+                        // in its sheet). The swipe's twins are in the long-press menu (AX-M).
+                        .swipeRowActions(actions(for: reply))
                 }
             } header: {
                 SectionHeader("quickReplies.section.yours", placement: .inline)
@@ -116,14 +115,17 @@ struct QuickRepliesContentView: View {
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
     }
 
-    @ViewBuilder
-    private func deleteAction(_ reply: QuickReply, place: SwipeDeleteButton.Place = .swipe) -> some View {
+    private func actions(for reply: QuickReply) -> SwipeRowActions {
+        var actions = SwipeRowActions(
+            edit: .init(identifier: "quickReplies.editAction.\(reply.id.uuidString)") { editor = .edit(reply) }
+        )
         if reply.builtIn == nil {
-            SwipeDeleteButton(
-                title: Text("quickReplies.editor.delete"), place: place,
+            actions.delete = .init(
+                title: Text("quickReplies.editor.delete"),
                 identifier: "quickReplies.deleteAction.\(reply.id.uuidString)"
             ) { pendingDeletion = reply }
         }
+        return actions
     }
 }
 

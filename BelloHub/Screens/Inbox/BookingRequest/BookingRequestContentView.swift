@@ -179,7 +179,8 @@ struct BookingRequestContentView: View {
     private var declineTitle: LocalizedStringResource {
         let name = BidiIsolate.wrap(viewModel.clientFirstName)
         return LocalizedStringResource(
-            "bookingRequest.decline.confirmTitle", defaultValue: "Decline \(name)'s request?"
+            "bookingRequest.decline.confirmTitle",
+            defaultValue: "Decline \(name)'s request? They may get a link to choose another time."
         ).localized(in: locale)
     }
 

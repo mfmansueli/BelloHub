@@ -38,7 +38,7 @@ struct AddOnsBlockSection: View {
                             if viewModel.addOns.count > 1 {
                                 Button(action: onReorder) { Text("services.reorder") }
                             }
-                            actions(for: addOn, place: .menu)
+                            SwipeRowActionButtons(actions: actions(for: addOn), place: .menu)
                         }
                     )
             }
@@ -84,23 +84,23 @@ struct AddOnsBlockSection: View {
         .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(for: addOn, place: .swipe) }
+        .swipeRowSwipes(actions(for: addOn))
         .accessibilityIdentifier("addOns.row.\(addOn.id.uuidString)")
         .accessibilityHint(Text("addOns.row.hint"))
         .confirmationRow(addOn.id)
     }
 
-    /// Delete leads a swipe (the full swipe) and ends a menu, where the destructive item goes last.
-    @ViewBuilder
-    private func actions(for addOn: AddOn, place: SwipeDeleteButton.Place) -> some View {
-        let delete = SwipeDeleteButton(
-            title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
-        ) { onDelete(addOn) }
-        if place == .swipe { delete }
-        ItemStateSwipeButton(isOn: addOn.isOffered, identifier: "addOns.activeAction.\(addOn.id.uuidString)") {
-            viewModel.setOffered($0, for: addOn)
-        }
-        if place == .menu { delete }
+    /// D363: Edit (it opens the add-on) and Delete trailing, Switch off / on leading, all of them in the menu.
+    private func actions(for addOn: AddOn) -> SwipeRowActions {
+        SwipeRowActions(
+            edit: .init(identifier: "addOns.editAction.\(addOn.id.uuidString)") { onOpen(addOn) },
+            delete: .init(
+                title: Text("addOns.delete.action"), identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
+            ) { onDelete(addOn) },
+            state: .init(isOn: addOn.isOffered, identifier: "addOns.activeAction.\(addOn.id.uuidString)") {
+                viewModel.setOffered($0, for: addOn)
+            }
+        )
     }
 
     private var seeAll: some View {

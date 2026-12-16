@@ -10,8 +10,9 @@ import SwiftUI
 /// profession's, hers and the app's own, in the order the record and Register visit show them, with a status line
 /// that says how she answers and how many suggestions it has. Tapping a row opens that thing's one sheet (its
 /// suggestions inside; Saved options and Products are gone as screens). Add sits in the corner and adds to the moment
-/// chosen. The switched-off fields wait under "Off"; a switch and Delete are on the row's swipes and long press, the
-/// order in the long press. Every change from the list is saved at once; a sheet saves with Save in its corner.
+/// chosen. The switched-off fields wait under "Off". Every row answers to D363's swipe: Edit (when it opens a sheet)
+/// and Delete (her own fields) trailing, Switch off / on leading, all of them and the order in the long press. Every
+/// change from the list is saved at once; a sheet saves with Save in its corner.
 struct RecordTemplateContentView: View {
     @State var viewModel: RecordTemplateViewModel
     @State var tab: RecordTemplateTab
@@ -64,7 +65,7 @@ struct RecordTemplateContentView: View {
             EmptyState(
                 icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message",
                 actions: [
-                    .primary(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
+                    .retry(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
                 ]
             )
             .accessibilityIdentifier("recordTemplate.empty")
@@ -90,13 +91,12 @@ struct RecordTemplateContentView: View {
         .refreshable { await viewModel.loadAsync() }
     }
 
-    /// Add, one word in the corner (rule 4): a new thing of the moment the segmented control shows (item 26).
+    /// "+ Add" in the corner (rule 4, `AddMenu`): a new thing of the moment the segmented control shows (item 26).
     @ToolbarContentBuilder
     private var addButton: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button { editor = .add(tab.place) } label: { Text("common.add") }
+            AddMenu.single(identifier: "recordTemplate.addButton") { editor = .add(tab.place) }
                 .disabled(!canAdd)
-                .accessibilityIdentifier("recordTemplate.addButton")
         }
     }
 
@@ -202,20 +202,16 @@ struct RecordTemplateContentView: View {
             ForEach(rows) { thing in
                 if case .field(let field) = thing, let index = fields.firstIndex(of: field) {
                     thingRow(thing, isMovable: fields.count > 1)
-                        .swipeActions(edge: .leading) { switchAction(field) }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
+                        .swipeRowSwipes(actions(for: thing, isOn: true))
                         .reorderActions(
                             index: index, count: fields.count,
                             move: { viewModel.moveFields(fields, from: $0, to: $1) },
                             rowActions: {
-                                switchAction(field)
-                                deleteAction(field, place: .menu)
+                                SwipeRowActionButtons(actions: actions(for: thing, isOn: true), place: .menu)
                             }
                         )
-                } else if case .builtIn(let builtIn) = thing, builtIn.canSwitchOff {
-                    thingRow(thing).thingSwitch(builtIn, isOn: true) { viewModel.setThing(builtIn, on: false) }
                 } else {
-                    thingRow(thing)
+                    thingRow(thing).swipeRowActions(actions(for: thing, isOn: true))
                 }
             }
         } footer: {
@@ -230,17 +226,7 @@ struct RecordTemplateContentView: View {
         if !rows.isEmpty {
             Section {
                 ForEach(rows) { thing in
-                    if case .field(let field) = thing {
-                        thingRow(thing)
-                            .swipeActions(edge: .leading) { switchAction(field) }
-                            .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
-                            .contextMenu {
-                                switchAction(field)
-                                deleteAction(field, place: .menu)
-                            }
-                    } else if case .builtIn(let builtIn) = thing {
-                        thingRow(thing).thingSwitch(builtIn, isOn: false) { viewModel.setThing(builtIn, on: true) }
-                    }
+                    thingRow(thing).swipeRowActions(actions(for: thing, isOn: false))
                 }
             } header: {
                 SectionHeader("recordTemplate.section.off", placement: .inline)
@@ -273,28 +259,34 @@ struct RecordTemplateContentView: View {
         .accessibilityIdentifier("recordTemplate.field.\(thing.key)")
     }
 
-    /// "Switch off" or "Switch on": the quick way, without opening the sheet (rule 6: the switch lives in the sheet).
-    private func switchAction(_ field: RecordFieldSetting) -> some View {
-        Button { viewModel.setField(field.key, on: !field.isOn) } label: {
-            Label {
-                Text(field.isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
-            } icon: {
-                Image(icon: .power)
+    /// The row's actions (D363): Edit opens its sheet, Delete (asked first) only on her own fields, and Switch off /
+    /// on, the quick way without the sheet (rule 6: the switch lives in the sheet), on what can be switched off.
+    /// `isOn` is the section's for the app's own things; a field says it itself.
+    private func actions(for thing: RecordThing, isOn: Bool) -> SwipeRowActions {
+        var actions = SwipeRowActions()
+        if thing.opensSheet {
+            actions.edit = .init(identifier: "recordTemplate.editAction.\(thing.key)") {
+                editor = ThingSheetMode(thing)
             }
         }
-        .tint(SwipePalette.neutral)
-        .accessibilityIdentifier("recordTemplate.switchAction.\(field.key)")
-    }
-
-    /// Delete, asked first, for a field of hers.
-    @ViewBuilder
-    private func deleteAction(_ field: RecordFieldSetting, place: SwipeDeleteButton.Place = .swipe) -> some View {
-        if field.isCustom {
-            SwipeDeleteButton(
-                title: Text("fieldEditor.delete"), place: place,
-                identifier: place == .swipe ? "recordTemplate.deleteAction.\(field.key)" : nil
-            ) { pendingDeletion = field }
+        switch thing {
+        case .field(let field):
+            actions.state = .init(isOn: field.isOn, identifier: "recordTemplate.switchAction.\(field.key)") {
+                viewModel.setField(field.key, on: $0)
+            }
+            if thing.canDelete {
+                actions.delete = .init(
+                    title: Text("fieldEditor.delete"), identifier: "recordTemplate.deleteAction.\(field.key)"
+                ) { pendingDeletion = field }
+            }
+        case .builtIn(let builtIn):
+            if thing.canSwitchOff {
+                actions.state = .init(isOn: isOn, identifier: "recordTemplate.switchAction.\(builtIn.rawValue)") {
+                    viewModel.setThing(builtIn, on: $0)
+                }
+            }
         }
+        return actions
     }
 
     /// The small line under a card, in line with its title.

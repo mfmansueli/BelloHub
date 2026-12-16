@@ -131,7 +131,7 @@ struct ClientsView: View {
     private var errorState: some View {
         EmptyState(
             icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
-            actions: [.primary(Text("clients.error.retry"), id: "clients.error.retryButton", action: viewModel.retry)]
+            actions: [.retry(Text("clients.error.retry"), id: "clients.error.retryButton", action: viewModel.retry)]
         )
         .accessibilityIdentifier("clients.error")
         .centeredOnScreen()

@@ -134,6 +134,14 @@ struct AccountContentView: View {
         }
     }
 
+    /// The question, with the changes sign-out would delete when there are any (`SignOutWarning`, D365).
+    private var signOutTitle: Text {
+        Text(verbatim: SignOutWarning.title(
+            String(interface: LocalizedStringResource("more.signOut.confirmTitle")),
+            unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
+        ))
+    }
+
     private var sessionSection: some View {
         SettingsSection(title: "account.section.session") {
             ListCard(dividerInset: 72) {
@@ -144,17 +152,14 @@ struct AccountContentView: View {
                     )
                 }
                 .accessibilityIdentifier("account.signOutButton")
-                .anchoredConfirmation(Text("more.signOut.confirmTitle"), isPresented: $confirmsSignOut) {
+                // TS-06 (E16): the changes sign-out would delete are counted in the title (D365); the words are
+                // `SignOutWarning`'s.
+                .anchoredConfirmation(signOutTitle, isPresented: $confirmsSignOut) {
                     Button(role: .destructive, action: viewModel.confirmSignOut) { Text("more.signOut.confirm") }
                         .accessibilityIdentifier("account.signOutConfirmButton")
                     Button(role: .cancel) {} label: { Text("common.cancel") }
                 } message: {
-                    // TS-06 (E16): the changes sign-out would delete are counted here; the words are
-                    // `SignOutWarning`'s.
-                    Text(verbatim: SignOutWarning.message(
-                        String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
-                        unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
-                    ))
+                    Text(verbatim: String(interface: LocalizedStringResource("more.signOut.confirmMessage")))
                 }
                 Button { viewModel.send(.tappedDelete) } label: {
                     SettingsRow(

@@ -30,7 +30,11 @@ WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
 SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 # The one owner of the system question, which opens it next to what asked (rule 8).
 CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
-SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# The swipe's own parts: they draw Delete for the rows that use them (D363), so the rows are checked, not these.
+SWIPE_DELETE_OWNERS = ("DesignSystem/Components/SwipeDeleteButton.swift", "DesignSystem/Components/SwipeEditButton.swift",
+                       "DesignSystem/Components/SwipeRowActionButtons.swift")
+# A Delete on a row's swipe: the button itself, or the Delete of the shared row actions (`SwipeRowActions`).
+SWIPE_DELETE = re.compile(r"SwipeDeleteButton\(|SwipeRowActions\.Delete\(|\bdelete:\s*\.init\(|\.delete = \.init\(")
 # Raw switches a screen may keep (rule 13), each with why: a row with two controls (the words open an editor, the
 # switch is its own control), which stacks the switch under the words at the accessibility sizes itself.
 TOGGLE_ALLOWED = {
@@ -454,7 +458,8 @@ def check(path, text):
     if screens and not any(owner in str(rel) for owner in EDITOR_BY_HAND_ALLOWED):
         for match in EDITOR_BY_HAND.finditer(code):
             yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an editor's Cancel by hand; use .editorToolbar"
-    if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
+    if not any(owner in str(rel) for owner in SWIPE_DELETE_OWNERS) and SWIPE_DELETE.search(code) and \
+            ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")
 

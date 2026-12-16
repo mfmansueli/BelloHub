@@ -43,13 +43,12 @@ struct DevicesView: View {
                                 Button { removing = device } label: { Text("devices.remove") }
                             }
                         }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            if !isThis(device) {
-                                SwipeDeleteButton(title: Text("devices.remove"), identifier: "devices.removeAction") {
-                                    removing = device
-                                }
+                        // D363: Remove on the trailing swipe and in the long-press menu; this iPhone has none.
+                        .swipeRowActions(isThis(device) ? SwipeRowActions() : SwipeRowActions(
+                            delete: .init(title: Text("devices.remove"), identifier: "devices.removeAction") {
+                                removing = device
                             }
-                        }
+                        ))
                         .confirmationRow(device.id)
                 }
             } header: {
@@ -98,8 +97,11 @@ struct DevicesView: View {
 
     private var confirmTitle: String {
         let name = removing?.name ?? ""
-        return LocalizedStringResource("devices.remove.confirm.title", defaultValue: "Remove \(name)?")
-            .resolved(in: locale)
+        return LocalizedStringResource(
+            "devices.remove.confirm.title",
+            defaultValue: "Remove \(name)? It erases its copy of your records when it next opens."
+        )
+        .resolved(in: locale)
     }
 
     private func remove(_ device: AccountDevice) async {

@@ -64,7 +64,7 @@
   ],
   [
    "itemState.switchOff",
-   "Swipe and long-press action that switches a list item off (D273). Same as services.switchOff.",
+   "The one switch-off word of the app (D273, D363; LANG-63): the leading swipe and the long-press item on every list of hers, whatever the item (a service, an add-on, a field or one of the app's own visit items in What to record, a tag, a quick reply, a link), read beside itemState.off. Same as services.switchOff. pt-BR and pt-PT Desativar, never Desligar (Ligar is also Call, on the Clients row's swipe).",
    "Switch off",
    "Desativar",
    "Desativar",
@@ -80,7 +80,7 @@
   ],
   [
    "itemState.switchOn",
-   "Swipe and long-press action that switches a list item back on (D273). Same as services.switchOn.",
+   "The one switch-on word of the app (D273, D363; LANG-63): the leading swipe and the long-press item that switches a list item back on, whatever the item. Same as services.switchOn. pt-BR and pt-PT Ativar, never Ligar (also Call).",
    "Switch on",
    "Ativar",
    "Ativar",

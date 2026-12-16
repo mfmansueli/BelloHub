@@ -94,7 +94,7 @@ struct FollowUpReasonText {
         case .markedSentByHer(let at):
             let when = moment(at)
             return text(LocalizedStringResource(
-                "followUpQueue.delivery.marked", defaultValue: "Marked as sent by you, \(when)"
+                "followUpQueue.delivery.markedSent", defaultValue: "Marked as sent by you, \(when)."
             ))
         }
     }

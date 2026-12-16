@@ -60,6 +60,7 @@
  "visitDetail.status.open": "Finalised · editable for %@",
  "visitForm.finalize": "Finalise record",
  "visitForm.finalizeShort": "Finalise",
+ "visitForm.missing.notice": "Fill in to finalise: %@. Your draft is saved.",
  "visitForm.required.missing": "Fill this in to finalise. Your draft is saved.",
  "visitForm.row.needed": "Needed to finalise",
  "waitlist.title": "Waiting list",
