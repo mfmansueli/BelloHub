@@ -1979,6 +1979,42 @@ the pt and ar switch words, pt-PT never *Ligar* for Link, one "for good" per loc
 `credentials.title` and `bookingSettings.thumbnail.training`. No native person has read these texts; they stay
 `needs_review`.
 
+### 4.38 W11 health form strings, native pass (LANG-70, translator, decided 2026-12-16)
+
+The D364 keys of Questions you ask (`formTemplates.askHelp`, `.orderNote`, `.offNote`, `.section.off`,
+`.versionNote`, `.own.deleteMessage`), read in all fourteen localizations.
+
+- **Ready-made question** (glossary): one of the health questions that come with the app, the ones with a switch and
+  fixed wording; hers are *Your questions*. pt-BR *pergunta pronta*, pt-PT *predefinida*, es-MX, es-419 and es
+  *predefinida* (never *predeterminada*, a default setting), it *predefinita*, fr *prédéfinie*, de *vorgegebene Frage*
+  (never *Standardfrage*), tr *hazır soru* (*Hazır yanıt* stays banned for the quick replies, LANG-08), id *pertanyaan
+  bawaan* (as *Bawaan aplikasi*, `fieldEditor.locked.hint`), hi *पहले से तैयार सवाल* (the word for ready-made, as in
+  *पहले से तैयार टेम्पलेट*; *पहले से बने* reads as "already built"), ar *سؤال جاهز* (never *افتراضي*, a default value).
+  It is never the form template's word (*Modelo, Plantilla, Modello, Modèle, Vorlage, Şablon*, LANG-27).
+- **Filled-in health forms keep the health form's word** (LANG-33) in the version footnote: pt-PT *questionários*, es
+  and es-MX *cuestionarios*, it *questionari*, fr *questionnaires*, de *Anamnesebögen* (a footnote is not a list line,
+  LANG-25). pt-BR *formulários*, tr *formlar*, id *formulir*, hi *फ़ॉर्म* and ar *الاستمارات* already were. tr says the
+  order as *sıralama* (*sıralarında* also reads as rows).
+- **"Switched off" over the questions agrees with them**: pt *Desativadas*, es *Desactivadas*, it *Disattivate*, fr
+  *Désactivées*, ar *غير مفعّلة*; the fields of What to record are *Desativados, Desactivados, Disattivati, Désactivés*,
+  and the line under one item stays the generic `itemState.off` (LANG-63).
+- **"Clients answer them in the order you set"**: pt-PT says the clients in the plural (*Os clientes respondem pela
+  ordem que escolher*): in *O cliente responde pela ordem que escolher* the client is the one who chooses. hi answers a
+  question with *के जवाब* (*इनके जवाब देते हैं*; *इन्हें जवाब देते हैं* answers people). tr names the object (*Müşteriler
+  soruları … yanıtlar*), so *yanıtlar* cannot read as the noun "answers". ar *حسب ترتيبك* keeps "you set" with the
+  unvoweled suffix instead of a second-person verb (§4.1).
+- **The delete message of her own question** (`formTemplates.own.deleteMessage`) says *asked* as `formTemplates.offNote`
+  does: es *ya no se les hará a los clientes* (never *dejarán de verla*: clients answer a question, and in *Al guardar,
+  los clientes…* the clients read as the ones who save). Its second clause takes offNote's words, except where they
+  would repeat the Save verb: pt-PT *mantêm-se* (not *guardadas* after *guardar*), it *vengono conservate* (not *salvate*
+  after *salvi*), id *tetap ada* (not *tersimpan* after *simpan*).
+- fr writes the no-break space before *;* in both footnotes and in the delete message (LANG-38).
+
+`LANG-70` rules in scripts/check-strings.py hold the ready-made word in `formTemplates.orderNote`, the health form
+word in `formTemplates.versionNote`, the feminine plural of `formTemplates.section.off`, the switch words on the new
+keys (`SWITCH_KEYS`), and the fr spaces and the typographic apostrophe (also on `formTemplates.own.deleteMessage`). No native person has read these texts; they
+stay `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

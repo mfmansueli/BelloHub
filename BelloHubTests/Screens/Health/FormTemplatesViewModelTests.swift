@@ -45,8 +45,10 @@ struct FormTemplatesViewModelTests {
 
         #expect(rig.model.hasLoaded && rig.model.errorMessage == nil)
         #expect(rig.model.currentVersion == 1 && rig.model.reviewMonths == 6)
-        #expect(rig.model.enabledKeys == ["allergies", "medication", "pregnancy", "notes"])
+        #expect(rig.model.askedKeys == ["allergies", "medication", "pregnancy", "notes"])
         #expect(rig.model.offered.map(\.key) == ["allergies", "medication", "pregnancy", "sunExposure", "notes"])
+        #expect(rig.model.askedRows.map(\.key) == ["allergies", "medication", "pregnancy", "notes"])
+        #expect(rig.model.switchedOff.map(\.key) == ["sunExposure"])
         #expect(try await rig.repository.healthFormTemplates().count == 1)
         #expect(!rig.model.hasChanges && !rig.model.canSave && !rig.model.didSave)
     }
@@ -69,7 +71,7 @@ struct FormTemplatesViewModelTests {
 
     // MARK: - Editing and saving
 
-    @Test("Switching a question changes the version on save: version 2, in catalog order, version 1 untouched")
+    @Test("Switching a question changes the version on save: one switched on comes last, version 1 untouched")
     func newVersion() async throws {
         let rig = try await makeRig()
         await rig.model.load()
@@ -85,7 +87,7 @@ struct FormTemplatesViewModelTests {
         let stored = try await rig.repository.healthFormTemplates()
         #expect(stored.map(\.version) == [1, 2])
         #expect(stored[0].questionKeys == ["allergies", "medication", "pregnancy", "notes"])
-        #expect(stored[1].questionKeys == ["allergies", "medication", "sunExposure", "notes"])
+        #expect(stored[1].questionKeys == ["allergies", "medication", "notes", "sunExposure"])
         #expect(!rig.model.hasChanges && !rig.model.canSave)
     }
 
@@ -161,7 +163,7 @@ struct FormTemplatesViewModelTests {
         await rig.model.load()
 
         #expect(rig.model.offered.map(\.key) == ["allergies", "medication", "scalp", "notes"])
-        #expect(rig.model.enabledKeys == ["allergies", "medication", "scalp", "notes"])
+        #expect(rig.model.askedKeys == ["allergies", "medication", "scalp", "notes"])
     }
 
     // MARK: - Her own questions (12.2)
@@ -185,5 +187,45 @@ struct FormTemplatesViewModelTests {
         #expect(rig.model.ownQuestions.map(\.prompt) == ["Do you get keloids?"] && rig.model.hasChanges)
         rig.model.deleteOwn(keloids.key)
         #expect(rig.model.ownQuestions.isEmpty && rig.model.hasChanges)
+        #expect(!rig.model.askedKeys.contains(keloids.key))
+    }
+
+    // MARK: - Order (D364)
+
+    @Test("Her question comes last, moves among the app's, and the save keeps her order as the next version")
+    func order() async throws {
+        let rig = try await makeRig()
+        await rig.model.load()
+        let keloids = HealthOwnQuestion(prompt: "Have you had keloids?", kind: .yesNo)
+        rig.model.saveOwn(keloids)
+        #expect(rig.model.askedRows.map(\.key) == ["allergies", "medication", "pregnancy", "notes", keloids.key])
+
+        rig.model.move(from: IndexSet(integer: 4), to: 1)
+        rig.model.move(from: IndexSet(integer: 4), to: 0)
+        #expect(rig.model.askedRows.map(\.key) == ["notes", "allergies", keloids.key, "medication", "pregnancy"])
+        await rig.model.saveAsync()
+
+        let stored = try await rig.repository.healthFormTemplates()
+        #expect(stored.last?.version == 2)
+        #expect(stored.last?.allQuestionKeys == ["notes", "allergies", keloids.key, "medication", "pregnancy"])
+        #expect(!rig.model.hasChanges)
+
+        rig.model.move(from: IndexSet(integer: 0), to: 5)
+        #expect(rig.model.hasChanges && rig.model.canSave, "moving alone is a change")
+    }
+
+    @Test("A question switched off waits under Switched off and returns to its place when switched on again")
+    func switchedOffReturns() async throws {
+        let rig = try await makeRig()
+        await rig.model.load()
+        let medication = try question("medication", in: rig.model)
+
+        rig.model.setOn(false, for: medication)
+        #expect(rig.model.switchedOff.map(\.key) == ["medication", "sunExposure"])
+        #expect(rig.model.askedRows.map(\.key) == ["allergies", "pregnancy", "notes"])
+
+        rig.model.setOn(true, for: medication)
+        #expect(rig.model.askedRows.map(\.key) == ["allergies", "medication", "pregnancy", "notes"])
+        #expect(!rig.model.hasChanges)
     }
 }

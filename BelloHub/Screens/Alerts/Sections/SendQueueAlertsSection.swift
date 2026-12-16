@@ -8,7 +8,8 @@ import SwiftUI
 /// The top of Alerts (D176, canvas boards "Dia cheio" and "Dia calmo"): "To send" with "See all", the one primary
 /// button "Send one by one" with its count, at most 3 messages, and one line for the rest that opens the full list.
 /// With nothing due now it is one slim line with the time of the next one. What passed its time is never shown here.
-/// It ends with the "When to suggest" door (MR-G3, FD-56), as the full queue does.
+/// "See all" is said once, in the header: the lines open the same list without repeating the word (FD-83: the calm
+/// line showed it a second time). It ends with the "When to suggest" door (MR-G3, FD-56), as the full queue does.
 struct SendQueueAlertsSection: View {
     let queue: SendQueue
     let wording: SendQueueWording
@@ -65,17 +66,16 @@ struct SendQueueAlertsSection: View {
         lineButton(wording.calm(queue), identifier: "alerts.sendQueue.calm")
     }
 
-    /// A quiet line that opens "See all" (level 1 of the notice levels: icon and words, no box).
+    /// A quiet line that opens what "See all" opens (level 1 of the notice levels: words, no box). The header already
+    /// says "See all", so the line does not say it again; VoiceOver hears it as a button that opens the list.
     private func lineButton(_ text: String, identifier: String) -> some View {
         Button(action: onSeeAll) {
-            LineWithAction(action: .word(Text(LocalizedStringResource("sendQueue.seeAll")))) {
-                Text(spoken: text, locale: wording.formatters.locale)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(Typography.meta)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .contentShape(Rectangle())
+            Text(spoken: text, locale: wording.formatters.locale)
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)
         .accessibilityIdentifier(identifier)

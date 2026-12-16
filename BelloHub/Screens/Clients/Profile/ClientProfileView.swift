@@ -210,6 +210,10 @@ struct ClientProfileView: View {
                 .padding(.bottom, Self.pageBottom)
             }
             .refreshable { await viewModel.refreshAsync() }
+            // The record has no field of its own. Without this the keyboard of a page above it (the visit's writing
+            // page) shrank its visible height, the record laid its tabs out again, the page above was rebuilt and lost
+            // its focus, the keyboard went down and came back up, every 0.3 s with no end (FD-84).
+            .ignoresSafeArea(.keyboard)
             .accessibilityIdentifier("clientProfile.overview")
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 max(geometry.contentInsets.top, -geometry.contentOffset.y)

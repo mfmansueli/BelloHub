@@ -65,18 +65,19 @@ enum FormImportHealthRules {
         }
     }
 
-    /// The health form after the import: the matched questions switched on and her new questions added after the
-    /// ones she already wrote. Goes through `HealthFormTemplateRules.edited`, so it is the next version and every
+    /// The health form after the import: the matched questions switched on, after the ones she already asks, and her
+    /// new questions added last. Goes through `HealthFormTemplateRules.edited`, so it is the next version and every
     /// form already answered keeps its own. A question she already has with the same words is not added twice.
     static func template(
         after imported: FormHealthImport, current: HealthFormTemplate, catalog: HealthFormCatalog, now: Date
     ) -> HealthFormTemplate {
-        let keys = Set(current.questionKeys).union(imported.matches.map(\.key))
+        let asked = current.allQuestionKeys
+        let keys = asked + imported.matches.map(\.key).filter { !asked.contains($0) }
         let existing = Set(current.ownQuestions.map { FormImportRules.folded($0.prompt) })
         let added = imported.own.map { ownQuestion(from: $0.question) }
             .filter { !existing.contains(FormImportRules.folded($0.prompt)) }
         return HealthFormTemplateRules.edited(
-            current, enabling: keys, reviewEveryMonths: current.reviewEveryMonths,
+            current, asking: keys, reviewEveryMonths: current.reviewEveryMonths,
             ownQuestions: current.ownQuestions + added, in: catalog, now: now
         )
     }

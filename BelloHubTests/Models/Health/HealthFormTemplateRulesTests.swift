@@ -59,12 +59,11 @@ struct HealthFormTemplateRulesTests {
 
     // MARK: - Versions
 
-    @Test("The same questions and the same months change nothing, whatever order the keys come in")
+    @Test("The same questions in the same order and the same months change nothing")
     func unchangedEdit() {
         let current = makeHealthTemplate()
         let edited = HealthFormTemplateRules.edited(
-            current, enabling: ["notes", "pregnancy", "medication", "allergies"], reviewEveryMonths: 12,
-            in: catalog, now: TestClock.now
+            current, asking: current.allQuestionKeys, reviewEveryMonths: 12, in: catalog, now: TestClock.now
         )
         #expect(edited == current)
     }
@@ -73,42 +72,52 @@ struct HealthFormTemplateRulesTests {
     func monthsOnly() {
         let current = makeHealthTemplate(version: 3, months: 12)
         let edited = HealthFormTemplateRules.edited(
-            current, enabling: Set(current.questionKeys), reviewEveryMonths: 6, in: catalog, now: TestClock.now
+            current, asking: current.allQuestionKeys, reviewEveryMonths: 6, in: catalog, now: TestClock.now
         )
         #expect(edited.version == 3 && edited.reviewEveryMonths == 6)
         #expect(edited.questionKeys == current.questionKeys)
         #expect(edited.createdAt == current.createdAt && edited.updatedAt == TestClock.now)
     }
 
-    @Test("Changing the questions creates the next version in catalog order, and never touches the old one")
+    @Test("Changing the questions creates the next version in her order, and never touches the old one")
     func newVersion() {
         let current = makeHealthTemplate(version: 2)
         let edited = HealthFormTemplateRules.edited(
-            current, enabling: ["notes", "allergies", "sunExposure"], reviewEveryMonths: 24, in: catalog,
+            current, asking: ["notes", "allergies", "sunExposure"], reviewEveryMonths: 24, in: catalog,
             now: TestClock.now
         )
         #expect(edited.version == 3)
-        #expect(edited.questionKeys == ["allergies", "sunExposure", "notes"])
+        #expect(edited.questionKeys == ["notes", "allergies", "sunExposure"])
         #expect(edited.reviewEveryMonths == 24)
         #expect(edited.createdAt == TestClock.now)
         #expect(edited.id != current.id)
         #expect(current.questionKeys == ["allergies", "medication", "pregnancy", "notes"])
     }
 
-    @Test("A question key this version does not know is kept when the questions change")
+    @Test("A question key this version does not know is kept when the questions change: in its place, or last")
     func unknownKeysSurvive() {
         let current = makeHealthTemplate(keys: ["allergies", "fromTheFuture"])
-        let edited = HealthFormTemplateRules.edited(
-            current, enabling: ["allergies", "medication"], reviewEveryMonths: 12, in: catalog, now: TestClock.now
+        let left = HealthFormTemplateRules.edited(
+            current, asking: ["allergies", "medication"], reviewEveryMonths: 12, in: catalog, now: TestClock.now
         )
-        #expect(edited.questionKeys == ["allergies", "medication", "fromTheFuture"])
+        #expect(left.questionKeys == ["allergies", "medication", "fromTheFuture"])
+        let placed = HealthFormTemplateRules.edited(
+            current, asking: ["fromTheFuture", "medication", "allergies"], reviewEveryMonths: 12, in: catalog,
+            now: TestClock.now
+        )
+        #expect(placed.questionKeys == ["fromTheFuture", "medication", "allergies"])
+        let invented = HealthFormTemplateRules.edited(
+            current, asking: ["allergies", "madeUp", "fromTheFuture"], reviewEveryMonths: 12, in: catalog,
+            now: TestClock.now
+        )
+        #expect(invented == current, "a key nobody stored is not asked")
     }
 
     @Test("A review period outside the choices is ignored")
     func invalidMonths() {
         let current = makeHealthTemplate(months: 12)
         let edited = HealthFormTemplateRules.edited(
-            current, enabling: Set(current.questionKeys), reviewEveryMonths: 5, in: catalog, now: TestClock.now
+            current, asking: current.allQuestionKeys, reviewEveryMonths: 5, in: catalog, now: TestClock.now
         )
         #expect(edited == current)
         #expect(HealthFormTemplateRules.reviewOptions == [3, 6, 12, 24])
@@ -121,8 +130,11 @@ struct HealthFormTemplateRulesTests {
         sameQuestions.reviewEveryMonths = 3
         var otherQuestions = stored
         otherQuestions.questionKeys = ["allergies"]
+        var otherOrder = stored
+        otherOrder.questionKeys = stored.questionKeys.reversed()
         #expect(HealthFormTemplateRules.accepts(sameQuestions, over: stored))
         #expect(!HealthFormTemplateRules.accepts(otherQuestions, over: stored))
+        #expect(!HealthFormTemplateRules.accepts(otherOrder, over: stored), "the order is part of a version (D364)")
         #expect(HealthFormTemplateRules.accepts(otherQuestions, over: nil))
     }
 

@@ -102,8 +102,10 @@ struct FormImportHealthRulesTests {
         let next = FormImportHealthRules.template(after: imported, current: current, catalog: catalog,
                                                   now: TestClock.now)
         #expect(next.version == 2)
-        #expect(Set(next.questionKeys) == ["allergies", "medication"])
         #expect(next.ownQuestions.map(\.prompt) == ["Keloids?", "Acids?"])
         #expect(next.ownQuestions.first?.key == existing.key)
+        // D364: the match comes after what she already asks, and her new question last.
+        let added = try #require(next.ownQuestions.last?.key)
+        #expect(next.allQuestionKeys == ["allergies", existing.key, "medication", added])
     }
 }

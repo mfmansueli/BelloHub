@@ -59,26 +59,24 @@ enum HealthFormTemplateRules {
 
     // MARK: - Versions
 
-    /// The template after an edit. Changing which questions are on, or her own questions (12.2), creates the **next
-    /// version** (the old one stays, because forms signed on it refer to it); changing only "ask again every" updates
-    /// the current version, which the clients' answers do not depend on. The same questions and the same months
-    /// return `current`. `ownQuestions` nil keeps hers as they are.
+    /// The template after an edit. `keys` are the questions she asks, in the client's order (D364): the catalog's she
+    /// switched on and hers, mixed as she put them. Changing which questions are on, their order, or her own questions
+    /// (12.2) creates the **next version** (the old one stays, because forms signed on it refer to it); changing only
+    /// "ask again every" updates the current version, which the clients' answers do not depend on. The same questions
+    /// in the same order and the same months return `current`. `ownQuestions` nil keeps hers as they are.
     static func edited(
         _ current: HealthFormTemplate,
-        enabling keys: Set<String>,
+        asking keys: [String],
         reviewEveryMonths: Int,
         ownQuestions: [HealthOwnQuestion]? = nil,
         in catalog: HealthFormCatalog,
         now: Date
     ) -> HealthFormTemplate {
-        let known = Set(catalog.questions.map(\.key))
-        let chosen = catalog.questions.map(\.key).filter(keys.contains)
-        let preserved = current.questionKeys.filter { !known.contains($0) }
-        let newKeys = chosen + preserved
         let months = reviewOptions.contains(reviewEveryMonths) ? reviewEveryMonths : current.reviewEveryMonths
         let own = cleaned(ownQuestions ?? current.ownQuestions)
+        let newKeys = ordered(keys, own: own, preserving: current, in: catalog)
 
-        if Set(newKeys) == Set(current.questionKeys), own == current.ownQuestions {
+        if newKeys == current.allQuestionKeys, own == current.ownQuestions {
             guard months != current.reviewEveryMonths else { return current }
             var updated = current
             updated.reviewEveryMonths = months
@@ -87,6 +85,39 @@ enum HealthFormTemplateRules {
         }
         return HealthFormTemplate(version: current.version + 1, questionKeys: newKeys,
                                   reviewEveryMonths: months, createdAt: now, ownQuestions: own)
+    }
+
+    /// `asked` with `key` asked again (D364): back in its place when the version she opened asked it (after the
+    /// nearest question before it there that is still asked, so switching off and on again is no change), and last
+    /// when it was off, where she sees it arrive and moves it from there.
+    static func askingAgain(_ key: String, in asked: [String], opened: [String]) -> [String] {
+        guard !asked.contains(key) else { return asked }
+        var result = asked
+        guard let index = opened.firstIndex(of: key) else {
+            result.append(key)
+            return result
+        }
+        let before = opened[..<index].reversed().first { asked.contains($0) }
+        let position = before.flatMap { asked.firstIndex(of: $0) }.map { $0 + 1 } ?? 0
+        result.insert(key, at: position)
+        return result
+    }
+
+    /// The keys a new version stores, in her order: a catalog key, a question of hers or a key this version of the app
+    /// does not know (kept from `current`, where a newer build put it), each once. Every question of hers is asked: one
+    /// the list does not place goes last, and so does a key from a newer build it left out.
+    static func ordered(
+        _ keys: [String], own: [HealthOwnQuestion], preserving current: HealthFormTemplate,
+        in catalog: HealthFormCatalog
+    ) -> [String] {
+        let known = Set(catalog.questions.map(\.key))
+        let ownKeys = own.map(\.key)
+        let unknown = current.questionKeys.filter { !known.contains($0) && !HealthOwnQuestion.isOwnKey($0) }
+        var seen = Set<String>()
+        let placed = keys.filter { key in
+            (known.contains(key) || ownKeys.contains(key) || unknown.contains(key)) && seen.insert(key).inserted
+        }
+        return placed + (ownKeys + unknown).filter { !seen.contains($0) }
     }
 
     /// Her own questions as they are kept: the words trimmed, an empty question dropped, a choices question with

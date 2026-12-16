@@ -10,6 +10,8 @@ import SwiftUI
 /// forms already answered do not change.
 struct HealthOwnQuestionSheet: View {
     @State private var question: HealthOwnQuestion
+    /// Set by Delete until she answers its question (D363).
+    @State private var pendingDeletion: HealthOwnQuestion?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     let isNew: Bool
@@ -55,10 +57,13 @@ struct HealthOwnQuestionSheet: View {
                 if !isNew {
                     Section {
                         Button(role: .destructive) {
-                            onDelete()
-                            dismiss()
+                            pendingDeletion = question
                         } label: {
                             Text("formTemplates.own.delete")
+                        }
+                        .healthOwnQuestionDeletionDialog($pendingDeletion) { _ in
+                            onDelete()
+                            dismiss()
                         }
                         .accessibilityIdentifier("formTemplates.own.delete")
                     }

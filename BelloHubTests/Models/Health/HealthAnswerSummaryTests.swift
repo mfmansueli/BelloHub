@@ -54,6 +54,21 @@ struct HealthAnswerSummaryTests {
         #expect(result.map(\.value) == ["Sensitive around the eyes"])
     }
 
+    @Test("D364: an answer keeps the order and the questions of its version, a question of hers deleted since included")
+    func olderVersionKeepsDeletedQuestion() {
+        let keloids = HealthOwnQuestion(key: "own.k", prompt: "Have you had keloids?", kind: .yesNo)
+        let answered = HealthFormTemplate(
+            version: 2, questionKeys: ["medication", "own.k", "allergies"], reviewEveryMonths: 12,
+            createdAt: TestClock.now, ownQuestions: [keloids]
+        )
+        let form = makeHealthForm(version: 2, answers: [
+            "allergies": .choices(["latex"]), "medication": .no, "own.k": .yes
+        ])
+        let result = rows(form, template: answered)
+        #expect(result.map(\.key) == ["medication", "own.k", "allergies"])
+        #expect(result[1].name == "Have you had keloids?" && result[1].value == "Yes")
+    }
+
     @Test("An answer outside the template still shows, so nothing the client said is hidden")
     func extraAnswers() {
         let form = makeHealthForm(answers: [

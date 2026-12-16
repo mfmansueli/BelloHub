@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// Screen 6.14: which questions the health form asks and how often she asks again. No consent texts (D55).
-/// Saving goes through `HealthFormTemplateRules.edited`: changing the questions starts a new version and never touches
-/// a form that was already signed; changing only "ask again every" updates the current version.
+/// Screen 6.14: which questions the health form asks, in what order, and how often she asks again. No consent texts
+/// (D55). D364: one list of every question in the client's order, the app's and hers mixed; the app's can be switched
+/// off and moved, hers added, edited, moved and deleted, on every plan. Saving goes through
+/// `HealthFormTemplateRules.edited`: changing the questions or their order starts a new version and never touches a
+/// form that was already signed; changing only "ask again every" updates the current version.
 @MainActor
 @Observable
 final class FormTemplatesViewModel {
@@ -18,18 +20,21 @@ final class FormTemplatesViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// The version she asks today, as stored.
     private(set) var template: HealthFormTemplate?
-    /// The questions the list offers: what applies to her professions plus anything already on.
+    /// The app's questions the screen offers: what applies to her professions plus anything already on.
     private(set) var offered: [HealthQuestion] = []
     private(set) var isSaving = false
     /// True from a successful save until she changes something again.
     private(set) var didSave = false
-    var enabledKeys: Set<String> = [] {
-        didSet { if enabledKeys != oldValue { didSave = false } }
+    /// The questions she asks, in the client's order: the app's she switched on and hers. A key this version does not
+    /// know stays in it, unseen, so saving keeps it.
+    private(set) var askedKeys: [String] = [] {
+        didSet { if askedKeys != oldValue { didSave = false } }
     }
     var reviewMonths = HealthFormTemplateRules.defaultReviewMonths {
         didSet { if reviewMonths != oldValue { didSave = false } }
     }
-    /// "Your questions" (12.2): the ones she wrote, asked after the catalog's. Saving a change makes a new version.
+    /// The questions she wrote (12.2), in the order she wrote them; `askedKeys` places them. Saving a change makes a
+    /// new version.
     private(set) var ownQuestions: [HealthOwnQuestion] = [] {
         didSet { if ownQuestions != oldValue { didSave = false } }
     }
@@ -83,9 +88,9 @@ final class FormTemplatesViewModel {
             catalog = loadedCatalog
             template = current
             offered = HealthFormTemplateRules.offeredQuestions(in: loadedCatalog, for: professions, template: current)
-            enabledKeys = Set(current.questionKeys)
-            reviewMonths = current.reviewEveryMonths
             ownQuestions = current.ownQuestions
+            askedKeys = current.allQuestionKeys
+            reviewMonths = current.reviewEveryMonths
             didSave = false
             hasLoaded = true
         } catch {
@@ -93,39 +98,67 @@ final class FormTemplatesViewModel {
         }
     }
 
+    // MARK: - Rows
+
+    /// Every question the client is asked, in her order: the app's she switched on and hers.
+    var askedRows: [HealthFormQuestionRow] {
+        askedKeys.compactMap { key in
+            if let own = ownQuestions.first(where: { $0.key == key }) { return .own(own) }
+            return offered.first { $0.key == key }.map(HealthFormQuestionRow.app)
+        }
+    }
+
+    /// The app's questions she switched off, in the catalog's order.
+    var switchedOff: [HealthQuestion] {
+        offered.filter { !askedKeys.contains($0.key) }
+    }
+
     // MARK: - Editing
 
     func isOn(_ question: HealthQuestion) -> Bool {
-        enabledKeys.contains(question.key)
+        askedKeys.contains(question.key)
     }
 
+    /// Switching one of the app's questions back on puts it where it was, or last when it was off as she opened the
+    /// screen (`HealthFormTemplateRules.askingAgain`).
     func setOn(_ isOn: Bool, for question: HealthQuestion) {
-        if isOn { enabledKeys.insert(question.key) } else { enabledKeys.remove(question.key) }
+        if isOn {
+            askedKeys = HealthFormTemplateRules.askingAgain(
+                question.key, in: askedKeys, opened: template?.allQuestionKeys ?? []
+            )
+        } else {
+            askedKeys.removeAll { $0 == question.key }
+        }
     }
 
-    /// Adds her question, or puts the edited one in its place.
+    /// The list's `onMove`, by the rows' offsets (`askedRows`). A key the rows do not show keeps its place after them.
+    func move(from source: IndexSet, to destination: Int) {
+        let shown = askedRows.map(\.key).movingElements(at: source, to: destination)
+        askedKeys = shown + askedKeys.filter { !shown.contains($0) }
+    }
+
+    /// Adds her question last, or puts the edited one in its place.
     func saveOwn(_ question: HealthOwnQuestion) {
         if let index = ownQuestions.firstIndex(where: { $0.key == question.key }) {
             ownQuestions[index] = question
         } else {
             ownQuestions.append(question)
+            askedKeys.append(question.key)
         }
     }
 
+    /// Takes her question out once she said yes to Delete's question (D363); until Save, Cancel still brings it back.
+    /// Once saved, the answers already given keep it, in the version they answered (D131).
     func deleteOwn(_ key: String) {
         ownQuestions.removeAll { $0.key == key }
-    }
-
-    /// The questions that are on, among the ones this version of the app knows, and hers.
-    private var enabledKnownCount: Int {
-        offered.filter { enabledKeys.contains($0.key) }.count + ownQuestions.count
+        askedKeys.removeAll { $0 == key }
     }
 
     /// What saving would store, or nil before the screen has loaded.
     private var edited: HealthFormTemplate? {
         guard let catalog, let template else { return nil }
         return HealthFormTemplateRules.edited(
-            template, enabling: enabledKeys, reviewEveryMonths: reviewMonths, ownQuestions: ownQuestions,
+            template, asking: askedKeys, reviewEveryMonths: reviewMonths, ownQuestions: ownQuestions,
             in: catalog, now: now()
         )
     }
@@ -136,7 +169,7 @@ final class FormTemplatesViewModel {
     }
 
     /// At least one question must stay on: a form that asks nothing is not a health form.
-    var hasNoQuestionsOn: Bool { hasLoaded && enabledKnownCount == 0 }
+    var hasNoQuestionsOn: Bool { hasLoaded && askedRows.isEmpty }
 
     var canSave: Bool { !isSaving && hasChanges && !hasNoQuestionsOn }
 
@@ -158,9 +191,9 @@ final class FormTemplatesViewModel {
         do {
             try await repository.save(edited)
             template = edited
-            enabledKeys = Set(edited.questionKeys)
-            reviewMonths = edited.reviewEveryMonths
             ownQuestions = edited.ownQuestions
+            askedKeys = edited.allQuestionKeys
+            reviewMonths = edited.reviewEveryMonths
             didSave = true
             // Save dims in the corner; VoiceOver hears it too (C41).
             toasts?.announce(HealthToast.questionsSaved.text, haptic: true)

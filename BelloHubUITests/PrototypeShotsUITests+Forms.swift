@@ -27,7 +27,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-05", "formBuilder.addQuestion")
         }
         walk(Self.more + ["-uiRoute", "formTemplates"]) { screen in
-            screen.shot("FO-11", "formTemplates.version", timeout: 20)
+            screen.shot("FO-11", "formTemplates.section.questions", timeout: 20)
             screen.peek("FO-28", "formTemplates.monthsMenu")
         }
     }
