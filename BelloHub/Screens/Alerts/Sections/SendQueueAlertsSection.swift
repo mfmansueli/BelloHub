@@ -7,9 +7,9 @@ import SwiftUI
 
 /// The top of Alerts (D176, canvas boards "Dia cheio" and "Dia calmo"): "To send" with "See all", the one primary
 /// button "Send one by one" with its count, at most 3 messages, and one line for the rest that opens the full list.
-/// With nothing due now it is one slim line with the time of the next one. "See all" is said once, in the header: the
-/// lines open the same list without repeating the word (FD-83: the calm line showed it a second time). What passed its time is never shown here.
-/// It ends with the "When to suggest" door (MR-G3, FD-56), as the full queue does.
+/// With nothing due now it is one slim line with the time of the next one. What passed its time is never shown here.
+/// "See all" is said once, in the header: the lines open the same list without repeating the word (FD-83: the calm
+/// line showed it a second time). It ends with the "When to suggest" door (MR-G3, FD-56), as the full queue does.
 struct SendQueueAlertsSection: View {
     let queue: SendQueue
     let wording: SendQueueWording
