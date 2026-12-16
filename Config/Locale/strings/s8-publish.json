@@ -332,7 +332,7 @@
    "Sayfanız çevrimdışı yapılsın mı? Bağlantınız randevu kabul etmediğinizi gösterir.",
    "Offline-kan halaman kamu? Tautanmu akan menunjukkan kamu tidak menerima pemesanan.",
    "पेज ऑफ़लाइन करें? आपका लिंक बताएगा कि आप अभी बुकिंग नहीं ले रहे।",
-   "إيقاف صفحتك؟ سيُظهر رابطك أنه لا يتم قبول حجوزات حاليًا."
+   "إيقاف صفحتك؟ سيُظهر رابطك أن الحجز غير متاح حاليًا."
   ],
   [
    "publish.stop.confirmMessage",

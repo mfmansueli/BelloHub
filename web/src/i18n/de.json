@@ -1,7 +1,7 @@
 {
   "bk1.approval": "Zum ersten Mal hier? {name} bestätigt Ihren ersten Termin persönlich, meist innerhalb weniger Stunden.",
   "bk1.book": "Termin buchen",
-  "bk1.credentials": "Ausbildung und Zertifikate",
+  "bk1.credentials": "Ausbildung",
   "bk1.credentialsCount": {
     "one": "{count} Zertifikat",
     "other": "{count} Zertifikate"

@@ -98,7 +98,7 @@
    "visitForm.deleteDraft.message",
    "Correct a locked visit (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Message under visitForm.deleteDraft.title (which names the photos, D365): it is irreversible. One short sentence; same \"cannot be undone\" wording as the other delete dialogs.",
    "This cannot be undone.",
-   "Não dá para desfazer.",
+   "Não é possível desfazer.",
    "Não é possível anular.",
    "No se puede deshacer.",
    "No se puede deshacer.",

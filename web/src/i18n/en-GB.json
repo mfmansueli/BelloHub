@@ -1,7 +1,7 @@
 {
   "bk1.approval": "New here? {name} confirms your first booking personally, usually within a few hours.",
   "bk1.book": "Book appointment",
-  "bk1.credentials": "Training and credentials",
+  "bk1.credentials": "Training",
   "bk1.credentialsCount": {
     "one": "{count} credential",
     "other": "{count} credentials"

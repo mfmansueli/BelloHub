@@ -1,7 +1,7 @@
 {
   "bk1.approval": "İlk kez mi geliyorsunuz? {name} ilk randevunuzu kendisi onaylar, genellikle birkaç saat içinde.",
   "bk1.book": "Randevu al",
-  "bk1.credentials": "Eğitim ve sertifikalar",
+  "bk1.credentials": "Eğitim",
   "bk1.credentialsCount": {
     "one": "{count} sertifika",
     "other": "{count} sertifika"

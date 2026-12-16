@@ -1,7 +1,7 @@
 {
   "bk1.approval": "Primeira vez por cá? {name} confirma pessoalmente a primeira marcação, normalmente em poucas horas.",
   "bk1.book": "Marcar",
-  "bk1.credentials": "Formação e certificados",
+  "bk1.credentials": "Formação",
   "bk1.credentialsCount": {
     "one": "{count} certificado",
     "other": "{count} certificados"

@@ -3255,7 +3255,7 @@
    "forms.delete.message",
    "Message of the question before deleting a form that was never sent: no client answered it (the title says it is for good, D365).",
    "It was never sent.",
-   "Ele nunca foi enviado.",
+   "Nunca foi enviado.",
    "Nunca foi enviado.",
    "Nunca se envió.",
    "Nunca se ha enviado.",
