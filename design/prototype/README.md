@@ -31,9 +31,11 @@ Every canvas shown to the owner is kept here, so that one complete prototype, fa
 | `servicos-2026-12/` | Services by category, options per area or length, and packages, in the app and on the booking page (https://claude.ai/artifact/CdkmyXcCFXv9Qa9TZZ8fy9) | in the folder | 2026-12-05 | Approved, built (D182 to D185) |
 | `formularios-refino-2026-12/`, `formularios-fotos-2026-12/`, `documentos-adicionar-2026-12/` | Easier forms; photos and files in forms; the Documents Add sheet | in the folder | 2026-12-05 | Approved, built (D188) |
 | `cartao-claro-2026-12/` | The hero card in light mode ("Anoitecer") | in the folder | 2026-12-05 | Approved, built (D192) |
+| `formularios-fluxos-2026-12/` | Forms, consents and the client's documents: every screen and path, the flow map and the link lifecycle (80 artboards; docs/plans/forms-flows-build-2026-12.md) | in the folder | 2026-12-08 | Approved, built in the forms phases (D218 onward) |
 | `servicos-editor-2026-12/` | Services and the service editor in the new design language | in the folder | 2026-12-10 | Approved, built (D256) |
 | `cliente-atendimento-2026-12/` | Client and visit in the new design language (docs/plans/client-visit-canvas-2026-12.md) | in the folder | 2026-12-10 | Approved, built in W3 to W5 |
 | `mais-2026-12/` | More in the new design language, with the record setup (docs/plans/more-canvas-2026-12.md) | in the folder | 2026-12-10 | Approved (items 19 to 26 later), built in W3 to W5 (D277, D322 to D326) |
+| `aparelhos-chaves-2026-12/` | Multi-device step 6: her keys on a new iPhone, approval from the iPhone she uses, the optional recovery key, Settings › Devices (K1 to K23; docs/plans/multi-device-keys-canvas-2026-12.md) | in the folder | 2026-12-10 | Approved (D340 to D344), built in W6 (D349) |
 | `../brand/icon-animation/` | The animated icon and name | https://claude.ai/artifact/EQf1bpcGia1hM9uEcsQGwq | 2026-12-03 | Approved, square letters, same size (D165) |
 
 ## The final capture of `app/`
