@@ -1,0 +1,952 @@
+{
+  "markets": [
+    {
+      "region": "BR",
+      "locale": "pt-BR",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpeza de pele",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hidratação facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Tratamento para acne",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          },
+          {
+            "concept": "facial.chemicalPeel",
+            "name": "Peeling químico",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          },
+          {
+            "concept": "facial.dermaplaning",
+            "name": "Dermaplaning facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.jungfacial.com.br/book-online"
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut",
+            "name": "Corte de cabelo",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          },
+          {
+            "concept": "hair.blowout",
+            "name": "Escova",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          },
+          {
+            "concept": "hair.rootColor",
+            "name": "Retoque de raiz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          },
+          {
+            "concept": "hair.fullColor",
+            "name": "Coloração completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          },
+          {
+            "concept": "hair.fullHighlights",
+            "name": "Mechas",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          },
+          {
+            "concept": "hair.updo",
+            "name": "Penteado",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo"
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classicSet",
+            "name": "Extensão de cílios fio a fio",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          },
+          {
+            "concept": "lash.hybridSet",
+            "name": "Extensão de cílios híbrida",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          },
+          {
+            "concept": "lash.volumeSet",
+            "name": "Extensão de cílios volume russo",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          },
+          {
+            "concept": "lash.classicFill",
+            "name": "Manutenção de cílios fio a fio",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          },
+          {
+            "concept": "lash.liftTint",
+            "name": "Lifting e tintura de cílios",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Remoção de extensão de cílios",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre"
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          },
+          {
+            "concept": "nail.gelManicure",
+            "name": "Esmaltação em gel",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          },
+          {
+            "concept": "nail.builderOverlay",
+            "name": "Banho de gel",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          },
+          {
+            "concept": "nail.fibreSet",
+            "name": "Alongamento de fibra de vidro",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          },
+          {
+            "concept": "nail.fibreFill",
+            "name": "Manutenção de fibra de vidro",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri"
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Maquiagem natural",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          },
+          {
+            "concept": "makeup.event",
+            "name": "Maquiagem social",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          },
+          {
+            "concept": "makeup.fullGlam",
+            "name": "Maquiagem glam",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquiagem para noiva",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          },
+          {
+            "concept": "makeup.bridalTrial",
+            "name": "Teste de maquiagem para noiva",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Aula de automaquiagem",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas"
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Avaliação de micropigmentação",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de sobrancelhas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          },
+          {
+            "concept": "pmu.powderBrows",
+            "name": "Micropigmentação shadow",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          },
+          {
+            "concept": "pmu.lipBlush",
+            "name": "Micropigmentação labial",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          },
+          {
+            "concept": "pmu.browInitialTouchup",
+            "name": "Retoque inicial de sobrancelhas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          },
+          {
+            "concept": "tattoo.session120",
+            "name": "Sessão de tatuagem — 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco"
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Corte de cabelo",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradê",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          },
+          {
+            "concept": "barber.buzz",
+            "name": "Corte à máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          },
+          {
+            "concept": "barber.beardTrim",
+            "name": "Aparar barba",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          },
+          {
+            "concept": "barber.cutBeard",
+            "name": "Corte e barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          },
+          {
+            "concept": "barber.hotShave",
+            "name": "Barba com toalha quente",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba"
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Massagem relaxante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          },
+          {
+            "concept": "massage.deepTissue",
+            "name": "Massagem profunda",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenagem linfática",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Massagem desportiva",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          },
+          {
+            "concept": "massage.hotStone",
+            "name": "Massagem com pedras quentes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexologia podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.spaterapiadocorpo.com.br/agendamento"
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Avaliação inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Avaliação ampliada",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sessão de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sessão de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sessão de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Retorno",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jungfacial.com.br/book-online",
+          "title": "esthetician market menu",
+          "coverage": [
+            "esthetician"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/131845_l-g-fashion-hair_saloes-de-beleza_1047773_sao-paulo",
+          "title": "hair market menu",
+          "coverage": [
+            "hair"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/47375_atelie-das-gurias_sobrancelhas-cilios_804125_porto-alegre",
+          "title": "lash market menu",
+          "coverage": [
+            "lash"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/310379_fabiana-mendes-nail-designer_manicure-nail-designer_978208_barueri",
+          "title": "nail market menu",
+          "coverage": [
+            "nail"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/426854_marilayne-morais-studio_make-up_517433_pocos-de-caldas",
+          "title": "makeup market menu",
+          "coverage": [
+            "makeup"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/185476_studio-fattima-leao_sobrancelhas-cilios_984720_osasco",
+          "title": "tattoo market menu",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/pt-br/99716_barbers-in-barbearia_barbearias_583853_curitiba",
+          "title": "barber market menu",
+          "coverage": [
+            "barber"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://www.spaterapiadocorpo.com.br/agendamento",
+          "title": "massage market menu",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        }
+      ],
+      "limitations": [
+        "Selected six and durations are editorial suggestions, not national sales rankings or measured averages. Some final labels/variants inferred from the wider menu research.",
+        "Other contains six neutral operational starters, not six market findings.",
+        "Tattoo and PMU share one six-item mixed selection. Users may deselect all inappropriate items and create their own.",
+        "Terminology and technique equivalence remain subject to Bello copywriter/translator review."
+      ]
+    },
+    {
+      "region": "US",
+      "locale": "en",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.customized",
+            "name": "Customized facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Acne facial",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          },
+          {
+            "concept": "facial.chemicalPeel",
+            "name": "Chemical peel",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          },
+          {
+            "concept": "facial.dermaplaning",
+            "name": "Dermaplaning facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.vivadayspa.com/treatments/facials/"
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut",
+            "name": "Haircut",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          },
+          {
+            "concept": "hair.blowout",
+            "name": "Blowout",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          },
+          {
+            "concept": "hair.rootColor",
+            "name": "Root touch-up",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          },
+          {
+            "concept": "hair.fullColor",
+            "name": "All-over color",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          },
+          {
+            "concept": "hair.fullHighlights",
+            "name": "Full highlights",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          },
+          {
+            "concept": "hair.updo",
+            "name": "Updo",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://sullivanandmain.glossgenius.com/services"
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classicSet",
+            "name": "Classic full set",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          },
+          {
+            "concept": "lash.hybridSet",
+            "name": "Hybrid full set",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          },
+          {
+            "concept": "lash.volumeSet",
+            "name": "Volume full set",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          },
+          {
+            "concept": "lash.classicFill",
+            "name": "Classic fill",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          },
+          {
+            "concept": "lash.liftTint",
+            "name": "Lash lift and tint",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago"
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Classic manicure",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Classic pedicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          },
+          {
+            "concept": "nail.gelManicure",
+            "name": "Gel manicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          },
+          {
+            "concept": "nail.builderOverlay",
+            "name": "Builder gel overlay",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          },
+          {
+            "concept": "nail.acrylicSet",
+            "name": "Acrylic full set",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          },
+          {
+            "concept": "nail.acrylicFill",
+            "name": "Acrylic fill",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://nicenailsparkridge.glossgenius.com/services"
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          },
+          {
+            "concept": "makeup.softGlam",
+            "name": "Soft glam makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          },
+          {
+            "concept": "makeup.fullGlam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          },
+          {
+            "concept": "makeup.bridalTrial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-on-one makeup lesson",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando"
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          },
+          {
+            "concept": "pmu.powderBrows",
+            "name": "Powder brows",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          },
+          {
+            "concept": "pmu.lipBlush",
+            "name": "Lip blush",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          },
+          {
+            "concept": "pmu.browInitialTouchup",
+            "name": "Initial brow touch-up",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          },
+          {
+            "concept": "tattoo.session120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford"
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          },
+          {
+            "concept": "barber.buzz",
+            "name": "Buzz cut",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          },
+          {
+            "concept": "barber.beardTrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          },
+          {
+            "concept": "barber.cutBeard",
+            "name": "Haircut and beard",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          },
+          {
+            "concept": "barber.hotShave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://krutbarberstudio.glossgenius.com/services"
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          },
+          {
+            "concept": "massage.deepTissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Lymphatic drainage massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Sports massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          },
+          {
+            "concept": "massage.hotStone",
+            "name": "Hot stone massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.wellstarfitness.org/services/massage/menu-of-services/"
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "30-minute session",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "60-minute session",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "90-minute session",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.vivadayspa.com/treatments/facials/",
+          "title": "esthetician market menu",
+          "coverage": [
+            "esthetician"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://sullivanandmain.glossgenius.com/services",
+          "title": "hair market menu",
+          "coverage": [
+            "hair"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/en-us/580915_lash-avenue_brows-lashes_18229_chicago",
+          "title": "lash market menu",
+          "coverage": [
+            "lash"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://nicenailsparkridge.glossgenius.com/services",
+          "title": "nail market menu",
+          "coverage": [
+            "nail"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/en-us/681016_dc-beauty-trends_makeup_134763_orlando",
+          "title": "makeup market menu",
+          "coverage": [
+            "makeup"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://booksy.com/en-us/677154_beauty-browfection_brows-lashes_16063_sanford",
+          "title": "tattoo market menu",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://krutbarberstudio.glossgenius.com/services",
+          "title": "barber market menu",
+          "coverage": [
+            "barber"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        },
+        {
+          "url": "https://www.wellstarfitness.org/services/massage/menu-of-services/",
+          "title": "massage market menu",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Contextual source. Final six and timings are editorial curation; consult earlier BR US notes for observed offerings and exact durations."
+        }
+      ],
+      "limitations": [
+        "Selected six and durations are editorial suggestions, not national sales rankings or measured averages. Some final labels/variants inferred from the wider menu research.",
+        "Other contains six neutral operational starters, not six market findings.",
+        "Tattoo and PMU share one six-item mixed selection. Users may deselect all inappropriate items and create their own.",
+        "Terminology and technique equivalence remain subject to Bello copywriter/translator review."
+      ]
+    }
+  ]
+}

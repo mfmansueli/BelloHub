@@ -1,0 +1,3201 @@
+{
+  "researchDate": "2026-11-30",
+  "status": "research-backed candidate catalog; linguistic and professional review pending",
+  "evidenceDefinition": {
+    "observed": "Literal service name and matching duration found in cited provider menu or named provider excerpt; not popularity evidence.",
+    "editorial": "Proposed editable preset informed by contextual menus or operational design; exact local name/duration pair is not claimed observed."
+  },
+  "markets": [
+    {
+      "region": "MX",
+      "locale": "es-MX",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpieza facial profunda",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidratante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Facial para piel con acné",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Masaje facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "Evaluación facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "Corte de cabello",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/shena-luxury-studio-juarez-havre-44-m67226nj",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Secado con cepillo",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "Retoque de raíz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "Coloración completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "Balayage",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Hidratación capilar",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Extensiones de pestañas clásicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Extensiones de pestañas híbridas",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Extensiones de pestañas volumen",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Retoque de pestañas clásicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "Lifting de pestañas",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Retiro de extensiones de pestañas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "Manicure tradicional",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "Pedicure tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "Manicure con gel semipermanente",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "Uñas acrílicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "Relleno de uñas acrílicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "Retiro de extensiones de uñas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.social",
+            "name": "Maquillaje social",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.express",
+            "name": "Maquillaje express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquillaje de novia",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Prueba de maquillaje de novia",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.quinceanera",
+            "name": "Maquillaje de quinceañera",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Clase de automaquillaje",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "Corte de cabello",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "Arreglo de barba",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "Corte y barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "Corte a máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "Corte infantil",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Masaje relajante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/masaje-relajante/mx-ciudad-de-m%C3%A9xico",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "massage.deep",
+            "name": "Masaje descontracturante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/masaje-relajante/mx-ciudad-de-m%C3%A9xico",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenaje linfático manual",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Masaje deportivo",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/masaje-relajante/mx-ciudad-de-m%C3%A9xico",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Masaje con piedras calientes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexología podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Consulta inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Consulta extendida",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesión de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesión de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesión de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Seguimiento",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Evaluación de micropigmentación",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de cejas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Micropigmentación de cejas efecto polvo",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Micropigmentación de labios",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "Retoque inicial de cejas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesión de tatuaje de 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/es/a/shena-luxury-studio-juarez-havre-44-m67226nj",
+          "title": "Shená Luxury Studio, Mexico City",
+          "coverage": [
+            "hair",
+            "nail",
+            "esthetician",
+            "makeup",
+            "massage"
+          ],
+          "notes": "Direct menu: gel polish30, Russian manicure40, gel removal20, haircut40. Other category availability is contextual only."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/bt/salones-de-belleza/mx-ciudad-de-m%C3%A9xico",
+          "title": "Mexico City provider listings",
+          "coverage": [
+            "esthetician",
+            "makeup",
+            "nail"
+          ],
+          "notes": "Provider excerpts: hydrating facial50 at Shena; makeup + hair90 is a COMBO, not standalone makeup."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/tt/maquillaje-permanente/mx-ciudad-de-m%C3%A9xico/ciudad-de-m%C3%A9xico",
+          "title": "Mexico City named PMU menus",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Sample microblading90–180; lip120–180; not national means. Tattoo body session timing unverified."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/tt/masaje-relajante/mx-ciudad-de-m%C3%A9xico",
+          "title": "Mexico City named massage menus",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Lemnoz relaxation/decontracting60–90 and sports90; provider primary excerpts in platform index."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; five PMU entries plus one adjustable two-hour body-tattoo session is a curation compromise. Local body-tattoo duration is not verified."
+      ]
+    },
+    {
+      "region": "AR",
+      "locale": "es-419",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpieza facial profunda",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidratante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Facial para piel con acné",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Masaje facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "Evaluación facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "Corte de pelo",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Brushing",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "Retoque de raíz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "Coloración completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "Balayage",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Hidratación capilar",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Extensiones de pestañas clásicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Extensiones de pestañas híbridas",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Extensiones de pestañas volumen",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Retoque de pestañas clásicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "Lifting de pestañas",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Remoción de extensiones de pestañas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "Manicuría tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/look-y-arte-espacio-creativo-buenos-aires-arcos-2140-gtkbx03z",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "Pedicuría tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "Esmaltado semipermanente",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/manicure/ar-buenos-aires",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "Uñas acrílicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "Service de uñas acrílicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "Retiro de extensiones de uñas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.social",
+            "name": "Maquillaje social",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.express",
+            "name": "Maquillaje express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquillaje de novia",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Prueba de maquillaje de novia",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.quinceanera",
+            "name": "Maquillaje de quinceañera",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Clase de automaquillaje",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "Corte de pelo",
+            "minutes": 35,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/lp/es/ar-buenos-aires"
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "Arreglo de barba",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/ar-buenos-aires",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "Corte y barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/ar-buenos-aires",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "Corte a máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "Corte infantil",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Masaje relajante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/ar-buenos-aires",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "massage.deep",
+            "name": "Masaje descontracturante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenaje linfático manual",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Masaje deportivo",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Masaje con piedras calientes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexología podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Consulta inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Consulta extendida",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesión de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesión de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesión de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Seguimiento",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Evaluación de micropigmentación",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de cejas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Micropigmentación de cejas efecto polvo",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Micropigmentación de labios",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "Retoque inicial de cejas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesión de tatuaje de 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/es/a/look-y-arte-espacio-creativo-buenos-aires-arcos-2140-gtkbx03z",
+          "title": "Look y Arte Espacio Creativo, Buenos Aires",
+          "coverage": [
+            "hair",
+            "nail",
+            "makeup"
+          ],
+          "notes": "Direct menu and contextual category list; compare scope before assigning duration."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/ar-buenos-aires",
+          "title": "Buenos Aires named-provider menus",
+          "coverage": [
+            "barber",
+            "esthetician",
+            "tattoo",
+            "massage"
+          ],
+          "notes": "Miller haircut35, beard30, combo60; Mujeres del Reino PMU brows150; Pelu-terapia massage60."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/tt/lifting-de-pesta%C3%B1as/ar-buenos-aires",
+          "title": "Buenos Aires lash provider menus",
+          "coverage": [
+            "lash"
+          ],
+          "notes": "Pelu-terapia lifting45, Gali Artist60, Belash75; all show variability."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/tt/manicure/ar-buenos-aires",
+          "title": "Buenos Aires manicure menus",
+          "coverage": [
+            "nail"
+          ],
+          "notes": "Gali Artist semi60 and capping75; Look y arte traditional60, semi90; softgel150."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; five PMU entries plus one adjustable two-hour body-tattoo session is a curation compromise. Local body-tattoo duration is not verified."
+      ]
+    },
+    {
+      "region": "CO",
+      "locale": "es-419",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpieza facial profunda",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidratante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Facial para piel con acné",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Masaje facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "Evaluación facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "Corte de cabello",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Cepillado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "Retoque de raíz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "Coloración completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "Balayage",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Hidratación capilar",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Extensiones de pestañas clásicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Extensiones de pestañas híbridas",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Extensiones de pestañas volumen",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Retoque de pestañas clásicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "Lifting de pestañas",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Retiro de extensiones de pestañas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "Manicure tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "Pedicure tradicional",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/guapisimas-spa-alameda-mirador-bogota-calle-17c-135-66-h2rb7cv6",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "Uñas semipermanentes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/guapisimas-spa-alameda-mirador-bogota-calle-17c-135-66-h2rb7cv6",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "Uñas acrílicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "Retoque de uñas acrílicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "Retiro de extensiones de uñas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.social",
+            "name": "Maquillaje social",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.express",
+            "name": "Maquillaje express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquillaje de novia",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Prueba de maquillaje de novia",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.quinceanera",
+            "name": "Maquillaje de quinceañera",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Clase de automaquillaje",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "Corte de cabello",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "Arreglo de barba",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "Corte y barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "Corte a máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "Corte infantil",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Masaje relajante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/gut-spa-bogota-carrera-19-53-71-hclg2xgb",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "massage.deep",
+            "name": "Masaje descontracturante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenaje linfático manual",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Masaje deportivo",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Masaje con piedras calientes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexología podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Consulta inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Consulta extendida",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesión de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesión de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesión de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Seguimiento",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Evaluación de micropigmentación",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de cejas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Micropigmentación de cejas efecto polvo",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/microblading/co-bogot%C3%A1",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Micropigmentación de labios",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "Retoque inicial de cejas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/lp/es/tt/microblading/co-bogot%C3%A1",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesión de tatuaje de 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/es/a/guapisimas-spa-alameda-mirador-bogota-calle-17c-135-66-h2rb7cv6",
+          "title": "Guapísimas Spa, Bogotá",
+          "coverage": [
+            "nail",
+            "esthetician",
+            "lash",
+            "tattoo",
+            "makeup"
+          ],
+          "notes": "Direct menu semi90, rubber120, traditional pedicure90; snippets also microblading90, simple makeup60, cleansing90."
+        },
+        {
+          "url": "https://www.fresha.com/es/a/gut-spa-bogota-carrera-19-53-71-hclg2xgb",
+          "title": "GUT Spa, Bogotá",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Relaxation single-person60; couples packages excluded."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/bt/beauty-salons/in/co-bogot%C3%A1",
+          "title": "Bogotá named-provider menus",
+          "coverage": [
+            "hair",
+            "barber",
+            "esthetician",
+            "makeup"
+          ],
+          "notes": "Barber haircut50 at Arcaicos, combined services vary. Do not use15-min barber face cleanse as full facial."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/tt/microblading/co-bogot%C3%A1",
+          "title": "Bogotá PMU provider menus",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Holy Beauty powder120 and touchup90; Guapisimas microblading90; Moon Lash135."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; five PMU entries plus one adjustable two-hour body-tattoo session is a curation compromise. Local body-tattoo duration is not verified."
+      ]
+    },
+    {
+      "region": "CL",
+      "locale": "es-419",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpieza facial profunda",
+            "minutes": 60,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/es/a/mantis-masajes-santiago-bombero-adolfo-ossa-1010-e5t92kdq"
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidratante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Facial para piel con acné",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Masaje facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "Evaluación facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "Corte de cabello",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Brushing",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/marios-salon-santiago-claudio-gay-2169-o3r206hv",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "Retoque de raíz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "Coloración completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "Balayage",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Hidratación capilar",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Extensiones de pestañas clásicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Extensiones de pestañas híbridas",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Extensiones de pestañas volumen",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Retoque de pestañas clásicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "Lifting de pestañas",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Retiro de extensiones de pestañas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "Manicure tradicional",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "Pedicure tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "Manicure permanente",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "Uñas acrílicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "Relleno de uñas acrílicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "Retiro de extensiones de uñas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.social",
+            "name": "Maquillaje de fiesta",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.express",
+            "name": "Maquillaje express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquillaje de novia",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Prueba de maquillaje de novia",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.quinceanera",
+            "name": "Maquillaje de quinceañera",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Clase de automaquillaje",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "Corte de cabello",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/marios-salon-santiago-claudio-gay-2169-o3r206hv",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "Arreglo de barba",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "Corte y barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "Corte a máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "Corte infantil",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Masaje relajante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deep",
+            "name": "Masaje descontracturante",
+            "minutes": 60,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/es/a/mantis-masajes-santiago-bombero-adolfo-ossa-1010-e5t92kdq"
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenaje linfático manual",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Masaje deportivo",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Masaje con piedras calientes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexología podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Consulta inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Consulta extendida",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesión de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesión de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesión de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Seguimiento",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Evaluación de micropigmentación",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de cejas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Micropigmentación de cejas efecto polvo",
+            "minutes": 150,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/es/a/levi-estudio-providencia-padre-mariano-10-vhy6zmin"
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Micropigmentación de labios",
+            "minutes": 150,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/es/a/levi-estudio-providencia-padre-mariano-10-vhy6zmin"
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "Retoque inicial de cejas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesión de tatuaje de 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/es/a/marios-salon-santiago-claudio-gay-2169-o3r206hv",
+          "title": "Mario’s Salon, Santiago",
+          "coverage": [
+            "hair",
+            "barber"
+          ],
+          "notes": "Men cut30; highlights150; brushing + straightening60; colour bath60."
+        },
+        {
+          "url": "https://www.fresha.com/a/luzmery-leon-salon-de-belleza-santiago-avenida-independencia-542-ve39crzt",
+          "title": "Luzmery Leon, Santiago",
+          "coverage": [
+            "nail",
+            "lash",
+            "makeup",
+            "tattoo",
+            "hair"
+          ],
+          "notes": "Direct provider with category list; index shows event makeup60. Not every category has timed items exposed."
+        },
+        {
+          "url": "https://www.fresha.com/es/a/mantis-masajes-santiago-bombero-adolfo-ossa-1010-e5t92kdq",
+          "title": "Mantis Masajes, Santiago",
+          "coverage": [
+            "massage",
+            "esthetician"
+          ],
+          "notes": "Deep/decontracting40–90. Basic face40 and deep face60 in indexed provider excerpt."
+        },
+        {
+          "url": "https://www.fresha.com/es/a/levi-estudio-providencia-padre-mariano-10-vhy6zmin",
+          "title": "Levi Estudio, Providencia",
+          "coverage": [
+            "tattoo",
+            "lash"
+          ],
+          "notes": "Powder brows150 and lip150; combined lash/brow110 not single lifting duration."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; five PMU entries plus one adjustable two-hour body-tattoo session is a curation compromise. Local body-tattoo duration is not verified."
+      ]
+    },
+    {
+      "region": "PE",
+      "locale": "es-419",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "Limpieza facial profunda",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidratante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial básico",
+            "minutes": 45,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/es/a/glam-studio-lima-calle-berlin-153-t7z57zl6"
+          },
+          {
+            "concept": "facial.acne",
+            "name": "Facial para piel con acné",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Masaje facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "Evaluación facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "Corte de cabello",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Cepillado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "Retoque de raíz",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "Coloración completa",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "Balayage",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Hidratación capilar",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Extensiones de pestañas clásicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Extensiones de pestañas híbridas",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Extensiones de pestañas volumen",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Retoque de pestañas clásicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "Lifting de pestañas",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/aura-studio-lima-calle-manuel-bonilla-122-vl353mlo",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Retiro de extensiones de pestañas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "Manicure tradicional",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "Pedicure tradicional",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "Manicure con gel semipermanente",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/glam-studio-lima-calle-berlin-153-t7z57zl6",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "Uñas acrílicas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/es/a/glam-studio-lima-calle-berlin-153-t7z57zl6",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "Relleno de uñas acrílicas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "Retiro de extensiones de uñas",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.social",
+            "name": "Maquillaje social",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.express",
+            "name": "Maquillaje express",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Maquillaje de novia",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Prueba de maquillaje de novia",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.quinceanera",
+            "name": "Maquillaje de quinceañera",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Clase de automaquillaje",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "Corte de cabello",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.fade",
+            "name": "Corte degradado",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "Arreglo de barba",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "Corte y barba",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "Corte a máquina",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "Corte infantil",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "Masaje relajante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deep",
+            "name": "Masaje descontracturante",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "Drenaje linfático manual",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "Masaje deportivo",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Masaje con piedras calientes",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Reflexología podal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Consulta inicial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Consulta extendida",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesión de 30 minutos",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesión de 60 minutos",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesión de 90 minutos",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Seguimiento",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Evaluación de micropigmentación",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading de cejas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Micropigmentación de cejas efecto polvo",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Micropigmentación de labios",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "Retoque inicial de cejas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesión de tatuaje de 2 horas",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/es/a/gobeauty-lima-centro-comercial-la-marina-open-plaza-avenida-la-marina-2355-uq1n6kcx",
+          "title": "GOBeauty!, Lima",
+          "coverage": [
+            "hair",
+            "nail",
+            "makeup",
+            "lash",
+            "esthetician"
+          ],
+          "notes": "Extension promo100; makeup60 in provider excerpt; categories for hair and nails."
+        },
+        {
+          "url": "https://www.fresha.com/es/a/glam-studio-lima-calle-berlin-153-t7z57zl6",
+          "title": "Glam Studio, Lima",
+          "coverage": [
+            "nail",
+            "lash",
+            "esthetician"
+          ],
+          "notes": "Gel manicure45, gel pedi45, acrylic120; basic face45 and lash removal20 in indexed excerpt."
+        },
+        {
+          "url": "https://www.fresha.com/es/a/aura-studio-lima-calle-manuel-bonilla-122-vl353mlo",
+          "title": "Aura Studio, Lima",
+          "coverage": [
+            "lash",
+            "tattoo"
+          ],
+          "notes": "Brows PMU120, lips60, lift60, extension fill75; lip duration varies strongly across providers."
+        },
+        {
+          "url": "https://www.fresha.com/lp/es/pe-lima-lima",
+          "title": "Lima named-provider menus",
+          "coverage": [
+            "barber",
+            "massage"
+          ],
+          "notes": "Monarca scissor40, beard20; La Femme reflexology45; Fisiorelax reflexology20. Thin massage sample."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; five PMU entries plus one adjustable two-hour body-tattoo session is a curation compromise. Local body-tattoo duration is not verified."
+      ]
+    },
+    {
+      "region": "SA",
+      "locale": "ar",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "تنظيف عميق للبشرة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "جلسة ترطيب البشرة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/beauty-care-salon-an-nuzha-riyadh-beauty-care-salon-turki-ibn-ahmad-as-sadiri-rc8taha2",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "facial.express",
+            "name": "تنظيف سريع للبشرة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "عناية بالبشرة المعرضة لحب الشباب",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "تدليك الوجه",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "استشارة العناية بالبشرة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "قص الشعر",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "سشوار",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/dar-madawi-i-dr-mdwy-riyadh-dar-madawi-salon-turki-ibn-ahmad-al-sudairi-lcqcok9b",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "صبغة الجذور",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "صبغة كاملة للشعر",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "بالياج",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "جلسة ترطيب الشعر",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "تركيب رموش كلاسيك",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "تركيب رموش هايبرد",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "تركيب رموش فوليوم",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "تعبئة رموش كلاسيك",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "رفع الرموش",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "إزالة الرموش الصناعية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "مانيكير كلاسيك",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "باديكير كلاسيك",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "مانيكير جل",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "تركيب أظافر أكريليك",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "تعبئة أظافر أكريليك",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "إزالة تركيب الأظافر",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.event",
+            "name": "مكياج مناسبات",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.natural",
+            "name": "مكياج خفيف",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "مكياج عروس",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "تجربة مكياج العروس",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.eyes",
+            "name": "مكياج العيون",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "درس مكياج فردي",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "قص الشعر",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/blade-and-fade-riyadh-blade-and-fade-barbershop-blyd-nd-fyyd-prince-sultan-ibn-abdulaziz-ofwo9bet",
+            "evidenceNote": "Arabic name adapted from the provider label حلاقة شعر; duration30 observed, exact wording is a candidate."
+          },
+          {
+            "concept": "barber.fade",
+            "name": "قص شعر تدريجي",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "تشذيب اللحية",
+            "minutes": 25,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/blade-and-fade-riyadh-blade-and-fade-barbershop-blyd-nd-fyyd-prince-sultan-ibn-abdulaziz-ofwo9bet",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "قص الشعر وتشذيب اللحية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/blade-and-fade-riyadh-blade-and-fade-barbershop-blyd-nd-fyyd-prince-sultan-ibn-abdulaziz-ofwo9bet",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "قص الشعر بالماكينة",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "قص شعر الأطفال",
+            "minutes": 25,
+            "evidence": "editorial",
+            "source": "https://www.fresha.com/a/blade-and-fade-riyadh-blade-and-fade-barbershop-blyd-nd-fyyd-prince-sultan-ibn-abdulaziz-ofwo9bet",
+            "evidenceNote": "Provider offers a related named service or duration; proposed wording or scope was adapted. Consult source notes rather than treating this exact pair as observed."
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "مساج استرخائي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deep",
+            "name": "مساج الأنسجة العميقة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "مساج التصريف اللمفاوي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "مساج رياضي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "مساج بالأحجار الساخنة",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "مساج انعكاسي للقدمين",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "استشارة أولية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "استشارة مطولة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "جلسة لمدة 30 دقيقة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "جلسة لمدة 60 دقيقة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "جلسة لمدة 90 دقيقة",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "متابعة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "استشارة المكياج الدائم",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "مايكروبليدنج الحواجب",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "تظليل الحواجب",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "توريد الشفاه",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "رتوش الحواجب الأولية",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.colorboost",
+            "name": "رتوش لون الحواجب السنوية",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/a/dar-madawi-i-dr-mdwy-riyadh-dar-madawi-salon-turki-ibn-ahmad-al-sudairi-lcqcok9b",
+          "title": "Dar Madawi, Riyadh",
+          "coverage": [
+            "hair",
+            "makeup",
+            "nail"
+          ],
+          "notes": "Arabic/English menu: styling60, blowdry20–45, full makeup50, plain polish15. Bridal index40–60."
+        },
+        {
+          "url": "https://www.fresha.com/a/beauty-care-salon-an-nuzha-riyadh-beauty-care-salon-turki-ibn-ahmad-as-sadiri-rc8taha2",
+          "title": "Beauty Care Salon, Riyadh",
+          "coverage": [
+            "esthetician",
+            "hair",
+            "nail",
+            "massage",
+            "lash"
+          ],
+          "notes": "Provider category menu; indexed hydrating facial60 and radiance45. Published bundles excluded."
+        },
+        {
+          "url": "https://www.fresha.com/a/blade-and-fade-riyadh-blade-and-fade-barbershop-blyd-nd-fyyd-prince-sultan-ibn-abdulaziz-ofwo9bet",
+          "title": "Blade and Fade, Riyadh",
+          "coverage": [
+            "barber",
+            "nail"
+          ],
+          "notes": "Hair30, beard25, combo30, kids25, manicure30; do not assume universal combo duration."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/tt/swedish-massages/in/sa-al-riyadh/riyadh",
+          "title": "Riyadh named massage menus",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Fusion Swedish60, SolMolo Swedish60–90 and feet30."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/tt/permanent-makeup-tattooing/in/sa-al-riyadh/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6",
+          "title": "Riyadh named PMU menus",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Diva microshading120; Ombre microblading90; Arum lips90 and retouch60. No body tattoo preset inferred."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; six options are a curation compromise. SA and AE currently propose PMU only due insufficient body-tattoo menu evidence, without asserting local law."
+      ]
+    },
+    {
+      "region": "AE",
+      "locale": "ar",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.cleansing",
+            "name": "تنظيف عميق للبشرة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "جلسة ترطيب البشرة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "تنظيف سريع للبشرة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.acne",
+            "name": "عناية بالبشرة المعرضة لحب الشباب",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "تدليك الوجه",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.consultation",
+            "name": "استشارة العناية بالبشرة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.haircut",
+            "name": "قص الشعر",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "سشوار",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolor",
+            "name": "صبغة الجذور",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolor",
+            "name": "صبغة كاملة للشعر",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.balayage",
+            "name": "بالياج",
+            "minutes": 240,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "جلسة ترطيب الشعر",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "تركيب رموش كلاسيك",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "تركيب رموش هايبرد",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "تركيب رموش فوليوم",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "تعبئة رموش كلاسيك",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift",
+            "name": "رفع الرموش",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "إزالة الرموش الصناعية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure.classic",
+            "name": "مانيكير كلاسيك",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure.classic",
+            "name": "باديكير كلاسيك",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.manicure.gel",
+            "name": "مانيكير جل",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.full",
+            "name": "تركيب أظافر أكريليك",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.acrylic.fill",
+            "name": "تعبئة أظافر أكريليك",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.extension.removal",
+            "name": "إزالة تركيب الأظافر",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.event",
+            "name": "مكياج مناسبات",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.natural",
+            "name": "مكياج خفيف",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "مكياج عروس",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "تجربة مكياج العروس",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.eyes",
+            "name": "مكياج العيون",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "درس مكياج فردي",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.haircut",
+            "name": "قص الشعر",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.fade",
+            "name": "قص شعر تدريجي",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beard.trim",
+            "name": "تشذيب اللحية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.haircut.beard",
+            "name": "قص الشعر وتشذيب اللحية",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.buzzcut",
+            "name": "قص الشعر بالماكينة",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.kids",
+            "name": "قص شعر الأطفال",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.relaxation",
+            "name": "مساج استرخائي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deep",
+            "name": "مساج الأنسجة العميقة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.lymphatic",
+            "name": "مساج التصريف اللمفاوي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.sports",
+            "name": "مساج رياضي",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "مساج بالأحجار الساخنة",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "مساج انعكاسي للقدمين",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "استشارة أولية",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "استشارة مطولة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "جلسة لمدة 30 دقيقة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "جلسة لمدة 60 دقيقة",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "جلسة لمدة 90 دقيقة",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "متابعة",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "استشارة المكياج الدائم",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "مايكروبليدنج الحواجب",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "تظليل الحواجب",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "توريد الشفاه",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.touchup.initial",
+            "name": "رتوش الحواجب الأولية",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.colorboost",
+            "name": "رتوش لون الحواجب السنوية",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fresha.com/a/beauty-icon-salon-dubai-dby-beauty-icon-salon-dubai-al-wasl-road-opp-safa-park-dubai-shraa-lwsl-jn4k7u5o",
+          "title": "Beauty Icon Salon, Dubai",
+          "coverage": [
+            "lash",
+            "hair",
+            "nail",
+            "makeup",
+            "esthetician",
+            "massage"
+          ],
+          "notes": "Lashes120, fill90, removal30 on direct English menu; Arabic output wording is candidate localization."
+        },
+        {
+          "url": "https://www.fresha.com/a/eyelash-secret-ladies-salon-silicon-oasis-dubai-eyelash-secret-ladies-salon-radisson-blu-residence-m17snnb4",
+          "title": "Eyelash Secret, Dubai",
+          "coverage": [
+            "lash",
+            "nail"
+          ],
+          "notes": "Published category list with partial multilingual labels; translations inconsistent, do not copy blindly. Indexed manicure90."
+        },
+        {
+          "url": "https://www.fresha.com/a/reborn-spa-salons-dubai-ramee-rose-hotel-barsha-heights-s86o1775",
+          "title": "Reborn Spa, Dubai",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Swedish60–90, Thai60–90; hammam excluded from solo massage defaults."
+        },
+        {
+          "url": "https://www.fresha.com/de/a/blushedpmu-dubai-damac-park-towers-a-office-110-al-mustaqbal-street-rmbqk1sa",
+          "title": "Blushedpmu, Dubai",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "PMU menu categories and consultation20 in indexed provider excerpt; Arabic names editorial."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/bt/beauty-salons/in/ae-dubai",
+          "title": "Dubai named-provider menu excerpts",
+          "coverage": [
+            "barber",
+            "hair",
+            "makeup",
+            "esthetician"
+          ],
+          "notes": "Express facial30; full makeup60; barber haircut+beard55. Broad sample, not popularity data."
+        }
+      ],
+      "limitations": [
+        "Convenience sample of public provider menus, concentrated in one city; no national top-selling ranking or representative mean duration.",
+        "Exactly six per profession is editorial curation; only evidence=observed rows reproduce an observed service/duration; editorial rows are proposed adjustable defaults, not fully market-validated.",
+        "Names are localized candidates pending Bello Hub copywriter/translator review; no native human review claimed.",
+        "Other six are operational starter examples, not market research findings.",
+        "Tattoo/PMU is one current app profile; six options are a curation compromise. SA and AE currently propose PMU only due insufficient body-tattoo menu evidence, without asserting local law."
+      ]
+    }
+  ]
+}

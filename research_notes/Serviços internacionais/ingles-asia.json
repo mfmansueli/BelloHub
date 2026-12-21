@@ -1,0 +1,4121 @@
+{
+  "snapshot": "2026-11-30",
+  "status": "research-draft-not-native-reviewed",
+  "markets": [
+    {
+      "region": "GB",
+      "locale": "en-GB",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Skin consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Personalised facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Deep-cleansing facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Facial massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Cut and finish",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://marnissalon.com/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Blow-dry",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://marnissalon.com/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Root colour",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Full-head colour",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Full-head highlights",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Conditioning treatment",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Classic lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/tt/eyelash-extensions/in/gb-london/camden",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hybrid lash extensions",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/tt/eyelash-extensions/in/gb-london/camden",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Classic lash infill",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/tt/eyelash-extensions/in/gb-london/camden",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift and tint",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Gel manicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Soft gel extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Gel polish removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Occasion makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-to-one makeup lesson",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.brightsmilesbeauty.co.uk/treatments/semi-permanent-make-up/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 120,
+            "evidence": "observed",
+            "source": "https://www.brightsmilesbeauty.co.uk/treatments/semi-permanent-make-up/",
+            "observedMinutes": [
+              120
+            ]
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Powder brows",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.brightsmilesbeauty.co.uk/treatments/semi-permanent-make-up/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Initial brow top-up",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.brightsmilesbeauty.co.uk/treatments/semi-permanent-make-up/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Haircut and beard trim",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Children’s haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Back, neck and shoulder massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Hot stone massage",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromatherapy massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Foot reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Session — 30 minutes",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Session — 60 minutes",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Session — 90 minutes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://marnissalon.com/services",
+          "title": "Marnis Salon, Kensington",
+          "coverage": [
+            "hair",
+            "nail",
+            "esthetician",
+            "massage"
+          ],
+          "notes": "Opened provider menu. Haircuts35–60, blowdry35–60, treatments20–25; several chemical entries appear active/process only, not complete booking slots."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/tt/eyelash-extensions/in/gb-london/camden",
+          "title": "Named London lash-provider menus",
+          "coverage": [
+            "lash"
+          ],
+          "notes": "Search-indexed direct-provider offers include classic90–120, Russian120, infill75–90, removal20–25. Aggregate not ranking evidence."
+        },
+        {
+          "url": "https://www.brightsmilesbeauty.co.uk/treatments/semi-permanent-make-up/",
+          "title": "Bright Smiles, Bridgwater",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Provider menu: consultation30, microblading120, first top-up60, lip blush120."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Makeup, barber and specialty massage defaults lack direct country-specific duration evidence in this pass."
+      ]
+    },
+    {
+      "region": "IE",
+      "locale": "en-GB",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Skin consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Personalised facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Deep-cleansing facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Facial massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Cut and finish",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Blow-dry",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Root colour",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Full-head colour",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Full-head highlights",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Conditioning treatment",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Classic lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hybrid lash extensions",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume lash extensions",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Classic lash infill",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift and tint",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Gel manicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Soft gel extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Gel polish removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Occasion makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-to-one makeup lesson",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.treatwell.ie/places/treatment-permanent-semi-permanent-makeup/offer-type-local/in-dublin-ireland/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Powder brows",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Initial brow top-up",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.treatwell.ie/places/treatment-permanent-semi-permanent-makeup/offer-type-local/in-dublin-ireland/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              40
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "observed",
+            "source": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+            "observedMinutes": [
+              20
+            ]
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Haircut and beard trim",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Children’s haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Back, neck and shoulder massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Hot stone massage",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromatherapy massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Foot reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Session — 30 minutes",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Session — 60 minutes",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Session — 90 minutes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://beautyateden.ie/services-and-prices/",
+          "title": "Beauty at Eden, Dublin",
+          "coverage": [
+            "esthetician",
+            "massage",
+            "nail",
+            "lash"
+          ],
+          "notes": "Provider menu indexed; full open blocked by anti-bot. Treat named offers as vocabulary/context; do not claim all times verified."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/bt/barbershops/in/ie-dublin",
+          "title": "Named Dublin barber menus",
+          "coverage": [
+            "barber",
+            "hair"
+          ],
+          "notes": "Haircut30–40, skin fade30–40, beard15–20, cut/beard45–60, hot towel shave30. Aggregate not ranking."
+        },
+        {
+          "url": "https://www.treatwell.ie/places/treatment-permanent-semi-permanent-makeup/offer-type-local/in-dublin-ireland/",
+          "title": "Named Dublin PMU provider menus",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "SPY brows120, touchup60; Aurum microblading90–135 and lips135. Other techniques vary."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Hair colouring, makeup, lash and nail slot defaults largely editorial; Beauty at Eden open was blocked."
+      ]
+    },
+    {
+      "region": "AU",
+      "locale": "en-GB",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Skin consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Personalised facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Deep-cleansing facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Facial massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Cut and finish",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Wash and blow wave",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Root colour",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Full-head colour",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Full-head foils",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://rinzindivinebeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Conditioning treatment",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Classic lash extensions",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              75
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hybrid lash extensions",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume lash extensions",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Classic lash infill",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift and tint",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              40
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 15,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              15
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manicure — no colour",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Gel manicure",
+            "minutes": 60,
+            "evidence": "observed",
+            "source": "https://getlashandbeauty.com.au/services",
+            "observedMinutes": [
+              60
+            ]
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Soft gel extensions",
+            "minutes": 80,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              80
+            ],
+            "contextSource": "https://getlashandbeauty.com.au/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Gel polish removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Occasion makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-to-one makeup lesson",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.esbhairandbeautysalon.au/services/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Powder brows",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Initial brow top-up",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Haircut and beard trim",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Children’s haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Back, neck and shoulder massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Hot stone massage",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromatherapy massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Foot reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Session — 30 minutes",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Session — 60 minutes",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Session — 90 minutes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://getlashandbeauty.com.au/services",
+          "title": "Get Lash and Beauty, Sydney",
+          "coverage": [
+            "lash",
+            "nail",
+            "esthetician"
+          ],
+          "notes": "Opened menu: classic75, light volume90, removal15, lift+tint40; gel manicure60, bare manicure30, extensions80. Specialist fast provider, not median."
+        },
+        {
+          "url": "https://www.rosepetalsbeautysalon.com.au/pages/services.php",
+          "title": "Rose Petals Beauty Salon",
+          "coverage": [
+            "hair",
+            "nail",
+            "makeup",
+            "massage",
+            "esthetician"
+          ],
+          "notes": "Opened provider menu: cleanup30, hydrating60, haircut30, hair spa60, wash/blow60; mani30,pedi45,occasion makeup60,full body massage60."
+        },
+        {
+          "url": "https://rinzindivinebeauty.com.au/services",
+          "title": "RZB salon",
+          "coverage": [
+            "hair",
+            "makeup"
+          ],
+          "notes": "Provider menu indexed: half/full foils120, soft glam60, full glam70, bridal makeover180 includes broader scope than face-only."
+        },
+        {
+          "url": "https://www.esbhairandbeautysalon.au/services/",
+          "title": "ESB Hair and Beauty",
+          "coverage": [
+            "makeup",
+            "massage"
+          ],
+          "notes": "Provider menu: lessons60 or90; specials scope varies."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "PMU, barber and some advanced facial/massage defaults are editorial; tourist/Indian-origin salon samples are not nationally representative."
+      ]
+    },
+    {
+      "region": "NZ",
+      "locale": "en-GB",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Skin consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Personalised facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.detoxifying",
+            "name": "Detoxifying facial",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Facial massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Cut and finish",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Wash and blow wave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Root colour",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Full-head colour",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Full-head highlights",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Conditioning treatment",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Classic lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hybrid lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.eyesonyou.nz/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.eyesonyou.nz/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Classic lash infill",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.eyesonyou.nz/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift and tint",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Gel manicure",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Soft gel extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Gel polish removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Occasion makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.thecornerbeauty.co.nz/rates---prices",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-to-one makeup lesson",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.glowngo.co.nz/pricing",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Powder brows",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Initial brow top-up",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Haircut and beard trim",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Children’s haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Back, neck and shoulder massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Hot stone massage",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromatherapy massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Foot reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Session — 30 minutes",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Session — 60 minutes",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Session — 90 minutes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.thecornerbeauty.co.nz/rates---prices",
+          "title": "The Corner Beauty, Auckland",
+          "coverage": [
+            "esthetician",
+            "hair",
+            "makeup",
+            "massage"
+          ],
+          "notes": "Opened menu: express30, hydration45, dermaplaning35, cut/style40 or washcut60, blow30, root50,fullcolour45,highlights115,occasion60,bridal90. Colour may exclude full elapsed slot."
+        },
+        {
+          "url": "https://www.eyesonyou.nz/",
+          "title": "Eyes on You, New Zealand",
+          "coverage": [
+            "lash"
+          ],
+          "notes": "Opened provider menu: hybrid/volume120, classic label ambiguous 1.45 minutes likely1h45; do not treat classic as observed105. Infill60. No national generalisation."
+        },
+        {
+          "url": "https://www.glowngo.co.nz/pricing",
+          "title": "Glow and Go Auckland",
+          "coverage": [
+            "tattoo",
+            "hair",
+            "nail"
+          ],
+          "notes": "Provider menu indexed: microblading120. Other names vocabulary only when no exact duration verified."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Nails, PMU beyond microblading, barber and massage defaults largely editorial; classic lash duration text ambiguous."
+      ]
+    },
+    {
+      "region": "ZA",
+      "locale": "en-GB",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Skin consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Express facial",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Personalised facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Hydrating facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Deep-cleansing facial",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Facial massage",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Cut and finish",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Wash and blow wave",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Root colour",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Full-head colour",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Full-head highlights",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Conditioning treatment",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Classic lash extensions",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hybrid lash extensions",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume lash extensions",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Classic lash infill",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift and tint",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lash extension removal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Express manicure",
+            "minutes": 30,
+            "evidence": "observed",
+            "source": "https://evemobilebeauty.co.za/pricing.html",
+            "observedMinutes": [
+              30
+            ]
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedicure",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.polishonly",
+            "name": "Gel polish application",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Soft gel extensions",
+            "minutes": 80,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              80
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Gel polish removal",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              20
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Natural makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Occasion makeup",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Full glam makeup",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Bridal makeup",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Bridal makeup trial",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "One-to-one makeup lesson",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Permanent makeup consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              150
+            ],
+            "contextSource": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Powder brows",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Initial brow top-up",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Tattoo session — 2 hours",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Beard trim",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Haircut and beard trim",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Hot towel shave",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Children’s haircut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "Swedish massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Deep tissue massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Back, neck and shoulder massage",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Hot stone massage",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              75
+            ],
+            "contextSource": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromatherapy massage",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://evemobilebeauty.co.za/pricing.html",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Foot reflexology",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Initial consultation",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Extended consultation",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Session — 30 minutes",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Session — 60 minutes",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Session — 90 minutes",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Follow-up",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://skinstudiocapetown.com/pages/treatment-pricelist",
+          "title": "Skin Studio Cape Town",
+          "coverage": [
+            "esthetician",
+            "massage",
+            "nail",
+            "tattoo"
+          ],
+          "notes": "Opened menu: Swedish60, backneckshoulders45, hotstones45/75; microblading150, touchup120; see page for facial/nail details."
+        },
+        {
+          "url": "https://evemobilebeauty.co.za/pricing.html",
+          "title": "Eve Mobile Beauty, Cape Town",
+          "coverage": [
+            "nail",
+            "lash",
+            "massage",
+            "esthetician"
+          ],
+          "notes": "Opened menu: mani30,pedi45,gelpolish30,softtips80,gelremoval20,lashremoval30,deep/sweden/aroma60,expressfacial30. Some services are polish-only or express; do not infer full manicure60."
+        },
+        {
+          "url": "https://www.fresha.com/lp/en/tt/blow-dries-and-blowouts/in/za-cape-town/cape-town-cbd",
+          "title": "Named Cape Town hair-provider menus",
+          "coverage": [
+            "hair",
+            "barber"
+          ],
+          "notes": "Search-indexed named offers include trim+blow45, blowdry45–60, headshave40. Broad texture-dependent menu diversity; no representative share."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Makeup, barber and colouring defaults largely editorial. Hair texture/extension services are underrepresented and need practitioner validation."
+      ]
+    },
+    {
+      "region": "IN",
+      "locale": "hi",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "स्किन कंसल्टेशन",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Skin consultation"
+          },
+          {
+            "concept": "facial.express",
+            "name": "फेस क्लीनअप",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Express facial"
+          },
+          {
+            "concept": "facial.customised",
+            "name": "कस्टम फेशियल",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "englishName": "Personalised facial",
+            "contextSource": "https://ylgchennai.in/first-time-salon-visit-guide-chennai/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "हाइड्रेटिंग फेशियल",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Hydrating facial"
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "डीप क्लींज़िंग फेशियल",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Deep-cleansing facial"
+          },
+          {
+            "concept": "facial.massage",
+            "name": "फेस मसाज",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Facial massage"
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "हेयरकट और स्टाइलिंग",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "englishName": "Cut and finish",
+            "contextSource": "https://ylgchennai.in/first-time-salon-visit-guide-chennai/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "ब्लो-ड्राय",
+            "minutes": 25,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              25
+            ],
+            "englishName": "Blow-dry",
+            "contextSource": "https://ylgchennai.in/first-time-salon-visit-guide-chennai/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "रूट टच-अप",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Root colour"
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "फुल हेयर कलर",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Full-head colour"
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "फुल हेयर हाइलाइट्स",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Full-head highlights"
+          },
+          {
+            "concept": "hair.spa",
+            "name": "हेयर स्पा",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Hair spa"
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "क्लासिक लैश एक्सटेंशन",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Classic lash extensions"
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "हाइब्रिड लैश एक्सटेंशन",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Hybrid lash extensions"
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "वॉल्यूम लैश एक्सटेंशन",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Volume lash extensions"
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "क्लासिक लैश रिफिल",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Classic lash infill"
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "लैश लिफ्ट और टिंट",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Lash lift and tint"
+          },
+          {
+            "concept": "lash.removal",
+            "name": "लैश एक्सटेंशन रिमूवल",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Lash extension removal"
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "मैनीक्योर",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Manicure"
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "पेडीक्योर",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "englishName": "Pedicure",
+            "contextSource": "https://kritikasalonpatna.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "जेल मैनीक्योर",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "englishName": "Gel manicure",
+            "contextSource": "https://kritikasalonpatna.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "बिल्डर जेल ओवरले",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Builder gel overlay"
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "सॉफ्ट जेल नेल एक्सटेंशन",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "englishName": "Soft gel extensions",
+            "contextSource": "https://kritikasalonpatna.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "जेल पॉलिश रिमूवल",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Gel polish removal"
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.occasion",
+            "name": "पार्टी मेकअप",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "englishName": "Party makeup",
+            "contextSource": "https://kritikasalonpatna.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.engagement",
+            "name": "एंगेजमेंट मेकअप",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Engagement makeup"
+          },
+          {
+            "concept": "makeup.reception",
+            "name": "रिसेप्शन मेकअप",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "englishName": "Reception makeup",
+            "contextSource": "https://kritikasalonpatna.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "ब्राइडल मेकअप",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Bridal makeup"
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "ब्राइडल मेकअप ट्रायल",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Bridal makeup trial"
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "पर्सनल मेकअप क्लास",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Personal makeup lesson"
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "परमानेंट मेकअप कंसल्टेशन",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "englishName": "Permanent makeup consultation",
+            "contextSource": "https://www.gunsandinks.com/faqs?appDefId=14c92d28-031e-7910-c9a8-a670011e062d&categoryId=9d649f02-a4d6-400e-9682-3563d148416e",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "माइक्रोब्लेडिंग",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              180
+            ],
+            "englishName": "Microblading",
+            "contextSource": "https://www.gunsandinks.com/faqs?appDefId=14c92d28-031e-7910-c9a8-a670011e062d&categoryId=9d649f02-a4d6-400e-9682-3563d148416e",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "पाउडर ब्रोज़",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Powder brows"
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "लिप ब्लश",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Lip blush"
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "आइब्रो का पहला टच-अप",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Initial brow top-up"
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "टैटू सेशन — 2 घंटे",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Tattoo session — 2 hours"
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "हेयरकट",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Haircut"
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "स्किन फेड",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Skin fade"
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "दाढ़ी ट्रिम",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Beard trim"
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "हेयरकट और दाढ़ी ट्रिम",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Haircut and beard trim"
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "हॉट टॉवल शेव",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Hot towel shave"
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "बच्चों का हेयरकट",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Children’s haircut"
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "स्वीडिश मसाज",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Swedish massage"
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "डीप टिश्यू मसाज",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Deep tissue massage"
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "पीठ, गर्दन और कंधों की मसाज",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Back, neck and shoulder massage"
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "हॉट स्टोन मसाज",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Hot stone massage"
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "अरोमाथेरेपी मसाज",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Aromatherapy massage"
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "फुट रिफ्लेक्सोलॉजी",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Foot reflexology"
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "पहला कंसल्टेशन",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Initial consultation"
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "विस्तृत कंसल्टेशन",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Extended consultation"
+          },
+          {
+            "concept": "other.session.30",
+            "name": "सेशन — 30 मिनट",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Session — 30 minutes"
+          },
+          {
+            "concept": "other.session.60",
+            "name": "सेशन — 60 मिनट",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Session — 60 minutes"
+          },
+          {
+            "concept": "other.session.90",
+            "name": "सेशन — 90 मिनट",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Session — 90 minutes"
+          },
+          {
+            "concept": "other.followup30",
+            "name": "फॉलो-अप",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "englishName": "Follow-up"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://ylgchennai.in/first-time-salon-visit-guide-chennai/",
+          "title": "YLG Chennai first-visit guide",
+          "coverage": [
+            "hair",
+            "esthetician",
+            "makeup"
+          ],
+          "notes": "Provider guide, not live booking menu: haircut30–45, blowdry25,classicfacial60,premium75,bridal2–3h. English is source language; Hindi draft is adaptation."
+        },
+        {
+          "url": "https://www.gunsandinks.com/faqs?appDefId=14c92d28-031e-7910-c9a8-a670011e062d&categoryId=9d649f02-a4d6-400e-9682-3563d148416e",
+          "title": "Guns and Inks, India",
+          "coverage": [
+            "tattoo"
+          ],
+          "notes": "Provider FAQ: PMU consultation45, microblading2–4h; numbing included. Followup duration not verified."
+        },
+        {
+          "url": "https://kritikasalonpatna.com/",
+          "title": "Kritika Ladies Beauty Parlour, Patna",
+          "coverage": [
+            "hair",
+            "nail",
+            "makeup",
+            "esthetician"
+          ],
+          "notes": "Provider menu indexed: softglam60,reception90,gelmani45,extensions90,spa pedicure60,haircut60. Single-provider sample; claims/promotions not reused."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Lash, barber, massage and several nail defaults editorial. Hindi labels adapted from mostly English menus, not proof of Hindi menu usage. Chennai/Patna samples are not nationwide."
+      ]
+    },
+    {
+      "region": "TR",
+      "locale": "tr",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Cilt analizi görüşmesi",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.express",
+            "name": "Ekspres cilt bakımı",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Klasik cilt bakımı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Nemlendirici cilt bakımı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Derin temizleyici cilt bakımı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Yüz masajı",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Saç kesimi ve şekillendirme",
+            "minutes": 50,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              50
+            ],
+            "contextSource": "https://www.bkkuafor.com/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Yıkama ve fön",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.bkkuafor.com/services",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Dip boya",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Komple saç boyama",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Röfle",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.conditioning",
+            "name": "Saç bakımı",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Klasik ipek kirpik",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Hibrit ipek kirpik",
+            "minutes": 135,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Volume ipek kirpik",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Klasik ipek kirpik bakımı",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Kirpik lifting ve boyama",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "İpek kirpik çıkarma",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manikür",
+            "minutes": 60,
+            "evidence": "observed",
+            "source": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "observedMinutes": [
+              60
+            ]
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedikür",
+            "minutes": 60,
+            "evidence": "observed",
+            "source": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "observedMinutes": [
+              60
+            ]
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Manikür ve kalıcı oje",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Jel güçlendirme",
+            "minutes": 120,
+            "evidence": "observed",
+            "source": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "observedMinutes": [
+              120
+            ]
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Jel tırnak uzatma",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Kalıcı oje çıkarma",
+            "minutes": 45,
+            "evidence": "observed",
+            "source": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+            "observedMinutes": [
+              45
+            ]
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Gündüz makyajı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Gece makyajı",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.engagement",
+            "name": "Nişan makyajı",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Gelin makyajı",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Gelin makyajı provası",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Birebir makyaj dersi",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Kalıcı makyaj ön görüşmesi",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading",
+            "minutes": 180,
+            "evidence": "observed",
+            "source": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "observedMinutes": [
+              180
+            ]
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Pudralama kaş",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              180
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Dudak renklendirme",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              180
+            ],
+            "contextSource": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "İlk kaş rötuşu",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Dövme seansı — 2 saat",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Saç kesimi",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              40
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Fade kesim",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Sakal düzeltme",
+            "minutes": 25,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              25
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Saç ve sakal kesimi",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Sıcak havlulu ustura tıraşı",
+            "minutes": 35,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              35
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Çocuk saç kesimi",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              30
+            ],
+            "contextSource": "https://www.celalettincelik.com/",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.swedish",
+            "name": "İsveç masajı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Derin doku masajı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Sırt, boyun ve omuz masajı",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Sıcak taş masajı",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Aromaterapi masajı",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Ayak refleksolojisi",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "İlk görüşme",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Uzun görüşme",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Seans — 30 dakika",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Seans — 60 dakika",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Seans — 90 dakika",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Takip görüşmesi",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.randevumuz.com/firma/385/%C5%9Fule-k%C4%B1rk-g%C3%BCzellik-salonu",
+          "title": "Şule Kırk, Istanbul",
+          "coverage": [
+            "esthetician",
+            "lash",
+            "nail",
+            "tattoo"
+          ],
+          "notes": "Opened named-provider menu: classicfacial60,lift90,classic/higher-volume extensions120; wetmani60,pedi90,gelpolish60,extensions120,gelstrengthening120,gelremoval45; microblading/lip90. Prices historic irrelevant."
+        },
+        {
+          "url": "https://www.randevumuz.com/firma/1536/yasemin-deniz-beauty-studio-",
+          "title": "Yasemin Deniz, İzmir",
+          "coverage": [
+            "massage",
+            "makeup",
+            "tattoo",
+            "nail",
+            "lash",
+            "esthetician"
+          ],
+          "notes": "Named-provider indexed menu: massage60,faceconsult30,lashlift60,lashes120,mani60,pedi60,gelpolish60,bridal90,day/evening90,PMU180."
+        },
+        {
+          "url": "https://www.celalettincelik.com/",
+          "title": "Celalettin Çelik, Kadıköy",
+          "coverage": [
+            "barber"
+          ],
+          "notes": "Opened/search provider menu haircut40,fade45,beard25,shave35,cut/beard60,child30. No template demo sources used."
+        },
+        {
+          "url": "https://www.bkkuafor.com/services",
+          "title": "BK Kuaför and Beauty",
+          "coverage": [
+            "hair",
+            "makeup"
+          ],
+          "notes": "Provider menu: washblow45,cut50,creativecut60; bridalhair+makeup180 is combo not face-only."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Specialist massage, lash upkeep, root/full colour and lesson defaults editorial. PMU durations vary90–180min across sampled providers."
+      ]
+    },
+    {
+      "region": "ID",
+      "locale": "id",
+      "professions": {
+        "esthetician": [
+          {
+            "concept": "facial.consultation",
+            "name": "Konsultasi kulit",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.express",
+            "name": "Facial ekspres",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.customised",
+            "name": "Facial sesuai kebutuhan kulit",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.hydrating",
+            "name": "Facial hidrasi",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.deepcleansing",
+            "name": "Facial deep cleansing",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "facial.massage",
+            "name": "Pijat wajah",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              20
+            ],
+            "contextSource": "https://www.fivesenses.co.id/facial",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "hair": [
+          {
+            "concept": "hair.cut.finish",
+            "name": "Potong dan tata rambut",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.blowdry",
+            "name": "Cuci dan blow",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.rootcolour",
+            "name": "Pewarnaan akar rambut",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.fullcolour",
+            "name": "Pewarnaan seluruh rambut",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.highlights.full",
+            "name": "Highlight seluruh rambut",
+            "minutes": 180,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "hair.creambath",
+            "name": "Creambath",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.fivesenses.co.id/salon",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "lash": [
+          {
+            "concept": "lash.classic.full",
+            "name": "Eyelash extension classic",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.hybrid.full",
+            "name": "Eyelash extension hybrid",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              120
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.volume.full",
+            "name": "Eyelash extension volume",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              150
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.classic.fill",
+            "name": "Refill eyelash classic",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "lash.lift.tint",
+            "name": "Lash lift dan tint",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "lash.removal",
+            "name": "Lepas eyelash extension",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "nail": [
+          {
+            "concept": "nail.manicure",
+            "name": "Manikur",
+            "minutes": 45,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              45
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.pedicure",
+            "name": "Pedikur",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              40
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.manicure",
+            "name": "Manikur gel",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.builder.overlay",
+            "name": "Builder gel overlay",
+            "minutes": 75,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "nail.softgel.extensions",
+            "name": "Ekstensi kuku soft gel",
+            "minutes": 100,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              100
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "nail.gel.removal",
+            "name": "Lepas kuteks gel",
+            "minutes": 15,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              15
+            ],
+            "contextSource": "https://www.ashari.co/salon-menu",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "makeup": [
+          {
+            "concept": "makeup.natural",
+            "name": "Makeup natural",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.occasion",
+            "name": "Makeup pesta",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.fullglam",
+            "name": "Makeup full glam",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal",
+            "name": "Makeup pengantin",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.bridal.trial",
+            "name": "Trial makeup pengantin",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "makeup.lesson",
+            "name": "Kelas makeup pribadi",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "tattoo": [
+          {
+            "concept": "pmu.consultation",
+            "name": "Konsultasi sulam wajah",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.microblading",
+            "name": "Microblading alis",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.powderbrows",
+            "name": "Sulam alis powder",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.lipblush",
+            "name": "Lip blush",
+            "minutes": 150,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "pmu.brows.initialtouchup",
+            "name": "Retouch awal sulam alis",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "tattoo.session.120",
+            "name": "Sesi tato — 2 jam",
+            "minutes": 120,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "barber": [
+          {
+            "concept": "barber.cut",
+            "name": "Potong rambut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.skinfade",
+            "name": "Skin fade",
+            "minutes": 40,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.beardtrim",
+            "name": "Rapikan janggut",
+            "minutes": 20,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.cutbeard",
+            "name": "Potong rambut dan rapikan janggut",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.hotshave",
+            "name": "Cukur dengan handuk hangat",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "barber.childcut",
+            "name": "Potong rambut anak",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ],
+        "massage": [
+          {
+            "concept": "massage.javanese",
+            "name": "Pijat tradisional Jawa",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.fivesenses.co.id/spa",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.deeptissue",
+            "name": "Pijat deep tissue",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.fivesenses.co.id/spa",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.backneckshoulders",
+            "name": "Pijat punggung, leher, dan bahu",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.hotstone",
+            "name": "Pijat batu panas",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              90
+            ],
+            "contextSource": "https://www.fivesenses.co.id/spa",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          },
+          {
+            "concept": "massage.aromatherapy",
+            "name": "Pijat aromaterapi",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "massage.reflexology",
+            "name": "Refleksi kaki",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null,
+            "observedMinutes": [
+              60
+            ],
+            "contextSource": "https://www.fivesenses.co.id/salon",
+            "evidenceNote": "Catalog wording is adapted or shortened. Context menu supports a related service/duration; this exact localized label and default is editorial."
+          }
+        ],
+        "other": [
+          {
+            "concept": "other.consultation.initial30",
+            "name": "Konsultasi awal",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.consultation.extended60",
+            "name": "Konsultasi mendalam",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.30",
+            "name": "Sesi — 30 menit",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.60",
+            "name": "Sesi — 60 menit",
+            "minutes": 60,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.session.90",
+            "name": "Sesi — 90 menit",
+            "minutes": 90,
+            "evidence": "editorial",
+            "source": null
+          },
+          {
+            "concept": "other.followup30",
+            "name": "Kunjungan tindak lanjut",
+            "minutes": 30,
+            "evidence": "editorial",
+            "source": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fivesenses.co.id/salon",
+          "title": "Five Senses Indonesia salon",
+          "coverage": [
+            "hair",
+            "nail",
+            "massage"
+          ],
+          "notes": "Opened provider menu: creambath60,hairspa35,reflexology60/90; cut/blowcolour names but no times."
+        },
+        {
+          "url": "https://www.fivesenses.co.id/facial",
+          "title": "Five Senses Indonesia facial",
+          "coverage": [
+            "esthetician"
+          ],
+          "notes": "Opened provider menu branded full facials90,face massage20. Generic versions editorial; no branding or efficacy claims copied."
+        },
+        {
+          "url": "https://www.fivesenses.co.id/spa",
+          "title": "Five Senses Indonesia spa",
+          "coverage": [
+            "massage"
+          ],
+          "notes": "Opened menu Javanese/deep tissue60/90/120,hotstone90,prenatal60/90/120."
+        },
+        {
+          "url": "https://www.ashari.co/salon-menu",
+          "title": "Ashari, Bali",
+          "coverage": [
+            "lash",
+            "nail"
+          ],
+          "notes": "Opened menu classic60–90,hybrid/fullvolume120–150,classicrefill45–60; gelmani60,baremani45,barepedi40,extensions100,refill60,gelremoval15. English-facing tourist-area menu, Indonesian label adaptation."
+        }
+      ],
+      "limitations": [
+        "Convenience sample; not a ranking or measured national mean.",
+        "Exactly six candidate presets are a product shortlist. Unobserved names/times are editorial, not verified local market facts.",
+        "Displayed names are draft localization and have not received native human review.",
+        "Other has six operational starters, not top-selling services.",
+        "PMU and tattoo share one current profession; six mixed suggestions do not imply every practitioner offers both.",
+        "No legal/licensing or medical scope review; no implied authorization or efficacy claims.",
+        "Makeup, PMU/tattoo, barber and several hair/facial defaults editorial. Bali English-facing menus cannot establish nationwide Indonesian vocabulary."
+      ]
+    }
+  ]
+}
